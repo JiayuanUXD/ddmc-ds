@@ -86,6 +86,14 @@
   background-color: var(--docs-color-preview-stage);
 }
 
+/* 浮层（就地展示的 Dialog、Sheet、Toast、Menu，清单 src/preview/in-place-overlays.ts；ExampleCard、UsageSection 给舞台写 data-overlay-stage）：
+ * 设计负责人 2026-10-14 决定浮层画布用页面底色——舞台与里面的设备框都改用 docs.color.preview-stage-overlay（组件的页面底 color.bg.page，浅色 #F5F5F5、深色 #0C0C0C），
+ * 像浮层浮在页面上（原来白色卡片、面板落在白色舞台上看不出边界）。底色铺满整个舞台，不只是 390 宽的设备框；预览 iframe 里面仍是透明的。其余组件不变 */
+.docs-example-preview[data-overlay-stage],
+.docs-example-preview[data-overlay-stage] .docs-preview-device {
+  background-color: var(--docs-color-preview-stage-overlay);
+}
+
 .docs-example-preview-standalone {
   border-bottom: var(--size-1) solid var(--docs-color-border);
   border-radius: var(--radius-12);

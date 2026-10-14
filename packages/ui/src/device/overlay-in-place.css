@@ -1,0 +1,38 @@
+/*
+ * 「浮层就地展示」的样式（只给文档画布用；评审 Minor 1 从 sheet.css、toast.css 搬到这里）：只由 overlay-in-place.tsx（OverlayInPlace，子路径
+ * @ddmc-ds/ui/overlay-in-place）引入，业务页面、导出页面不带。设计负责人 2026-10-14「弹窗组件画布内的设备和透明遮罩去掉，仅保留弹窗本身即可」，
+ * 同日「其他浮层组件也一起改」。Dialog、Menu 就地画的时候只换了外面那层布局盒子（Tailwind 类），不需要这里的规则。
+ */
+
+/* Sheet（见 Sheet.tsx）：不画遮罩、就地渲染，根节点多一个 .ddmc-sheet-in-place。面板从 sheet.css 里「相对设备容器绝对定位、贴底边」改回普通文档流：
+ * 设备容器按内容定高，面板就是内容。宽度仍是设备宽（.adm-popup-body-position-bottom 的 width: 100%，设备容器宽 layout.screen.width）；
+ * 高度上限与 max85 的固定高度不能再按设备容器（现在就是面板自己那么高）的百分比算，改按整屏高 layout.screen.height 算——与真实面板一样大。
+ * 选择器比 sheet.css 里对应的规则多一个类名，覆盖结果不依赖两份样式表谁先加载。 */
+.adm-popup.ddmc-sheet.ddmc-sheet-in-place {
+  position: relative;
+  inset: auto;
+}
+
+.ddmc-sheet.ddmc-sheet-in-place .adm-popup-body,
+.ddmc-sheet.ddmc-sheet-in-place .ddmc-sheet-body {
+  position: relative;
+  max-height: calc(var(--sheet-max-height) * var(--layout-screen-height));
+}
+
+.ddmc-sheet.ddmc-sheet-in-place[data-ddmc-sheet-height='max85'] .adm-popup-body,
+.ddmc-sheet.ddmc-sheet-in-place[data-ddmc-sheet-height='max85'] .ddmc-sheet-body {
+  height: calc(var(--sheet-max-height) * var(--layout-screen-height));
+}
+
+/* Toast（见 Toast.tsx）：不调 Toast.show，就地画一个同样结构的气泡，外面那层 .adm-toast-mask.ddmc-toast 盒子多一个 .ddmc-toast-in-place。toast.css 的外观规则
+ * 照样命中气泡；这里只改位置：盒子在文档流里、把气泡水平居中（flex 也让 inline-block 的气泡不再落在行框里，下面不多出行高的空隙），气泡不再按整屏包层的
+ * 高度往下推一半再上移自身一半（antd 的 top: 50% 与 translateY(-50%)，就地展示时没有整屏包层）。 */
+.adm-toast-mask.ddmc-toast.ddmc-toast-in-place {
+  display: flex;
+  justify-content: center;
+}
+
+.adm-toast-mask.ddmc-toast.ddmc-toast-in-place .adm-toast-main {
+  top: auto;
+  transform: none;
+}

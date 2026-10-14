@@ -16,7 +16,7 @@ export interface Thumbnail {
   src: string
   width: number
   height: number
-  /** 内容占满整个设备框（整屏遮罩的浮层、ImageViewer、骨架）：本身就是一块屏幕，四周不另加留白 */
+  /** 内容占满整个设备框（ImageViewer、骨架；浮层在取景页里就地展示，不是整屏）：本身就是一块屏幕，四周不另加留白 */
   fillsScreen: boolean
 }
 

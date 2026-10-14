@@ -25,6 +25,7 @@ import { useEscape } from '../behavior/escape-stack.js'
 import { focusableElements, useOverlayFocus } from '../behavior/overlay-focus.js'
 import { componentMarkers } from '../contract/index.js'
 import { useDeviceContainer, useDeviceScrollLock } from '../device/index.js'
+import { useOverlayInPlace } from '../device/overlay-in-place-context.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
 import { dialogMeta } from './dialog.meta.js'
 
@@ -130,8 +131,15 @@ function ActionButton({ action, onSelect, fill }: { action: DialogAction; onSele
  * 顶部的自研决策说明），两个 hook 内部都不依赖任何第三方 focus-trap 库。fix round 1（P3-R18）
  * 修正了输入类结构的初始聚焦目标，之前误聚焦到最后一个 action 按钮（"保存"），见 rules.md
  * 「决策：焦点管理」。
+ *
+ * 文档画布的「浮层就地展示」（`device/overlay-in-place.tsx`，设计负责人 2026-10-14「弹窗组件画布内的设备和透明遮罩去掉，仅保留弹窗本身即可」）：
+ * 在那个上下文里卡片就地渲染（不 portal、不画遮罩），上面这些真浮层的行为（锁滚动、焦点移入/陷阱/归还、Escape）都不做；卡片本身与真实弹窗完全相同。
+ * 不在上下文里时 `floating` 就是 `visible`，行为不变。
  */
 export function Dialog({ visible, title, description, actions = [], stackActions = false, scrollable = false, onClose, onSelect, children, className }: DialogProps) {
+  const inPlace = useOverlayInPlace()
+  // 作为真浮层打开：可见且不在「浮层就地展示」里。锁滚动、焦点、Escape 都只在这时生效
+  const floating = visible && !inPlace
   const container = useDeviceContainer()
   const cardRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
@@ -147,7 +155,7 @@ export function Dialog({ visible, title, description, actions = [], stackActions
   // 不到它，`useDeviceScrollLock` 让消费这个信号的模板自己决定怎么把 overflow 切成 hidden（见
   // device/DeviceProvider.tsx、templates/secondary/index.tsx）。两者同时生效，互不冲突。
   useEffect(() => {
-    if (!visible) return
+    if (!floating) return
     const body = document.body
     const prev = {
       overflow: body.style.overflow,
@@ -172,8 +180,8 @@ export function Dialog({ visible, title, description, actions = [], stackActions
       body.style.width = prev.width
       window.scrollTo(0, scrollY)
     }
-  }, [visible])
-  useDeviceScrollLock(visible)
+  }, [floating])
+  useDeviceScrollLock(floating)
 
   // 打开：记录当前聚焦元素；把焦点移入弹窗。
   //   - 有自定义内容（`children`，即输入类结构，`hasCustomContent`）：按 WAI-ARIA APG 对"数据录入
@@ -192,7 +200,7 @@ export function Dialog({ visible, title, description, actions = [], stackActions
   // 聚焦到"即将被挪走"的旧节点，等挪到新容器后焦点已经跟丢。带上 container 能保证它稳定下来后
   // 重新聚焦一次，此时 cardRef.current 指向的是最终稳定的节点。
   useOverlayFocus({
-    visible,
+    visible: floating,
     containerRef: cardRef,
     getInitialFocus: () => {
       const card = cardRef.current
@@ -204,7 +212,7 @@ export function Dialog({ visible, title, description, actions = [], stackActions
   })
 
   // Escape 关闭：只有当前最上层可见浮层才响应（浮层栈，见 escape-stack.ts）。
-  useEscape(visible, onClose)
+  useEscape(floating, onClose)
 
   if (!visible) return null
 
@@ -243,47 +251,58 @@ export function Dialog({ visible, title, description, actions = [], stackActions
     )
   }
 
+  // 卡片：真实弹窗与「浮层就地展示」用同一份（结构、样式、观测标记、role 等完全相同）。
+  // 文字区上下留白都是 32（py-32，space.32）：Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915 每个变体的文字区上内边距 32，文字区与按钮行之间是卡片自动布局的
+  // 间距 32；原来只写了上面的 32，文字贴着按钮行上边线、整体偏上（设计负责人 2026-10-14「弹窗标题看上去没有垂直居中」）。写成文字区的下内边距而不是
+  // 卡片的子项间距：有按钮时两者一样，没有按钮时（Figma 没有这个变体）文字到卡片下沿也是 32，上下仍相等。见 rules.md「决策：文字区上下留白」。
+  const card = (
+    <div
+      {...markers}
+      ref={cardRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={hasTitle ? titleId : undefined}
+      aria-describedby={description != null ? descriptionId : undefined}
+      tabIndex={-1}
+      className={['flex flex-col items-center overflow-hidden rounded-12 bg-card', className].filter(Boolean).join(' ')}
+      style={{ width: vars.dialog.width }}
+      onClick={stopPropagation}
+    >
+      <div ref={contentRef} className={['flex w-full flex-col items-center py-32 px-24', hasCustomContent ? 'gap-16' : 'gap-8'].join(' ')}>
+        <div className="flex w-full flex-col items-center gap-8">
+          {hasTitle && (
+            <p id={titleId} className="type-header-16 text-primary m-0 w-full text-center">
+              {title}
+            </p>
+          )}
+          {description != null && (
+            <div className={scrollable ? 'w-full overflow-y-auto' : 'w-full'} style={scrollable ? { maxHeight: vars.dialog.descriptionMaxHeight } : undefined}>
+              <p
+                id={descriptionId}
+                className={['text-primary m-0 text-center', hasTitle ? 'type-paragraph-16' : ''].filter(Boolean).join(' ')}
+                style={hasTitle ? undefined : { font: vars.dialog.descriptionStrong }}
+              >
+                {description}
+              </p>
+            </div>
+          )}
+        </div>
+        {children}
+      </div>
+      {actions.length > 0 && renderActions()}
+    </div>
+  )
+
+  // 文档画布：卡片就地画在 Dialog 自己所在的位置，外面只有一层水平、竖直居中的布局盒子（取代遮罩的位置与居中方式，没有底色、不铺满、不响应点击）
+  if (inPlace) return <div className="flex items-center justify-center">{card}</div>
+
   return createPortal(
     <div
       data-ddmc-dialog-mask
       className="absolute inset-0 z-dialog flex items-center justify-center bg-overlay-mask"
       onClick={handleMaskClick}
     >
-      <div
-        {...markers}
-        ref={cardRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={hasTitle ? titleId : undefined}
-        aria-describedby={description != null ? descriptionId : undefined}
-        tabIndex={-1}
-        className={['flex flex-col items-center overflow-hidden rounded-12 bg-card', className].filter(Boolean).join(' ')}
-        style={{ width: vars.dialog.width }}
-        onClick={stopPropagation}
-      >
-        <div ref={contentRef} className={['flex w-full flex-col items-center pt-32 px-24', hasCustomContent ? 'gap-16' : 'gap-8'].join(' ')}>
-          <div className="flex w-full flex-col items-center gap-8">
-            {hasTitle && (
-              <p id={titleId} className="type-header-16 text-primary m-0 w-full text-center">
-                {title}
-              </p>
-            )}
-            {description != null && (
-              <div className={scrollable ? 'w-full overflow-y-auto' : 'w-full'} style={scrollable ? { maxHeight: vars.dialog.descriptionMaxHeight } : undefined}>
-                <p
-                  id={descriptionId}
-                  className={['text-primary m-0 text-center', hasTitle ? 'type-paragraph-16' : ''].filter(Boolean).join(' ')}
-                  style={hasTitle ? undefined : { font: vars.dialog.descriptionStrong }}
-                >
-                  {description}
-                </p>
-              </div>
-            )}
-          </div>
-          {children}
-        </div>
-        {actions.length > 0 && renderActions()}
-      </div>
+      {card}
     </div>,
     container,
   )

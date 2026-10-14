@@ -26,17 +26,18 @@ const darkSource = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/src/
 // 再加修复轮 1（设计负责人看过深色外壳之后的决定）新增的 1 个：预览舞台（深色下不再是一大块白色）；
 // 再加 F2 修复轮 1 新增的 1 个：深浅色切换选中项的底色（深色下原来与容器同色，看不出选中的是哪一项）；
 // 再加跟进计划 F5（D6、R2）新增的代码高亮 8 个：CSS 变量主题的每个记号类别一个（CODE_KINDS）；
-// 再加组件暗黑模式 D5 新增的 1 个：预览画布（设备框里组件与页面预览的画布，跟着主题变；原来借用始终浅色的 stage）
+// 再加组件暗黑模式 D5 新增的 1 个：预览画布（设备框里组件与页面预览的画布，跟着主题变；原来借用始终浅色的 stage）；
+// 再加设计负责人 2026-10-14 决定新增的 1 个：浮层预览画布（Dialog、Sheet、Toast、Menu 的预览舞台与缩略区用页面底色）
 const CODE_KINDS = ['keyword', 'string', 'string-expression', 'constant', 'function', 'parameter', 'punctuation', 'comment']
 const COLOR_NAMES = [
   'bg', 'surface', 'surface-muted', 'nav-selected', 'nav-hover', 'drawer', 'border', 'fg', 'fg-muted', 'fg-subtle', 'fg-nav', 'accent', 'accent-subtle', 'on-accent', 'overlay', 'stage',
-  'preview-stage', 'segmented-selected', 'preview-canvas',
+  'preview-stage', 'segmented-selected', 'preview-canvas', 'preview-stage-overlay',
   ...CODE_KINDS.map((kind) => `code-${kind}`),
 ]
 const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
 
 describe('文档站设计变量', () => {
-  it('docs.color.* 恰好是方案 §4 列出的 12 个，加跟进计划 F1 新增的 4 个、修复轮 1 新增的 1 个、F2 修复轮 1 新增的 1 个、F5 新增的代码高亮 8 个、暗黑模式 D5 新增的 1 个', () => {
+  it('docs.color.* 恰好是方案 §4 列出的 12 个，加跟进计划 F1 新增的 4 个、修复轮 1 新增的 1 个、F2 修复轮 1 新增的 1 个、F5 新增的代码高亮 8 个、暗黑模式 D5 新增的 1 个、浮层预览画布 1 个', () => {
     const names = manifest.tokens.filter((t) => t.path.startsWith('docs.color.')).map((t) => t.path.slice('docs.color.'.length))
     expect(names.sort()).toEqual([...COLOR_NAMES].sort())
   })
@@ -167,6 +168,21 @@ describe('浅色底色层次与导航灰度（跟进计划 F1）', () => {
     expect(darkSource.docs.color['preview-canvas'], '深色文件里引用舞台 docs.color.preview-stage，不写死、不引用组件的页面底').toMatchObject({ $value: '{docs.color.preview-stage}' })
     expect(dark('docs.color.preview-canvas'), '不再取组件页面底的夜间值 #0C0C0C').not.toBe(byPath.get('color.bg.page')?.modes?.dark)
     expect(dark('docs.color.preview-stage'), '舞台不变（要与下面的代码面板连成一块）').toBe('#1A1A1A')
+  })
+
+  // 设计负责人 2026-10-14 决定「画布改用页面底色」：就地展示的浮层（Dialog、Sheet、Toast、Menu）的预览舞台、设备框与「全部组件」页缩略区用组件的页面底色，
+  // 像浮层浮在页面上。浅深两个文件都引用 color.bg.page（不写死），取值就是页面底的浅色、夜间值（#F5F5F5、#0C0C0C）；有意跟着组件暗色（见 tokens 包 dark-mode.test.ts 的例外）
+  it('浮层预览画布 preview-stage-overlay：浅深都引用组件的页面底 color.bg.page，取值 #F5F5F5 / #0C0C0C；说明写明设计负责人 2026-10-14 的决定', () => {
+    const page = byPath.get('color.bg.page')!
+    expect(light('docs.color.preview-stage-overlay')).toBe(page.value)
+    expect(dark('docs.color.preview-stage-overlay')).toBe(page.modes!.dark)
+    expect([light('docs.color.preview-stage-overlay'), dark('docs.color.preview-stage-overlay')]).toEqual(['#F5F5F5', '#0C0C0C'])
+    const lightSource = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/src/app/docs.json'), 'utf8')) as { docs: { color: Record<string, { $value?: string }> } }
+    expect(lightSource.docs.color['preview-stage-overlay'], '浅色文件引用 color.bg.page').toMatchObject({ $value: '{color.bg.page}' })
+    expect(darkSource.docs.color['preview-stage-overlay'], '深色文件同样引用 color.bg.page').toMatchObject({ $value: '{color.bg.page}' })
+    for (const description of [byPath.get('docs.color.preview-stage-overlay')?.description ?? '', darkSource.docs.color['preview-stage-overlay']?.$description ?? '']) {
+      expect(description).toContain('设计负责人 2026-10-14 决定浮层画布用页面底色')
+    }
   })
 
   it('预览画布与预览舞台的说明写明设计负责人 2026-10-13 的要求（去掉深色画布的黑色底，取代 D5 评审裁定的页面底）', () => {
