@@ -37,11 +37,12 @@ describe('参考机型（设计负责人 2026-09-30 决定 D-7）', () => {
 // 设计负责人 2026-10-14：「去掉组件画布内的设备外壳，否则会产生滚动条」。文档站的组件示例预览是一个 iframe，高度取示例内容的实测高度；
 // 设备容器固定 844 高的话，iframe 里的文档比 iframe 高出一大截，滚轮一滚就把组件滚走、右边出现滚动条。`size="content"` 让容器高度跟着内容走；
 // 默认值不变（截图测试、页面预览、导出都靠整屏 390×844），所以这里两头都钉：默认还是整屏、content 才跟着内容。
+// 这几条测的是 size，不是参考机型：宽高都取 DEVICE（layout.screen），不钉 D-7 的字面值，参考机型再变时不用跟着改（上面清单里只有前两条字面值断言要改）。
 describe('DeviceProvider 的 size（2026-10-14）', () => {
-  /** 内容高度取一个与 844 差得远的值，且不是 0——容器被写成固定高度时读到的是 844，不会碰巧相等 */
+  /** 内容高度取一个与整屏高差得远的值，且不是 0——容器被写成固定高度时读到的是整屏高，不会碰巧相等 */
   const CONTENT_HEIGHT = 120
 
-  it('不传 size 与 size="screen" 一样，都是 390×844', async () => {
+  it('不传 size 与 size="screen" 一样，都是整屏（layout.screen 的宽 × 高）', async () => {
     await page.viewport(DEVICE.width, DEVICE.height)
     const screen = await render(
       <>
@@ -56,12 +57,12 @@ describe('DeviceProvider 的 size（2026-10-14）', () => {
     const rects = [...screen.container.querySelectorAll('[data-ddmc-device]')].map((el) => el.getBoundingClientRect())
     expect(rects).toHaveLength(2)
     expect(rects.map((rect) => [rect.width, rect.height])).toEqual([
-      [390, 844],
-      [390, 844],
+      [DEVICE.width, DEVICE.height],
+      [DEVICE.width, DEVICE.height],
     ])
   })
 
-  it('size="content"：宽度仍是 390（layout.screen.width），高度等于内容高度，不固定成 844', async () => {
+  it('size="content"：宽度仍是 layout.screen.width，高度等于内容高度，不固定成整屏高', async () => {
     await page.viewport(DEVICE.width, DEVICE.height)
     const screen = await render(
       <DeviceProvider size="content">
@@ -69,10 +70,10 @@ describe('DeviceProvider 的 size（2026-10-14）', () => {
       </DeviceProvider>,
     )
     const rect = screen.container.querySelector('[data-ddmc-device]')!.getBoundingClientRect()
-    expect([rect.width, rect.height]).toEqual([390, CONTENT_HEIGHT])
+    expect([rect.width, rect.height]).toEqual([DEVICE.width, CONTENT_HEIGHT])
   })
 
-  it('size="content"：内容比一屏还高时容器跟着变高，不被夹在 844', async () => {
+  it('size="content"：内容比一屏还高时容器跟着变高，不被夹在整屏高', async () => {
     await page.viewport(DEVICE.width, DEVICE.height)
     const tall = DEVICE.height + CONTENT_HEIGHT
     const screen = await render(
@@ -81,7 +82,7 @@ describe('DeviceProvider 的 size（2026-10-14）', () => {
       </DeviceProvider>,
     )
     const rect = screen.container.querySelector('[data-ddmc-device]')!.getBoundingClientRect()
-    expect([rect.width, rect.height]).toEqual([390, tall])
+    expect([rect.width, rect.height]).toEqual([DEVICE.width, tall])
   })
 
   it('size="content"：relative + overflow hidden、data-ddmc-device、data-theme 照旧，浮层照样挂在这个容器里', async () => {

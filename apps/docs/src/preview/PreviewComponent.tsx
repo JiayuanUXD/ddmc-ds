@@ -1,8 +1,9 @@
 // `preview.html?kind=component&name=...&demo=...`：iframe 里渲染的组件示例，独立于文档站外壳
 // （组件样式与文档站外壳样式互不影响），在 DeviceProvider 里渲染：骨架是整屏（layout.screen，390×844，D-7），其余示例宽度是设备宽度、
 // 高度跟着内容走（`size="content"`，设计负责人 2026-10-14）——外壳里 iframe 的高度取示例内容的实测高度，设备容器若固定整屏高，iframe 里的文档
-// 就比 iframe 高出一大截，滚轮一滚组件被滚走、右边出现滚动条。弹窗类示例（Dialog、Sheet、Toast、Menu、ImageViewer、骨架 SheetTemplate）自己在里面
+// 就比 iframe 高出一大截，滚轮一滚组件被滚走、右边出现滚动条。弹窗类示例（Dialog、Sheet、Toast、Menu、ImageViewer）自己在里面
 // 又包了一层整屏的 DeviceProvider（遮罩要铺满一整屏才有意义），那一层不动，这里的容器跟着内容（含那一层）走。
+// 骨架 SheetTemplate 里面也有一层整屏的 DeviceProvider，但它是骨架，走整屏分支：外层也是整屏，不跟着内容走。
 //
 // 阶段 2 任务 7：这条路径改从查询参数读 name/demo，不再是 `/preview/component/:name/:demo`
 // 这种路径参数——连同 PreviewPage 一起挪到独立的构建入口 `main-preview.tsx`/`preview.html`
@@ -49,8 +50,10 @@ function useReportContentHeight(ref: React.RefObject<HTMLElement | null>): void 
   useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
+    // 向上取整再上报：内容高度常是小数（236.375、313.5），原样当 iframe 高度的话，iframe 的视口按整数取，WebKit 向下取整就比文档矮 1px、又能滚。
+    // 向上取整后上报的是整数、不小于内容实际高度，iframe 至多比内容多不到 1px 的空白。
     const report = () => {
-      window.parent.postMessage({ type: PREVIEW_HEIGHT_MESSAGE, height: el.getBoundingClientRect().height }, '*')
+      window.parent.postMessage({ type: PREVIEW_HEIGHT_MESSAGE, height: Math.ceil(el.getBoundingClientRect().height) }, '*')
     }
     report()
     const observer = new ResizeObserver(report)

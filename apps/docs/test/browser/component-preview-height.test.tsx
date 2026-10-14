@@ -3,8 +3,8 @@
 // 原因：组件示例预览的 iframe 高度取示例内容的实测高度（按钮页「用法」预览 78），而 PreviewComponent 把示例包在 DeviceProvider 里，
 // 设备容器固定 844 高，iframe 里的文档因此是 844，比 iframe 高出一大截——滚轮一滚，容器下面的空白被滚上来，组件被滚走一截，右边出现滚动条。
 // 修法：非骨架的示例（含「未找到示例」）用 `<DeviceProvider size="content">`，容器宽度仍是设备宽度，高度跟着内容走；骨架整屏布局，保持整屏。
-// 弹窗类示例（Dialog、Sheet、Toast、Menu、ImageViewer、骨架 SheetTemplate）自己在里面又包了一层整屏的 DeviceProvider（遮罩要铺满一整屏才有意义），
-// 那一层不动，外层跟着内容（含那一层）走。
+// 弹窗类示例（Dialog、Sheet、Toast、Menu、ImageViewer）自己在里面又包了一层整屏的 DeviceProvider（遮罩要铺满一整屏才有意义），
+// 那一层不动，外层跟着内容（含那一层）走。骨架 SheetTemplate 里面也有一层整屏的 DeviceProvider，但它是骨架，走整屏分支：外层也是整屏，不跟着内容走。
 //
 // 这里用真实的 ExamplePreview（真实 iframe + 真实的 postMessage 高度上报），和文档站里用户看到的一样；断言的是 iframe 里文档的滚动事实，
 // 不是某个类名。scrollTop 设成 100 再读回：能滚的文档读回 100，滚不动的读回 0。
@@ -12,6 +12,7 @@ import { values } from '@ddmc-ds/tokens'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
+import { PREVIEW_HEIGHT_MESSAGE } from '../../src/preview/message.js'
 import { PreviewComponent } from '../../src/preview/PreviewComponent.js'
 import { ExamplePreview } from '../../src/pages/components/ExampleCard.js'
 
@@ -99,6 +100,46 @@ describe('组件示例预览：不能被滚动（设计负责人 2026-10-14）',
     },
     30_000,
   )
+})
+
+// 评审（2026-10-14）：上报的内容高度原样当 iframe 高度，内容高度是小数时（ProductCard 的 single-col 是 236.375）iframe 的视口按整数取，
+// WebKit 向下取整就会比文档矮 1px、又出现滚动条。上报前向上取整：上报的是整数，且不小于内容实际高度。
+describe('组件示例预览：上报的内容高度向上取整', () => {
+  it('小数高度的示例：上报的是整数、不小于内容实际高度，iframe 高度就是它', async () => {
+    const reported: number[] = []
+    const onMessage = (event: MessageEvent) => {
+      const data = event.data as { type?: string; height?: number } | null
+      if (data?.type === PREVIEW_HEIGHT_MESSAGE && typeof data.height === 'number') reported.push(data.height)
+    }
+    window.addEventListener('message', onMessage)
+    try {
+      const mounted = await mountPreview('ProductCard', 'single-col', false, '[data-ddmc-component="ProductCard"]')
+      const content = mounted.doc.querySelector('[data-ddmc-device]')!.firstElementChild!.getBoundingClientRect().height
+      expect(Number.isInteger(content), `前提：这个示例的内容高度本来就是小数（${content}），否则这条用例证明不了取整`).toBe(false)
+      expect(reported.length, '示例上报过高度').toBeGreaterThan(0)
+      const last = reported.at(-1)!
+      expect(Number.isInteger(last), `上报的高度 ${last} 是整数`).toBe(true)
+      expect(last, `上报的高度 ${last} 不小于内容实际高度 ${content}`).toBeGreaterThanOrEqual(content)
+      expect(mounted.frame.style.height, 'iframe 高度就是上报的整数').toBe(`${last}px`)
+      expectNotScrollable(mounted)
+    } finally {
+      window.removeEventListener('message', onMessage)
+    }
+  }, 30_000)
+})
+
+// 评审（2026-10-14）：弹窗示例打开后焦点移进浮层（「关闭」按钮）。原来外层设备容器固定 844 高、内容 892 高（里面整屏容器 844 + 预览内边距 48），
+// 浏览器把 overflow: hidden 的外层容器滚动了 12px——内容上移、关闭按钮被裁。外层跟着内容走之后，外层与内容一样高，没有东西可滚。
+describe('弹窗示例：外层设备容器不会被焦点滚动', () => {
+  it('ImageViewer 的 single：焦点进了浮层之后，外层设备容器 scrollHeight 不大于 clientHeight、scrollTop 为 0', async () => {
+    const mounted = await mountPreview('ImageViewer', 'single', false, '[data-ddmc-component="ImageViewer"]')
+    const [outer] = devicesIn(mounted.doc)
+    // 焦点移进浮层之后才有可能被滚动：等焦点落到外层设备容器里面的元素上，再读（没等的话，改前的代码也会读到 0，守不住）
+    await vi.waitFor(() => expect(outer!.contains(mounted.doc.activeElement) && mounted.doc.activeElement !== outer, '焦点已经移进浮层').toBe(true), { timeout: 10_000, interval: 50 })
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    expect(outer!.scrollHeight, '外层设备容器没有可滚的内容').toBeLessThanOrEqual(outer!.clientHeight)
+    expect(outer!.scrollTop, '外层设备容器没有被焦点滚动').toBe(0)
+  }, 30_000)
 })
 
 describe('未找到示例：设备容器也跟着内容走', () => {
