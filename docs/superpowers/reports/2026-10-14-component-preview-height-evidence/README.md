@@ -162,6 +162,7 @@ RED（`red/`）：
 
 - `before-after-button-usage.png`：按钮组件页「用法」预览（Button/default），从上到下四张：改前初始、改前滚轮之后、改后初始、改后滚轮之后。改前滚一下（`scrollTop` 100），按钮整个被滚走、右边出现滚动条的圆角条；改后滚不动（文档 78、iframe 78，`scrollTop` 仍是 0）。四张单独的：`before-button-usage-initial.png`、`before-button-usage-wheel.png`、`after-button-usage-initial.png`、`after-button-usage-wheel.png`；脚本 `scripts/shot.mjs`、`scripts/compose.mjs`。读数：改前 `scrollHeight` 844、`clientHeight` 78，滚轮后 `scrollTop` 100、按钮上沿 −76；改后 78/78/0。
 - `changed-*.png`：渲染有变化的示例，左改前、右改后（`scripts/compose-changed.mjs`，截图来自 `survey-demos.mjs` 的视口截图，1 倍像素）：`changed-PromoBar-default.png`、`changed-HomeBanner-default.png`（A 类）、`changed-Dialog-confirm.png`、`changed-Sheet-auto.png`、`changed-ImageViewer-single.png`（B 类）。
+- `screenshots/changed-all-44.png`：44 个渲染有变化的示例的改前改后总图（评审修复新增，见末尾「评审修复」）。
 - 全量 287 个示例的逐个截图没有提交（改前改后各 4 MB，脚本能重跑出来）；摘要在 `survey/`。
 
 ## 疑虑
@@ -171,3 +172,35 @@ RED（`red/`）：
 3. **楼层预览的 iframe 多了页边距那几个像素（35 个，+9 或 +12）。** 这是 `flow-root` 的直接结果，也是原来就该有的（楼层底部原来被裁）；如果设计负责人更想让预览紧贴楼层的上下边，需要另外把楼层根节点的外边距在预览里去掉，那会改变楼层在页面里的真实外观，所以没做。
 4. `size="content"` 是 `DeviceProvider` 公开属性的新增；容器里没有撑出高度的内容（空容器、内容全是绝对定位）时高度是 0，浮层（遮罩铺满容器）也只铺这么高，注释里写明了，要整屏浮层用默认的整屏。目前只有文档站的组件示例预览用它。
 5. 全量对比用的是 Playwright Chromium 153 的视口截图与真实外壳的 iframe；别的浏览器（Safari/WebKit）里带小数高度的 iframe（13 个）是否也滚不动，没有验证。
+
+## 评审修复（2026-10-14，同一分支新提交）
+
+评审结论：需求符合、代码质量 Approved，5 条 Minor，逐条处理如下。
+
+| 条 | 处理 |
+|---|---|
+| 1. 注释把骨架 SheetTemplate 算进「外层跟着内容走」 | `PreviewComponent.tsx` 顶部注释与 `component-preview-height.test.tsx` 头注释：弹窗类示例的列表里去掉 SheetTemplate，单独加一句「骨架 SheetTemplate 里面也有一层整屏的 DeviceProvider，但它是骨架，走整屏分支：外层也是整屏，不跟着内容走」。代码行为本来就对（骨架走 `isTemplateContract` 分支），只改注释 |
+| 2. ui 新增断言写了字面值 390/844 | `device-size.test.tsx` 新增的 4 条改用文件里已有的 `DEVICE.width`/`DEVICE.height`，用例标题里的 390×844 也改成「整屏（layout.screen）」，内容高度常量的注释同步；文件头清单不用改（清单里的两条字面值断言还是原来那两条），头注释里补一句说明新增这几条不钉 D-7 |
+| 3. 上报的小数高度原样当 iframe 高度 | `useReportContentHeight` 上报前 `Math.ceil`。先 RED：新增 1 条（`ProductCard/single-col`，内容高度 236.375），断言上报的是整数、不小于内容实际高度、iframe 高度就是它、文档滚不动；取整前 `red-review/docs-ceil.txt` 失败（上报的高度 236.375 不是整数，1 条失败、8 条过），取整后过 |
+| 4. 守住「外层 overflow:hidden 容器被焦点滚动」 | 新增 1 条：`ImageViewer/single`，等焦点移进浮层之后（等到了再读，不然改前的代码也读到 0，守不住）断言外层设备容器（`PreviewComponent` 那一层）`scrollHeight` 不大于 `clientHeight`、`scrollTop` 为 0。**改前代码上的失败结果**：临时把非骨架分支的 `size="content"` 改回 `size="screen"` 跑这一条，失败，`外层设备容器没有可滚的内容: expected 892 to be less than or equal to 844`（`red-review/docs-imageviewer-size-screen.txt`，`scrollTop` 那一行没执行到，前一行已失败；之前 survey 里量到的是 12）；还原后过。临时改动已还原（`git diff` 核对只剩本轮的改动） |
+| 5. 44 个有变化示例的改前改后总图 | `scripts/compose-changed.mjs` 加 `--all`：把全部「渲染有变化」的示例拼成一张，四列，每对上面一条标签（示例名与 iframe 高度改前->改后，弹窗类标 popup），左改前右改后，品红是「改前没有这块」。`screenshots/changed-all-44.png`（3320×4465，44 个 = 楼层 iframe 变高 35 + 弹窗类 9）。「渲染有变化」的判定写在脚本头注释里：上报高度差超过 1px，或弹窗类示例截图有像素不同 |
+
+### 取整之后重新量了一遍
+
+用取整后的代码把 `survey-demos.mjs`、`survey-shell.mjs` 各重跑一遍（`survey/compare-before-after-ceil.txt`、`survey/shell-after-ceil.json`）：
+
+- 287 个示例里能滚的仍是 0 个、`scrollTop` 设 100 读回非 0 的仍是 0 个；真实外壳里 382 个预览 iframe 能滚的仍是 0 个。
+- 与取整前的比较输出相比，多出的只有 `ProductCard/single-col`：iframe 236.375 → 237（survey 里「改前」是四舍五入的 236，所以显示成 +1）。取整让所有内容高度带小数的示例的 iframe 多出不到 1px 的空白，除已在 35 个之列的（HomeBanner、ReviewArea、OrderItem/default）外，还有 Swiper 两个、ProductCard/single-col、ProductWaterfall；内容位置不变，不计入 44 个。
+- 上面表格与列表里的 iframe 高度是取整前按四舍五入列的整数；HomeBanner 取整后是 124，与表里一致。
+
+### 门禁（`gates-review/`，一次通过）
+
+| 命令 | 结果 | 日志 |
+|---|---|---|
+| 受影响的测试文件 | `component-preview-height.test.tsx` 9 条、`device-size.test.tsx` 6 条，都过 | `docs-component-preview-height.txt`、`ui-device-size.txt` |
+| `pnpm -r run typecheck` | exit 0 | `typecheck.txt` |
+| `pnpm lint:tokens` | exit 0，545 个文件，没有写死的数值 | `lint-tokens.txt` |
+| `pnpm --filter @ddmc-ds/docs test` | exit 0：60 个文件 1,335 条通过（上一轮 1,333，多 2 条） | `docs-test.txt` |
+| `pnpm --filter @ddmc-ds/ui test` | exit 0：53 个文件 2,128 条通过（与上一轮一致，4 条新增已在上一轮的数里） | `ui-test.txt` |
+
+失败截图（`__screenshots__`、`.vitest-attachments`）已删，没有提交。本轮没有碰导出相关代码，不重跑 export（`PreviewComponent` 不在导出里）。

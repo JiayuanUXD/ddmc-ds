@@ -1,0 +1,40 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/component-preview-height/apps/docs
+
+Port 63315 is in use, trying another one...
+ ❯ |browser (chromium)| test/browser/component-preview-height.test.tsx (9 tests | 1 failed) 2560ms
+     × 小数高度的示例：上报的是整数、不小于内容实际高度，iframe 高度就是它 359ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/component-preview-height.test.tsx > 组件示例预览：上报的内容高度向上取整 > 小数高度的示例：上报的是整数、不小于内容实际高度，iframe 高度就是它
+AssertionError: 上报的高度 236.375 是整数: expected false to be true // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/component-preview-height.test.tsx/--------------------------------------------iframe-------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ test/browser/component-preview-height.test.tsx:121:58
+    119|       expect(reported.length, '示例上报过高度').toBeGreaterThan(0)
+    120|       const last = reported.at(-1)!
+    121|       expect(Number.isInteger(last), `上报的高度 ${last} 是整数`).toBe(true)
+       |                                                          ^
+    122|       expect(last, `上报的高度 ${last} 不小于内容实际高度 ${content}`).toBeGreaterTh…
+    123|       expect(mounted.frame.style.height, 'iframe 高度就是上报的整数').toBe(`${l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  11:27:45
+   Duration  4.98s (transform 0ms, setup 149ms, import 972ms, tests 2.56s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/component-preview-height/apps/docs:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/component-preview-height.test.tsx
