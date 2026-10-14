@@ -1,0 +1,21 @@
+真实文档站外壳里全部 95 个组件页的预览 iframe 共 382 个（改前 survey/shell-before.json，改后 survey/shell-after.json，同一脚本 scripts/survey-shell.mjs）
+文档比 iframe 高：改前 0，改后 0；scrollTop 设 100 读回非 0：改前 0，改后 0
+iframe 高度、文档高度、设备容器高度、滚动读数任一有变化的 iframe：17 个
+  /preview.html?kind=component&name=Dialog&demo=feedback | 组件预览 | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=Dialog&demo=feedback | 示例预览：反馈类（无标题，单按钮全宽） | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=Dialog&demo=confirm | 示例预览：确认类（标题+正文+双按钮左右平分） | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=Dialog&demo=input | 示例预览：输入类（标题+自定义内容+双按钮） | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=Dialog&demo=stacked | 示例预览：双按钮垂直堆叠（文案过长） | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=Dialog&demo=multi-actions | 示例预览：3 个以上操作按钮（垂直堆叠） | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=Dialog&demo=scrollable | 示例预览：正文可滚动（长文本） | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=Menu&demo=default | 组件预览 | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=Menu&demo=default | 示例预览：默认（分享/添加到小组件/规则） | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=Sheet&demo=auto | 组件预览 | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=Sheet&demo=auto | 示例预览：自适应高度（默认，优惠面板） | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=Sheet&demo=max85 | 示例预览：固定 85%（内容可滚动，优惠券列表） | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=Toast&demo=basic | 组件预览 | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=Toast&demo=basic | 示例预览：基础文字提示 | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=ImageViewer&demo=single | 组件预览 | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=ImageViewer&demo=single | 示例预览：单图（打开态） | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+  /preview.html?kind=component&name=ImageViewer&demo=multi | 示例预览：多图（打开态，可切换） | iframe 高 892 -> 844 | 外层设备容器高 892 -> 844 | scrollTop 读回 0
+其余 365 个逐项相同

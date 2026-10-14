@@ -1,0 +1,5 @@
+$ pnpm --filter @ddmc-ds/tokens run build
+$ tsx scripts/build.ts
+设计变量构建完成：packages/tokens/dist/
+exit 0
+除 generatedAt 时间戳外 dist 与提交逐字节一致（已核对；时间戳那一行未提交，已还原）
