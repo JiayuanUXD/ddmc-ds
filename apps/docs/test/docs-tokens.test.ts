@@ -19,7 +19,10 @@ interface ManifestToken {
 const manifest = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/dist/tokens.json'), 'utf8')) as { tokens: ManifestToken[] }
 const tokensCss = readFileSync(join(REPO_ROOT, 'packages/tokens/dist/tokens.css'), 'utf8')
 const darkSource = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/src/app/docs.dark.json'), 'utf8')) as {
-  docs: { color: Record<string, { $description?: string }> }
+  docs: { color: Record<string, { $value?: string; $description?: string }> }
+}
+const lightSource = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/src/app/docs.json'), 'utf8')) as {
+  docs: { color: Record<string, { $value?: string; $description?: string }> }
 }
 
 // 方案 §4 的 12 个，加跟进计划 F1（设计负责人 2026-09-30 决定 D1、D2）新增的 4 个：导航文字灰、当前目录项底色、目录项悬停底色、窄屏抽屉底色；
@@ -27,17 +30,17 @@ const darkSource = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/src/
 // 再加 F2 修复轮 1 新增的 1 个：深浅色切换选中项的底色（深色下原来与容器同色，看不出选中的是哪一项）；
 // 再加跟进计划 F5（D6、R2）新增的代码高亮 8 个：CSS 变量主题的每个记号类别一个（CODE_KINDS）；
 // 再加组件暗黑模式 D5 新增的 1 个：预览画布（设备框里组件与页面预览的画布，跟着主题变；原来借用始终浅色的 stage）；
-// 再加设计负责人 2026-10-14 决定新增的 1 个：浮层预览画布（Dialog、Sheet、Toast、Menu 的预览舞台与缩略区用页面底色）
+// 设计负责人 2026-10-14 曾新增浮层预览画布 preview-stage-overlay，同日决定所有组件的画布都用页面底色后删除（舞台 preview-stage 本身改成页面底）
 const CODE_KINDS = ['keyword', 'string', 'string-expression', 'constant', 'function', 'parameter', 'punctuation', 'comment']
 const COLOR_NAMES = [
   'bg', 'surface', 'surface-muted', 'nav-selected', 'nav-hover', 'drawer', 'border', 'fg', 'fg-muted', 'fg-subtle', 'fg-nav', 'accent', 'accent-subtle', 'on-accent', 'overlay', 'stage',
-  'preview-stage', 'segmented-selected', 'preview-canvas', 'preview-stage-overlay',
+  'preview-stage', 'segmented-selected', 'preview-canvas',
   ...CODE_KINDS.map((kind) => `code-${kind}`),
 ]
 const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
 
 describe('文档站设计变量', () => {
-  it('docs.color.* 恰好是方案 §4 列出的 12 个，加跟进计划 F1 新增的 4 个、修复轮 1 新增的 1 个、F2 修复轮 1 新增的 1 个、F5 新增的代码高亮 8 个、暗黑模式 D5 新增的 1 个、浮层预览画布 1 个', () => {
+  it('docs.color.* 恰好是方案 §4 列出的 12 个，加跟进计划 F1 新增的 4 个、修复轮 1 新增的 1 个、F2 修复轮 1 新增的 1 个、F5 新增的代码高亮 8 个、暗黑模式 D5 新增的 1 个', () => {
     const names = manifest.tokens.filter((t) => t.path.startsWith('docs.color.')).map((t) => t.path.slice('docs.color.'.length))
     expect(names.sort()).toEqual([...COLOR_NAMES].sort())
   })
@@ -146,10 +149,16 @@ describe('浅色底色层次与导航灰度（跟进计划 F1）', () => {
     expect(light('docs.color.drawer'), '浅色抽屉与页面底同色').toBe(light('docs.color.bg'))
   })
 
-  it('预览舞台：浅色是白色，深色是深色（#1A1A1A，与 surface 同值）；组件自己的浅色画布 stage 在两个主题下都是白色', () => {
-    expect(light('docs.color.preview-stage')).toBe('#FFFFFF')
-    expect(dark('docs.color.preview-stage')).toBe('#1A1A1A')
-    expect(dark('docs.color.preview-stage'), '深色舞台与页面底分得开').not.toBe(dark('docs.color.bg'))
+  // 设计负责人 2026-10-14 决定所有组件的画布用页面底色（先是浮层，同日推广到全部组件与「全部组件」页的卡片），像组件放在真实页面上。
+  // 需求变更：原来这里断言舞台浅色白色、深色 #1A1A1A，正是这次要求改掉的东西，所以改成断言引用组件的页面底；不是放宽
+  it('预览舞台：浅深都引用组件的页面底 color.bg.page（#F5F5F5 / #0C0C0C）；设计变量页演示块的浅色底 stage 在两个主题下都是白色', () => {
+    const page = byPath.get('color.bg.page')!
+    expect(light('docs.color.preview-stage')).toBe(page.value)
+    expect(dark('docs.color.preview-stage')).toBe(page.modes!.dark)
+    expect([light('docs.color.preview-stage'), dark('docs.color.preview-stage')]).toEqual(['#F5F5F5', '#0C0C0C'])
+    expect(lightSource.docs.color['preview-stage'], '浅色文件引用 color.bg.page').toMatchObject({ $value: '{color.bg.page}' })
+    expect(darkSource.docs.color['preview-stage'], '深色文件同样引用 color.bg.page').toMatchObject({ $value: '{color.bg.page}' })
+    expect(dark('docs.color.preview-stage'), '深色舞台与文档站页面底分得开').not.toBe(dark('docs.color.bg'))
     expect(light('docs.color.stage')).toBe('#FFFFFF')
     expect(dark('docs.color.stage'), '设计变量页阴影、圆角演示块的浅色底不跟着变深（设备框的画布另用 preview-canvas，暗黑模式 D5）').toBe('#FFFFFF')
   })
@@ -159,29 +168,20 @@ describe('浅色底色层次与导航灰度（跟进计划 F1）', () => {
   // 让设备框的范围看得出来。设计负责人 2026-10-13 看过深色组件预览后要求去掉深色画布的黑色底（舞台上显出一块 #0C0C0C 的圆角底），取代 D5 评审的这条裁定：
   // 深色画布引用舞台 docs.color.preview-stage（#1A1A1A），与浅色一样画布与舞台同色、看不出设备框的边界。
   // 需求变更：原来这里有一条断言「深色画布不等于舞台」（为了看得出设备框），正是被这次要求取消的东西，所以删掉，改为断言两者相等；不是放宽。
-  it('预览画布 preview-canvas：浅色白色（与原来设备框借用的 stage 同值）；深色与舞台 preview-stage 同色（#1A1A1A），画布与舞台看不出边界（设计负责人 2026-10-13）', () => {
-    expect(light('docs.color.preview-canvas')).toBe(light('docs.color.stage'))
-    expect(light('docs.color.preview-canvas')).toBe('#FFFFFF')
+  it('预览画布 preview-canvas：浅深都引用舞台 docs.color.preview-stage，画布与舞台同色、看不出设备框的边界（设计负责人 2026-10-13；2026-10-14 起舞台是页面底）', () => {
     expect(light('docs.color.preview-canvas'), '浅色下画布与舞台同色').toBe(light('docs.color.preview-stage'))
-    expect(dark('docs.color.preview-canvas')).toBe('#1A1A1A')
     expect(dark('docs.color.preview-canvas'), '深色下画布与舞台同色（设计负责人 2026-10-13：去掉深色画布的黑色底）').toBe(dark('docs.color.preview-stage'))
-    expect(darkSource.docs.color['preview-canvas'], '深色文件里引用舞台 docs.color.preview-stage，不写死、不引用组件的页面底').toMatchObject({ $value: '{docs.color.preview-stage}' })
-    expect(dark('docs.color.preview-canvas'), '不再取组件页面底的夜间值 #0C0C0C').not.toBe(byPath.get('color.bg.page')?.modes?.dark)
-    expect(dark('docs.color.preview-stage'), '舞台不变（要与下面的代码面板连成一块）').toBe('#1A1A1A')
+    expect([light('docs.color.preview-canvas'), dark('docs.color.preview-canvas')]).toEqual(['#F5F5F5', '#0C0C0C'])
+    expect(lightSource.docs.color['preview-canvas'], '浅色文件里引用舞台，不写死').toMatchObject({ $value: '{docs.color.preview-stage}' })
+    expect(darkSource.docs.color['preview-canvas'], '深色文件里引用舞台，不写死').toMatchObject({ $value: '{docs.color.preview-stage}' })
   })
 
-  // 设计负责人 2026-10-14 决定「画布改用页面底色」：就地展示的浮层（Dialog、Sheet、Toast、Menu）的预览舞台、设备框与「全部组件」页缩略区用组件的页面底色，
-  // 像浮层浮在页面上。浅深两个文件都引用 color.bg.page（不写死），取值就是页面底的浅色、夜间值（#F5F5F5、#0C0C0C）；有意跟着组件暗色（见 tokens 包 dark-mode.test.ts 的例外）
-  it('浮层预览画布 preview-stage-overlay：浅深都引用组件的页面底 color.bg.page，取值 #F5F5F5 / #0C0C0C；说明写明设计负责人 2026-10-14 的决定', () => {
-    const page = byPath.get('color.bg.page')!
-    expect(light('docs.color.preview-stage-overlay')).toBe(page.value)
-    expect(dark('docs.color.preview-stage-overlay')).toBe(page.modes!.dark)
-    expect([light('docs.color.preview-stage-overlay'), dark('docs.color.preview-stage-overlay')]).toEqual(['#F5F5F5', '#0C0C0C'])
-    const lightSource = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/src/app/docs.json'), 'utf8')) as { docs: { color: Record<string, { $value?: string }> } }
-    expect(lightSource.docs.color['preview-stage-overlay'], '浅色文件引用 color.bg.page').toMatchObject({ $value: '{color.bg.page}' })
-    expect(darkSource.docs.color['preview-stage-overlay'], '深色文件同样引用 color.bg.page').toMatchObject({ $value: '{color.bg.page}' })
-    for (const description of [byPath.get('docs.color.preview-stage-overlay')?.description ?? '', darkSource.docs.color['preview-stage-overlay']?.$description ?? '']) {
-      expect(description).toContain('设计负责人 2026-10-14 决定浮层画布用页面底色')
+  it('浮层专用的 preview-stage-overlay 已删除（所有组件的画布都用页面底色后不再需要）；舞台的说明写明设计负责人 2026-10-14 的决定', () => {
+    expect(byPath.has('docs.color.preview-stage-overlay')).toBe(false)
+    expect(lightSource.docs.color['preview-stage-overlay']).toBeUndefined()
+    expect(darkSource.docs.color['preview-stage-overlay']).toBeUndefined()
+    for (const description of [byPath.get('docs.color.preview-stage')?.description ?? '', darkSource.docs.color['preview-stage']?.$description ?? '']) {
+      expect(description).toContain('设计负责人 2026-10-14 决定所有组件的画布')
     }
   })
 
@@ -192,7 +192,6 @@ describe('浅色底色层次与导航灰度（跟进计划 F1）', () => {
     for (const path of ['docs.color.preview-canvas', 'docs.color.preview-stage']) {
       const description = byPath.get(path)?.description ?? ''
       expect(description, `${path} 的说明要写设计负责人 2026-10-13 的要求`).toContain('2026-10-13')
-      expect(description, `${path} 的说明不再写深色画布取页面底 #0C0C0C`).not.toContain('#0C0C0C')
       expect(description, `${path} 的说明不再写「待设计负责人认可」`).not.toContain('待设计负责人认可')
     }
   })
@@ -250,8 +249,8 @@ describe('浅色底色层次与导航灰度（跟进计划 F1）', () => {
     expect(description('nav-hover')).toContain('代为决定')
     // 深色导航文字对齐 HeroUI 是执行方代为决定（D2 只写了未选中导航文字用 #737373，没有写深色）
     expect(description('fg-nav')).toContain('代为决定')
-    // 舞台取 surface 还是页面底，由执行方代为决定
-    expect(description('preview-stage')).toContain('代为决定')
+    // 舞台原来「取 surface 还是页面底由执行方代为决定」；设计负责人 2026-10-14 决定改成组件的页面底，不再是代为决定
+    expect(description('preview-stage')).toContain('设计负责人 2026-10-14')
     // 抽屉改成页面底是设计负责人的决定，说明写明改之前与之后的对比度
     expect(description('drawer')).toContain('设计负责人')
     expect(description('drawer')).toContain('3.67:1')

@@ -10,7 +10,6 @@ import { COMPONENT_GROUPS } from '../../data/contracts.js'
 import type { NavIndexEntry } from '../../data/contracts.js'
 import { statusLabel } from '../../data/status.js'
 import { thumbnailOf } from '../../data/thumbnails.js'
-import { overlayStageProps } from '../../preview/in-place-overlays.js'
 import { DocsHeading } from '../../layout/DocsHeading.js'
 import type { ResolvedTheme } from '../../theme/theme.js'
 import { useDocsTheme } from '../../theme/useDocsTheme.js'
@@ -51,8 +50,7 @@ function OverviewThumbnail({ name, theme }: { name: string; theme: ResolvedTheme
 function OverviewCard({ contract, theme }: { contract: NavIndexEntry; theme: ResolvedTheme }) {
   return (
     <Link to={`/components/${contract.name}`} className="docs-overview-card">
-      {/* 浮层（就地展示）的缩略区用页面底色：data-overlay-stage，见 preview/in-place-overlays.ts 的 overlayStageProps */}
-      <div className="docs-overview-thumb docs-border" {...overlayStageProps(contract.name)}>
+      <div className="docs-overview-thumb docs-border">
         <OverviewThumbnail name={contract.name} theme={theme} />
       </div>
       <div className="docs-overview-card-title">
