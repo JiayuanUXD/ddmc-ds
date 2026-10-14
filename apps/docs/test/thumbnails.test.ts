@@ -104,13 +104,41 @@ describe('缩略图与契约、示例一一对应且不过期', () => {
       expect(current[contract.name]!.demo, `${contract.name} 的缩略图示例`).toBe(first!.name)
       expect(current[contract.name]!.demoHash, `${contract.name} 的示例源码哈希`).toBe(sha256(first!.code))
       expect(current[contract.name]!.baselineHash, `${contract.name} 的截图基准图哈希`).toBe(sha256(readFileSync(join(REPO_ROOT, current[contract.name]!.baseline))))
-      const { demo, baseline, demoHash, baselineHash } = recorded[contract.name]!
-      expect({ demo, baseline, demoHash, baselineHash }, `${contract.name} 的缩略图过期了（第一个示例、示例源码或截图基准图变了），${REGENERATE}`).toEqual({
+      const { demo, baseline, demoHash, baselineHash, inPlaceHashes } = recorded[contract.name]! as ThumbnailSourcesFile['thumbnails'][string] & { inPlaceHashes?: Record<string, string> }
+      expect({ demo, baseline, demoHash, baselineHash, inPlaceHashes }, `${contract.name} 的缩略图过期了（第一个示例、示例源码、截图基准图或就地展示的代码变了），${REGENERATE}`).toEqual({
         demo: current[contract.name]!.demo,
         baseline: current[contract.name]!.baseline,
         demoHash: current[contract.name]!.demoHash,
         baselineHash: current[contract.name]!.baselineHash,
+        inPlaceHashes: (current[contract.name] as { inPlaceHashes?: Record<string, string> }).inPlaceHashes,
       })
+    }
+  })
+
+  // 评审 Minor 4（2026-10-14）：就地展示的四个浮层（Dialog、Sheet、Toast、Menu）在取景页里套「浮层就地展示」，缩略图画的是就地展示的样子，
+  // 而登记的截图基准图是真实的整屏浮层——就地展示的代码改了，截图基准图不变，单靠它发现不了缩略图过期。这四条另外登记就地展示相关文件的 sha256：
+  // 清单本身、读上下文的模块、Provider 模块、就地展示的样式表、设备容器（按内容定高的分支），以及组件自己的源文件（就地展示的分支所在）。
+  // 文件清单在这里独立写一遍，不只信生成脚本
+  it('就地展示的四个浮层另外登记就地展示相关文件的哈希（改了没重新生成就失败）；其余契约没有这一项', async () => {
+    const { all } = await loadNodeContracts()
+    const recorded = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE)).thumbnails as Record<string, { inPlaceHashes?: Record<string, string> }>
+    const IN_PLACE = ['Dialog', 'Sheet', 'Toast', 'Menu']
+    const COMMON = [
+      'apps/docs/src/preview/in-place-overlays.ts',
+      'packages/ui/src/device/overlay-in-place-context.ts',
+      'packages/ui/src/device/overlay-in-place.tsx',
+      'packages/ui/src/device/overlay-in-place.css',
+      'packages/ui/src/device/DeviceProvider.tsx',
+    ]
+    for (const contract of all) {
+      const entry = recorded[contract.name]!
+      if (!IN_PLACE.includes(contract.name)) {
+        expect(entry.inPlaceHashes, `${contract.name} 不是就地展示的浮层，不登记`).toBeUndefined()
+        continue
+      }
+      const files = [...COMMON, `${contract.source}/${contract.name}.tsx`].sort()
+      expect(Object.keys(entry.inPlaceHashes ?? {}).sort(), `${contract.name} 登记的就地展示文件，${REGENERATE}`).toEqual(files)
+      for (const file of files) expect(entry.inPlaceHashes![file], `${contract.name}：${file} 的哈希，${REGENERATE}`).toBe(sha256(readFileSync(join(REPO_ROOT, file))))
     }
   })
 
@@ -220,16 +248,42 @@ describe.each(THUMBNAIL_THEMES)('缩略图产物（%s）：透明背景、裁到
   })
 
   // 原来在 shell-data.test.ts（按截图基准图量包围盒），截图基准图换成透明背景的缩略图后搬到这里，判断相同：
-  // 内容占满设备框的（整屏遮罩的浮层、ImageViewer、三个骨架）是整屏，别的不是；小组件只占设备宽度的一小段
-  it('整屏的恰好是整屏遮罩的浮层、ImageViewer 与三个骨架，CSS 尺寸就是设备框；小组件只占设备宽度的一小段', () => {
+  // 内容占满设备框的（ImageViewer、三个骨架）是整屏，别的不是；小组件只占设备宽度的一小段。
+  // 带整屏遮罩的浮层（Dialog、Sheet）原来也是整屏；设计负责人 2026-10-14 起取景页给浮层套上「浮层就地展示」，只剩组件本身（见下一条）
+  it('整屏的恰好是 ImageViewer 与三个骨架，CSS 尺寸就是设备框；小组件只占设备宽度的一小段', () => {
     const manifest = readJson<Record<string, ThumbnailEntry>>(join(dirOf(theme), THUMBNAIL_MANIFEST_FILE))
     const { settings } = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
     const fills = Object.entries(manifest).filter(([, entry]) => entry.fillsScreen).map(([name]) => name).sort()
-    expect(fills).toEqual(['Dialog', 'ImageViewer', 'PrimaryTemplate', 'SecondaryTemplate', 'Sheet', 'SheetTemplate'])
+    expect(fills).toEqual(['ImageViewer', 'PrimaryTemplate', 'SecondaryTemplate', 'SheetTemplate'])
     for (const name of fills) expect({ width: manifest[name]!.width, height: manifest[name]!.height }, `${name} 是整个设备框`).toEqual(settings.screen)
-    for (const name of ['Toast', 'Menu', 'Button', 'HomeHeader', 'RichTextDetail']) expect(manifest[name]!.fillsScreen, `${name} 不是整屏`).toBe(false)
+    for (const name of ['Dialog', 'Sheet', 'Toast', 'Menu', 'Button', 'HomeHeader', 'RichTextDetail']) expect(manifest[name]!.fillsScreen, `${name} 不是整屏`).toBe(false)
     expect(manifest.Button!.width, 'Button 只占设备宽度的一小段').toBeLessThan(settings.screen.width / 2)
     expect(manifest.Menu!.width, 'Menu 只剩菜单本身').toBeLessThan(settings.screen.width / 2)
+  })
+
+  // 设计负责人 2026-10-14「弹窗组件画布内的设备和透明遮罩去掉，仅保留弹窗本身即可」，同日「其他浮层组件也一起改」：「全部组件」页浮层的缩略图只剩组件自己画的东西
+  // （取景页套上「浮层就地展示」）——Dialog 是弹窗卡片（宽 dialog.width），Sheet 是半屏面板（宽仍是设备宽，矮于一屏），Toast 是气泡、Menu 是三角箭头 + 菜单卡片（都只占设备宽度的一小段）
+  it('浮层只剩组件本身：Dialog 宽 dialog.width、高按设计变量算，Sheet 宽 = 设备宽且矮于一屏、Toast 与 Menu 窄于半个设备宽；像素尺寸 = CSS 尺寸 × 密度', async () => {
+    const manifest = readJson<Record<string, ThumbnailEntry>>(join(dirOf(theme), THUMBNAIL_MANIFEST_FILE))
+    const sources = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
+    const { settings } = sources
+    const px = (path: string) => parseFloat(String(tokenValue(path)))
+    expect(manifest.Dialog!.width, 'Dialog 只剩弹窗卡片，宽 dialog.width').toBe(px('dialog.width'))
+    expect(manifest.Dialog!.height, 'Dialog 只剩弹窗卡片，矮于半屏').toBeLessThan(settings.screen.height / 2)
+    // 卡片高按设计变量算（缩略图取第一个示例 feedback：只有一行正文、一个全宽按钮）：文字区上下留白 space.32 × 2（设计负责人 2026-10-14「弹窗标题看上去没有垂直居中」，
+    // Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915 文字区与按钮行之间 32）+ 正文一行（dialog.description-strong 的行高）+ 按钮行（上下内边距 space.12 × 2 +
+    // dialog.button-text 的行高 + 上边线 size.0-5）；不是整数时裁切按 CSS 像素向外取整
+    const lineHeight = (path: string) => parseFloat((tokenValue(path) as { lineHeight: string }).lineHeight)
+    expect(sources.thumbnails.Dialog!.demo, '缩略图取第一个示例 feedback（下面的卡片高按它的结构算）').toBe('feedback')
+    const cardHeight = Math.ceil(px('space.32') * 2 + lineHeight('dialog.description-strong') + px('space.12') * 2 + lineHeight('dialog.button-text') + px('size.0-5'))
+    expect(manifest.Dialog!.height, 'Dialog 的卡片高（文字区上下各留 space.32）').toBe(cardHeight)
+    expect(manifest.Sheet!.width, 'Sheet 只剩半屏面板，宽仍是设备宽').toBe(settings.screen.width)
+    expect(manifest.Sheet!.height, 'Sheet 只剩半屏面板，矮于一屏').toBeLessThan(settings.screen.height)
+    for (const name of ['Toast', 'Menu']) expect(manifest[name]!.width, `${name} 只剩组件本身`).toBeLessThan(settings.screen.width / 2)
+    for (const name of ['Dialog', 'Sheet', 'Toast', 'Menu']) {
+      const meta = await sharp(join(dirOf(theme), `${name}.webp`)).metadata()
+      expect({ width: meta.width, height: meta.height }, `${name} 的像素尺寸 = CSS 尺寸 × 密度`).toEqual({ width: manifest[name]!.width * settings.density, height: manifest[name]!.height * settings.density })
+    }
   })
 })
 

@@ -8,6 +8,7 @@ import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
 import { allContracts } from '../../src/data/contracts.js'
+import { IN_PLACE_OVERLAYS } from '../../src/preview/in-place-overlays.js'
 import { THEME_STORAGE_KEY } from '../../src/theme/theme.js'
 import { resetThemeStoreForTests } from '../../src/theme/theme-store.js'
 import { LAZY_WAIT } from './lazy-wait.js'
@@ -156,11 +157,13 @@ describe('组件总览', () => {
 // 2026-10-09 第一次调整：缩略图本身原来的 1px 边框去掉，组件按内容裁出来、垫在一块无描边、带 --radius-8 圆角的浅色画布上（深色下是舞台上的一块白板）。
 // 同日第二次调整去掉组件外围的白色背景：缩略图是透明背景，组件直接落在缩略框（舞台色）上，缩略图与缩略框之间没有任何带底色的层，缩略图本身也没有底色、描边；
 // 组件自己的底色（按钮的绿、卡片的白）在图里，不受影响。
+// 设计负责人 2026-10-14 决定浮层画布用页面底色：就地展示的四个浮层（Dialog、Sheet、Toast、Menu，清单 in-place-overlays.ts）的缩略框改用组件的页面底色
+// color.bg.page（浅色 #F5F5F5、深色 #0C0C0C，docs.color.preview-stage-overlay），其余卡片仍是预览舞台色（overlay-stage.test.tsx 另有逐张核对）。
 describe.each([
-  ['light', 'rgb(255, 255, 255)'],
-  ['dark', 'rgb(26, 26, 26)'],
-] as const)('组件总览：%s 主题下的缩略图框', (theme, stageColor) => {
-  it('缩略图框是预览舞台色；组件外围没有白色画布：每张卡片的缩略图到缩略框之间没有带底色的层，缩略图本身没有底色、描边', async () => {
+  ['light', 'rgb(255, 255, 255)', 'rgb(245, 245, 245)'],
+  ['dark', 'rgb(26, 26, 26)', 'rgb(12, 12, 12)'],
+] as const)('组件总览：%s 主题下的缩略图框', (theme, stageColor, overlayColor) => {
+  it('缩略图框是预览舞台色（四个浮层是页面底色）；组件外围没有白色画布：每张卡片的缩略图到缩略框之间没有带底色的层，缩略图本身没有底色、描边', async () => {
     const screen = await renderOverview()
     await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
     await screen.getByRole('radio', { name: theme === 'dark' ? '深色' : '浅色' }).click()
@@ -170,7 +173,8 @@ describe.each([
       const name = card.getAttribute('href')
       const box = card.querySelector<HTMLElement>('.docs-overview-thumb')!
       const img = box.querySelector('img')!
-      expect(getComputedStyle(box).backgroundColor, `${name} 的缩略图框`).toBe(stageColor)
+      const overlay = name !== null && Object.hasOwn(IN_PLACE_OVERLAYS, name.slice('/components/'.length))
+      expect(getComputedStyle(box).backgroundColor, `${name} 的缩略图框`).toBe(overlay ? overlayColor : stageColor)
       for (let element: HTMLElement = img; element !== box; element = element.parentElement!) {
         const s = getComputedStyle(element)
         const what = element === img ? `${name} 的缩略图` : `${name} 缩略图外面的 .${element.className.split(' ')[0]}`
@@ -298,14 +302,16 @@ describe('组件总览：缩略图里组件居中', () => {
   // 实测的几类（设计负责人 2026-10-09 要求先实测基础组件、楼层、骨架、浮层；括号里是原来用截图基准图时的情形，现在缩略图只裁出组件本身）：
   // - Button：小组件（截图是设备宽度的一条，按钮在最左边）；
   // - SoulRecipe（灵魂食谱）：楼层（内容整体偏左上，右边留白比左边多）；
-  // - Menu：不带遮罩的浮层（菜单在整屏截图的右上角）；
-  // - Sheet：带整屏遮罩的浮层，遮罩本身就是内容，整屏都要完整显示；
+  // - Menu：浮层（原来菜单在整屏截图的右上角；设计负责人 2026-10-14 起取景页就地展示，只剩箭头 + 菜单卡片）；
+  // - Sheet：浮层（原来带整屏遮罩、整屏显示；2026-10-14 起只剩半屏面板，宽仍是设备宽）；
+  // - ImageViewer：整屏组件（黑底是它自己的界面），整屏都要完整显示；
   // - PrimaryTemplate：骨架，整屏。
   it.each([
     ['Button', '小组件'],
     ['SoulRecipe', '楼层'],
-    ['Menu', '浮层（无遮罩）'],
-    ['Sheet', '浮层（整屏遮罩）'],
+    ['Menu', '浮层（只剩菜单）'],
+    ['Sheet', '浮层（只剩半屏面板）'],
+    ['ImageViewer', '整屏组件'],
     ['PrimaryTemplate', '骨架'],
   ] as const)('%s（%s）：组件内容在缩略区里水平、垂直居中（±2px），没有被裁掉', async (name, _kind) => {
     const screen = await renderOverview()
@@ -333,7 +339,7 @@ describe('组件总览：缩略图里组件居中', () => {
     // 整屏类的真实尺寸是整个设备框（layout.screen）
     const screenHeight = parseFloat(root.getPropertyValue('--layout-screen-height'))
     expect(screenHeight, '设备框高度（layout.screen.height）').toBeGreaterThan(0)
-    for (const name of ['Sheet', 'PrimaryTemplate']) {
+    for (const name of ['ImageViewer', 'PrimaryTemplate']) {
       const card = overviewCard(name)
       await waitForThumbnail(card)
       await checkCard(card)
@@ -355,17 +361,17 @@ describe('组件总览：缩略图里组件居中', () => {
 
 // ── 留白只在需要时加（评审 Minor 5，2026-10-09；同日第二次调整去掉浅色画布后改为量组件本身）─────────────────
 // 原来组件垫在一块浅色画布上：画布四周留 16 的留白（内容已占满设备框的不留），画布与缩略区内沿之间再留 8 的空隙。第二次调整去掉了画布，两段距离照旧留着，
-// 组件的大小与去掉画布前一样：内容已占满设备框的（整屏遮罩的浮层、ImageViewer、骨架：本身就是一块屏幕）与缩略区内沿只留空隙 --thumb-gap；
+// 组件的大小与去掉画布前一样：内容已占满设备框的（ImageViewer、骨架：本身就是一块屏幕；浮层 2026-10-14 起只剩组件本身，不再是整屏）与缩略区内沿只留空隙 --thumb-gap；
 // 别的（裁出来的小组件、浮层、楼层）四周再多留 --thumb-padding。不管哪一类，组件都不顶到缩略区的内沿。
 describe('组件总览：整屏类不加留白，组件不顶到缩略区内沿', () => {
   beforeEach(async () => {
     await page.viewport(1440, 900)
   })
 
-  /** 内容占满设备框的：整屏遮罩的浮层、ImageViewer、三个骨架 */
-  const FILLS_SCREEN = ['Sheet', 'Dialog', 'ImageViewer', 'PrimaryTemplate', 'SecondaryTemplate', 'SheetTemplate']
-  /** 照旧有留白的：小组件、通栏组件、不带遮罩的浮层、楼层 */
-  const PADDED = ['Button', 'NavBar', 'Menu', 'Toast', 'SoulRecipe', 'HomeHeader']
+  /** 内容占满设备框的：ImageViewer（整屏组件）、三个骨架 */
+  const FILLS_SCREEN = ['ImageViewer', 'PrimaryTemplate', 'SecondaryTemplate', 'SheetTemplate']
+  /** 照旧有留白的：小组件、通栏组件、浮层、楼层——浮层的缩略图只剩组件本身（设计负责人 2026-10-14，取景页套上「浮层就地展示」），Dialog、Sheet 原来是整屏，现在也在这一类 */
+  const PADDED = ['Button', 'NavBar', 'Menu', 'Toast', 'Dialog', 'Sheet', 'SoulRecipe', 'HomeHeader']
 
   /** 缩略区声明的两段距离：组件与内沿之间的空隙、非整屏组件四周再多留的留白 */
   const insetsOf = (thumb: HTMLElement) => {

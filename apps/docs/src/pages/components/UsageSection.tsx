@@ -6,6 +6,7 @@ import type { BlockUsage } from 'virtual:ddmc-block-usage'
 import type { NavIndexEntry } from '../../data/contracts.js'
 import { CodeBlock } from './CodeBlock.js'
 import { importLine } from './component-markdown.js'
+import { overlayStageProps } from '../../preview/in-place-overlays.js'
 import { ExamplePreview } from './ExampleCard.js'
 
 function BlockUsageSnippet({ name, isTemplate, usage }: { name: string; isTemplate: boolean; usage: BlockUsage | undefined }) {
@@ -48,7 +49,8 @@ export function UsageSection({
     <div className="docs-usage">
       {line ? <CodeBlock code={line} language="tsx" collapsible={false} /> : <BlockUsageSnippet name={nav.name} isTemplate={isTemplate} usage={usage} />}
       {firstDemo && (
-        <div className="docs-example-preview docs-example-preview-standalone">
+        // 浮层（就地展示）的舞台用页面底色：data-overlay-stage，见 preview/in-place-overlays.ts 的 overlayStageProps
+        <div className="docs-example-preview docs-example-preview-standalone" {...overlayStageProps(nav.name)}>
           <ExamplePreview contractName={nav.name} demoName={firstDemo.name} isTemplate={isTemplate} title="组件预览" />
         </div>
       )}

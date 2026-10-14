@@ -11,6 +11,7 @@ import { useOverlayFocus } from '../behavior/overlay-focus.js'
 import { useRovingFocus } from '../behavior/roving-focus.js'
 import { componentMarkers } from '../contract/index.js'
 import { useDeviceContainer } from '../device/index.js'
+import { useOverlayInPlace } from '../device/overlay-in-place-context.js'
 import { Icon } from '../icon/Icon.js'
 import type { IconName } from '../icon/names.js'
 import { MENU_ARROW_RIGHT_PX } from '../token-values.js'
@@ -128,8 +129,15 @@ function MenuItemRow({
  * 三角箭头（task-10-rulings.md 裁决 5：不用 CSS 边框技巧的写死数值）：用 `clip-path` 画一个真正的
  * 三角形，宽高分别是组件值 `menu.arrow-width`(14px)/`menu.arrow-height`(6px)，与边框技巧
  * （7px+7px 透明边框拼出 14px 底边、6px 高的三角）视觉等效，见 rules.md「三角技法」。
+ *
+ * 文档画布的「浮层就地展示」（`device/overlay-in-place.tsx`，设计负责人 2026-10-14）：在那个上下文里三角箭头与菜单卡片就地渲染（不 portal），
+ * 不贴着标题栏右上角绝对定位，而是按自己的大小放在画布中间（主会话裁定）；焦点、Escape、点外部关闭都不做。箭头与卡片的 DOM 与真实菜单逐字相同。
+ * 不在上下文里时 `floating` 就是 `visible`，行为不变。
  */
 export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelect, onClose, ariaLabel = '更多操作', className }: MenuProps) {
+  const inPlace = useOverlayInPlace()
+  // 作为真浮层打开：可见且不在「浮层就地展示」里。焦点、Escape、点外部关闭都只在这时生效
+  const floating = visible && !inPlace
   const container = useDeviceContainer()
   const wrapperRef = useRef<HTMLDivElement>(null)
   const bodyRef = useRef<HTMLDivElement>(null)
@@ -152,21 +160,21 @@ export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelec
   // 期间 `createPortal` 的目标会变、菜单主体节点也会跟着换掉；不带 container 的话只在第一次提交后
   // 聚焦一次，聚焦到的是即将被丢弃的旧节点。
   useOverlayFocus({
-    visible,
+    visible: floating,
     containerRef: bodyRef,
     getInitialFocus: () => (interactive ? getItem(0) : null) ?? bodyRef.current,
     deps: [interactive, container],
   })
 
   // Escape 关闭：只有当前最上层可见浮层才响应（浮层栈，见 escape-stack.ts）。
-  useEscape(visible, onClose)
+  useEscape(floating, onClose)
 
   // 点击菜单外部（含三角箭头以外、菜单主体以外的任意区域）关闭——Menu 没有全屏遮罩（关闭逻辑
   // 不交给调用方，本组件自己监听），只能靠 document 级指针事件
   // 判断点击目标是否落在菜单容器内。用 pointerdown 而不是 mousedown（Track C）：触屏/笔/鼠标统一
   // 走同一个事件，比只覆盖鼠标的 mousedown 更完整。
   useEffect(() => {
-    if (!visible) return
+    if (!floating) return
 
     function handlePointerDown(e: PointerEvent): void {
       if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) onClose()
@@ -174,7 +182,7 @@ export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelec
 
     document.addEventListener('pointerdown', handlePointerDown)
     return () => document.removeEventListener('pointerdown', handlePointerDown)
-  }, [visible, onClose])
+  }, [floating, onClose])
 
   if (!visible) return null
 
@@ -184,8 +192,9 @@ export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelec
     setActiveIndex(target)
   }
 
-  return createPortal(
-    <div ref={wrapperRef} className={['absolute right-0 z-dropdown flex flex-col items-end', className].filter(Boolean).join(' ')} style={{ top: MENU_TOP }}>
+  // 三角箭头 + 菜单主体：真实菜单与「浮层就地展示」用同一份
+  const panel = (
+    <>
       {/* 顶部三角箭头，右对齐指向触发按钮 */}
       <div className="flex w-full justify-end" style={{ paddingRight: arrowRight }}>
         <div aria-hidden style={{ width: vars.menu.arrowWidth, height: vars.menu.arrowHeight, backgroundColor: vars.menu.bg, clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }} />
@@ -214,6 +223,23 @@ export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelec
           />
         ))}
       </div>
+    </>
+  )
+
+  // 文档画布：箭头与卡片就地画、按自己的大小水平居中（外面一层居中的布局盒子），这一层去掉贴标题栏右上角的绝对定位
+  if (inPlace) {
+    return (
+      <div className="flex items-center justify-center">
+        <div ref={wrapperRef} className={['flex flex-col items-end', className].filter(Boolean).join(' ')}>
+          {panel}
+        </div>
+      </div>
+    )
+  }
+
+  return createPortal(
+    <div ref={wrapperRef} className={['absolute right-0 z-dropdown flex flex-col items-end', className].filter(Boolean).join(' ')} style={{ top: MENU_TOP }}>
+      {panel}
     </div>,
     container,
   )

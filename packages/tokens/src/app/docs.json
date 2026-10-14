@@ -459,6 +459,12 @@
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·预览画布", "provisional": true } },
         "$description": "设备框（组件示例、用法预览、页面预览的手机屏幕，以及页面总览缩略图里预览还没挂载时）的画布，跟着主题变（组件暗黑模式 D5，计划 D5「深色舞台 + 浅色设备画布的处理改为设备画布跟随主题」）。浅色取组件的卡片底 color.bg.card：白色，与原来借用的 docs.color.stage 同值，浅色外观不变（浅色下画布与舞台 docs.color.preview-stage 同为白色，看不出设备框边界，设计负责人 2026-10-09 认可过这个观感）。深色在 docs.dark.json 里引用舞台 docs.color.preview-stage（#1A1A1A）：设计负责人 2026-10-13 要求去掉深色画布的黑色底，画布与舞台同色，与浅色一样看不出设备框的边界；这取代了组件暗黑模式 D5 评审的裁定（画布改取组件的页面底，比舞台暗一档，在舞台上显出一块黑色圆角底）。组件示例直接落在舞台上；页面预览是整页，骨架自己画页面底，那是页面本身，不在此列"
       },
+      "preview-stage-overlay": {
+        "$type": "color",
+        "$value": "{color.bg.page}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·浮层预览画布", "provisional": true } },
+        "$description": "就地展示的浮层（Dialog、Sheet、Toast、Menu，清单 apps/docs/src/preview/in-place-overlays.ts）的预览画布：组件页「用法」与各示例的预览舞台（父文档里比预览 iframe 宽的那一块）、里面的设备框，以及「全部组件」页这几张卡片的缩略区。设计负责人 2026-10-14 决定浮层画布用页面底色：浮层去掉遮罩、只剩组件本身之后，白色的弹窗卡片、半屏面板落在白色的预览舞台（docs.color.preview-stage）上看不出边界，改成组件的页面底 color.bg.page（浅色 #F5F5F5），像浮层浮在页面上；组件本身不加阴影、不加描边，预览 iframe 里面仍是透明的。深色在 docs.dark.json 里同样引用 color.bg.page（#0C0C0C），有意跟着组件暗色。其余组件的舞台、设备框、缩略区仍是 docs.color.preview-stage / docs.color.preview-canvas"
+      },
       "segmented-selected": {
         "$type": "color",
         "$value": "{color.bg.card}",
