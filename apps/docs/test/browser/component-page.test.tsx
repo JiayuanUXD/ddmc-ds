@@ -27,6 +27,7 @@ import { PROPS_TEXT_STRING_LIMIT } from '../../src/pages/components/props-format
 import { renderRulesMarkdown } from '../../src/pages/components/rules-markdown.js'
 import { UsageSection } from '../../src/pages/components/UsageSection.js'
 import { THEME_STORAGE_KEY } from '../../src/theme/theme.js'
+import { holdCopyFeedback } from './copy-feedback.js'
 import { LAZY_WAIT } from './lazy-wait.js'
 import { lightPreviewFrames } from './preview-frames.js'
 
@@ -375,10 +376,13 @@ describe('桌面宽度下的版面', () => {
     vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await renderWithoutDemos('/components/Button')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制为 Markdown' }).click()
     await screen.getByRole('button', { name: '源码' }).click()
     await expect.element(screen.getByRole('button', { name: '已复制', exact: true })).toBeInTheDocument()
     await expect.element(screen.getByRole('button', { name: '已复制源码路径' })).toBeInTheDocument()
+    // 换回真实时钟再去别的组件：两个按钮的「已复制」不会再按时自己消失（排着的回退随假时钟一起作废），回到初始文字只能是换组件把状态清掉的
+    vi.useRealTimers()
 
     const target = findContract('Icon')!
     await screen
@@ -502,6 +506,7 @@ describe('桌面宽度下的版面', () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await renderWithoutDemos('/components/PrimaryTemplate')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制为 Markdown' }).click()
     await expect.element(screen.getByRole('button', { name: '已复制', exact: true })).toBeInTheDocument()
     const text = writeText.mock.calls[0]![0]
@@ -518,6 +523,7 @@ describe('桌面宽度下的版面', () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await renderWithoutDemos('/components/SheetTemplate')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制为 Markdown' }).click()
     await expect.element(screen.getByRole('button', { name: '已复制', exact: true })).toBeInTheDocument()
     const text = writeText.mock.calls[0]![0]
@@ -598,6 +604,7 @@ describe('代码块', () => {
   it('点右上角「复制代码」把代码写进剪贴板，按钮改为「已复制」', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await render(<CodeBlock code="<Button />" language="tsx" />)
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制代码' }).click()
     expect(writeText).toHaveBeenCalledOnce()
     expect(writeText.mock.calls[0]![0]).toBe('<Button />')
@@ -607,6 +614,7 @@ describe('代码块', () => {
   it('剪贴板写入失败时提示「复制失败」，不抛出未处理的异常', async () => {
     vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'))
     const screen = await render(<CodeBlock code="x" language="tsx" />)
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制代码' }).click()
     await expect.element(screen.getByRole('button', { name: '复制失败' })).toBeInTheDocument()
   })
@@ -795,16 +803,19 @@ describe('复制结果的播报', () => {
     const status = screen.getByRole('status')
     await expect.element(status).toBeEmptyDOMElement()
     await expect.element(status).toHaveAttribute('aria-live', 'polite')
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制代码' }).click()
     await expect.element(status).toHaveTextContent('已复制')
     await expect.element(screen.getByRole('button', { name: '已复制' })).toBeInTheDocument()
-    await expect.element(status, { timeout: COPY_FEEDBACK_MS + 3000 }).toBeEmptyDOMElement()
+    vi.advanceTimersByTime(COPY_FEEDBACK_MS)
+    await expect.element(status).toBeEmptyDOMElement()
     await expect.element(screen.getByRole('button', { name: '复制代码' })).toBeInTheDocument()
   })
 
   it('复制失败也播报「复制失败」', async () => {
     vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'))
     const screen = await render(<CodeBlock code="x" language="tsx" />)
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制代码' }).click()
     await expect.element(screen.getByRole('status')).toHaveTextContent('复制失败')
   })
@@ -816,6 +827,7 @@ describe('复制结果的播报', () => {
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     const messages = () => [...document.querySelectorAll('[data-docs-article] header [role="status"]')].map((el) => el.textContent)
     expect(messages()).toEqual(['', ''])
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制为 Markdown' }).click()
     await expect.poll(messages).toEqual(['已复制', ''])
     await screen.getByRole('button', { name: '源码' }).click()
