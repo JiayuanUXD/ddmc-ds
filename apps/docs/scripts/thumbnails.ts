@@ -20,6 +20,9 @@
 // 别的平台生成的缩略图与基准图不是同一套像素；生成环境（平台、处理器、系统版本、Playwright 与 Chromium 版本）记在 sources.json 里。
 //
 // 示例怎么渲染与截图基准图一致（packages/*/test/browser 的截图循环）：参考机型视口（layout.screen）、示例外面包一层 line-height: 0 的 div、对这个 div 截图。
+// 例外（设计负责人 2026-10-14「弹窗组件画布内的设备和透明遮罩去掉，仅保留弹窗本身即可」「其他浮层组件也一起改」）：Dialog、Sheet、Toast、Menu 的示例在取景页里
+// 套上「浮层就地展示」（清单 src/preview/in-place-overlays.ts，见 thumbnail-capture/main.tsx），缩略图只有组件自己画的东西，截图基准图仍是真实的整屏浮层。
+// 所以就地展示的代码改了，截图基准图不变、单靠它发现不了缩略图过期（评审 Minor 4）：这四条另外登记就地展示相关文件的哈希（inPlaceHashes，文件见 inPlaceSourceFiles）。
 // 所以截图基准图仍是每个契约第一个示例的出处登记，这里按三个包截图完整性测试的同一套路径规则找到它（只用来算哈希）：
 // packages/ui/test/screenshot-completeness.test.ts（antd 封装组件在 screenshot-registry.ts 登记的文件里，其余在 components.test.tsx）、
 // packages/biz 的 components.test.tsx、packages/blocks 的 blocks.test.tsx（骨架用 template-<注册表键> 前缀）。找不到直接报错（方案 §13）。
@@ -29,6 +32,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
 import { tsImport } from 'tsx/esm/api'
+import { inPlaceCanvasOf } from '../src/preview/in-place-overlays.js'
 import { loadNodeContracts } from './contracts-node.js'
 import { extractDemoSources } from './demo-source.js'
 
@@ -64,7 +68,7 @@ export function assertThumbnailPlatform(platform: string): void {
 export interface ThumbnailEntry {
   width: number
   height: number
-  /** 内容占满整个设备框（整屏遮罩的浮层、ImageViewer、骨架）：本身就是一块屏幕 */
+  /** 内容占满整个设备框（ImageViewer、骨架；Dialog、Sheet 等浮层在取景页里就地展示，不是整屏）：本身就是一块屏幕 */
   fillsScreen: boolean
 }
 
@@ -78,7 +82,8 @@ export interface ThumbnailSettings {
   screen: { width: number; height: number }
 }
 
-/** 一张缩略图的出处：第一个示例与它的截图基准图（都相对仓库根），以及两者的 sha256；暗色缩略图对应同一个示例的暗色截图基准图 */
+/** 一张缩略图的出处：第一个示例与它的截图基准图（都相对仓库根），以及两者的 sha256；暗色缩略图对应同一个示例的暗色截图基准图。
+ * 就地展示的浮层另有 inPlaceHashes：就地展示相关文件（相对仓库根）→ sha256，见 inPlaceSourceFiles */
 export interface ThumbnailSource {
   demo: string
   demoFile: string
@@ -87,6 +92,22 @@ export interface ThumbnailSource {
   baselineHash: string
   darkBaseline: string
   darkBaselineHash: string
+  inPlaceHashes?: Record<string, string>
+}
+
+/** 就地展示相关、每个浮层共用的文件（相对仓库根）：清单本身、读上下文的模块、Provider 模块、就地展示的样式表、设备容器（按内容定高的分支） */
+export const IN_PLACE_COMMON_FILES = [
+  'apps/docs/src/preview/in-place-overlays.ts',
+  'packages/ui/src/device/overlay-in-place-context.ts',
+  'packages/ui/src/device/overlay-in-place.tsx',
+  'packages/ui/src/device/overlay-in-place.css',
+  'packages/ui/src/device/DeviceProvider.tsx',
+] as const
+
+/** 就地展示的契约的缩略图还取决于哪些文件：共用的那几个，加组件自己的源文件（就地展示的分支所在，<source>/<契约名>.tsx）；不是就地展示的契约返回 undefined */
+export function inPlaceSourceFiles(contract: { name: string; source: string }): string[] | undefined {
+  if (!inPlaceCanvasOf(contract.name)) return undefined
+  return [...IN_PLACE_COMMON_FILES, `${contract.source}/${contract.name}.tsx`]
 }
 
 /** 生成环境（缩略图评审 Minor）：平台、处理器、系统版本、Playwright 与 Chromium 的版本 */
@@ -111,7 +132,7 @@ export interface ThumbnailImageRecord {
 export interface ThumbnailSourcesFile {
   settings: ThumbnailSettings
   environment: ThumbnailEnvironment
-  thumbnails: Record<string, ThumbnailImageRecord & { demo: string; demoHash: string; dark: ThumbnailImageRecord }>
+  thumbnails: Record<string, ThumbnailImageRecord & { demo: string; demoHash: string; dark: ThumbnailImageRecord; inPlaceHashes?: Record<string, string> }>
 }
 
 export const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex')
@@ -138,6 +159,8 @@ export async function resolveThumbnailSources(repoRoot: string): Promise<Record<
     if (!existsSync(join(repoRoot, baseline))) throw new Error(`${contract.name} 的截图基准图不存在：${baseline}`)
     const darkBaseline = baseline.slice(0, -SCREENSHOT_SUFFIX.length) + DARK_SCREENSHOT_SUFFIX
     if (!existsSync(join(repoRoot, darkBaseline))) throw new Error(`${contract.name} 的暗色截图基准图不存在：${darkBaseline}`)
+    const inPlaceFiles = inPlaceSourceFiles(contract)
+    for (const file of inPlaceFiles ?? []) if (!existsSync(join(repoRoot, file))) throw new Error(`${contract.name} 的就地展示文件不存在：${file}`)
     result[contract.name] = {
       demo: first.name,
       demoFile,
@@ -146,6 +169,7 @@ export async function resolveThumbnailSources(repoRoot: string): Promise<Record<
       baselineHash: sha256(readFileSync(join(repoRoot, baseline))),
       darkBaseline,
       darkBaselineHash: sha256(readFileSync(join(repoRoot, darkBaseline))),
+      ...(inPlaceFiles ? { inPlaceHashes: Object.fromEntries(inPlaceFiles.map((file) => [file, sha256(readFileSync(join(repoRoot, file)))])) } : {}),
     }
   }
   return result

@@ -8,7 +8,7 @@
 // 组件暗黑模式 D5：每个示例再按 data-theme="dark" 截一张，同样裁切、写进 dark/（dark/manifest.json）；生成记录里记每张图的哈希与生成环境。
 // 只在 macOS 上生成（见 thumbnails.ts 的 assertThumbnailPlatform）。
 //
-// 示例或组件外观改了（各包的截图基准图跟着更新）之后要重跑，否则 test/thumbnails.test.ts 报缩略图过期。
+// 示例或组件外观改了（各包的截图基准图跟着更新）之后要重跑，否则 test/thumbnails.test.ts 报缩略图过期；就地展示的浮层改了就地展示相关的文件也要重跑。
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { release } from 'node:os'
@@ -139,8 +139,12 @@ async function main(): Promise<void> {
       environment: { platform: process.platform, arch: process.arch, osRelease: release(), playwright: playwrightVersion, chromium: browser.version() },
       thumbnails: Object.fromEntries(
         Object.keys(manifests.light).map((name) => {
-          const { demo, baseline, demoHash, baselineHash, darkBaseline, darkBaselineHash } = sources[name]!
-          return [name, { demo, baseline, demoHash, baselineHash, ...images.light[name]!, dark: { baseline: darkBaseline, baselineHash: darkBaselineHash, ...images.dark[name]! } }]
+          const { demo, baseline, demoHash, baselineHash, darkBaseline, darkBaselineHash, inPlaceHashes } = sources[name]!
+          // 就地展示的浮层另记就地展示相关文件的哈希（评审 Minor 4，见 thumbnails.ts 的 inPlaceSourceFiles）
+          return [
+            name,
+            { demo, baseline, demoHash, baselineHash, ...images.light[name]!, dark: { baseline: darkBaseline, baselineHash: darkBaselineHash, ...images.dark[name]! }, ...(inPlaceHashes ? { inPlaceHashes } : {}) },
+          ]
         }),
       ),
     }

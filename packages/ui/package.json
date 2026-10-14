@@ -11,6 +11,7 @@
     "./icon-names": "./src/icon/names.ts",
     "./icon-registry": "./src/icon/registry.ts",
     "./icon-registry-all": "./src/icon/all-svgs-lazy.ts",
+    "./overlay-in-place": "./src/device/overlay-in-place.tsx",
     "./vitest-preset": "./vitest-preset.ts",
     "./styles.css": "./src/styles.css"
   },

@@ -46,10 +46,16 @@
   background-color: var(--docs-color-preview-stage);
 }
 
+/* 浮层（就地展示的 Dialog、Sheet、Toast、Menu，ComponentsOverview 给缩略区写 data-overlay-stage）：缩略区改用页面底色
+ * docs.color.preview-stage-overlay（color.bg.page），与组件页的预览舞台一致（设计负责人 2026-10-14 决定浮层画布用页面底色）。缩略图本身仍是透明底 */
+.docs-overview-thumb[data-overlay-stage] {
+  background-color: var(--docs-color-preview-stage-overlay);
+}
+
 /* 缩略图（scripts/thumbnails.ts）：透明背景、只有组件本身，直接放在缩略区里，没有画布、没有描边（设计负责人 2026-10-09 第二次调整：去掉组件的白色背景；
  * 组件自己的底色在图里）。图按 docs.overview-thumbnail-density 的像素密度出图，组件的真实尺寸由 ComponentsOverview 给（--thumb-width、--thumb-height、
  * --thumb-natural-width，生成缩略图时量的），宽高比与它相同。宽度取三者中最小的：真实宽度（不放大）、缩略区内框宽度扣掉两侧的空隙与留白、
- * 按缩略区内框高度扣掉上下的空隙与留白折算的宽度——放得下就是真实尺寸，放不下（整屏的浮层、骨架，宽的楼层）就等比缩小到放得下，内容不会被裁掉，
+ * 按缩略区内框高度扣掉上下的空隙与留白折算的宽度——放得下就是真实尺寸，放不下（ImageViewer 这样的整屏组件、骨架，宽的楼层）就等比缩小到放得下，内容不会被裁掉，
  * 也不会顶到缩略区内沿 */
 .docs-overview-thumb-image {
   --thumb-inset: calc(var(--thumb-gap) + var(--thumb-padding));
@@ -63,7 +69,7 @@
   aspect-ratio: var(--thumb-width) / var(--thumb-height);
 }
 
-/* 整屏（内容占满设备框：整屏遮罩的浮层、ImageViewer、骨架）：本身就是一块屏幕，不加留白（评审 Minor 5），与缩略区内沿只留空隙。
+/* 整屏（内容占满设备框：ImageViewer、骨架；浮层在取景页里就地展示，只剩组件本身，不是整屏）：本身就是一块屏幕，不加留白（评审 Minor 5），与缩略区内沿只留空隙。
  * 屏幕四角裁成 --radius-8（代为决定，记在验收记录 §12；原来是包住整屏的浅色画布的圆角，画布去掉后留在屏幕上） */
 .docs-overview-thumb-image[data-fills-screen] {
   --thumb-inset: var(--thumb-gap);

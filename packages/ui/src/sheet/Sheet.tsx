@@ -6,6 +6,7 @@ import { focusableElements, useOverlayFocus } from '../behavior/overlay-focus.js
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { useDeviceContainer, useDeviceScrollLock } from '../device/index.js'
+import { useOverlayInPlace } from '../device/overlay-in-place-context.js'
 import { Pressable } from '../pressable/Pressable.js'
 import { sheetMeta } from './sheet.meta.js'
 import './sheet.css'
@@ -56,8 +57,16 @@ const markers = componentMarkers(sheetMeta)
  * `panelRef` 包的 `<div className="contents">` 只是焦点陷阱需要的查询边界（一次性覆盖标题栏 + 内容
  * 两个区域），`display: contents` 让它在渲染树里"消失"，不参与 `.ddmc-sheet-body` 的 flex 布局
  * 计算（`ddmc-sheet-header`/`ddmc-sheet-content` 视觉上仍然是它的直接 flex 子项），不改变任何像素。
+ *
+ * 文档画布的「浮层就地展示」（`device/overlay-in-place.tsx`，设计负责人 2026-10-14）：在那个上下文里只画面板本身——同一个 `Popup`，
+ * 不画遮罩（`mask={false}`）、就地渲染（`getContainer={null}`）、不锁 body 的触摸滚动（`disableBodyScroll={false}`），根节点多一个
+ * `ddmc-sheet-in-place` 类，`device/overlay-in-place.css`（只随文档画布的 Provider 引入）据此把面板从「贴设备容器底边的绝对定位」改成普通文档流，宽度仍是设备宽、高度上限仍按整屏高算；
+ * 焦点、Escape、设备容器的滚动锁都不做。面板（`.ddmc-sheet-body`）的 DOM 与真实面板逐字相同。不在上下文里时 `floating` 就是 `visible`，行为不变。
  */
 export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', onClose, children, ...dataAttrs }: SheetProps) {
+  const inPlace = useOverlayInPlace()
+  // 作为真浮层打开：可见且不在「浮层就地展示」里。焦点、Escape、滚动锁都只在这时生效
+  const floating = visible && !inPlace
   const container = useDeviceContainer()
   const panelRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
@@ -84,7 +93,7 @@ export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', 
   // 回调，这里是一次同步的 setState 级联），量级小得多，几帧内必定完成，不需要 ImageViewer 那么大的
   // 重试次数。
   useOverlayFocus({
-    visible,
+    visible: floating,
     containerRef: panelRef,
     getInitialFocus: () => {
       // 有标题时先聚焦标题（tabIndex=-1、无焦点环）：WAI-ARIA APG 允许把初始焦点放在浮层顶部的静态
@@ -100,18 +109,22 @@ export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', 
     deps: [container],
   })
 
-  useEscape(visible, onClose)
+  useEscape(floating, onClose)
   // 与 Dialog 一致：有遮罩的浮层打开时请求锁定设备框里模板自己的滚动容器（不只是 document.body）
-  useDeviceScrollLock(visible)
+  useDeviceScrollLock(floating)
+
+  // 就地展示只改这几项（见上面组件说明）；不在上下文里时不传，Popup 用自己的默认值（有遮罩、锁 body 的触摸滚动），与原来逐字一样
+  const inPlaceProps = inPlace ? { mask: false, disableBodyScroll: false } : {}
 
   return (
     <Popup
       {...nativeAttrs}
+      {...inPlaceProps}
       visible={visible}
       position="bottom"
-      className="ddmc-sheet"
+      className={inPlace ? 'ddmc-sheet ddmc-sheet-in-place' : 'ddmc-sheet'}
       bodyClassName="ddmc-sheet-body flex flex-col overflow-hidden rounded-t-card"
-      getContainer={() => container}
+      getContainer={inPlace ? null : () => container}
       onMaskClick={onClose}
       showCloseButton={false}
     >

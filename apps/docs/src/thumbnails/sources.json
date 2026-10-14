@@ -307,16 +307,24 @@
       "demo": "feedback",
       "baseline": "packages/ui/test/browser/__screenshots__/overlays.test.tsx/dialog-feedback-chromium-darwin.png",
       "demoHash": "b1ea5e0d71aa731b5ccc7ad0f04a07594d42888180a7482c3ab541b91db03646",
-      "baselineHash": "3f6e547452166de5e79e55546bca4af8476f5bc7077b2a0eea0de86ed7f68692",
-      "pixelWidth": 274,
-      "pixelHeight": 594,
-      "webpHash": "760987727a484a68fe1f848bf46706e42f2f61e59b41f7e3327e8b1ca670cc45",
+      "baselineHash": "39da080000ef0ea10d6a40b07e6000fe667c97ad6659898e7ac2914efd8a44a7",
+      "pixelWidth": 960,
+      "pixelHeight": 405,
+      "webpHash": "6c8c88a161e22c1bfca4b43cd5197601983d461b12e2afdd84cfead6d94cf0c7",
       "dark": {
         "baseline": "packages/ui/test/browser/__screenshots__/overlays.test.tsx/dialog-feedback-dark-chromium-darwin.png",
-        "baselineHash": "06c16b5f22ebcc990c3ddfa147abbe7aefaa1ba04598b610102c4a29932f9e58",
-        "pixelWidth": 274,
-        "pixelHeight": 594,
-        "webpHash": "56857d3611d3fa327b1ab5b8fb99ba3a614760b80dad8748b105ed0461ef1588"
+        "baselineHash": "abfa540a9dacc8d9323dc3db387db6ed2ccd16a5905d187c91e66d5157448630",
+        "pixelWidth": 960,
+        "pixelHeight": 405,
+        "webpHash": "6904674bf334a05d2a7fb3077dc52e966ccd2ed7eac2e72d75ef2f88d7a9b469"
+      },
+      "inPlaceHashes": {
+        "apps/docs/src/preview/in-place-overlays.ts": "e4c5cffba6664258ef605c74b836702f7a5f665f1377889551619fe2624956f7",
+        "packages/ui/src/device/overlay-in-place-context.ts": "dbfc57429a6e6c66e4524098312035176e05d22b95e554b07e6cd0ab82bfa641",
+        "packages/ui/src/device/overlay-in-place.tsx": "5fdda7422abb3fd6b964bada50be1fa597a8479a106b53c4e26fdf3caa4ef894",
+        "packages/ui/src/device/overlay-in-place.css": "2fc977f03c29bdbc345e0b6ffada9ca407d9c0a0e8fb451aed172332f89bf4c4",
+        "packages/ui/src/device/DeviceProvider.tsx": "2c94165ae52539a30581d02ea96f20bae1b7624d0b356454b96c7271ff54404b",
+        "packages/ui/src/dialog/Dialog.tsx": "c6bdc7650198b85c9a8871a971221ae3940e60a01870f441c7595970a764ad51"
       }
     },
     "DingdongFeatures": {
@@ -646,13 +654,21 @@
       "baselineHash": "58efc592199ef69ac2ee88335b9f8662b8e1cb215447345c9e45af8ce022e1c4",
       "pixelWidth": 390,
       "pixelHeight": 384,
-      "webpHash": "2a43dd3d97904401a935a2901893abbe1eeb9ddde4cc538637f90a539ef93499",
+      "webpHash": "ad2e944141c83f03a18e0545b873afa12da3408ca7ba11cf8f484cdb34fe7bae",
       "dark": {
         "baseline": "packages/ui/test/browser/__screenshots__/overlays.test.tsx/menu-default-dark-chromium-darwin.png",
         "baselineHash": "bd596ab69244ffff7b435c5a0cb9ad308425e8e7517c3be060c4e8244f020253",
         "pixelWidth": 390,
         "pixelHeight": 384,
-        "webpHash": "6d76ca8e45f2f313d5c41391c4d2e74d968ac444d895f843add5b2fca1cd2652"
+        "webpHash": "fe8f1e6a2ce0b483a67d391eae69a483c950d182d71c1a3bc855cc636d8bc35e"
+      },
+      "inPlaceHashes": {
+        "apps/docs/src/preview/in-place-overlays.ts": "e4c5cffba6664258ef605c74b836702f7a5f665f1377889551619fe2624956f7",
+        "packages/ui/src/device/overlay-in-place-context.ts": "dbfc57429a6e6c66e4524098312035176e05d22b95e554b07e6cd0ab82bfa641",
+        "packages/ui/src/device/overlay-in-place.tsx": "5fdda7422abb3fd6b964bada50be1fa597a8479a106b53c4e26fdf3caa4ef894",
+        "packages/ui/src/device/overlay-in-place.css": "2fc977f03c29bdbc345e0b6ffada9ca407d9c0a0e8fb451aed172332f89bf4c4",
+        "packages/ui/src/device/DeviceProvider.tsx": "2c94165ae52539a30581d02ea96f20bae1b7624d0b356454b96c7271ff54404b",
+        "packages/ui/src/menu/Menu.tsx": "c1c5db95c84ea83216a64f58e282d596654896b0eca684b23c872e69536bbcb2"
       }
     },
     "MindBelt": {
@@ -1300,15 +1316,23 @@
       "baseline": "packages/ui/test/browser/__screenshots__/overlays.test.tsx/sheet-auto-chromium-darwin.png",
       "demoHash": "9b035809a9e12f35279630951687b6f659fad8b410cb52750fe7244445d7e15f",
       "baselineHash": "f784be23a0b1b962a57b5836e72e2ae63b2bd7bd5d385e5cf6eacd8df52af7db",
-      "pixelWidth": 274,
-      "pixelHeight": 594,
-      "webpHash": "9cc9bfea0c75967b03d682feab8b686ae7bcb2385e3d3eb35228ca683e93e114",
+      "pixelWidth": 1170,
+      "pixelHeight": 324,
+      "webpHash": "145a7475e72970ff32d3c14054922ffd8b9e8fca2dffa5a324a33273f3a0e42b",
       "dark": {
         "baseline": "packages/ui/test/browser/__screenshots__/overlays.test.tsx/sheet-auto-dark-chromium-darwin.png",
         "baselineHash": "83448e3fd03fcc63a0435e8d584d3e243c8c5940d28b8ff842a2f62c9b5f3122",
-        "pixelWidth": 274,
-        "pixelHeight": 594,
-        "webpHash": "930c829017bb3cbc5ac8649936db06d1c01f160b7c2fb85f57443046f5131c0b"
+        "pixelWidth": 1170,
+        "pixelHeight": 324,
+        "webpHash": "bdcff97802d6583d1d4ff8134de6a792c2de1a735fb913e128d45e1522473c9e"
+      },
+      "inPlaceHashes": {
+        "apps/docs/src/preview/in-place-overlays.ts": "e4c5cffba6664258ef605c74b836702f7a5f665f1377889551619fe2624956f7",
+        "packages/ui/src/device/overlay-in-place-context.ts": "dbfc57429a6e6c66e4524098312035176e05d22b95e554b07e6cd0ab82bfa641",
+        "packages/ui/src/device/overlay-in-place.tsx": "5fdda7422abb3fd6b964bada50be1fa597a8479a106b53c4e26fdf3caa4ef894",
+        "packages/ui/src/device/overlay-in-place.css": "2fc977f03c29bdbc345e0b6ffada9ca407d9c0a0e8fb451aed172332f89bf4c4",
+        "packages/ui/src/device/DeviceProvider.tsx": "2c94165ae52539a30581d02ea96f20bae1b7624d0b356454b96c7271ff54404b",
+        "packages/ui/src/sheet/Sheet.tsx": "50540753c92e47ae9cf5248c3b85725527eb7a84863b6ac8d7c347f9c293061d"
       }
     },
     "SheetTemplate": {
@@ -1517,6 +1541,14 @@
         "pixelWidth": 312,
         "pixelHeight": 162,
         "webpHash": "f4f8fd129e4462332020fb721504a26e57781f0fe243beaecbbe567500885643"
+      },
+      "inPlaceHashes": {
+        "apps/docs/src/preview/in-place-overlays.ts": "e4c5cffba6664258ef605c74b836702f7a5f665f1377889551619fe2624956f7",
+        "packages/ui/src/device/overlay-in-place-context.ts": "dbfc57429a6e6c66e4524098312035176e05d22b95e554b07e6cd0ab82bfa641",
+        "packages/ui/src/device/overlay-in-place.tsx": "5fdda7422abb3fd6b964bada50be1fa597a8479a106b53c4e26fdf3caa4ef894",
+        "packages/ui/src/device/overlay-in-place.css": "2fc977f03c29bdbc345e0b6ffada9ca407d9c0a0e8fb451aed172332f89bf4c4",
+        "packages/ui/src/device/DeviceProvider.tsx": "2c94165ae52539a30581d02ea96f20bae1b7624d0b356454b96c7271ff54404b",
+        "packages/ui/src/toast/Toast.tsx": "5c13c9b8a567f39f53ca1c2d08de515955c68cdff681044b7db3f6c42ba9050e"
       }
     },
     "TodayFrenzy": {
