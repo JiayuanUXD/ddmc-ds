@@ -19,7 +19,7 @@ src/
   app/          app 级别（阶段 2 任务 4 需求 1）：只给某个 app 自己用、不对应任何 Figma 节点的值——
                 目前是文档站的 docs.json、导出查看器的 viewer.json（阶段 1 起就有，本阶段从
                 component/ 移到这里单独分层），以及两个 app 共用的手机外壳 device-shell.json（设计负责人
-                2026-10-13，App 页面预览的 iPhone 刘海屏外壳，两个主题取值相同）。新增 app 级别变量时同样按 app 名
+                2026-10-13 加、2026-10-14 改为 iPhone 16 Pro 外观，App 页面预览的外壳，两个主题取值相同）。新增 app 级别变量时同样按 app 名
                 （或用途）新增文件。
 scripts/
   build.ts      构建脚本，导出 build({ srcDir, outDir })，命令行直接执行会用 src/ → dist/

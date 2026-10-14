@@ -1,6 +1,7 @@
 // 页面总览（方案 §7.1）：页面默认状态缩小后的实时预览（iframe，进入视口才挂载、不可点内部），下方标题、
-// id、状态数、骨架类型。整页预览外面是手机外壳（设计负责人 2026-10-13，@ddmc-ds/ui/device-shell，与页面详情、导出查看器同一个），
-// 外壳与页面一起缩放：缩放比 = 缩略图框里放外壳的宽度 / 外壳宽（含两侧侧键），运行时按卡片实际宽度与外壳实际尺寸量，不写死数值。
+// id、状态数、骨架类型。整页预览外面是手机外壳（设计负责人 2026-10-13 加，2026-10-14 改为 iPhone 16 Pro 外观、去掉顶部的灵动岛，@ddmc-ds/ui/device-shell，
+// 与页面详情、导出查看器同一个），外壳与页面一起缩放：缩放比 = 缩略图框里放外壳的宽度 / 外壳宽（含两侧侧键），运行时按卡片实际宽度与外壳实际尺寸量，不写死数值。
+// 预览地址与页面详情一样带 shell=1（页面状态栏自己画的灵动岛胶囊在外壳里隐藏，见 src/preview/PreviewPage.tsx）。
 // 网格用总览页共用的 .docs-overview-grid（组件总览也用它：列宽下限、列距、行距都在 overview.css 里，随正文宽度减列）。
 // 进入视口附近的缩略图在全站共用的预览队列里排队加载（每张都是完整的预览应用，一起开会撑爆浏览器的请求上限，见 hooks/usePreviewLoadSlot.ts）。
 import { vars } from '@ddmc-ds/tokens'
@@ -57,7 +58,7 @@ function PageThumb({ id }: { id: string }) {
               {granted && (
                 <iframe
                   title={`页面缩略图：${id}`}
-                  src={`/preview.html?${new URLSearchParams({ kind: 'page', id })}`}
+                  src={`/preview.html?${new URLSearchParams({ kind: 'page', id, shell: '1' })}`}
                   tabIndex={-1}
                   aria-hidden="true"
                   className="docs-page-thumb-frame"

@@ -314,10 +314,11 @@ describe('导出 product-detail（单文件 HTML）', () => {
     }
   })
 
-  // 设计负责人 2026-10-13：App 页面预览加手机外壳（iPhone 刘海屏真机外观，@ddmc-ds/ui/device-shell 的 DeviceShell），查看器的设备容器外面也包一层，
-  // 与文档站页面详情、页面总览卡片是同一个外壳。外壳加在屏幕外面：屏幕里仍是参考机型 390×844（layout.screen），屏幕圆角裁住页面；
-  // 屏宽切换「375」时外壳跟着变窄；深浅两主题机身都是黑色。外壳本身的渲染细节在 packages/ui/test/browser/device-shell.test.tsx。
-  it('手机外壳：设备容器外面包着外壳（机身、刘海、左侧静音键与两个音量键、右侧电源键），屏幕里是 390×844；屏幕圆角裁住页面（屏幕四角被裁掉，真实像素是机身的黑色）', async () => {
+  // 设计负责人 2026-10-13：App 页面预览加手机外壳（@ddmc-ds/ui/device-shell 的 DeviceShell），查看器的设备容器外面也包一层，与文档站页面详情、页面总览卡片是同一个外壳；
+  // 2026-10-14 改为 iPhone 16 Pro 外观、去掉顶部的灵动岛（外壳顶部不画东西，页面状态栏自己画的灵动岛胶囊在外壳里隐藏、保留占位）。
+  // 外壳加在屏幕外面：屏幕里仍是参考机型 390×844（layout.screen），屏幕圆角裁住页面；屏宽切换「375」时外壳跟着变窄；深浅两主题机身都是黑色。
+  // 外壳本身的渲染细节在 packages/ui/test/browser/device-shell.test.tsx。
+  it('手机外壳：设备容器外面包着外壳（机身，左侧操作按钮与两个音量键、右侧侧边按钮与相机控制，没有刘海），屏幕里是 390×844；屏幕圆角裁住页面（屏幕四角被裁掉，真实像素是机身的黑色）', async () => {
     const page = await browser.newPage()
     try {
       await page.goto(fileUrl)
@@ -326,8 +327,9 @@ describe('导出 product-detail（单文件 HTML）', () => {
       const shell = page.locator('[data-ddmc-device-shell]')
       expect(await shell.count(), '查看器里有一个手机外壳').toBe(1)
       expect(await shell.locator('[data-ddmc-device]').count(), '设备容器在外壳里面').toBe(1)
-      for (const name of ['body', 'screen', 'notch']) expect(await shell.locator(`[data-part="${name}"]`).count(), name).toBe(1)
-      expect(await shell.locator('[data-part="button"]').evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.button))).toEqual(['silent', 'volume-up', 'volume-down', 'power'])
+      for (const name of ['body', 'screen']) expect(await shell.locator(`[data-part="${name}"]`).count(), name).toBe(1)
+      expect(await shell.locator('[data-part="notch"]').count(), 'iPhone 16 Pro 没有刘海').toBe(0)
+      expect(await shell.locator('[data-part="button"]').evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.button))).toEqual(['action', 'volume-up', 'volume-down', 'power', 'camera-control'])
       const screenBox = await shell.locator('[data-part="screen"]').evaluate((el) => {
         const r = el.getBoundingClientRect()
         return { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height }
@@ -353,34 +355,45 @@ describe('导出 product-detail（单文件 HTML）', () => {
     }
   })
 
-  it('手机外壳：刘海盖住页面状态栏自己画的灵动岛，不挡时间与信号、电池', async () => {
-    const page = await browser.newPage()
-    try {
-      await page.goto(fileUrl)
-      await page.locator('[data-ddmc-device]').first().waitFor({ state: 'visible' })
-      expect(await page.locator('[data-ddmc-device-shell] [data-part="notch"]').count(), '外壳上有刘海').toBe(1)
-      const result = await page.evaluate(() => {
-        const rect = (el: Element) => el.getBoundingClientRect()
-        const intersects = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
-        const notch = rect(document.querySelector('[data-ddmc-device-shell] [data-part="notch"]')!)
-        const statusBar = document.querySelector('[data-ddmc-component="StatusBar"]')!
-        const pill = rect(statusBar.children[1]!.firstElementChild!)
-        const icons = [...statusBar.children[2]!.querySelectorAll('svg')]
-        return {
-          pillInside: pill.left >= notch.left && pill.right <= notch.right && pill.top >= notch.top && pill.bottom <= notch.bottom,
-          timeText: statusBar.querySelector('span')!.textContent,
-          timeCovered: intersects(rect(statusBar.querySelector('span')!), notch),
-          iconCount: icons.length,
-          iconsCovered: icons.some((icon) => intersects(rect(icon), notch)),
-        }
-      })
-      expect(result).toEqual({ pillInside: true, timeText: '9:41', timeCovered: false, iconCount: 3, iconsCovered: false })
-    } finally {
-      await page.close()
+  // 外壳直接包着 PageView：外壳里状态栏的灵动岛胶囊隐藏、保留占位；窄视口（不画外壳）照旧显示。占位不变：与窄视口里（同样 390 宽的设备容器、不在外壳里）
+  // 胶囊、时间、三个图标相对状态栏的位置与大小都一样
+  it('手机外壳：页面状态栏自己画的灵动岛在外壳里隐藏、保留占位（位置与不画外壳的窄视口一样）；窄视口不画外壳，胶囊照旧显示', async () => {
+    const measure = async (viewport: { width: number; height: number }) => {
+      const context = await browser.newContext({ viewport })
+      const page = await context.newPage()
+      try {
+        await page.goto(fileUrl)
+        await page.locator('[data-ddmc-component="StatusBar"]').first().waitFor({ state: 'visible' })
+        return await page.evaluate(() => {
+          const bar = document.querySelector('[data-ddmc-component="StatusBar"]')!
+          const island = bar.querySelector('[data-part="dynamic-island"]')
+          const base = bar.getBoundingClientRect()
+          const box = (el: Element) => {
+            const r = el.getBoundingClientRect()
+            return [r.left - base.left, r.top - base.top, r.width, r.height]
+          }
+          return {
+            shells: document.querySelectorAll('[data-ddmc-device-shell]').length,
+            visibility: island ? getComputedStyle(island).visibility : null,
+            layout: island ? { island: box(island), time: box(bar.querySelector('span')!), icons: [...bar.querySelectorAll('svg')].map(box) } : null,
+            timeText: bar.querySelector('span')!.textContent,
+          }
+        })
+      } finally {
+        await context.close()
+      }
     }
+    const wide = await measure(DESKTOP)
+    const narrow = await measure({ width: DEVICE.width, height: DEVICE.height })
+    expect([wide.shells, narrow.shells], '宽视口画外壳、窄视口不画').toEqual([1, 0])
+    expect(wide.visibility, '外壳里：胶囊隐藏').toBe('hidden')
+    expect(narrow.visibility, '窄视口（不画外壳）：胶囊照旧显示').toBe('visible')
+    expect(wide.timeText).toBe('9:41')
+    expect(wide.layout?.icons).toHaveLength(3)
+    expect(wide.layout, '占位不变：胶囊、时间、图标的位置与大小和不画外壳时一样').toEqual(narrow.layout)
   })
 
-  it('手机外壳：屏宽切换「375」时外壳跟着变窄（屏幕 375、机身 = 375 + 两侧黑边与边缘），刘海仍居中；切回「390」恢复', async () => {
+  it('手机外壳：屏宽切换「375」时外壳跟着变窄（屏幕 375、机身 = 375 + 两侧黑边与边缘），右侧侧键仍贴着机身右沿；切回「390」恢复', async () => {
     const page = await browser.newPage()
     try {
       await page.goto(fileUrl)
@@ -388,23 +401,23 @@ describe('导出 product-detail（单文件 HTML）', () => {
       const measure = () =>
         page.locator('[data-ddmc-device-shell]').evaluate((shell) => {
           const rect = (name: string) => shell.querySelector(`[data-part="${name}"]`)!.getBoundingClientRect()
-          const screen = rect('screen')
-          const notch = rect('notch')
-          return { screen: screen.width, body: rect('body').width, notchOffset: notch.left - screen.left - (screen.right - notch.right) }
+          const body = rect('body')
+          const button = (name: string) => shell.querySelector(`[data-button="${name}"]`)!.getBoundingClientRect()
+          return { screen: rect('screen').width, body: body.width, rightButtonsOnEdge: button('power').left === body.right && button('camera-control').right === body.right }
         })
       expect(await page.locator('[data-ddmc-device-shell]').count(), '查看器里有一个手机外壳').toBe(1)
-      expect(await measure()).toEqual({ screen: DEVICE.width, body: DEVICE.width + 2 * shellFrame(), notchOffset: 0 })
+      expect(await measure()).toEqual({ screen: DEVICE.width, body: DEVICE.width + 2 * shellFrame(), rightButtonsOnEdge: true })
       const narrow = Number.parseFloat(values.viewer.screenWidth375)
       await page.getByRole('button', { name: '375', exact: true }).click()
-      await expect.poll(measure).toEqual({ screen: narrow, body: narrow + 2 * shellFrame(), notchOffset: 0 })
+      await expect.poll(measure).toEqual({ screen: narrow, body: narrow + 2 * shellFrame(), rightButtonsOnEdge: true })
       await page.getByRole('button', { name: '390', exact: true }).click()
-      await expect.poll(measure).toEqual({ screen: DEVICE.width, body: DEVICE.width + 2 * shellFrame(), notchOffset: 0 })
+      await expect.poll(measure).toEqual({ screen: DEVICE.width, body: DEVICE.width + 2 * shellFrame(), rightButtonsOnEdge: true })
     } finally {
       await page.close()
     }
   })
 
-  it('手机外壳：深浅两主题机身与刘海都是黑色，边缘与侧键的颜色两主题相同（系统深色、选「深色」「浅色」都一样）', async () => {
+  it('手机外壳：深浅两主题机身都是黑色，边缘、侧键与相机控制的颜色两主题相同（系统深色、选「深色」「浅色」都一样）', async () => {
     const colorsOf = async (colorScheme: 'light' | 'dark', choice: 'system' | 'light' | 'dark') => {
       const context = await browser.newContext({ colorScheme })
       const page = await context.newPage()
@@ -415,25 +428,29 @@ describe('导出 product-detail（单文件 HTML）', () => {
         expect(await page.locator('[data-ddmc-device-shell]').count(), '查看器里有一个手机外壳').toBe(1)
         return await page.locator('[data-ddmc-device-shell]').evaluate((shell) => {
           const style = (name: string) => getComputedStyle(shell.querySelector(`[data-part="${name}"]`)!)
-          return { body: style('body').backgroundColor, notch: style('notch').backgroundColor, edge: style('body').borderTopColor, button: style('button').backgroundColor }
+          const button = (name: string) => getComputedStyle(shell.querySelector(`[data-button="${name}"]`)!).backgroundColor
+          return { body: style('body').backgroundColor, edge: style('body').borderTopColor, button: button('power'), camera: button('camera-control') }
         })
       } finally {
         await context.close()
       }
     }
     const light = await colorsOf('light', 'system')
-    expect([light.body, light.notch]).toEqual(['rgb(0, 0, 0)', 'rgb(0, 0, 0)'])
+    expect(light.body).toBe('rgb(0, 0, 0)')
+    expect(light.camera, '相机控制与机身边缘颜色不同').not.toBe(light.edge)
     expect(await colorsOf('dark', 'system'), '系统深色').toEqual(light)
     expect(await colorsOf('light', 'dark'), '选「深色」').toEqual(light)
     expect(await colorsOf('dark', 'light'), '系统深色里选「浅色」').toEqual(light)
   })
 
-  // 评审 I1（2026-10-13）：外壳连两侧侧键共 438 宽，比参考机型的 390 宽；在手机上打开导出页（390–437 宽的视口）会出现页面级横向滚动，
-  // 还会在真手机上再画一个假刘海与圆角。视口窄于 viewer.breakpoint-device-shell（外壳总宽加两侧留白）时不画外壳，只剩设备容器，与加外壳之前一样；
-  // 宽了才画。窗口宽度变了跟着切换（与文档站 useMinWidth 同样的做法：运行时读断点变量拼媒体查询）。
-  it('手机外壳：视口窄于 viewer.breakpoint-device-shell 时不画外壳（手机宽度打开没有横向滚动、没有假刘海），宽了才画；窗口宽度变了跟着切换', async () => {
+  // 评审 I1（2026-10-13）：外壳连两侧侧键比参考机型的 390 宽（2026-10-14 改为 iPhone 16 Pro 外观后共 424 宽，原来 438）；在手机上打开导出页会出现页面级横向滚动，
+  // 还会在真手机上再画一个假的圆角屏幕。视口窄于 viewer.breakpoint-device-shell（外壳总宽加两侧留白，现为 456，原来 470）时不画外壳，只剩设备容器，与加外壳之前一样；
+  // 宽了才画。窗口宽度变了跟着切换（与文档站 useMinWidth 同样的做法：运行时读断点变量拼媒体查询）。下面的宽度都从断点变量算（断点 - 1、断点），不写死。
+  it('手机外壳：视口窄于 viewer.breakpoint-device-shell 时不画外壳（手机宽度打开没有横向滚动、没有假的圆角屏幕），宽了才画；窗口宽度变了跟着切换', async () => {
     const breakpoint = Number.parseFloat(values.viewer.breakpointDeviceShell)
     expect(breakpoint, '前提：断点比参考机型宽').toBeGreaterThan(DEVICE.width)
+    const shellWidth = DEVICE.width + 2 * (shellFrame() + Number.parseFloat(values.deviceShell.buttonWidth))
+    expect(breakpoint, '断点 = 外壳总宽 + 两侧各 space.16（iPhone 16 Pro 外观：424 + 32 = 456）').toBe(shellWidth + 2 * Number.parseFloat(values.space['16']))
     const cases = [
       { width: DEVICE.width, shell: 0 },
       { width: breakpoint - 1, shell: 0 },

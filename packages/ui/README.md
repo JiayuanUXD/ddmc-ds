@@ -37,10 +37,12 @@ DDMC 设计系统的基础组件包。三个入口：
   内容所在的 iframe 缩小以适应窗口，实测缩放比例约 0.888，`packages/ui/test/browser/screenshot-scale.test.tsx`
   断言的就是这个前提。
 
-- `@ddmc-ds/ui/device-shell`（`src/device/DeviceShell.tsx`）：手机外壳 `DeviceShell`（设计负责人 2026-10-13），App 页面预览的展示层——文档站页面详情、
-  页面总览卡片与单文件导出查看器用同一个，组件预览不加。纯 CSS 绘制的 iPhone 刘海屏真机外观：黑色机身（黑边 + 深灰边缘、外圆角）、圆角屏幕（裁切内容）、
-  顶部刘海（盖住页面状态栏自己画的灵动岛，不挡时间与电池）、左侧静音键与两个音量键、右侧电源键。外壳加在屏幕外面，屏幕就是内容的大小（页面预览是
-  `layout.screen` 390×844），不缩小页面、不改页面本身。要不要套外壳由宿主决定（导出查看器在窄视口里不套）。只从这个子路径导出，不进主入口，
+- `@ddmc-ds/ui/device-shell`（`src/device/DeviceShell.tsx`）：手机外壳 `DeviceShell`（设计负责人 2026-10-13 加，2026-10-14 改为 iPhone 16 Pro 外观、去掉顶部的灵动岛），
+  App 页面预览的展示层——文档站页面详情、页面总览卡片与单文件导出查看器用同一个，组件预览不加。纯 CSS 绘制的 iPhone 16 Pro 外观：黑色机身（黑边 + 深灰边缘、外圆角）、
+  圆角屏幕（裁切内容）、顶部不画刘海也不画灵动岛、左侧操作按钮与两个音量键、右侧侧边按钮与相机控制（与机身齐平）。外壳加在屏幕外面，屏幕就是内容的大小
+  （页面预览是 `layout.screen` 390×844，外壳按 iPhone 16 Pro 的比例、以屏幕宽度比 390/402 缩放），不缩小页面、不改页面本身。外壳给屏幕里的内容套上
+  `InDeviceShell`（`src/device/in-device-shell.tsx`），状态栏 `StatusBar` 读到它就隐藏自己画的灵动岛胶囊、保留占位；外壳画在别的文档里时（文档站的预览 iframe），
+  由页面那一侧自己套 `InDeviceShell`（同一个子路径导出）。要不要套外壳由宿主决定（导出查看器在窄视口里不套）。只从这个子路径导出，不进主入口，
   不登记组件契约，不进组件清单与 AI 上下文（`device-shell.*` 等 app 层变量也不进 `pnpm manifest` 生成的 `tokenKind` 候选）。
   尺寸与颜色是 app 层的 `device-shell.*` 设计变量（`packages/tokens/src/app/device-shell.json`），只在 `src/device/device-shell.css` 里引用——
   `tools/token-lint/exemptions.json` 的 `TL_APP` 豁免只放行这一份样式表，包里其余代码照常不能引用 app 层变量。测试在 `test/browser/device-shell.test.tsx`。

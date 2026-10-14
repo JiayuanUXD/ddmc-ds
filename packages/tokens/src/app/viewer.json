@@ -25,14 +25,14 @@
     },
     "breakpoint-device-shell": {
       "$type": "dimension",
-      "$value": "470px",
+      "$value": "456px",
       "$extensions": {
         "com.ddmc": {
           "label": "查看器·显示手机外壳的最小视口宽度",
           "provisional": true
         }
       },
-      "$description": "视口宽度不小于这个值时查看器才给设备容器套手机外壳（device-shell.*，设计负责人 2026-10-13），窄了只显示设备容器（评审 I1：在手机上打开导出页，外壳会造成页面级横向滚动，还会在真手机上再画一个假刘海与圆角）。取值 = 外壳总宽 438（屏幕 layout.screen.width 390 + 两侧各黑边 17、边缘 4、侧键 3）+ 两侧各 space.16 的留白 = 470，packages/tokens/test/device-shell.test.ts 钉住这个等式。媒体查询里不能用 var()，查看器运行时读这个变量拼查询（与文档站的 docs.breakpoint-* 同样做法）"
+      "$description": "视口宽度不小于这个值时查看器才给设备容器套手机外壳（device-shell.*，设计负责人 2026-10-13 加、2026-10-14 改为 iPhone 16 Pro 外观），窄了只显示设备容器（评审 I1：在手机上打开导出页，外壳会造成页面级横向滚动，还会在真手机上再画一个假的圆角屏幕）。取值 = 外壳总宽 424（屏幕 layout.screen.width 390 + 两侧各黑边 7、边缘 7、侧键 3）+ 两侧各 space.16 的留白 = 456（外壳改为 iPhone 16 Pro 外观之前是 438 + 32 = 470），packages/tokens/test/device-shell.test.ts 钉住这个等式。媒体查询里不能用 var()，查看器运行时读这个变量拼查询（与文档站的 docs.breakpoint-* 同样做法）"
     },
     "toolbar-height": {
       "$type": "dimension",

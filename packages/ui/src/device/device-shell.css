@@ -1,15 +1,20 @@
 /*
- * 手机外壳 DeviceShell（设计负责人 2026-10-13：App 页面预览加 iPhone 刘海屏真机外观的外壳，增加真实感；组件预览不加）。
+ * 手机外壳 DeviceShell（设计负责人 2026-10-13：App 页面预览加手机外壳，增加真实感，组件预览不加；
+ * 2026-10-14：「页面的设备外壳用iPhone 16pro的，且去掉顶部的灵动岛」）。
  * 纯 CSS 绘制，不用图片资源；尺寸与颜色都是 app 层的 device-shell.* 设计变量（packages/tokens/src/app/device-shell.json，
  * 不对应 Figma 节点）。这是 ui 包里唯一允许引用 app 层变量的文件：tools/token-lint/exemptions.json 的 TL_APP 豁免只放行这一份。
  *
- * 结构（DeviceShell.tsx）：外框 > 机身 > 屏幕 > 内容 + 刘海；侧键挂在外框上。
+ * iPhone 16 Pro 外观：屏幕仍是参考机型 layout.screen 390×844（页面按它设计），外壳按 16 Pro 的外观比例、以屏幕宽度比 390/402 缩放
+ * （黑边 7 + 机身边缘 7、屏幕圆角 60、机身外圆角 74，取值依据见设计变量的说明）。外壳 424×872（含两侧侧键）。
+ *
+ * 结构（DeviceShell.tsx）：外框 > 机身 > 屏幕 > 内容；侧键挂在外框上。
  * - 外框：左右各留出侧键凸出的宽度（button-width），把侧键算进自己的尺寸；宽高跟着内容走（屏幕里是什么尺寸就是什么尺寸），在 flex 容器里也不被压窄。
  * - 机身：黑色玻璃边框（内边距 bezel-width）加一圈深灰边缘（边框 edge-width），外圆角 body-radius 与屏幕圆角同心。
  * - 屏幕：圆角 screen-radius 裁切内容（overflow: hidden），内容四角露出机身的黑色。外壳加在屏幕外面，不缩小页面。
- * - 内容：自成层叠上下文，页面里层级再高的浮层（轻提示、整屏蒙层）也关在里面，刘海始终画在最上面。
- * - 刘海：贴屏幕上沿、水平居中，下沿两角圆角 notch-radius；两肩（与屏幕上沿相接处）各有一个向外的内凹小圆角 notch-ear-radius。不接收指针。
- * - 侧键：左侧静音键、音量加、音量减，右侧电源键，位置从机身上沿量（含机身边缘），外侧两角圆角取凸出宽度。
+ *   顶部不画任何东西：16 Pro 没有刘海，灵动岛按要求不画；页面状态栏自己画的灵动岛胶囊由 StatusBar 在外壳里隐藏（in-device-shell.tsx），不靠这里的样式。
+ * - 内容：自成层叠上下文，页面里层级再高的浮层（轻提示、整屏蒙层）也关在里面。
+ * - 侧键：左侧操作按钮、音量加、音量减，右侧侧边按钮，位置从机身上沿量（含机身边缘），凸出机身，外侧两角圆角取凸出宽度；
+ *   右侧下半部的相机控制与机身齐平、不凸出，画成机身右侧边缘上的一段（宽度就是边缘宽，两端圆头），换一种灰。
  */
 .ddmc-device-shell {
   position: relative;
@@ -37,40 +42,6 @@
   isolation: isolate;
 }
 
-.ddmc-device-shell-notch {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  width: var(--device-shell-notch-width);
-  height: var(--device-shell-notch-height);
-  margin-inline: auto;
-  border-bottom-right-radius: var(--device-shell-notch-radius);
-  border-bottom-left-radius: var(--device-shell-notch-radius);
-  background-color: var(--device-shell-body-color);
-  pointer-events: none;
-}
-
-/* 两肩：刘海左右各一个边长 notch-ear-radius 的小方块，以靠外的下角为圆心挖掉一个四分之一圆，剩下的是向外的内凹圆角 */
-.ddmc-device-shell-notch::before,
-.ddmc-device-shell-notch::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  width: var(--device-shell-notch-ear-radius);
-  height: var(--device-shell-notch-ear-radius);
-}
-
-.ddmc-device-shell-notch::before {
-  right: 100%;
-  background: radial-gradient(circle var(--device-shell-notch-ear-radius) at 0 100%, transparent 100%, var(--device-shell-body-color) 100%);
-}
-
-.ddmc-device-shell-notch::after {
-  left: 100%;
-  background: radial-gradient(circle var(--device-shell-notch-ear-radius) at 100% 100%, transparent 100%, var(--device-shell-body-color) 100%);
-}
-
 .ddmc-device-shell-button {
   position: absolute;
   width: var(--device-shell-button-width);
@@ -87,9 +58,9 @@
   border-radius: 0 var(--device-shell-button-width) var(--device-shell-button-width) 0;
 }
 
-.ddmc-device-shell-button[data-button='silent'] {
-  top: var(--device-shell-silent-switch-top);
-  height: var(--device-shell-silent-switch-height);
+.ddmc-device-shell-button[data-button='action'] {
+  top: var(--device-shell-action-button-top);
+  height: var(--device-shell-action-button-height);
 }
 
 .ddmc-device-shell-button[data-button='volume-up'] {
@@ -105,4 +76,15 @@
 .ddmc-device-shell-button[data-button='power'] {
   top: var(--device-shell-power-button-top);
   height: var(--device-shell-power-button-height);
+}
+
+/* 相机控制：不凸出，盖在机身右侧边缘上（从外框右沿往里让过侧键凸出的那一段，正好是机身外沿），宽度就是边缘宽；
+ * 圆角取边缘宽，比一半宽还大，浏览器按比例缩小，画出来是两端圆头的一段。写在 [data-side='right'] 之后，同样的优先级、后写的生效 */
+.ddmc-device-shell-button[data-button='camera-control'] {
+  top: var(--device-shell-camera-control-top);
+  right: var(--device-shell-button-width);
+  width: var(--device-shell-edge-width);
+  height: var(--device-shell-camera-control-height);
+  border-radius: var(--device-shell-edge-width);
+  background-color: var(--device-shell-camera-control-color);
 }

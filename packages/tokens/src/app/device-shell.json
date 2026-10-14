@@ -2,117 +2,111 @@
   "device-shell": {
     "bezel-width": {
       "$type": "dimension",
-      "$value": "17px",
+      "$value": "7px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·黑边宽度", "provisional": true } },
-      "$description": "App 页面预览的手机外壳（文档站页面详情、页面总览卡片、导出查看器，组件预览不加）：屏幕四周的黑色玻璃边框。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：参考机型 layout.screen 390×844 是 iPhone 12–14 刘海屏一代；按 iPhone 13 公开外观尺寸折算（屏幕 1170×2532 像素、460 ppi，1 pt ≈ 0.166 mm，屏幕约 64.6 × 139.8 mm，机身 71.5 × 146.7 mm），屏幕边缘到机身外沿上下左右都是约 3.45 mm ≈ 21 pt，减去最外一圈机身边缘（device-shell.edge-width 4）剩 17"
+      "$description": "App 页面预览的手机外壳（文档站页面详情、页面总览卡片、导出查看器，组件预览不加）：屏幕四周的黑色玻璃边框。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：屏幕里仍是参考机型 layout.screen 390×844（D-7，页面按它设计），外壳按 iPhone 16 Pro 的外观比例、以屏幕宽度比 390/402 ≈ 0.970 缩放画出来（iPhone 16 Pro 逻辑分辨率 402×874，宽高比 0.4600，与 390×844 的 0.4621 几乎一样）。iPhone 16 Pro 机身 149.6 × 71.5 mm（iFixit 等公开规格），屏幕 1206 × 2622 像素、460 ppi，约 66.59 × 144.78 mm（1 pt ≈ 0.1657 mm）：屏幕边缘到机身外沿左右约 2.46 mm ≈ 14.8 pt、上下约 2.41 mm ≈ 14.5 pt，× 0.970 ≈ 14，由黑边与机身边缘（device-shell.edge-width）分。黑边按上市前公开报道的约 1.2 mm ≈ 7.2 pt，× 0.970 ≈ 7；是公开资料估算，不是官方数值"
     },
     "edge-width": {
       "$type": "dimension",
-      "$value": "4px",
+      "$value": "7px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·机身边缘宽度", "provisional": true } },
-      "$description": "手机外壳机身最外一圈边缘（从正面看得到的金属中框），用深灰 device-shell.edge-color 画，与黑边一起是屏幕边缘到机身外沿的约 21 pt。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有这一项的官方尺寸，取 4 pt，是按参考图目测的近似值"
+      "$description": "手机外壳机身最外一圈边缘（从正面看得到的钛金属边框），用深灰 device-shell.edge-color 画，与黑边一起是屏幕边缘到机身外沿的 14。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：iPhone 16 Pro 屏幕边缘到机身外沿约 14.8 pt（机身宽 71.5 mm 减屏幕宽约 66.59 mm 再平分），按屏幕宽度比 390/402 ≈ 0.970 缩放 ≈ 14，减去黑边 device-shell.bezel-width 7 剩 7；是公开资料估算，不是官方数值"
     },
     "body-radius": {
       "$type": "dimension",
-      "$value": "68px",
+      "$value": "74px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·机身外圆角", "provisional": true } },
-      "$description": "手机外壳机身外沿的圆角，与屏幕圆角同心：device-shell.screen-radius 47 + device-shell.bezel-width 17 + device-shell.edge-width 4 = 68（≈ 11.3 mm）。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 机身是与屏幕同心的圆角矩形"
+      "$description": "手机外壳机身外沿的圆角，与屏幕圆角同心：device-shell.screen-radius 60 + device-shell.bezel-width 7 + device-shell.edge-width 7 = 74。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：iPhone 16 Pro 机身是与屏幕同心的圆角矩形，取值由屏幕圆角与边框宽度推出来（屏幕圆角是公开资料估算，见 device-shell.screen-radius）"
     },
     "screen-radius": {
       "$type": "dimension",
-      "$value": "47px",
+      "$value": "60px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·屏幕圆角", "provisional": true } },
-      "$description": "手机外壳屏幕的圆角：屏幕按它裁切页面（overflow: hidden），页面四角露出机身的黑色。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14（390×844）屏幕圆角约 47.33 pt，取整 47"
-    },
-    "notch-width": {
-      "$type": "dimension",
-      "$value": "162px",
-      "$extensions": { "com.ddmc": { "label": "手机外壳·刘海宽度", "provisional": true } },
-      "$description": "手机外壳屏幕顶部正中的刘海宽度。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 13、14 的刘海宽约 26.8 mm ≈ 162 pt；iPhone 12 的约 34.8 mm ≈ 210 pt，放在 390 宽的状态栏上会挡到右侧的信号图标，所以取 13、14 的宽度。居中时左右各留 114，页面状态栏的时间（左侧一块居中）与信号、Wi-Fi、电池（右侧一块居中）都在刘海以外"
-    },
-    "notch-height": {
-      "$type": "dimension",
-      "$value": "47px",
-      "$extensions": { "com.ddmc": { "label": "手机外壳·刘海高度", "provisional": true } },
-      "$description": "手机外壳刘海的高度（从屏幕上沿量）。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 真机刘海约 5.3 mm ≈ 32 pt 高；但页面自己的状态栏（StatusBar）按灵动岛机型画，正中有一块灵动岛胶囊（status-bar.pill-*，上边距 space.10、高 37，下沿在 47），刘海要整块盖住它，不然刘海下面会露出一截胶囊，所以取 47，也就是 iPhone 12–14 刘海屏的状态栏高度（顶部安全区 47 pt）。比真机刘海深，待设计负责人看过再定"
-    },
-    "notch-radius": {
-      "$type": "dimension",
-      "$value": "20px",
-      "$extensions": { "com.ddmc": { "label": "手机外壳·刘海下圆角", "provisional": true } },
-      "$description": "手机外壳刘海下沿两角的圆角。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有这一项的官方尺寸，取 20 pt，是按参考图目测的近似值"
-    },
-    "notch-ear-radius": {
-      "$type": "dimension",
-      "$value": "6px",
-      "$extensions": { "com.ddmc": { "label": "手机外壳·刘海两肩圆角", "provisional": true } },
-      "$description": "手机外壳刘海与屏幕上沿相接处向外的内凹小圆角（两肩）。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有这一项的官方尺寸，取 6 pt，是按参考图目测的近似值"
+      "$description": "手机外壳屏幕的圆角：屏幕按它裁切页面（overflow: hidden），页面四角露出机身的黑色。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：没有找到 iPhone 16 Pro 屏幕圆角的官方数值或可核对的公开数值；可查到的是 iPhone 15 Pro 约 55 pt，且有报道称 16 Pro 的屏幕更圆，按约 62 pt 估，再按屏幕宽度比 390/402 ≈ 0.970 缩放 ≈ 60；是公开资料估算，待设计负责人看过再定"
     },
     "button-width": {
       "$type": "dimension",
       "$value": "3px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·侧键凸出宽度", "provisional": true } },
-      "$description": "手机外壳侧键（左侧静音键、两个音量键，右侧电源键）从机身侧面凸出的宽度；外壳左右两侧各把这一段算进自己的尺寸，排版时侧键不会压到旁边的东西。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有这一项的官方尺寸，取 3 pt，是按参考图目测的近似值"
+      "$description": "手机外壳凸出的侧键（左侧操作按钮、两个音量键，右侧侧边按钮）从机身侧面凸出的宽度；外壳左右两侧各把这一段算进自己的尺寸，排版时侧键不会压到旁边的东西。相机控制与机身齐平、不凸出，不用这一项。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：iPhone 16 Pro 没有这一项的官方数值，沿用上一版外壳的 3，是按产品图目测近似的取值"
     },
-    "silent-switch-top": {
+    "action-button-top": {
       "$type": "dimension",
-      "$value": "116px",
-      "$extensions": { "com.ddmc": { "label": "手机外壳·静音键位置", "provisional": true } },
-      "$description": "手机外壳左侧静音键上沿到机身上沿（含机身边缘）的距离。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键位置的官方尺寸，取 116 pt，是按参考图目测的近似值（侧键位置待设计负责人对着参考图看过再定）"
+      "$value": "140px",
+      "$extensions": { "com.ddmc": { "label": "手机外壳·操作按钮位置", "provisional": true } },
+      "$description": "手机外壳左侧操作按钮（Action button，替换原来的静音键）上沿到机身上沿（含机身边缘）的距离；机身总高 844 + 2 × 14 = 872。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：iPhone 16 Pro 没有侧键位置的官方数值，取 140，是按产品图目测近似的取值（侧键位置待设计负责人看过再定）"
     },
-    "silent-switch-height": {
+    "action-button-height": {
       "$type": "dimension",
-      "$value": "32px",
-      "$extensions": { "com.ddmc": { "label": "手机外壳·静音键长度", "provisional": true } },
-      "$description": "手机外壳左侧静音键的长度。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键的官方尺寸，取 32 pt，是按参考图目测的近似值"
+      "$value": "44px",
+      "$extensions": { "com.ddmc": { "label": "手机外壳·操作按钮长度", "provisional": true } },
+      "$description": "手机外壳左侧操作按钮的长度。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：iPhone 16 Pro 没有侧键长度的官方数值，取 44，是按产品图目测近似的取值"
     },
     "volume-up-top": {
       "$type": "dimension",
-      "$value": "180px",
+      "$value": "205px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·音量加键位置", "provisional": true } },
-      "$description": "手机外壳左侧音量加键上沿到机身上沿（含机身边缘）的距离。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键位置的官方尺寸，取 180 pt，是按参考图目测的近似值"
+      "$description": "手机外壳左侧音量加键上沿到机身上沿（含机身边缘）的距离，在操作按钮下面。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：iPhone 16 Pro 没有侧键位置的官方数值，取 205，是按产品图目测近似的取值"
     },
     "volume-down-top": {
       "$type": "dimension",
-      "$value": "258px",
+      "$value": "285px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·音量减键位置", "provisional": true } },
-      "$description": "手机外壳左侧音量减键上沿到机身上沿（含机身边缘）的距离，与音量加键相隔 16。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键位置的官方尺寸，取 258 pt，是按参考图目测的近似值"
+      "$description": "手机外壳左侧音量减键上沿到机身上沿（含机身边缘）的距离，与音量加键相隔 18。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：iPhone 16 Pro 没有侧键位置的官方数值，取 285，是按产品图目测近似的取值"
     },
     "volume-button-height": {
       "$type": "dimension",
       "$value": "62px",
       "$extensions": { "com.ddmc": { "label": "手机外壳·音量键长度", "provisional": true } },
-      "$description": "手机外壳左侧两个音量键的长度（两个一样长）。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键的官方尺寸，取 62 pt，是按参考图目测的近似值"
+      "$description": "手机外壳左侧两个音量键的长度（两个一样长）。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：iPhone 16 Pro 没有侧键长度的官方数值，取 62，是按产品图目测近似的取值"
     },
     "power-button-top": {
       "$type": "dimension",
-      "$value": "210px",
-      "$extensions": { "com.ddmc": { "label": "手机外壳·电源键位置", "provisional": true } },
-      "$description": "手机外壳右侧电源键（侧边按钮）上沿到机身上沿（含机身边缘）的距离。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键位置的官方尺寸，取 210 pt，是按参考图目测的近似值"
+      "$value": "220px",
+      "$extensions": { "com.ddmc": { "label": "手机外壳·侧边按钮位置", "provisional": true } },
+      "$description": "手机外壳右侧侧边按钮（电源键）上沿到机身上沿（含机身边缘）的距离。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：iPhone 16 Pro 没有侧键位置的官方数值，取 220，是按产品图目测近似的取值"
     },
     "power-button-height": {
       "$type": "dimension",
-      "$value": "100px",
-      "$extensions": { "com.ddmc": { "label": "手机外壳·电源键长度", "provisional": true } },
-      "$description": "手机外壳右侧电源键的长度。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观）。规格依据：iPhone 12–14 没有侧键的官方尺寸，取 100 pt，是按参考图目测的近似值"
+      "$value": "96px",
+      "$extensions": { "com.ddmc": { "label": "手机外壳·侧边按钮长度", "provisional": true } },
+      "$description": "手机外壳右侧侧边按钮（电源键）的长度。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：iPhone 16 Pro 没有侧键长度的官方数值，取 96，是按产品图目测近似的取值"
+    },
+    "camera-control-top": {
+      "$type": "dimension",
+      "$value": "520px",
+      "$extensions": { "com.ddmc": { "label": "手机外壳·相机控制位置", "provisional": true } },
+      "$description": "手机外壳右侧相机控制（Camera Control，在右侧下半部）上沿到机身上沿（含机身边缘）的距离。真机上它与机身齐平、不凸出，外壳把它画成右侧机身边缘上的一段：宽度就是 device-shell.edge-width，颜色 device-shell.camera-control-color。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：iPhone 16 Pro 没有它位置的官方数值，取 520，是按产品图目测近似的取值"
+    },
+    "camera-control-height": {
+      "$type": "dimension",
+      "$value": "62px",
+      "$extensions": { "com.ddmc": { "label": "手机外壳·相机控制长度", "provisional": true } },
+      "$description": "手机外壳右侧相机控制的长度。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛。规格依据：iPhone 16 Pro 没有它长度的官方数值，取 62，是按产品图目测近似的取值"
     },
     "body-color": {
       "$type": "color",
       "$value": "{color.neutral.1000}",
       "$extensions": { "com.ddmc": { "label": "手机外壳·机身颜色", "provisional": true } },
-      "$description": "手机外壳的黑色玻璃边框与刘海：纯黑，深浅两个主题相同（不登记深色取值）。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观），黑色机身"
+      "$description": "手机外壳的黑色玻璃边框：纯黑，深浅两个主题相同（不登记深色取值）。外壳顶部不画刘海也不画灵动岛（iPhone 16 Pro 本来有灵动岛，按要求不画；页面状态栏 StatusBar 自己画的灵动岛胶囊在外壳里隐藏、保留占位）。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛，黑色钛金属外观"
     },
     "edge-color": {
       "$type": "color",
       "$value": "{color.neutral.700}",
       "$extensions": { "com.ddmc": { "label": "手机外壳·机身边缘颜色", "provisional": true } },
-      "$description": "手机外壳机身最外一圈边缘：深灰 #4D4D4D（原始灰 color.neutral.700），与黑色边框分开、看得出立体感；深色舞台（#1A1A1A）与查看器深色页面底（#0C0C0C）上靠它看出机身轮廓。深浅两个主题相同。没有取更暗的 #2D2D2D（color.neutral.800）：那是暗黑模式登记的夜间原始色，只给夜间取值用（packages/tokens/test/dark-mode.test.ts 守着）。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观），取值是代为决定的"
+      "$description": "手机外壳机身最外一圈边缘（黑色钛金属边框）：深灰 #4D4D4D（原始灰 color.neutral.700），与黑色边框分开、看得出立体感；深色舞台（#1A1A1A）与查看器深色页面底（#0C0C0C）上靠它看出机身轮廓。深浅两个主题相同。没有取更暗的 #2D2D2D（color.neutral.800）：那是暗黑模式登记的夜间原始色，只给夜间取值用（packages/tokens/test/dark-mode.test.ts 守着）。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛，取值是代为决定的（沿用上一版外壳）"
     },
     "button-color": {
       "$type": "color",
       "$value": "{color.neutral.700}",
       "$extensions": { "com.ddmc": { "label": "手机外壳·侧键颜色", "provisional": true } },
-      "$description": "手机外壳的侧键（静音键、两个音量键、电源键）：与机身边缘同一个深灰 #4D4D4D（原始灰 color.neutral.700），侧键是机身边框的一部分；单独登记，以后要区分可以只改这一个。深浅两个主题相同。出处：设计负责人 2026-10-13 参考图（iPhone 刘海屏真机外观），取值是代为决定的"
+      "$description": "手机外壳凸出的侧键（操作按钮、两个音量键、侧边按钮）：与机身边缘同一个深灰 #4D4D4D（原始灰 color.neutral.700），侧键是机身边框的一部分；单独登记，以后要区分可以只改这一个。深浅两个主题相同。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛，取值是代为决定的（沿用上一版外壳）"
+    },
+    "camera-control-color": {
+      "$type": "color",
+      "$value": "{color.neutral.500}",
+      "$extensions": { "com.ddmc": { "label": "手机外壳·相机控制颜色", "provisional": true } },
+      "$description": "手机外壳右侧的相机控制：中灰 #808080（原始灰 color.neutral.500）。它与机身边缘齐平、画在边缘上，要靠颜色和边缘（#4D4D4D）分开。没有取更暗的 #1A1A1A（color.neutral.900）：文档站深色舞台就是 #1A1A1A，画出来像边缘断了一截；#5C5C5C、#515151、#2D2D2D 这几档是暗黑模式登记的夜间原始色，只给夜间取值用（packages/tokens/test/dark-mode.test.ts 守着）。深浅两个主题相同。出处：设计负责人 2026-10-14 要求改为 iPhone 16 Pro 外观、去掉灵动岛，取值是代为决定的"
     }
   }
 }

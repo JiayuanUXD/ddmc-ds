@@ -1,5 +1,6 @@
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
+import { useInDeviceShell } from '../device/in-device-shell.js'
 import { statusBarMeta } from './status-bar.meta.js'
 
 export type StatusBarTheme = 'light' | 'dark'
@@ -49,9 +50,14 @@ const markers = componentMarkers(statusBarMeta)
 
 /**
  * iOS 状态栏 mockup：仅用于设计稿还原/预览截图，真实 App 内由系统渲染，不要在业务页面里使用。
+ *
+ * 正中的灵动岛胶囊（data-part="dynamic-island"）：放在 App 页面预览的手机外壳里时不可见、保留占位（设计负责人 2026-10-14：页面的设备外壳用 iPhone 16 Pro 的，
+ * 且去掉顶部的灵动岛），时间与信号、Wi-Fi、电池图标的位置不变。在不在外壳里由外壳给的上下文决定（../device/in-device-shell.tsx），不是属性；
+ * 外壳以外（组件预览、截图基准）照旧显示。
  */
 export function StatusBar({ time = '9:41', theme = 'light', className }: StatusBarProps) {
   const color = theme === 'dark' ? vars.color.text.primary : vars.color.text.inverse
+  const inDeviceShell = useInDeviceShell()
 
   return (
     <div {...markers} className={['relative flex w-full items-stretch', className].filter(Boolean).join(' ')} style={{ height: vars.statusBar.height }}>
@@ -61,8 +67,14 @@ export function StatusBar({ time = '9:41', theme = 'light', className }: StatusB
 
       <div className="flex shrink-0 items-start" style={{ paddingTop: vars.space['10'] }}>
         <div
+          data-part="dynamic-island"
           className="rounded-full"
-          style={{ width: vars.statusBar.pillWidth, height: vars.statusBar.pillHeight, background: vars.statusBar.pillBg }}
+          style={{
+            width: vars.statusBar.pillWidth,
+            height: vars.statusBar.pillHeight,
+            background: vars.statusBar.pillBg,
+            visibility: inDeviceShell ? 'hidden' : undefined,
+          }}
         />
       </div>
 

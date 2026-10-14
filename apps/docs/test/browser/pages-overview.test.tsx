@@ -349,7 +349,8 @@ describe('页面总览：缩略图 iframe', () => {
     await expect.poll(() => frameOf(cards[0]!), LAZY_WAIT).not.toBeNull()
     expect(document.querySelectorAll('[data-docs-article] iframe'), '只有进入视口的那一张挂载').toHaveLength(1)
     const frame = frameOf(cards[0]!)!
-    expect(frame.dataset.previewSrc, '默认状态：地址里没有 state').toBe(`/preview.html?kind=page&id=${entry.id}`)
+    // 设计负责人 2026-10-14 起地址多一个 shell=1（缩略图在手机外壳的屏幕里，iframe 里的页面按它隐藏状态栏自己画的灵动岛），原来是 `/preview.html?kind=page&id=${entry.id}`
+    expect(frame.dataset.previewSrc, '默认状态：地址里没有 state').toBe(`/preview.html?kind=page&id=${entry.id}&shell=1`)
     expect(frame.tabIndex, 'tabindex=-1：Tab 不会停在它上面').toBe(-1)
     expect(frame.getAttribute('aria-hidden'), '缩略图只是装饰，名称就在旁边').toBe('true')
     expect(getComputedStyle(frame).pointerEvents).toBe('none')

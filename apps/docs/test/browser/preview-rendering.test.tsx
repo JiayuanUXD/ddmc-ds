@@ -112,6 +112,61 @@ describe('页面预览：product-detail 的沉浸式头部与 HomeIndicator', ()
   })
 })
 
+// 设计负责人 2026-10-14：页面预览的手机外壳改为 iPhone 16 Pro 外观、去掉顶部的灵动岛——页面状态栏 StatusBar 自己画的灵动岛胶囊在外壳里隐藏、保留占位。
+// 文档站的外壳画在父文档（页面详情、页面总览卡片），页面在预览 iframe 里，父文档的样式与 React 上下文都进不了 iframe：外壳那两处给预览地址加 shell=1，
+// 预览页按它把页面放进 InDeviceShell（@ddmc-ds/ui/device-shell）。不带 shell 的预览（单独打开、组件页的 StatusBar 示例）照旧显示胶囊。
+describe('页面预览：地址带 shell=1（在手机外壳的屏幕里）时隐藏状态栏的灵动岛、保留占位', () => {
+  /** 状态栏里各部分相对状态栏左上角的位置与大小：灵动岛胶囊、时间、三个图标 */
+  function statusBarLayout(bar: Element) {
+    const base = bar.getBoundingClientRect()
+    const box = (element: Element) => {
+      const r = element.getBoundingClientRect()
+      return [r.left - base.left, r.top - base.top, r.width, r.height]
+    }
+    return { island: box(bar.querySelector('[data-part="dynamic-island"]')!), time: box(bar.querySelector('span')!), icons: [...bar.querySelectorAll('svg')].map(box) }
+  }
+
+  it('shell=1：胶囊不可见，胶囊、时间与图标的位置和不带 shell 时一样；不带 shell：照旧显示', async () => {
+    const screen = await render(
+      <>
+        <div data-testid="shell">
+          <MemoryRouter initialEntries={['/?kind=page&id=cart&shell=1']}>
+            <PreviewPage />
+          </MemoryRouter>
+        </div>
+        <div data-testid="plain">
+          <MemoryRouter initialEntries={['/?kind=page&id=cart']}>
+            <PreviewPage />
+          </MemoryRouter>
+        </div>
+      </>,
+    )
+    const bar = (id: string) => screen.container.querySelector<HTMLElement>(`[data-testid="${id}"] [data-ddmc-component="StatusBar"]`)
+    await vi.waitFor(() => {
+      if (!bar('shell') || !bar('plain')) throw new Error('页面还没画出状态栏')
+    })
+    const island = (id: string) => bar(id)!.querySelector<HTMLElement>('[data-part="dynamic-island"]')
+    expect(island('shell'), '胶囊带 data-part="dynamic-island"').not.toBeNull()
+    expect(getComputedStyle(island('shell')!).visibility, 'shell=1：隐藏').toBe('hidden')
+    expect(getComputedStyle(island('plain')!).visibility, '不带 shell：照旧显示').toBe('visible')
+    expect(getComputedStyle(island('plain')!).backgroundColor, '不带 shell：照旧是黑色胶囊').toBe('rgb(0, 0, 0)')
+    expect(statusBarLayout(bar('shell')!).icons).toHaveLength(3)
+    expect(statusBarLayout(bar('shell')!), '占位不变').toEqual(statusBarLayout(bar('plain')!))
+  })
+
+  it('组件预览（StatusBar 的示例）不在外壳里：胶囊照旧显示', async () => {
+    await render(
+      <MemoryRouter initialEntries={['/?kind=component&name=StatusBar&demo=light']}>
+        <PreviewComponent />
+      </MemoryRouter>,
+    )
+    await vi.waitFor(() => {
+      if (!document.querySelector('[data-ddmc-component="StatusBar"] [data-part="dynamic-island"]')) throw new Error('还没画出状态栏的胶囊')
+    })
+    expect(getComputedStyle(document.querySelector('[data-ddmc-component="StatusBar"] [data-part="dynamic-island"]')!).visibility).toBe('visible')
+  })
+})
+
 describe('组件预览：HeroUI 风格——按层区分尺寸行为', () => {
   it(
     'ui 层（Button）：预览 iframe 比旧的 420px 固定高度矮，且按钮在 iframe 内水平居中',
