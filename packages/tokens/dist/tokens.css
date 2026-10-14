@@ -138,7 +138,7 @@
   --coupon-card-stamp-size: 40px;
   --device-shell-action-button-height: 44px;
   --device-shell-action-button-top: 140px;
-  --device-shell-bezel-width: 7px;
+  --device-shell-bezel-width: 10px;
   --device-shell-body-color: #000000;
   --device-shell-body-radius: 74px;
   --device-shell-button-color: #4D4D4D;
@@ -147,7 +147,7 @@
   --device-shell-camera-control-height: 62px;
   --device-shell-camera-control-top: 520px;
   --device-shell-edge-color: #4D4D4D;
-  --device-shell-edge-width: 7px;
+  --device-shell-edge-width: 4px;
   --device-shell-power-button-height: 96px;
   --device-shell-power-button-top: 220px;
   --device-shell-screen-radius: 60px;

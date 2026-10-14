@@ -85,7 +85,7 @@ describe('手机外壳的设计变量（设计负责人 2026-10-13；2026-10-14 
       expect(meta?.provisional, `${key} 标暂定`).toBe(true)
       expect(token.$description, `${key} 的说明写出处`).toContain(SOURCE_NOTE)
       expect(token.$description, `${key} 不写 Figma 节点`).not.toMatch(/\d+:\d+/)
-      expect(token.$description, `${key} 不再写刘海屏参考图`).not.toContain('刘海屏')
+      expect(token.$description, `${key} 不再写上一版的出处（刘海屏参考图）`).not.toContain('刘海屏真机外观')
     }
   })
 
@@ -107,13 +107,16 @@ describe('手机外壳的设计变量（设计负责人 2026-10-13；2026-10-14 
       expect(description, `${key} 不写毫米数`).not.toMatch(/\d\s*mm/)
     }
     for (const key of ESTIMATED) expect(source()[key]!.$description, key).toContain('公开资料估算')
+    // 评审修复（主会话裁定）：黑边与边缘合计 14 按公开尺寸估算，怎么拆按产品图目测
+    for (const key of ['bezel-width', 'edge-width']) expect(source()[key]!.$description, `${key} 的拆分是目测`).toContain('目测近似')
     for (const [key, token] of Object.entries(source())) expect(token.$description, `${key} 不说成官方规格`).not.toMatch(/官方规格[是为]/)
   })
 
-  // 主会话裁定的取值：黑边 + 机身边缘 = 屏幕边缘到机身外沿约 14.8 pt × 0.970 ≈ 14，拆成黑边 7、边缘 7；屏幕圆角约 62 pt × 0.970 ≈ 60；机身外圆角同心 74
-  it('iPhone 16 Pro 外观的取值：黑边 7、机身边缘 7（合计 14）、屏幕圆角 60、机身外圆角 74；侧键凸出 3', () => {
-    expect(px('device-shell.bezel-width')).toBe(7)
-    expect(px('device-shell.edge-width')).toBe(7)
+  // 主会话裁定的取值：黑边 + 机身边缘 = 屏幕边缘到机身外沿约 14.8 pt × 0.970 ≈ 14；评审修复时拆分由 7/7 改为黑边 10、边缘 4（黑色钛金属边框正面看是一圈细边）；
+  // 屏幕圆角约 62 pt × 0.970 ≈ 60；机身外圆角同心 74
+  it('iPhone 16 Pro 外观的取值：黑边 10、机身边缘 4（合计 14）、屏幕圆角 60、机身外圆角 74；侧键凸出 3', () => {
+    expect(px('device-shell.bezel-width')).toBe(10)
+    expect(px('device-shell.edge-width')).toBe(4)
     expect(px('device-shell.screen-radius')).toBe(60)
     expect(px('device-shell.body-radius')).toBe(74)
     expect(px('device-shell.button-width')).toBe(3)
@@ -159,7 +162,7 @@ describe('手机外壳的设计变量（设计负责人 2026-10-13；2026-10-14 
 
   // 评审 I1：导出查看器在视口窄于外壳时不画外壳。断点登记在 viewer 自己的 app 层变量里（媒体查询里不能用 var()，查看器运行时读它拼查询），
   // 取值钉住为外壳总宽（屏幕 + 两侧黑边、边缘、侧键）再加两侧各 space.16 的留白，外壳尺寸变了它要跟着改
-  // 2026-10-14 外壳改为 iPhone 16 Pro 外观后外壳总宽 424（390 + 两侧各 7 + 7 + 3），断点 = 424 + 2 × 16 = 456
+  // 2026-10-14 外壳改为 iPhone 16 Pro 外观后外壳总宽 424（390 + 两侧各黑边 10 + 边缘 4 + 侧键 3），断点 = 424 + 2 × 16 = 456
   it('导出查看器显示外壳的最小视口宽度 viewer.breakpoint-device-shell = 外壳总宽（屏幕 + 两侧黑边、边缘、侧键）+ 两侧各 space.16', () => {
     const shellWidth = px('layout.screen.width') + 2 * (px('device-shell.bezel-width') + px('device-shell.edge-width') + px('device-shell.button-width'))
     expect(shellWidth).toBe(424)

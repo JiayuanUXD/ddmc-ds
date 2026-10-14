@@ -112,14 +112,14 @@ describe('手机外壳 DeviceShell（设计负责人 2026-10-13；2026-10-14 改
     expect([root.offsetWidth, root.offsetHeight], '外框把侧键算进自己的尺寸').toEqual([OUTER.width, OUTER.height])
   })
 
-  // 取值见 packages/tokens/src/app/device-shell.json：iPhone 16 Pro 屏幕边缘到机身外沿约 14.8 pt，按屏幕宽度比 390/402 缩放 ≈ 14，分成黑边 7、边缘 7；
-  // 屏幕圆角约 62 pt × 0.970 ≈ 60；机身外圆角与屏幕同心 74
-  it('机身：黑色、黑边 7、外圆角 74，边缘是一圈 7 宽的深灰；屏幕圆角 60（iPhone 16 Pro 外观，按 390/402 缩放）', async () => {
+  // 取值见 packages/tokens/src/app/device-shell.json：iPhone 16 Pro 屏幕边缘到机身外沿约 14.8 pt，按屏幕宽度比 390/402 缩放 ≈ 14，分成黑边 10、边缘 4
+  // （评审修复：原来 7/7，深灰一圈比实拍显眼）；屏幕圆角约 62 pt × 0.970 ≈ 60；机身外圆角与屏幕同心 74
+  it('机身：黑色、黑边 10、外圆角 74，边缘是一圈 4 宽的深灰；屏幕圆角 60（iPhone 16 Pro 外观，按 390/402 缩放）', async () => {
     const { root } = await renderShell()
     const body = getComputedStyle(part(root, 'body'))
     expect(body.backgroundColor).toBe(BLACK)
-    expect(body.paddingTop, '黑边').toBe('7px')
-    expect(body.borderTopWidth, '机身边缘').toBe('7px')
+    expect(body.paddingTop, '黑边').toBe('10px')
+    expect(body.borderTopWidth, '机身边缘').toBe('4px')
     expect(body.borderTopLeftRadius, '机身外圆角').toBe('74px')
     expect(body.borderTopColor, '边缘是灰，不是机身的黑').not.toBe(BLACK)
     const screenStyle = getComputedStyle(part(root, 'screen'))

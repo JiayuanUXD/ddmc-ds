@@ -1,8 +1,8 @@
-// `preview.html?kind=page&id=...&state=...&shell=1`：iframe 里渲染的整页预览，独立于文档站外壳。
+// `preview.html?kind=page&id=...&shell=1&state=...`：iframe 里渲染的整页预览，独立于文档站外壳。
 // `PageView` 自己会包一层 `DeviceProvider`（layout.screen，390×844，D-7），这里不需要再包一层。
 //
 // `shell=1`：这个预览放在手机外壳的屏幕里（页面详情、页面总览卡片的外壳画在父文档里，设计负责人 2026-10-14 起是 iPhone 16 Pro 外观、去掉顶部的灵动岛）。
-// 父文档的样式与 React 上下文都进不了 iframe，所以由地址告诉预览：带 shell=1 就把页面放进 InDeviceShell（@ddmc-ds/ui/device-shell），
+// 父文档的样式与 React 上下文都进不了 iframe，所以由地址告诉预览：带 shell=1（参数名与写法见 page-preview-src.ts）就把页面放进 InDeviceShell（@ddmc-ds/ui/device-shell），
 // 页面状态栏自己画的灵动岛胶囊隐藏、保留占位。不带（单独打开 preview.html、组件预览）照旧显示胶囊。
 //
 // 阶段 2 任务 7：id/state 都改从查询参数读，不再是 `/preview/page/:id` 路径参数 + `?state=` 混合
@@ -15,6 +15,7 @@ import { useSearchParams } from 'react-router'
 import { contentSource } from '../data/content-source.js'
 import { findPage } from '../data/content.js'
 import { pageRegistry } from '../data/demos.js'
+import { isInShell } from './page-preview-src.js'
 
 function handleIssue(issue: Issue): void {
   // 页面配置在 content/ 里维护，预期不会触发；保留一个可见的兜底而不是静默吞掉运行时问题。
@@ -25,7 +26,7 @@ export function PreviewPage() {
   const [searchParams] = useSearchParams()
   const id = searchParams.get('id')
   const state = searchParams.get('state') ?? undefined
-  const inShell = searchParams.get('shell') === '1'
+  const inShell = isInShell(searchParams)
   const config = id ? findPage(id) : undefined
 
   if (!config) {
