@@ -1,0 +1,68 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/component-preview-height/packages/ui
+
+ ❯ |browser (chromium)| test/browser/device-size.test.tsx (6 tests | 2 failed) 233ms
+     × size="content"：宽度仍是 390（layout.screen.width），高度等于内容高度，不固定成 844 108ms
+     × size="content"：内容比一屏还高时容器跟着变高，不被夹在 844 80ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/device-size.test.tsx > DeviceProvider 的 size（2026-10-14） > size="content"：宽度仍是 390（layout.screen.width），高度等于内容高度，不固定成 844
+AssertionError: expected [ 390, 844 ] to deeply equal [ 390, 120 ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-size.test.tsx/DeviceProvider---size-2026-10-14--size--content-------390-layout-screen-width----------------844-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    390,[22m
+[32m-   120,[39m
+[31m+   844,[39m
+[2m  ][22m
+
+ ❯ test/browser/device-size.test.tsx:72:38
+     70|     )
+     71|     const rect = screen.container.querySelector('[data-ddmc-device]')!…
+     72|     expect([rect.width, rect.height]).toEqual([390, CONTENT_HEIGHT])
+       |                                      ^
+     73|   })
+     74|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |browser (chromium)| test/browser/device-size.test.tsx > DeviceProvider 的 size（2026-10-14） > size="content"：内容比一屏还高时容器跟着变高，不被夹在 844
+AssertionError: expected [ 390, 844 ] to deeply equal [ 390, 964 ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-size.test.tsx/DeviceProvider---size-2026-10-14--size--content----------------------844-1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    390,[22m
+[32m-   964,[39m
+[31m+   844,[39m
+[2m  ][22m
+
+ ❯ test/browser/device-size.test.tsx:84:38
+     82|     )
+     83|     const rect = screen.container.querySelector('[data-ddmc-device]')!…
+     84|     expect([rect.width, rect.height]).toEqual([390, tall])
+       |                                      ^
+     85|   })
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  10:31:38
+   Duration  1.83s (transform 0ms, setup 147ms, import 718ms, tests 233ms, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/component-preview-height/packages/ui:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run test/browser/device-size.test.tsx

@@ -1,0 +1,34 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/component-preview-height/apps/docs
+
+ ❯ |browser (chromium)| test/browser/component-preview-height.test.tsx (7 tests | 1 failed) 1741ms
+     × blocks（楼层自带页边距）（PromoBar）：文档不比 iframe 高，scrollTop 设成 100 读回 0；设备容器宽度还是设备宽度、高度是内容高度，不是整屏 377ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/component-preview-height.test.tsx > 组件示例预览：不能被滚动（设计负责人 2026-10-14） > blocks（楼层自带页边距）（PromoBar）：文档不比 iframe 高，scrollTop 设成 100 读回 0；设备容器宽度还是设备宽度、高度是内容高度，不是整屏
+AssertionError: 文档高 135 不能比 iframe 高 126: expected 135 to be less than or equal to 126
+
+Failure screenshot:
+  - test/browser/__screenshots__/component-preview-height.test.tsx/-------------------2026-10-14--blocks----------PromoBar-------iframe---scrollTop----100----0---------------------------1.png
+
+ ❯ expectNotScrollable test/browser/component-preview-height.test.tsx:46:99
+     44| function expectNotScrollable({ frame, doc }: MountedPreview): void {
+     45|   const scroller = doc.scrollingElement!
+     46|   expect(scroller.scrollHeight, `文档高 ${scroller.scrollHeight} 不能比 ifra…
+       |                                                                                                   ^
+     47|   scroller.scrollTop = 100
+     48|   expect(scroller.scrollTop, '滚轮一滚也滚不动').toBe(0)
+ ❯ test/browser/component-preview-height.test.tsx:64:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  11:04:07
+   Duration  4.13s (transform 0ms, setup 142ms, import 968ms, tests 1.74s, environment 0ms)
+
+undefined
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/component-preview-height/apps/docs:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/component-preview-height.test.tsx
