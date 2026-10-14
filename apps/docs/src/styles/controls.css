@@ -42,3 +42,18 @@
 .docs-select-input:disabled {
   cursor: not-allowed;
 }
+
+/* 强调色按钮（评审修复，主会话裁定 2026-10-14）：动效页演示区的「播放」原来是约 24 高、12 号字的小按钮，挨着 32 高的下拉框高低不齐。
+ * 高度、左右内边距、全圆角与文字（docs.text.label，类名写在调用处）取文档站现有的按钮——链接小标签 .docs-link-chip（shell.css，HeroUI 实测高 32、左右 12、全圆角）；
+ * 颜色仍是强调色底、强调色上的文字：演示区的底就是小标签的灰（docs.color.surface-muted），灰底按钮放上去看不出来，而且「播放」是这里唯一的主操作。
+ * 手形光标由调用处的 .docs-pressable 给（shell.css） */
+.docs-accent-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-32);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-full);
+  background-color: var(--docs-color-accent);
+  color: var(--docs-color-on-accent);
+}

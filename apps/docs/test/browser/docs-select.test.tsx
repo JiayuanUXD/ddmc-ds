@@ -170,3 +170,54 @@ describe('改选项照旧切换页面状态', () => {
     await expect.element(screen.getByTitle('页面预览')).toHaveAttribute('src', expect.stringContaining('state=empty'))
   })
 })
+
+// 评审修复（主会话裁定，2026-10-14）：动效页那一行原来是 32 高的下拉框挨着约 24 高、12 号字的「播放」小按钮。「播放」改成与下拉框同高（32），
+// 样式取文档站现有按钮（.docs-link-chip 的高度、左右内边距、全圆角与 docs.text.label 文字），颜色仍是强调色（演示区的底就是 surface-muted，
+// 小标签的灰底放上去看不出来）；标签、下拉框、按钮垂直居中对齐
+describe('动效页那一行：「播放」与下拉框同高，标签、下拉框、按钮垂直居中', () => {
+  /** 用一个临时元素量某一组类的样式（高度、内边距、圆角、文字） */
+  function chipStyle() {
+    const probe = document.createElement('a')
+    probe.className = 'docs-link-chip docs-text-label'
+    probe.textContent = '链接'
+    document.body.append(probe)
+    const style = getComputedStyle(probe)
+    const result = { height: probe.getBoundingClientRect().height, paddingLeft: style.paddingLeft, paddingRight: style.paddingRight, radius: style.borderTopLeftRadius, font: [style.fontFamily, style.fontSize, style.fontWeight, style.lineHeight] }
+    probe.remove()
+    return result
+  }
+
+  it.each(['浅色', '深色'] as const)('%s主题：「播放」高 --size-32，与下拉框同高；高度、内边距、圆角、文字同文档站的链接小标签；强调色底、强调色上的文字', async (label) => {
+    await page.viewport(DESKTOP.width, DESKTOP.height)
+    const screen = await renderAt('/tokens/motion')
+    await screen.getByRole('radio', { name: label }).click()
+    const play = screen.getByRole('button', { name: '播放' })
+    await expect.element(play).toBeInTheDocument()
+    const button = play.element() as HTMLElement
+    const select = await selectAt(screen, '时长')
+    const style = getComputedStyle(button)
+    const chip = chipStyle()
+    expect(button.getBoundingClientRect().height, '高 --size-32').toBe(parseFloat(cssVar('--size-32')))
+    expect(button.getBoundingClientRect().height, '与下拉框同高').toBe(select.getBoundingClientRect().height)
+    expect({ height: button.getBoundingClientRect().height, paddingLeft: style.paddingLeft, paddingRight: style.paddingRight, radius: style.borderTopLeftRadius, font: [style.fontFamily, style.fontSize, style.fontWeight, style.lineHeight] }, '同链接小标签').toEqual(chip)
+    expect(style.backgroundColor, '强调色底').toBe(styleOfClass('docs-bg-accent').backgroundColor)
+    expect(style.color, '强调色上的文字').toBe(styleOfClass('docs-fg-on-accent').color)
+    expect(style.cursor, '手形光标').toBe('pointer')
+  })
+
+  it('标签、两个下拉框、「播放」的垂直中心在同一条线上', async () => {
+    await page.viewport(DESKTOP.width, DESKTOP.height)
+    const screen = await renderAt('/tokens/motion')
+    const play = screen.getByRole('button', { name: '播放' })
+    await expect.element(play).toBeInTheDocument()
+    const duration = await selectAt(screen, '时长')
+    const easing = await selectAt(screen, '缓动')
+    const labels = [duration, easing].map((select) => select.closest('label')!.querySelector('span')!)
+    const center = (element: Element) => {
+      const box = element.getBoundingClientRect()
+      return box.top + box.height / 2
+    }
+    const reference = center(play.element())
+    for (const element of [duration, easing, ...labels]) expect(center(element), element.textContent ?? '').toBeCloseTo(reference, 0)
+  })
+})

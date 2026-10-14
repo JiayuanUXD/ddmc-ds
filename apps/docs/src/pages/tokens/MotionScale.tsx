@@ -48,7 +48,8 @@ function MotionDemo() {
             ))}
           </DocsSelect>
         </label>
-        <Pressable onPress={() => setActive((v) => !v)} className="docs-pressable w-fit rounded-4 docs-bg-accent px-9 py-4 type-standard-12 docs-fg-on-accent">
+        {/* 与下拉框同高（32），样式见 styles/controls.css 的 .docs-accent-button（评审修复，主会话裁定 2026-10-14：原来是约 24 高的 12 号字小按钮，这一行高低不齐） */}
+        <Pressable onPress={() => setActive((v) => !v)} className="docs-pressable docs-accent-button docs-text-label">
           播放
         </Pressable>
       </div>
