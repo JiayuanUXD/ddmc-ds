@@ -6,6 +6,9 @@
 // 弹窗类示例（Dialog、Sheet、Toast、Menu、ImageViewer）自己在里面又包了一层整屏的 DeviceProvider（遮罩要铺满一整屏才有意义），
 // 那一层不动，外层跟着内容（含那一层）走。骨架 SheetTemplate 里面也有一层整屏的 DeviceProvider，但它是骨架，走整屏分支：外层也是整屏，不跟着内容走。
 //
+// 设计负责人 2026-10-14「弹窗示例的白边也修一下」：测量盒子的直接子元素是整屏设备容器时不加预览内边距（24），这层整屏容器占满 390 宽，
+// iframe 高度就是 844（原来是 342 宽的 flex 子项、iframe 高 892，遮罩四周露出一圈白边）；普通组件示例仍有 24 的内边距。见下面「弹窗类示例：整屏容器占满预览」。
+//
 // 这里用真实的 ExamplePreview（真实 iframe + 真实的 postMessage 高度上报），和文档站里用户看到的一样；断言的是 iframe 里文档的滚动事实，
 // 不是某个类名。scrollTop 设成 100 再读回：能滚的文档读回 100，滚不动的读回 0。
 import { values } from '@ddmc-ds/tokens'
@@ -74,22 +77,6 @@ describe('组件示例预览：不能被滚动（设计负责人 2026-10-14）',
   )
 
   it(
-    '弹窗类示例（Dialog 的 confirm）：自己那一层整屏容器仍是 844 高，外层跟着内容走，iframe 里照样滚不动',
-    async () => {
-      const mounted = await mountPreview('Dialog', 'confirm', false, '[data-ddmc-component="Dialog"]')
-      expectNotScrollable(mounted)
-      const devices = devicesIn(mounted.doc)
-      expect(devices, '外层（预览入口包的）一层 + 示例自己的整屏一层').toHaveLength(2)
-      const [outer, inner] = devices
-      // 只钉高度：弹窗示例里那层容器是预览内边距（p-24）撑出来的 flex 子项，宽度会被压到 342，这是原来就有的样子，这次不动它
-      expect(inner!.getBoundingClientRect().height, '示例自己包的整屏容器仍是整屏高').toBe(DEVICE.height)
-      expect(outer!.getBoundingClientRect().height, '外层跟着内容走，内容就是里面那个整屏容器加上预览内边距').toBeGreaterThanOrEqual(DEVICE.height)
-      expect(outer!.getBoundingClientRect().height, 'iframe 高度等于内容高度').toBeCloseTo(mounted.frame.getBoundingClientRect().height, 0)
-    },
-    30_000,
-  )
-
-  it(
     '骨架示例（SecondaryTemplate）：仍是整屏——iframe 与设备容器都是 844 高，不跟着内容走',
     async () => {
       const mounted = await mountPreview('SecondaryTemplate', 'default', true, '[data-ddmc-template="secondary"]')
@@ -97,6 +84,69 @@ describe('组件示例预览：不能被滚动（设计负责人 2026-10-14）',
       expect(device!.getBoundingClientRect().height).toBe(DEVICE.height)
       expect(mounted.frame.getBoundingClientRect().height).toBe(DEVICE.height)
       expectNotScrollable(mounted)
+    },
+    30_000,
+  )
+})
+
+// 设计负责人 2026-10-14「弹窗示例的白边也修一下」：弹窗类示例（Dialog、Sheet、Toast、Menu、ImageViewer）自己在里面包了一层整屏 DeviceProvider（390×844，
+// 遮罩要铺满一整屏）。预览入口的测量盒子原来对 ui/biz 层示例一律加 24 的内边距，这层整屏容器成了 342 宽的 flex 子项，iframe 高 892（844 + 48），遮罩四周露出一圈白边。
+// 现在测量盒子的直接子元素是整屏设备容器（[data-ddmc-device]）时不加内边距：整屏容器占满 iframe（390×844，左上角在 0,0），iframe 高度就是 844。
+// 断言的是几何事实（整屏容器相对 iframe 视口的位置与尺寸、iframe 的高度、文档与外层容器的滚动），不是某个类名。
+describe('弹窗类示例：整屏容器占满预览，遮罩四周没有白边（设计负责人 2026-10-14）', () => {
+  it.each([
+    ['Dialog', 'confirm'],
+    ['Sheet', 'auto'],
+    ['Toast', 'basic'],
+    ['Menu', 'default'],
+    ['ImageViewer', 'single'],
+  ])(
+    '%s（%s）：整屏容器宽 = iframe 宽、左上角在 (0,0)、高 844；iframe 高 844；文档滚不动；外层容器没有可滚的内容',
+    async (name, demo) => {
+      // 等到里面那层整屏容器出现（嵌套的两层 [data-ddmc-device]）；Toast、Menu 的浮层 DOM 不带观测标记，不等浮层本身，容器几何与它无关
+      const mounted = await mountPreview(name, demo, false, '[data-ddmc-device] [data-ddmc-device]')
+      const devices = devicesIn(mounted.doc)
+      expect(devices, '外层（预览入口包的）一层 + 示例自己的整屏一层').toHaveLength(2)
+      const [outer, inner] = devices
+      const frameRect = mounted.frame.getBoundingClientRect()
+      const rect = inner!.getBoundingClientRect()
+      // 一条断言列全：iframe 宽高、整屏容器相对 iframe 视口的位置与尺寸（改前是 iframe 892 高、整屏容器 (24,24) 342 宽，差别一眼看全）
+      expect(
+        { iframe: [frameRect.width, frameRect.height], device: [rect.left, rect.top, rect.width, rect.height] },
+        '示例自己包的整屏容器占满 iframe：iframe 390×844（没有预览内边距的 2×24）；整屏容器左上角在 (0,0)，宽 = iframe 宽，高 = 整屏高',
+      ).toEqual({ iframe: [DEVICE.width, DEVICE.height], device: [0, 0, DEVICE.width, DEVICE.height] })
+      expect(outer!.getBoundingClientRect().height, '外层跟着内容走，内容就是里面那个整屏容器').toBe(DEVICE.height)
+      expectNotScrollable(mounted)
+      expect(outer!.scrollHeight, '外层设备容器没有可滚的内容').toBeLessThanOrEqual(outer!.clientHeight)
+      expect(outer!.scrollTop, '外层设备容器没有被滚动').toBe(0)
+    },
+    30_000,
+  )
+
+  it(
+    '普通组件示例（Button）仍有预览内边距 24：测量盒子四边内边距都是 24，示例上沿离 iframe 顶 24，iframe 高 = 示例高 + 2×24',
+    async () => {
+      const mounted = await mountPreview('Button', 'default', false, '[data-ddmc-component="Button"]')
+      const padding = values.space['24']
+      const box = devicesIn(mounted.doc)[0]!.firstElementChild!
+      const style = mounted.doc.defaultView!.getComputedStyle(box)
+      expect([style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft], '测量盒子四边内边距').toEqual([padding, padding, padding, padding])
+      const button = mounted.doc.querySelector('[data-ddmc-component="Button"]')!.getBoundingClientRect()
+      const gap = Number.parseFloat(padding)
+      expect(button.top, '示例上沿离 iframe 顶是内边距').toBe(gap)
+      expect(mounted.frame.getBoundingClientRect().height, 'iframe 高度 = 示例高度 + 上下内边距').toBeCloseTo(button.height + 2 * gap, 0)
+      expectNotScrollable(mounted)
+    },
+    30_000,
+  )
+
+  it(
+    'biz 层示例（ProductCard）也仍有预览内边距 24（只有直接子元素是整屏设备容器时才去掉）',
+    async () => {
+      const mounted = await mountPreview('ProductCard', 'default', false, '[data-ddmc-component="ProductCard"]')
+      const box = devicesIn(mounted.doc)[0]!.firstElementChild!
+      expect(mounted.doc.defaultView!.getComputedStyle(box).paddingLeft).toBe(values.space['24'])
+      expect(mounted.doc.querySelector('[data-ddmc-component="ProductCard"]')!.getBoundingClientRect().top, '示例上沿离 iframe 顶是内边距').toBe(Number.parseFloat(values.space['24']))
     },
     30_000,
   )
@@ -129,7 +179,8 @@ describe('组件示例预览：上报的内容高度向上取整', () => {
 })
 
 // 评审（2026-10-14）：弹窗示例打开后焦点移进浮层（「关闭」按钮）。原来外层设备容器固定 844 高、内容 892 高（里面整屏容器 844 + 预览内边距 48），
-// 浏览器把 overflow: hidden 的外层容器滚动了 12px——内容上移、关闭按钮被裁。外层跟着内容走之后，外层与内容一样高，没有东西可滚。
+// 浏览器把 overflow: hidden 的外层容器滚动了 12px——内容上移、关闭按钮被裁。外层跟着内容走之后，外层与内容一样高，没有东西可滚；
+// 弹窗类示例不再加预览内边距之后，外层与内容都是 844（里面那层整屏容器），这条仍然成立。
 describe('弹窗示例：外层设备容器不会被焦点滚动', () => {
   it('ImageViewer 的 single：焦点进了浮层之后，外层设备容器 scrollHeight 不大于 clientHeight、scrollTop 为 0', async () => {
     const mounted = await mountPreview('ImageViewer', 'single', false, '[data-ddmc-component="ImageViewer"]')

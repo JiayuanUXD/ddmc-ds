@@ -4,6 +4,8 @@
 // 就比 iframe 高出一大截，滚轮一滚组件被滚走、右边出现滚动条。弹窗类示例（Dialog、Sheet、Toast、Menu、ImageViewer）自己在里面
 // 又包了一层整屏的 DeviceProvider（遮罩要铺满一整屏才有意义），那一层不动，这里的容器跟着内容（含那一层）走。
 // 骨架 SheetTemplate 里面也有一层整屏的 DeviceProvider，但它是骨架，走整屏分支：外层也是整屏，不跟着内容走。
+// ui/biz 层示例的测量盒子有一圈预览内边距（24），但示例自己带整屏设备容器（`[data-ddmc-device]` 是测量盒子的直接子元素，弹窗类就是这样）时不加：
+// 整屏容器占满 390 宽，iframe 高度就是整屏高 844，遮罩四周没有白边（设计负责人 2026-10-14「弹窗示例的白边也修一下」；原来那层被内边距挤成 342 宽，iframe 高 892）。
 //
 // 阶段 2 任务 7：这条路径改从查询参数读 name/demo，不再是 `/preview/component/:name/:demo`
 // 这种路径参数——连同 PreviewPage 一起挪到独立的构建入口 `main-preview.tsx`/`preview.html`
@@ -91,9 +93,11 @@ export function PreviewComponent() {
   // 设备容器高度跟着内容走（size="content"）：iframe 高度就是下面 measureRef 的高度，容器不能比它高，否则 iframe 里的文档可以滚动。
   // 楼层自己带页边距（如 mt-page-gutter）：楼层层的 measureRef 是普通块，楼层根节点的上、下外边距会穿过它（外边距折叠）算到它外面，量到的高度就
   // 少了这一截，容器却包得住——iframe 比文档矮 9px，又能滚了，楼层底部那一截也被裁掉。flow-root 让 measureRef 自成块格式化上下文，外边距留在它里面。
+  // ui/biz 层的预览内边距 p-24 让组件不贴着 iframe 的边；示例自己带整屏设备容器（弹窗类：遮罩要铺满一整屏）时，内边距会把这层容器挤成 342 宽的 flex 子项、
+  // 遮罩四周露出白边、iframe 多出 2×24 高，所以直接子元素是 `[data-ddmc-device]` 时内边距去掉（`:has()` 自动识别，不用每个示例标记）。
   return (
     <DeviceProvider size="content">
-      <div ref={measureRef} className={isComponentLayer ? 'flex items-center justify-center p-24' : 'flow-root'}>
+      <div ref={measureRef} className={isComponentLayer ? 'flex items-center justify-center p-24 has-[>[data-ddmc-device]]:p-0' : 'flow-root'}>
         {demo.render()}
       </div>
     </DeviceProvider>
