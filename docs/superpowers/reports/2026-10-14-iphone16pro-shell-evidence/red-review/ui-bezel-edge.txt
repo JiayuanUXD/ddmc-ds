@@ -1,0 +1,37 @@
+命令：(cd packages/ui && pnpm exec vitest run test/browser/device-shell.test.tsx)
+检出：a6adf6b3 + 工作区改动（评审修复 A：只改了测试的期望，设计变量还是 7/7）
+开始：2026-10-14 12:20:54
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/iphone16pro-shell/packages/ui
+
+ ❯ |browser (chromium)| test/browser/device-shell.test.tsx (10 tests | 1 failed) 599ms
+     × 机身：黑色、黑边 10、外圆角 74，边缘是一圈 4 宽的深灰；屏幕圆角 60（iPhone 16 Pro 外观，按 390/402 缩放） 109ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 手机外壳 DeviceShell（设计负责人 2026-10-13；2026-10-14 改为 iPhone 16 Pro 外观、去掉灵动岛） > 机身：黑色、黑边 10、外圆角 74，边缘是一圈 4 宽的深灰；屏幕圆角 60（iPhone 16 Pro 外观，按 390/402 缩放）
+AssertionError: 黑边: expected '7px' to be '10px' // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-shell.test.tsx/-----DeviceShell-------2026-10-13-2026-10-14----iPhone-16-Pro--------------------10-----74-------4-----------60-iPhone-16-Pro------390-402-----1.png
+
+Expected: [32m"[7m10[27mpx"[39m
+Received: [31m"[7m7[27mpx"[39m
+
+ ❯ test/browser/device-shell.test.tsx:121:34
+    119|     const body = getComputedStyle(part(root, 'body'))
+    120|     expect(body.backgroundColor).toBe(BLACK)
+    121|     expect(body.paddingTop, '黑边').toBe('10px')
+       |                                  ^
+    122|     expect(body.borderTopWidth, '机身边缘').toBe('4px')
+    123|     expect(body.borderTopLeftRadius, '机身外圆角').toBe('74px')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  12:20:55
+   Duration  1.85s (transform 0ms, setup 144ms, import 622ms, tests 599ms, environment 0ms)
+
+exit=1
