@@ -78,15 +78,16 @@
 }
 
 /* 页面缩略图：整页实时预览装在手机外壳里（设计负责人 2026-10-13 加，2026-10-14 起 iPhone 16 Pro 外观，@ddmc-ds/ui/device-shell），外壳与页面一起按卡片宽度缩放，不可交互。
- * 外壳在缩略区里水平居中，四周留 --space-16（代为决定）；外壳宽（含两侧侧键）缩到缩略区的内容宽，高度跟着缩放后的外壳走，外壳整个在缩略区里、不裁切。
+ * 外壳宽（含两侧侧键）缩到缩略区的宽，高度跟着缩放后的外壳走，外壳整个在缩略区里、不裁切。
  * 缩放比由 PagesOverview 量（外壳缩放前的尺寸），量好之前缩略区是兜底高度（docs.overview-thumbnail-height）、裁掉放不下的外壳。
  * 缩略区没有底色、边框与圆角（设计负责人 2026-10-14「去掉『页面』的白色背景，因为已经有设备框了，白色背景有些多余」）：缩小的外壳直接放在页面底色上，
  * 深色下靠机身边缘的深灰（device-shell.edge-color）看出轮廓。原来是预览舞台（docs.color.preview-stage）底色、1px 边框（docs.color.border）、--radius-12 圆角，
- * 与组件总览的缩略框（.docs-overview-thumb）一样；组件总览的不动，组件缩略图仍落在舞台上 */
+ * 与组件总览的缩略框（.docs-overview-thumb）一样；组件总览的不动，组件缩略图仍落在舞台上。
+ * 也没有留白（评审修复，2026-10-14）：框去掉以后，原来四周的 --space-16 让外壳左沿比下面的标题往里缩（加上原来 1px 的边框约 17），看着没对齐。现在外壳与标题左对齐、
+ * 与卡片同宽，相邻卡片靠网格的列距（--space-16）隔开；外壳底到标题是卡片自己的间距（.docs-overview-card 的 --space-9） */
 .docs-page-thumb {
   display: flex;
   justify-content: center;
-  padding: var(--space-16);
   overflow: hidden;
 }
 
@@ -126,4 +127,12 @@
   justify-content: center;
   justify-content: safe center;
   overflow-x: auto;
+}
+
+/* 紧凑模式（手机宽度）：外壳比正文列宽，在这一层里横向滚动。正文列两侧各留 --space-16（shell.css 的 [data-compact] .docs-layout），这一层只有正文列宽时，
+ * 外壳在正文列右沿被齐刷刷切掉、右边还露 16 的页面底，像渲染出错（评审修复，2026-10-14）。这一层左右各伸出正文的边距、再用同样的内边距补回：
+ * 切口落在屏幕边缘，外壳起点仍与正文左沿对齐，滚到最右时外壳右边留出同样的边距；这一层正好与视口同宽，整页不多出横向滚动 */
+[data-compact] .docs-page-frame {
+  margin-inline: calc(-1 * var(--space-16));
+  padding-inline: var(--space-16);
 }

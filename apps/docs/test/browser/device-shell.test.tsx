@@ -105,7 +105,14 @@ describe('页面详情 /pages/:id：大预览外面是手机外壳', () => {
       expect([screenRect.width, screenRect.height], '屏幕就是参考机型的大小').toEqual([DEVICE.width, DEVICE.height])
 
       const stage = shell!.closest<HTMLElement>('.docs-page-frame')!
-      expect(getComputedStyle(stage).backgroundColor, '舞台没有底色').toBe('rgba(0, 0, 0, 0)')
+      // 评审修复（2026-10-14）：原来只断言舞台没有底色、body 是页面底色——中间哪一层画了底，外壳背后实际露出的就不是页面底色。
+      // 现在从放外壳的那一层往上直到 body（不含）每一层都没有底色，外壳背后露出的才是 body 的页面底色
+      const painted: string[] = []
+      for (let node: HTMLElement | null = stage; node && node !== document.body; node = node.parentElement) {
+        const color = getComputedStyle(node).backgroundColor
+        if (color !== 'rgba(0, 0, 0, 0)') painted.push(`${node.tagName.toLowerCase()}.${node.className}：${color}`)
+      }
+      expect(painted, '从放外壳的那一层到 body 之间没有画底的祖先').toEqual([])
       expect(getComputedStyle(document.body).backgroundColor, '外壳外面露出的是页面底色').toBe(pageColor)
       const stageBox = rectOf(stage)
       const shellBox = rectOf(shell!)

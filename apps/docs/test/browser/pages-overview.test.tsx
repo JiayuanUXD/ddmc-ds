@@ -591,4 +591,72 @@ describe('页面预览页：窄视口（参考机型宽度 390）', () => {
     stage.scrollLeft = stage.scrollWidth
     expect(inside().right, '滚到最右，外壳右沿在舞台以内').toBe(true)
   })
+
+  // 评审修复（2026-10-14）：舞台去掉底色以后，窄屏时外壳在正文列右沿（离屏幕右边还有 16 的页面底）被齐刷刷切掉，像渲染出错。
+  // 紧凑模式下放外壳的那一层左右各伸出正文的边距（--space-16），再用同样的内边距补回：切口落在屏幕边缘，外壳的起点仍与正文左沿对齐，整页不多出横向滚动
+  it('紧凑模式：放外壳的那一层与视口同宽（切口在屏幕边缘），滚到最左时外壳左沿与正文左沿对齐，滚到最右时外壳右边留出同样的边距', async () => {
+    const phone = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
+    await page.viewport(phone.width, phone.height)
+    const screen = await renderAt('/pages/cart')
+    const frame = screen.getByTitle('页面预览')
+    await expect.element(frame).toBeInTheDocument()
+    await twoFrames()
+    expect(document.querySelector('[data-compact]'), '前提：紧凑模式').not.toBeNull()
+    const iframe = frame.element() as HTMLIFrameElement
+    const stage = iframe.closest<HTMLElement>('.docs-page-frame')!
+    const shell = iframe.closest<HTMLElement>('[data-ddmc-device-shell]')!
+    const heading = document.querySelector<HTMLElement>('[data-docs-article] h1')!
+    const viewportWidth = document.documentElement.clientWidth
+    const box = stage.getBoundingClientRect()
+    expect([box.left, box.right, box.width], '放外壳的那一层宽等于视口宽，左右贴着屏幕边缘').toEqual([0, viewportWidth, viewportWidth])
+    expect(document.documentElement.scrollWidth, '整页不多出横向滚动').toBe(viewportWidth)
+    const margin = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--space-16'))
+    stage.scrollLeft = 0
+    expect(shell.getBoundingClientRect().left, '滚到最左：外壳左沿与正文左沿（标题左沿）对齐').toBeCloseTo(heading.getBoundingClientRect().left, 0)
+    expect(heading.getBoundingClientRect().left, '正文左沿离屏幕左边 --space-16').toBeCloseTo(margin, 0)
+    stage.scrollLeft = stage.scrollWidth
+    expect(stage.getBoundingClientRect().right - shell.getBoundingClientRect().right, '滚到最右：外壳右边留出 --space-16').toBeCloseTo(margin, 0)
+  })
+
+  it('桌面宽度不受影响：放外壳的那一层没有负外边距与左右内边距', async () => {
+    await page.viewport(DESKTOP.width, DESKTOP.height)
+    const screen = await renderAt('/pages/cart')
+    await expect.element(screen.getByTitle('页面预览')).toBeInTheDocument()
+    const style = getComputedStyle(document.querySelector('.docs-page-frame')!)
+    expect([style.marginLeft, style.marginRight, style.paddingLeft, style.paddingRight]).toEqual(['0px', '0px', '0px', '0px'])
+  })
+})
+
+// 评审修复（2026-10-14）：缩略区的框去掉以后，外壳左沿比下面的标题往里缩约 17（四周 --space-16 的留白加原来 1px 的边框）。页面总览的缩略区左右留白归零，
+// 外壳与标题左对齐，相邻卡片靠网格的列距隔开；上下留白也归零，外壳底到标题的距离就是卡片自己的间距（.docs-overview-card 的 --space-9）。组件总览不动
+describe('页面总览：外壳与标题左对齐', () => {
+  it('缩略区没有留白；外壳左沿与标题左沿对齐，外壳与缩略区同宽；外壳底到标题是卡片的间距 --space-9', async () => {
+    withoutPreviewFrames()
+    await page.viewport(DESKTOP.width, DESKTOP.height)
+    const screen = await renderAt('/pages')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
+    const root = getComputedStyle(document.documentElement)
+    for (const card of overviewCards()) {
+      const thumb = thumbOf(card)
+      const style = getComputedStyle(thumb)
+      expect([style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft], `${card.getAttribute('href')} 缩略区没有留白`).toEqual(['0px', '0px', '0px', '0px'])
+      const shell = thumb.querySelector<HTMLElement>('[data-ddmc-device-shell]')!.getBoundingClientRect()
+      const fit = thumb.querySelector<HTMLElement>('.docs-page-thumb-fit')!.getBoundingClientRect()
+      const title = card.querySelector<HTMLElement>('.docs-overview-card-title')!.getBoundingClientRect()
+      const thumbBox = thumb.getBoundingClientRect()
+      expect(shell.left, '外壳左沿与标题左沿对齐').toBeCloseTo(title.left, 0)
+      expect(shell.width, '外壳与缩略区同宽（不比缩略区宽，不裁切）').toBeLessThanOrEqual(thumbBox.width + 0.01)
+      expect(shell.width, '外壳与缩略区同宽').toBeCloseTo(thumbBox.width, 0)
+      expect(title.top - fit.bottom, '外壳底到标题是卡片的间距').toBeCloseTo(parseFloat(root.getPropertyValue('--space-9')), 0)
+    }
+  })
+
+  it('对照：组件总览的缩略框不变（--docs-overview-thumbnail-height 高、1px 边框）', async () => {
+    await page.viewport(DESKTOP.width, DESKTOP.height)
+    const screen = await renderAt('/components')
+    await expect.element(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
+    const box = document.querySelector<HTMLElement>('[data-docs-article] .docs-overview-thumb')!
+    expect(box.getBoundingClientRect().height).toBe(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--docs-overview-thumbnail-height')))
+    expect(getComputedStyle(box).borderTopWidth).toBe('1px')
+  })
 })
