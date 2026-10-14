@@ -99,7 +99,8 @@ const EXPECTED: Record<string, { basis: Basis; dark: string | typeof SAME }> = {
   'color.bg.brand-subtle': { basis: 'spec', dark: '#16301F' },
   'color.bg.mask': { basis: 'unresolved', dark: 'rgba(0,0,0,0.5)' },
   'color.border.default': { basis: 'spec', dark: '#2D2D2D' },
-  'color.border.subtle': { basis: 'rule', dark: '#2D2D2D' },
+  // 设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151（原来按对照表规则「所有分割线换 6 号色」取 #2D2D2D）
+  'color.border.subtle': { basis: 'rule', dark: '#515151' },
   'color.border.brand': { basis: 'spec', dark: '#00B740' },
   'color.icon.primary': { basis: 'spec', dark: '#F9F9F9' },
   'color.icon.secondary': { basis: 'spec', dark: '#999999' },
@@ -110,7 +111,8 @@ const EXPECTED: Record<string, { basis: Basis; dark: string | typeof SAME }> = {
   'color.brand.pressed': { basis: 'rule', dark: '#00992B' },
   'color.brand.subtle': { basis: 'spec', dark: '#16301F' },
   'color.price.default': { basis: 'spec', dark: '#FF3133' },
-  'color.price.member': { basis: 'spec', dark: '#218F47' },
+  // 设计负责人 2026-10-14 决定会员文字夜间对比度不低于 4.5:1：会员价格文字不再按「彩色夜间不变」取 #218F47（夜间卡片底上 3.99:1）
+  'color.price.member': { basis: 'rule', dark: '#5EBC79' },
   'color.status.success': { basis: 'spec', dark: '#00B740' },
   'color.status.success-border': { basis: 'spec', dark: '#1F723C' },
   'color.status.success-subtle': { basis: 'spec', dark: '#16301F' },
@@ -127,7 +129,8 @@ const EXPECTED: Record<string, { basis: Basis; dark: string | typeof SAME }> = {
   'color.member.pressed': { basis: 'rule', dark: '#006600' },
   'color.member.subtle': { basis: 'rule', dark: '#16301F' },
   'color.member.gold': { basis: 'spec', dark: '#D29F24' },
-  'color.member.text': { basis: 'unresolved', dark: '#006600' },
+  // 原来推不出、暂保留 #006600（夜间卡片底上 2.28:1）；设计负责人 2026-10-14 决定不低于 4.5:1
+  'color.member.text': { basis: 'rule', dark: '#5EBC79' },
   'color.overlay.mask': { basis: 'unresolved', dark: 'rgba(0,0,0,0.5)' },
   // D3：夜间专用图层，浅色全透明（对照表的规则「全局叠加16%#000000」「背景图叠加60%的黑色」，见 dark-runtime.test.ts）
   'color.overlay.night-dim': { basis: 'rule', dark: 'rgba(0,0,0,0.16)' },
@@ -175,6 +178,16 @@ const tokensCssDarkLine = (cssVar: string): string | undefined => {
   const starts = [...css.matchAll(/^\[data-theme="dark"\] \{$/gm)].map((m) => m.index!)
   const block = starts[1] === undefined ? '' : css.slice(starts[1], css.indexOf('\n}', starts[1]))
   return block.split('\n').map((l) => l.trim()).find((l) => l.startsWith(`${cssVar}:`))
+}
+
+/** 相对亮度与对比度（WCAG 2.x），只认 #RRGGBB */
+const luminanceOf = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+}
+const contrast = (a: string, b: string) => {
+  const [hi, lo] = [luminanceOf(a), luminanceOf(b)].sort((x, y) => y - x)
+  return (hi! + 0.05) / (lo! + 0.05)
 }
 
 describe('原始色补齐：对照表的夜间值', () => {
@@ -299,28 +312,30 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
       expect(override, `${path} 的白天取值在对照表里有（${row}），要写 darkSpecOverride`).toBe(row)
       overridden.push(path)
     }
-    expect(overridden.sort()).toEqual(['color.border.subtle', 'color.icon.inverse', 'color.text.inverse'])
+    // 设计负责人 2026-10-14：会员价格文字 #218F47 在对照表里是「彩色夜间不变」，为了夜间对比度不低于 4.5:1 没照这一行取
+    expect(overridden.sort()).toEqual(['color.border.subtle', 'color.icon.inverse', 'color.price.member', 'color.text.inverse'])
   })
 
-  // D1 评审 M1：卡片底按原值改成 #1F1F1F 之后，会员文字说明里的对比度要跟着改
-  it('会员文字的说明写的对比度，是按当前夜间卡片底算出来的（#006600 与对照表的会员绿 #218F47 各一个）', () => {
-    const luminance = (hex: string) => {
-      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
-      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
-    }
-    const ratio = (a: string, b: string) => {
-      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
-      return ((hi! + 0.05) / (lo! + 0.05)).toFixed(2)
-    }
+  // D1 评审 M1：说明里写的对比度要按当前的夜间底色算。设计负责人 2026-10-14 决定会员文字不低于 4.5:1 之后，说明写新取值在卡片底、页面底、
+  // 会员浅底上的对比度，也写原来的 #006600（会员·文字）、#218F47（价格·会员）在卡片底上的对比度（为什么要换）
+  it('会员文字与会员价格文字的说明写的对比度，是按当前夜间的卡片底、页面底、会员浅底算出来的；也写原来取值在卡片底上的对比度', () => {
     const card = String(darkOf(byPath.get('color.bg.card')!))
-    const description = dark.get('color.member.text')!.$description ?? ''
-    expect(description).toContain(`夜间卡片底 ${card}`)
-    for (const fg of ['#006600', '#218F47']) expect(description, fg).toContain(`${ratio(fg, card)}:1`)
+    const page = String(darkOf(byPath.get('color.bg.page')!))
+    const subtle = String(darkOf(byPath.get('color.member.subtle')!))
+    for (const [path, old] of [['color.member.text', '#006600'], ['color.price.member', '#218F47']] as const) {
+      const description = dark.get(path)!.$description ?? ''
+      const fg = String(darkOf(byPath.get(path)!))
+      expect(description, path).toContain(`${old} 在夜间卡片底 ${card} 上只有 ${contrast(old, card).toFixed(2)}:1`)
+      for (const [name, bg] of [['卡片底', card], ['页面底', page], ['会员浅底', subtle]] as const) {
+        expect(description, `${path} 在${name}上`).toContain(`${name} ${bg} 上 ${contrast(fg, bg).toFixed(2)}:1`)
+      }
+    }
   })
 
-  it('依据计数：对照表 32、按规则推出 14（D1 12 个，D3 两个夜间专用图层）、推不出 7', () => {
+  // 设计负责人 2026-10-14：会员·文字从推不出、价格·会员从对照表改为按规则推出（文字颜色需特殊处理：夜间对比度不低于 4.5:1）
+  it('依据计数：对照表 31、按规则推出 16（D1 12 个，D3 两个夜间专用图层，2026-10-14 会员文字两个）、推不出 6', () => {
     const count = (b: Basis) => Object.values(EXPECTED).filter((e) => e.basis === b).length
-    expect([count('spec'), count('rule'), count('unresolved')]).toEqual([32, 14, 7])
+    expect([count('spec'), count('rule'), count('unresolved')]).toEqual([31, 16, 6])
   })
 })
 
@@ -477,8 +492,9 @@ describe('暗色原始色只给夜间取值用', () => {
     const darkPrimitives = new Set(manifest.tokens.filter((t) => t.tier === 'primitive' && (t.description ?? '').includes('J8ggVhfJYKHceGctw21hOo')).map((t) => t.path))
     // D1 登记 16 个（对照表的夜间值），D2 又按夜间设计稿登记 15 个、评审修复再登记 4 个（dark-components.test.ts 钉住取值），
     // D3 登记黑色 16%、60% 两个（夜间整屏蒙层与背景图压暗，dark-runtime.test.ts 钉住取值）；
-    // D4 登记 3 个（会员券面额文字 #FFF4CB、「我的」页子卡光晕用的绿 0%/80%，dark-review.test.ts 钉住取值）
-    expect(darkPrimitives.size).toBe(40)
+    // D4 登记 3 个（会员券面额文字 #FFF4CB、「我的」页子卡光晕用的绿 0%/80%，dark-review.test.ts 钉住取值）；
+    // 设计负责人 2026-10-14 决定金色标签描边按夜间稿取 #7B5A1F，登记 1 个（color.rank-gold.810，本文件末尾钉住取值）
+    expect(darkPrimitives.size).toBe(41)
     const offenders: string[] = []
     const walkDir = (dir: string): void => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -492,5 +508,110 @@ describe('暗色原始色只给夜间取值用', () => {
     }
     walkDir(REAL_SRC)
     expect(offenders).toEqual([])
+  })
+})
+
+// ── 设计负责人 2026-10-14 的决定 ─────────────────────────────────────────────
+// 验收记录（docs/superpowers/reports/2026-10-13-dark-mode-acceptance.md）§7 第 1–3 条，设计负责人原话「分割线用 #515151，其余按你的推荐」：
+// 1. 分割线夜间取 5 号色 #515151（color.neutral.675）：依据业务页走查标注「分割线统一改为5号色（即515151）」（Figma J8ggVhfJYKHceGctw21hOo 5834:21145）、
+//    「这5个弹窗分割线统一改为5号色（即515151）」（5834:23918），取代对照表规则「所有分割线在暗黑模式下都替换为6号色」；
+//    语义描边·浅与组件值里的分割线都改，描边·默认（对照表 #E6E6E6 → #2D2D2D，也用作描边）不在这次决定里；
+// 2. 金色标签描边以夜间稿为准取 #7B5A1F（夜间稿 4 处深金标签与色板对比 gold (yyy) 都是它，对照表的 #735520 只有一处），登记新原始色 color.rank-gold.810；
+// 3. 会员文字夜间对比度不低于 4.5:1：换成会员绿色阶里更浅的一档（不换色相）。
+describe('设计负责人 2026-10-14 的决定：分割线、金色标签描边、会员文字', () => {
+  const DECIDED = '设计负责人 2026-10-14'
+  const WALKTHROUGH = ['5834:21145', '5834:23918']
+  const component = (name: string) => sourceTokens(`component/${name}.dark.json`)
+  const componentLeaf = (path: string) => component(path.split('.')[0]!).get(path)!
+  /** 组件值里的分割线：中文标签带「分隔线、分割线、上边线」的 8 条，加上同时画普通券左右分区虚线的普通券描边 */
+  const DIVIDERS = [
+    'checkout-address-delivery.remark-border', 'checkout-price-detail.subtotal-border', 'coupon-card.divider', 'coupon-card.member-divider',
+    'coupon-card.regular-border', 'menu.divider', 'order-info-rows.divider', 'order-rider-panel.safety-divider', 'search-bar.divider-bg',
+  ]
+  const GOLD_BORDERS = ['promo-bar.gold-chip-border', 'promo-bar.surge-border', 'product-card.green-cashback-border']
+  const MEMBER_TEXT = ['color.member.text', 'color.price.member']
+
+  it('分割线：语义 描边·浅 color.border.subtle 夜间是 5 号色 #515151（引用 color.neutral.675），说明写设计负责人的决定与走查标注的节点，不再取 #2D2D2D', () => {
+    const leaf = sourceTokens(DARK_FILE).get('color.border.subtle')!
+    expect(leaf.$value).toBe('{color.neutral.675}')
+    expect(darkOf(byPath.get('color.border.subtle')!)).toBe('#515151')
+    expect(tokensCssDarkLine('--color-border-subtle')).toBe('--color-border-subtle: #515151;')
+    for (const word of [DECIDED, ...WALKTHROUGH]) expect(leaf.$description, word).toContain(word)
+    expect(leaf.$description).not.toMatch(/取 #2D2D2D/)
+  })
+
+  it('分割线：组件值里的 9 条分割线夜间都是 #515151，引用语义颜色 描边·浅；说明写决定与走查标注，不再写「按裁定先取规则，交设计负责人定」', () => {
+    for (const p of DIVIDERS) {
+      const leaf = componentLeaf(p)
+      expect(leaf.$value, p).toBe('{color.border.subtle}')
+      expect(darkOf(byPath.get(p)!), p).toBe('#515151')
+      for (const word of [DECIDED, ...WALKTHROUGH]) expect(leaf.$description, `${p} 的说明要写「${word}」`).toContain(word)
+      expect(leaf.$description, p).not.toContain('交设计负责人定')
+    }
+    const labelled = manifest.tokens.filter((t) => t.tier === 'component' && t.type === 'color' && /分隔线|分割线|上边线/.test(t.label ?? '')).map((t) => t.path)
+    for (const p of labelled) expect(DIVIDERS, p).toContain(p)
+  })
+
+  it('分割线：组件值里夜间仍是 #2D2D2D 的只剩这 6 个，都不是分割线（缺货描边、标签底、规格占位图标、不可选勾选按钮底、步进器分段格描边）', () => {
+    const still = manifest.tokens.filter((t) => t.tier === 'component' && String(darkOf(t)).toUpperCase() === '#2D2D2D').map((t) => t.path).sort()
+    expect(still).toEqual([
+      'cart-button.oos-stroke', 'notification.tag-bg', 'product-summary.spec-avatar-icon-color', 'select-button.disabled-fill', 'stepper.cell-border', 'tag.bg-neutral-subtle',
+    ])
+  })
+
+  it('金色标签描边：新登记原始色 color.rank-gold.810 #7B5A1F（榜单金·810，暂定），说明写夜间稿与色板对比的节点、决定、与对照表 #735520 的色差、治理项', () => {
+    const e = byPath.get('color.rank-gold.810')
+    expect(e, '缺原始色 color.rank-gold.810').toBeDefined()
+    expect(e!.tier).toBe('primitive')
+    expect(e!.value).toBe('#7B5A1F')
+    expect(e!.label).toBe('榜单金·810')
+    expect(e!.provisional).toBe(true)
+    for (const word of [DECIDED, 'Figma J8ggVhfJYKHceGctw21hOo 7768:8400', '6105:6064', '3777:76557', '3777:66965', '4953:44772', 'color.rank-gold.850 (#735520) 色差 ΔE2000 = 2.38', 'tokens.darkPalette']) {
+      expect(e!.description, word).toContain(word)
+    }
+  })
+
+  it('金色标签描边：促销栏金色券描边、膨胀标签描边、商卡绿卡返现右侧块描边夜间引用 color.rank-gold.810（#7B5A1F），按夜间稿（design）取；白天取值在对照表里，写 darkSpecOverride，不再写 darkDesignOverride', () => {
+    for (const p of GOLD_BORDERS) {
+      const leaf = componentLeaf(p) as SourceToken & { $extensions?: { 'com.ddmc'?: { darkDesignOverride?: string } } }
+      expect(leaf.$value, p).toBe('{color.rank-gold.810}')
+      expect(darkOf(byPath.get(p)!), p).toBe('#7B5A1F')
+      expect(lightOf(byPath.get(p)!), p).toBe('#E3CA9E')
+      const ext = leaf.$extensions?.['com.ddmc']
+      expect(ext?.darkBasis, p).toBe('design')
+      expect(ext?.darkSpecOverride, p).toBe('#E3CA9E → #735520')
+      expect(ext?.darkDesignOverride, p).toBeUndefined()
+      expect(leaf.$description, p).toContain(DECIDED)
+    }
+  })
+
+  it('金色标签描边：#735520（color.rank-gold.850）仍是对照表 #E3CA9E 那一行的夜间值，保留；源文件里引用它的只剩 状态·警示·描边（推不出，借对照表这一行）', () => {
+    const refs: string[] = []
+    const walkDir = (dir: string): void => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, entry.name)
+        if (entry.isDirectory()) walkDir(full)
+        else if (entry.name.endsWith('.json')) for (const [p, t] of sourceTokens(full.slice(REAL_SRC.length + 1))) if (JSON.stringify(t.$value).includes('{color.rank-gold.850}')) refs.push(p)
+      }
+    }
+    walkDir(REAL_SRC)
+    expect(refs).toEqual(['color.status.warning-border'])
+  })
+
+  it('会员文字：会员·文字与价格·会员夜间取会员绿色阶里已登记的一档，在夜间卡片底、页面底、会员浅底上对比度都不低于 4.5:1；说明写设计负责人的决定', () => {
+    const bgs = ['color.bg.card', 'color.bg.page', 'color.member.subtle'].map((p) => String(darkOf(byPath.get(p)!)))
+    for (const p of MEMBER_TEXT) {
+      const leaf = sourceTokens(DARK_FILE).get(p)!
+      expect(leaf.$value, p).toMatch(/^\{color\.member-green\.\d+\}$/)
+      const fg = String(darkOf(byPath.get(p)!))
+      for (const bg of bgs) expect(contrast(fg, bg), `${p} ${fg} 在 ${bg} 上`).toBeGreaterThanOrEqual(4.5)
+      expect(leaf.$description, p).toContain(DECIDED)
+      expect(leaf.$description, p).toContain('4.5:1')
+    }
+  })
+
+  it('会员文字：会员·默认 color.member.default 夜间仍按对照表 #218F47 不变（它给会员年限角标做字，字写在不随主题变的浅金底切图上，换浅绿反而看不清）', () => {
+    expect(darkOf(byPath.get('color.member.default')!)).toBe('#218F47')
+    expect(sourceTokens(DARK_FILE).get('color.member.default')!.$extensions?.['com.ddmc']?.darkBasis).toBe('spec')
   })
 })

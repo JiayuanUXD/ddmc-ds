@@ -34,7 +34,7 @@
 
 ## 3. 设计变量
 - 组件值 `profile-header.*`（`packages/tokens/src/component/profile-header.json`）：顶栏渐变区高与光晕色、头像尺寸、设置/通知图标尺寸与不透明度、通知角标偏移、会员卡高、气泡偏移、状态文字、按钮渐变与文字、子卡位置/渐变/标签/商品图尺寸、子卡标题与价格说明字、会员年限文字。
-- 复用：`space.*`、`radius.card`/`radius.15`/`radius.3`、`size.16`/`size.24`、`color.text.*`、`color.member.default`（`#218F47`，子卡价格）、`color.bg.page`（商品图灰底，设计稿 `#f5f5f5`）、`text.header.18`、`text.standard.12`、`text.price.14`、`text.paragraph.11`、`text.header.10`。
+- 复用：`space.*`、`radius.card`/`radius.15`/`radius.3`、`size.16`/`size.24`、`color.text.*`、`color.price.member`（会员价格，浅色 `#218F47`，子卡价格；原来用 `color.member.default`，浅色同值。设计负责人 2026-10-14 决定会员文字夜间对比度不低于 4.5:1，价格·会员夜间取更浅的会员绿 `#5EBC79`，会员·默认 夜间不变）、`color.bg.page`（商品图灰底，设计稿 `#f5f5f5`）、`text.header.18`、`text.standard.12`、`text.price.14`、`text.paragraph.11`、`text.header.10`。
 - 暗黑模式（组件暗黑模式 D3）：顶栏光晕、会员卡底图、「免配送费」子卡底图是「背景图」，叠 `color.overlay.image-dim`（浅色全透明或不渲染，夜间 60% 黑）——
   光晕用 `withImageDim`（背景最上面多一层纯色），两张底图后面各放一个 `ImageDim`（在底图之上、卡片内容之下）。「我的」页没有夜间稿，
   按对照表规则「背景图叠加60%的黑色」取；同类的购物车页头光晕在夜间稿里叠的是 54% 黑。子卡 1、2 的底（卡片底 + 底部浅绿光晕）不是背景图，不叠。

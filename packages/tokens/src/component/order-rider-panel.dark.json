@@ -35,14 +35,14 @@
     },
     "safety-divider": {
       "$type": "color",
-      "$value": "{color.border.default}",
+      "$value": "{color.border.subtle}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
           "darkBasis": "rule"
         }
       },
-      "$description": "按规则推出：头部「安心配送」后面的竖分隔线，对照表的规则「所有分割线在暗黑模式下都替换为6号色」，取 #2D2D2D（与描边·默认的夜间值相同）"
+      "$description": "按规则推出：设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151，依据业务页走查标注「分割线统一改为5号色（即515151）」（Figma J8ggVhfJYKHceGctw21hOo 5834:21145）、「这5个弹窗分割线统一改为5号色（即515151）」（5834:23918），取代对照表的规则「所有分割线在暗黑模式下都替换为6号色」（#2D2D2D）；引用语义颜色 描边·浅（color.border.subtle）的夜间值（头部「安心配送」后面的竖分隔线）"
     },
     "safety-text": {
       "$type": "color",

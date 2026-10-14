@@ -137,7 +137,7 @@
             "figmaPath": "color/border/subtle",
             "modes": {
               "light": "#F5F5F5",
-              "dark": "#2D2D2D"
+              "dark": "#515151"
             }
           }
         }
@@ -343,7 +343,8 @@
             "provisional": true,
             "figmaPath": "color/member/text",
             "modes": {
-              "light": "#006600"
+              "light": "#006600",
+              "dark": "#5EBC79"
             }
           }
         }
@@ -424,7 +425,8 @@
             "provisional": true,
             "figmaPath": "color/price/member",
             "modes": {
-              "light": "#218F47"
+              "light": "#218F47",
+              "dark": "#5EBC79"
             }
           }
         }

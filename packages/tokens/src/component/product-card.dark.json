@@ -22,14 +22,15 @@
     },
     "green-cashback-border": {
       "$type": "color",
-      "$value": "{color.rank-gold.850}",
+      "$value": "{color.rank-gold.810}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "spec"
+          "darkBasis": "design",
+          "darkSpecOverride": "#E3CA9E → #735520"
         }
       },
-      "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#E3CA9E → #735520（绿卡营销标签描边颜色）"
+      "$description": "按夜间设计稿：设计负责人 2026-10-14 决定金色标签描边以夜间稿为准取 #7B5A1F（color.rank-gold.810）——夜间稿里 4 处深金标签（Figma J8ggVhfJYKHceGctw21hOo 6105:6064、3777:76557、3777:66965、4953:44772）的描边与色板对比 7768:8400「gold (yyy)」都是 #7B5A1F；对照表（7256:28010「配色方案及规范」）的 #E3CA9E → #735520 只有这一处，与 #7B5A1F 色差 ΔE2000 2.38，没照它取。对照表这一行写明的用途就是绿卡营销标签描边，按决定与促销栏的金色标签描边一起取夜间稿的取值"
     },
     "green-cashback-gradient": {
       "$type": "gradient",

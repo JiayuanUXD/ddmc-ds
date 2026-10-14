@@ -31,8 +31,11 @@ const SUBCARD_TITLE: React.CSSProperties = {
   whiteSpace: 'nowrap',
 }
 
-/** 子卡里与价格数字搭配的说明字：13px、会员绿 */
-const PRICE_UNIT: React.CSSProperties = { font: vars.profileHeader.subcardPriceUnit, color: vars.color.member.default }
+/**
+ * 子卡里与价格数字搭配的说明字：13px、会员价格色。子卡的会员价（5折、满69减30、¥0）都用 价格·会员 color.price.member：浅色与原来用的 会员·默认 同为
+ * 会员绿 #218F47（像素不变）；设计负责人 2026-10-14 决定会员文字夜间对比度不低于 4.5:1，价格·会员夜间换成更浅的会员绿，会员·默认 不变
+ */
+const PRICE_UNIT: React.CSSProperties = { font: vars.profileHeader.subcardPriceUnit, color: vars.color.price.member }
 
 /** 子卡商品图：60×60、圆角 12、灰底 */
 function SubcardProduct({ src }: { src: string }) {
@@ -85,7 +88,7 @@ function MemberSubcards() {
           <div className="flex flex-1 flex-col items-center" style={{ gap: vars.space['2'] }}>
             <SubcardProduct src={productLettuce} />
             <div>
-              <span className="type-price-14" style={{ color: vars.color.member.default }}>5</span>
+              <span className="type-price-14" style={{ color: vars.color.price.member }}>5</span>
               <span style={PRICE_UNIT}>折</span>
             </div>
           </div>
@@ -93,9 +96,9 @@ function MemberSubcards() {
             <SubcardProduct src={productEggs} />
             <div>
               <span style={PRICE_UNIT}>满</span>
-              <span className="type-price-14" style={{ color: vars.color.member.default }}>69</span>
+              <span className="type-price-14" style={{ color: vars.color.price.member }}>69</span>
               <span style={PRICE_UNIT}>减</span>
-              <span className="type-price-14" style={{ color: vars.color.member.default }}>30</span>
+              <span className="type-price-14" style={{ color: vars.color.price.member }}>30</span>
             </div>
           </div>
         </div>
@@ -108,7 +111,7 @@ function MemberSubcards() {
           <SubcardProduct src={productFreeVeg} />
         </div>
         <div className="flex items-baseline" style={{ gap: vars.space['3'] }}>
-          <span className="type-price-14" style={{ color: vars.color.member.default }}>¥0</span>
+          <span className="type-price-14" style={{ color: vars.color.price.member }}>¥0</span>
           <span className="type-standard-11 text-tertiary line-through">¥9.8</span>
         </div>
       </div>

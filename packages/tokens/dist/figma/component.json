@@ -489,7 +489,7 @@
           "figmaPath": "checkout-address-delivery/remark-border",
           "modes": {
             "light": "#EBEBEB",
-            "dark": "#2D2D2D"
+            "dark": "#515151"
           }
         }
       }
@@ -661,7 +661,7 @@
           "figmaPath": "checkout-price-detail/subtotal-border",
           "modes": {
             "light": "#EBEBEB",
-            "dark": "#2D2D2D"
+            "dark": "#515151"
           }
         }
       }
@@ -747,7 +747,7 @@
           "figmaPath": "coupon-card/divider",
           "modes": {
             "light": "#CCCCCC",
-            "dark": "#2D2D2D"
+            "dark": "#515151"
           }
         }
       }
@@ -839,7 +839,7 @@
           "figmaPath": "coupon-card/member-divider",
           "modes": {
             "light": "#FFE796",
-            "dark": "#2D2D2D"
+            "dark": "#515151"
           }
         }
       }
@@ -883,7 +883,7 @@
           "figmaPath": "coupon-card/regular-border",
           "modes": {
             "light": "#FFD6D6",
-            "dark": "#2D2D2D"
+            "dark": "#515151"
           }
         }
       }
@@ -1909,7 +1909,7 @@
           "figmaPath": "menu/divider",
           "modes": {
             "light": "rgba(255, 255, 255, 0.2)",
-            "dark": "#2D2D2D"
+            "dark": "#515151"
           }
         }
       }
@@ -2163,7 +2163,7 @@
           "figmaPath": "order-info-rows/divider",
           "modes": {
             "light": "#EEEEEE",
-            "dark": "#2D2D2D"
+            "dark": "#515151"
           }
         }
       }
@@ -2363,7 +2363,7 @@
           "figmaPath": "order-rider-panel/safety-divider",
           "modes": {
             "light": "#B3E0B6",
-            "dark": "#2D2D2D"
+            "dark": "#515151"
           }
         }
       }
@@ -2537,7 +2537,7 @@
           "figmaPath": "product-card/green-cashback-border",
           "modes": {
             "light": "#E3CA9E",
-            "dark": "#735520"
+            "dark": "#7B5A1F"
           }
         }
       }
@@ -3571,7 +3571,7 @@
           "figmaPath": "promo-bar/gold-chip-border",
           "modes": {
             "light": "#E3CA9E",
-            "dark": "#735520"
+            "dark": "#7B5A1F"
           }
         }
       }
@@ -3635,7 +3635,7 @@
           "figmaPath": "promo-bar/surge-border",
           "modes": {
             "light": "#E3CA9E",
-            "dark": "#735520"
+            "dark": "#7B5A1F"
           }
         }
       }
@@ -3959,7 +3959,7 @@
           "figmaPath": "search-bar/divider-bg",
           "modes": {
             "light": "#CCCCCC",
-            "dark": "#2D2D2D"
+            "dark": "#515151"
           }
         }
       }

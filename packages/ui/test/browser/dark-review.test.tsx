@@ -203,6 +203,33 @@ describe('勾选按钮 checkbox（Figma J8ggVhfJYKHceGctw21hOo「我的-收藏�
   })
 })
 
+// 设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151（依据业务页走查标注 Figma J8ggVhfJYKHceGctw21hOo 5834:23918「这5个弹窗分割线统一改为5号色（即515151）」、
+// 5834:21145「分割线统一改为5号色（即515151）」）。弹窗按钮行的分割线用语义 描边·浅，气泡菜单的分隔线是组件值 menu.divider（夜间引用 描边·浅）。
+// 底部导航的上边线用 描边·默认（对照表 #E6E6E6 → #2D2D2D，夜间稿 2102:33437 也是 #2D2D2D），不在这次决定里，见上面底部导航的用例
+describe('分割线（设计负责人 2026-10-14 决定取 5 号色 #515151，依据 Figma J8ggVhfJYKHceGctw21hOo 5834:23918、5834:21145 走查标注）', () => {
+  it('弹窗按钮行的分割线夜间 #515151，浅色仍是 #F5F5F5', async () => {
+    const confirm = demos.Dialog!.find((d) => d.name === 'confirm')!
+    for (const [theme, color] of [['dark', '#515151'], ['light', '#F5F5F5']] as const) {
+      const screen = await render(<div data-theme={theme}>{confirm.render()}</div>)
+      const lines = [...screen.container.querySelectorAll<HTMLElement>('.border-subtle')]
+      expect(lines.length, theme).toBeGreaterThan(0)
+      for (const l of lines) expect(getComputedStyle(l).borderTopColor, theme).toBe(rgb(color))
+      await screen.unmount()
+    }
+  })
+
+  it('气泡菜单的分隔线夜间 #515151，浅色仍是 20% 白', async () => {
+    const menu = demos.Menu![0]!
+    for (const [theme, color] of [['dark', rgb('#515151')], ['light', 'rgba(255, 255, 255, 0.2)']] as const) {
+      const screen = await render(<div data-theme={theme}>{menu.render()}</div>)
+      const lines = [...document.querySelectorAll<HTMLElement>('.border-t')].filter((el) => el.closest(`[data-theme="${theme}"]`))
+      expect(lines.length, theme).toBeGreaterThan(0)
+      for (const l of lines) expect(getComputedStyle(l).borderTopColor, theme).toBe(color)
+      await screen.unmount()
+    }
+  })
+})
+
 describe('标签 Tag（Figma J8ggVhfJYKHceGctw21hOo「我的-收藏」夜间帧：7256:27743 商卡营销标签、7256:27740 筛选标签；规则 7256:27809「标签-填充色替换为6号色#2D2D2D」）', () => {
   async function tags(theme: 'light' | 'dark') {
     const screen = await render(

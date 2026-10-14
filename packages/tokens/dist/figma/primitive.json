@@ -891,6 +891,18 @@
           }
         }
       },
+      "810": {
+        "$type": "color",
+        "$value": "#7B5A1F",
+        "$description": "暗黑模式 2026-10-14 按设计负责人的决定新登记的原始棕（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 7768:8400「Rectangle」，色板对比「gold (yyy)」Opacity 03 #E3CA9E → #7B5A1F）；夜间稿 4 处深金标签（6105:6064、3777:76557、3777:66965、4953:44772）的描边同值。设计负责人 2026-10-14 决定金色标签描边以夜间稿为准取它，不取对照表（7256:28010）的 #735520（color.rank-gold.850）。按取值插在 rank-gold.800 (#955931) 与 rank-gold.825 (#77553A) 之间，取 810，与最近的原始色 color.rank-gold.850 (#735520) 色差 ΔE2000 = 2.38，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。档位与命名在设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "榜单金·810",
+            "provisional": true,
+            "figmaPath": "color/rank-gold/810"
+          }
+        }
+      },
       "825": {
         "$type": "color",
         "$value": "#77553A",
@@ -906,7 +918,7 @@
       "850": {
         "$type": "color",
         "$value": "#735520",
-        "$description": "暗黑模式新登记的原始棕（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」补充的棕色 #E3CA9E → #735520（绿卡营销标签描边的夜间色，#E3CA9E 即 rank-gold.300）。按取值插在 rank-gold.800 (#955931) 与 rank-gold.900 (#55331D) 之间，与最近的原始色 color.rank-gold.860 (#5E4D25) 色差 ΔE2000 = 6.31（D2 登记 rank-gold.860 之后），超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$description": "暗黑模式新登记的原始棕（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」补充的棕色 #E3CA9E → #735520（绿卡营销标签描边的夜间色，#E3CA9E 即 rank-gold.300）。按取值插在 rank-gold.800 (#955931) 与 rank-gold.900 (#55331D) 之间，与最近的原始色 color.rank-gold.810 (#7B5A1F) 色差 ΔE2000 = 2.38（2026-10-14 登记 rank-gold.810 之后；D2 登记 rank-gold.860 之后、此前是 color.rank-gold.860 (#5E4D25)，6.31），超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人 2026-10-14 决定金色标签描边改取夜间稿的 #7B5A1F（color.rank-gold.810）；这一档仍是对照表 #E3CA9E 那一行的夜间值，状态·警示·描边借用它（推不出）。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
         "$extensions": {
           "com.ddmc": {
             "label": "榜单金·850",
@@ -1308,7 +1320,7 @@
       "800": {
         "$type": "color",
         "$value": "#8A650F",
-        "$description": "暗黑模式 D2 评审修复新登记的原始黄（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 7768:8512「Rectangle」，色板对比「yellow-opacity02」#FFF4CB → #8A650F 40% 的底色；优惠券夜间稿 4755:15039「可叠加」标签底同值）。仅作带透明度原始色的底色登记，不直接引用。按取值排在 yellow.700 (#D28C11) 之后（更深），取 800，与最近的原始色 color.rank-gold.850 (#735520) 色差 ΔE2000 = 8.06，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$description": "暗黑模式 D2 评审修复新登记的原始黄（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 7768:8512「Rectangle」，色板对比「yellow-opacity02」#FFF4CB → #8A650F 40% 的底色；优惠券夜间稿 4755:15039「可叠加」标签底同值）。仅作带透明度原始色的底色登记，不直接引用。按取值排在 yellow.700 (#D28C11) 之后（更深），取 800，与最近的原始色 color.rank-gold.810 (#7B5A1F) 色差 ΔE2000 = 5.78（2026-10-14 登记 rank-gold.810 之后；此前是 color.rank-gold.850 (#735520)，8.06），超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
         "$extensions": {
           "com.ddmc": {
             "label": "黄·800",

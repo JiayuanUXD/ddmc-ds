@@ -22,16 +22,14 @@
     },
     "divider": {
       "$type": "color",
-      "$value": "{color.border.default}",
+      "$value": "{color.border.subtle}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "rule",
-          "darkSpecOverride": "#CCCCCC → #515151",
-          "darkDesignOverride": "4755:14969 #515151"
+          "darkBasis": "rule"
         }
       },
-      "$description": "按规则推出：对照表的规则「所有分割线在暗黑模式下都替换为6号色」，取 #2D2D2D（语义颜色 描边·默认 的夜间值）。对照表有 #CCCCCC → #515151（中性灰一行），这里按用途（分割线）没照它取。反向证据：优惠券夜间稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14969「详细信息」，会员券「使用范围」行的上边线）是 #515151；按裁定 2 先取规则，交设计负责人定"
+      "$description": "按规则推出：设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151，依据业务页走查标注「分割线统一改为5号色（即515151）」（Figma J8ggVhfJYKHceGctw21hOo 5834:21145）、「这5个弹窗分割线统一改为5号色（即515151）」（5834:23918），取代对照表的规则「所有分割线在暗黑模式下都替换为6号色」（#2D2D2D）；引用语义颜色 描边·浅（color.border.subtle）的夜间值。白天 #CCCCCC 正好是对照表 #CCCCCC → #515151 那一行；优惠券夜间稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14969「详细信息」，会员券「使用范围」行的上边线）也是 #515151"
     },
     "expand-bg": {
       "$type": "gradient",
@@ -130,15 +128,14 @@
     },
     "member-divider": {
       "$type": "color",
-      "$value": "{color.border.default}",
+      "$value": "{color.border.subtle}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "rule",
-          "darkDesignOverride": "4755:14957 #515151"
+          "darkBasis": "rule"
         }
       },
-      "$description": "按规则推出：对照表的规则「所有分割线在暗黑模式下都替换为6号色」，取 #2D2D2D（语义颜色 描边·默认 的夜间值）。反向证据：优惠券夜间稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14957「Line 64」，会员券左右分区虚线）是 #515151；按裁定 2 先取规则，交设计负责人定"
+      "$description": "按规则推出：设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151，依据业务页走查标注「分割线统一改为5号色（即515151）」（Figma J8ggVhfJYKHceGctw21hOo 5834:21145）、「这5个弹窗分割线统一改为5号色（即515151）」（5834:23918），取代对照表的规则「所有分割线在暗黑模式下都替换为6号色」（#2D2D2D）；引用语义颜色 描边·浅（color.border.subtle）的夜间值。优惠券夜间稿（Figma J8ggVhfJYKHceGctw21hOo 4755:14957「Line 64」，会员券左右分区虚线）也是 #515151"
     },
     "regular-bg": {
       "$type": "gradient",
@@ -162,15 +159,14 @@
     },
     "regular-border": {
       "$type": "color",
-      "$value": "{color.border.default}",
+      "$value": "{color.border.subtle}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "rule",
-          "darkDesignOverride": "4755:15487 #515151"
+          "darkBasis": "rule"
         }
       },
-      "$description": "按规则推出：对照表的规则「所有分割线在暗黑模式下都替换为6号色」，取 #2D2D2D（语义颜色 描边·默认 的夜间值）（本变量同时用于普通券描边与左右分区虚线；夜间稿里普通券卡片本身没有画描边）。反向证据：优惠券夜间稿（Figma J8ggVhfJYKHceGctw21hOo 4755:15487「Line 64」，普通券左右分区虚线，白天是 #FFD6D6）是 #515151；按裁定 2 先取规则，交设计负责人定"
+      "$description": "按规则推出：设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151，依据业务页走查标注「分割线统一改为5号色（即515151）」（Figma J8ggVhfJYKHceGctw21hOo 5834:21145）、「这5个弹窗分割线统一改为5号色（即515151）」（5834:23918），取代对照表的规则「所有分割线在暗黑模式下都替换为6号色」（#2D2D2D）；引用语义颜色 描边·浅（color.border.subtle）的夜间值（本变量同时用于普通券描边与左右分区虚线；夜间稿里普通券卡片本身没有画描边，描边跟着分区虚线取）。优惠券夜间稿（Figma J8ggVhfJYKHceGctw21hOo 4755:15487「Line 64」，普通券左右分区虚线，白天是 #FFD6D6）也是 #515151"
     },
     "stamp-color": {
       "$type": "color",

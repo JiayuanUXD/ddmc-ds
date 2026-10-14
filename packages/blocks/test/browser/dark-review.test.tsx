@@ -210,22 +210,96 @@ describe('「我的」页会员卡（「我的」页没有夜间稿：按色板�
   })
 })
 
-describe('分割线（Figma J8ggVhfJYKHceGctw21hOo 7256:27929 规则「所有分割线在暗黑模式下都替换为6号色（即#2D2D2D）」）', () => {
-  it('购物车商品行之间的分割线、收货备注上边线、价格明细小计上边线、订单信息行的分割线夜间都是 #2D2D2D', async () => {
+// 设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151（依据业务页走查标注 Figma J8ggVhfJYKHceGctw21hOo 5834:21145「分割线统一改为5号色（即515151）」、
+// 5834:23918「这5个弹窗分割线统一改为5号色（即515151）」），取代对照表规则「所有分割线在暗黑模式下都替换为6号色（即#2D2D2D）」（7256:27929）
+describe('分割线（设计负责人 2026-10-14 决定取 5 号色 #515151，依据 Figma J8ggVhfJYKHceGctw21hOo 5834:21145、5834:23918 走查标注）', () => {
+  it('购物车商品行之间的分割线、结算栏上边线（语义 描边·浅）、收货备注上边线、价格明细小计上边线、订单信息行的分割线夜间都是 #515151', async () => {
     const cart = await renderIn('dark', 'CartItemGroup')
-    expect(getComputedStyle(cart.container.querySelector('.border-b')!).borderBottomColor).toBe(rgb('#2D2D2D'))
+    expect(getComputedStyle(cart.container.querySelector('.border-b')!).borderBottomColor).toBe(rgb('#515151'))
     await cart.unmount()
+    const settle = await renderIn('dark', 'CartSettleBar')
+    expect(getComputedStyle(settle.container.querySelector('.border-t')!).borderTopColor).toBe(rgb('#515151'))
+    await settle.unmount()
     const insetColor = (el: Element) => /rgb\(\d+, \d+, \d+\)/.exec(getComputedStyle(el).boxShadow)?.[0]
     const address = await renderIn('dark', 'CheckoutAddressDelivery')
     const remark = [...address.container.querySelectorAll<HTMLElement>('div')].find((d) => getComputedStyle(d).boxShadow.includes('inset'))!
-    expect(insetColor(remark)).toBe(rgb('#2D2D2D'))
+    expect(insetColor(remark)).toBe(rgb('#515151'))
     await address.unmount()
     const price = await renderIn('dark', 'CheckoutPriceDetail')
-    expect(insetColor(price.container.querySelector('[data-part="subtotal"]')!)).toBe(rgb('#2D2D2D'))
+    expect(insetColor(price.container.querySelector('[data-part="subtotal"]')!)).toBe(rgb('#515151'))
     await price.unmount()
     const info = await renderIn('dark', 'OrderInfoRows')
     const row = [...info.container.querySelectorAll<HTMLElement>('div')].find((d) => getComputedStyle(d).boxShadow.includes('inset'))!
-    expect(insetColor(row)).toBe(rgb('#2D2D2D'))
+    expect(insetColor(row)).toBe(rgb('#515151'))
+  })
+
+  it('浅色不变：购物车商品行分割线、结算栏上边线仍是 #F5F5F5', async () => {
+    const cart = await renderIn('light', 'CartItemGroup')
+    expect(getComputedStyle(cart.container.querySelector('.border-b')!).borderBottomColor).toBe(rgb('#F5F5F5'))
+    await cart.unmount()
+    const settle = await renderIn('light', 'CartSettleBar')
+    expect(getComputedStyle(settle.container.querySelector('.border-t')!).borderTopColor).toBe(rgb('#F5F5F5'))
+  })
+})
+
+// 设计负责人 2026-10-14 决定金色标签描边以夜间稿为准取 #7B5A1F（夜间稿 4 处深金标签 6105:6064、3777:76557、3777:66965、4953:44772 与色板对比 7768:8400 gold (yyy)）
+describe('促销栏的金色标签描边（设计负责人 2026-10-14 按夜间稿取 #7B5A1F，Figma J8ggVhfJYKHceGctw21hOo 3777:76557）', () => {
+  it('「膨胀」标签与金色券的描边夜间都是 #7B5A1F；浅色仍是 #E3CA9E', async () => {
+    for (const [theme, border] of [['dark', '#7B5A1F'], ['light', '#E3CA9E']] as const) {
+      const screen = await renderIn(theme, 'PromoBar')
+      const tags = [...screen.container.querySelectorAll<HTMLElement>('[data-ddmc-component="Tag"]')]
+      for (const label of ['膨胀 最高至8元', '满55减4']) {
+        const tag = tags.find((t) => t.textContent?.includes(label))!
+        expect(getComputedStyle(tag).borderTopColor, `${theme} ${label}`).toBe(rgb(border))
+      }
+      await screen.unmount()
+    }
+  })
+})
+
+// 设计负责人 2026-10-14 决定会员文字夜间对比度不低于 4.5:1。「我的」页子卡里的会员价（5折、满69减30、¥0）原来用 会员·默认（#218F47，夜间卡片底上 3.99:1），
+// 改用 价格·会员（浅色同为 #218F47，像素不变；夜间换成更浅的会员绿）。会员·默认 还给会员年限角标做字（字写在不随主题变的浅金底切图上），不改
+describe('「我的」页子卡的会员价（设计负责人 2026-10-14：会员文字夜间对比度不低于 4.5:1）', () => {
+  const luminance = (c: string) => {
+    const [r, g, b] = c.match(/\d+/g)!.slice(0, 3).map((v) => Number(v) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+  }
+  const contrast = (a: string, b: string) => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+    return (hi! + 0.05) / (lo! + 0.05)
+  }
+  /** 子卡（圆角卡片）里文字正好是 text 的那个元素 */
+  const subcardText = (root: ParentNode, text: string) =>
+    [...root.querySelectorAll<HTMLElement>('.rounded-card span')].find((e) => e.childElementCount === 0 && e.textContent === text)!
+  /** 子卡底：卡片底上叠一层自上而下的渐变（rgba 色标 + 位置），取字的 em 框下沿那一行的颜色（渐变越往下越浓，这一行最差） */
+  const backdropUnder = (text: HTMLElement) => {
+    const box = text.closest<HTMLElement>('.rounded-card')!
+    const style = getComputedStyle(box)
+    const base = style.backgroundColor.match(/\d+/g)!.slice(0, 3).map(Number)
+    const stops = [...style.backgroundImage.matchAll(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\) ([\d.]+)%/g)].map((m) => ({ rgb: [1, 2, 3].map((i) => Number(m[i])), a: Number(m[4] ?? 1), at: Number(m[5]) / 100 }))
+    const r = box.getBoundingClientRect()
+    const t = text.getBoundingClientRect()
+    const fontSize = Number.parseFloat(getComputedStyle(text).fontSize)
+    const y = ((t.top + t.bottom) / 2 + fontSize / 2 - r.top) / r.height
+    const [s0, s1] = stops
+    const k = Math.min(1, Math.max(0, (y - s0!.at) / (s1!.at - s0!.at)))
+    const a = s0!.a + (s1!.a - s0!.a) * k
+    const color = s1!.rgb
+    return `rgb(${base.map((v, i) => Math.round(color[i]! * a + v * (1 - a))).join(', ')})`
+  }
+
+  it('夜间：会员价的字是会员价格色（更浅的会员绿），在子卡底（卡片底叠绿色光晕，取字下沿最浓的一行）上对比度不低于 4.5:1；浅色仍是 #218F47', async () => {
+    const dark = await renderIn('dark', 'ProfileHeader')
+    const block = dark.container.querySelector<HTMLElement>('[data-ddmc-block="ProfileHeader"]')!
+    for (const label of ['5', '折', '满', '69', '减', '30', '¥0']) {
+      const el = subcardText(block, label)
+      expect(colorOf(el), label).not.toBe(rgb('#218F47'))
+      expect(contrast(colorOf(el), backdropUnder(el)), `${label} 在 ${backdropUnder(el)} 上`).toBeGreaterThanOrEqual(4.5)
+      expect(contrast(colorOf(el), bgOf(el.closest('.rounded-card')!)), `${label} 在卡片底上`).toBeGreaterThanOrEqual(4.5)
+    }
+    await dark.unmount()
+    const light = await renderIn('light', 'ProfileHeader')
+    for (const label of ['5', '折', '满', '69', '减', '30', '¥0']) expect(colorOf(subcardText(light.container, label)), label).toBe(rgb('#218F47'))
   })
 })
 
