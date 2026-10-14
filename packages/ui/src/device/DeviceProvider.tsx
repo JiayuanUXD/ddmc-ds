@@ -88,13 +88,24 @@ export interface DeviceProviderProps {
    * 不传就不写这个属性——跟随系统，或由宿主（外层元素上的 data-theme）决定；浮层挂载在这个容器里，跟着一起变。
    */
   theme?: 'light' | 'dark'
+  /**
+   * 容器尺寸（设计负责人 2026-10-14：组件画布内去掉整屏高的设备容器，否则会产生滚动条）：
+   * - `'screen'`（默认）：整屏，固定为参考机型逻辑尺寸 `layout.screen.width` × `layout.screen.height`（390×844）。页面渲染器、页面骨架、
+   *   浮层示例、截图测试、导出都用这个——定位、整屏蒙层、百分比高度要有一个确定的整屏才有意义；
+   * - `'content'`：宽度仍是 `layout.screen.width`，不设高度，高度跟着内容走。给「按内容高度展示」的地方用（文档站组件示例的预览 iframe 取示例内容的实测高度，
+   *   容器固定整屏的话 iframe 里的文档比 iframe 高出一大截，滚轮一滚组件被滚走、右边出现滚动条）。
+   *   其余行为与整屏一样：`position: relative`、`overflow: hidden`、`data-ddmc-device`、`data-theme`、浮层挂载、滚动锁、整屏夜间蒙层（铺满容器，此时就是内容那么高）。
+   *   容器里没有撑出高度的内容（空容器、内容全是绝对定位）时高度是 0；要整屏浮层（遮罩铺满一整屏）的示例自己再包一层默认的整屏容器。
+   */
+  size?: 'screen' | 'content'
 }
 
 /**
  * 「手机框」容器：`Sheet`/`showToast` 等浮层的挂载点。容器本身 `position: relative` +
- * `overflow: hidden`，固定为参考机型逻辑尺寸（`layout.screen.width` × `layout.screen.height`，
+ * `overflow: hidden`，默认固定为参考机型逻辑尺寸（`layout.screen.width` × `layout.screen.height`，
  * 390×844——设计负责人 2026-09-30 决定 D-7，与本包浏览器测试的截图视口一致），使浮层的定位、裁切相对这个容器而不是整个浏览器
  * 视口——预览、导出（页面被缩放/裁切展示）时浮层才能正确对齐（阶段方案 §4.3）。
+ * `size="content"` 时宽度不变、高度跟着内容走（见 `DeviceProviderProps.size`），只给「按内容高度展示」的预览用；默认值不变。
  *
  * 内部包一层 antd-mobile `ConfigProvider` 统一设置中文语言包：只在这里设置一次，业务代码不需要
  * 各自处理 antd-mobile 组件的 locale。
@@ -102,7 +113,7 @@ export interface DeviceProviderProps {
  * 组件暗黑模式 D3：`theme` 写到这个容器的 `data-theme`（页面根节点，不传就跟随系统或宿主）；页面骨架用 `NightDim`（dims.tsx）请求
  * 整屏夜间蒙层时，在这个容器里统一画一层（设备容器的直接子节点、层级最高），多个骨架同时请求也只有一层。
  */
-export function DeviceProvider({ children, theme }: DeviceProviderProps) {
+export function DeviceProvider({ children, theme, size = 'screen' }: DeviceProviderProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [container, setContainer] = useState<HTMLElement | null>(null)
   const [lockCount, setLockCount] = useState(0)
@@ -142,7 +153,7 @@ export function DeviceProvider({ children, theme }: DeviceProviderProps) {
   const nightDimApi = useMemo<NightDimHostApi>(() => ({ acquire: acquireNightDim }), [acquireNightDim])
 
   return (
-    <div ref={ref} data-ddmc-device data-theme={theme} className="relative overflow-hidden" style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}>
+    <div ref={ref} data-ddmc-device data-theme={theme} className="relative overflow-hidden" style={{ width: vars.layout.screen.width, height: size === 'screen' ? vars.layout.screen.height : undefined }}>
       <ConfigProvider locale={zhCN}>
         <DeviceContainerContext.Provider value={container}>
           <DeviceScrollAcquireContext.Provider value={acquireApi}>

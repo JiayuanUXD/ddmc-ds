@@ -1,0 +1,12 @@
+$ vitest run
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/component-preview-height/packages/ui
+
+11:35:26 AM [vite] (client) [console.warn] [Icon] 未找到图标：name="__demo_unknown__" size=24
+11:35:40 AM [vite] (client) [console.warn] [Icon] 未找到图标：name="__demo_unknown__" size=24
+
+ Test Files  53 passed (53)
+      Tests  2128 passed (2128)
+   Start at  11:35:18
+   Duration  35.64s (transform 68.20s, setup 7.85s, import 116.03s, tests 44.85s, environment 2ms)
+

@@ -1,5 +1,9 @@
 // `preview.html?kind=component&name=...&demo=...`：iframe 里渲染的组件示例，独立于文档站外壳
-// （组件样式与文档站外壳样式互不影响），在 DeviceProvider 里按设备宽度（layout.screen，390×844，D-7）渲染。
+// （组件样式与文档站外壳样式互不影响），在 DeviceProvider 里渲染：骨架是整屏（layout.screen，390×844，D-7），其余示例宽度是设备宽度、
+// 高度跟着内容走（`size="content"`，设计负责人 2026-10-14）——外壳里 iframe 的高度取示例内容的实测高度，设备容器若固定整屏高，iframe 里的文档
+// 就比 iframe 高出一大截，滚轮一滚组件被滚走、右边出现滚动条。弹窗类示例（Dialog、Sheet、Toast、Menu、ImageViewer）自己在里面
+// 又包了一层整屏的 DeviceProvider（遮罩要铺满一整屏才有意义），那一层不动，这里的容器跟着内容（含那一层）走。
+// 骨架 SheetTemplate 里面也有一层整屏的 DeviceProvider，但它是骨架，走整屏分支：外层也是整屏，不跟着内容走。
 //
 // 阶段 2 任务 7：这条路径改从查询参数读 name/demo，不再是 `/preview/component/:name/:demo`
 // 这种路径参数——连同 PreviewPage 一起挪到独立的构建入口 `main-preview.tsx`/`preview.html`
@@ -46,8 +50,10 @@ function useReportContentHeight(ref: React.RefObject<HTMLElement | null>): void 
   useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
+    // 向上取整再上报：内容高度常是小数（236.375、313.5），原样当 iframe 高度的话，iframe 的视口按整数取，WebKit 向下取整就比文档矮 1px、又能滚。
+    // 向上取整后上报的是整数、不小于内容实际高度，iframe 至多比内容多不到 1px 的空白。
     const report = () => {
-      window.parent.postMessage({ type: PREVIEW_HEIGHT_MESSAGE, height: el.getBoundingClientRect().height }, '*')
+      window.parent.postMessage({ type: PREVIEW_HEIGHT_MESSAGE, height: Math.ceil(el.getBoundingClientRect().height) }, '*')
     }
     report()
     const observer = new ResizeObserver(report)
@@ -69,22 +75,25 @@ export function PreviewComponent() {
 
   if (!demo) {
     return (
-      <DeviceProvider>
+      <DeviceProvider size="content">
         <p className="p-16 type-standard-14 text-secondary">未找到示例。</p>
       </DeviceProvider>
     )
   }
 
-  // 骨架：整屏布局，不做内容测量/居中，父页面固定给它完整的设备高度（layout.screen.height）。
+  // 骨架：整屏布局，不做内容测量/居中，父页面固定给它完整的设备高度（layout.screen.height），设备容器也是默认的整屏。
   if (contract && isTemplateContract(contract.name)) {
     return <DeviceProvider>{demo.render()}</DeviceProvider>
   }
 
   const isComponentLayer = contract?.layer === 'ui' || contract?.layer === 'biz'
 
+  // 设备容器高度跟着内容走（size="content"）：iframe 高度就是下面 measureRef 的高度，容器不能比它高，否则 iframe 里的文档可以滚动。
+  // 楼层自己带页边距（如 mt-page-gutter）：楼层层的 measureRef 是普通块，楼层根节点的上、下外边距会穿过它（外边距折叠）算到它外面，量到的高度就
+  // 少了这一截，容器却包得住——iframe 比文档矮 9px，又能滚了，楼层底部那一截也被裁掉。flow-root 让 measureRef 自成块格式化上下文，外边距留在它里面。
   return (
-    <DeviceProvider>
-      <div ref={measureRef} className={isComponentLayer ? 'flex items-center justify-center p-24' : undefined}>
+    <DeviceProvider size="content">
+      <div ref={measureRef} className={isComponentLayer ? 'flex items-center justify-center p-24' : 'flow-root'}>
         {demo.render()}
       </div>
     </DeviceProvider>
