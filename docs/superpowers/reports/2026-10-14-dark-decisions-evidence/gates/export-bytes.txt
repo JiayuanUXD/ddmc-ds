@@ -1,8 +1,0 @@
-904944 dist-html/cart.html
-1598118 dist-html/category.html
-651337 dist-html/checkout.html
-2289910 dist-html/home.html
-2092 dist-html/index.html
-943472 dist-html/order-detail.html
-1158435 dist-html/product-detail.html
-1095743 dist-html/profile.html

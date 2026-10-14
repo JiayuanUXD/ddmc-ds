@@ -1,6 +1,0 @@
-# RED（Minor-14）：.env.example 取 HEAD 版本
-     × .env.example 列出 DeepSeek 的三个键（D-1，整体评审 Minor-14），值都是空的 2ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
-      Tests  1 failed | 3 passed (4)
-# GREEN
-      Tests  4 passed (4)

@@ -1,9 +1,0 @@
-
- RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/tools/figma
-
-
- Test Files  1 passed (1)
-      Tests  3 passed (3)
-   Start at  17:13:34
-   Duration  184ms (transform 78ms, setup 0ms, import 121ms, tests 2ms, environment 0ms)
-

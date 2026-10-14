@@ -1,7 +1,0 @@
-# 命令：pnpm check:pages
-# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/drop-component-values（提交 975461f）
-# 开始：2026-10-09 11:25:39 CST
-$ pnpm --filter @ddmc-ds/page exec tsx scripts/check-pages.ts
-检查了 7 个页面，没有发现问题。
-# 结束：2026-10-09 11:25:39 CST
-exit=0

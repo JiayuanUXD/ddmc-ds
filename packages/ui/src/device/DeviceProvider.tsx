@@ -6,6 +6,7 @@ import { createRoot } from 'react-dom/client'
 import { vars } from '@ddmc-ds/tokens'
 import { NightDimLayer } from './dims.js'
 import { NightDimHostContext, type NightDimHostApi } from './night-dim-host.js'
+import { useOverlayInPlace } from './overlay-in-place-context.js'
 
 /**
  * antd-mobile 5.43.0 的命令式渲染（`Toast.show` 等）内部用 rc-util 探测 ReactDOM 版本，决定用
@@ -96,6 +97,8 @@ export interface DeviceProviderProps {
    *   容器固定整屏的话 iframe 里的文档比 iframe 高出一大截，滚轮一滚组件被滚走、右边出现滚动条）。
    *   其余行为与整屏一样：`position: relative`、`overflow: hidden`、`data-ddmc-device`、`data-theme`、浮层挂载、滚动锁、整屏夜间蒙层（铺满容器，此时就是内容那么高）。
    *   容器里没有撑出高度的内容（空容器、内容全是绝对定位）时高度是 0；要整屏浮层（遮罩铺满一整屏）的示例自己再包一层默认的整屏容器。
+   *
+   * 在「浮层就地展示」上下文（overlay-in-place.tsx，只给文档画布用）里不管传什么都按 `'content'`：弹窗示例自己那层默认整屏的容器在画布里跟着卡片走。
    */
   size?: 'screen' | 'content'
 }
@@ -114,6 +117,8 @@ export interface DeviceProviderProps {
  * 整屏夜间蒙层时，在这个容器里统一画一层（设备容器的直接子节点、层级最高），多个骨架同时请求也只有一层。
  */
 export function DeviceProvider({ children, theme, size = 'screen' }: DeviceProviderProps) {
+  // 文档画布的「浮层就地展示」：按内容定高（同 size="content"），见 overlay-in-place.tsx；不在上下文里时就是 size 本身
+  const fillsScreen = size === 'screen' && !useOverlayInPlace()
   const ref = useRef<HTMLDivElement>(null)
   const [container, setContainer] = useState<HTMLElement | null>(null)
   const [lockCount, setLockCount] = useState(0)
@@ -153,7 +158,7 @@ export function DeviceProvider({ children, theme, size = 'screen' }: DeviceProvi
   const nightDimApi = useMemo<NightDimHostApi>(() => ({ acquire: acquireNightDim }), [acquireNightDim])
 
   return (
-    <div ref={ref} data-ddmc-device data-theme={theme} className="relative overflow-hidden" style={{ width: vars.layout.screen.width, height: size === 'screen' ? vars.layout.screen.height : undefined }}>
+    <div ref={ref} data-ddmc-device data-theme={theme} className="relative overflow-hidden" style={{ width: vars.layout.screen.width, height: fillsScreen ? vars.layout.screen.height : undefined }}>
       <ConfigProvider locale={zhCN}>
         <DeviceContainerContext.Provider value={container}>
           <DeviceScrollAcquireContext.Provider value={acquireApi}>

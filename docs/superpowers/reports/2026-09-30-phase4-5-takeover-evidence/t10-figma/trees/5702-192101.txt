@@ -1,1 +1,0 @@
-COMPONENT_SET "地址距离提示" (5702:192101) 356x236 r=5 stroke=#9747FF sw=1 sa=INSIDE clip defs={Property 1:VARIANT=多个地址[50m<M<100m|多个地址|M≥100m|无法送货上门]}

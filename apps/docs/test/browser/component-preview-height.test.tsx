@@ -9,6 +9,10 @@
 // 设计负责人 2026-10-14「弹窗示例的白边也修一下」：测量盒子的直接子元素是整屏设备容器时不加预览内边距（24），这层整屏容器占满 390 宽，
 // iframe 高度就是 844（原来是 342 宽的 flex 子项、iframe 高 892，遮罩四周露出一圈白边）；普通组件示例仍有 24 的内边距。见下面「弹窗类示例：整屏容器占满预览」。
 //
+// 设计负责人 2026-10-14「弹窗组件画布内的设备和透明遮罩去掉，仅保留弹窗本身即可」，同日「其他浮层组件也一起改」：Dialog、Sheet、Toast、Menu 的示例套上
+// 「浮层就地展示」（@ddmc-ds/ui/overlay-in-place），画布里只有组件自己画的东西——没有遮罩、没有整屏容器，四周是普通组件那样的预览内边距 24
+// （半屏面板左右不留，宽度仍是设备宽），iframe 高度跟着组件走。ImageViewer 本身是整屏组件，照旧整屏。见下面「浮层示例：画布里只有组件本身」。
+//
 // 这里用真实的 ExamplePreview（真实 iframe + 真实的 postMessage 高度上报），和文档站里用户看到的一样；断言的是 iframe 里文档的滚动事实，
 // 不是某个类名。scrollTop 设成 100 再读回：能滚的文档读回 100，滚不动的读回 0。
 import { values } from '@ddmc-ds/tokens'
@@ -89,17 +93,15 @@ describe('组件示例预览：不能被滚动（设计负责人 2026-10-14）',
   )
 })
 
-// 设计负责人 2026-10-14「弹窗示例的白边也修一下」：弹窗类示例（Dialog、Sheet、Toast、Menu、ImageViewer）自己在里面包了一层整屏 DeviceProvider（390×844，
-// 遮罩要铺满一整屏）。预览入口的测量盒子原来对 ui/biz 层示例一律加 24 的内边距，这层整屏容器成了 342 宽的 flex 子项，iframe 高 892（844 + 48），遮罩四周露出一圈白边。
+// 设计负责人 2026-10-14「弹窗示例的白边也修一下」：弹窗类示例自己在里面包了一层整屏 DeviceProvider（390×844，遮罩要铺满一整屏）。预览入口的测量盒子原来
+// 对 ui/biz 层示例一律加 24 的内边距，这层整屏容器成了 342 宽的 flex 子项，iframe 高 892（844 + 48），遮罩四周露出一圈白边。
 // 现在测量盒子的直接子元素是整屏设备容器（[data-ddmc-device]）时不加内边距：整屏容器占满 iframe（390×844，左上角在 0,0），iframe 高度就是 844。
+// 同日 Dialog、Sheet、Toast、Menu 改成就地展示（见下一个 describe），仍是整屏的只剩 ImageViewer（本身就是整屏组件，黑底是它自己的界面）。
 // 断言的是几何事实（整屏容器相对 iframe 视口的位置与尺寸、iframe 的高度、文档与外层容器的滚动），不是某个类名。
-describe('弹窗类示例：整屏容器占满预览，遮罩四周没有白边（设计负责人 2026-10-14）', () => {
+describe('整屏组件示例（ImageViewer）：整屏容器占满预览，四周没有白边（设计负责人 2026-10-14）', () => {
   it.each([
-    ['Dialog', 'confirm'],
-    ['Sheet', 'auto'],
-    ['Toast', 'basic'],
-    ['Menu', 'default'],
     ['ImageViewer', 'single'],
+    ['ImageViewer', 'multi'],
   ])(
     '%s（%s）：整屏容器宽 = iframe 宽、左上角在 (0,0)、高 844；iframe 高 844；文档滚不动；外层容器没有可滚的内容',
     async (name, demo) => {
@@ -147,6 +149,71 @@ describe('弹窗类示例：整屏容器占满预览，遮罩四周没有白边�
       const box = devicesIn(mounted.doc)[0]!.firstElementChild!
       expect(mounted.doc.defaultView!.getComputedStyle(box).paddingLeft).toBe(values.space['24'])
       expect(mounted.doc.querySelector('[data-ddmc-component="ProductCard"]')!.getBoundingClientRect().top, '示例上沿离 iframe 顶是内边距').toBe(Number.parseFloat(values.space['24']))
+    },
+    30_000,
+  )
+})
+
+// 设计负责人 2026-10-14「弹窗组件画布内的设备和透明遮罩去掉，仅保留弹窗本身即可」，同日「其他浮层组件也一起改」：Dialog、Sheet、Toast、Menu 的示例在预览入口里
+// 套上「浮层就地展示」（@ddmc-ds/ui/overlay-in-place）。示例源码不变（还是 <DeviceProvider><Dialog visible … /></DeviceProvider> 这样），画布里：
+// 没有遮罩（Dialog 的 data-ddmc-dialog-mask、antd 的 .adm-mask），没有 844 高的整屏容器（示例自己那层设备容器按内容定高），只有组件自己画的那一块——
+// 弹窗卡片、提示气泡、菜单（三角箭头 + 卡片）、半屏面板；那一块上沿离 iframe 顶 24、下沿离 iframe 底 24，iframe 高度 = 那一块的高 + 2×24（上报前向上取整），文档滚不动；
+// 焦点不移进去（外壳里的 iframe 抢焦点会把文档站页面滚到它那里）。左右：弹窗卡片、气泡、菜单与普通组件一样四边内边距 24、水平居中；
+// 半屏面板左右不留内边距，宽度就是设备宽（设计负责人：「宽度仍是设备宽 390」），从 iframe 左边开始。Dialog 六个示例都量（「用法」预览就是第一个示例 feedback）。
+type InPlaceCanvas = 'padded' | 'full-width'
+/** 画布里看到的那一块：弹窗卡片、半屏面板（观测标记就在面板根节点上）、菜单（观测标记在卡片上，取它的父级——三角箭头 + 卡片）、提示气泡（观测标记是隐藏的占位 span，取气泡） */
+const SHOWN_PART: Record<string, { marker: string; pick: (doc: Document) => HTMLElement }> = {
+  Dialog: { marker: '[data-ddmc-component="Dialog"]', pick: (doc) => doc.querySelector<HTMLElement>('[data-ddmc-component="Dialog"]')! },
+  Sheet: { marker: '[data-ddmc-component="Sheet"]', pick: (doc) => doc.querySelector<HTMLElement>('[data-ddmc-component="Sheet"]')! },
+  Menu: { marker: '[data-ddmc-component="Menu"]', pick: (doc) => doc.querySelector<HTMLElement>('[data-ddmc-component="Menu"]')!.parentElement! },
+  Toast: { marker: '.adm-toast-main', pick: (doc) => doc.querySelector<HTMLElement>('.adm-toast-main')! },
+}
+
+describe('浮层示例：画布里只有组件本身，没有整屏容器与遮罩（设计负责人 2026-10-14）', () => {
+  it.each<[string, string, InPlaceCanvas]>([
+    ...(['feedback', 'confirm', 'input', 'stacked', 'multi-actions', 'scrollable'] as const).map((demo): [string, string, InPlaceCanvas] => ['Dialog', demo, 'padded']),
+    ['Toast', 'basic', 'padded'],
+    ['Menu', 'default', 'padded'],
+    ['Sheet', 'auto', 'full-width'],
+    ['Sheet', 'max85', 'full-width'],
+  ])(
+    '%s（%s）：没有遮罩、没有整屏容器；那一块上下各离 iframe 边 24，iframe 高 = 它的高 + 2×24；左右按 %s 排；文档滚不动；焦点不在里面',
+    async (name, demo, canvas) => {
+      const { marker, pick } = SHOWN_PART[name]!
+      const mounted = await mountPreview(name, demo, false, marker)
+      const { doc, frame } = mounted
+      expect(doc.querySelector('[data-ddmc-dialog-mask]'), '没有 Dialog 的遮罩').toBeNull()
+      expect(doc.querySelector('.adm-mask'), '没有 antd 的遮罩').toBeNull()
+      const heights = devicesIn(doc).map((el) => el.getBoundingClientRect().height)
+      expect(heights.length, '外层（预览入口包的）一层 + 示例自己的一层').toBe(2)
+      for (const height of heights) expect(height, `设备容器都按内容定高，没有整屏高的（${heights.join('、')}）`).toBeLessThan(DEVICE.height)
+      const padding = values.space['24']
+      const gap = Number.parseFloat(padding)
+      const box = devicesIn(doc)[0]!.firstElementChild!
+      const style = doc.defaultView!.getComputedStyle(box)
+      const side = canvas === 'padded' ? padding : '0px'
+      expect([style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft], '测量盒子的内边距：上下 24；左右普通组件那样 24，半屏面板 0').toEqual([padding, side, padding, side])
+      const part = pick(doc).getBoundingClientRect()
+      const frameRect = frame.getBoundingClientRect()
+      expect(part.top, '上沿离 iframe 顶是预览内边距').toBe(gap)
+      expect(frameRect.height, 'iframe 高 = 它的高 + 上下内边距（上报前向上取整）').toBe(Math.ceil(part.height + 2 * gap))
+      expect(frameRect.height - part.bottom, '下沿离 iframe 底是预览内边距（取整多出的不到 1px 除外）').toBeGreaterThanOrEqual(gap)
+      expect(frameRect.height - part.bottom).toBeLessThan(gap + 1)
+      if (canvas === 'padded') {
+        expect(part.left, '水平居中').toBeCloseTo(frameRect.width - part.right, 5)
+      } else {
+        expect([part.left, part.width], '半屏面板从 iframe 左边开始，宽度是设备宽').toEqual([0, DEVICE.width])
+      }
+      expectNotScrollable(mounted)
+      expect(pick(doc).contains(doc.activeElement), '焦点没有移进去').toBe(false)
+      // 设计负责人 2026-10-14「画布改用页面底色」：页面底色画在父文档的预览舞台与设备框上（见 overlay-stage.test.tsx），iframe 里面保持透明，
+      // 不在 iframe 里另涂一块 390 宽的底
+      const transparent = 'rgba(0, 0, 0, 0)'
+      const view = doc.defaultView!
+      expect(
+        [doc.documentElement, doc.body, ...devicesIn(doc), box].map((el) => view.getComputedStyle(el).backgroundColor),
+        'iframe 里的 html、body、两层设备容器、测量盒子都没有底色',
+      ).toEqual(Array(5).fill(transparent))
     },
     30_000,
   )

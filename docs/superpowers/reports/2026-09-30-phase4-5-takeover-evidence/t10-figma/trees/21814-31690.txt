@@ -1,1 +1,0 @@
-COMPONENT "尺寸=XLarge, 状态=Default, 类型=Primary, 自适应=True, 文案=True, 颜色=绿色" (21814:31690) 112x42 layout=V pad=0/0/0/0 gap=0 align=CENTER

@@ -3,15 +3,12 @@
 以代码为唯一标准的叮咚移动端设计系统：设计变量 → 组件（基础 + 业务）→ 页面与交互，并回写 Figma。
 
 - 参与贡献（分工、流程、谁拍板）：`CONTRIBUTING.md`；AI 改仓库时遵守的规则：`AGENTS.md`（Claude Code 经 `CLAUDE.md` 读到）
-- 总体架构方案：`docs/superpowers/specs/2026-09-24-ds-architecture-design.md`
 - 命名规范：`docs/conventions/naming.md`
 - Figma 变量回写操作说明（面向设计负责人）：`docs/guides/figma-writeback.md`
-- 当前状态：阶段 0–3 已完成（阶段 0 的真实普查仍待 Figma 令牌）。阶段 4–5 复验收不通过（2026-09-30）后由 Claude Code 接手（分支 `fix/phase45-takeover`，计划 `docs/superpowers/plans/2026-09-30-phase4-5-takeover.md`）；**接手修复完成（2026-10-08），待设计负责人验收**：验收记录 `docs/superpowers/reports/2026-10-08-phase4-5-takeover-acceptance.md`。交接状态以 `docs/handoff/STATUS.md` 为准（STATUS 的变更提案待批准）。
-  - 阶段 3「基础组件」验收记录：`docs/superpowers/reports/2026-09-28-phase3-acceptance.md`；
-  - 阶段 4、5 的原验收记录（`docs/superpowers/reports/2026-09-29-phase4-acceptance.md`、`2026-09-29-phase5-acceptance.md`）已加勘误，事实以修复波记录 `2026-09-29-phase4-5-fix-wave.md`（含接手时的勘误）与复验收报告 `2026-09-30-phase4-5-reacceptance.md` 为准；
+- 过程记录（方案、计划、验收记录、证据）不在仓库里，以前的记录在哪里、设计负责人本机保留了哪几份，见 `docs/superpowers/README.md`。
+- 当前状态（2026-10-14）：阶段 0–3 已完成（阶段 0 的真实普查仍待 Figma 令牌）；阶段 4–5 由 Claude Code 接手修复完成（2026-10-08），**待设计负责人验收**；组件暗黑模式已完成，全部组件、7 个页面、文档站预览与导出都支持，**夜间取值里推不出的、与设计稿不一致的部分待设计负责人认可**（见下方「暗黑模式」一节）。
   - 单文件 HTML 导出预算 2.2 MB（设计负责人 2026-09-30 决定 D-5，原为 2 MB）；
-  - 组件暗黑模式（计划 `docs/superpowers/plans/2026-10-09-dark-mode.md`）：全部组件、7 个页面、文档站预览与导出都支持暗黑模式；**夜间取值里推不出的、与设计稿不一致的部分待设计负责人认可**，见下方「暗黑模式」一节与验收记录 `docs/superpowers/reports/2026-10-13-dark-mode-acceptance.md`；
-  - 接手终验（含整体评审修复波，干净检出 `388aee8`，命令原始输出在 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t16-final/gates/`）：216 个测试文件、7,126 个用例全部通过；设计变量 909 个（2026-10-09 按现状重新数：`packages/tokens/dist/tokens.json` 里 `tokens` 数组的条目总数，含组件值 470、语义值 215、原始值 138、app 层 86；`388aee8` 当时是 896 个），代理普查覆盖率 99.5%（1810/1819）；ui 35、biz 14、楼层与骨架 46（楼层 43、骨架 3）、页面 7；7 个导出页 613 KB（提单）～ 2212 KB（首页），预算 2253 KB。
+  - 规模：设计变量 984 个（`packages/tokens/dist/tokens.json` 里 `tokens` 数组的条目数，含组件值 478、语义值 219、原始值 180、app 层 107），代理普查覆盖率 99.5%（1810/1819）；ui 35、biz 14、楼层与骨架 46（楼层 43、骨架 3）、页面 7。
 
 ## 核心组件与楼层清单
 
@@ -37,7 +34,7 @@ ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 46 个楼层
 
 ## 文档站
 
-`apps/docs`（Vite + React Router），版式照 HeroUI 文档站，颜色和字体用叮咚设计变量。这一版在分支 `docs/heroui-shell` 上完成，已合并到 main：方案 `docs/superpowers/specs/2026-09-29-docs-heroui-shell-design.md`，验收记录 `docs/superpowers/reports/2026-09-29-docs-heroui-shell-acceptance.md`（含与 HeroUI 的并排截图、已知差异、设计负责人的决定与落实，§9 是 2026-09-30 起的跟进轮，§10 是待设计负责人认可的事项）。跟进轮的计划是 `docs/superpowers/plans/2026-09-30-docs-heroui-followups.md`。
+`apps/docs`（Vite + React Router），版式照 HeroUI 文档站，颜色和字体用叮咚设计变量。这一版在分支 `docs/heroui-shell` 上完成，已合并到 main；与 HeroUI 的已知差异和待设计负责人认可的事项记在文档站外壳的验收记录里（设计负责人本机保留，见 `docs/superpowers/README.md`）。
 
 - **栏目**（顶部第二行的标签）：
   - 设计变量：各类别的取值，外加「普查与覆盖」（「组件值」页 2026-10-09 舍弃，组件值见各组件页的「设计变量」一节与使用规则，旧地址跳到组件总览）；
@@ -58,7 +55,7 @@ ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 46 个楼层
 
 全部组件（基础组件、业务组件、楼层、骨架）、7 个页面、文档站预览与单文件导出都支持暗黑模式，配色按设计负责人给的 Figma「暗黑模式」文件里的配色方案。
 使用方法与写新组件的规则见指南 `docs/guides/dark-mode.md`（文档站「指南」栏目的「暗黑模式」），设计变量层的细节见 `packages/tokens/README.md`「暗色模式」一节，
-全部任务的门禁与待设计负责人认可的清单见验收记录 `docs/superpowers/reports/2026-10-13-dark-mode-acceptance.md`。
+待设计负责人认可的清单在组件暗黑模式的验收记录里（设计负责人本机保留，见 `docs/superpowers/README.md`），概要可以用 `pnpm governance list --phase 6` 查看。
 
 - **开启**：页面根节点（或任意容器）写 `data-theme="dark"`；不写就跟随系统；写 `data-theme="light"` 时系统是深色也用浅色。嵌套时离得最近的 `data-theme` 说了算。
   组件只引用 CSS 变量，不判断主题，也不需要 React 上下文。

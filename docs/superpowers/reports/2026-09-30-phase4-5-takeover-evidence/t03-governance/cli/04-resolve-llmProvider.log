@@ -1,8 +1,0 @@
-# 命令：pnpm governance resolve rules.llmProvider --phase 5 --status accepted --by 设计负责人 --note 设计负责人 2026-09-30 决定（docs/superpowers/reports/2026-09-30-phase4-5-reacceptance.md §1.1 D-1）：大模型接入 DeepSeek；密钥只从环境变量或 .env.local 读取（如 DEEPSEEK_API_KEY），不提交、不打印；模型名做成配置项，不写死默认值；不再因为环境里有其它厂商的密钥就自动启用。
-# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 2abaee8 + T3 工作区改动）
-# 开始：2026-10-01 00:01:12 CST
-
-$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts resolve rules.llmProvider --phase 5 --status accepted --by '设计负责人' --note '设计负责人 2026-09-30 决定（docs/superpowers/reports/2026-09-30-phase4-5-reacceptance.md §1.1 D-1）：大模型接入 DeepSeek；密钥只从环境变量或 .env.local 读取（如 DEEPSEEK_API_KEY），不提交、不打印；模型名做成配置项，不写死默认值；不再因为环境里有其它厂商的密钥就自动启用。'
-已记录 1 条决定（accepted）；还剩 10 条待确认。
-# 结束：2026-10-01 00:01:13 CST
-exit=0

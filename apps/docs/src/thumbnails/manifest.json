@@ -90,9 +90,9 @@
     "fillsScreen": false
   },
   "Dialog": {
-    "width": 390,
-    "height": 844,
-    "fillsScreen": true
+    "width": 320,
+    "height": 135,
+    "fillsScreen": false
   },
   "DingdongFeatures": {
     "width": 390,
@@ -401,8 +401,8 @@
   },
   "Sheet": {
     "width": 390,
-    "height": 844,
-    "fillsScreen": true
+    "height": 108,
+    "fillsScreen": false
   },
   "SheetTemplate": {
     "width": 390,

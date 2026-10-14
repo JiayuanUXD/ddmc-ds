@@ -1,5 +1,0 @@
-      Tests  3 passed (3)
-      Tests  3 passed (3)
-      Tests  3 passed (3)
-      Tests  3 passed (3)
-      Tests  3 passed (3)

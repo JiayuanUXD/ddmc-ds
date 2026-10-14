@@ -1,1 +1,0 @@
-COMPONENT "Bars/Home Indicator/Home Indicator - On Light" (811:51043) 375x34 fill=#FFFFFF

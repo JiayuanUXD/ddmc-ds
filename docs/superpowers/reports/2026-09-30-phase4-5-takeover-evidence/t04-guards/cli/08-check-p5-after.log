@@ -1,7 +1,0 @@
-# 命令：pnpm governance check --phase 5
-# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 b815b30 + 工作区改动）
-# 开始：2026-10-01 01:46:37 CST
-$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts check --phase 5
-阶段 5 没有待确认项。
-# 结束：2026-10-01 01:46:37 CST
-exit=0

@@ -1,8 +1,0 @@
-# 命令：pnpm governance resolve rules.pickerWrappersDeferred --phase 5 --status accepted --by 设计负责人 --note 设计负责人 2026-09-30 决定（同上 §1.1 D-6）：时间、地址等选择器封装推迟；8 个占位浮层保留并标注；浮层说明不再借用业务楼层（Faq）拼装；治理项 rules.antdWrappers 写明推迟、理由与代价。
-# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 2abaee8 + T3 工作区改动）
-# 开始：2026-10-01 00:01:15 CST
-
-$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts resolve rules.pickerWrappersDeferred --phase 5 --status accepted --by '设计负责人' --note '设计负责人 2026-09-30 决定（同上 §1.1 D-6）：时间、地址等选择器封装推迟；8 个占位浮层保留并标注；浮层说明不再借用业务楼层（Faq）拼装；治理项 rules.antdWrappers 写明推迟、理由与代价。'
-已记录 1 条决定（accepted）；还剩 5 条待确认。
-# 结束：2026-10-01 00:01:16 CST
-exit=0

@@ -1,9 +1,0 @@
-
- RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-mode/packages/ui
-
-
- Test Files  1 passed (1)
-      Tests  3 passed (3)
-   Start at  23:42:11
-   Duration  2.48s (transform 1.90s, setup 0ms, import 2.39s, tests 32ms, environment 0ms)
-

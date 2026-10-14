@@ -1,8 +1,0 @@
-# 命令：pnpm governance resolve rules.orderPagesDesignSource --phase 5 --status accepted --by 设计负责人 --note 设计负责人 2026-09-30 决定（同上 §1.1 D-2）：采用修复波选用的两个 Figma 帧作为设计来源：提单页 25720:188895、订单详情_配送中 25708:175995；两页按帧补齐结构，做不到的模块在 rules.md 和记录里写明暂不做与原因；三个订单楼层按节点还原。
-# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 2abaee8 + T3 工作区改动）
-# 开始：2026-10-01 00:01:13 CST
-
-$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts resolve rules.orderPagesDesignSource --phase 5 --status accepted --by '设计负责人' --note '设计负责人 2026-09-30 决定（同上 §1.1 D-2）：采用修复波选用的两个 Figma 帧作为设计来源：提单页 25720:188895、订单详情_配送中 25708:175995；两页按帧补齐结构，做不到的模块在 rules.md 和记录里写明暂不做与原因；三个订单楼层按节点还原。'
-已记录 1 条决定（accepted）；还剩 9 条待确认。
-# 结束：2026-10-01 00:01:13 CST
-exit=0

@@ -1,9 +1,0 @@
-
- RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/component-preview-height/packages/ui
-
-
- Test Files  1 passed (1)
-      Tests  6 passed (6)
-   Start at  11:36:45
-   Duration  1.36s (transform 0ms, setup 138ms, import 681ms, tests 78ms, environment 0ms)
-

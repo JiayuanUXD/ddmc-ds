@@ -13,8 +13,7 @@ export const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
  * governance/ 只排除四个记录目录，不整个排除——以后在 governance/ 根目录新增的说明文件照样检查。
  */
 export const HISTORY: Record<string, string> = {
-  'docs/superpowers/': '各阶段的方案、计划、评审、报告与证据（过程记录）',
-  'docs/handoff/': '交接记录',
+  'docs/superpowers/': '过程记录的说明（方案、计划、验收记录与证据本身 2026-10-14 起不入库，见 docs/superpowers/README.md）',
   'governance/census/': '已提交的普查目录（普查当时的取值记录与报告；coverage.json/md 只经 pnpm tokens:coverage 重写）',
   'governance/decisions/': '已决定项（只经 pnpm governance CLI 写入）',
   'governance/pending/': '待确认项（只经 pnpm governance CLI 写入）',

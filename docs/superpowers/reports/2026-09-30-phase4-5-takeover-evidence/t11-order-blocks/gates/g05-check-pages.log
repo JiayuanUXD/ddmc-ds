@@ -1,3 +1,0 @@
-$ pnpm --filter @ddmc-ds/page exec tsx scripts/check-pages.ts
-检查了 7 个页面，没有发现问题。
-exit=0
