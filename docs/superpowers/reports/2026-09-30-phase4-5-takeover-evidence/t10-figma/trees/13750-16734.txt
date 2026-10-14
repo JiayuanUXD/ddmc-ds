@@ -1,1 +1,0 @@
-COMPONENT "尺寸=Large, 状态=Default, 类型=Primary, 自适应=True, 文案=True, 颜色=绿色" (13750:16734) 80x30 layout=V pad=0/0/0/0 gap=0 align=CENTER

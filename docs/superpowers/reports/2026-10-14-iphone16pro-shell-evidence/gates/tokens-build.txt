@@ -1,7 +1,0 @@
-命令：pnpm tokens:build
-检出：65bd97ee + 工作区改动（实现与测试，提交前）
-开始：2026-10-14 11:57:16
-$ pnpm --filter @ddmc-ds/tokens run build
-$ tsx scripts/build.ts
-设计变量构建完成：packages/tokens/dist/
-exit=0

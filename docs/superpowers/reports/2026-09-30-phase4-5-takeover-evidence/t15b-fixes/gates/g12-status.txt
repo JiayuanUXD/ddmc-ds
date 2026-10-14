@@ -1,2 +1,0 @@
- M governance/census/2026-09-26-proxy-5/coverage.json
- M governance/census/2026-09-26-proxy-5/coverage.md

@@ -1,1 +1,0 @@
-COMPONENT "Dark Mode=True, Dynamic Island=True, Dyn. Isl. Size=Default" (19359:27982) 393x59 layout=H pad=0/0/0/0 gap=0 align=CENTER/MAX

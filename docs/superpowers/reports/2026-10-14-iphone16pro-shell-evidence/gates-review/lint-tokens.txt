@@ -1,6 +1,0 @@
-命令：pnpm lint:tokens
-检出：a6adf6b3 + 工作区改动（评审修复 A/B/C，提交前）
-开始：2026-10-14 12:22:41
-$ pnpm --filter @ddmc-ds/token-lint exec tsx src/cli.ts
-检查了 547 个文件，没有发现写死的数值。
-exit=0

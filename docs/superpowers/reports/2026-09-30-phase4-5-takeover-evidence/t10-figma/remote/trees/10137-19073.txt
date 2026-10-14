@@ -1,1 +1,0 @@
-COMPONENT "类型=单行, 右边=主信息, 左边=主标题" (10137:19073) 357x40 fill=#FFFFFF stroke=#EEEEEE sw=0/0/0.5/0 sa=INSIDE layout=H pad=12/9/12/9 gap=9 align=CENTER/CENTER

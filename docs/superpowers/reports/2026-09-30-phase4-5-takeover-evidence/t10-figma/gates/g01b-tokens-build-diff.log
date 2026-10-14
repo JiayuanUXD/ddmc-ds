@@ -1,9 +1,0 @@
-# 命令：git status --short，并核对变化是否只有时间戳；允许变化的路径：packages/tokens/dist/tokens.json packages/tokens/dist/tokens-lite.json
-# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t10（提交 9f9abbf）
-# 开始：2026-10-08 16:21:46 CST
- M packages/tokens/dist/tokens-lite.json
- M packages/tokens/dist/tokens.json
-只有时间戳变化：packages/tokens/dist/tokens-lite.json
-只有时间戳变化：packages/tokens/dist/tokens.json
-# 结束：2026-10-08 16:21:46 CST
-exit=0

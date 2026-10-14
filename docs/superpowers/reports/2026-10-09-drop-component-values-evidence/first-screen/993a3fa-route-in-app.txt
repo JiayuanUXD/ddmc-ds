@@ -1,5 +1,0 @@
-# 993a3fa（跳转写在 App.tsx 路由表里）
-23547	/assets/main-xN3xrhXH.js
-77435	/assets/docs-CZKXr8C1.js
-206786	/assets/client-DtX-Z31G.js
-合计 307768 字节（3 个文件）

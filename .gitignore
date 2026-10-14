@@ -8,6 +8,13 @@ dist/
 tools/figma/.cache/
 .DS_Store
 .superpowers/
+# 本机 AI 工具的工作区与个人设置（每位设计师自己的，不入库）
+.claude/worktrees/
+.claude/settings.local.json
+.workbuddy/
+# 过程证据（截图、门禁日志、原始数据）不入库：日常改动的证据放合并请求。
+# 2026-10-14 之前的证据目录留在提交 014d2115 里，取法见 docs/superpowers/reports/README.md
+docs/superpowers/reports/*-evidence/
 .vitest-attachments/
 dist-manifest/
 dist-html/

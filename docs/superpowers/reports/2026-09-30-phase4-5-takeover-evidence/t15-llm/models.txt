@@ -1,3 +1,0 @@
-status 200
-deepseek-flash
-deepseek-v4-pro

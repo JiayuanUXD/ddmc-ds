@@ -1,8 +1,0 @@
-# 命令：pnpm governance resolve rules.delegatedAuthority --phase 5 --status accepted --by 设计负责人 --note 设计负责人 2026-09-30 决定（同上 §1.1 D-3）：交接 §1.3 的代为决策授权不延续；修复波里代为做出的决定逐条提请设计负责人；今后需要决定的事项只登记待确认项，不代为决定。
-# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 2abaee8 + T3 工作区改动）
-# 开始：2026-10-01 00:01:13 CST
-
-$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts resolve rules.delegatedAuthority --phase 5 --status accepted --by '设计负责人' --note '设计负责人 2026-09-30 决定（同上 §1.1 D-3）：交接 §1.3 的代为决策授权不延续；修复波里代为做出的决定逐条提请设计负责人；今后需要决定的事项只登记待确认项，不代为决定。'
-已记录 1 条决定（accepted）；还剩 8 条待确认。
-# 结束：2026-10-01 00:01:14 CST
-exit=0

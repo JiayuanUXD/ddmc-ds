@@ -1,6 +1,0 @@
-     × 「我的」页顶栏光晕：暗黑模式 60% 黑；会员卡底图与「免配送费」子卡底图各叠一层（在底图之上、文字之下） 132ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  |browser (chromium)| test/browser/dark-runtime.test.tsx > 背景图 60% 黑 > 「我的」页顶栏光晕：暗黑模式 60% 黑；会员卡底图与「免配送费」子卡底图各叠一层（在底图之上、文字之下）
-AssertionError: 会员卡文字与压暗层：上下顺序不对: expected 1 to be less than 0
-      Tests  1 failed | 17 passed (18)
-[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --project browser test/browser/dark-runtime.test.tsx

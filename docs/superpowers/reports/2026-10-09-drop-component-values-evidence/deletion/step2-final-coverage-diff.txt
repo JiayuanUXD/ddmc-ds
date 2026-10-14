@@ -1,5 +1,0 @@
-前：1810/1819  后：1810/1819
-byTier 前：{"semantic":1610,"componentPhase1":29,"componentPhase2":130,"exception":41}  后：{"semantic":1610,"componentPhase1":28,"componentPhase2":130,"exception":42}
-命中变化 color|#333333 ×3: exact[product-card.image-badge-text-dark,product-card.out-of-stock-dark-bg] → exact[product-card.out-of-stock-dark-bg]
-状态变化 gradient|GRADIENT_LINEAR|#FF3133:0,#EC1212:1@90 ×1: exact[button.danger-gradient-bg] → exception[]
-状态变化 spacing|69 ×1: exact[product-card.image-tag-right-gap] → snapped[product-card.new-user-content-height] 差距 1

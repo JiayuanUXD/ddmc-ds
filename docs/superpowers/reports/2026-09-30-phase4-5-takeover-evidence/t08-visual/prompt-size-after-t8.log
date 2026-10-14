@@ -1,9 +1,0 @@
-# 命令：pnpm --filter @ddmc-ds/page exec tsx $EVI/scripts/t06-prompt-size.mts（T8 改完 rules.md 与 PrimaryTemplate 契约后，先 pnpm manifest）
-系统提示词 68032 字，上限 SYSTEM_PROMPT_MAX_CHARS=80000，余量 11968
-  ### 可用页面骨架：478 字
-  ### 可用业务楼层：64293 字
-  ### 可用组件：1093 字
-  ### 可用动作列表：620 字
-楼层 34 个（有参数定义 34 个，有使用规则摘要 34 个）；组件 49 个（有使用规则摘要 49 个）
-缺少的清单：无
-exit=0

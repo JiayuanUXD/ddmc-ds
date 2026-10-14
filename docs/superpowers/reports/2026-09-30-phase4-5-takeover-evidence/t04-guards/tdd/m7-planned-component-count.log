@@ -1,9 +1,0 @@
-# 命令：bash docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/scripts/t04-planned-component-count.sh ec2de0d 0ebfd28 fc29499 b815b30
-# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 b815b30 + 工作区改动）
-# 开始：2026-10-01 02:04:19 CST
-ec2de0d 变量 754 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-bottom(plannedComponent=无)，product-main-image.dim-gradient-top(plannedComponent=无)
-0ebfd28 变量 768 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-bottom(plannedComponent=无)，product-main-image.dim-gradient-top(plannedComponent=无)
-fc29499 变量 814 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-bottom(plannedComponent=无)，product-main-image.dim-gradient-top(plannedComponent=无)
-b815b30 变量 821 个，带 plannedComponent 的 0 个；home-hero-info.spec-chip-text(plannedComponent=无)，product-main-image.dim-gradient-bottom(plannedComponent=无)，product-main-image.dim-gradient-top(plannedComponent=无)
-# 结束：2026-10-01 02:04:19 CST
-exit=0

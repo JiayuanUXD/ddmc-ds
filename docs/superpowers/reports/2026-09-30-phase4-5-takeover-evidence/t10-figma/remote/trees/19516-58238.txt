@@ -1,1 +1,0 @@
-COMPONENT "Property 1=默认使用" (19516:58238) 339x60 layout=V pad=12/0/12/0 gap=6 align=CENTER/MAX

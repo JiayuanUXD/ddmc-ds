@@ -1,6 +1,0 @@
-命令：pnpm manifest
-检出：a6adf6b3 + 工作区改动（评审修复）
-开始：2026-10-14 12:21:45
-$ pnpm --filter @ddmc-ds/page exec tsx scripts/manifest.ts
-已生成 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/iphone16pro-shell/dist-manifest/：tokens.json（981 个设计变量）、components.json（49 个组件）、blocks.json（46 个楼层/骨架）、pages.json（7 个页面）
-exit=0

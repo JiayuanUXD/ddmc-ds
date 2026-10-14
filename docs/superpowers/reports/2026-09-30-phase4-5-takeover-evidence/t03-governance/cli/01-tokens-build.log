@@ -1,9 +1,0 @@
-# 命令：pnpm tokens:build
-# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/phase45-takeover（提交 2abaee8 + T3 工作区改动（layout.screen 去掉 provisional，治理种子与测试已改））
-# 开始：2026-09-30 23:59:59 CST
-
-$ pnpm --filter @ddmc-ds/tokens run build
-$ tsx scripts/build.ts
-设计变量构建完成：packages/tokens/dist/
-# 结束：2026-10-01 00:00:00 CST
-exit=0

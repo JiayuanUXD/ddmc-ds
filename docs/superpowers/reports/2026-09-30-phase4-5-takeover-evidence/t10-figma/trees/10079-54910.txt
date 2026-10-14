@@ -1,1 +1,0 @@
-COMPONENT_SET "通知条" (10079:54910) 785x600 r=32 fill=#F9F9F9 clip defs={左边:VARIANT=icon+文字信息[图片+文字信息|文字信息|icon+文字信息|关闭+文字信息]; 右边:VARIANT=按钮[按钮|按钮+关闭|关闭]; 颜色:VARIANT=白色[白色|黑色]}
