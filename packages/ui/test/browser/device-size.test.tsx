@@ -9,11 +9,11 @@
 //   - apps/docs/test/browser/component-page.test.tsx:239-258（文档站分支的文件）：用 390×844 覆盖 layout.screen，D-7 之后等于
 //     默认值，要换成与默认值不同的尺寸才测得出「跟随」（T2 评审 M-4，转给文档站分支）。
 // 各浏览器测试 DEVICE 常量上方注释里的「D-7 起为 390×844」只是说明，换机型时顺手改；守卫规则用例里的 375/390 只是举例，不用改。
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { values } from '@ddmc-ds/tokens'
-import { DeviceProvider } from '../../src/index.js'
+import { DeviceProvider, useDeviceContainer } from '../../src/index.js'
 
 const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
 
@@ -31,5 +31,76 @@ describe('参考机型（设计负责人 2026-09-30 决定 D-7）', () => {
     )
     const rect = screen.container.querySelector('[data-ddmc-device]')!.getBoundingClientRect()
     expect([rect.width, rect.height]).toEqual([390, 844])
+  })
+})
+
+// 设计负责人 2026-10-14：「去掉组件画布内的设备外壳，否则会产生滚动条」。文档站的组件示例预览是一个 iframe，高度取示例内容的实测高度；
+// 设备容器固定 844 高的话，iframe 里的文档比 iframe 高出一大截，滚轮一滚就把组件滚走、右边出现滚动条。`size="content"` 让容器高度跟着内容走；
+// 默认值不变（截图测试、页面预览、导出都靠整屏 390×844），所以这里两头都钉：默认还是整屏、content 才跟着内容。
+describe('DeviceProvider 的 size（2026-10-14）', () => {
+  /** 内容高度取一个与 844 差得远的值，且不是 0——容器被写成固定高度时读到的是 844，不会碰巧相等 */
+  const CONTENT_HEIGHT = 120
+
+  it('不传 size 与 size="screen" 一样，都是 390×844', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(
+      <>
+        <DeviceProvider>
+          <div style={{ height: CONTENT_HEIGHT }} />
+        </DeviceProvider>
+        <DeviceProvider size="screen">
+          <div style={{ height: CONTENT_HEIGHT }} />
+        </DeviceProvider>
+      </>,
+    )
+    const rects = [...screen.container.querySelectorAll('[data-ddmc-device]')].map((el) => el.getBoundingClientRect())
+    expect(rects).toHaveLength(2)
+    expect(rects.map((rect) => [rect.width, rect.height])).toEqual([
+      [390, 844],
+      [390, 844],
+    ])
+  })
+
+  it('size="content"：宽度仍是 390（layout.screen.width），高度等于内容高度，不固定成 844', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(
+      <DeviceProvider size="content">
+        <div style={{ height: CONTENT_HEIGHT }} />
+      </DeviceProvider>,
+    )
+    const rect = screen.container.querySelector('[data-ddmc-device]')!.getBoundingClientRect()
+    expect([rect.width, rect.height]).toEqual([390, CONTENT_HEIGHT])
+  })
+
+  it('size="content"：内容比一屏还高时容器跟着变高，不被夹在 844', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const tall = DEVICE.height + CONTENT_HEIGHT
+    const screen = await render(
+      <DeviceProvider size="content">
+        <div style={{ height: tall }} />
+      </DeviceProvider>,
+    )
+    const rect = screen.container.querySelector('[data-ddmc-device]')!.getBoundingClientRect()
+    expect([rect.width, rect.height]).toEqual([390, tall])
+  })
+
+  it('size="content"：relative + overflow hidden、data-ddmc-device、data-theme 照旧，浮层照样挂在这个容器里', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    let mounted: HTMLElement | undefined
+    function Probe() {
+      mounted = useDeviceContainer()
+      return null
+    }
+    const screen = await render(
+      <DeviceProvider size="content" theme="dark">
+        <div style={{ height: CONTENT_HEIGHT }} />
+        <Probe />
+      </DeviceProvider>,
+    )
+    const device = screen.container.querySelector<HTMLElement>('[data-ddmc-device]')!
+    expect(getComputedStyle(device).position).toBe('relative')
+    expect(getComputedStyle(device).overflow).toBe('hidden')
+    expect(device.getAttribute('data-theme')).toBe('dark')
+    await vi.waitFor(() => expect(mounted).toBe(device))
   })
 })
