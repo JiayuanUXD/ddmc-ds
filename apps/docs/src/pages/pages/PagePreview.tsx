@@ -5,10 +5,12 @@
 // 手机外壳（设计负责人 2026-10-13 加，2026-10-14 改为 iPhone 16 Pro 外观、去掉顶部的灵动岛，@ddmc-ds/ui/device-shell）：与页面总览卡片、导出查看器同一个；
 // 组件页的示例预览不加。外壳加在屏幕外面，iframe 仍是参考机型的整宽整高。预览地址带 shell=1：外壳画在这份文档里、页面在 iframe 里，
 // 由地址告诉预览页「在外壳的屏幕里」，页面状态栏自己画的灵动岛胶囊隐藏、保留占位（地址的写法见 src/preview/page-preview-src.ts）。
+// 「状态」下拉框用文档站共用的 DocsSelect（设计负责人 2026-10-14「下拉框的样式修复一下」，原来是浏览器自带外观的原生 <select>）。
 import { vars } from '@ddmc-ds/tokens'
 import { DeviceShell } from '@ddmc-ds/ui/device-shell'
 import { useState } from 'react'
 import { useParams } from 'react-router'
+import { DocsSelect } from '../../controls/DocsSelect.js'
 import { findPage } from '../../data/content.js'
 import { pagePreviewSrc } from '../../preview/page-preview-src.js'
 
@@ -35,18 +37,14 @@ export function PagePreview() {
 
       <label className="flex w-fit items-center gap-8">
         <span className="type-standard-12 docs-fg-muted">状态</span>
-        <select
-          className="rounded-8 border docs-border docs-bg-surface px-9 py-4 type-standard-12 docs-fg"
-          value={stateName}
-          onChange={(e) => setStateName(e.target.value)}
-        >
+        <DocsSelect value={stateName} onChange={(e) => setStateName(e.target.value)}>
           <option value="">默认</option>
           {stateEntries.map(([name, state]) => (
             <option key={name} value={name}>
               {state.label}
             </option>
           ))}
-        </select>
+        </DocsSelect>
       </label>
 
       {/* .docs-page-frame 里居中放手机外壳（设计负责人 2026-10-13，2026-10-14 起 iPhone 16 Pro 外观）；这一层原来是预览舞台（白色底、边框、圆角、内边距），设计负责人 2026-10-14

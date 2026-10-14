@@ -247,7 +247,8 @@
  * 没加载完时是 not-allowed（component-page.css 里带 [aria-disabled] 的规则特指性更高，照旧生效）。
  * 平时是次级文字色的几个（搜索框、深浅色切换项、代码的复制按钮）悬停时文字变成正文色，规则跟着各自的样式写。
  * .docs-pressable 是设计变量页里用 ui 的 Pressable 做的复制、详情、演示按钮（遗留问题 L5）：Pressable 渲染的是一个没有样式的
- * 原生按钮，光标只能由调用方的类名给，不能去改 packages/ui */
+ * 原生按钮，光标只能由调用方的类名给，不能去改 packages/ui。.docs-select-input 是文档站共用的下拉框（controls/DocsSelect.tsx，设计负责人 2026-10-14），
+ * 禁用时是 not-allowed（controls.css 里带 :disabled 的规则特指性更高） */
 .docs-search-trigger,
 .docs-segmented-item,
 .docs-icon-button,
@@ -255,7 +256,8 @@
 .docs-link-chip,
 .docs-code-copy,
 .docs-code-toggle,
-.docs-pressable {
+.docs-pressable,
+.docs-select-input {
   cursor: pointer;
 }
 

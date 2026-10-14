@@ -1,0 +1,44 @@
+/* 文档站共用的下拉框（controls/DocsSelect.tsx；设计负责人 2026-10-14「下拉框的样式修复一下」）：原生 <select> 去掉浏览器自带外观（appearance: none），
+ * 箭头自己画（Gravity UI 的 chevron-down，16 × 16）。尺寸与顶部搜索框一致（styles/search.css 的 .docs-search-trigger，HeroUI 实测 400×32、圆角 12、
+ * 内边距 6/6/6/10、字号 14/20，方案 §14）：高 --size-32、圆角 --radius-12、左内边距 --space-10、文字 docs.text.nav；右边留出箭头的位置——箭头离右边
+ * --space-10（与左边对称），与文字之间 --space-8（搜索框里图标与文字的间距）。
+ * 另有 1px 边框（docs.color.border）、卡片底（docs.color.surface），沿用原来三处下拉框的边框与底色：搜索框只放在页面底色上，可以不要边框；下拉框还放在
+ * 动效页演示区的次级底（docs.color.surface-muted）上，深色下次级底与卡片底同为 #1A1A1A，没有边框就看不出框（代为决定）。
+ * 悬停：箭头从次级文字色变成正文色（外壳其他控件都是「悬停时文字与图标变成正文色」，最终评审 I-2；下拉框里的文字本来就是正文色）。手形光标见 shell.css。
+ * 键盘焦点：浏览器默认的焦点环，与外壳其他控件（搜索框、栏目标签、按钮）一样，不另画。
+ * 禁用：文字与箭头是弱化文字色、光标是禁止（同「复制为 Markdown」没加载完时，component-page.css）。文档站目前没有禁用的下拉框，先按 :disabled 写好。 */
+.docs-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--docs-color-fg-muted);
+}
+
+.docs-select-input {
+  height: var(--size-32);
+  padding: 0 calc(var(--space-10) + var(--size-16) + var(--space-8)) 0 var(--space-10);
+  border: var(--size-1) solid var(--docs-color-border);
+  border-radius: var(--radius-12);
+  background-color: var(--docs-color-surface);
+  color: var(--docs-color-fg);
+  appearance: none;
+}
+
+.docs-select-icon {
+  position: absolute;
+  right: var(--space-10);
+  pointer-events: none;
+}
+
+.docs-select:hover:not(:has(.docs-select-input:disabled)) {
+  color: var(--docs-color-fg);
+}
+
+.docs-select:has(.docs-select-input:disabled),
+.docs-select-input:disabled {
+  color: var(--docs-color-fg-subtle);
+}
+
+.docs-select-input:disabled {
+  cursor: not-allowed;
+}
