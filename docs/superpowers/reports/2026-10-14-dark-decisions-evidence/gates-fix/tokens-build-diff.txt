@@ -1,0 +1,18 @@
+$ git status --short packages/tokens/dist（构建之后）
+ M packages/tokens/dist/figma/component.json
+ M packages/tokens/dist/figma/semantic.json
+ M packages/tokens/dist/index.d.ts
+ M packages/tokens/dist/index.js
+ M packages/tokens/dist/theme.css
+ M packages/tokens/dist/tokens-lite.json
+ M packages/tokens/dist/tokens.css
+ M packages/tokens/dist/tokens.json
+ packages/tokens/dist/figma/component.json | 16 ++++++++++++++
+ packages/tokens/dist/figma/semantic.json  | 16 ++++++++++++++
+ packages/tokens/dist/index.d.ts           |  6 +++---
+ packages/tokens/dist/index.js             | 12 ++++++++---
+ packages/tokens/dist/theme.css            |  3 +++
+ packages/tokens/dist/tokens-lite.json     |  2 +-
+ packages/tokens/dist/tokens.css           |  8 +++++++
+ packages/tokens/dist/tokens.json          | 35 ++++++++++++++++++++++++++++++-
+ 8 files changed, 90 insertions(+), 8 deletions(-)

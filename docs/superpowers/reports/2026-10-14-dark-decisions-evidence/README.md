@@ -243,3 +243,117 @@ RED（`red/`，只有测试、没有实现时跑的输出）：
 4. 会员相关的小号标签字没有按 4.5:1 改：会员年限角标（`MemberBadge`）的会员绿字在浅金底上 2.73–3.54:1（浅色就是这样，夜间没变）；提单页绿卡会员角条的字夜间 3.56:1（浅色 4.14:1）。如果设计负责人说的「会员文字」也包括这些标签字，需要另定（角条字可取 `#86D299`，会员年限角标要换字色或底图）。
 5. 提单页夜间稿里「配送备注」「小计」两条线是 `#2D2D2D`，按决定改成了 `#515151`、记了反向证据；如果这两条是设计师有意画浅的，需要设计负责人说明。
 6. 全量测试里 apps/docs 的缩略图新鲜度用例超时了一次（5 秒，另一个工作树同时在跑测试），单独重跑与整包重跑都通过（`gates/test-rerun-*.txt`）；截图基准的更新与严格比对都是整文件跑的，没有偶发失败。
+
+## 裁定后的补充修改（主会话 2026-10-14）
+
+主会话对上面的疑虑逐条裁定：疑虑 1 取做法二——设计负责人说的「分割线用 #515151」是**全部**分割线，标签、胶囊、下拉框这类描边不跟着变：新登记一个语义「描边·分割线」，用描边·默认画分割线的地方都改用它；疑虑 2–6 接受。
+补充修改的实现提交 `31756d48`（证据与本节是紧随其后的提交）；RED 在 `red-fix/`，截图在 `screenshots-fix/`，门禁在 `gates-fix/`。
+
+### 改了哪些变量
+
+| 设计变量 | 浅色 | 夜间 | 元数据 |
+|---|---|---|---|
+| `color.border.divider`（新语义，描边·分割线，工具类 `border-divider`） | `#E6E6E6`（`{color.neutral.100}`，与 描边·默认 引用同一个原始色） | `#515151`（`{color.neutral.675}`） | `rule`；`darkSpecOverride` `#E6E6E6 → #2D2D2D`（白天取值在对照表里，这一行留给描边·默认）；说明写决定与走查节点 5834:21145、5834:23918 |
+| `tab-bar.top-border`（新组件值，底部导航·上边线） | `#E6E6E6`（`{color.neutral.100}`，与原来用的描边·默认同值） | `#515151`（`{color.border.divider}`） | `rule`；`darkSpecOverride` `#E6E6E6 → #2D2D2D`；`darkDesignOverride` `2102:33437 #2D2D2D`（分类页夜间帧底部导航的上边线画的是 #2D2D2D，522:39268 同款，照「配送备注」「小计」记反向证据） |
+| 9 条组件分割线（1.1 表） | 不变 | 仍是 `#515151`，夜间引用从 `{color.border.subtle}` 改成 `{color.border.divider}` | 说明里「引用语义颜色 描边·浅」改成「描边·分割线」，取值不变 |
+| `color.border.default`（描边·默认） | 不变 | 仍是 `#2D2D2D`（对照表） | 只管外框描边 |
+
+底部导航上边线登记成组件值，是为了有地方记反向证据（与 D4 登记 `tab-bar.bg` 同一做法：浅色写原始色，夜间单独写）；其余几处直接用语义 描边·分割线，没有夜间稿与决定相反的证据。
+
+### `color.border.default` 的全部用处（改了哪些、没改哪些）
+
+| 位置 | 用途 | 处理 |
+|---|---|---|
+| ui `Cell`（`border-b border-default`） | 单元格行分割线 | **改**：`border-divider` |
+| ui `Tabs`（`borderBottomColor`） | 页签下沿线 | **改**：`vars.color.border.divider` |
+| ui `TabBar`（`borderTopColor`） | 底部导航上边线 | **改**：组件值 `vars.tabBar.topBorder`（见上表） |
+| ui `SegmentedFilter`（`borderBottomColor`） | 分段筛选下沿线 | **改**：`vars.color.border.divider` |
+| biz `ProductInfoList` 2 处 | 标题下、行与行之间的虚线 | **改** |
+| biz `DividerTitle` 2 处 | 「猜你喜欢」等分割标题两侧的细线（商详夜间稿的走查说明 3737:6444 第 5 条也记了这条横线应是 515151） | **改** |
+| blocks `OrderItem` 的 `hairlineBottom`（用在 2 处） | 订单商品卡片下边线、「还有 N 种商品」行下边线 | **改** |
+| blocks `ProductSummary` 规格之间的竖线 | 分区线 | **改** |
+| blocks `OrderItem` 灰色说明标签、`OrderItemCorridor` 说明标签 | Tag 外框描边 | 不改 |
+| blocks `ProductSummary` 小胶囊 | 外框描边 | 不改 |
+| blocks `ServiceBar` 资质/服务小标签 | 外框描边 | 不改 |
+| biz `IconGrid` 分页指示器 | 轨道底色（不是线） | 不改 |
+| apps/export 查看器工具条 2 个下拉框 | 外框 | 不改 |
+| ui `sheet.css` 的 `--adm-color-border` | 给将来嵌入的 antd-mobile 控件预留的外框色，目前没有组件画它 | 不改 |
+| 组件值 `stepper.cell-border`、`cart-button.oos-stroke` 的夜间取值 | 步进器格子描边、缺货加购按钮描边 | 不改 |
+| app 层 `docs.color.border`（文档站外壳） | 文档站自己的边框（深色另有 `docs.dark.json`） | 不改（不是组件，不在设计变量的暗黑模式里） |
+
+新守卫 `tools/structure/test/border-roles.test.ts`：`packages/*/src`、`apps/*/src` 里还在用描边·默认的地方恰好是上表「不改」那 10 个文件（次数也对得上）。两者浅色同值，用错了只在暗色下露馅，以后新加一处会被拦下来，按用途选了再更新名单。
+
+### `color.border.subtle` 与 `color.border.divider` 的分工
+
+两者夜间都是 `#515151`，浅色不同：描边·浅是 `#F5F5F5`，用在设计稿画得很浅的那几处分割线（购物车商品行与结算栏、分类页排序栏与商品行、弹窗按钮行、商详加购栏、营养成分表首列，见 1.2）；描边·分割线是 `#E6E6E6`，是默认深浅的分割线。描边·浅本来就只用于分割线，并不与描边·分割线重复（浅色值不同，合并会改浅色像素），按裁定不做合并。
+9 条组件分割线（浅色各有自己的取值）夜间改为引用描边·分割线，取值不变（仍是 `#515151`）。
+
+### 测试（先 RED）
+
+RED（`red-fix/`，只有测试时）：tokens 17 条失败（缺 `color.border.divider`、组件值计数与 override 名单、分割线引用）、governance 3 条、structure 1 条（守卫列出 16 个文件，比名单多出 Cell、Tabs、TabBar、SegmentedFilter、ProductInfoList、DividerTitle 6 个文件，OrderItem、ProductSummary 各多 1 次）、ui 2 条（底部导航上边线、单元格/页签/分段筛选）、biz 1 条、blocks 2 条，失败值都是 `rgb(45, 45, 45)`（#2D2D2D）。
+
+- `packages/tokens/test/dark-mode.test.ts`：预期表加 `color.border.divider`（rule、#515151），语义颜色 53 → 54、依据计数 31/17/6、`darkSpecOverride` 名单加 `color.border.divider`；新增一条「描边·分割线浅色与描边·默认引用同一个原始色、夜间 #515151、工具类 `border-divider`、说明写决定与节点；描边·默认夜间仍是 #2D2D2D」；组件分割线名单加 `tab-bar.top-border`、改为要求引用 `{color.border.divider}`。
+- `packages/tokens/test/dark-components.test.ts`：颜色类组件值 203 → 204、`.dark.json` 条目 184 → 185、依据计数 rule 58 → 59、`SPEC_OVERRIDES` 21 → 22、`DESIGN_OVERRIDES` 3 → 4、处理方式「新增夜间取值」58 → 59、夜间变了的组件值 100 → 101；新增的 `tab-bar.top-border` 单独钉住浅色 `#E6E6E6`。
+- `tools/governance/test/seeds-phase6.test.ts`：RULE 名单加 `color.border.divider`；darkDerived 语义 17/6、组件 59/41，对照表偏离 5 + 15 条，夜间稿反向证据 3 条；摘要写分工、不再问「要不要一起改」。
+- `tools/structure/test/border-roles.test.ts`（新）：见上。
+- 浏览器：ui 底部导航上边线从断言 #2D2D2D 改为 #515151（浅色 #E6E6E6），新增单元格行分割线、页签下沿线、分段筛选下沿线；biz 新增商品信息列表虚线、分割标题细线；blocks 新增订单商品行下边线（同时断言同一楼层灰色标签外框夜间仍是 #2D2D2D）、商详规格竖线。夜间都是 #515151、浅色都是 #E6E6E6。
+
+### 截图基准与缩略图
+
+同样的严格比对做法（`screenshots-fix/strict-dark-after-change.txt` → 删掉重生成 `update-run.txt`（`-u` 这次写在最后）→ `strict-dark-after-update.txt`）。改完未更新时暗色 41 张不一致 = 40 张受影响 + `toast-basic-dark`（同样 5454 个像素）；更新后只剩 `toast-basic-dark`。浅色全部通过，改动的 png 恰好是这 40 张暗色。
+
+| 包 | 张数 | 基准 |
+|---|---|---|
+| ui | 19 | `cell-{default,with-trailing-info,button,avatar,switch,select-button}-dark`、`tab-bar-{default,with-badge,no-home-indicator,selected-mine,six-tab,with-ai-slot}-dark`、`tabs-{two,three,four}-column-dark`、`segmented-filter-{default,ascending,descending,selected-sortable-default}-dark` |
+| biz | 3 | `divider-title-{default,recommend}-dark`、`product-info-list-default-dark` |
+| blocks | 12 | `product-summary-default-dark`、`rich-text-detail-default-dark`、`order-item-{default,with-refund}-dark`、`template-primary-{home,category,cart,mine}-dark`、`template-secondary-{default,immersive,standard,none}-dark` |
+| page | 6 | `page-{cart,category,home,order-detail,product-detail,profile}-dark`（提单页没有这几种线，不变） |
+
+逐张统计 `screenshots-fix/all-40-stats.txt`（全部是 `#2D2D2D → #515151`，整页叠了 16% 蒙层读数是 `#262626/#252525 → #444444`）；前后对比图：`tab-bar-default-dark`、`cell-default-dark`、`tabs-three-column-dark`、`divider-title-default-dark`、`product-info-list-default-dark`、`page-order-detail-dark`（`screenshots-fix/*-before-after.png`）。
+
+缩略图（`gates-fix/docs-thumbnails.txt`）：暗色 11 张变了（Cell、DividerTitle、OrderItem、PrimaryTemplate、ProductInfoList、ProductSummary、RichTextDetail、SecondaryTemplate、SegmentedFilter、TabBar、Tabs），`sources.json` 只有这 11 条 `dark` 里的 `baselineHash`、`webpHash` 变了；浅色 95 张 2,323,932 字节逐字节不变，暗色 2,239,868 → 2,243,180 字节。
+
+### 治理、文档
+
+- `pnpm governance seed --phase 1`（新语义与新组件值也是暂定设计变量，`tokens.provisional` 873 → 875）、`--phase 6`（darkDerived 摘要与清单）；阶段 0–6 没有漂移。
+- Figma 回写（`dist/figma/semantic.json`、`component.json`）、`tokens-lite.json`（AI 生成页面用的设计变量清单）由 `pnpm tokens:build` 一起生成，新语义带 `modes.dark`；组件清单（`pnpm manifest`）从同一份产物读，不需要另外登记。
+- `packages/tokens/README.md`：语义颜色 54 个、`rule` 17 个与描边·分割线一段、组件值 204/185/59/101、语义颜色一览加一行；`docs/guides/dark-mode.md`：已定三处那段改成「全部分割线」，「写新组件的规则」第 1 条补一句分割线与外框描边各用哪个；`rules.md`（OrderItem、ProductInfoList、DividerTitle）同步；验收记录 §7 第 1 条再补一句裁定。
+
+### 门禁（`gates-fix/`）
+
+跑在补充实现提交 `31756d48` 之前同一份工作区上（`scripts/gates.sh`）。
+
+| 日志 | exit | 命令 | 关键输出 |
+|---|---|---|---|
+| `tokens-build.txt`、`tokens-build-diff.txt` | 0 | `pnpm tokens:build` | dist 与提交一致 |
+| `typecheck.txt` | 0 | `pnpm -r run typecheck` | — |
+| `lint-tokens.txt` | 0 | `pnpm lint:tokens` | 检查了 545 个文件，没有发现写死的数值 |
+| `test.txt` | 1 | `pnpm -r --no-bail run test` | tools/figma 的 `coverage.test.ts`「重算结果与提交的最新普查 coverage.json 一致」1 条失败：新语义 描边·分割线 与 描边·默认 同为 `#E6E6E6`，普查里 `#E6E6E6` 这个取值的命中变量多了 `color.border.divider`（覆盖判定、次数都没变）。其余全过：tokens 408、token-lint 126、governance 119、ui 53 个文件 2,127 条、biz 455、blocks 1,355、structure 9 个文件 1,384、page 495、export 106 通过 4 跳过、docs 59 个文件 1,326 条（这次一次通过，没有超时） |
+| `tokens-coverage.txt` | 0 | `pnpm tokens:coverage` | 按约定只经这条命令重写普查目录的 coverage.json/md：总体仍是 99.5%（1810/1819），已登记例外仍是 41；coverage.json 里 `#E6E6E6` 的命中变量加了 `color.border.divider`，其余只有生成时间变化。随实现提交一起提交 |
+| `test-rerun-figma.txt` | 0 | 重写之后重跑 tools/figma 整包 | 24 个文件 346 条全过 |
+| `docs-build.txt`、`docs-first-screen.txt` | 0 | `pnpm docs:build` | 首屏 308,038 字节，不变（预算 600,000） |
+| `export.txt`、`export-bytes.txt` | 0 | `pnpm export` | 7 页都 ≤ 2253 KB（见下） |
+| `governance-p0.txt` … `governance-p6.txt` | 1,1,1,1,0,0,1 | `pnpm governance check --phase N` | 待确认项与之前相同（1、3、5、6、0、0、2 条），都没有「漂移」「尚未写入」 |
+| `docs-thumbnails.txt` | 0 | `pnpm docs:thumbnails` | 见上 |
+| `leftovers.txt` | — | 失败截图与 `.vitest-attachments` | 没有 |
+
+### 导出 7 页字节
+
+| 页面 | main `b57cbeb9` | 第一轮 `eb631341` | 补充修改后 | 本轮变化 | 余量 |
+|---|---|---|---|---|---|
+| home.html | 2,289,742 | 2,289,910 | 2,290,279 | +369 | **16,588** |
+| category.html | 1,597,950 | 1,598,118 | 1,598,487 | +369 | 708,380 |
+| profile.html | 1,095,585 | 1,095,743 | 1,096,112 | +369 | 1,210,755 |
+| cart.html | 904,776 | 904,944 | 905,313 | +369 | 1,401,554 |
+| product-detail.html | 1,158,267 | 1,158,435 | 1,158,808 | +373 | 1,148,059 |
+| order-detail.html | 943,304 | 943,472 | 943,845 | +373 | 1,363,022 |
+| checkout.html | 651,169 | 651,337 | 651,710 | +373 | 1,655,157 |
+
+每页多约 370 字节：两个新变量（`--color-border-divider`、`--tab-bar-top-border`）各在 `:root`、深色、跟随系统、显式浅色四块里多一行，加上用到它的组件代码。首页余量 17,125 → 16,588 字节。
+
+### 疑虑（裁定后）
+
+1. 疑虑 1 按裁定解决：用描边·默认画的分割线都改成了 描边·分割线。判断「是不是分割线」是按代码里的用途逐处看的（上面的用处表）；以后新增的线要自己选对，守卫 `border-roles.test.ts` 只能拦住「又多了一处描边·默认」，拦不住新代码直接选错 描边·分割线。
+2. 底部导航上边线、提单页两条线的夜间稿都是 `#2D2D2D`，按决定取 `#515151` 并记了反向证据；单元格、页签、分段筛选等没有逐个对得上的夜间稿取值（订单页夜间稿里同款单元格 6009:20832 的线是 `#515151`，与决定一致）。
+3. 普查 coverage.json 随新语义变量重写了一次（命中变量多一个，数字不变），这是 `pnpm tokens:coverage` 的正常产物。
+4. 第一轮的疑虑 2–6 主会话已接受，不变。
