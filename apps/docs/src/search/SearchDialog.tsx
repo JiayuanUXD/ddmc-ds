@@ -7,8 +7,8 @@ import { useNavigate } from 'react-router'
 import { searchDocs } from 'virtual:ddmc-search-index'
 import { DocsIcon } from '../icons/DocsIcon.js'
 import { pushRecent, readRecent } from './recent.js'
-import { groupHits, highlightParts, search, SEARCH_GROUP_LABELS } from './search-core.js'
-import type { SearchDoc } from './search-core.js'
+import { groupHits, highlightParts, search, SEARCH_GROUP_LABELS, valueHits } from './search-core.js'
+import type { SearchDoc, ValueHit } from './search-core.js'
 
 export interface SearchDialogProps {
   onClose: () => void
@@ -31,6 +31,12 @@ function Highlighted({ text, query }: { text: string; query: string }) {
       <span key={k}>{part.text}</span>
     ),
   )
+}
+
+/** 命中的取值前面写的字：设计变量只有一个取值的写「取值」，夜间取值与浅色不同的分别写「浅色取值」「夜间取值」 */
+function valueLabel(hit: ValueHit, doc: SearchDoc): string {
+  if (hit.theme === 'dark') return '夜间取值'
+  return (doc.values?.length ?? 0) > 1 ? '浅色取值' : '取值'
 }
 
 export function SearchDialog({ onClose }: SearchDialogProps) {
@@ -149,8 +155,15 @@ export function SearchDialog({ onClose }: SearchDialogProps) {
                       <span className="docs-text-nav docs-fg">
                         <Highlighted text={doc.title} query={trimmed} />
                       </span>
+                      {/* 设计变量按取值命中时（含夜间取值），副标题后面写出命中的取值（评审修复，2026-10-14），让人知道为什么命中；路径、中文名已经说明了的不写 */}
                       <span className="docs-search-subtitle docs-text-toc docs-fg-muted">
                         <Highlighted text={doc.subtitle} query={trimmed} />
+                        {valueHits(doc, trimmed).map((hit) => (
+                          <span key={hit.theme} className="docs-search-value">
+                            {` · ${valueLabel(hit, doc)} `}
+                            <Highlighted text={hit.text} query={trimmed} />
+                          </span>
+                        ))}
                       </span>
                     </div>
                   )

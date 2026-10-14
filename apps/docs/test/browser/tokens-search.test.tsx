@@ -24,9 +24,18 @@ function renderAt(path: string) {
   )
 }
 
+/** 副标题里的设计变量路径：评审修复起按取值命中时，副标题后面跟着命中的取值（.docs-search-value），这里只取路径那部分 */
+const pathOf = (subtitle: Element) =>
+  [...subtitle.childNodes].filter((node) => !(node instanceof Element && node.classList.contains('docs-search-value'))).map((node) => node.textContent).join('')
+
 /** 搜索弹窗「设计变量」分组里每个选项的副标题（设计变量路径） */
-const tokenOptionPaths = () =>
-  [...document.querySelectorAll('[role="group"][aria-label="设计变量"] [role="option"] .docs-search-subtitle')].map((node) => node.textContent)
+const tokenOptionPaths = () => [...document.querySelectorAll('[role="group"][aria-label="设计变量"] [role="option"] .docs-search-subtitle')].map(pathOf)
+
+/** 设计变量分组里路径是 path 的那个选项，副标题后面写出的命中取值（没有就是 null） */
+const valueTextOf = (path: string) => {
+  const subtitle = [...document.querySelectorAll('[role="group"][aria-label="设计变量"] [role="option"] .docs-search-subtitle')].find((node) => pathOf(node) === path)
+  return subtitle?.querySelector('.docs-search-value')?.textContent ?? null
+}
 
 describe('设计变量页：没有页内搜索', () => {
   it.each(['color', 'typography', 'motion'])('/tokens/%s：标题旁边没有搜索框，正文里没有输入框；标题下照常是导语与这个类别的内容', async (category) => {
@@ -68,5 +77,43 @@ describe('全站搜索按取值找设计变量', () => {
     await expect.element(option).toBeInTheDocument()
     await option.click()
     await expect.element(screen.getByTestId('location')).toHaveTextContent('/tokens/color#token-color.border.divider')
+  })
+})
+
+// 评审修复（主会话裁定，2026-10-14）：页内搜索按「包含就算命中」能找到的两类写法，全站搜索也认——不带 # 的十六进制、路径中间带点的一段；
+// 按取值命中时，副标题后面写出命中的是哪个取值（浅色还是夜间），让人知道为什么命中
+describe('全站搜索：不带 # 的取值、路径中间一段；副标题后写出命中的取值', () => {
+  async function searchFor(query: string) {
+    const screen = await renderAt('/tokens/color')
+    await userEvent.keyboard('{Meta>}k{/Meta}')
+    await screen.getByRole('combobox').fill(query)
+    await expect.element(screen.getByRole('group', { name: '设计变量' })).toBeInTheDocument()
+    return screen
+  }
+
+  it('输入 515151（不带 #）：找到 color.border.divider 等，副标题后写「夜间取值 #515151」', async () => {
+    await searchFor('515151')
+    const paths = tokenOptionPaths()
+    for (const path of ['color.neutral.675', 'color.border.divider', 'color.border.subtle']) expect(paths, path).toContain(path)
+    expect(valueTextOf('color.border.divider')).toBe(' · 夜间取值 #515151')
+    expect(valueTextOf('color.neutral.675'), '原始色没有夜间取值，只写「取值」').toBe(' · 取值 #515151')
+  })
+
+  it('输入 #515151：同样写出命中的取值，命中的字带高亮', async () => {
+    await searchFor('#515151')
+    expect(valueTextOf('color.border.divider')).toBe(' · 夜间取值 #515151')
+    const subtitle = [...document.querySelectorAll('.docs-search-subtitle')].find((node) => pathOf(node) === 'color.border.divider')!
+    expect([...subtitle.querySelectorAll('.docs-search-value mark')].map((mark) => mark.textContent)).toEqual(['#515151'])
+  })
+
+  it('输入 border.divider（路径中间一段）：找到 color.border.divider；命中在路径里，不另写取值', async () => {
+    await searchFor('border.divider')
+    expect(tokenOptionPaths()).toContain('color.border.divider')
+    expect(valueTextOf('color.border.divider')).toBeNull()
+  })
+
+  it('夜间取值与浅色不同的、命中的是浅色取值时写「浅色取值」', async () => {
+    await searchFor('#E6E6E6')
+    expect(valueTextOf('color.border.divider')).toBe(' · 浅色取值 #E6E6E6')
   })
 })

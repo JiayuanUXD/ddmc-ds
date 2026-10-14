@@ -43,15 +43,17 @@ export async function buildSearchDocs(repoRoot: string, onRead?: (file: string) 
     const category = tokens.categoryRouteFor(token)
     if (!category) continue
     // 可搜索文字：路径与取值。夜间取值与浅色不同的，夜间取值也收进来（设计变量页两个都写着）：设计负责人 2026-10-14 去掉了设计变量页的页内搜索，
-    // 它按浅色、深色两个取值都能找，这里补上夜间取值，按取值查找不丢（只加取值，标题、副标题、链接与分组、排序规则都不变）
-    const keywords = [token.path, tokens.formatTokenValue(token, 'light')]
-    if (tokens.hasDarkValue(token)) keywords.push(tokens.formatTokenValue(token, 'dark'))
+    // 它按浅色、深色两个取值都能找，这里补上夜间取值，按取值查找不丢（只加取值，标题、副标题、链接与分组、排序规则都不变）。
+    // 取值单独放在 values（浅色在前，夜间在后；评审修复，2026-10-14）：与 keywords 一样参与匹配，搜索弹窗靠它写出命中的是哪个取值（search-core.ts 的 valueHits）
+    const values = [tokens.formatTokenValue(token, 'light')]
+    if (tokens.hasDarkValue(token)) values.push(tokens.formatTokenValue(token, 'dark'))
     docs.push({
       group: 'token',
       title: token.label,
       subtitle: token.path,
       href: `/tokens/${category}#token-${token.path}`,
-      keywords,
+      keywords: [token.path],
+      values,
     })
   }
 
