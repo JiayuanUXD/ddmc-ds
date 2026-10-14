@@ -1,0 +1,126 @@
+$ pnpm export
+$ pnpm --filter @ddmc-ds/export exec tsx scripts/export.ts
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1329 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-IaOwXGcd.js
+[plugin vite:singlefile] Inlining: style-Cw0QpMTP.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-oRCGCs/third-party-notices.txt   23.45 kB │ gzip:   2.29 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-oRCGCs/index.html               906.31 kB │ gzip: 371.46 kB
+
+✓ built in 505ms
+✓ cart.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1357 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-Bn3Z_yCT.js
+[plugin vite:singlefile] Inlining: style-BhjjWlX5.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-OcuGe5/third-party-notices.txt     26.13 kB │ gzip:   2.36 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-OcuGe5/index.html               1,599.73 kB │ gzip: 860.59 kB
+
+✓ built in 1.17s
+✓ category.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1255 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-BHXV1oct.js
+[plugin vite:singlefile] Inlining: style-BhjjWlX5.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-fCLtcg/third-party-notices.txt   26.13 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-fCLtcg/index.html               652.95 kB │ gzip: 202.19 kB
+
+✓ built in 363ms
+✓ checkout.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1368 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-uFw6faph.js
+[plugin vite:singlefile] Inlining: style-Cw0QpMTP.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-jiuNry/third-party-notices.txt     23.44 kB │ gzip:     2.28 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-jiuNry/index.html               2,291.20 kB │ gzip: 1,351.13 kB
+
+✓ built in 1.48s
+✓ home.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1270 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-vR6TDllz.js
+[plugin vite:singlefile] Inlining: style-BhjjWlX5.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-XtkuNf/third-party-notices.txt   26.14 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-XtkuNf/index.html               945.08 kB │ gzip: 420.15 kB
+
+✓ built in 484ms
+✓ order-detail.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1426 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-CHCktd5n.js
+[plugin vite:singlefile] Inlining: style-BhjjWlX5.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-MW6Cxc/third-party-notices.txt     26.15 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-MW6Cxc/index.html               1,160.05 kB │ gzip: 520.97 kB
+
+✓ built in 512ms
+✓ product-detail.html
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1255 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-P01VQ4yi.js
+[plugin vite:singlefile] Inlining: style-BhjjWlX5.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+computing gzip size...
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-4waV1z/third-party-notices.txt     26.13 kB │ gzip:   2.36 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-4waV1z/index.html               1,097.35 kB │ gzip: 441.69 kB
+
+✓ built in 493ms
+✓ profile.html
+
+预算检查：
+  ✅ cart.html  884 KB / 2253 KB（余量 1369 KB）
+     JS 564 KB · CSS 89 KB · 图片 230 KB（3 张）· 其它 0 KB · 图标 5 个 · 删掉没用到的 CSS 变量声明 30 个（1373 字节）
+  ✅ category.html  1561 KB / 2253 KB（余量 692 KB）
+     JS 621 KB · CSS 91 KB · 图片 849 KB（31 张）· 其它 0 KB · 图标 5 个 · 删掉没用到的 CSS 变量声明 30 个（1615 字节）
+  ✅ checkout.html  636 KB / 2253 KB（余量 1617 KB）
+     JS 533 KB · CSS 91 KB · 图片 12 KB（5 张）· 其它 0 KB · 图标 9 个 · 删掉没用到的 CSS 变量声明 30 个（1615 字节）
+  ✅ home.html  2236 KB / 2253 KB（余量 17 KB）
+     JS 667 KB · CSS 89 KB · 图片 1480 KB（30 张）· 其它 0 KB · 图标 7 个 · 删掉没用到的 CSS 变量声明 29 个（1297 字节）
+  ✅ order-detail.html  921 KB / 2253 KB（余量 1331 KB）
+     JS 531 KB · CSS 91 KB · 图片 299 KB（14 张）· 其它 0 KB · 图标 9 个 · 删掉没用到的 CSS 变量声明 30 个（1615 字节）
+  ✅ product-detail.html  1131 KB / 2253 KB（余量 1122 KB）
+     JS 666 KB · CSS 91 KB · 图片 374 KB（13 张）· 其它 0 KB · 图标 17 个 · 删掉没用到的 CSS 变量声明 30 个（1615 字节）
+  ✅ profile.html  1070 KB / 2253 KB（余量 1183 KB）
+     JS 697 KB · CSS 91 KB · 图片 282 KB（9 张）· 其它 0 KB · 图标 2 个 · 删掉没用到的 CSS 变量声明 30 个（1615 字节）
+
+✅ 导出完成：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-decisions/dist-html
+exit=0

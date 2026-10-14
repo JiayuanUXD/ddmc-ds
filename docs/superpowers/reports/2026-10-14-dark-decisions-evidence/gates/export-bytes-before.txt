@@ -1,0 +1,8 @@
+904776 dist-html/cart.html
+1597950 dist-html/category.html
+651169 dist-html/checkout.html
+2289742 dist-html/home.html
+2092 dist-html/index.html
+943304 dist-html/order-detail.html
+1158267 dist-html/product-detail.html
+1095585 dist-html/profile.html

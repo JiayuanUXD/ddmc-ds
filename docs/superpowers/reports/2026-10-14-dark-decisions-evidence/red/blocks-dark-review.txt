@@ -1,0 +1,71 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-decisions/packages/blocks
+
+ ❯ |browser (chromium)| test/browser/dark-review.test.tsx (21 tests | 3 failed) 855ms
+     × 购物车商品行之间的分割线、结算栏上边线（语义 描边·浅）、收货备注上边线、价格明细小计上边线、订单信息行的分割线夜间都是 #515151 122ms
+     × 「膨胀」标签与金色券的描边夜间都是 #7B5A1F；浅色仍是 #E3CA9E 106ms
+     × 夜间：会员价的字是会员价格色（更浅的会员绿），在子卡底（卡片底叠绿色光晕，取字下沿最浓的一行）上对比度不低于 4.5:1；浅色仍是 #218F47 93ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 分割线（设计负责人 2026-10-14 决定取 5 号色 #515151，依据 Figma J8ggVhfJYKHceGctw21hOo 5834:21145、5834:23918 走查标注） > 购物车商品行之间的分割线、结算栏上边线（语义 描边·浅）、收货备注上边线、价格明细小计上边线、订单信息行的分割线夜间都是 #515151
+AssertionError: expected 'rgb(45, 45, 45)' to be 'rgb(81, 81, 81)' // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/----------2026-10-14-----5-----515151----Figma-J8ggVhfJYKHceGctw21hOo-5834-21145-5834-23918---------------------------------------------------------------------515151-1.png
+
+Expected: "rgb(81, 81, 81)"
+Received: "rgb(45, 45, 45)"
+
+ ❯ test/browser/dark-review.test.tsx:218:91
+    216|   it('购物车商品行之间的分割线、结算栏上边线（语义 描边·浅）、收货备注上边线、价格明细小计上边线、订单信息行的分割线夜间都是 #51…
+    217|     const cart = await renderIn('dark', 'CartItemGroup')
+    218|     expect(getComputedStyle(cart.container.querySelector('.border-b')!…
+       |                                                                                           ^
+    219|     await cart.unmount()
+    220|     const settle = await renderIn('dark', 'CartSettleBar')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 促销栏的金色标签描边（设计负责人 2026-10-14 按夜间稿取 #7B5A1F，Figma J8ggVhfJYKHceGctw21hOo 3777:76557） > 「膨胀」标签与金色券的描边夜间都是 #7B5A1F；浅色仍是 #E3CA9E
+AssertionError: dark 膨胀 最高至8元: expected 'rgb(115, 85, 32)' to be 'rgb(123, 90, 31)' // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/-----------------2026-10-14--------7B5A1F-Figma-J8ggVhfJYKHceGctw21hOo-3777-76557---------------------7B5A1F-------E3CA9E-1.png
+
+Expected: "rgb(123, 90, 31)"
+Received: "rgb(115, 85, 32)"
+
+ ❯ test/browser/dark-review.test.tsx:253:74
+    251|       for (const label of ['膨胀 最高至8元', '满55减4']) {
+    252|         const tag = tags.find((t) => t.textContent?.includes(label))!
+    253|         expect(getComputedStyle(tag).borderTopColor, `${theme} ${label…
+       |                                                                          ^
+    254|       }
+    255|       await screen.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 「我的」页子卡的会员价（设计负责人 2026-10-14：会员文字夜间对比度不低于 4.5:1） > 夜间：会员价的字是会员价格色（更浅的会员绿），在子卡底（卡片底叠绿色光晕，取字下沿最浓的一行）上对比度不低于 4.5:1；浅色仍是 #218F47
+AssertionError: 5: expected 'rgb(33, 143, 71)' not to be 'rgb(33, 143, 71)' // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/------------------2026-10-14--------------4-5-1---------------------------------------------------------4-5-1-------218F47-1.png
+
+ ❯ test/browser/dark-review.test.tsx:296:37
+    294|     for (const label of ['5', '折', '满', '69', '减', '30', '¥0']) {
+    295|       const el = subcardText(block, label)
+    296|       expect(colorOf(el), label).not.toBe(rgb('#218F47'))
+       |                                     ^
+    297|       expect(contrast(colorOf(el), backdropUnder(el)), `${label} 在 ${b…
+    298|       expect(contrast(colorOf(el), bgOf(el.closest('.rounded-card')!))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 18 passed (21)
+   Start at  10:44:07
+   Duration  2.69s (transform 0ms, setup 136ms, import 1.20s, tests 855ms, environment 0ms)
+
+exit=1
