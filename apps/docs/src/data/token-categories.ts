@@ -1,7 +1,8 @@
 // 「设计变量」栏目全部类别 +「普查与覆盖」的中文名，唯一定义（阶段 2 任务 7 修复轮 1，
 // minor 3.1）：此前 Sidebar.tsx（侧边栏顺序）、TokensPage.tsx（页面标题）、TokenSearch.tsx（搜索
 // 结果的类别标签，原来还比另外两处少了 coverage）各自维护一份内容相近但不完全相同的 Record/数组，
-// 新增一个类别（当时是「组件值」）要同步改三处、容易漏改。现在三处都从这里派生。
+// 新增一个类别（当时是「组件值」）要同步改三处、容易漏改。现在都从这里派生（TokenSearch.tsx 随设计变量页的页内搜索
+// 2026-10-14 删掉，设计负责人要求「去掉组件页面内的搜索」；现在用到它的是 Sidebar.tsx 与 TokensPage.tsx）。
 // 「组件值」类别（/tokens/component）2026-10-09 舍弃（设计负责人同意：与各组件页的「设计变量」一节重复），
 // 旧地址由 pages/tokens/TokensPage.tsx 的 RETIRED_CATEGORY_REDIRECTS 替换跳转到组件总览（放在按需加载的页面里，首屏入口不增加）。
 //
@@ -20,8 +21,7 @@ export interface TokenCategoryMeta {
 
 /** 顺序即 Sidebar 展示顺序。「普查与覆盖」严格来说不是一组设计变量（data/tokens.ts 的
  * categoryRouteFor 不会指向它，它读的是普查覆盖率报告，不是逐条变量），但复用同一份
- * "类别 → 中文名"展示需求，一并放在这里；TokenSearch 用不到这一条也没关系（多一个从未命中的
- * key 不影响查找）。 */
+ * "类别 → 中文名"展示需求，一并放在这里。 */
 export const TOKEN_CATEGORIES: TokenCategoryMeta[] = [
   { category: 'color', label: '颜色' },
   { category: 'typography', label: '文字' },

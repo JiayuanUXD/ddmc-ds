@@ -1,9 +1,10 @@
 // 动效（演示）：`motion.*`（时长 duration.fast/normal/slow、缓动 easing.accelerate/decelerate/
 // standard）。时长与缓动是两组独立的变量，不是"一档时长搭一档缓动"的组合值，所以演示做成可以
 // 分别选时长、选缓动，再点播放触发一次真实的 CSS transition——比起给每个变量单独画一行静态色块，
-// 这样才能让人感受到"选了不同的时长/缓动，动画看起来有什么不同"。
+// 这样才能让人感受到"选了不同的时长/缓动，动画看起来有什么不同"。两个下拉框用文档站共用的 DocsSelect（设计负责人 2026-10-14「下拉框的样式修复一下」）。
 import { Pressable } from '@ddmc-ds/ui'
 import { useState } from 'react'
+import { DocsSelect } from '../../controls/DocsSelect.js'
 import { formatTokenValue, motionTokens, sizeTokens } from '../../data/tokens.js'
 import { TokenRow } from './TokenRow.js'
 
@@ -26,11 +27,7 @@ function MotionDemo() {
       <div className="flex flex-wrap items-center gap-16">
         <label className="flex items-center gap-8">
           <span className="type-standard-12 docs-fg-muted">时长</span>
-          <select
-            className="rounded-8 border docs-border docs-bg-surface px-9 py-4 type-standard-12 docs-fg"
-            value={durationPath}
-            onChange={(e) => setDurationPath(e.target.value)}
-          >
+          <DocsSelect value={durationPath} onChange={(e) => setDurationPath(e.target.value)}>
             {durationTokens.map((t) => (
               <option key={t.path} value={t.path}>
                 {/* fix round 1（P3-R11）：t.value 现在已经是带单位的字符串（如 "200ms"），
@@ -39,23 +36,20 @@ function MotionDemo() {
                 {t.label}（{formatTokenValue(t)}）
               </option>
             ))}
-          </select>
+          </DocsSelect>
         </label>
         <label className="flex items-center gap-8">
           <span className="type-standard-12 docs-fg-muted">缓动</span>
-          <select
-            className="rounded-8 border docs-border docs-bg-surface px-9 py-4 type-standard-12 docs-fg"
-            value={easingPath}
-            onChange={(e) => setEasingPath(e.target.value)}
-          >
+          <DocsSelect value={easingPath} onChange={(e) => setEasingPath(e.target.value)}>
             {easingTokens.map((t) => (
               <option key={t.path} value={t.path}>
                 {t.label}
               </option>
             ))}
-          </select>
+          </DocsSelect>
         </label>
-        <Pressable onPress={() => setActive((v) => !v)} className="docs-pressable w-fit rounded-4 docs-bg-accent px-9 py-4 type-standard-12 docs-fg-on-accent">
+        {/* 与下拉框同高（32），样式见 styles/controls.css 的 .docs-accent-button（评审修复，主会话裁定 2026-10-14：原来是约 24 高的 12 号字小按钮，这一行高低不齐） */}
+        <Pressable onPress={() => setActive((v) => !v)} className="docs-pressable docs-accent-button docs-text-label">
           播放
         </Pressable>
       </div>

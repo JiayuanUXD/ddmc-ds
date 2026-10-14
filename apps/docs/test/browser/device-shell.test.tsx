@@ -81,11 +81,13 @@ function statusBarLayout(bar: Element) {
 }
 
 describe('页面详情 /pages/:id：大预览外面是手机外壳', () => {
+  // 设计负责人 2026-10-14「去掉『页面』的白色背景，因为已经有设备框了」：舞台（.docs-page-frame）不再有底色、边框，外壳外面直接是页面底色（浅色 #F5F5F5、深色黑色）。
+  // 原来这里断言外壳外面是舞台色（浅色白、深色 rgb(26, 26, 26)），用例名原来是「……外壳在舞台里居中、外面是舞台……」
   describe.each([
-    ['light', '浅色', 'rgb(255, 255, 255)'],
-    ['dark', '深色', 'rgb(26, 26, 26)'],
-  ] as const)('%s 主题', (theme, label, stageColor) => {
-    it('外壳包着预览 iframe，iframe 仍是参考机型 390×844；外壳在舞台里居中、外面是舞台；机身是黑色，没有刘海；预览地址带 shell=1', async () => {
+    ['light', '浅色', 'rgb(245, 245, 245)'],
+    ['dark', '深色', 'rgb(0, 0, 0)'],
+  ] as const)('%s 主题', (theme, label, pageColor) => {
+    it('外壳包着预览 iframe，iframe 仍是参考机型 390×844；外壳在舞台里居中、舞台没有底色（外面直接是页面底色）；机身是黑色，没有刘海；预览地址带 shell=1', async () => {
       const screen = await renderAt('/pages/cart')
       await choose(screen, label)
       const locator = screen.getByTitle('页面预览')
@@ -103,7 +105,15 @@ describe('页面详情 /pages/:id：大预览外面是手机外壳', () => {
       expect([screenRect.width, screenRect.height], '屏幕就是参考机型的大小').toEqual([DEVICE.width, DEVICE.height])
 
       const stage = shell!.closest<HTMLElement>('.docs-page-frame')!
-      expect(getComputedStyle(stage).backgroundColor, '外壳外面是舞台').toBe(stageColor)
+      // 评审修复（2026-10-14）：原来只断言舞台没有底色、body 是页面底色——中间哪一层画了底，外壳背后实际露出的就不是页面底色。
+      // 现在从放外壳的那一层往上直到 body（不含）每一层都没有底色，外壳背后露出的才是 body 的页面底色
+      const painted: string[] = []
+      for (let node: HTMLElement | null = stage; node && node !== document.body; node = node.parentElement) {
+        const color = getComputedStyle(node).backgroundColor
+        if (color !== 'rgba(0, 0, 0, 0)') painted.push(`${node.tagName.toLowerCase()}.${node.className}：${color}`)
+      }
+      expect(painted, '从放外壳的那一层到 body 之间没有画底的祖先').toEqual([])
+      expect(getComputedStyle(document.body).backgroundColor, '外壳外面露出的是页面底色').toBe(pageColor)
       const stageBox = rectOf(stage)
       const shellBox = rectOf(shell!)
       expect(shellBox.left - stageBox.left, '外壳在舞台里居中').toBeCloseTo(stageBox.right - shellBox.right, 0)

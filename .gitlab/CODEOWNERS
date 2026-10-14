@@ -1,0 +1,40 @@
+# 分工表：谁负责审哪些路径。分工、流程见 CONTRIBUTING.md。
+# GitLab Premium 及以上会按这份文件自动指派审阅人；免费版里它只是一份分工表，审阅人要在合并请求里手动 @。
+#
+# 写法：路径 + GitLab 用户名（@ 开头）。同一节里写在后面的规则优先，所以顺序是：默认 → 认领 → 全局（放最后，不会被认领覆盖）。
+# 认领一个组件写三行：组件目录、组件值、夜间组件值（没有夜间组件值的写两行）；认领一个页面写一行：页面目录。
+#
+# 注意：调组件值会连带改生成文件 packages/tokens/dist/ 与 governance/pending/phase-1.json，这两处按默认归设计负责人。
+# 将来如果开启「必须由负责人批准」，每次调组件值都要设计负责人批准；到时按 GitLab 版本给这两处加排除规则。
+
+# —— 默认：没有单独认领的，都由设计负责人审 ——
+* @liujiayuan
+
+# —— 组件认领（示例：换成真实用户名后去掉行首的 #）——
+# /packages/ui/src/cell/                        @zhangsan
+# /packages/tokens/src/component/cell.json      @zhangsan
+# /packages/tokens/src/component/cell.dark.json @zhangsan
+#
+# /packages/biz/src/coupon-card/                       @lisi
+# /packages/tokens/src/component/coupon-card.json      @lisi
+# /packages/tokens/src/component/coupon-card.dark.json @lisi
+
+# —— 页面认领（示例）——
+# /content/pages/home/ @wangwu
+
+# —— 全局：只由设计负责人审，不要在这里加别人 ——
+/packages/tokens/src/primitive/ @liujiayuan
+/packages/tokens/src/semantic/  @liujiayuan
+/packages/tokens/scripts/       @liujiayuan
+/packages/ui/CONVENTIONS.md     @liujiayuan
+/packages/blocks/src/templates/ @liujiayuan
+/docs/conventions/ @liujiayuan
+/governance/       @liujiayuan
+/tools/            @liujiayuan
+/apps/docs/src/layout/ @liujiayuan
+/apps/docs/src/theme/  @liujiayuan
+/.gitlab-ci.yml    @liujiayuan
+/.gitlab/          @liujiayuan
+/AGENTS.md         @liujiayuan
+/CLAUDE.md         @liujiayuan
+/CONTRIBUTING.md   @liujiayuan

@@ -48,8 +48,8 @@ function useFullIconSetRegistered(): boolean {
   return ready
 }
 
-/** 图标名是否匹配搜索词：不区分大小写的子串匹配，与 apps/docs/src/data/tokens.ts 的
- * searchTokens、TokenSearch 的用户可见行为保持一致的心智模型（都是"包含即命中"）。 */
+/** 图标名是否匹配搜索词：不区分大小写的子串匹配（"包含即命中"；原来与设计变量页的页内搜索是同一种心智模型，
+ * 那个页内搜索 2026-10-14 按设计负责人的要求去掉了，图库的搜索框照旧）。 */
 function matchesQuery(name: string, query: string): boolean {
   return name.toLowerCase().includes(query)
 }

@@ -1,6 +1,8 @@
 // 页面总览（方案 §7.1）：页面默认状态缩小后的实时预览（iframe，进入视口才挂载、不可点内部），下方标题、
 // id、状态数、骨架类型。整页预览外面是手机外壳（设计负责人 2026-10-13 加，2026-10-14 改为 iPhone 16 Pro 外观、去掉顶部的灵动岛，@ddmc-ds/ui/device-shell，
-// 与页面详情、导出查看器同一个），外壳与页面一起缩放：缩放比 = 缩略图框里放外壳的宽度 / 外壳宽（含两侧侧键），运行时按卡片实际宽度与外壳实际尺寸量，不写死数值。
+// 与页面详情、导出查看器同一个），外壳与页面一起缩放：缩放比 = 缩略区里放外壳的宽度 / 外壳宽（含两侧侧键），运行时按卡片实际宽度与外壳实际尺寸量，不写死数值。
+// 缩略区没有底色、边框与留白，缩小的外壳直接放在页面底色上、与下面的标题左对齐（设计负责人 2026-10-14「去掉『页面』的白色背景」，留白是评审修复时去掉的；
+// 原来是白色的预览舞台加 1px 边框、四周 --space-16，见 styles/overview.css）。
 // 预览地址与页面详情一样带 shell=1（页面状态栏自己画的灵动岛胶囊在外壳里隐藏，地址的写法见 src/preview/page-preview-src.ts）。
 // 网格用总览页共用的 .docs-overview-grid（组件总览也用它：列宽下限、列距、行距都在 overview.css 里，随正文宽度减列）。
 // 进入视口附近的缩略图在全站共用的预览队列里排队加载（每张都是完整的预览应用，一起开会撑爆浏览器的请求上限，见 hooks/usePreviewLoadSlot.ts）。
@@ -35,7 +37,8 @@ function PageThumb({ id }: { id: string }) {
     if (!element || !(shell instanceof HTMLElement)) return
     const update = () => {
       const style = getComputedStyle(element)
-      const available = element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+      // 用带小数的宽度（getBoundingClientRect），不用取整的 clientWidth：缩略区没有留白（评审修复，2026-10-14），取整多出来的零点几像素会让外壳右沿被裁掉一点
+      const available = element.getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
       setFit({ scale: available / shell.offsetWidth, width: shell.offsetWidth, height: shell.offsetHeight })
     }
     update()
@@ -51,7 +54,7 @@ function PageThumb({ id }: { id: string }) {
   // 量好之前用兜底高度（组件总览的缩略图高度），外壳按原尺寸放在里面、被裁掉；量好之后缩略图高度跟着缩放后的外壳走（高度自适应，见 overview.css）。
   // 缩放用 transform（不改变布局尺寸），外面一层按缩放后的宽高占位
   return (
-    <div ref={ref} className="docs-page-thumb docs-border" style={measured ? undefined : { height: vars.docs.overviewThumbnailHeight }}>
+    <div ref={ref} className="docs-page-thumb" style={measured ? undefined : { height: vars.docs.overviewThumbnailHeight }}>
       <div className="docs-page-thumb-fit" style={measured ? { width: fit.width * fit.scale, height: fit.height * fit.scale } : undefined}>
         <div ref={shellRef} className="docs-page-thumb-shell" style={measured ? { transform: `scale(${fit.scale})` } : undefined}>
           <DeviceShell>

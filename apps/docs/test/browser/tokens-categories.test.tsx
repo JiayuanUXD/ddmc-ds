@@ -15,7 +15,7 @@ async function renderCategory(category: string) {
   )
   // TokensPage 是懒加载的（阶段 2 任务 7 需求 5），先等标题出现，确认懒加载 chunk 已经渐染完成，
   // 后续断言才不会撞上 Suspense 的「加载中…」占位。用页面标题（「设计变量 · xxx」，每个类别都有）
-  // 而不是搜索框——「普查与覆盖」类别不显示搜索框（TokensPage.tsx 的 isCoverage 分支）。
+  // 而不是搜索框——原来「普查与覆盖」类别不显示页内搜索框，2026-10-14 起所有类别都没有了（设计负责人要求去掉页内搜索）。
   await expect.element(screen.getByText(/^设计变量 ·/)).toBeInTheDocument()
   return screen
 }
@@ -38,7 +38,7 @@ describe('设计变量：各类别页至少一条渲染断言', () => {
     expect(screen.container.textContent).toContain('text.header.16')
   })
 
-  it('文字：展示原始值一节里的字号 font.size.12（字号·12）（修复轮 1 repro：搜索「字号」以前找不到任何东西，见下面搜索用例）', async () => {
+  it('文字：展示原始值一节里的字号 font.size.12（字号·12）（修复轮 1 repro：搜索「字号」以前找不到任何东西；当时的页内搜索用例 2026-10-14 随页内搜索删掉，全站搜索按中文名找得到）', async () => {
     const screen = await renderCategory('typography')
     await expect.element(screen.getByRole('heading', { name: '原始值' })).toBeInTheDocument()
     expect(screen.container.textContent).toContain('font.size.12')

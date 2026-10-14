@@ -5,10 +5,12 @@
 // 手机外壳（设计负责人 2026-10-13 加，2026-10-14 改为 iPhone 16 Pro 外观、去掉顶部的灵动岛，@ddmc-ds/ui/device-shell）：与页面总览卡片、导出查看器同一个；
 // 组件页的示例预览不加。外壳加在屏幕外面，iframe 仍是参考机型的整宽整高。预览地址带 shell=1：外壳画在这份文档里、页面在 iframe 里，
 // 由地址告诉预览页「在外壳的屏幕里」，页面状态栏自己画的灵动岛胶囊隐藏、保留占位（地址的写法见 src/preview/page-preview-src.ts）。
+// 「状态」下拉框用文档站共用的 DocsSelect（设计负责人 2026-10-14「下拉框的样式修复一下」，原来是浏览器自带外观的原生 <select>）。
 import { vars } from '@ddmc-ds/tokens'
 import { DeviceShell } from '@ddmc-ds/ui/device-shell'
 import { useState } from 'react'
 import { useParams } from 'react-router'
+import { DocsSelect } from '../../controls/DocsSelect.js'
 import { findPage } from '../../data/content.js'
 import { pagePreviewSrc } from '../../preview/page-preview-src.js'
 
@@ -35,23 +37,20 @@ export function PagePreview() {
 
       <label className="flex w-fit items-center gap-8">
         <span className="type-standard-12 docs-fg-muted">状态</span>
-        <select
-          className="rounded-8 border docs-border docs-bg-surface px-9 py-4 type-standard-12 docs-fg"
-          value={stateName}
-          onChange={(e) => setStateName(e.target.value)}
-        >
+        <DocsSelect value={stateName} onChange={(e) => setStateName(e.target.value)}>
           <option value="">默认</option>
           {stateEntries.map(([name, state]) => (
             <option key={name} value={name}>
               {state.label}
             </option>
           ))}
-        </select>
+        </DocsSelect>
       </label>
 
-      {/* 舞台（.docs-page-frame，预览舞台底色，深色下是深色）里居中放手机外壳（设计负责人 2026-10-13，2026-10-14 起 iPhone 16 Pro 外观），外壳的屏幕里是设备框（.docs-preview-device：跟着主题的画布，
+      {/* .docs-page-frame 里居中放手机外壳（设计负责人 2026-10-13，2026-10-14 起 iPhone 16 Pro 外观）；这一层原来是预览舞台（白色底、边框、圆角、内边距），设计负责人 2026-10-14
+          要求去掉（「去掉『页面』的白色背景，因为已经有设备框了」），外壳直接放在页面底色上。外壳的屏幕里是设备框（.docs-preview-device：跟着主题的画布，
           与组件页共用，设计负责人 2026-10-09 起没有描边；它自己的圆角在外壳屏幕的大圆角里面，看不出来）。设备框固定是真机宽度（预览按这个宽度排版，不能缩，
-          来自 layout.screen）：外壳比它再宽一圈，手机宽度下比两侧各留 16 的正文列还宽，舞台自己横向滚动，不撑宽整页（评审复查，裁决 P35；样式见 styles/overview.css）。
+          来自 layout.screen）：外壳比它再宽一圈，手机宽度下比两侧各留 16 的正文列还宽，这一层自己横向滚动，不撑宽整页（评审复查，裁决 P35；样式见 styles/overview.css）。
           外壳比视口高时（外壳 872 高：屏幕 844 + 上下各黑边 10、边缘 4）整页竖向滚动，不缩放，与加外壳之前一样。iframe 用 block：放进设备框后行内的 iframe 下面会多出一截基线空隙。
           iframe 自己没有边框，内容宽度就是设备宽度（原来 iframe 自带的 1px 边框把内容压窄两个像素，当时的设备宽度 375 只剩 373） */}
       <div className="docs-page-frame">

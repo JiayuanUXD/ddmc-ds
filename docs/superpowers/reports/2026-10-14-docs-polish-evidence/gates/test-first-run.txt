@@ -1,0 +1,88 @@
+命令：pnpm -r run test
+检出：f11178b2（工作区只有未提交的证据目录）
+开始：2026-10-14 15:49:17
+Scope: 12 of 13 workspace projects
+packages/tokens test$ vitest run
+packages/tokens test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-polish/packages/tokens
+packages/tokens test:  Test Files  11 passed (11)
+packages/tokens test:       Tests  410 passed (410)
+packages/tokens test:    Start at  15:49:17
+packages/tokens test:    Duration  788ms (transform 935ms, setup 0ms, import 1.90s, tests 1.79s, environment 0ms)
+packages/tokens test: Done
+tools/token-lint test$ vitest run
+packages/ui test$ vitest run
+tools/governance test$ vitest run
+tools/governance test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-polish/tools/governance
+tools/token-lint test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-polish/tools/token-lint
+packages/ui test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-polish/packages/ui
+tools/token-lint test:  Test Files  6 passed (6)
+tools/token-lint test:       Tests  126 passed (126)
+tools/token-lint test:    Start at  15:49:18
+tools/token-lint test:    Duration  2.48s (transform 499ms, setup 0ms, import 1.11s, tests 2.63s, environment 0ms)
+tools/token-lint test: Done
+tools/governance test:  Test Files  8 passed (8)
+tools/governance test:       Tests  119 passed (119)
+tools/governance test:    Start at  15:49:18
+tools/governance test:    Duration  2.81s (transform 951ms, setup 0ms, import 1.92s, tests 2.89s, environment 0ms)
+tools/governance test: Done
+packages/ui test: 3:49:27 PM [vite] (client) [console.warn] [Icon] 未找到图标：name="__demo_unknown__" size=24
+packages/ui test: 3:49:41 PM [vite] (client) [console.warn] [Icon] 未找到图标：name="__demo_unknown__" size=24
+packages/ui test:  Test Files  53 passed (53)
+packages/ui test:       Tests  2132 passed (2132)
+packages/ui test:    Start at  15:49:18
+packages/ui test:    Duration  36.18s (transform 71.68s, setup 7.38s, import 118.53s, tests 44.87s, environment 2ms)
+packages/ui test: Done
+tools/figma test$ vitest run
+packages/biz test$ vitest run
+tools/figma test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-polish/tools/figma
+packages/biz test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-polish/packages/biz
+tools/figma test:  Test Files  24 passed (24)
+tools/figma test:       Tests  346 passed (346)
+tools/figma test:    Start at  15:50:00
+tools/figma test:    Duration  683ms (transform 2.21s, setup 0ms, import 3.55s, tests 960ms, environment 1ms)
+tools/figma test: Done
+packages/biz test:  Test Files  17 passed (17)
+packages/biz test:       Tests  455 passed (455)
+packages/biz test:    Start at  15:50:00
+packages/biz test:    Duration  11.56s (transform 27.04s, setup 5.91s, import 68.02s, tests 10.25s, environment 0ms)
+packages/biz test: Done
+packages/blocks test$ vitest run
+packages/blocks test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-polish/packages/blocks
+packages/blocks test:  Test Files  23 passed (23)
+packages/blocks test:       Tests  1355 passed (1355)
+packages/blocks test:    Start at  15:50:16
+packages/blocks test:    Duration  21.21s (transform 39.98s, setup 5.67s, import 115.61s, tests 30.37s, environment 0ms)
+packages/blocks test: Done
+tools/structure test$ vitest run
+packages/page test$ vitest run
+tools/structure test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-polish/tools/structure
+packages/page test:  RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-polish/packages/page
+tools/structure test:  ❯ test/device-viewport.test.ts (3 tests | 1 failed) 336ms
+tools/structure test:      × 没有 page.viewport(<数字>, …) / page.viewport(…, <数字>) 这种写死的视口 333ms
+tools/structure test: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+tools/structure test:  FAIL  test/device-viewport.test.ts > 测试视口一律取自 layout.screen（D-7：参考机型 390×844，不许写死数字） > 没有 page.viewport(<数字>, …) / page.viewport(…, <数字>) 这种写死的视口
+tools/structure test: AssertionError: expected [ Array(1) ] to deeply equal []
+tools/structure test: - Expected
+tools/structure test: + Received
+tools/structure test: - []
+tools/structure test: + [
+tools/structure test: +   "apps/docs/test/browser/pages-overview.test.tsx:562: .viewport(390, 844)",
+tools/structure test: + ]
+tools/structure test:  ❯ test/device-viewport.test.ts:51:23
+tools/structure test:      49|   it('没有 page.viewport(<数字>, …) / page.viewport(…, <数字>) 这种写死的视口', () …
+tools/structure test:      50|     const offenders = files.flatMap((f) => hardCodedViewports(f, readF…
+tools/structure test:      51|     expect(offenders).toEqual([])
+tools/structure test:        |                       ^
+tools/structure test:      52|   })
+tools/structure test:      53|
+tools/structure test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+tools/structure test:  Test Files  1 failed | 8 passed (9)
+tools/structure test:       Tests  1 failed | 1388 passed (1389)
+tools/structure test:    Start at  15:50:42
+tools/structure test:    Duration  1.76s (transform 2.10s, setup 0ms, import 3.41s, tests 2.74s, environment 0ms)
+tools/structure test: Failed
+/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/docs-polish/tools/structure:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ddmc-ds/structure@ test: `vitest run`
+Exit status 1
+exit=1
+结束：2026-10-14 15:50:44

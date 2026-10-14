@@ -78,18 +78,17 @@
 }
 
 /* 页面缩略图：整页实时预览装在手机外壳里（设计负责人 2026-10-13 加，2026-10-14 起 iPhone 16 Pro 外观，@ddmc-ds/ui/device-shell），外壳与页面一起按卡片宽度缩放，不可交互。
- * 外壳在缩略图框里水平居中，四周留 --space-16（代为决定）；外壳宽（含两侧侧键）缩到框的内容宽，高度跟着缩放后的外壳走，外壳整个在框里、不裁切。
- * 缩放比由 PagesOverview 量（外壳缩放前的尺寸），量好之前框是兜底高度（docs.overview-thumbnail-height）、裁掉放不下的外壳 */
+ * 外壳宽（含两侧侧键）缩到缩略区的宽，高度跟着缩放后的外壳走，外壳整个在缩略区里、不裁切。
+ * 缩放比由 PagesOverview 量（外壳缩放前的尺寸），量好之前缩略区是兜底高度（docs.overview-thumbnail-height）、裁掉放不下的外壳。
+ * 缩略区没有底色、边框与圆角（设计负责人 2026-10-14「去掉『页面』的白色背景，因为已经有设备框了，白色背景有些多余」）：缩小的外壳直接放在页面底色上，
+ * 深色下靠机身边缘的深灰（device-shell.edge-color）看出轮廓。原来是预览舞台（docs.color.preview-stage）底色、1px 边框（docs.color.border）、--radius-12 圆角，
+ * 与组件总览的缩略框（.docs-overview-thumb）一样；组件总览的不动，组件缩略图仍落在舞台上。
+ * 也没有留白（评审修复，2026-10-14）：框去掉以后，原来四周的 --space-16 让外壳左沿比下面的标题往里缩（加上原来 1px 的边框约 17），看着没对齐。现在外壳与标题左对齐、
+ * 与卡片同宽，相邻卡片靠网格的列距（--space-16）隔开；外壳底到标题是卡片自己的间距（.docs-overview-card 的 --space-9） */
 .docs-page-thumb {
   display: flex;
   justify-content: center;
-  padding: var(--space-16);
   overflow: hidden;
-  border-width: var(--size-1);
-  border-style: solid;
-  border-radius: var(--radius-12);
-  /* 预览舞台（docs.color.preview-stage）：外壳外面露出来的就是它，深色下是深色 */
-  background-color: var(--docs-color-preview-stage);
 }
 
 /* 按缩放后的外壳宽高占位（行内样式给），外壳的缩放用 transform，不改变布局尺寸 */
@@ -102,8 +101,8 @@
   transform-origin: top left;
 }
 
-/* 外壳的屏幕里：整屏大小（行内样式给，layout.screen）。页面预览还没挂载（排队等加载名额）的时候露出的是画布（docs.color.preview-canvas），
- * 两个主题下都与舞台同色（设计负责人 2026-10-13：去掉深色画布的黑色底；页面画出来以后，骨架自己的页面底是页面本身） */
+/* 外壳的屏幕里：整屏大小（行内样式给，layout.screen）。页面预览还没挂载（排队等加载名额）的时候露出的是画布（docs.color.preview-canvas，浅色白、深色 #1A1A1A；
+ * 设计负责人 2026-10-13：去掉深色画布的黑色底；页面画出来以后，骨架自己的页面底是页面本身） */
 .docs-page-thumb-screen {
   background-color: var(--docs-color-preview-canvas);
 }
@@ -116,17 +115,24 @@
   pointer-events: none;
 }
 
-/* 页面预览页（/pages/:id）里手机外壳外面的舞台：与组件页的示例预览区同一套——预览舞台底色（docs.color.preview-stage，深色下是深色）、1px 边框、
- * 圆角与内边距，外壳居中（评审复查，裁决 P35；设计负责人 2026-09-30；外壳是设计负责人 2026-10-13 加的）。外壳里是固定真机宽度的设备框，外壳本身不被压窄
- * （@ddmc-ds/ui 的 device-shell.css：flex: none），手机宽度下（紧凑模式，正文两侧各留 16）比正文列还宽：safe 对齐让它装不下时靠起点，在这一层里横向滚动，
- * 不撑宽整页。外壳比视口高时整页竖向滚动，不缩放 */
+/* 页面预览页（/pages/:id）里放手机外壳的一层（类名沿用原来的「舞台」）：外壳居中（评审复查，裁决 P35；外壳是设计负责人 2026-10-13 加的）。外壳里是固定真机宽度的设备框，
+ * 外壳本身不被压窄（@ddmc-ds/ui 的 device-shell.css：flex: none），手机宽度下（紧凑模式，正文两侧各留 16）比正文列还宽：safe 对齐让它装不下时靠起点，
+ * 在这一层里横向滚动，不撑宽整页。外壳比视口高时整页竖向滚动，不缩放。
+ * 这一层没有底色、边框、圆角与内边距（设计负责人 2026-10-14「去掉『页面』的白色背景，因为已经有设备框了，白色背景有些多余」）：外壳直接放在页面底色上，
+ * 深色下靠机身边缘的深灰（device-shell.edge-color）看出轮廓；与上面「状态」一行的距离是正文这一列的间距（PagePreview 的 gap-24），不另加。原来与组件页的示例预览区
+ * 同一套：预览舞台底色（docs.color.preview-stage）、1px 边框（docs.color.border）、--radius-12 圆角、docs.example-preview-padding 内边距（设计负责人 2026-09-30），
+ * 组件页的示例预览区不动 */
 .docs-page-frame {
   display: flex;
   justify-content: center;
   justify-content: safe center;
   overflow-x: auto;
-  padding: var(--docs-example-preview-padding);
-  border: var(--size-1) solid var(--docs-color-border);
-  border-radius: var(--radius-12);
-  background-color: var(--docs-color-preview-stage);
+}
+
+/* 紧凑模式（手机宽度）：外壳比正文列宽，在这一层里横向滚动。正文列两侧各留 --space-16（shell.css 的 [data-compact] .docs-layout），这一层只有正文列宽时，
+ * 外壳在正文列右沿被齐刷刷切掉、右边还露 16 的页面底，像渲染出错（评审修复，2026-10-14）。这一层左右各伸出正文的边距、再用同样的内边距补回：
+ * 切口落在屏幕边缘，外壳起点仍与正文左沿对齐，滚到最右时外壳右边留出同样的边距；这一层正好与视口同宽，整页不多出横向滚动 */
+[data-compact] .docs-page-frame {
+  margin-inline: calc(-1 * var(--space-16));
+  padding-inline: var(--space-16);
 }

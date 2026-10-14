@@ -144,6 +144,12 @@
   font: inherit;
 }
 
+/* 设计变量按取值命中时写在副标题后面的取值（「 · 夜间取值 #515151」，评审修复 2026-10-14，见 SearchDialog.tsx）：字号、颜色跟着副标题，
+ * 整段不从中间折行——路径很长时整段换到下一行，不把「夜间取值」和取值拆开 */
+.docs-search-value {
+  white-space: nowrap;
+}
+
 .docs-search-empty {
   padding: var(--space-24) var(--space-16);
   text-align: center;

@@ -8,6 +8,7 @@
 // 每张缩略图都是一个完整的预览应用（开发服务器上一次要请求近千个模块），本文件不加载真实的预览：不需要缩略图的用例用
 // withoutPreviewFrames() 让它们永远不挂载；需要 iframe 存在的用例，iframe 一律改指到 about:blank（lightPreviewFrames，原来的地址记在
 // data-preview-src 里）。缩略图里的预览真能渲染出页面，靠 preview-rendering.test.tsx（预览入口本身）与人工在真实浏览器里的核对。
+import { values } from '@ddmc-ds/tokens'
 import { Suspense, lazy } from 'react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -430,39 +431,66 @@ describe('页面总览：排队加载缩略图', () => {
 })
 
 // 设计负责人 2026-09-30 看过深色外壳之后的决定（这条断言的改动经他授权）：组件第一期只有浅色，深色外壳里缩略图框（页面预览还没加载好的时候露出来的舞台）原来是
-// 一整块白色，现在是深色的预览舞台（docs.color.preview-stage）；页面预览本身是浅色的，画在自己的浅色画布上。
-// 组件暗黑模式 D5 改了最后一条：页面预览跟着外壳变深，画布是跟着主题的 docs.color.preview-canvas（深色 #0C0C0C，D5 评审裁定）。原来断言画布是白色，用例名原来是
-// 「……挂载以后的页面预览带浅色画布……」
-// 设计负责人 2026-10-13 要求去掉深色画布的黑色底，取代 D5 评审的裁定：画布与舞台同色（深色 #1A1A1A），用例名原来是「……画在跟着主题变深的画布上……」，
-// 画布的断言原来是 rgb(12, 12, 12)。页面预览是整页，骨架自己画页面底 #0C0C0C（页面本身），不在这里断言
-describe('页面总览：深色外壳', () => {
-  it('缩略图框是深色的预览舞台（不再是一整块白色）；挂载以后的页面预览画在与舞台同色的画布上（没有另一块黑色底），框带 1px 边框与圆角', async () => {
+// 一整块白色，后来是深色的预览舞台（docs.color.preview-stage）；组件暗黑模式 D5、设计负责人 2026-10-13 先后改了画布（现在两个主题下都是 docs.color.preview-canvas）。
+// 设计负责人 2026-10-14「去掉『页面』的白色背景，因为已经有设备框了，白色背景有些多余」：缩略区不再有底色、边框与圆角，缩小的手机外壳直接放在页面底色上。
+// 原来这里断言缩略框是舞台色（深色 rgb(26, 26, 26)、浅色白色）、有 1px 边框、画布与舞台同色，用例名原来是「缩略图框是深色的预览舞台……框带 1px 边框与圆角」
+// 与「浅色外壳里缩略图框是白色（对照）」。页面预览本身还画在外壳屏幕里的画布上（还没挂载时露出来的就是它），画布的颜色不变。
+// 组件总览的缩略框照旧是舞台（组件缩略图仍需要那块舞台），见下面最后一条与 components-overview.test.tsx。
+describe.each([
+  ['light', '浅色', 'rgb(245, 245, 245)', 'rgb(255, 255, 255)'],
+  ['dark', '深色', 'rgb(0, 0, 0)', 'rgb(26, 26, 26)'],
+] as const)('页面总览：%s 主题下的缩略区', (_theme, label, pageColor, canvasColor) => {
+  it('缩略区没有底色、边框与圆角，缩小的外壳直接放在页面底色上；挂载以后的页面预览画在外壳屏幕里的画布上（与原来同色）', async () => {
     const io = stubIntersectionObserver()
     await page.viewport(DESKTOP.width, DESKTOP.height)
     const screen = await renderAt('/pages')
     await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
-    await screen.getByRole('radio', { name: '深色' }).click()
-    expect(document.documentElement.dataset.theme).toBe('dark')
-    expect(getComputedStyle(document.body).backgroundColor, '前提：外壳确实是深色').toBe('rgb(0, 0, 0)')
+    await screen.getByRole('radio', { name: label }).click()
+    expect(getComputedStyle(document.body).backgroundColor, '前提：页面底色').toBe(pageColor)
     const card = overviewCards()[0]!
     const thumb = thumbOf(card)
-    expect(getComputedStyle(thumb).backgroundColor, '没挂载页面预览时露出来的舞台是深色').toBe('rgb(26, 26, 26)')
-    expect(getComputedStyle(thumb).borderTopWidth).toBe('1px')
-    expect(getComputedStyle(thumb).overflow, '圆角要裁住缩放后的页面预览').toBe('hidden')
+    const style = getComputedStyle(thumb)
+    expect(style.backgroundColor, '缩略区没有底色（透明，露出页面底色）').toBe('rgba(0, 0, 0, 0)')
+    expect([style.borderTopWidth, style.borderRightWidth, style.borderBottomWidth, style.borderLeftWidth], '缩略区没有边框').toEqual(['0px', '0px', '0px', '0px'])
+    expect(style.borderTopLeftRadius, '缩略区没有圆角').toBe('0px')
+    expect(thumb.querySelector('[data-ddmc-device-shell]'), '缩略区里是手机外壳').not.toBeNull()
 
     await io.enter(card)
     await expect.poll(() => frameOf(card), LAZY_WAIT).not.toBeNull()
-    expect(getComputedStyle(frameOf(card)!).backgroundColor, '页面预览画在与舞台同色的画布上（设计负责人 2026-10-13：去掉深色画布的黑色底）').toBe('rgb(26, 26, 26)')
-    expect(getComputedStyle(frameOf(card)!).backgroundColor, '画布与缩略图框的舞台同色').toBe(getComputedStyle(thumb).backgroundColor)
+    expect(getComputedStyle(frameOf(card)!).backgroundColor, '页面预览画在画布上（docs.color.preview-canvas）').toBe(canvasColor)
+    expect(getComputedStyle(card.querySelector('.docs-page-thumb-screen')!).backgroundColor, '外壳屏幕里还没挂载时露出的画布').toBe(canvasColor)
   })
+})
 
-  it('浅色外壳里缩略图框是白色（对照）', async () => {
+describe('页面总览：卡片去掉缩略区的底色以后', () => {
+  it('卡片仍是链接、能点进预览页；键盘聚焦时有可见的焦点环（浏览器默认的焦点样式没有被去掉）', async () => {
     withoutPreviewFrames()
     await page.viewport(DESKTOP.width, DESKTOP.height)
     const screen = await renderAt('/pages')
     await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
+    const card = overviewCards()[0]!
+    card.focus()
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}')
+    await userEvent.keyboard('{Tab}')
+    expect(document.activeElement, '键盘把焦点放到第一张卡片上').toBe(card)
+    expect(card.matches(':focus-visible'), '键盘焦点').toBe(true)
+    const style = getComputedStyle(card)
+    expect(style.outlineStyle, '焦点环').not.toBe('none')
+    expect(parseFloat(style.outlineWidth), '焦点环有宽度').toBeGreaterThan(0)
+    await userEvent.keyboard('{Enter}')
+    await expect.element(screen.getByRole('heading', { level: 1, name: allPageNav[0]!.title })).toBeInTheDocument()
+  })
+
+  it('对照：组件总览的缩略框照旧是预览舞台（浅色白色），带 1px 边框与圆角', async () => {
+    await page.viewport(DESKTOP.width, DESKTOP.height)
+    const screen = await renderAt('/components')
+    await expect.element(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
     await screen.getByRole('radio', { name: '浅色' }).click()
-    expect(getComputedStyle(thumbOf(overviewCards()[0]!)).backgroundColor).toBe('rgb(255, 255, 255)')
+    const box = document.querySelector<HTMLElement>('[data-docs-article] .docs-overview-thumb')!
+    const style = getComputedStyle(box)
+    expect(style.backgroundColor).toBe('rgb(255, 255, 255)')
+    expect(style.borderTopWidth).toBe('1px')
+    expect(style.borderTopLeftRadius).toBe(getComputedStyle(document.documentElement).getPropertyValue('--radius-12').trim())
   })
 })
 
@@ -490,11 +518,15 @@ describe('页面预览页：套着新外壳', () => {
   // 设备框原来还有 1px 边框，与组件页共用同一个设备框（.docs-preview-device），设计负责人 2026-10-09 要求去掉描边，这里一并没有了。
   // 组件暗黑模式 D5 改：设备框的画布跟着主题（docs.color.preview-canvas，浅色白、深色 #0C0C0C），原来两个主题都断言白色；用例名原来是「……设备框是浅色画布……」
   // 设计负责人 2026-10-13 要求去掉深色画布的黑色底，取代 D5 评审的裁定：深色画布与舞台同色（#1A1A1A），两个主题下画布都等于舞台
+  // 设计负责人 2026-10-14「去掉『页面』的白色背景，因为已经有设备框了」：舞台（.docs-page-frame）不再有底色、边框与圆角，手机外壳直接放在页面底色上，
+  // 居中与窄屏时自己横向滚动照旧。原来断言舞台是预览舞台色（浅色白、深色 rgb(26, 26, 26)）、有 1px 边框、设备框的画布等于舞台，用例名原来是
+  // 「舞台是预览舞台色，设备框是与舞台同色的画布、没有描边、带圆角，iframe 保持设备整宽整高」；现在设备框的画布还是 docs.color.preview-canvas（浅色白、深色 #1A1A1A，
+  // 在外壳屏幕里、被页面盖住），不再与舞台比
   describe.each([
-    ['light', 'rgb(255, 255, 255)', 'rgb(255, 255, 255)'],
-    ['dark', 'rgb(26, 26, 26)', 'rgb(26, 26, 26)'],
-  ] as const)('%s 主题下的舞台与设备框', (theme, stageColor, canvasColor) => {
-    it('舞台是预览舞台色，设备框是与舞台同色的画布、没有描边、带圆角，iframe 保持设备整宽整高', async () => {
+    ['light', 'rgb(255, 255, 255)'],
+    ['dark', 'rgb(26, 26, 26)'],
+  ] as const)('%s 主题下的舞台与设备框', (theme, canvasColor) => {
+    it('舞台没有底色、边框与圆角；设备框是画布色、没有描边、带圆角，iframe 保持设备整宽整高', async () => {
       await page.viewport(DESKTOP.width, DESKTOP.height)
       const entry = allPageNav[0]!
       const screen = await renderAt(`/pages/${entry.id}`)
@@ -506,10 +538,11 @@ describe('页面预览页：套着新外壳', () => {
       const device = iframe.closest('.docs-preview-device') as HTMLElement
       const root = getComputedStyle(document.documentElement)
 
-      expect(getComputedStyle(stage).backgroundColor, '舞台').toBe(stageColor)
-      expect(getComputedStyle(stage).borderTopWidth, '舞台的边框').toBe('1px')
-      expect(getComputedStyle(device).backgroundColor, '设备框的画布（与舞台同色）').toBe(canvasColor)
-      expect(getComputedStyle(device).backgroundColor, '设备框的画布等于舞台（看不出设备框的边界）').toBe(getComputedStyle(stage).backgroundColor)
+      const stageStyle = getComputedStyle(stage)
+      expect(stageStyle.backgroundColor, '舞台没有底色（透明，露出页面底色）').toBe('rgba(0, 0, 0, 0)')
+      expect([stageStyle.borderTopWidth, stageStyle.borderRightWidth, stageStyle.borderBottomWidth, stageStyle.borderLeftWidth], '舞台没有边框').toEqual(['0px', '0px', '0px', '0px'])
+      expect(stageStyle.borderTopLeftRadius, '舞台没有圆角').toBe('0px')
+      expect(getComputedStyle(device).backgroundColor, '设备框的画布（docs.color.preview-canvas）').toBe(canvasColor)
       expect(getComputedStyle(device).borderTopWidth, '设备框没有描边（设计负责人 2026-10-09）').toBe('0px')
       expect(getComputedStyle(device).borderTopLeftRadius, '设备框的圆角是 --radius-12').toBe(root.getPropertyValue('--radius-12').trim())
       expect(getComputedStyle(iframe).borderTopWidth, 'iframe 自己没有边框').toBe('0px')
@@ -520,5 +553,110 @@ describe('页面预览页：套着新外壳', () => {
       const deviceBox = device.getBoundingClientRect()
       expect(deviceBox.left - stageBox.left, '设备框在舞台里居中').toBeCloseTo(stageBox.right - deviceBox.right, 0)
     })
+  })
+})
+
+// 设计负责人 2026-10-14 去掉舞台的底色、边框之后，窄屏时「这一层自己横向滚动、不撑宽整页」照旧（评审复查，裁决 P35）：
+// 视口取参考机型 layout.screen（390 × 844，D-7；不写死数字，tools/structure/test/device-viewport.test.ts 守着）：正文列只有 358 宽，
+// 外壳（屏幕 390 加两侧黑边、边缘与侧键，424）比它宽
+describe('页面预览页：窄视口（参考机型宽度 390）', () => {
+  it('整页没有横向滚动；外壳在舞台里横向滚动，滚到两头都能看全，宽度不被压窄；舞台没有底色与边框', async () => {
+    const phone = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
+    await page.viewport(phone.width, phone.height)
+    const screen = await renderAt('/pages/cart')
+    const frame = screen.getByTitle('页面预览')
+    await expect.element(frame).toBeInTheDocument()
+    await twoFrames()
+    expect({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }, '整页没有横向滚动').toEqual({ scrollWidth: phone.width, clientWidth: phone.width })
+
+    const iframe = frame.element() as HTMLIFrameElement
+    const stage = iframe.closest<HTMLElement>('.docs-page-frame')!
+    const shell = iframe.closest<HTMLElement>('[data-ddmc-device-shell]')!
+    const stageStyle = getComputedStyle(stage)
+    expect(stageStyle.backgroundColor, '舞台没有底色').toBe('rgba(0, 0, 0, 0)')
+    expect(stageStyle.borderLeftWidth, '舞台没有边框').toBe('0px')
+    expect(stageStyle.overflowX, '舞台自己横向滚动').toBe('auto')
+    expect(shell.offsetWidth, '前提：外壳比舞台宽').toBeGreaterThan(stage.clientWidth)
+    expect(stage.scrollWidth, '舞台能横向滚动').toBeGreaterThan(stage.clientWidth)
+    expect(iframe.getBoundingClientRect().width, '屏幕里的页面仍是 layout.screen.width').toBe(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--layout-screen-width')))
+
+    // 滚到最左：外壳左沿不被裁掉；滚到最右：外壳右沿也在舞台以内
+    const inside = () => {
+      const box = stage.getBoundingClientRect()
+      const target = shell.getBoundingClientRect()
+      return { left: target.left >= box.left - 0.5, right: target.right <= box.right + 0.5 }
+    }
+    stage.scrollLeft = 0
+    expect(inside().left, '滚到最左，外壳左沿在舞台以内').toBe(true)
+    stage.scrollLeft = stage.scrollWidth
+    expect(inside().right, '滚到最右，外壳右沿在舞台以内').toBe(true)
+  })
+
+  // 评审修复（2026-10-14）：舞台去掉底色以后，窄屏时外壳在正文列右沿（离屏幕右边还有 16 的页面底）被齐刷刷切掉，像渲染出错。
+  // 紧凑模式下放外壳的那一层左右各伸出正文的边距（--space-16），再用同样的内边距补回：切口落在屏幕边缘，外壳的起点仍与正文左沿对齐，整页不多出横向滚动
+  it('紧凑模式：放外壳的那一层与视口同宽（切口在屏幕边缘），滚到最左时外壳左沿与正文左沿对齐，滚到最右时外壳右边留出同样的边距', async () => {
+    const phone = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
+    await page.viewport(phone.width, phone.height)
+    const screen = await renderAt('/pages/cart')
+    const frame = screen.getByTitle('页面预览')
+    await expect.element(frame).toBeInTheDocument()
+    await twoFrames()
+    expect(document.querySelector('[data-compact]'), '前提：紧凑模式').not.toBeNull()
+    const iframe = frame.element() as HTMLIFrameElement
+    const stage = iframe.closest<HTMLElement>('.docs-page-frame')!
+    const shell = iframe.closest<HTMLElement>('[data-ddmc-device-shell]')!
+    const heading = document.querySelector<HTMLElement>('[data-docs-article] h1')!
+    const viewportWidth = document.documentElement.clientWidth
+    const box = stage.getBoundingClientRect()
+    expect([box.left, box.right, box.width], '放外壳的那一层宽等于视口宽，左右贴着屏幕边缘').toEqual([0, viewportWidth, viewportWidth])
+    expect(document.documentElement.scrollWidth, '整页不多出横向滚动').toBe(viewportWidth)
+    const margin = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--space-16'))
+    stage.scrollLeft = 0
+    expect(shell.getBoundingClientRect().left, '滚到最左：外壳左沿与正文左沿（标题左沿）对齐').toBeCloseTo(heading.getBoundingClientRect().left, 0)
+    expect(heading.getBoundingClientRect().left, '正文左沿离屏幕左边 --space-16').toBeCloseTo(margin, 0)
+    stage.scrollLeft = stage.scrollWidth
+    expect(stage.getBoundingClientRect().right - shell.getBoundingClientRect().right, '滚到最右：外壳右边留出 --space-16').toBeCloseTo(margin, 0)
+  })
+
+  it('桌面宽度不受影响：放外壳的那一层没有负外边距与左右内边距', async () => {
+    await page.viewport(DESKTOP.width, DESKTOP.height)
+    const screen = await renderAt('/pages/cart')
+    await expect.element(screen.getByTitle('页面预览')).toBeInTheDocument()
+    const style = getComputedStyle(document.querySelector('.docs-page-frame')!)
+    expect([style.marginLeft, style.marginRight, style.paddingLeft, style.paddingRight]).toEqual(['0px', '0px', '0px', '0px'])
+  })
+})
+
+// 评审修复（2026-10-14）：缩略区的框去掉以后，外壳左沿比下面的标题往里缩约 17（四周 --space-16 的留白加原来 1px 的边框）。页面总览的缩略区左右留白归零，
+// 外壳与标题左对齐，相邻卡片靠网格的列距隔开；上下留白也归零，外壳底到标题的距离就是卡片自己的间距（.docs-overview-card 的 --space-9）。组件总览不动
+describe('页面总览：外壳与标题左对齐', () => {
+  it('缩略区没有留白；外壳左沿与标题左沿对齐，外壳与缩略区同宽；外壳底到标题是卡片的间距 --space-9', async () => {
+    withoutPreviewFrames()
+    await page.viewport(DESKTOP.width, DESKTOP.height)
+    const screen = await renderAt('/pages')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
+    const root = getComputedStyle(document.documentElement)
+    for (const card of overviewCards()) {
+      const thumb = thumbOf(card)
+      const style = getComputedStyle(thumb)
+      expect([style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft], `${card.getAttribute('href')} 缩略区没有留白`).toEqual(['0px', '0px', '0px', '0px'])
+      const shell = thumb.querySelector<HTMLElement>('[data-ddmc-device-shell]')!.getBoundingClientRect()
+      const fit = thumb.querySelector<HTMLElement>('.docs-page-thumb-fit')!.getBoundingClientRect()
+      const title = card.querySelector<HTMLElement>('.docs-overview-card-title')!.getBoundingClientRect()
+      const thumbBox = thumb.getBoundingClientRect()
+      expect(shell.left, '外壳左沿与标题左沿对齐').toBeCloseTo(title.left, 0)
+      expect(shell.width, '外壳与缩略区同宽（不比缩略区宽，不裁切）').toBeLessThanOrEqual(thumbBox.width + 0.01)
+      expect(shell.width, '外壳与缩略区同宽').toBeCloseTo(thumbBox.width, 0)
+      expect(title.top - fit.bottom, '外壳底到标题是卡片的间距').toBeCloseTo(parseFloat(root.getPropertyValue('--space-9')), 0)
+    }
+  })
+
+  it('对照：组件总览的缩略框不变（--docs-overview-thumbnail-height 高、1px 边框）', async () => {
+    await page.viewport(DESKTOP.width, DESKTOP.height)
+    const screen = await renderAt('/components')
+    await expect.element(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
+    const box = document.querySelector<HTMLElement>('[data-docs-article] .docs-overview-thumb')!
+    expect(box.getBoundingClientRect().height).toBe(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--docs-overview-thumbnail-height')))
+    expect(getComputedStyle(box).borderTopWidth).toBe('1px')
   })
 })

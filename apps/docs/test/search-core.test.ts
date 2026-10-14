@@ -1,6 +1,6 @@
 // 搜索匹配与排序（方案 §6）：完全匹配 > 前缀匹配 > 单字/双字切分命中；多个词之间是「并且」。
 import { describe, expect, it } from 'vitest'
-import { groupHits, highlightParts, search, scoreDoc, SCORE_EXACT, SCORE_PREFIX, tokenize } from '../src/search/search-core.js'
+import { groupHits, highlightParts, search, scoreDoc, SCORE_EXACT, SCORE_MATCH, SCORE_PREFIX, tokenize, valueHits } from '../src/search/search-core.js'
 import type { SearchDoc } from '../src/search/search-core.js'
 
 const DOCS: SearchDoc[] = [
@@ -79,5 +79,72 @@ describe('highlightParts', () => {
       { text: '主', hit: true },
       { text: '要', hit: false },
     ])
+  })
+})
+
+// 评审修复（主会话裁定，2026-10-14）：设计变量页的页内搜索去掉以后，原来靠「包含就算命中」找得到的两类写法全站搜索也要认——
+// 不带 # 的十六进制（515151）、路径中间带点的一段（border.divider）。做法是在切分命中这一档给每个词补写法（带点的词补各级后缀、#xxxxxx 补去掉 # 的写法），
+// 不把这些写法当关键词加进索引：加进去会落到完全匹配、前缀匹配那两档，分组排序可能与「组件」组对调。
+describe('切分命中补的写法：带点的路径后缀、不带 # 的十六进制', () => {
+  const divider: SearchDoc = {
+    group: 'token',
+    title: '描边·分割线',
+    subtitle: 'color.border.divider',
+    href: '/tokens/color#token-color.border.divider',
+    keywords: ['color.border.divider'],
+    values: ['#E6E6E6', '#515151'],
+  }
+
+  it('不带 # 的十六进制能找到（不分大小写），落在切分命中一档；带 # 的照旧是完全匹配', () => {
+    expect(scoreDoc(divider, '515151')).toBe(SCORE_MATCH)
+    expect(scoreDoc(divider, 'e6e6e6')).toBe(SCORE_MATCH)
+    expect(scoreDoc(divider, '#515151')).toBe(SCORE_EXACT)
+  })
+
+  it('路径中间带点的一段能找到，落在切分命中一档；不是哪一段开头的不算', () => {
+    expect(scoreDoc(divider, 'border.divider')).toBe(SCORE_MATCH)
+    expect(scoreDoc(divider, 'border.div')).toBe(SCORE_MATCH)
+    expect(scoreDoc(divider, 'order.divider')).toBe(0)
+    expect(scoreDoc(divider, 'color.border')).toBe(SCORE_PREFIX)
+  })
+
+  it('补的写法不进完全匹配、前缀匹配两档：组件组的完全匹配照样排在前面', () => {
+    const docs: SearchDoc[] = [divider, { group: 'component', title: '分割线', subtitle: 'Divider', href: '/components/Divider', keywords: ['Divider'] }]
+    expect(search(docs, 'divider').map((hit) => [hit.doc.href, hit.score])).toEqual([
+      ['/components/Divider', SCORE_EXACT],
+      ['/tokens/color#token-color.border.divider', SCORE_MATCH],
+    ])
+    expect(groupHits(search(docs, 'divider')).map((g) => g.group)).toEqual(['component', 'token'])
+  })
+})
+
+// 评审修复：设计变量按取值命中时，搜索弹窗在副标题后写出命中的是哪个取值（浅色还是夜间）。只在取值确实让这条结果命中、或者让它排得更前时才算——
+// 路径、中文名已经说明了为什么命中的，不另外写取值
+describe('valueHits：按取值命中时命中的是哪个取值', () => {
+  const divider: SearchDoc = { group: 'token', title: '描边·分割线', subtitle: 'color.border.divider', href: '#', keywords: ['color.border.divider'], values: ['#E6E6E6', '#515151'] }
+  const neutral: SearchDoc = { group: 'token', title: '中性色·675', subtitle: 'color.neutral.675', href: '#', keywords: ['color.neutral.675'], values: ['#515151'] }
+  const dimension: SearchDoc = { group: 'token', title: '像素·16', subtitle: 'dimension.16', href: '#', keywords: ['dimension.16'], values: ['16px'] }
+
+  it('命中夜间取值、浅色取值，带不带 # 都行；取值数组第一个是浅色、第二个是夜间', () => {
+    expect(valueHits(divider, '#515151')).toEqual([{ text: '#515151', theme: 'dark' }])
+    expect(valueHits(divider, '515151')).toEqual([{ text: '#515151', theme: 'dark' }])
+    expect(valueHits(divider, '#e6e6e6')).toEqual([{ text: '#E6E6E6', theme: 'light' }])
+    expect(valueHits(neutral, '#515151')).toEqual([{ text: '#515151', theme: 'light' }])
+  })
+
+  it('路径或中文名已经说明了为什么命中的，不写取值；取值让它排得更前的照样写', () => {
+    expect(valueHits(divider, 'divider')).toEqual([])
+    expect(valueHits(divider, '分割线')).toEqual([])
+    expect(valueHits(dimension, '16'), '路径「16」只是切分命中，取值 16px 是前缀匹配').toEqual([{ text: '16px', theme: 'light' }])
+  })
+
+  it('中文名与取值一起才命中的，也写出取值', () => {
+    expect(valueHits(divider, '分割线 #515151')).toEqual([{ text: '#515151', theme: 'dark' }])
+  })
+
+  it('没有取值的条目、没命中的、空查询都是空', () => {
+    expect(valueHits(DOCS[0]!, '按钮')).toEqual([])
+    expect(valueHits(divider, '#123456')).toEqual([])
+    expect(valueHits(divider, '  ')).toEqual([])
   })
 })
