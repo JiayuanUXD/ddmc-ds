@@ -5,7 +5,7 @@
 ## 组件状态：draft
 
 当前状态说明与转正缺口（依 P3-R25）：
-- 细线颜色 typo 校正：已校正对照表细线颜色为 #E6E6E6（对齐 `vars.color.border.default`）；
+- 细线颜色 typo 校正：已校正对照表细线颜色为 #E6E6E6（对齐 `vars.color.border.divider`，原来是浅色同值的 `color.border.default`；分割线夜间 #515151，设计负责人 2026-10-14）；
 - 转为 stable 的条件：归档阶段性任务测试证据，并通过全量视觉回归审查。
 
 ## 用这个组件的条件
@@ -38,7 +38,7 @@
 | 右侧文字至菱形间距 | `vars.dividerTitle.diamondTextGapRight` | 6.83px |
 | 右侧菱形至线间距 | `vars.dividerTitle.lineDiamondGapRight` | 10.17px |
 | 细线厚度与上偏移 | `vars.dividerTitle.lineThickness` / `vars.dividerTitle.lineTop` | 0.5px / 18.5px |
-| 细线颜色 | `vars.color.border.default` | #E6E6E6 |
+| 细线颜色 | `vars.color.border.divider` | #E6E6E6 |
 
 ## 示例
 

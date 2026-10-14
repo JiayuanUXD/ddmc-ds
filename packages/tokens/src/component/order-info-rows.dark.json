@@ -2,15 +2,14 @@
   "order-info-rows": {
     "divider": {
       "$type": "color",
-      "$value": "{color.border.default}",
+      "$value": "{color.border.divider}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "rule",
-          "darkDesignOverride": "6009:20832 #515151"
+          "darkBasis": "rule"
         }
       },
-      "$description": "按规则推出：对照表的规则「所有分割线在暗黑模式下都替换为6号色」，取 #2D2D2D（语义颜色 描边·默认 的夜间值）；白天 #EEEEEE 与对照表「分割线」#EDEDED 色差 0.21，那一行也是 #2D2D2D。反向证据：订单详情夜间稿（Figma J8ggVhfJYKHceGctw21hOo 6009:20832「单元格」，订单页夜间屏里同款单元格都是）这条线是 #515151，与规则不一致；按裁定 2 先取规则，交设计负责人定「分割线夜间是 #2D2D2D 还是 #515151」"
+      "$description": "按规则推出：设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151，依据业务页走查标注「分割线统一改为5号色（即515151）」（Figma J8ggVhfJYKHceGctw21hOo 5834:21145）、「这5个弹窗分割线统一改为5号色（即515151）」（5834:23918），取代对照表的规则「所有分割线在暗黑模式下都替换为6号色」（#2D2D2D）；引用语义颜色 描边·分割线（color.border.divider）的夜间值；订单详情夜间稿（Figma J8ggVhfJYKHceGctw21hOo 6009:20832「单元格」，订单页夜间屏里同款单元格都是）这条线也是 #515151"
     },
     "value-text": {
       "$type": "color",

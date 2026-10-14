@@ -1,0 +1,46 @@
+tag-custom-gradient-dark：390×26，变了 144 个像素；最多的：#735520 → #7B5A1F（116）；#62491C → #684D1B（8）；#53472A → #54482A（8）；#382B14 → #3B2D13（4）
+dialog-feedback-dark：390×844，变了 320 个像素；最多的：#2D2D2D → #515151（320）
+dialog-confirm-dark：390×844，变了 376 个像素；最多的：#2D2D2D → #515151（376）
+dialog-input-dark：390×844，变了 376 个像素；最多的：#2D2D2D → #515151（376）
+dialog-stacked-dark：390×844，变了 640 个像素；最多的：#2D2D2D → #515151（640）
+dialog-multi-actions-dark：390×844，变了 960 个像素；最多的：#2D2D2D → #515151（960）
+dialog-scrollable-dark：390×844，变了 320 个像素；最多的：#2D2D2D → #515151（320）
+menu-default-dark：390×844，变了 260 个像素；最多的：#2D2D2D → #515151（260）
+coupon-card-regular-use-dark：390×111，变了 1222 个像素；最多的：#2D2D2D → #515151（988）；#232323 → #3D3D3D（9）；#292929 → #4A4A4A（8）；#1D1D1D → #303030（6）
+coupon-card-regular-claim-dark：390×101，变了 1056 个像素；最多的：#2D2D2D → #515151（892）；#232323 → #3D3D3D（9）；#292929 → #4A4A4A（8）；#1D1D1D → #303030（6）
+coupon-card-member-use-dark：390×102，变了 216 个像素；最多的：#2D2D2D → #515151（114）；#252525 → #373737（3）；#2B2B2B → #4E4E4E（2）；#1F1F1F → #202020（2）
+coupon-card-member-expanded-dark：390×101，变了 78 个像素；最多的：#2D2D2D → #515151（42）；#2B2B2B → #4E4E4E（1）；#231E15 → #241F16（1）；#2B2B29 → #4C4C4A（1）
+add-to-cart-bar-default-dark：390×55，变了 390 个像素；最多的：#2D2D2D → #515151（390）
+add-to-cart-bar-empty-cart-dark：390×55，变了 390 个像素；最多的：#2D2D2D → #515151（390）
+add-to-cart-bar-out-of-stock-dark：390×55，变了 390 个像素；最多的：#2D2D2D → #515151（390）
+add-to-cart-bar-favorited-dark：390×55，变了 390 个像素；最多的：#2D2D2D → #515151（390）
+search-bar-default-dark：390×48，变了 18 个像素；最多的：#2D2D2D → #515151（18）
+search-bar-without-ai-dark：390×48，变了 18 个像素；最多的：#2D2D2D → #515151（18）
+promo-bar-default-dark：390×126，变了 380 个像素；最多的：#735520 → #7B5A1F（324）；#53472A → #54482A（16）；#654C1F → #6B501E（6）；#43361F → #46381E（4）
+bottom-action-bar-default-dark：390×55，变了 390 个像素；最多的：#2D2D2D → #515151（390）
+bottom-action-bar-out-of-stock-dark：390×55，变了 390 个像素；最多的：#2D2D2D → #515151（390）
+coupon-list-member-dark：390×133，变了 216 个像素；最多的：#2D2D2D → #515151（114）；#252525 → #373737（3）；#2B2B2B → #4E4E4E（2）；#1F1F1F → #202020（2）
+coupon-list-available-dark：390×142，变了 1222 个像素；最多的：#2D2D2D → #515151（988）；#232323 → #3D3D3D（9）；#1D1D1D → #303030（8）；#292929 → #4A4A4A（6）
+ingredient-nutrition-default-dark：390×322，变了 96 个像素；最多的：#2D2D2D → #515151（96）
+home-header-default-dark：390×133，变了 18 个像素；最多的：#2D2D2D → #515151（18）
+category-view-default-dark：390×322，变了 879 个像素；最多的：#2D2D2D → #515151（574）；#252525 → #373737（305）
+cart-item-group-default-dark：390×233，变了 354 个像素；最多的：#2D2D2D → #515151（354）
+cart-settle-bar-default-dark：390×63，变了 390 个像素；最多的：#2D2D2D → #515151（390）
+cart-settle-bar-empty-dark：390×55，变了 390 个像素；最多的：#2D2D2D → #515151（390）
+cart-settle-bar-computed-dark：390×63，变了 390 个像素；最多的：#2D2D2D → #515151（390）
+profile-header-default-dark：390×316，变了 841 个像素；最多的：#218F47 → #5EBC79（183）；#208B45 → #5CB776（17）；#208C45 → #5CB977（17）；#208844 → #59B273（10）
+checkout-address-delivery-default-dark：390×182，变了 354 个像素；最多的：#252525 → #373737（354）
+checkout-price-detail-default-dark：390×307，变了 354 个像素；最多的：#252525 → #373737（325）；#242424 → #363636（29）
+order-info-rows-default-dark：390×108，变了 372 个像素；最多的：#252525 → #373737（372）
+template-secondary-default-dark：390×844，变了 390 个像素；最多的：#262626 → #444444（390）
+template-secondary-immersive-dark：390×844，变了 390 个像素；最多的：#262626 → #444444（390）
+template-secondary-standard-dark：390×844，变了 390 个像素；最多的：#262626 → #444444（390）
+template-secondary-none-dark：390×844，变了 390 个像素；最多的：#262626 → #444444（390）
+template-secondary-immersive-backdrop-dark：390×844，变了 354 个像素；最多的：#1F1F1F → #2E2E2E（354）
+page-cart-dark：390×844，变了 744 个像素；最多的：#252525 → #444444（744）
+page-category-dark：390×844，变了 1453 个像素；最多的：#262626 → #444444（1148）；#1F1F1F → #2E2E2E（305）
+page-checkout-dark：390×844，变了 354 个像素；最多的：#1F1F1F → #2E2E2E（354）
+page-home-dark：390×844，变了 18 个像素；最多的：#262626 → #444444（18）
+page-order-detail-dark：390×844，变了 372 个像素；最多的：#1F1F1F → #2E2E2E（372）
+page-product-detail-dark：390×844，变了 390 个像素；最多的：#262626 → #444444（390）
+page-profile-dark：390×844，变了 841 个像素；最多的：#1C783C → #4F9E66（183）；#1B753A → #4D9A63（17）；#1B753A → #4D9B64（17）；#1A3222 → #273C2D（10）

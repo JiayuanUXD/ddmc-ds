@@ -1,0 +1,16 @@
+$ pnpm tokens:coverage
+$ pnpm --filter @ddmc-ds/figma-tools exec tsx src/cli.ts coverage
+覆盖率报告已写入：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-decisions/governance/census/2026-09-26-proxy-5/coverage.json、/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-decisions/governance/census/2026-09-26-proxy-5/coverage.md
+
+覆盖率计算完成：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-decisions/governance/census/2026-09-26-proxy-5
+  总体覆盖率 99.5%（1810/1819 次）
+  color：100.0%（277/277 次）
+  gradient：85.4%（35/41 次）
+  typography：99.0%（310/313 次）
+  spacing：100.0%（950/950 次）
+  radius：100.0%（179/179 次）
+  stroke：100.0%（50/50 次）
+  shadow：100.0%（5/5 次）
+  opacity：100.0%（4/4 次）
+  blur：100.0%（0/0 次）
+exit=0

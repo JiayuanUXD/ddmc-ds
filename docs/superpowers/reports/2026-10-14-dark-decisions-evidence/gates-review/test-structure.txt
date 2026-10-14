@@ -1,0 +1,12 @@
+$ pnpm --filter @ddmc-ds/structure run test
+$ vitest run
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-decisions/tools/structure
+
+
+ Test Files  9 passed (9)
+      Tests  1385 passed (1385)
+   Start at  11:48:17
+   Duration  1.01s (transform 1.03s, setup 0ms, import 1.83s, tests 1.70s, environment 0ms)
+
+exit=0

@@ -38,7 +38,7 @@ export function DividerTitle({
           style={{
             marginTop: vars.dividerTitle.lineTop,
             height: vars.dividerTitle.lineThickness,
-            backgroundColor: vars.color.border.default,
+            backgroundColor: vars.color.border.divider,
           }}
         />
         {/* 左侧菱形 */}
@@ -90,7 +90,7 @@ export function DividerTitle({
             marginTop: vars.dividerTitle.lineTop,
             marginLeft: vars.dividerTitle.lineDiamondGapRight,
             height: vars.dividerTitle.lineThickness,
-            backgroundColor: vars.color.border.default,
+            backgroundColor: vars.color.border.divider,
           }}
         />
       </OptionalPressable>

@@ -1,0 +1,12 @@
+$ (tools/figma) pnpm run test（重新生成 coverage.json 之后）
+$ vitest run
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-decisions/tools/figma
+
+
+ Test Files  24 passed (24)
+      Tests  346 passed (346)
+   Start at  11:31:20
+   Duration  624ms (transform 2.50s, setup 0ms, import 3.96s, tests 753ms, environment 1ms)
+
+exit=0

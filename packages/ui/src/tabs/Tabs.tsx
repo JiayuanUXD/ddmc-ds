@@ -138,7 +138,7 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
       style={{
         borderBottomWidth: vars.size['0-5'],
         borderBottomStyle: 'solid',
-        borderBottomColor: vars.color.border.default,
+        borderBottomColor: vars.color.border.divider,
         // 二列布局左右各留白 60px（组件值 tabs.padding-x-two-col）；
         // 三/四列不设内边距——与 items.length 一一对应，不额外发明 columns prop（见 rules.md）。
         ...(items.length === 2 ? { paddingLeft: vars.tabs.paddingXTwoCol, paddingRight: vars.tabs.paddingXTwoCol } : {}),

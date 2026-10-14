@@ -103,6 +103,9 @@
 @utility border-default {
   border-color: var(--color-border-default);
 }
+@utility border-divider {
+  border-color: var(--color-border-divider);
+}
 @utility border-subtle {
   border-color: var(--color-border-subtle);
 }

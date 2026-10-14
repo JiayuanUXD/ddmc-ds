@@ -1,0 +1,34 @@
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-decisions/packages/biz
+
+ ❯ |browser (chromium)| test/browser/dark-review.test.tsx (13 tests | 1 failed) 162ms
+     × 商品信息列表的虚线（标题下、行与行之间）、分割标题两侧的细线夜间 #515151，浅色仍是 #E6E6E6 98ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/dark-review.test.tsx > 分割线（设计负责人 2026-10-14 决定取 #515151；原来用描边·默认画的线改用 描边·分割线） > 商品信息列表的虚线（标题下、行与行之间）、分割标题两侧的细线夜间 #515151，浅色仍是 #E6E6E6
+AssertionError: ProductInfoList dark: expected 'rgb(45, 45, 45)' to be 'rgb(81, 81, 81)' // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/dark-review.test.tsx/----------2026-10-14------515151---------------------------------------------------------515151-------E6E6E6-1.png
+
+Expected: "rgb(81, 81, 81)"
+Received: "rgb(45, 45, 45)"
+
+ ❯ test/browser/dark-review.test.tsx:126:104
+    124|       const dashed = [...list.container.querySelectorAll<HTMLElement>(…
+    125|       expect(dashed.length, theme).toBeGreaterThan(1)
+    126|       for (const d of dashed) expect(getComputedStyle(d).borderBottomC…
+       |                                                                                                        ^
+    127|       await list.unmount()
+    128|       const title = await renderIn(theme, 'DividerTitle', 'default')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  11:17:02
+   Duration  1.48s (transform 0ms, setup 117ms, import 740ms, tests 162ms, environment 0ms)
+
+exit=1

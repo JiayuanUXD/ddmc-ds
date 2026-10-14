@@ -1,0 +1,17 @@
+### packages/ui（vitest run --project browser -u test/browser/components.test.tsx test/browser/overlays.test.tsx）
+ Test Files  1 passed (1)
+      Tests  79 passed (79)
+### packages/biz（vitest run --project browser -u test/browser/components.test.tsx）
+ Test Files  11 passed (11)
+      Tests  189 passed (189)
+### packages/blocks（vitest run --project browser -u test/browser/blocks.test.tsx）
+ Test Files  16 passed (16)
+      Tests  753 passed (753)
+### packages/page（vitest run --project browser -u test/browser/page-dark.test.tsx）
+ Test Files  11 passed (11)
+      Tests  100 passed (100)
+
+注：上面四次把 -u 写在文件名前面，vitest 把紧跟的第一个参数当成了 -u 的取值：ui 只跑了 overlays.test.tsx（79 条），biz、blocks、page 跑了各自全部浏览器测试文件（缺的基准照样写出）。ui 的 components.test.tsx 补跑一次（-u 写在最后）：
+### packages/ui（vitest run --project browser test/browser/components.test.tsx -u）
+ Test Files  1 passed (1)
+      Tests  474 passed (474)

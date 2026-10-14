@@ -1,0 +1,1 @@
+$ 失败截图与 .vitest-attachments

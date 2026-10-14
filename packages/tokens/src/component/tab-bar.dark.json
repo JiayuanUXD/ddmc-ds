@@ -10,7 +10,20 @@
           "darkSpecOverride": "#F5F5F5 → #0C0C0C"
         }
       },
-      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2102:33437「bg」，分类页夜间帧底部导航的底板）是 #1F1F1F、上边线 #2D2D2D（522:39268 同款），取语义颜色 背景·卡片 的夜间值；没照对照表「页面背景」#F5F5F5 → #0C0C0C 取（白天这里用的是页面底，夜间稿给的是卡片底）。上边线仍是 描边·默认（夜间 #2D2D2D）"
+      "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 2102:33437「bg」，分类页夜间帧底部导航的底板）是 #1F1F1F、上边线 #2D2D2D（522:39268 同款），取语义颜色 背景·卡片 的夜间值；没照对照表「页面背景」#F5F5F5 → #0C0C0C 取（白天这里用的是页面底，夜间稿给的是卡片底）。上边线见 tab-bar.top-border"
+    },
+    "top-border": {
+      "$type": "color",
+      "$value": "{color.border.divider}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule",
+          "darkSpecOverride": "#E6E6E6 → #2D2D2D",
+          "darkDesignOverride": "2102:33437 #2D2D2D"
+        }
+      },
+      "$description": "按规则推出：设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151，依据业务页走查标注「分割线统一改为5号色（即515151）」（Figma J8ggVhfJYKHceGctw21hOo 5834:21145）、「这5个弹窗分割线统一改为5号色（即515151）」（5834:23918），取代对照表的规则「所有分割线在暗黑模式下都替换为6号色」（#2D2D2D）；主会话裁定这是全部分割线，引用语义颜色 描边·分割线（color.border.divider）的夜间值。白天 #E6E6E6 在对照表里是 #E6E6E6 → #2D2D2D，按决定没照它取。反向证据：分类页夜间帧的底部导航（Figma J8ggVhfJYKHceGctw21hOo 2102:33437「bg」，522:39268 同款）上边线画的是 #2D2D2D（走查标注之前的稿），按设计负责人的决定不照它取"
     }
   }
 }

@@ -9,7 +9,7 @@ import { orderItemDef } from './order-item.contract.js'
 // 接手 T11：按 Figma AJikPirZmrpaP59L6Gqhnn「商品信息」25708:176021 与「商品卡片」10204:25180（帧实例 25708:176022…176027）重做。
 // 外框：白底 r=12（radius.card）裁切，下内边距 7.5（order-item.fee-row-padding-y）；页面边距在外包 div 上（P3-R15，两帧内容容器 pad 9 / gap 9），
 // 宽度随容器，不写死 372。
-// 商品卡片（10204:25180）：pad 12/15、gap 9、子项右对齐；下边线 0.5 #E6E6E6（color.border.default）。
+// 商品卡片（10204:25180）：pad 12/15、gap 9、子项右对齐；下边线 0.5 #E6E6E6（color.border.divider，分割线；浅色与描边·默认同值）。
 //   主行 10204:24215 gap 9：商品图 75×75 r=9（25929:18724 框 + 叠加 #000000@0.03 25929:18726）｜信息 gap 12：
 //   左列 gap 6——标题 14/16/400 #1A1A1A 最多 2 行（10204:24219）、规格与单价 11/14/400 #808080（10204:24221、10204:25983）、标签行 gap 3（10204:24249）；
 //   右列右对齐 gap 6——实付 14/16/400 #1A1A1A（10204:24259）、数量 11/14/400 #808080（10204:24260）。帧里没有划线价。
@@ -26,7 +26,7 @@ const TAG_TONES = {
   neutral: { bg: 'tag.bg-neutral-subtle', border: 'color.border.default', text: 'color.text.tertiary' },
 } as const
 
-const hairlineBottom = `${vars.size['0-5']} solid ${vars.color.border.default}`
+const hairlineBottom = `${vars.size['0-5']} solid ${vars.color.border.divider}`
 
 export const orderItemBlock = defineBlock({
   ...orderItemDef,

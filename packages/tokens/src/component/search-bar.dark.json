@@ -13,15 +13,14 @@
     },
     "divider-bg": {
       "$type": "color",
-      "$value": "{color.border.default}",
+      "$value": "{color.border.divider}",
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "rule",
-          "darkSpecOverride": "#CCCCCC → #515151"
+          "darkBasis": "rule"
         }
       },
-      "$description": "按规则推出：扫码与输入区之间的分隔线，对照表的规则「所有分割线在暗黑模式下都替换为6号色」，取 #2D2D2D（与描边·默认的夜间值相同）。首页夜间稿（Figma J8ggVhfJYKHceGctw21hOo 1119:29967「Vector」）里这条线仍是 #CCCCCC 80%，与白天相同，像是没有改"
+      "$description": "按规则推出：设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151，依据业务页走查标注「分割线统一改为5号色（即515151）」（Figma J8ggVhfJYKHceGctw21hOo 5834:21145）、「这5个弹窗分割线统一改为5号色（即515151）」（5834:23918），取代对照表的规则「所有分割线在暗黑模式下都替换为6号色」（#2D2D2D）；引用语义颜色 描边·分割线（color.border.divider）的夜间值（扫码与输入区之间的分隔线）。白天 #CCCCCC 正好是对照表 #CCCCCC → #515151 那一行；首页夜间稿（Figma J8ggVhfJYKHceGctw21hOo 1119:29967「Vector」）里这条线仍是 #CCCCCC 80%，与白天相同，像是没有改"
     }
   }
 }

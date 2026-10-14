@@ -113,7 +113,7 @@ export function SegmentedFilter({ items, value, defaultValue, onChange, classNam
     <div
       {...markers}
       className={['flex w-full items-stretch bg-card', className].filter(Boolean).join(' ')}
-      style={{ borderBottomWidth: vars.size['0-5'], borderBottomStyle: 'solid', borderBottomColor: vars.color.border.default }}
+      style={{ borderBottomWidth: vars.size['0-5'], borderBottomStyle: 'solid', borderBottomColor: vars.color.border.divider }}
     >
       {items.map((item) => {
         const selected = item.key === current?.key

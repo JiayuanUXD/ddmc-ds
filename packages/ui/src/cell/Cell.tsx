@@ -88,7 +88,7 @@ export function Cell({
   className,
 }: CellProps) {
   const hasTrailingInfo = trailingText != null || trailingTitle != null || trailingDescription != null
-  const rowClassName = ['flex items-center justify-between gap-6 border-b border-default bg-card px-9 py-12', className].filter(Boolean).join(' ')
+  const rowClassName = ['flex items-center justify-between gap-6 border-b border-divider bg-card px-9 py-12', className].filter(Boolean).join(' ')
 
   function renderTrailing(): ReactNode {
     if (trailing === 'button') {
