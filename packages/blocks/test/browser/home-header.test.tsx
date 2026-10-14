@@ -1,6 +1,6 @@
 // 接手 T8（复验收重要-8：首页没有状态栏；§3 C2：首页渐变 #00B740→#00924C 是编造的，home-header/rules.md 标「一致」）：
 // 首页头部（设计参考 Figma AJikPirZmrpaP59L6Gqhnn 19356:26329）——
-//   hero-bg.png 头图（absolute、宽 100%、高 290、object-fit: cover、object-position: center top、在内容之下、随内容滚动）
+//   hero-bg.jpg 头图（absolute、宽 100%、高 290、object-fit: cover、object-position: center top、在内容之下、随内容滚动）
 //   黑色渐变遮罩 linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)，同样高 290
 //   白色图标的状态栏，随内容滚动
 // 头图与遮罩由 PrimaryTemplate 的 heroImage 承接（可滚动内容区最上层之下），状态栏由 HomeHeader 自己渲染（StatusBar theme="light"），
@@ -14,7 +14,7 @@ import { blocks, demoBlockContext, templates } from '../../src/index.js'
 // 参考机型（layout.screen；设计负责人 2026-09-30 决定 D-7 起为 390×844）：视口一律从设计变量取，不写死数字（守卫：tools/structure/test/device-viewport.test.ts）
 const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
 
-// 1×1 的 PNG：只用来让 <img> 有一个能加载的地址（真实页面里是 content/assets/home/hero-bg.png，见 packages/page 的真实页面测试）
+// 1×1 的 PNG：只用来让 <img> 有一个能加载的地址（真实页面里是 content/assets/home/hero-bg.jpg，见 packages/page 的真实页面测试）
 const HERO_SRC =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
 

@@ -38,7 +38,7 @@ export const primaryProps = z.object({
   heroImage: z.string().optional().meta({
     label: '首页头图',
     description:
-      '图片地址（页面里写 { "$asset": "home/hero-bg.png" }）。设置后在可滚动内容区最上层之下渲染头图：宽铺满、'
+      '图片地址（页面里写 { "$asset": "home/hero-bg.jpg" }）。设置后在可滚动内容区最上层之下渲染头图：宽铺满、'
       + '高 primary-template.hero-height、object-fit: cover、object-position: center top，叠加 primary-template.hero-mask 黑色渐变遮罩，'
       + '随内容滚动、位于所有楼层之下。不传不渲染。接手 T8 新增',
   }),

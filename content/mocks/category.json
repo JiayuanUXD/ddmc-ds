@@ -216,7 +216,7 @@
         "price": "8.80",
         "unit": "/袋",
         "image": {
-          "$asset": "goods/自有品牌/良芯匠人/01.png"
+          "$asset": "goods/自有品牌/良芯匠人/01.jpg"
         },
         "benefitPoint": "无添加｜松软可口｜现做现发",
         "star": true,
@@ -232,7 +232,7 @@
         "originPrice": "14.00",
         "unit": "/袋",
         "image": {
-          "$asset": "goods/自有品牌/良芯匠人/02.png"
+          "$asset": "goods/自有品牌/良芯匠人/02.jpg"
         },
         "benefitPoint": "天然菠菜汁｜无添加色素",
         "subCategoryIds": [
@@ -246,7 +246,7 @@
         "price": "19.90",
         "unit": "/份",
         "image": {
-          "$asset": "goods/自有品牌/叮咚好食光/01.png"
+          "$asset": "goods/自有品牌/叮咚好食光/01.jpg"
         },
         "benefitPoint": "低卡健康｜营养均衡｜即食方便",
         "orderCount": "5600人已下单",
@@ -262,7 +262,7 @@
         "price": "14.90",
         "unit": "/份",
         "image": {
-          "$asset": "goods/自有品牌/叮咚好食光/02.png"
+          "$asset": "goods/自有品牌/叮咚好食光/02.jpg"
         },
         "benefitPoint": "手工制作｜酱香浓郁｜开袋即食",
         "subCategoryIds": [
@@ -276,7 +276,7 @@
         "price": "38.80",
         "unit": "/袋",
         "image": {
-          "$asset": "goods/自有品牌/蔡长青/01.png"
+          "$asset": "goods/自有品牌/蔡长青/01.jpg"
         },
         "benefitPoint": "现包现发｜猪肉馅心｜弹嫩蛋皮",
         "orderCount": "8900人已下单",

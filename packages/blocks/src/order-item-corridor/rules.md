@@ -67,7 +67,7 @@
   "totalText": "共10件",
   "items": [
     { "id": "ck1", "title": "元气森林气泡水乳酸菌味 1瓶", "image": { "$asset": "cart/product-yuanqi.png" } },
-    { "id": "ck2", "title": "海鲜捞汁（升级版本）500ml", "image": { "$asset": "cart/product-haoxian.png" }, "temperatureTag": "冰鲜" }
+    { "id": "ck2", "title": "海鲜捞汁（升级版本）500ml", "image": { "$asset": "cart/product-haoxian.jpg" }, "temperatureTag": "冰鲜" }
   ]
 }
 ```

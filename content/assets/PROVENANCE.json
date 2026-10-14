@@ -4,12 +4,12 @@
     "renderedAt": null,
     "subject": "洋葱"
   },
-  "cart/product-haoxian.png": {
+  "cart/product-haoxian.jpg": {
     "source": "Figma AJikPirZmrpaP59L6Gqhnn 21895:86322",
     "renderedAt": null,
     "subject": "海鲜捞汁"
   },
-  "cart/product-xiaocong.png": {
+  "cart/product-xiaocong.webp": {
     "source": "Figma AJikPirZmrpaP59L6Gqhnn 21895:86322",
     "renderedAt": null,
     "subject": "小葱"
@@ -164,42 +164,42 @@
     "renderedAt": null,
     "subject": "玉兔抱月"
   },
-  "goods/紫/车厘子01.png": {
+  "goods/紫/车厘子01.jpg": {
     "source": null,
     "renderedAt": null,
     "subject": "车厘子"
   },
-  "goods/自有品牌/叮咚好食光/01.png": {
+  "goods/自有品牌/叮咚好食光/01.jpg": {
     "source": null,
     "renderedAt": null,
     "subject": "沙拉"
   },
-  "goods/自有品牌/叮咚好食光/02.png": {
+  "goods/自有品牌/叮咚好食光/02.jpg": {
     "source": null,
     "renderedAt": null,
     "subject": "麻酱凉皮"
   },
-  "goods/自有品牌/叮咚好食光/03.png": {
+  "goods/自有品牌/叮咚好食光/03.jpg": {
     "source": null,
     "renderedAt": null,
     "subject": "三明治"
   },
-  "goods/自有品牌/良芯匠人/01.png": {
+  "goods/自有品牌/良芯匠人/01.jpg": {
     "source": null,
     "renderedAt": null,
     "subject": "白馒头"
   },
-  "goods/自有品牌/良芯匠人/02.png": {
+  "goods/自有品牌/良芯匠人/02.jpg": {
     "source": null,
     "renderedAt": null,
     "subject": "花卷"
   },
-  "goods/自有品牌/蔡长青/01.png": {
+  "goods/自有品牌/蔡长青/01.jpg": {
     "source": null,
     "renderedAt": null,
     "subject": "蛋饺"
   },
-  "home/hero-bg.png": {
+  "home/hero-bg.jpg": {
     "source": "Figma AJikPirZmrpaP59L6Gqhnn 19356:26329",
     "renderedAt": null,
     "subject": null
@@ -209,27 +209,27 @@
     "renderedAt": null,
     "subject": null
   },
-  "home/tab-img-1.png": {
+  "home/tab-img-1.jpg": {
     "source": "Figma AJikPirZmrpaP59L6Gqhnn 19356:26329",
     "renderedAt": null,
     "subject": null
   },
-  "home/tab-img-2.png": {
+  "home/tab-img-2.jpg": {
     "source": "Figma AJikPirZmrpaP59L6Gqhnn 19356:26329",
     "renderedAt": null,
     "subject": null
   },
-  "home/tab-img-3.png": {
+  "home/tab-img-3.jpg": {
     "source": "Figma AJikPirZmrpaP59L6Gqhnn 19356:26329",
     "renderedAt": null,
     "subject": null
   },
-  "home/tab-img-4.png": {
+  "home/tab-img-4.jpg": {
     "source": "Figma AJikPirZmrpaP59L6Gqhnn 19356:26329",
     "renderedAt": null,
     "subject": null
   },
-  "home/tab-img-5.png": {
+  "home/tab-img-5.jpg": {
     "source": "Figma AJikPirZmrpaP59L6Gqhnn 19356:26329",
     "renderedAt": null,
     "subject": null
@@ -314,7 +314,7 @@
     "renderedAt": null,
     "subject": null
   },
-  "profile/order/product-thumb.png": {
+  "profile/order/product-thumb.jpg": {
     "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
     "renderedAt": null,
     "subject": "鸡蛋"

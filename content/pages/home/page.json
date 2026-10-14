@@ -12,7 +12,7 @@
       },
       "header": "none",
       "heroImage": {
-        "$asset": "home/hero-bg.png"
+        "$asset": "home/hero-bg.jpg"
       },
       "showTabBar": true,
       "badge": {
