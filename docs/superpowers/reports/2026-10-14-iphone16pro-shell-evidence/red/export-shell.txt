@@ -1,0 +1,134 @@
+命令：(cd apps/export && pnpm exec vitest run test/export.test.ts)
+检出：65bd97ee + 工作区改动（只有测试，还没有实现）
+开始：2026-10-14 11:51:19
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/iphone16pro-shell/apps/export
+
+transforming...
+✓ 1426 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+vite v8.3.0 building client environment for production...
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-Ct4iQwly.js
+[plugin vite:singlefile] Inlining: style-CKYn_T0N.css
+[plugin vite:singlefile] NOTE: asset not inlined: third-party-notices.txt
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-CbH0dq/third-party-notices.txt     26.15 kB │ gzip:   2.37 kB
+../../../../../../../../../var/folders/mq/11bqp2151g90mv3h1l1l6dk0kw45fy/T/ddmc-export-build-CbH0dq/index.html               1,159.91 kB │ gzip: 520.93 kB
+
+
+stdout | test/export.test.ts > 导出 product-detail（单文件 HTML）
+✓ built in 601ms
+
+✓ 1368 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+✓ 1357 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+✓ 1329 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+✓ 1255 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+✓ 1255 modules transformed.
+rendering chunks...
+computing gzip size...
+transforming...
+✓ 1270 modules transformed.
+rendering chunks...
+computing gzip size...
+ ❯ |export| test/export.test.ts (61 tests | 4 failed | 4 skipped) 12577ms
+     × 手机外壳：设备容器外面包着外壳（机身，左侧操作按钮与两个音量键、右侧侧边按钮与相机控制，没有刘海），屏幕里是 390×844；屏幕圆角裁住页面（屏幕四角被裁掉，真实像素是机身的黑色） 172ms
+     × 手机外壳：页面状态栏自己画的灵动岛在外壳里隐藏、保留占位（位置与不画外壳的窄视口一样）；窄视口不画外壳，胶囊照旧显示 304ms
+     × 手机外壳：屏宽切换「375」时外壳跟着变窄（屏幕 375、机身 = 375 + 两侧黑边与边缘），右侧侧键仍贴着机身右沿；切回「390」恢复 154ms
+     × 手机外壳：深浅两主题机身都是黑色，边缘、侧键与相机控制的颜色两主题相同（系统深色、选「深色」「浅色」都一样） 160ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 手机外壳：设备容器外面包着外壳（机身，左侧操作按钮与两个音量键、右侧侧边按钮与相机控制，没有刘海），屏幕里是 390×844；屏幕圆角裁住页面（屏幕四角被裁掉，真实像素是机身的黑色）
+AssertionError: iPhone 16 Pro 没有刘海: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/export.test.ts:331:88
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 手机外壳：页面状态栏自己画的灵动岛在外壳里隐藏、保留占位（位置与不画外壳的窄视口一样）；窄视口不画外壳，胶囊照旧显示
+AssertionError: 外壳里：胶囊隐藏: expected null to be 'hidden' // Object.is equality
+
+- Expected:
+"hidden"
+
++ Received:
+null
+
+ ❯ test/export.test.ts:389:41
+    387|     const narrow = await measure({ width: DEVICE.width, height: DEVICE…
+    388|     expect([wide.shells, narrow.shells], '宽视口画外壳、窄视口不画').toEqual([1, 0…
+    389|     expect(wide.visibility, '外壳里：胶囊隐藏').toBe('hidden')
+       |                                         ^
+    390|     expect(narrow.visibility, '窄视口（不画外壳）：胶囊照旧显示').toBe('visible')
+    391|     expect(wide.timeText).toBe('9:41')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 手机外壳：屏宽切换「375」时外壳跟着变窄（屏幕 375、机身 = 375 + 两侧黑边与边缘），右侧侧键仍贴着机身右沿；切回「390」恢复
+Error: locator.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+    at button (eval at evaluate (:311:30), <anonymous>:4:76)
+    at eval (eval at evaluate (:311:30), <anonymous>:8:65)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ ❯ measure test/export.test.ts:402:50
+    400|       await page.locator('[data-ddmc-device]').first().waitFor({ state…
+    401|       const measure = () =>
+    402|         page.locator('[data-ddmc-device-shell]').evaluate((shell) => {
+       |                                                  ^
+    403|           const rect = (name: string) => shell.querySelector(`[data-pa…
+    404|           const body = rect('body')
+ ❯ test/export.test.ts:409:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |export| test/export.test.ts > 导出 product-detail（单文件 HTML） > 手机外壳：深浅两主题机身都是黑色，边缘、侧键与相机控制的颜色两主题相同（系统深色、选「深色」「浅色」都一样）
+Error: locator.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.
+    at button (eval at evaluate (:311:30), <anonymous>:3:31)
+    at eval (eval at evaluate (:311:30), <anonymous>:8:15)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ ❯ colorsOf test/export.test.ts:429:63
+    427|         await page.getByLabel('主题').selectOption(choice)
+    428|         expect(await page.locator('[data-ddmc-device-shell]').count(),…
+    429|         return await page.locator('[data-ddmc-device-shell]').evaluate…
+       |                                                               ^
+    430|           const style = (name: string) => getComputedStyle(shell.query…
+    431|           const button = (name: string) => getComputedStyle(shell.quer…
+ ❯ test/export.test.ts:438:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 53 passed | 4 skipped (61)
+   Start at  11:51:19
+   Duration  14.00s (transform 610ms, setup 0ms, import 1.28s, tests 12.58s, environment 0ms)
+
+exit=1

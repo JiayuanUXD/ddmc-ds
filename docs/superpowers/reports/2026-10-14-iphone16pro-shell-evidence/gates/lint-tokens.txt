@@ -1,0 +1,6 @@
+命令：pnpm lint:tokens
+检出：65bd97ee + 工作区改动（实现与测试，提交前）
+开始：2026-10-14 11:57:29
+$ pnpm --filter @ddmc-ds/token-lint exec tsx src/cli.ts
+检查了 546 个文件，没有发现写死的数值。
+exit=0

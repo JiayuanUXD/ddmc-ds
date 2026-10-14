@@ -1,0 +1,1 @@
+cmp export-viewer-home-390-before.png export-viewer-home-390-after.png：逐字节相同（窄视口不画外壳，胶囊照旧显示，改前改后像素一样）

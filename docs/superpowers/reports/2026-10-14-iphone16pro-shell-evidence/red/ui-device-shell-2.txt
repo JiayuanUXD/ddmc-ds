@@ -1,0 +1,181 @@
+命令：(cd packages/ui && pnpm exec vitest run test/browser/device-shell.test.tsx)
+检出：65bd97ee + 工作区改动（测试 + 只加了 InDeviceShell 的导出：src/device/in-device-shell.tsx 与 DeviceShell.tsx 的一行再导出；StatusBar、外壳样式、设计变量都还没改）
+开始：2026-10-14 11:52:23
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/iphone16pro-shell/packages/ui
+
+Port 63315 is in use, trying another one...
+Port 63316 is in use, trying another one...
+Port 63317 is in use, trying another one...
+Port 63318 is in use, trying another one...
+ ❯ |browser (chromium)| test/browser/device-shell.test.tsx (10 tests | 8 failed) 809ms
+     × 各个部分都在：机身、屏幕，左侧操作按钮与两个音量键、右侧侧边按钮与相机控制；没有刘海；装饰部分对读屏隐藏，外壳自己没有文字 114ms
+     × 机身：黑色、黑边 7、外圆角 74，边缘是一圈 7 宽的深灰；屏幕圆角 60（iPhone 16 Pro 外观，按 390/402 缩放） 95ms
+     × 屏幕顶部不画任何东西（没有刘海、没有灵动岛）：屏幕里只有内容，屏幕上沿正中一带是内容色 85ms
+     × 页面状态栏 StatusBar 自己画的灵动岛：在外壳里隐藏、保留占位（胶囊、时间、三个图标的位置与大小和外壳外一样）；外壳外照旧显示 100ms
+     × InDeviceShell：外壳画在别处（文档站外壳在父文档、页面在预览 iframe 里）时，套上它同样隐藏胶囊、保留占位 84ms
+     × 侧键：操作按钮、音量加、音量减凸出在机身左外沿，侧边按钮凸出在右外沿；相机控制在右侧下半部、画在机身边缘上（齐平、不凸出）；位置与长度取 device-shell.* 84ms
+     × 深浅两主题机身都是黑色：外层写 data-theme="dark" 或 "light"，机身是黑色，边缘、侧键与相机控制的颜色两主题相同 80ms
+     × 内容变窄（导出查看器的 375 对照屏宽）时外壳跟着变窄：屏幕就是内容的宽度，右侧侧键仍贴着机身右沿 84ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 手机外壳 DeviceShell（设计负责人 2026-10-13；2026-10-14 改为 iPhone 16 Pro 外观、去掉灵动岛） > 各个部分都在：机身、屏幕，左侧操作按钮与两个音量键、右侧侧边按钮与相机控制；没有刘海；装饰部分对读屏隐藏，外壳自己没有文字
+AssertionError: iPhone 16 Pro 没有刘海，外壳顶部不画东西: expected <div data-part="notch" …(2)></div> to be null
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-shell.test.tsx/-----DeviceShell-------2026-10-13-2026-10-14----iPhone-16-Pro-------------------------------------------------------------------------1.png
+
+[32m- Expected:[39m
+null
+
+[31m+ Received:[39m
+<div
+  aria-hidden="true"
+  class="ddmc-device-shell-notch"
+  data-part="notch"
+/>
+
+ ❯ test/browser/device-shell.test.tsx:96:85
+     94|     const { root } = await renderShell()
+     95|     for (const name of ['body', 'screen']) expect(part(root, name), na…
+     96|     expect(root.querySelector('[data-part="notch"]'), 'iPhone 16 Pro 没…
+       |                                                                                     ^
+     97|     const buttons = [...root.querySelectorAll<HTMLElement>('[data-part…
+     98|     expect(buttons.map((b) => [b.dataset.button, b.dataset.side])).toE…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 手机外壳 DeviceShell（设计负责人 2026-10-13；2026-10-14 改为 iPhone 16 Pro 外观、去掉灵动岛） > 机身：黑色、黑边 7、外圆角 74，边缘是一圈 7 宽的深灰；屏幕圆角 60（iPhone 16 Pro 外观，按 390/402 缩放）
+AssertionError: 黑边: expected '17px' to be '7px' // Object.is equality
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-shell.test.tsx/-----DeviceShell-------2026-10-13-2026-10-14----iPhone-16-Pro--------------------7-----74-------7-----------60-iPhone-16-Pro------390-402-----1.png
+
+Expected: [32m"7px"[39m
+Received: [31m"[7m1[27m7px"[39m
+
+ ❯ test/browser/device-shell.test.tsx:121:34
+    119|     const body = getComputedStyle(part(root, 'body'))
+    120|     expect(body.backgroundColor).toBe(BLACK)
+    121|     expect(body.paddingTop, '黑边').toBe('7px')
+       |                                  ^
+    122|     expect(body.borderTopWidth, '机身边缘').toBe('7px')
+    123|     expect(body.borderTopLeftRadius, '机身外圆角').toBe('74px')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 手机外壳 DeviceShell（设计负责人 2026-10-13；2026-10-14 改为 iPhone 16 Pro 外观、去掉灵动岛） > 屏幕顶部不画任何东西（没有刘海、没有灵动岛）：屏幕里只有内容，屏幕上沿正中一带是内容色
+AssertionError: 屏幕里只有内容这一层: expected [ 'content', 'notch' ] to deeply equal [ 'content' ]
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-shell.test.tsx/-----DeviceShell-------2026-10-13-2026-10-14----iPhone-16-Pro-------------------------------------------------------1.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "content",[22m
+[31m+   "notch",[39m
+[2m  ][22m
+
+ ❯ test/browser/device-shell.test.tsx:158:106
+    156|     const { root } = await renderShell()
+    157|     const screenElement = part(root, 'screen')
+    158|     expect([...screenElement.children].map((child) => (child as HTMLEl…
+       |                                                                                                          ^
+    159|     const pixel = await pixelsOf(root)
+    160|     const base = rectOf(root)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 手机外壳 DeviceShell（设计负责人 2026-10-13；2026-10-14 改为 iPhone 16 Pro 外观、去掉灵动岛） > 页面状态栏 StatusBar 自己画的灵动岛：在外壳里隐藏、保留占位（胶囊、时间、三个图标的位置与大小和外壳外一样）；外壳外照旧显示
+AssertionError: 胶囊带 data-part="dynamic-island": expected null not to be null
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-shell.test.tsx/-----DeviceShell-------2026-10-13-2026-10-14----iPhone-16-Pro-----------------StatusBar-----------------------------------------------------1.png
+
+ ❯ test/browser/device-shell.test.tsx:181:69
+    179|     const bar = (id: string) => screen.container.querySelector<HTMLEle…
+    180|     const island = (id: string) => bar(id).querySelector<HTMLElement>(…
+    181|     expect(island('in-shell'), '胶囊带 data-part="dynamic-island"').not.t…
+       |                                                                     ^
+    182|     expect(getComputedStyle(island('in-shell')).visibility, '外壳里：隐藏').…
+    183|     expect(getComputedStyle(island('no-shell')).visibility, '外壳外：照旧显示'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 手机外壳 DeviceShell（设计负责人 2026-10-13；2026-10-14 改为 iPhone 16 Pro 外观、去掉灵动岛） > InDeviceShell：外壳画在别处（文档站外壳在父文档、页面在预览 iframe 里）时，套上它同样隐藏胶囊、保留占位
+TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-shell.test.tsx/-----DeviceShell-------2026-10-13-2026-10-14----iPhone-16-Pro-----------InDeviceShell------------------------iframe--------------------1.png
+
+ ❯ test/browser/device-shell.test.tsx:221:11
+    219|     const bar = (id: string) => screen.container.querySelector<HTMLEle…
+    220|     expect(screen.container.querySelector('[data-ddmc-device-shell]'),…
+    221|     expect(getComputedStyle(bar('in-shell').querySelector('[data-part=…
+       |           ^
+    222|     expect(getComputedStyle(bar('no-shell').querySelector('[data-part=…
+    223|     expect(statusBarLayout(bar('in-shell'))).toEqual(statusBarLayout(b…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 手机外壳 DeviceShell（设计负责人 2026-10-13；2026-10-14 改为 iPhone 16 Pro 外观、去掉灵动岛） > 侧键：操作按钮、音量加、音量减凸出在机身左外沿，侧边按钮凸出在右外沿；相机控制在右侧下半部、画在机身边缘上（齐平、不凸出）；位置与长度取 device-shell.*
+TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-shell.test.tsx/-----DeviceShell-------2026-10-13-2026-10-14----iPhone-16-Pro--------------------------------------------------------------------------------device-shell---1.png
+
+ ❯ rectOf test/browser/device-shell.test.tsx:50:45
+     48|
+     49| const part = (root: ParentNode, name: string) => root.querySelector<HT…
+     50| const rectOf = (element: Element) => element.getBoundingClientRect()
+       |                                             ^
+     51|
+     52| /** 状态栏里各部分相对状态栏左上角的位置与大小：灵动岛胶囊（data-part="dynamic-island"）、时间、三个图标 */
+ ❯ test/browser/device-shell.test.tsx:230:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 手机外壳 DeviceShell（设计负责人 2026-10-13；2026-10-14 改为 iPhone 16 Pro 外观、去掉灵动岛） > 深浅两主题机身都是黑色：外层写 data-theme="dark" 或 "light"，机身是黑色，边缘、侧键与相机控制的颜色两主题相同
+TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-shell.test.tsx/-----DeviceShell-------2026-10-13-2026-10-14----iPhone-16-Pro---------------------------data-theme--dark-----light---------------------------1.png
+
+ ❯ colors test/browser/device-shell.test.tsx:272:16
+    270|         edge: getComputedStyle(part(root, 'body')).borderTopColor,
+    271|         button: getComputedStyle(root.querySelector('[data-button="pow…
+    272|         camera: getComputedStyle(root.querySelector('[data-button="cam…
+       |                ^
+    273|       }
+    274|       await screen.unmount()
+ ❯ test/browser/device-shell.test.tsx:277:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |browser (chromium)| test/browser/device-shell.test.tsx > 手机外壳 DeviceShell（设计负责人 2026-10-13；2026-10-14 改为 iPhone 16 Pro 外观、去掉灵动岛） > 内容变窄（导出查看器的 375 对照屏宽）时外壳跟着变窄：屏幕就是内容的宽度，右侧侧键仍贴着机身右沿
+TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+
+Failure screenshot:
+  - test/browser/__screenshots__/device-shell.test.tsx/-----DeviceShell-------2026-10-13-2026-10-14----iPhone-16-Pro-----------------------375------------------------------------1.png
+
+ ❯ rectOf test/browser/device-shell.test.tsx:50:45
+     48|
+     49| const part = (root: ParentNode, name: string) => root.querySelector<HT…
+     50| const rectOf = (element: Element) => element.getBoundingClientRect()
+       |                                             ^
+     51|
+     52| /** 状态栏里各部分相对状态栏左上角的位置与大小：灵动岛胶囊（data-part="dynamic-island"）、时间、三个图标 */
+ ❯ test/browser/device-shell.test.tsx:291:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 2 passed (10)
+   Start at  11:52:24
+   Duration  3.14s (transform 0ms, setup 206ms, import 1.41s, tests 809ms, environment 0ms)
+
+exit=1

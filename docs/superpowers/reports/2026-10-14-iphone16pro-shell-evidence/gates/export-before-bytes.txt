@@ -1,0 +1,8 @@
+cart.html 904812
+category.html 1597986
+checkout.html 651205
+home.html 2289778
+index.html 2092
+order-detail.html 943340
+product-detail.html 1158303
+profile.html 1095621
