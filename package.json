@@ -5,6 +5,7 @@
   "packageManager": "pnpm@11.7.0",
   "engines": { "node": ">=24" },
   "scripts": {
+    "gates": "node tools/ci/gates.mjs",
     "test": "pnpm -r run test",
     "typecheck": "pnpm -r run typecheck",
     "census": "pnpm --filter @ddmc-ds/figma-tools exec tsx src/cli.ts",
