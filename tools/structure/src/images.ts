@@ -61,12 +61,22 @@ export interface OptimizedImage {
   /** 新文件的扩展名（不含点）：不透明的存 JPEG，有透明的存 WebP */
   ext: 'jpg' | 'webp'
   buffer: Buffer
+  /** 压缩后的信息（宽度超限的已经缩过），用来复查是否合规 */
+  info: ImageInfo
 }
 
 /** 压缩一张图：宽度超限的等比缩到上限，不透明的存 JPEG，有透明的存 WebP */
 export async function optimizeImage(file: string, info: ImageInfo): Promise<OptimizedImage> {
   let image = sharp(readFileSync(file))
   if (info.width > IMAGE_RULES.maxWidth) image = image.resize({ width: IMAGE_RULES.maxWidth, withoutEnlargement: true })
-  if (info.opaque) return { ext: 'jpg', buffer: await image.flatten({ background: '#ffffff' }).jpeg({ quality: IMAGE_RULES.jpegQuality, mozjpeg: true }).toBuffer() }
-  return { ext: 'webp', buffer: await image.webp({ quality: IMAGE_RULES.webpQuality, alphaQuality: 100 }).toBuffer() }
+  const ext = info.opaque ? 'jpg' : 'webp'
+  const buffer = info.opaque
+    ? await image.flatten({ background: '#ffffff' }).jpeg({ quality: IMAGE_RULES.jpegQuality, mozjpeg: true }).toBuffer()
+    : await image.webp({ quality: IMAGE_RULES.webpQuality, alphaQuality: 100 }).toBuffer()
+  const meta = await sharp(buffer).metadata()
+  return {
+    ext,
+    buffer,
+    info: { bytes: buffer.length, width: meta.width ?? 0, height: meta.height ?? 0, format: meta.format ?? ext, opaque: info.opaque },
+  }
 }

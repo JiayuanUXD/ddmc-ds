@@ -14,20 +14,7 @@ import { listFiles, REPO_ROOT } from './current-files.js'
  * 登记在案的例外：路径 → 理由与文件内容的 sha256。文件一改，sha256 对不上，例外就不再生效。
  * 新增例外要写清为什么不能压缩、由谁决定。
  */
-const EXCEPTIONS: Record<string, { reason: string; sha256: string }> = {
-  'packages/blocks/src/profile-header/assets/product-free-veg.png': {
-    reason: '组件切图，按 Figma 导出逐字节保留；是否压缩待设计负责人决定（2026-10-14 只授权压缩页面素材）',
-    sha256: 'c60de0ca3a9dc20ba2b14b7fc72ec49e0b49348156e9fd3ace7005b21af2cdd2',
-  },
-  'packages/blocks/src/profile-header/assets/product-eggs.png': {
-    reason: '组件切图，按 Figma 导出逐字节保留；是否压缩待设计负责人决定（2026-10-14 只授权压缩页面素材）',
-    sha256: 'b450f622f38dea211d085843086424a7f436ce92876f197f9e972e77f452a52c',
-  },
-  'packages/blocks/src/profile-header/assets/product-lettuce.png': {
-    reason: '组件切图，按 Figma 导出逐字节保留；是否压缩待设计负责人决定（2026-10-14 只授权压缩页面素材）',
-    sha256: 'f7998492a595c2f333bff0b3aa443f207ea820458bb099a2fe4579f451aa2ced',
-  },
-}
+const EXCEPTIONS: Record<string, { reason: string; sha256: string }> = {}
 
 const sha256 = (file: string): string => createHash('sha256').update(readFileSync(file)).digest('hex')
 

@@ -86,8 +86,7 @@ async function main(): Promise<number> {
     const optimized = await optimizeImage(file, info)
     const target = join(dirname(file), `${basename(file, extname(file))}.${optimized.ext}`)
     const targetRel = relative(REPO_ROOT, target)
-    const result = { ...info, bytes: optimized.buffer.length, format: optimized.ext === 'jpg' ? 'jpeg' : 'webp' }
-    const still = imageViolations(result)
+    const still = imageViolations(optimized.info)
     if (still.length > 0) {
       console.error(`✗ ${rel}：压缩后仍不合规（${still.join('；')}），需要裁切或换一张图`)
       failed++
@@ -98,7 +97,8 @@ async function main(): Promise<number> {
       failed++
       continue
     }
-    console.log(`${rel}  ${kb(info.bytes)} → ${targetRel}  ${kb(optimized.buffer.length)}（${problems.join('；')}）`)
+    const resized = optimized.info.width !== info.width ? `，${info.width}px → ${optimized.info.width}px 宽` : ''
+    console.log(`${rel}  ${kb(info.bytes)} → ${targetRel}  ${kb(optimized.buffer.length)}${resized}（${problems.join('；')}）`)
     before += info.bytes
     after += optimized.buffer.length
     if (dryRun) continue
