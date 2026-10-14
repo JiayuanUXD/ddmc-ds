@@ -95,7 +95,14 @@
 
 1. **Apple 芯片的 Mac**。截图基准是 macOS 上的 Chromium 截的，只有这类机器能完整跑门禁、更新截图。用 Windows 或 Intel Mac 也能改，但截图相关的检查只能靠 CI。终端要是原生 arm64（`uname -m` 输出 `arm64`），不要用 Rosetta 打开的终端。
 2. **Node 24**（版本写在 `.nvmrc`）和 **pnpm 11.7**：装好 Node 后运行 `corepack enable`，pnpm 版本会自动对上。
-3. 在仓库根目录运行：
+3. **克隆仓库**：在 GitLab 项目页点「克隆」，复制「使用 SSH 克隆」的地址，然后运行下面的命令，把「仓库地址」四个字整个换成复制的地址：
+
+   ```bash
+   git clone --filter=blob:none 仓库地址
+   ```
+
+   `--filter=blob:none` 只下载当前版本用到的文件，历史里的旧文件（截图、素材的旧版本）用到时才下载，比普通克隆小得多，请不要省掉。第一次用 SSH 要先在 GitLab 右上角头像 →「偏好设置 → SSH 密钥」里添加自己的公钥。
+4. 进入克隆下来的目录，运行：
 
    ```bash
    pnpm install
@@ -105,14 +112,15 @@
    pnpm --filter @ddmc-ds/ui exec playwright install chromium
    ```
 
-4. **密钥（可选）**：复制 `.env.example` 为 `.env.local` 再填。`FIGMA_TOKEN` 只有从 Figma 取数、真实普查时才要（需要 Figma 的 Dev 或 Full 席位）；`DEEPSEEK_API_KEY` 只有用 `pnpm page:generate` 让 AI 生成页面配置时才要。`.env.local` 不会被提交，也不要贴进聊天、需求卡或合并请求。
-5. 跑一遍 `pnpm gates`，最后一行显示「✓ 门禁全部通过」说明环境没问题。
-6. `pnpm docs:dev` 打开文档站，先读「指南」栏目的快速上手、设计变量怎么用、暗黑模式三篇。
+5. **密钥（可选）**：复制 `.env.example` 为 `.env.local` 再填。`FIGMA_TOKEN` 只有从 Figma 取数、真实普查时才要（需要 Figma 的 Dev 或 Full 席位）；`DEEPSEEK_API_KEY` 只有用 `pnpm page:generate` 让 AI 生成页面配置时才要。`.env.local` 不会被提交，也不要贴进聊天、需求卡或合并请求。
+6. 跑一遍 `pnpm gates`，最后一行显示「✓ 门禁全部通过」说明环境没问题。
+7. `pnpm docs:dev` 打开文档站，先读「指南」栏目的快速上手、设计变量怎么用、暗黑模式三篇。
 
 ## 附：仓库设置（管理员一次性操作）
 
 - **保护 `main`**：不允许直接推送、不允许强推，只能通过合并请求合并。
 - **合并请求设置**：流水线成功才能合并；讨论全部解决才能合并；默认勾选「合并后删除源分支」。
 - **CI 执行机**：门禁要在 Apple 芯片 Mac 上跑。找一台 Mac 注册 GitLab Runner（shell 执行器，标签 `macos`），装好 Node 24、`corepack enable`、Playwright Chromium（同第 8 节）。执行机会运行任何分支上的代码，最好用一台专用的 Mac，至少用一个单独的系统账号，不要用存着个人密钥的日常账号。
+  现在的执行机是设计负责人的 Mac（2026-10-14 注册，名称「设计系统门禁 macOS」）：它睡眠或离开公司网络时流水线会排队；它很忙时对时间敏感的测试可能超时，遇到超时类的失败先在流水线页面点「重试」。
 - **CODEOWNERS**：GitLab 要 Premium 及以上才会按 `.gitlab/CODEOWNERS` 自动指派审阅人、要求负责人批准；免费版里它只是一份分工表，审阅人要手动 @。
 - **议题标签**：`设计变量`、`组件`、`页面`、`问题`、`文档站`、`待决定`、`转稳定`（需求卡模板会自动打上前四个里对应的一个）。
