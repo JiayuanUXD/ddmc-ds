@@ -120,7 +120,7 @@
 
 5. **密钥（可选）**：复制 `.env.example` 为 `.env.local` 再填。`FIGMA_TOKEN` 只有从 Figma 取数、真实普查时才要（需要 Figma 的 Dev 或 Full 席位）；`DEEPSEEK_API_KEY` 只有用 `pnpm page:generate` 让 AI 生成页面配置时才要。`.env.local` 不会被提交，也不要贴进聊天、需求卡或合并请求。
 6. 跑一遍 `pnpm gates`，最后一行显示「✓ 门禁全部通过」说明环境没问题。
-7. `pnpm docs:dev` 打开文档站，先读「指南」栏目的快速上手、设计变量怎么用、暗黑模式三篇。
+7. `pnpm docs:dev` 打开文档站，先读「指南」栏目的快速上手、设计变量怎么用、暗黑模式三篇。用 Claude 桌面版的，让 Claude「启动文档站」就会在右侧浏览器面板里打开（启动配置在 `.claude/launch.json`，端口 5180）。
 
 ## 附：仓库设置（管理员一次性操作）
 
