@@ -113,7 +113,7 @@
       "default": {
         "$type": "color",
         "$value": "{color.neutral.100}",
-        "$description": "默认描边/分隔线颜色",
+        "$description": "默认描边颜色：标签、胶囊、下拉框、输入框等的外框描边；分割线用 描边·分割线（color.border.divider，浅色同值，夜间不同）",
         "$extensions": {
           "com.ddmc": {
             "label": "描边·默认",

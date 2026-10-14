@@ -8,8 +8,12 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { listFiles, REPO_ROOT } from './current-files.js'
 
-/** 引用描边·默认的写法：vars 访问、Tag 的设计变量路径、Tailwind 工具类、CSS 变量、设计变量源文件里的别名 */
-const BORDER_DEFAULT = /vars\.color\.border\.default\b|'color\.border\.default'|\bborder-default\b|--color-border-default\b|\{color\.border\.default\}/g
+/**
+ * 引用描边·默认的写法：vars 访问（点号或方括号）、Tag 等按设计变量路径取色的字符串（单双引号都算）、Tailwind 工具类、CSS 变量、设计变量源文件里的别名。
+ * 仓库里现在只有 vars.color.border.default、'color.border.default'、border-default、--color-border-default、{color.border.default} 几种（评审 Minor 4：补上双引号与方括号）
+ */
+const BORDER_DEFAULT = /vars\.color\.border(?:\.default\b|\[['"]default['"]\])|['"]color\.border\.default['"]|\bborder-default\b|--color-border-default\b|\{color\.border\.default\}/g
+const countBorderDefault = (text: string) => [...stripComments(text).matchAll(BORDER_DEFAULT)].length
 
 /** 去掉 // 与 /* *\/ 注释（注释里写到描边·默认不算用到） */
 function stripComments(text: string): string {
@@ -36,10 +40,30 @@ describe('描边·默认只管外框描边，分割线用 描边·分割线（�
     expect(files.length).toBeGreaterThan(500)
     const found: Record<string, number> = {}
     for (const rel of files) {
-      const n = [...stripComments(readFileSync(join(REPO_ROOT, rel), 'utf8')).matchAll(BORDER_DEFAULT)].length
+      const n = countBorderDefault(readFileSync(join(REPO_ROOT, rel), 'utf8'))
       if (n > 0) found[rel] = n
     }
     expect(found).toEqual(Object.fromEntries(Object.entries(OUTLINE_USES).map(([rel, { count }]) => [rel, count])))
+  })
+
+  // 评审 Minor 4：守卫自己的反证——这些写法都要被认出来，描边·分割线与注释里的不算
+  it('认得出各种写法：单双引号的设计变量路径、vars 的点号与方括号访问、工具类、CSS 变量、别名；不把描边·分割线和注释算进去', () => {
+    for (const sample of [
+      `tone={{ border: "color.border.default" }}`,
+      `tone={{ border: 'color.border.default' }}`,
+      `borderColor: vars.color.border.default`,
+      `borderColor: vars.color.border['default']`,
+      `borderColor: vars.color.border["default"]`,
+      `className="border-b border-default"`,
+      `--adm-color-border: var(--color-border-default);`,
+      `"$value": "{color.border.default}"`,
+    ]) expect(countBorderDefault(sample), sample).toBe(1)
+    for (const sample of [
+      `borderColor: vars.color.border.divider`,
+      `className="border-divider"`,
+      `// 原来用 vars.color.border.default`,
+      `/* 'color.border.default' */`,
+    ]) expect(countBorderDefault(sample), sample).toBe(0)
   })
 
   it('每条登记都写了用途', () => {
