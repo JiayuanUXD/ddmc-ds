@@ -3,7 +3,7 @@
 // - 预览 iframe（preview.html）的根节点按外壳的选择写 data-theme：外壳选浅色、深色就照写（浅色压住系统深色），选跟随系统就不写——
 //   预览自己跟随系统（tokens.css 的跟随系统块），与外壳按系统解析的结果相同；外壳切换时，已经加载的预览跟着变；
 // - 去掉「深色舞台 + 浅色设备画布」：设备框的画布（docs.color.preview-canvas）跟着主题变；深色先后取过卡片底 #1F1F1F（第一轮）、页面底 #0C0C0C（D5 评审裁定），
-//   设计负责人 2026-10-13 要求去掉深色画布的黑色底，现在两个主题下画布都与舞台（docs.color.preview-stage）同色，深色是 #1A1A1A，看不出设备框的边界；
+//   设计负责人 2026-10-13 要求去掉深色画布的黑色底，现在两个主题下画布都与舞台（docs.color.preview-stage）同色，看不出设备框的边界；设计负责人 2026-10-14 决定组件画布用页面底色，舞台与画布都是组件的页面底（浅色 #F5F5F5、深色 #0C0C0C，原来深色是 #1A1A1A）；
 //   预览文档里组件示例的外层（html、body、设备容器、示例的外层）不另外画页面底，组件直接落在舞台上（页面预览是整页，骨架自己画页面底，那是页面本身）；
 // - 预览文档与外壳的 color-scheme 一致：两边不一致时浏览器会在 iframe 里先画一块不透明的底（深色外壳里是白色），这里用截图像素核对；
 // - 预览文档的 <body> 不吃外壳的正文样式（文档站字体、docs 文字色与页面底），文字色是组件自己的主要文字色；外壳的 <body> 不受主题根节点文字色规则影响（D4 疑虑 5）；
@@ -69,7 +69,7 @@ async function pixelAt(element: Element, x: number, y: number): Promise<[number,
 describe('组件示例预览跟随站点深浅色', () => {
   // 设计负责人 2026-10-13 的要求（取代 D5 评审的裁定）：设备框画布原来是 #0C0C0C（真实像素也是），在舞台上显出一块黑色圆角底，现在与舞台同为 #1A1A1A。
   // 组件示例直接落在舞台上：预览文档的 html、body、设备容器、示例的外层都不画底，iframe 左上角的真实像素就是舞台色
-  it('深色：预览根节点写 data-theme="dark"、组件取夜间值、color-scheme 是 dark；设备框画布与舞台同为 #1A1A1A（真实像素也是，iframe 没有另画白底，示例外层不画页面底）', async () => {
+  it('深色：预览根节点写 data-theme="dark"、组件取夜间值、color-scheme 是 dark；设备框画布与舞台同为组件的页面底 #0C0C0C（真实像素也是，iframe 没有另画白底，示例外层不画页面底）', async () => {
     const screen = await renderAt('/components/Button')
     await choose(screen, '深色')
     const { frame, doc } = await loadedPreview(screen, '组件预览')
@@ -77,8 +77,8 @@ describe('组件示例预览跟随站点深浅色', () => {
     expect(cssVar(doc, '--color-bg-page'), '组件的页面底取夜间值').toBe('#0C0C0C')
     expect(getComputedStyle(doc.documentElement).colorScheme).toBe('dark')
     const device = frame.closest<HTMLElement>('.docs-preview-device')!
-    expect(getComputedStyle(device).backgroundColor, '设备框画布').toBe('rgb(26, 26, 26)')
-    expect(getComputedStyle(frame.closest('.docs-example-preview')!).backgroundColor, '舞台').toBe('rgb(26, 26, 26)')
+    expect(getComputedStyle(device).backgroundColor, '设备框画布').toBe('rgb(12, 12, 12)')
+    expect(getComputedStyle(frame.closest('.docs-example-preview')!).backgroundColor, '舞台').toBe('rgb(12, 12, 12)')
     // 组件示例直接落在舞台上：预览文档里从 html 到示例外层都不画底（透明），不另外画页面底 #0C0C0C
     const transparent = 'rgba(0, 0, 0, 0)'
     const wrapper = doc.querySelector('[data-ddmc-device]')!.firstElementChild!
@@ -88,18 +88,18 @@ describe('组件示例预览跟随站点深浅色', () => {
     expect(getComputedStyle(wrapper).backgroundColor, '示例的外层不画底').toBe(transparent)
     // 预览内容（居中的按钮，四周留 24 的内边距）之外、iframe 之内靠左上的一点（避开设备框 12 的圆角）：看到的是设备框画布（与舞台同色），不是 iframe 自己画的不透明的底，
     // 也不是 #0C0C0C 的页面底
-    expect(await pixelAt(frame, 20, 20), 'iframe 左上角附近的真实像素').toEqual([26, 26, 26])
+    expect(await pixelAt(frame, 20, 20), 'iframe 左上角附近的真实像素').toEqual([12, 12, 12])
   })
 
-  it('浅色：预览根节点写 data-theme="light"（系统深色也压得住）、color-scheme 不是 dark；设备框画布白色，真实像素也是', async () => {
+  it('浅色：预览根节点写 data-theme="light"（系统深色也压得住）、color-scheme 不是 dark；设备框画布是组件的页面底 #F5F5F5，真实像素也是', async () => {
     const screen = await renderAt('/components/Button')
     await choose(screen, '浅色')
     const { frame, doc } = await loadedPreview(screen, '组件预览')
     expect(doc.documentElement.dataset.theme).toBe('light')
     expect(cssVar(doc, '--color-bg-page')).toBe('#F5F5F5')
     expect(getComputedStyle(doc.documentElement).colorScheme).not.toBe('dark')
-    expect(getComputedStyle(frame.closest('.docs-preview-device')!).backgroundColor).toBe('rgb(255, 255, 255)')
-    expect(await pixelAt(frame, 20, 20)).toEqual([255, 255, 255])
+    expect(getComputedStyle(frame.closest('.docs-preview-device')!).backgroundColor).toBe('rgb(245, 245, 245)')
+    expect(await pixelAt(frame, 20, 20)).toEqual([245, 245, 245])
   })
 
   it('跟随系统：预览根节点不写 data-theme（由 tokens.css 的跟随系统块决定），color-scheme 是 light dark，与外壳按系统解析的结果一致', async () => {
@@ -161,7 +161,8 @@ describe('页面预览跟随站点深浅色', () => {
     expect(getComputedStyle(device).isolation).toBe('isolate')
     // 页面预览是整页：骨架自己画页面底 #0C0C0C，那是页面本身（上面的断言），保留；它外面的设备框画布去掉了黑色底，是 #1A1A1A（设计负责人 2026-10-13）。
     // 设计负责人 2026-10-14 去掉页面详情的舞台（「去掉『页面』的白色背景」）：舞台没有底色了，原来这里断言舞台是 rgb(26, 26, 26)、设备框的画布与舞台同色
-    expect(getComputedStyle(frame.closest('.docs-preview-device')!).backgroundColor, '设备框的画布').toBe('rgb(26, 26, 26)')
+    // 设计负责人 2026-10-14 决定组件画布用页面底色，画布跟着舞台改成组件的页面底 #0C0C0C（与骨架自己画的页面底同色），原来是 #1A1A1A
+    expect(getComputedStyle(frame.closest('.docs-preview-device')!).backgroundColor, '设备框的画布').toBe('rgb(12, 12, 12)')
     expect(getComputedStyle(frame.closest('.docs-page-frame')!).backgroundColor, '舞台没有底色').toBe('rgba(0, 0, 0, 0)')
   })
 
@@ -179,7 +180,7 @@ describe('页面预览跟随站点深浅色', () => {
   // 设计负责人 2026-10-13：深色下画布与舞台同色（原来是 #0C0C0C），用例名原来是「……预览没挂载时露出的画布跟着主题（浅色白、深色 #0C0C0C）」
   // 设计负责人 2026-10-14 去掉页面缩略区的底色（「去掉『页面』的白色背景」）：缩略区没有舞台了，原来这里还断言缩略图框是舞台色 rgb(26, 26, 26)，
   // 用例名原来是「……画布跟着主题，与舞台同色（浅色白、深色 #1A1A1A）」
-  it('页面总览的缩略图：预览没挂载时露出的画布跟着主题（浅色白、深色 #1A1A1A），缩略区本身没有底色', async () => {
+  it('页面总览的缩略图：预览没挂载时露出的画布跟着主题（组件的页面底：浅色 #F5F5F5、深色 #0C0C0C），缩略区本身没有底色', async () => {
     lightPreviewFrames()
     document.documentElement.dataset.theme = 'light'
     const screen = await render(
@@ -190,9 +191,9 @@ describe('页面预览跟随站点深浅色', () => {
     await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
     await expect.poll(() => document.querySelector('.docs-page-thumb-frame'), LAZY_WAIT).not.toBeNull()
     const frame = document.querySelector<HTMLElement>('.docs-page-thumb-frame')!
-    expect(getComputedStyle(frame).backgroundColor).toBe('rgb(255, 255, 255)')
+    expect(getComputedStyle(frame).backgroundColor).toBe('rgb(245, 245, 245)')
     document.documentElement.dataset.theme = 'dark'
-    expect(getComputedStyle(frame).backgroundColor).toBe('rgb(26, 26, 26)')
+    expect(getComputedStyle(frame).backgroundColor).toBe('rgb(12, 12, 12)')
     // 设计负责人 2026-10-13 起 iframe 在手机外壳的屏幕里，不再是缩略图框的直接子节点：原来取 frame.parentElement，现在按类名找缩略图框
     expect(getComputedStyle(frame.closest('.docs-page-thumb')!).backgroundColor, '缩略区没有底色').toBe('rgba(0, 0, 0, 0)')
   })
