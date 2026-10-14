@@ -12,9 +12,11 @@ tools/figma/.cache/
 .claude/worktrees/
 .claude/settings.local.json
 .workbuddy/
-# 过程证据（截图、门禁日志、原始数据）不入库：日常改动的证据放合并请求。
-# 2026-10-14 之前的证据目录留在提交 014d2115 里，取法见 docs/superpowers/reports/README.md
-docs/superpowers/reports/*-evidence/
+# 过程记录（方案、计划、验收记录、证据）不入库：放在本机或写进需求卡、合并请求，见 CONTRIBUTING.md「证据与记录」。
+# 2026-10-14 之前的完整过程记录留在提交 7c8a0983 里，取法见 docs/superpowers/README.md
+docs/superpowers/*
+!docs/superpowers/README.md
+docs/handoff/
 .vitest-attachments/
 dist-manifest/
 dist-html/
