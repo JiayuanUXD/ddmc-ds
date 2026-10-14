@@ -8,6 +8,7 @@
 // 每张缩略图都是一个完整的预览应用（开发服务器上一次要请求近千个模块），本文件不加载真实的预览：不需要缩略图的用例用
 // withoutPreviewFrames() 让它们永远不挂载；需要 iframe 存在的用例，iframe 一律改指到 about:blank（lightPreviewFrames，原来的地址记在
 // data-preview-src 里）。缩略图里的预览真能渲染出页面，靠 preview-rendering.test.tsx（预览入口本身）与人工在真实浏览器里的核对。
+import { values } from '@ddmc-ds/tokens'
 import { Suspense, lazy } from 'react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -556,15 +557,17 @@ describe('页面预览页：套着新外壳', () => {
 })
 
 // 设计负责人 2026-10-14 去掉舞台的底色、边框之后，窄屏时「这一层自己横向滚动、不撑宽整页」照旧（评审复查，裁决 P35）：
-// 390 宽（参考机型 layout.screen.width）下正文列只有 358 宽，外壳（屏幕 390 加两侧黑边、边缘与侧键，424）比它宽
-describe('页面预览页：窄视口（390 宽）', () => {
+// 视口取参考机型 layout.screen（390 × 844，D-7；不写死数字，tools/structure/test/device-viewport.test.ts 守着）：正文列只有 358 宽，
+// 外壳（屏幕 390 加两侧黑边、边缘与侧键，424）比它宽
+describe('页面预览页：窄视口（参考机型宽度 390）', () => {
   it('整页没有横向滚动；外壳在舞台里横向滚动，滚到两头都能看全，宽度不被压窄；舞台没有底色与边框', async () => {
-    await page.viewport(390, 844)
+    const phone = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
+    await page.viewport(phone.width, phone.height)
     const screen = await renderAt('/pages/cart')
     const frame = screen.getByTitle('页面预览')
     await expect.element(frame).toBeInTheDocument()
     await twoFrames()
-    expect({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }, '整页没有横向滚动').toEqual({ scrollWidth: 390, clientWidth: 390 })
+    expect({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }, '整页没有横向滚动').toEqual({ scrollWidth: phone.width, clientWidth: phone.width })
 
     const iframe = frame.element() as HTMLIFrameElement
     const stage = iframe.closest<HTMLElement>('.docs-page-frame')!
