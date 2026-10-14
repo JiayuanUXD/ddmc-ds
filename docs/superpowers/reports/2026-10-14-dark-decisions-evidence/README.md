@@ -68,6 +68,8 @@
 ui `Cell`（行下边线）、`Tabs`（下边线）、`TabBar`（上边线；夜间稿 2102:33437 也是 #2D2D2D，D4 有用例钉住）、`SegmentedFilter`（下边线）；biz `ProductInfoList`（虚线行分隔）、`DividerTitle`（标题两侧的线）、`IconGrid`（线）；blocks `OrderItem`（商品行下边线）、`ProductSummary`（规格之间的竖线）、`ServiceBar`（细线）。
 它同时也用作描边：`OrderItem`、`OrderItemCorridor` 的灰色标签描边，`ProductSummary` 的小胶囊描边，导出查看器工具条的下拉框边。
 
+> 注（评审修复）：本小节是第一轮的判断，其中 `IconGrid`（分页指示器轨道底色）与 `ServiceBar`（小标签外框）后来改判为不是分割线；哪些是分割线、改了哪些，以「裁定后的补充修改」一节为准。
+
 ## 2. 金色标签描边夜间取 `#7B5A1F`
 
 依据：夜间稿 4 处深金标签（Figma J8ggVhfJYKHceGctw21hOo 6105:6064、3777:76557、3777:66965、4953:44772）的描边与色板对比 7768:8400「gold (yyy)」Opacity 03 都是 `#7B5A1F`；对照表的 `#735520` 只有一处。与分割线同一个原则：以设计师实际画的夜间稿为准。
@@ -357,3 +359,34 @@ RED（`red-fix/`，只有测试时）：tokens 17 条失败（缺 `color.border.
 2. 底部导航上边线、提单页两条线的夜间稿都是 `#2D2D2D`，按决定取 `#515151` 并记了反向证据；单元格、页签、分段筛选等没有逐个对得上的夜间稿取值（订单页夜间稿里同款单元格 6009:20832 的线是 `#515151`，与决定一致）。
 3. 普查 coverage.json 随新语义变量重写了一次（命中变量多一个，数字不变），这是 `pnpm tokens:coverage` 的正常产物。
 4. 第一轮的疑虑 2–6 主会话已接受，不变。
+5. （评审提醒）各轮对比度都没算夜间整屏 16% 黑蒙层（与之前各轮算法一致）。算上蒙层（前景、底色都叠 16% 黑），会员文字 `#5EBC79` 在卡片底上约 5.31:1、页面底约 6.04:1、会员浅底约 4.75:1，「我的」页子卡最差约 3.78:1（行框最下沿；按字的 em 框下沿约 4.14:1）。
+
+## 评审修复（Minor 1–5）
+
+评审结论：需求符合、代码质量 Approved，Minor 5 条。修复提交 `8dde3349`；RED 在 `red-review/`，门禁在 `gates-review/`。
+
+1. **描边·默认、描边·浅的说明改成裁定后的口径**：`color.light.json` 描边·默认「默认描边/分隔线颜色」→「默认描边颜色：标签、胶囊、下拉框、输入框等的外框描边；分割线用 描边·分割线（color.border.divider，浅色同值，夜间不同）」；
+   `color.dark.json` 描边·默认去掉「与对照表的规则『所有分割线…6 号色』一致」，改为对照表行加「只管外框描边；分割线用 描边·分割线，设计负责人 2026-10-14 决定分割线夜间取 #515151」；描边·浅最后一句改为指向 描边·分割线（两者夜间同值，描边·浅是设计稿画得更浅的那几处）。
+   `pnpm tokens:build` 后 dist 里 `tokens.json`、`tokens-lite.json`、`figma/semantic.json` 的说明随之变（`tokens.css` 不变）；治理阶段 6 的 detail 带说明原文，`pnpm governance seed --phase 6` 之后没有漂移（`gates-review/governance-p6-before-seed.txt` 是重新写入前的漂移提示）。
+2. **`stepper.cell-border` 的理由**：改为「格子外框描边，白天 #EBEBEB 与对照表 #E6E6E6、#EDEDED 色差 1.08、0.42（都小于 2），按 #E6E6E6/#EDEDED → #2D2D2D 这一行取 #2D2D2D（描边·默认的夜间值）；三格共用一圈描边（0.5px 内阴影），不是分割线」。取值不变。
+3. **逐条表**：用 `2026-10-09-dark-mode-evidence/D6/pending-tokens.py`（同一个脚本，`python3 -I`，仓库根）重新生成到本目录 `pending-tokens.md`（推不出 47 条、夜间稿反向证据 4 条、对照表偏离 27 条），表头前注明生成时间与旧表的关系；`docs/guides/dark-mode.md` 改指向它，并注明 D6 的旧表是 2026-10-13 的快照。旧表没有改。
+4. **守卫正则**：`tools/structure/test/border-roles.test.ts` 改为 `vars\.color\.border(?:\.default\b|\[['"]default['"]\])|['"]color\.border\.default['"]|…`，认单双引号的设计变量路径与 `vars.color.border['default']`/`["default"]`（仓库里现在只有点号访问与单引号路径两种）。新增自测用例：8 种写法各计 1 次，`vars.color.border.divider`、`border-divider` 与注释里的写法计 0 次。
+   RED（`red-review/structure-border-roles.txt`）：新用例配旧正则跑，双引号写法 `tone={{ border: "color.border.default" }}` 计 0 次而失败；换上新正则后 3 条全过。
+5. **README §1.4** 末尾加注：IconGrid、ServiceBar 后来改判为不是分割线，以「裁定后的补充修改」一节为准。
+
+另按评审提醒在「疑虑（裁定后）」补了第 5 条：对比度没算夜间整屏 16% 黑蒙层；算上之后会员文字在卡片底上约 5.31:1，「我的」页子卡最差约 3.78:1。
+
+门禁（`gates-review/`，跑在修复提交之前同一份工作区上）：
+
+| 日志 | exit | 命令 | 关键输出 |
+|---|---|---|---|
+| `tokens-build.txt`、`tokens-build-diff.txt` | 0 | `pnpm tokens:build` | 只有说明变了：`tokens.json`、`tokens-lite.json`、`figma/semantic.json` |
+| `typecheck.txt` | 0 | `pnpm -r run typecheck` | — |
+| `lint-tokens.txt` | 0 | `pnpm lint:tokens` | 检查了 545 个文件，没有发现写死的数值 |
+| `test-tokens.txt` | 0 | tokens 包测试 | 11 个文件 408 条全过 |
+| `test-structure.txt` | 0 | tools/structure 测试 | 9 个文件 1,385 条全过（多了守卫自测 1 条） |
+| `test-figma.txt` | 0 | tools/figma 测试 | 24 个文件 346 条全过 |
+| `governance-seed-p6.txt`、`governance-p1.txt`、`governance-p6.txt` | 0；1、1 | `pnpm governance seed --phase 6`；`check --phase 1`、`6` | 阶段 1 是原有的 3 条、阶段 6 是 2 条待确认，都没有漂移 |
+| `test-docs-guides.txt` | 0 | apps/docs 的 `guides.test.ts`（指南改了一句，顺带跑） | 25 条全过 |
+
+只改了说明与测试守卫，没有改取值：截图基准、缩略图、导出页面都不变（`tokens.css` 不变）。

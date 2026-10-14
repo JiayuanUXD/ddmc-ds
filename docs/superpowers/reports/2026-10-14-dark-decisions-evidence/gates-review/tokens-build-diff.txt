@@ -1,0 +1,8 @@
+$ git status --short packages/tokens/dist（构建之后，相对上一个提交）
+ M packages/tokens/dist/figma/semantic.json
+ M packages/tokens/dist/tokens-lite.json
+ M packages/tokens/dist/tokens.json
+ packages/tokens/dist/figma/semantic.json | 2 +-
+ packages/tokens/dist/tokens-lite.json    | 2 +-
+ packages/tokens/dist/tokens.json         | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)

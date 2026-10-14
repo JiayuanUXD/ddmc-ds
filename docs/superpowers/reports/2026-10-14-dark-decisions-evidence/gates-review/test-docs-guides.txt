@@ -1,0 +1,11 @@
+$ (apps/docs) pnpm exec vitest run test/guides.test.ts（指南改了一句，顺带跑）
+
+ RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/dark-decisions/apps/docs
+
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  11:48:37
+   Duration  551ms (transform 73ms, setup 0ms, import 345ms, tests 144ms, environment 0ms)
+
+exit=0
