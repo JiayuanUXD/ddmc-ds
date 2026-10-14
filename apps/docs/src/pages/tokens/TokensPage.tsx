@@ -1,10 +1,9 @@
 // 路由 `/tokens/:category`：设计变量栏目十一个类别（颜色/文字/间距/尺寸/圆角/阴影/透明度/层级/
 // 模糊/动效/版式）按 category 分发给对应子页，外加「普查与覆盖」（category: 'coverage'）。原来还有
 // 「组件值」（category: 'component'，阶段 2 任务 7 修复轮 1 新增），2026-10-09 舍弃——组件值在各组件页的
-// 「设计变量」一节与使用规则里，旧地址 /tokens/component 在这里替换跳转到组件总览（见 RETIRED_CATEGORY_REDIRECTS）。顶部常驻一个全局搜索框
-// （TokenSearch，需求 3）：输入非空时，页面主体换成跨全部类别的搜索结果（TokenSearchResults），
-// 而不是当前类别的内容；普查与覆盖页不参与搜索（它展示的不是逐条设计变量，搜索框对它没有意义）。
-import { useState } from 'react'
+// 「设计变量」一节与使用规则里，旧地址 /tokens/component 在这里替换跳转到组件总览（见 RETIRED_CATEGORY_REDIRECTS）。
+// 原来标题旁边常驻一个页内搜索框（TokenSearch，阶段 2 任务 7 需求 3：输入后正文换成跨全部类别的结果），设计负责人 2026-10-14 要求去掉
+// （「去掉组件页面内的搜索」）：查找统一走顶部的全站搜索（⌘K），它的「设计变量」分组按路径、中文名、浅色与夜间取值都能找到（scripts/search-index-plugin.ts）。
 import { Navigate, useParams } from 'react-router'
 import { acceptedExceptions, latestCoverage } from '../../data/coverage.js'
 import { TOKEN_CATEGORY_LABELS } from '../../data/token-categories.js'
@@ -17,7 +16,6 @@ import { OpacityScale } from './OpacityScale.js'
 import { RadiusShadow } from './RadiusShadow.js'
 import { SizeScale } from './SizeScale.js'
 import { SpacingScale } from './SpacingScale.js'
-import { TokenSearch, TokenSearchResults } from './TokenSearch.js'
 import { TypeScale } from './TypeScale.js'
 import { ZIndexScale } from './ZIndexScale.js'
 
@@ -38,10 +36,8 @@ function ownEntry(table: Record<string, string>, key: string | undefined): strin
 
 export function TokensPage() {
   const { category } = useParams<{ category: string }>()
-  const [query, setQuery] = useState('')
   const label = ownEntry(TOKEN_CATEGORY_LABELS, category)
   const isCoverage = category === 'coverage'
-  const trimmedQuery = query.trim()
 
   const retiredTo = ownEntry(RETIRED_CATEGORY_REDIRECTS, category)
   if (retiredTo) return <Navigate replace to={retiredTo} />
@@ -49,32 +45,23 @@ export function TokensPage() {
   return (
     <div className="flex flex-col gap-24">
       <header>
-        <div className="flex flex-wrap items-center justify-between gap-16">
-          <h1 className="docs-text-h1 docs-fg">设计变量 · {label ?? '未知类别'}</h1>
-          {!isCoverage && <TokenSearch query={query} onQueryChange={setQuery} />}
-        </div>
+        <h1 className="docs-text-h1 docs-fg">设计变量 · {label ?? '未知类别'}</h1>
         {label && <p className="docs-page-lead docs-text-body docs-fg-muted">{isCoverage ? COVERAGE_LEAD : TOKENS_LEAD}</p>}
       </header>
 
-      {!isCoverage && trimmedQuery ? (
-        <TokenSearchResults query={trimmedQuery} />
-      ) : (
-        <>
-          {category === 'color' && <ColorPalette />}
-          {category === 'typography' && <TypeScale />}
-          {category === 'spacing' && <SpacingScale />}
-          {category === 'size' && <SizeScale />}
-          {category === 'radius' && <RadiusShadow category="radius" />}
-          {category === 'shadow' && <RadiusShadow category="shadow" />}
-          {category === 'opacity' && <OpacityScale />}
-          {category === 'z' && <ZIndexScale />}
-          {category === 'blur' && <BlurScale />}
-          {category === 'motion' && <MotionScale />}
-          {category === 'layout' && <LayoutScale />}
-          {category === 'coverage' && <CoveragePage report={latestCoverage} exceptions={acceptedExceptions} />}
-          {!label && <p className="type-standard-14 docs-fg-muted">未找到「{category}」这个设计变量类别。</p>}
-        </>
-      )}
+      {category === 'color' && <ColorPalette />}
+      {category === 'typography' && <TypeScale />}
+      {category === 'spacing' && <SpacingScale />}
+      {category === 'size' && <SizeScale />}
+      {category === 'radius' && <RadiusShadow category="radius" />}
+      {category === 'shadow' && <RadiusShadow category="shadow" />}
+      {category === 'opacity' && <OpacityScale />}
+      {category === 'z' && <ZIndexScale />}
+      {category === 'blur' && <BlurScale />}
+      {category === 'motion' && <MotionScale />}
+      {category === 'layout' && <LayoutScale />}
+      {category === 'coverage' && <CoveragePage report={latestCoverage} exceptions={acceptedExceptions} />}
+      {!label && <p className="type-standard-14 docs-fg-muted">未找到「{category}」这个设计变量类别。</p>}
     </div>
   )
 }

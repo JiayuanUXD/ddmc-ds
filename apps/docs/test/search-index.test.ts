@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import tokensManifest from '@ddmc-ds/tokens/tokens.json'
 import { buildSearchDocs } from '../scripts/search-index-plugin.js'
+import { formatTokenValue, hasDarkValue } from '../src/data/tokens.js'
 import type { TokenEntry } from '../src/data/tokens.js'
 import { GUIDE_ORDER } from '../src/data/guides-order.js'
 
@@ -30,6 +31,27 @@ describe('buildSearchDocs', () => {
     expect(docs.filter((d) => d.group === 'token' && componentTierPaths.has(d.subtitle)).map((d) => d.subtitle)).toEqual([])
     // 别的设计变量照旧在索引里
     expect(docs.some((d) => d.group === 'token' && d.subtitle === 'color.text.primary')).toBe(true)
+  })
+
+  // 设计负责人 2026-10-14 去掉设计变量页的页内搜索：页内搜索按浅色、深色两个取值都能找，全站搜索原来只收浅色取值。
+  // 夜间取值与浅色不同的设计变量，夜间取值也进可搜索文字（只加取值：标题、副标题、链接、分组不变）；夜间取值相同或没有的，只有路径与浅色取值
+  it('设计变量条目的可搜索文字：路径、浅色取值，夜间取值不同的再加夜间取值', async () => {
+    const docs = await buildSearchDocs(REPO_ROOT)
+    const tokens = docs.filter((d) => d.group === 'token')
+    const byPath = new Map((tokensManifest.tokens as TokenEntry[]).map((t) => [t.path, t]))
+    expect(docs.find((d) => d.subtitle === 'color.border.divider')?.keywords, '浅色 #E6E6E6、夜间 #515151').toEqual(['color.border.divider', '#E6E6E6', '#515151'])
+    expect(docs.find((d) => d.subtitle === 'color.neutral.675')?.keywords, '原始色没有夜间取值').toEqual(['color.neutral.675', '#515151'])
+    let withDark = 0
+    for (const doc of tokens) {
+      const token = byPath.get(doc.subtitle)!
+      const expected = [token.path, formatTokenValue(token, 'light')]
+      if (hasDarkValue(token)) {
+        expected.push(formatTokenValue(token, 'dark'))
+        withDark++
+      }
+      expect(doc.keywords, doc.subtitle).toEqual(expected)
+    }
+    expect(withDark, '前提：清单里有夜间取值不同的设计变量').toBeGreaterThan(0)
   })
 
   // 方案 §6：指南按标题和各小节标题搜（不搜正文）；每篇指南都在，顺序与栏目一致

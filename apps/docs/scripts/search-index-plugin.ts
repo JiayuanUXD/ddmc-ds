@@ -19,7 +19,8 @@ const RESOLVED_ID = '\0' + SEARCH_INDEX_VIRTUAL_ID
 interface TokensModule {
   allCategorizedTokens: TokenEntry[]
   categoryRouteFor: (token: TokenEntry) => string | undefined
-  formatTokenValue: (token: TokenEntry) => string
+  formatTokenValue: (token: TokenEntry, theme?: 'light' | 'dark') => string
+  hasDarkValue: (token: TokenEntry) => boolean
 }
 
 /** `onRead`：每读一个文件就回调一次它的绝对路径，供插件记下读过哪些文件（见 virtual-module-deps.ts） */
@@ -41,12 +42,16 @@ export async function buildSearchDocs(repoRoot: string, onRead?: (file: string) 
   for (const token of tokens.allCategorizedTokens) {
     const category = tokens.categoryRouteFor(token)
     if (!category) continue
+    // 可搜索文字：路径与取值。夜间取值与浅色不同的，夜间取值也收进来（设计变量页两个都写着）：设计负责人 2026-10-14 去掉了设计变量页的页内搜索，
+    // 它按浅色、深色两个取值都能找，这里补上夜间取值，按取值查找不丢（只加取值，标题、副标题、链接与分组、排序规则都不变）
+    const keywords = [token.path, tokens.formatTokenValue(token, 'light')]
+    if (tokens.hasDarkValue(token)) keywords.push(tokens.formatTokenValue(token, 'dark'))
     docs.push({
       group: 'token',
       title: token.label,
       subtitle: token.path,
       href: `/tokens/${category}#token-${token.path}`,
-      keywords: [token.path, tokens.formatTokenValue(token)],
+      keywords,
     })
   }
 

@@ -17,7 +17,7 @@
 //      任何类别，只在各组件页上——「设计变量」一节列组件实现真正用到的（pnpm manifest 的使用清单），没用到、
 //      又要保留的写在所属组件 rules.md 的「已登记、尚未使用的设计变量」一节（apps/docs/test/component-token-visibility.test.ts
 //      守着「每一条组件值都在其中一处」）。
-// `categoryRouteFor`/`allCategorizedTokens`（供全局搜索用）覆盖"全部非 app 层、非组件值的变量"，不再局限于最初的
+// `categoryRouteFor`/`allCategorizedTokens`（供全站搜索的索引用）覆盖"全部非 app 层、非组件值的变量"，不再局限于最初的
 // 十一个类别；`apps/docs/test/token-orphans.test.ts` 用一个遍历 tokens.json 的测试固化这条"不漏"的承诺。app 层
 // （docs.*/viewer.*）是文档站/查看器自用值，不对外展示，不需要能被找到。
 //
@@ -135,7 +135,8 @@ export function groupByLabelPrefix(tokens: TokenEntry[]): [string, TokenEntry[]]
   return [...groups.entries()]
 }
 
-/** 全局搜索（需求 3）覆盖的变量总集：阶段 2 任务 7 修复轮 1（重要项 1，ruling P2-R7）之前这里只收
+/** 全站搜索（scripts/search-index-plugin.ts 的「设计变量」分组；原来还有设计变量页的页内搜索，设计负责人 2026-10-14 要求去掉）覆盖的变量总集：
+ * 阶段 2 任务 7 修复轮 1（重要项 1，ruling P2-R7）之前这里只收
  * 十一个类别页各自筛出的顶层分段，漏了 dimension.* 与 font.* 原始值。改成直接按 tier 筛：「除 app 层与组件值外的
  * 全部变量」与「有 categoryRouteFor 的全部变量」是同一件事的两种表述——`apps/docs/test/token-orphans.test.ts`
  * 用一个遍历 tokens.json 的测试固化这条"不漏"的承诺，而不是指望这里的筛选条件和那十几个类别页
@@ -195,8 +196,8 @@ export function hasDarkValue(token: TokenEntry): boolean {
 
 const THEME_LABEL = { light: '浅色', dark: '深色' } as const
 
-/** 「取值」这一列的人类可读文本：按 token.type 分别格式化，同时供 TokenRow 展示与 TokenSearch
- * 按取值过滤使用（两处必须用同一份格式化逻辑，否则搜索框里能搜到的文本和页面上看到的文本不一致，
+/** 「取值」这一列的人类可读文本：按 token.type 分别格式化，同时供 TokenRow 展示与全站搜索索引
+ * （scripts/search-index-plugin.ts）的可搜索文字使用（两处必须用同一份格式化逻辑，否则搜索框里能搜到的文本和页面上看到的文本不一致，
  * 用户会觉得「明明写着这个值，怎么搜不到」）。theme 取哪个主题的取值（组件暗黑模式 D5），默认浅色。 */
 export function formatTokenValue(token: TokenEntry, theme: 'light' | 'dark' = 'light'): string {
   const value = tokenValueIn(token, theme)
@@ -237,20 +238,4 @@ export function tokenValueText(token: TokenEntry, theme: 'light' | 'dark'): stri
   if (!hasDarkValue(token)) return current
   const other = theme === 'dark' ? 'light' : 'dark'
   return `${current}（${THEME_LABEL[other]} ${formatTokenValue(token, other)}）`
-}
-
-/** 全局搜索（需求 3）：按路径、中文名、取值文本过滤 allCategorizedTokens；空查询返回全部。
- * 中文按子串直接匹配（`includes`），不做分词——搜索范围只是几百条变量的路径/中文名/取值文本，
- * 子串匹配已经够用，不需要架构方案 §7.1 给全站搜索设计的双字切分索引。 */
-export function searchTokens(query: string): TokenEntry[] {
-  const needle = query.trim().toLowerCase()
-  if (!needle) return []
-  return allCategorizedTokens.filter(
-    (t) =>
-      t.path.toLowerCase().includes(needle) ||
-      t.label.toLowerCase().includes(needle) ||
-      // 浅色、深色两个取值都能搜到（页面上两个都写着，组件暗黑模式 D5）
-      formatTokenValue(t, 'light').toLowerCase().includes(needle) ||
-      formatTokenValue(t, 'dark').toLowerCase().includes(needle),
-  )
 }
