@@ -2,6 +2,7 @@
 
 以代码为唯一标准的叮咚移动端设计系统：设计变量 → 组件（基础 + 业务）→ 页面与交互，并回写 Figma。
 
+- 参与贡献（分工、流程、谁拍板）：`CONTRIBUTING.md`；AI 改仓库时遵守的规则：`AGENTS.md`（Claude Code 经 `CLAUDE.md` 读到）
 - 总体架构方案：`docs/superpowers/specs/2026-09-24-ds-architecture-design.md`
 - 命名规范：`docs/conventions/naming.md`
 - Figma 变量回写操作说明（面向设计负责人）：`docs/guides/figma-writeback.md`
@@ -77,6 +78,7 @@ ui 层 35 个基础组件，biz 层 14 个业务组件，blocks 层 46 个楼层
 
 ```bash
 pnpm install
+pnpm gates                  # 门禁全套（约 3 分钟）：提合并请求前本地跑通，CI 跑的是同一份（tools/ci/gates.mjs）
 pnpm test                   # 全部包的单元/交互测试
 pnpm typecheck               # 全部包的类型检查
 pnpm census pages           # 列出 Figma 来源文件的页面

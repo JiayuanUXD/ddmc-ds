@@ -1,0 +1,39 @@
+# 门禁：每个合并请求、以及 main 上的每次提交，都跑一遍 tools/ci/gates.mjs（与本地 `pnpm gates` 是同一份）。
+#
+# 执行机要求：截图基准是 macOS 上的 Chromium 截出来的（*-chromium-darwin.png），所以必须在 Apple 芯片的 Mac 上跑。
+# 注册一台 Mac 作 GitLab Runner：shell 执行器、标签 macos，机器上装好 Node 24、`corepack enable`、
+# Playwright Chromium（`pnpm --filter @ddmc-ds/ui exec playwright install chromium`）。见 CONTRIBUTING.md 附录。
+# 执行机会运行任何分支上的代码：用专用的 Mac，至少用单独的系统账号。
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    # 已经有合并请求的分支只跑合并请求流水线，不重复跑分支流水线
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+stages:
+  - gates
+
+gates:
+  stage: gates
+  tags:
+    - macos
+  # 同一分支有新提交时，取消还没跑完的旧流水线
+  interruptible: true
+  timeout: 30m
+  script:
+    - uname -m
+    - node --version
+    - pnpm --version
+    - node tools/ci/gates.mjs
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      # 导出的 7 个单文件页面，审阅时可以下载打开看
+      - dist-html/
+      # 截图不一致时 Vitest 生成的实际截图与差异图
+      - "**/__screenshots__/**/*-[0-9].png"
+      - "**/.vitest-attachments/"
