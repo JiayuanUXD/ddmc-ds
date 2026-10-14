@@ -1,9 +1,0 @@
-
- RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/drop-component-values/tools/governance
-
-
- Test Files  1 passed (1)
-      Tests  7 passed (7)
-   Start at  11:16:42
-   Duration  152ms (transform 39ms, setup 0ms, import 71ms, tests 16ms, environment 0ms)
-

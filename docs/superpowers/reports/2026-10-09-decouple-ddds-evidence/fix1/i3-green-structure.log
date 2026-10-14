@@ -1,9 +1,0 @@
-
- RUN  v4.1.11 /Users/liujiayuan/App/ddmc-ds/.claude/worktrees/decouple-ddds/tools/structure
-
-
- Test Files  7 passed (7)
-      Tests  1367 passed (1367)
-   Start at  17:03:22
-   Duration  910ms (transform 1.15s, setup 0ms, import 2.02s, tests 1.32s, environment 0ms)
-

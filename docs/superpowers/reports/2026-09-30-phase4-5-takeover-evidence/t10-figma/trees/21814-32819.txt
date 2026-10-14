@@ -1,1 +1,0 @@
-COMPONENT "Property 1=常规" (21814:32819) 375x188

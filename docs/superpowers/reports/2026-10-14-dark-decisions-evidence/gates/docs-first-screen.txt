@@ -1,4 +1,0 @@
-206786 /assets/client-B8XFjZKo.js
-77430 /assets/docs-CnhQLw0v.js
-23822 /assets/main-BGXbwkwq.js
-首屏（index.html 同步加载的 JS，算法同 apps/docs/test/build-lazy.test.ts）合计 308038 字节， 3 个文件；预算 600,000

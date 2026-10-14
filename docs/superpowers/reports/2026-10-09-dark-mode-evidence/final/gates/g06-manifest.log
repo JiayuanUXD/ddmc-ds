@@ -1,7 +1,0 @@
-# 命令：pnpm manifest
-# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates2/clean（提交 0e05c346）
-# 开始：2026-10-13 16:17:15 CST
-$ pnpm --filter @ddmc-ds/page exec tsx scripts/manifest.ts
-已生成 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates2/clean/dist-manifest/：tokens.json（962 个设计变量）、components.json（49 个组件）、blocks.json（46 个楼层/骨架）、pages.json（7 个页面）
-# 结束：2026-10-13 16:17:17 CST
-exit=0

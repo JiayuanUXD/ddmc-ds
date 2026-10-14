@@ -1,7 +1,0 @@
-# 命令：pnpm governance check --phase 5
-# 检出：/Users/liujiayuan/App/ddmc-ds/.claude/worktrees/drop-component-values（提交 6e36eb3）
-# 开始：2026-10-09 11:16:29 CST
-$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts check --phase 5
-阶段 5 没有待确认项。
-# 结束：2026-10-09 11:16:29 CST
-exit=0

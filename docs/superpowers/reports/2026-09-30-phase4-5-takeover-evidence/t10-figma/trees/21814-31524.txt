@@ -1,1 +1,0 @@
-COMPONENT "地址" (21814:31524) 339x38 r=6 layout=V pad=0/0/0/0 gap=6

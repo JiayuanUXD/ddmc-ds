@@ -1,9 +1,0 @@
-icon-grid.label-color-standard: 新描述里找不到 ['38']
-icon-grid.label-color-small: 新描述里找不到 ['#333']
-ingredient-nutrition.title-text: 新描述里找不到 ['400', '600']
-profile-header.bg-glow-fade: 新描述里找不到 ['1']
-profile-header.notification-badge-offset: 新描述里找不到 ['-7']
-profile-header.bubble-offset: 新描述里找不到 ['-13']
-profile-header.subcard-bg: 新描述里找不到 ['#fff']
-swiper.indicator-dot-radius: 新描述里找不到 ['50']
-rows 511 flagged 8

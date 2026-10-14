@@ -1,9 +1,0 @@
-# 命令：首屏字节：apps/docs/dist/index.html 的 type=module 入口脚本 + modulepreload（build-lazy.test.ts 同一算法）
-# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/d6-gates2/clean（提交 0e05c346）
-# 开始：2026-10-13 16:17:32 CST
-23743	/assets/main-DPTvl3U6.js
-77430	/assets/docs-B3xyRlps.js
-206786	/assets/client-BbvO2QZF.js
-合计 307959 字节（3 个文件）
-# 结束：2026-10-13 16:17:32 CST
-exit=0

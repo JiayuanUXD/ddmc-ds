@@ -1,5 +1,0 @@
-$ pnpm tokens:build
-$ pnpm --filter @ddmc-ds/tokens run build
-$ tsx scripts/build.ts
-设计变量构建完成：packages/tokens/dist/
-exit=0

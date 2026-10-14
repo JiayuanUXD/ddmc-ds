@@ -3,7 +3,7 @@
 //
 // 扫描范围（解耦修复轮 1，评审 I-3）：git 跟踪的全部文件，加上未被 .gitignore 忽略的新文件——根目录的
 // package.json、scripts/、.github/、CLAUDE.md 等以后新增的文件都在内。只排除两类：
-//   1. 历史记录（current-files.ts 的 HISTORY：docs/superpowers/、docs/handoff/、governance/ 下的四个记录目录），原样保留；
+//   1. 历史记录（current-files.ts 的 HISTORY：docs/superpowers/ 的说明文件、governance/ 下的四个记录目录），原样保留；
 //   2. 逐行白名单（下面的 LINE_ALLOWLIST）：只放行列出的那几行，按整行精确匹配（比对整行文字的 sha256），
 //      同一文件里新增或改写的行照常检查。
 // node_modules 与未入库的构建产物（dist/、dist-manifest/、dist-html/ 等）被 .gitignore 忽略，自然不在其中；

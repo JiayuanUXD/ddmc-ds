@@ -1,6 +1,0 @@
-# RED（空态标记）：index.tsx 取 HEAD
-     × 空态容器带 data-part="empty-state"（逐页点击脚本据此识别「空态内切换」），有商品时没有它 98ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
-      Tests  1 failed | 8 skipped (9)
-# GREEN
-      Tests  9 passed (9)

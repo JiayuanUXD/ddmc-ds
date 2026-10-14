@@ -1,4 +1,0 @@
-     × tokens.darkDerived 摘要：写出业务页夜间稿上的走查标注（节点）与按裁定先取对照表与规则的做法 53ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
-AssertionError: 6887:1440: expected '组件暗黑模式的夜间取值里，没有照配色方案（Figma J8ggVhfJYK…' to contain '6887:1440'
-      Tests  1 failed | 16 passed (17)

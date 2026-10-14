@@ -1,1 +1,0 @@
-COMPONENT_SET "包装费" (19516:58225) 379x217 r=5 stroke=#9747FF sw=1 sa=INSIDE clip defs={Property 1:VARIANT=强制收取[强制收取|默认使用|默认不使用]}

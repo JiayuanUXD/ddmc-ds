@@ -1,7 +1,0 @@
-# 命令：pnpm manifest
-# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t15fix（提交 d0d12c0）
-# 开始：2026-10-08 20:58:47 CST
-$ pnpm --filter @ddmc-ds/page exec tsx scripts/manifest.ts
-已生成 /private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t15fix/dist-manifest/：tokens.json（883 个设计变量）、components.json（49 个组件）、blocks.json（46 个楼层/骨架）、pages.json（7 个页面）
-# 结束：2026-10-08 20:58:48 CST
-exit=0

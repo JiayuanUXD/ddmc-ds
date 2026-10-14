@@ -1,6 +1,0 @@
-# 命令：find packages apps -path '*/__screenshots__/*' -name '*-[0-9].png'；另查 -name '*-[0-9][0-9].png'
-# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t13（提交 f84b24b）
-# 开始：2026-10-08 19:38:34 CST
-# 没有失败截图
-# 结束：2026-10-08 19:38:34 CST
-exit=0

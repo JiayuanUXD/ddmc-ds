@@ -1,7 +1,0 @@
-# 命令：pnpm governance check --phase 4
-# 检出：/private/tmp/claude-633476574/-Users-liujiayuan-App-ddmc-ds/970d4047-f7f3-477b-93c8-22f0aef12d92/scratchpad/clean-t04（提交 eb98340）
-# 开始：2026-10-01 02:12:12 CST
-$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts check --phase 4
-阶段 4 没有待确认项。
-# 结束：2026-10-01 02:12:13 CST
-exit=0

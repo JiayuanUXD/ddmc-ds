@@ -1,8 +1,0 @@
-# 整修 B 评审 Minor-2 / 整体评审 Minor-9：许可声明脚本挪到 tools/third-party-notices 前后，文档站真实生产构建（pnpm docs:build）产出的 third-party-notices.txt 哈希对比
-## 挪动前：干净克隆 ab966bf（脚本仍在 apps/docs/scripts/），pnpm install --frozen-lockfile && pnpm docs:build
-b2b7f4a0af97a629453b8e855a78d71652ca3ed46902f02bd476be6c3abd23aa  apps/docs/dist/third-party-notices.txt
-   38016
-## 挪动后：工作树（ab966bf + 挪动改动），pnpm docs:build
-b2b7f4a0af97a629453b8e855a78d71652ca3ed46902f02bd476be6c3abd23aa  apps/docs/dist/third-party-notices.txt
-   38016
-逐字节相同（cmp exit=0）

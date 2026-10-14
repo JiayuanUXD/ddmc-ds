@@ -1,3 +1,0 @@
-$ pnpm --filter @ddmc-ds/governance exec tsx src/cli.ts resolve component.profileMemberStatesWithoutSource --phase 5 --status accepted --by 'Claude Code（设计负责人授权）' --note '设计负责人授权按推荐执行（2026-09-30）：Q4 取 A，已删除 ProfileHeader 的 black-gold（黑金）与 regular（非会员）变体、「有效绿卡」写法与 memberType/memberTitle/memberExpire 参数、「我的」页状态 regular（非会员态）与 mock profile.headerRegular、组件值 profile-header.black-gold-bg、profile-header.black-gold-text、profile-header.black-gold-tag-bg（接手 T9）'
-已记录 1 条决定（accepted）；还剩 1 条待确认。
-exit=0

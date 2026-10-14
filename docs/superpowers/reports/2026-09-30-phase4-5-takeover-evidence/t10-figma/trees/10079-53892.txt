@@ -1,1 +1,0 @@
-COMPONENT "广告位" (10079:53892) 357x90 r=12 fill=#FFFFFF
