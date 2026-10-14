@@ -3,7 +3,8 @@
 //   node docs/superpowers/reports/2026-10-14-docs-polish-evidence/scripts/shot.mjs <标签 before|after> <输出目录>
 // 「改前」是基线提交 014d2115 的工作区跑的开发服务器，「改后」是实现之后的工作区；Playwright 的 Chromium，1 倍像素。
 // 截这些：设计变量·颜色页顶部（浅色）；页面详情 /pages/cart（浅、深，整页）；页面总览 /pages（浅、深，视口）；
-// 三处下拉框（页面详情「状态」、动效页「时长」「缓动」）的特写，平时与键盘焦点各一张（浅、深）；窄视口（390）页面详情（浅色，整页）。
+// 三处下拉框（页面详情「状态」、动效页「时长」「缓动」）的特写，平时与键盘焦点各一张（浅、深）；窄视口（390）页面详情（浅色，整页）；
+// 全站搜索 #515151 与 515151 的结果（评审修复时加的，搜索弹窗）。评审修复的「改前」是提交 7450b4fe 的实现，「改后」是评审修复之后。
 // 仓库根目录按本文件的位置推出来，Playwright 从 apps/docs 的依赖里解析。
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -118,15 +119,32 @@ for (const theme of ['light', 'dark']) {
   await page.waitForTimeout(800)
   const facts = await page.evaluate(() => {
     const frame = document.querySelector('.docs-page-frame')
+    const box = frame.getBoundingClientRect()
     return {
       pageScrollWidth: document.documentElement.scrollWidth,
       pageClientWidth: document.documentElement.clientWidth,
+      frameLeft: box.left,
+      frameWidth: box.width,
       frameScrollWidth: frame.scrollWidth,
       frameClientWidth: frame.clientWidth,
     }
   })
   console.log(LABEL, '窄视口', JSON.stringify(facts))
   await page.screenshot({ path: save('page-detail-narrow'), fullPage: true })
+  await close()
+}
+
+// 6. 全站搜索按取值找设计变量（评审修复起加的）：#515151 与不带 # 的 515151，截搜索弹窗（浅色）
+for (const [name, query] of [
+  ['search-hex', '#515151'],
+  ['search-hex-bare', '515151'],
+]) {
+  const { page, close } = await open('/tokens/color', { height: 900 })
+  await page.keyboard.press('Meta+k')
+  const input = page.getByRole('combobox', { name: '搜索文档' })
+  await input.fill(query)
+  await page.waitForTimeout(500)
+  await page.locator('.docs-search-panel').screenshot({ path: save(name) })
   await close()
 }
 

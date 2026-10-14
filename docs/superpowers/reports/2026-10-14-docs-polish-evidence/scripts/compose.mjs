@@ -1,6 +1,7 @@
 // 把 shot.mjs 截的改前、改后图拼成对照图（左改前、右改后；宽图上下排）。用法（在仓库根目录）：
-//   node docs/superpowers/reports/2026-10-14-docs-polish-evidence/scripts/compose.mjs <截图目录> <输出目录>
-// 截图目录里是 before-*.png、after-*.png（shot.mjs 的输出）。页面详情、页面总览只取正文区域（去掉左侧目录与顶部栏，控制体积），其余整张用。
+//   node docs/superpowers/reports/2026-10-14-docs-polish-evidence/scripts/compose.mjs <截图目录> <输出目录> [--review]
+// 截图目录里是 before-*.png、after-*.png（shot.mjs 的输出）；带 --review 时读 review-before-*.png、review-after-*.png，只拼评审修复影响到的几张，
+// 文件名是 compare-review-*.png（窄视口页面详情、页面总览浅深、动效页那一行浅深、搜索 #515151 与 515151）。页面详情、页面总览只取正文区域（去掉左侧目录与顶部栏，控制体积），其余整张用。
 // 每张对照图顶上一条标签（改前 / 改后与这张图是什么），两张之间隔一条品红竖线（上下排时是横线）。1 倍像素。
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -9,8 +10,14 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('../../../../../', import.meta.url))
 const sharp = createRequire(join(ROOT, 'apps/docs/package.json'))('sharp')
-const [IN, OUT] = process.argv.slice(2)
-if (!IN || !OUT) throw new Error('用法：compose.mjs <截图目录> <输出目录>')
+const REVIEW = process.argv.includes('--review')
+const [IN, OUT] = process.argv.slice(2).filter((a) => a !== '--review')
+if (!IN || !OUT) throw new Error('用法：compose.mjs <截图目录> <输出目录> [--review]')
+const BEFORE = REVIEW ? 'review-before' : 'before'
+const AFTER = REVIEW ? 'review-after' : 'after'
+const BEFORE_TEXT = REVIEW ? '评审修复前' : '改前'
+const AFTER_TEXT = REVIEW ? '评审修复后' : '改后'
+const OUT_PREFIX = REVIEW ? 'compare-review-' : 'compare-'
 mkdirSync(OUT, { recursive: true })
 
 const LABEL = 28
@@ -36,11 +43,11 @@ async function load(file, crop) {
 
 /** 一对改前、改后：direction 'row' 左右排，'column' 上下排 */
 async function pair(name, title, { crop, direction = 'row' } = {}) {
-  const before = await load(`before-${name}.png`, crop)
-  const after = await load(`after-${name}.png`, crop)
+  const before = await load(`${BEFORE}-${name}.png`, crop)
+  const after = await load(`${AFTER}-${name}.png`, crop)
   const parts = [
-    { image: before, text: `改前 · ${title}` },
-    { image: after, text: `改后 · ${title}` },
+    { image: before, text: `${BEFORE_TEXT} · ${title}` },
+    { image: after, text: `${AFTER_TEXT} · ${title}` },
   ]
   const row = direction === 'row'
   const width = row ? before.width + GAP + after.width : Math.max(before.width, after.width)
@@ -61,7 +68,7 @@ async function pair(name, title, { crop, direction = 'row' } = {}) {
       }
     }
   }
-  const file = join(OUT, `compare-${name}.png`)
+  const file = join(OUT, `${OUT_PREFIX}${name}.png`)
   await sharp({ create: { width, height, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 1 } } })
     .composite(layers)
     .png({ compressionLevel: 9 })
@@ -103,6 +110,16 @@ async function selects(theme) {
 
 // 正文区域：1280 宽的视口里正文列从 x≈264 开始（左侧目录 220 + 外边距），到 1128 左右结束；顶部栏 100 高
 const ARTICLE = { left: 264, top: 100, width: 864 }
+if (REVIEW) {
+  await pair('page-detail-narrow', '页面详情 /pages/cart（390 宽，浅色）')
+  await pair('pages-overview-light', '页面总览 /pages（浅色）', { crop: { ...ARTICLE, height: 760 } })
+  await pair('pages-overview-dark', '页面总览 /pages（深色）', { crop: { ...ARTICLE, height: 760 } })
+  await pair('select-motion-light', '动效页「时长」「缓动」「播放」（浅色）', { direction: 'column' })
+  await pair('select-motion-dark', '动效页「时长」「缓动」「播放」（深色）', { direction: 'column' })
+  await pair('search-hex', '全站搜索 #515151（浅色）')
+  await pair('search-hex-bare', '全站搜索 515151（浅色）')
+  process.exit(0)
+}
 await pair('tokens-color-top', '设计变量 · 颜色页顶部（浅色）', { direction: 'column' })
 await pair('page-detail-light', '页面详情 /pages/cart（浅色）', { crop: ARTICLE })
 await pair('page-detail-dark', '页面详情 /pages/cart（深色）', { crop: ARTICLE })
