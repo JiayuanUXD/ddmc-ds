@@ -55,13 +55,13 @@
 
 - 外包 div 负责页面边距：左右与上方 `space.page.gutter`（9）；卡片宽度随容器，不写死。
 - 外框：白底、`radius.card`、裁切，下内边距 `order-item.fee-row-padding-y`（7.5，`25708:176021`）。
-- 商品卡片（`10204:25180`）：上下 `space.12`、左右 `space.15`、间距 `space.9`、子项靠右；下边线 0.5 `color.border.default`。卡片之间没有间距。
+- 商品卡片（`10204:25180`）：上下 `space.12`、左右 `space.15`、间距 `space.9`、子项靠右；下边线 0.5 `color.border.divider`（分割线；浅色与 `color.border.default` 同为 #E6E6E6，夜间 #515151，设计负责人 2026-10-14）。卡片之间没有间距。
   - 主行间距 `space.9`：商品图 `order-item.image-size`（75）、`radius.9`，叠加 `order-item.image-overlay`（#000000@0.03）；信息区间距 `space.12`：左列（间距 `space.6`）标题 `type-standard-14 text-primary` 两行省略，规格与单价 `type-standard-11 text-tertiary`，标签行间距 `space.3`；右列（间距 `space.6`，右对齐）实付 `type-standard-14 text-primary`、数量 `type-standard-11 text-tertiary`。没有划线价。
   - 标签用 ui `Tag` 尺寸 14：折扣 描边 `color.status.error-border`（#F9C4C5，ΔE2000 1.98）文字 `color.status.error`；营销 `color.bg.brand-subtle` 底、`color.status.success-border` 描边、`color.brand.default` 字，加 Right 2 12（Figma 是 Right 4 12，图标库没有，Right 2 12 同形），营销标签的右内边距比 Figma（0）多 3；说明 `color.bg.page` 底、`color.border.default` 描边（#E1E1E1，ΔE2000 1.10）、`color.text.tertiary` 字。
   - 按钮行间距 `space.6`：「申请退款」「加购物车」与 OrderActionBar 共用描边按钮（`../order-action-bar/order-button.tsx`）。
   - 提示条（`10204:24274`）：`bg-page`、`radius.9`、上下 `space.9` 左右 `space.6`、间距 `space.6`；标签 Tag 14 描边 `color.status.error-border` 文字 `color.status.error`；文案 `type-standard-12 text-secondary`。
   - 小贴士（`10204:24280`，在提示条之后——母版「提示」`10204:24266` 里提示条 y=0/38、小贴士 y=76）：高 `size.28`，左缩进 `space.15`；左块 `order-item.tip-label-bg` 渐变底 + 字图切图（`assets/tip-label.png`，T10 导出的 `I25708-176024-10204-24285.png`，高 `size.12`，左右 `space.10`）；右块 `bg-page`，文案 `type-standard-12 text-primary` + Right 2 12（`icon-secondary`）。
-- 「还有 N 种商品」（`25708:176028`）：整行按钮，上下 `space.12` 左右 `space.15`，间距 `space.3`，`type-standard-14 text-secondary` + Down 2 16（Figma 是向下的 Right 4 16，图标库里同形的是 Down 2），下边线 0.5 `color.border.default`。帧里这一行与费用行的实例宽 357（没拉满 372），按铺满实现。
+- 「还有 N 种商品」（`25708:176028`）：整行按钮，上下 `space.12` 左右 `space.15`，间距 `space.3`，`type-standard-14 text-secondary` + Down 2 16（Figma 是向下的 Right 4 16，图标库里同形的是 Down 2），下边线 0.5 `color.border.divider`。帧里这一行与费用行的实例宽 357（没拉满 372），按铺满实现。
 - 费用行（`10137:19073`）：上下 `order-item.fee-row-padding-y`、左右 `space.15`；费用名 `type-standard-14 text-tertiary`，金额 `type-standard-14 text-primary`，`highlight` 用 `type-header-14 text-price`。
 
 ## 常见误用

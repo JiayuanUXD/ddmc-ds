@@ -80,7 +80,8 @@ type Basis = 'spec' | 'rule' | 'unresolved'
 const SAME = Symbol('与浅色相同')
 
 /**
- * 53 个语义颜色（45 个颜色、8 个渐变）的夜间取值（解析后）与依据（D1 的 51 个，加 D3 的两个夜间专用图层 color.overlay.night-dim、image-dim）：
+ * 54 个语义颜色（46 个颜色、8 个渐变）的夜间取值（解析后）与依据（D1 的 51 个，加 D3 的两个夜间专用图层 color.overlay.night-dim、image-dim，
+ * 设计负责人 2026-10-14 裁定后新登记的 描边·分割线 color.border.divider）：
  * - spec：对照表里有这个白天取值，夜间就是对照表的夜间值（原值，经按原值登记的原始色）；
  * - rule：对照表里没有这个白天取值，按对照表的规则推出（规则写在源文件说明里）；
  * - unresolved：推不出，先取最接近规则的取值，等设计负责人确认（治理项 tokens.darkDerived）。
@@ -101,6 +102,8 @@ const EXPECTED: Record<string, { basis: Basis; dark: string | typeof SAME }> = {
   'color.border.default': { basis: 'spec', dark: '#2D2D2D' },
   // 设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151（原来按对照表规则「所有分割线换 6 号色」取 #2D2D2D）
   'color.border.subtle': { basis: 'rule', dark: '#515151' },
+  // 设计负责人 2026-10-14「分割线用 #515151」是全部分割线：从描边·默认里分出 描边·分割线（浅色同为 #E6E6E6），夜间 #515151；描边·默认只管外框描边
+  'color.border.divider': { basis: 'rule', dark: '#515151' },
   'color.border.brand': { basis: 'spec', dark: '#00B740' },
   'color.icon.primary': { basis: 'spec', dark: '#F9F9F9' },
   'color.icon.secondary': { basis: 'spec', dark: '#999999' },
@@ -235,8 +238,8 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
     dark = sourceTokens(DARK_FILE)
   })
 
-  it('color.light.json 里的 53 个语义颜色（45 个颜色、8 个渐变；D3 加了两个夜间专用图层）在 color.dark.json 里逐个写了夜间取值，不多不少；预期表也正好是这 53 个', () => {
-    expect(light.size).toBe(53)
+  it('color.light.json 里的 54 个语义颜色（46 个颜色、8 个渐变；D3 加了两个夜间专用图层，2026-10-14 加了 描边·分割线）在 color.dark.json 里逐个写了夜间取值，不多不少；预期表也正好是这 54 个', () => {
+    expect(light.size).toBe(54)
     expect([...dark.keys()].sort()).toEqual([...light.keys()].sort())
     expect(Object.keys(EXPECTED).sort()).toEqual([...light.keys()].sort())
     for (const [path, token] of dark) expect(token.$type, path).toBe(light.get(path)!.$type)
@@ -313,7 +316,8 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
       overridden.push(path)
     }
     // 设计负责人 2026-10-14：会员价格文字 #218F47 在对照表里是「彩色夜间不变」，为了夜间对比度不低于 4.5:1 没照这一行取
-    expect(overridden.sort()).toEqual(['color.border.subtle', 'color.icon.inverse', 'color.price.member', 'color.text.inverse'])
+    // 描边·分割线的白天取值 #E6E6E6 在对照表里是 #E6E6E6 → #2D2D2D，分割线按设计负责人的决定取 #515151
+    expect(overridden.sort()).toEqual(['color.border.divider', 'color.border.subtle', 'color.icon.inverse', 'color.price.member', 'color.text.inverse'])
   })
 
   // D1 评审 M1：说明里写的对比度要按当前的夜间底色算。设计负责人 2026-10-14 决定会员文字不低于 4.5:1 之后，说明写新取值在卡片底、页面底、
@@ -333,9 +337,9 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
   })
 
   // 设计负责人 2026-10-14：会员·文字从推不出、价格·会员从对照表改为按规则推出（文字颜色需特殊处理：夜间对比度不低于 4.5:1）
-  it('依据计数：对照表 31、按规则推出 16（D1 12 个，D3 两个夜间专用图层，2026-10-14 会员文字两个）、推不出 6', () => {
+  it('依据计数：对照表 31、按规则推出 17（D1 12 个，D3 两个夜间专用图层，2026-10-14 会员文字两个、描边·分割线一个）、推不出 6', () => {
     const count = (b: Basis) => Object.values(EXPECTED).filter((e) => e.basis === b).length
-    expect([count('spec'), count('rule'), count('unresolved')]).toEqual([31, 16, 6])
+    expect([count('spec'), count('rule'), count('unresolved')]).toEqual([31, 17, 6])
   })
 })
 
@@ -515,7 +519,8 @@ describe('暗色原始色只给夜间取值用', () => {
 // 验收记录（docs/superpowers/reports/2026-10-13-dark-mode-acceptance.md）§7 第 1–3 条，设计负责人原话「分割线用 #515151，其余按你的推荐」：
 // 1. 分割线夜间取 5 号色 #515151（color.neutral.675）：依据业务页走查标注「分割线统一改为5号色（即515151）」（Figma J8ggVhfJYKHceGctw21hOo 5834:21145）、
 //    「这5个弹窗分割线统一改为5号色（即515151）」（5834:23918），取代对照表规则「所有分割线在暗黑模式下都替换为6号色」；
-//    语义描边·浅与组件值里的分割线都改，描边·默认（对照表 #E6E6E6 → #2D2D2D，也用作描边）不在这次决定里；
+//    语义描边·浅与组件值里的分割线都改；主会话裁定（2026-10-14）：「分割线」是全部分割线，从描边·默认里分出语义 描边·分割线 color.border.divider
+//    （浅色同为 #E6E6E6，夜间 #515151），原来用描边·默认画分割线的组件改用它，描边·默认（对照表 #E6E6E6 → #2D2D2D）只管标签、胶囊、下拉框这类外框描边；
 // 2. 金色标签描边以夜间稿为准取 #7B5A1F（夜间稿 4 处深金标签与色板对比 gold (yyy) 都是它，对照表的 #735520 只有一处），登记新原始色 color.rank-gold.810；
 // 3. 会员文字夜间对比度不低于 4.5:1：换成会员绿色阶里更浅的一档（不换色相）。
 describe('设计负责人 2026-10-14 的决定：分割线、金色标签描边、会员文字', () => {
@@ -523,10 +528,14 @@ describe('设计负责人 2026-10-14 的决定：分割线、金色标签描边�
   const WALKTHROUGH = ['5834:21145', '5834:23918']
   const component = (name: string) => sourceTokens(`component/${name}.dark.json`)
   const componentLeaf = (path: string) => component(path.split('.')[0]!).get(path)!
-  /** 组件值里的分割线：中文标签带「分隔线、分割线、上边线」的 8 条，加上同时画普通券左右分区虚线的普通券描边 */
+  /**
+   * 组件值里的分割线：中文标签带「分隔线、分割线、上边线」的 9 条（裁定后新登记的底部导航上边线 tab-bar.top-border 是第 9 条），
+   * 加上同时画普通券左右分区虚线的普通券描边
+   */
   const DIVIDERS = [
     'checkout-address-delivery.remark-border', 'checkout-price-detail.subtotal-border', 'coupon-card.divider', 'coupon-card.member-divider',
     'coupon-card.regular-border', 'menu.divider', 'order-info-rows.divider', 'order-rider-panel.safety-divider', 'search-bar.divider-bg',
+    'tab-bar.top-border',
   ]
   const GOLD_BORDERS = ['promo-bar.gold-chip-border', 'promo-bar.surge-border', 'product-card.green-cashback-border']
   const MEMBER_TEXT = ['color.member.text', 'color.price.member']
@@ -540,16 +549,32 @@ describe('设计负责人 2026-10-14 的决定：分割线、金色标签描边�
     expect(leaf.$description).not.toMatch(/取 #2D2D2D/)
   })
 
-  it('分割线：组件值里的 9 条分割线夜间都是 #515151，引用语义颜色 描边·浅；说明写决定与走查标注，不再写「按裁定先取规则，交设计负责人定」', () => {
+  it('分割线：组件值里的 10 条分割线夜间都是 #515151，引用语义颜色 描边·分割线；说明写决定与走查标注，不再写「按裁定先取规则，交设计负责人定」', () => {
     for (const p of DIVIDERS) {
       const leaf = componentLeaf(p)
-      expect(leaf.$value, p).toBe('{color.border.subtle}')
+      expect(leaf.$value, p).toBe('{color.border.divider}')
       expect(darkOf(byPath.get(p)!), p).toBe('#515151')
       for (const word of [DECIDED, ...WALKTHROUGH]) expect(leaf.$description, `${p} 的说明要写「${word}」`).toContain(word)
       expect(leaf.$description, p).not.toContain('交设计负责人定')
     }
     const labelled = manifest.tokens.filter((t) => t.tier === 'component' && t.type === 'color' && /分隔线|分割线|上边线/.test(t.label ?? '')).map((t) => t.path)
     for (const p of labelled) expect(DIVIDERS, p).toContain(p)
+  })
+
+  it('分割线：语义 描边·分割线 color.border.divider 浅色与 描边·默认 引用同一个原始色（#E6E6E6），夜间 #515151（color.neutral.675）；描边·默认夜间仍按对照表取 #2D2D2D，只管外框描边', () => {
+    const lightLeaf = sourceTokens(LIGHT_FILE).get('color.border.divider')
+    expect(lightLeaf, '缺语义颜色 color.border.divider').toBeDefined()
+    expect(lightLeaf!.$value).toBe(sourceTokens(LIGHT_FILE).get('color.border.default')!.$value)
+    expect(lightLeaf!.$extensions?.['com.ddmc']?.label).toBe('描边·分割线')
+    const entry = byPath.get('color.border.divider')!
+    expect(lightOf(entry)).toBe('#E6E6E6')
+    expect(darkOf(entry)).toBe('#515151')
+    expect(entry.utilities).toEqual(['border-divider'])
+    expect(tokensCssDarkLine('--color-border-divider')).toBe('--color-border-divider: #515151;')
+    const darkLeaf = sourceTokens(DARK_FILE).get('color.border.divider')!
+    expect(darkLeaf.$value).toBe('{color.neutral.675}')
+    for (const word of [DECIDED, ...WALKTHROUGH]) expect(darkLeaf.$description, word).toContain(word)
+    expect(darkOf(byPath.get('color.border.default')!)).toBe('#2D2D2D')
   })
 
   it('分割线：组件值里夜间仍是 #2D2D2D 的只剩这 6 个，都不是分割线（缺货描边、标签底、规格占位图标、不可选勾选按钮底、步进器分段格描边）', () => {

@@ -115,3 +115,21 @@ describe('示例的衬底跟随主题（评审 I2：原来写死 #F5F5F5 或浅�
   }
 })
 
+// 设计负责人 2026-10-14 决定分割线夜间取 #515151（依据业务页走查标注 Figma J8ggVhfJYKHceGctw21hOo 5834:21145、5834:23918；商详夜间稿的走查说明 3737:6444
+// 第 5 条也记了「猜你喜欢」标题的横线应是 515151）。主会话裁定这是全部分割线：原来用描边·默认画的线改用 描边·分割线（浅色同为 #E6E6E6）
+describe('分割线（设计负责人 2026-10-14 决定取 #515151；原来用描边·默认画的线改用 描边·分割线）', () => {
+  it('商品信息列表的虚线（标题下、行与行之间）、分割标题两侧的细线夜间 #515151，浅色仍是 #E6E6E6', async () => {
+    for (const [theme, color] of [['dark', '#515151'], ['light', '#E6E6E6']] as const) {
+      const list = await renderIn(theme, 'ProductInfoList', 'default')
+      const dashed = [...list.container.querySelectorAll<HTMLElement>('div')].filter((d) => getComputedStyle(d).borderBottomStyle === 'dashed')
+      expect(dashed.length, theme).toBeGreaterThan(1)
+      for (const d of dashed) expect(getComputedStyle(d).borderBottomColor, `ProductInfoList ${theme}`).toBe(rgb(color))
+      await list.unmount()
+      const title = await renderIn(theme, 'DividerTitle', 'default')
+      const lines = [...title.container.querySelectorAll<HTMLElement>('[data-part="线"]')]
+      expect(lines.length, theme).toBe(2)
+      for (const l of lines) expect(getComputedStyle(l).backgroundColor, `DividerTitle ${theme}`).toBe(rgb(color))
+      await title.unmount()
+    }
+  })
+})

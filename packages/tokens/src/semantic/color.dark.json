@@ -149,6 +149,18 @@
         },
         "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#E6E6E6 → #2D2D2D；与对照表的规则「所有分割线在暗黑模式下都替换为 6 号色（即 #2D2D2D）」一致"
       },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.neutral.675}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "rule",
+            "darkSpecOverride": "#E6E6E6 → #2D2D2D"
+          }
+        },
+        "$description": "按规则推出：设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151（color.neutral.675），依据业务页走查标注「分割线统一改为5号色（即515151）」（Figma J8ggVhfJYKHceGctw21hOo 5834:21145）、「这5个弹窗分割线统一改为5号色（即515151）」（5834:23918），取代对照表的规则「所有分割线在暗黑模式下都替换为 6 号色（即 #2D2D2D）」；主会话裁定这是全部分割线。浅色取值 #E6E6E6 在对照表里是 #E6E6E6 → #2D2D2D（描边·默认 照这一行取），分割线按决定没照它取"
+      },
       "subtle": {
         "$type": "color",
         "$value": "{color.neutral.675}",

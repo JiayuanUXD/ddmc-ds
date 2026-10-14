@@ -242,6 +242,36 @@ describe('分割线（设计负责人 2026-10-14 决定取 5 号色 #515151，�
   })
 })
 
+// 主会话裁定（2026-10-14）：「分割线」是全部分割线——原来用描边·默认画的订单商品行下边线、商详规格之间的竖线改用 描边·分割线（浅色同为 #E6E6E6，夜间 #515151）；
+// 同一个楼层里的标签、胶囊外框仍用描边·默认（夜间按对照表 #2D2D2D），不跟着变
+describe('描边·默认画的分割线改用 描边·分割线（主会话裁定 2026-10-14），外框描边不变', () => {
+  /** 行内样式写了 0.5px 实线下边线的元素（楼层里的 hairlineBottom） */
+  const hairlines = (root: ParentNode) => [...root.querySelectorAll<HTMLElement>('div, button')].filter((d) => d.style.borderBottom.includes('solid'))
+  it('订单商品行的下边线夜间 #515151、浅色 #E6E6E6；同一楼层灰色说明标签的外框夜间仍是 #2D2D2D', async () => {
+    for (const [theme, color] of [['dark', '#515151'], ['light', '#E6E6E6']] as const) {
+      const screen = await renderIn(theme, 'OrderItem')
+      const lines = hairlines(screen.container)
+      expect(lines.length, theme).toBeGreaterThan(0)
+      for (const l of lines) expect(getComputedStyle(l).borderBottomColor, theme).toBe(rgb(color))
+      if (theme === 'dark') {
+        const tag = [...screen.container.querySelectorAll<HTMLElement>('[data-ddmc-component="Tag"]')].find((t) => t.textContent === '不支持开发票')!
+        expect(getComputedStyle(tag).borderTopColor, '标签外框不是分割线').toBe(rgb('#2D2D2D'))
+      }
+      await screen.unmount()
+    }
+  })
+
+  it('商详规格之间的竖线夜间 #515151、浅色 #E6E6E6', async () => {
+    for (const [theme, color] of [['dark', '#515151'], ['light', '#E6E6E6']] as const) {
+      const screen = await renderIn(theme, 'ProductSummary')
+      const seps = [...screen.container.querySelectorAll<HTMLElement>('span.h-28')].filter((s) => s.style.background !== '')
+      expect(seps.length, theme).toBeGreaterThan(0)
+      for (const s of seps) expect(getComputedStyle(s).backgroundColor, theme).toBe(rgb(color))
+      await screen.unmount()
+    }
+  })
+})
+
 // 设计负责人 2026-10-14 决定金色标签描边以夜间稿为准取 #7B5A1F（夜间稿 4 处深金标签 6105:6064、3777:76557、3777:66965、4953:44772 与色板对比 7768:8400 gold (yyy)）
 describe('促销栏的金色标签描边（设计负责人 2026-10-14 按夜间稿取 #7B5A1F，Figma J8ggVhfJYKHceGctw21hOo 3777:76557）', () => {
   it('「膨胀」标签与金色券的描边夜间都是 #7B5A1F；浅色仍是 #E3CA9E', async () => {

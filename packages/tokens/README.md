@@ -143,13 +143,15 @@ dist/           构建产物（提交进仓库，见下）
 
 ### 语义颜色的夜间取值（`src/semantic/color.dark.json`）
 
-53 个语义颜色（45 个颜色、8 个渐变；D1 的 51 个，加 D3 的两个夜间专用图层）逐个写了夜间取值，每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`：
+54 个语义颜色（46 个颜色、8 个渐变；D1 的 51 个，加 D3 的两个夜间专用图层、2026-10-14 裁定后的 描边·分割线）逐个写了夜间取值，每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`：
 
 - `spec`（31 个）：白天取值在对照表里有，夜间取对照表的原值（经上面的原始色），页面底、卡片底、主要文字与主要图标分别是
   `#0C0C0C`、`#1F1F1F`、`#F9F9F9`。
-- `rule`（16 个）：对照表里没有（或按用途没照对照表取），按对照表的规则推出——反白文字与图标不变（按钮填充色不变）；`color.border.subtle` 用作分割线，
+- `rule`（17 个）：对照表里没有（或按用途没照对照表取），按对照表的规则推出——反白文字与图标不变（按钮填充色不变）；`color.border.subtle` 用作分割线，
   设计负责人 2026-10-14 决定取 5 号色 `#515151`（依据业务页走查标注「分割线统一改为5号色（即515151）」5834:21145、「这5个弹窗分割线统一改为5号色（即515151）」
-  5834:23918；原来按对照表规则「所有分割线换 6 号色」取 `#2D2D2D`）；品牌、会员的按下态与 6 个彩色渐变不变（彩色夜间不变）；`color.member.subtle`（`#EFF7F2`）与对照表的绿色浅底色差 1.00，
+  5834:23918；原来按对照表规则「所有分割线换 6 号色」取 `#2D2D2D`）；主会话裁定这是全部分割线，从 描边·默认 里分出 描边·分割线 `color.border.divider`
+  （浅色同为 `#E6E6E6`，工具类 `border-divider`；夜间 `#515151`，白天取值对照表是 `#E6E6E6 → #2D2D2D`，记 `darkSpecOverride`），原来用 描边·默认 画的分割线都改用它，
+  描边·默认 只管标签、胶囊、下拉框这类外框描边，夜间仍按对照表取 `#2D2D2D`。描边·浅 与 描边·分割线 夜间同值，分工在浅色：前者是更浅的 `#F5F5F5`（购物车、分类页、弹窗按钮行等处按设计稿画的浅线），后者是默认深浅 `#E6E6E6`；品牌、会员的按下态与 6 个彩色渐变不变（彩色夜间不变）；`color.member.subtle`（`#EFF7F2`）与对照表的绿色浅底色差 1.00，
   按合并规则取同一夜间值；D3 的 `color.overlay.night-dim`、`color.overlay.image-dim` 白天全透明，夜间按规则「全局叠加16%#000000」
   「背景图叠加60%的黑色」取黑色 16%、60%；会员文字 `color.member.text`（白天 `#006600`）与会员价格 `color.price.member`（白天 `#218F47`，对照表是彩色不变）按规则「文字颜色或透明度需特殊处理」
   与设计负责人 2026-10-14 的决定（会员文字夜间对比度不低于 4.5:1）取会员绿色阶里更浅的一档 `#5EBC79`（`color.member-green.300`）：卡片底上 7.02:1、页面底上 8.33:1、会员浅底上 6.06:1
@@ -164,7 +166,7 @@ dist/           构建产物（提交进仓库，见下）
 
 ### 组件值的夜间取值（`src/component/<组件>.dark.json`，组件暗黑模式 D2）
 
-203 个颜色类组件值（D2 的 197 个，加 D3 的 `home-indicator.bar-color`、D4 的 5 个，见下方「组件逐个核对时补的设计变量」一节）每个都有着落，二者只居其一（`test/dark-components.test.ts` 守卫）。颜色类按取值认，不只看 `$type`：`color`、`gradient`、
+204 个颜色类组件值（D2 的 197 个，加 D3 的 `home-indicator.bar-color`、D4 的 5 个，见下方「组件逐个核对时补的设计变量」一节，2026-10-14 裁定后的底部导航上边线 `tab-bar.top-border`）每个都有着落，二者只居其一（`test/dark-components.test.ts` 守卫）。颜色类按取值认，不只看 `$type`：`color`、`gradient`、
 `shadow` 195 个，加上 `$type` 是 `string`、取值里带颜色的 2 个（`keyboard.key-shadow`、`switch.thumb-shadow` 两个 box-shadow 原始写法）——
 取值里有颜色字面值、或引用了颜色类设计变量的都算（D2 评审 I3）。
 
@@ -174,14 +176,14 @@ dist/           构建产物（提交进仓库，见下）
   **耦合**：其中 9 个营销标签与角标（`faq.question-tag-bg` → 状态·警示，`promo-bar.red-chip-*`、`tag.bg-red-subtle`、`price-estimate.header-bg` → 状态·错误浅底/描边，
   `product-card.tag-blue-*`、`service-bar.delivery-badge-*`、`tag.bg-blue-subtle` → 状态·信息浅底/描边）只是取值与状态语义色相同，角色并不完全对应；
   以后调整状态色时，这些营销标签会跟着变（D2 评审 M7）。
-- **写进 `<组件>.dark.json`**（184 个）：每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`，说明写出处与理由。
+- **写进 `<组件>.dark.json`**（185 个）：每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`，说明写出处与理由。
   **取舍顺序**（主会话裁定 2）：对照表与对照表写明的规则 → 对照表外的看夜间设计稿 → 都没有的推不出。依据比语义层多一种：
   - `spec`（9 个，含 D3 跟随页面主题的横条、D4 商详规格占位图标；D4 把勾选按钮未选中描边改按 checkbox 规则，移到 `rule`；2026-10-14 金色标签描边 3 个改按夜间稿，移到 `design`）：白天取值在对照表里有，夜间取对照表原值；
   - `design`（76 个，D4 加底部导航底、会员券面额文字与按钮文字；2026-10-14 加金色标签描边 3 个）：对照表与规则管不到的，照夜间设计稿取——`Figma J8ggVhfJYKHceGctw21hOo 7768:8135`「暗夜模式配色方案 — Light / Dark 色板对比」
     与各业务页的夜间稿，说明写节点（都登记在 `tools/structure/test/fixtures/figma-verified-nodes.json`）。金色标签描边（`promo-bar.gold-chip-border`、`surge-border`、
     `product-card.green-cashback-border`）设计负责人 2026-10-14 决定以夜间稿为准取 `#7B5A1F`（新原始色 `color.rank-gold.810`，见下表后一段），不照对照表的 `#E3CA9E → #735520`（写 `darkSpecOverride`）；
-  - `rule`（58 个）：按对照表写明的规则推出——彩色不变、按钮填充色不变、**所有分割线换 5 号色 `#515151`**（设计负责人 2026-10-14 决定，依据业务页走查标注，
-    取代对照表规则里的 6 号色 `#2D2D2D`；9 条组件分割线引用语义 描边·浅，提单页夜间稿仍画 `#2D2D2D` 的两条记 `darkDesignOverride`）、标签填充色换 6 号色、
+  - `rule`（59 个）：按对照表写明的规则推出——彩色不变、按钮填充色不变、**所有分割线换 5 号色 `#515151`**（设计负责人 2026-10-14 决定，依据业务页走查标注，
+    取代对照表规则里的 6 号色 `#2D2D2D`；10 条组件分割线引用语义 描边·分割线，提单页、底部导航夜间稿仍画 `#2D2D2D` 的三条记 `darkDesignOverride`）、标签填充色换 6 号色、
     checkbox 描边换 3 号色 `#999999`、不可选的 checkbox 填充换 6 号色 `#2D2D2D`、描边换 4 号色 `#5C5C5C`（对照表所在页的配色说明，D4 核对时补上）、
     「背景图叠加60%的黑色」（背景氛围层与图上遮罩本身不变，由 D3 的背景压暗层统一压暗）、色差小于 2 归到对照表的那一行；
     色差超过 2 的，只有用途明确对得上色板对比里写了用途的那一行（如 7768:8176「划线价文字」）才按用途归行，用途优先于色差（D2 评审 M6）；
@@ -196,7 +198,7 @@ dist/           构建产物（提交进仓库，见下）
   大号文字的最低标准；小字按正文 4.5:1 浅色稿里本来就有不少达不到，不强求）。达不到的必须列为推不出，说明里写对比度（D2 评审 I1）。
 - 浅色解析值一条都不变：`test/fixtures/component-colors-light.json` 是 D2 之前的产物里全部颜色类组件值的浅色解析值，逐条比对；D3 新增的组件值单独钉住浅色解析值。
 
-夜间取值变了的组件值（100 个）进 tokens.css 的组件与语义深色块、跟随系统块与显式浅色块。夜间设计稿里的新取值按原值登记成原始色（19 个，
+夜间取值变了的组件值（101 个）进 tokens.css 的组件与语义深色块、跟随系统块与显式浅色块。夜间设计稿里的新取值按原值登记成原始色（19 个，
 其中 6 个带透明度；`rank-gold.860`、`865`、`red.350`、`600`、`yellow.800` 只作透明色的底色登记，不直接引用）：
 
 | 夜间设计稿 | 原始色 | 说明 |
@@ -474,7 +476,8 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 | `color.bg.page/card` | `neutral.50`、`white.1000` | 页面底与卡片底 |
 | `color.bg.brand`、`color.bg.brand-subtle` | 别名 `color.brand.default`/`.subtle` | `bg.brand-subtle` 单独生成 `bg-brand-subtle`（先出现，见下） |
 | `color.bg.mask` | 别名 `color.overlay.mask` | |
-| `color.border.default/subtle` | `neutral.100`、`neutral.50` | |
+| `color.border.default/subtle` | `neutral.100`、`neutral.50` | 描边·默认只管外框描边；描边·浅是浅分割线 |
+| `color.border.divider` | `neutral.100` | 描边·分割线：浅色与描边·默认同值，夜间 `#515151`（设计负责人 2026-10-14 决定，主会话裁定后单独登记） |
 | `color.border.brand` | 别名 `color.brand.default` | |
 | `color.icon.*` | 与 `color.text.*` 平行 | |
 | `color.brand.default/pressed/subtle` | `green.500/700/50` | |

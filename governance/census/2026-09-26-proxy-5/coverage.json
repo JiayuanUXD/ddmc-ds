@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-09T06:38:51.461Z",
+  "generatedAt": "2026-10-14T03:31:12.570Z",
   "census": "2026-09-26-proxy-5",
   "total": {
     "occurrences": 1819,
@@ -1473,7 +1473,8 @@
       "status": "exact",
       "token": "color.border.default",
       "tokens": [
-        "color.border.default"
+        "color.border.default",
+        "color.border.divider"
       ],
       "distance": 0,
       "samples": [

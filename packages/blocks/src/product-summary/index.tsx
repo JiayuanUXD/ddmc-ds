@@ -126,7 +126,7 @@ export const productSummaryBlock = defineBlock({
               <div className="flex h-full items-center gap-16 overflow-x-auto px-12" style={{ scrollbarWidth: 'none' }}>
                 {props.attributes.map((attr, i) => (
                   <span key={`${attr.name}-${attr.value}-${i}`} className="flex shrink-0 items-center gap-16">
-                    {i > 0 && <span className="h-28 shrink-0" style={{ width: vars.size['0-5'], background: vars.color.border.default }} />}
+                    {i > 0 && <span className="h-28 shrink-0" style={{ width: vars.size['0-5'], background: vars.color.border.divider }} />}
                     <span className="flex shrink-0 flex-col gap-6 whitespace-nowrap">
                       <span className={i === 0 ? 'type-header-14 text-brand-pressed' : 'type-header-14'} style={i === 0 ? undefined : { color: vars.productSummary.attributeValueText }}>
                         {attr.value}

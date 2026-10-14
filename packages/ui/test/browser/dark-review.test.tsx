@@ -101,13 +101,15 @@ describe('底部导航 TabBar（Figma J8ggVhfJYKHceGctw21hOo 2102:33436 分类�
     return { screen, tabs, bar: screen.container.querySelector<HTMLElement>('[data-ddmc-component="TabBar"]')! }
   }
 
-  it('2102:33437 底板：夜间是卡片底 #1F1F1F（浅色仍是页面底 #F5F5F5），上边线 #2D2D2D', async () => {
+  // 上边线：设计负责人 2026-10-14 决定分割线取 #515151（主会话裁定：包括底部导航上边线）；夜间稿 2102:33437 画的是 #2D2D2D，组件值 tab-bar.top-border 记反向证据
+  it('2102:33437 底板：夜间是卡片底 #1F1F1F（浅色仍是页面底 #F5F5F5）；上边线是分割线，夜间 #515151（夜间稿是 #2D2D2D，按设计负责人 2026-10-14 的决定不照它取），浅色仍是 #E6E6E6', async () => {
     const dark = await renderTabBar('dark')
     expect(getComputedStyle(dark.bar).backgroundColor).toBe(rgb('#1F1F1F'))
-    expect(getComputedStyle(dark.bar).borderTopColor).toBe(rgb('#2D2D2D'))
+    expect(getComputedStyle(dark.bar).borderTopColor).toBe(rgb('#515151'))
     await dark.screen.unmount()
     const light = await renderTabBar('light')
     expect(getComputedStyle(light.bar).backgroundColor).toBe(rgb('#F5F5F5'))
+    expect(getComputedStyle(light.bar).borderTopColor).toBe(rgb('#E6E6E6'))
   })
 
   it('2102:33440、2102:33450、2102:33451 未选中的切图图标：夜间换成 #F9F9F9 的单色图层（切图隐藏）；浅色仍画原切图', async () => {
@@ -205,7 +207,8 @@ describe('勾选按钮 checkbox（Figma J8ggVhfJYKHceGctw21hOo「我的-收藏�
 
 // 设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151（依据业务页走查标注 Figma J8ggVhfJYKHceGctw21hOo 5834:23918「这5个弹窗分割线统一改为5号色（即515151）」、
 // 5834:21145「分割线统一改为5号色（即515151）」）。弹窗按钮行的分割线用语义 描边·浅，气泡菜单的分隔线是组件值 menu.divider（夜间引用 描边·浅）。
-// 底部导航的上边线用 描边·默认（对照表 #E6E6E6 → #2D2D2D，夜间稿 2102:33437 也是 #2D2D2D），不在这次决定里，见上面底部导航的用例
+// 主会话裁定：「分割线」是全部分割线——原来用描边·默认（#E6E6E6）画的单元格、页签、分段筛选的下沿线改用 描边·分割线 color.border.divider（浅色同值，夜间 #515151），
+// 底部导航上边线见上面底部导航的用例；描边·默认只管外框描边，夜间仍按对照表取 #2D2D2D
 describe('分割线（设计负责人 2026-10-14 决定取 5 号色 #515151，依据 Figma J8ggVhfJYKHceGctw21hOo 5834:23918、5834:21145 走查标注）', () => {
   it('弹窗按钮行的分割线夜间 #515151，浅色仍是 #F5F5F5', async () => {
     const confirm = demos.Dialog!.find((d) => d.name === 'confirm')!
@@ -215,6 +218,22 @@ describe('分割线（设计负责人 2026-10-14 决定取 5 号色 #515151，�
       expect(lines.length, theme).toBeGreaterThan(0)
       for (const l of lines) expect(getComputedStyle(l).borderTopColor, theme).toBe(rgb(color))
       await screen.unmount()
+    }
+  })
+
+  it('单元格的行分割线、页签的下沿线、分段筛选的下沿线（原来用描边·默认）夜间 #515151，浅色仍是 #E6E6E6', async () => {
+    const cases: [contract: string, name: string, pick: (root: HTMLElement) => HTMLElement, side: 'borderBottomColor'][] = [
+      ['Cell', 'default', (root) => root.querySelector<HTMLElement>('.border-b')!, 'borderBottomColor'],
+      ['Tabs', 'two-column', (root) => root.querySelector<HTMLElement>('[role="tablist"]')!, 'borderBottomColor'],
+      ['SegmentedFilter', 'default', (root) => root.querySelector<HTMLElement>('[data-ddmc-component="SegmentedFilter"]')!, 'borderBottomColor'],
+    ]
+    for (const [contract, name, pick, side] of cases) {
+      const d = demos[contract]!.find((x) => x.name === name)!
+      for (const [theme, color] of [['dark', '#515151'], ['light', '#E6E6E6']] as const) {
+        const screen = await render(<div data-theme={theme}>{d.render()}</div>)
+        expect(getComputedStyle(pick(screen.container))[side], `${contract} ${theme}`).toBe(rgb(color))
+        await screen.unmount()
+      }
     }
   })
 

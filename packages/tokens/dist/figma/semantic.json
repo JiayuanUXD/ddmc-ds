@@ -126,6 +126,22 @@
           }
         }
       },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "分割线颜色：单元格行分割线、页签与分段筛选的下沿线、底部导航上边线、行间线、分区线等。浅色与 描边·默认 同值（#E6E6E6，color.neutral.100）；设计负责人 2026-10-14 决定分割线夜间取 #515151，主会话裁定这是全部分割线，所以从 描边·默认 里分出来单独登记（描边·默认 只管标签、胶囊、下拉框这类外框描边，夜间按对照表取 #2D2D2D）",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "描边·分割线",
+            "provisional": true,
+            "figmaPath": "color/border/divider",
+            "modes": {
+              "light": "#E6E6E6",
+              "dark": "#515151"
+            }
+          }
+        }
+      },
       "subtle": {
         "$type": "color",
         "$value": "{color.neutral.50}",

@@ -35,6 +35,8 @@ const RULE = [
   'color.overlay.night-dim', 'color.overlay.image-dim',
   // 设计负责人 2026-10-14 决定会员文字夜间对比度不低于 4.5:1（对照表的规则「文字颜色或透明度需特殊处理」）：会员·文字从推不出、价格·会员从对照表移过来
   'color.member.text', 'color.price.member',
+  // 主会话裁定（2026-10-14）：「分割线」是全部分割线，从描边·默认里分出 描边·分割线（浅色 #E6E6E6，夜间 #515151）
+  'color.border.divider',
 ]
 const UNRESOLVED = [
   'color.bg.mask', 'color.overlay.mask', 'color.status.warning-border', 'color.status.warning-subtle',
@@ -126,17 +128,17 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
   // D2 起组件值按规则推出的、推不出的也列在这里（评审修复后 58、39）；D3 加两个夜间专用图层（按规则推出）
   // D4：品控溯源标题字的渐变与叠加层从按规则推出改为推不出（卡片底改深后看不清），字母键底新增为推不出，会员券面额文字从推不出改按夜间稿
   // 设计负责人 2026-10-14：会员·文字（推不出）、价格·会员（对照表）改为按规则推出（会员文字夜间对比度不低于 4.5:1）
-  it('tokens.darkDerived：列出没照对照表逐值取的 22 个语义颜色（按规则推出 16、推不出 6）与 99 个组件值（按规则推出 58、推不出 41），每条带推导理由', () => {
+  it('tokens.darkDerived：列出没照对照表逐值取的 23 个语义颜色（按规则推出 17、推不出 6）与 100 个组件值（按规则推出 59、推不出 41），每条带推导理由', () => {
     const detail = item('tokens.darkDerived').detail!
     const rule = linePaths(detail, '[按规则推出] ')
     const unresolved = linePaths(detail, '[推不出] ')
     expect(rule.filter(isSemantic).sort()).toEqual(RULE.slice().sort())
     expect(unresolved.filter(isSemantic).sort()).toEqual(UNRESOLVED.slice().sort())
-    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(58)
+    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(59)
     expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(41)
     for (const line of detail.split('\n').filter((l) => l.startsWith('['))) expect(line.split('：').slice(2).join('：').length, line).toBeGreaterThan(20)
-    expect(item('tokens.darkDerived').summary).toMatch(/语义颜色按规则推出 16 个、推不出 6 个/)
-    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 58 个、推不出 41 个/)
+    expect(item('tokens.darkDerived').summary).toMatch(/语义颜色按规则推出 17 个、推不出 6 个/)
+    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 59 个、推不出 41 个/)
   })
 
   // 评审修复 I2：分割线按规则取 #2D2D2D，夜间稿的 #515151 是反向证据。设计负责人 2026-10-14 决定分割线取 5 号色 #515151（依据业务页走查标注），
@@ -144,15 +146,19 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
   it('tokens.darkDerived：分割线按设计负责人 2026-10-14 的决定取 #515151；夜间稿仍画 #2D2D2D 的 2 条，detail 写出夜间稿的节点与取值；摘要不再问「分割线夜间是 #2D2D2D 还是 #515151」', () => {
     const i = item('tokens.darkDerived')
     const lines = i.detail!.split('\n')
-    for (const [p, ev] of [['checkout-address-delivery.remark-border', '6105:5813 是 #2D2D2D'], ['checkout-price-detail.subtotal-border', '6105:5929 是 #2D2D2D']]) {
+    for (const [p, ev] of [['checkout-address-delivery.remark-border', '6105:5813 是 #2D2D2D'], ['checkout-price-detail.subtotal-border', '6105:5929 是 #2D2D2D'], ['tab-bar.top-border', '2102:33437 是 #2D2D2D']]) {
       const line = lines.find((l) => l.includes(` ${p}：`))
-      expect(line, p).toContain(`→ 夜间 #515151（{color.border.subtle}）（夜间稿 ${ev}，没照它取）`)
+      expect(line, p).toContain(`→ 夜间 #515151（{color.border.divider}）`)
+      expect(line, p).toContain(`（夜间稿 ${ev}，没照它取）`)
     }
     for (const p of ['order-info-rows.divider', 'coupon-card.divider', 'coupon-card.member-divider', 'coupon-card.regular-border']) {
       const line = lines.find((l) => l.includes(` ${p}：`))
-      expect(line, p).toContain('→ 夜间 #515151（{color.border.subtle}）；')
+      expect(line, p).toContain('→ 夜间 #515151（{color.border.divider}）；')
     }
-    expect(lines.filter((l) => /（夜间稿 \d+:\d+ 是 #[0-9A-F]{6}，没照它取）/.test(l))).toHaveLength(2)
+    expect(lines.filter((l) => /（夜间稿 \d+:\d+ 是 #[0-9A-F]{6}，没照它取）/.test(l))).toHaveLength(3)
+    // 主会话裁定（2026-10-14）：描边·默认画的分割线也改用 描边·分割线，摘要写分工，不再问「要不要一起改」
+    expect(i.summary).toMatch(/color\.border\.divider[^。]*#515151/)
+    expect(i.summary).not.toContain('要不要一起改成 #515151')
     expect(i.summary).not.toContain('#2D2D2D 还是 #515151')
     expect(i.summary).toMatch(/设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151[^。]*5834:21145[^。]*5834:23918/)
     // 评审修复 I1：对比度不足、列为推不出的组合在摘要里点名。D4 修好了会员券主色与键盘字两组（会员券主色不再是推不出、改按夜间稿），
@@ -169,18 +175,19 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
   // D4 加字母键底 keyboard.key-bg（整套浅色键盘保持白色，没照 #FFFFFF → #1F1F1F 取）、勾选按钮未选中描边（按 checkbox 规则，没照 #CCCCCC → #515151 取）、灰色标签浅底（按标签填充规则，没照 #F5F5F5 → #0C0C0C 取），组件值 16 条
   // 设计负责人 2026-10-14：价格·会员为了夜间对比度不低于 4.5:1 没照「#218F47 → #218F47」取（语义颜色 4 条）；分割线改取 #515151 之后，白天 #CCCCCC 的
   // coupon-card.divider、search-bar.divider-bg 正好就是对照表 #CCCCCC → #515151 那一行，不再是偏离（组件值 14 条）
-  it('tokens.darkDerived：摘要单独点出对照表里有、故意没照表取的语义颜色 4 条与组件值 14 条，detail 里这 18 行写出被偏离的那一行；写清色差小于 2 只用于找对照表的行', () => {
+  // 主会话裁定（2026-10-14）：描边·分割线（白天 #E6E6E6）与底部导航上边线按决定取 #515151，没照 #E6E6E6 → #2D2D2D 取（语义 5 条、组件值 15 条）
+  it('tokens.darkDerived：摘要单独点出对照表里有、故意没照表取的语义颜色 5 条与组件值 15 条，detail 里这 20 行写出被偏离的那一行；写清色差小于 2 只用于找对照表的行', () => {
     const i = item('tokens.darkDerived')
-    expect(i.summary).toContain('语义颜色 4 条')
-    expect(i.summary).toContain('组件值 14 条')
-    for (const p of ['color.text.inverse', 'color.icon.inverse', 'color.border.subtle', 'color.price.member']) expect(i.summary, p).toContain(p)
+    expect(i.summary).toContain('语义颜色 5 条')
+    expect(i.summary).toContain('组件值 15 条')
+    for (const p of ['color.text.inverse', 'color.icon.inverse', 'color.border.subtle', 'color.border.divider', 'color.price.member', 'tab-bar.top-border']) expect(i.summary, p).toContain(p)
     const lines = i.detail!.split('\n')
-    for (const [p, row] of [['color.text.inverse', '#FFFFFF → #1F1F1F'], ['color.icon.inverse', '#FFFFFF → #1F1F1F'], ['color.border.subtle', '#F5F5F5 → #0C0C0C'], ['color.price.member', '#218F47 → #218F47']]) {
+    for (const [p, row] of [['color.text.inverse', '#FFFFFF → #1F1F1F'], ['color.icon.inverse', '#FFFFFF → #1F1F1F'], ['color.border.subtle', '#F5F5F5 → #0C0C0C'], ['color.border.divider', '#E6E6E6 → #2D2D2D'], ['color.price.member', '#218F47 → #218F47'], ['tab-bar.top-border', '#E6E6E6 → #2D2D2D']]) {
       const line = lines.find((l) => l.includes(` ${p}：`))
       expect(line, p).toBeDefined()
       expect(line, p).toContain(`对照表有 ${row}，没照它取`)
     }
-    expect(lines.filter((l) => /（对照表有 [^）]*，没照它取）/.test(l))).toHaveLength(4 + 14)
+    expect(lines.filter((l) => /（对照表有 [^）]*，没照它取）/.test(l))).toHaveLength(5 + 15)
     for (const p of ['home-indicator.bar-color-light', 'notification.tag-bg']) expect(i.summary, p).toContain(p)
     expect(i.summary).not.toContain('search-bar.divider-bg')
     expect(i.summary).toMatch(/色差小于 2[^。]*归到对照表[^。]*原值/)

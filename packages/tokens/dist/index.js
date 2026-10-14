@@ -107,6 +107,7 @@ export const vars = {
     "border": {
       "brand": "var(--color-border-brand)",
       "default": "var(--color-border-default)",
+      "divider": "var(--color-border-divider)",
       "subtle": "var(--color-border-subtle)"
     },
     "brand": {
@@ -927,7 +928,8 @@ export const vars = {
   },
   "tabBar": {
     "aiCircleSize": "var(--tab-bar-ai-circle-size)",
-    "bg": "var(--tab-bar-bg)"
+    "bg": "var(--tab-bar-bg)",
+    "topBorder": "var(--tab-bar-top-border)"
   },
   "tabs": {
     "paddingXTwoCol": "var(--tabs-padding-x-two-col)",
@@ -1262,6 +1264,7 @@ export const values = {
     "border": {
       "brand": "#00B740",
       "default": "#E6E6E6",
+      "divider": "#E6E6E6",
       "subtle": "#F5F5F5"
     },
     "brand": {
@@ -2996,7 +2999,8 @@ export const values = {
   },
   "tabBar": {
     "aiCircleSize": "38px",
-    "bg": "#F5F5F5"
+    "bg": "#F5F5F5",
+    "topBorder": "#E6E6E6"
   },
   "tabs": {
     "paddingXTwoCol": "60px",
@@ -3606,6 +3610,7 @@ export const values = {
       "border": {
         "brand": "#00B740",
         "default": "#E6E6E6",
+        "divider": "#E6E6E6",
         "subtle": "#F5F5F5"
       },
       "brand": {
@@ -5348,7 +5353,8 @@ export const values = {
     },
     "tabBar": {
       "aiCircleSize": "38px",
-      "bg": "#F5F5F5"
+      "bg": "#F5F5F5",
+      "topBorder": "#E6E6E6"
     },
     "tabs": {
       "paddingXTwoCol": "60px",

@@ -86,7 +86,7 @@
 
 ## 写新组件的规则
 
-1. **颜色只用设计变量**：语义颜色优先（`text-primary`、`bg-card` 这类工具类，或 `vars.color.*`）。语义颜色已经有夜间取值，用它就自动支持暗黑模式。`pnpm lint:tokens` 会拦下写死的颜色。
+1. **颜色只用设计变量**：语义颜色优先（`text-primary`、`bg-card` 这类工具类，或 `vars.color.*`）。语义颜色已经有夜间取值，用它就自动支持暗黑模式。`pnpm lint:tokens` 会拦下写死的颜色。分割线用 描边·分割线（`border-divider` 或 `vars.color.border.divider`），标签、胶囊、输入框这类外框描边用 描边·默认（`border-default`）：两者浅色同为 #E6E6E6，夜间分别是 #515151 与 #2D2D2D，用错了只在暗黑模式下看得出来；还在用描边·默认的地方登记在 `tools/structure/test/border-roles.test.ts`。
 2. **不要用 `values.color.*` 给组件上色**：`values` 是浅色的解析值（字符串），不会随主题变。要用 `vars`（CSS 变量引用）或工具类。
 3. **组件值要有夜间取值**：新登记的颜色类组件值，要么浅色取值直接引用语义颜色，要么在 `packages/tokens/src/component/<组件>.dark.json` 里写夜间取值并标依据。取舍顺序是：先看对照表和规则，再看夜间设计稿，都没有就是「推不出」，照实标出来，不要编。`packages/tokens/test/dark-components.test.ts` 守着这一条。同一组件里成对的「字 / 底」（标签、角标、按钮上的字与它的底），夜间对比度不能低于 3:1，达不到的也要标「推不出」；这条只检查登记过的组合，新组件里成对的字与底要自己加进 `packages/tokens/test/dark-components.test.ts` 的 `TEXT_ON_BG` 名单，否则不会被检查。改完运行 `pnpm tokens:build`，再运行 `pnpm governance seed --phase 6` 更新待确认清单（新登记了设计变量的，还要运行 `--phase 1`，暂定名单在阶段 1），`pnpm governance check` 不能有漂移提示。写法细节见 `packages/tokens/README.md` 的「暗色模式」一节。
 4. **不要假设底色是白的**：不要用写死的白底、白色遮罩；白底切图在夜间是一块亮块。商品图用 `mix-blend-mode: darken` 融进白卡片的写法，夜间要换掉：写成 `var(--ddmc-dark-blend, darken)`，暗黑模式下自动取 `normal`。
@@ -108,6 +108,6 @@
 - `tokens.darkPalette`：新登记的暗色原始色，以及按对照表、夜间设计稿取的夜间值。
 - `tokens.darkDerived`：按规则推出的、推不出的，以及设计稿里有别的取值、但没照着取的（比如提单页两条分割线的夜间稿画的是 #2D2D2D，按设计负责人的决定取 #515151）。
 
-设计负责人 2026-10-14 已经定了其中三处：分割线夜间取 5 号色 #515151（语义描边·浅 `color.border.subtle` 与组件值里的分割线；依据业务页走查标注，取代对照表规则里的 6 号色 #2D2D2D。描边·默认 `color.border.default` 不在这次决定里，仍按对照表取 #2D2D2D），金色标签描边按夜间稿取 #7B5A1F（不取对照表的 #735520），会员文字夜间对比度不低于 4.5:1（会员文字与会员价格取会员绿 #5EBC79）。这三处的取值仍在两条待确认项里（档位命名等其余条目还没定），只是不再作为问题提出。
+设计负责人 2026-10-14 已经定了其中三处：全部分割线夜间取 5 号色 #515151（依据业务页走查标注，取代对照表规则里的 6 号色 #2D2D2D；语义描边·浅 `color.border.subtle`、新登记的语义 描边·分割线 `color.border.divider` 与组件值里的分割线都是它。描边·默认 `color.border.default` 只管标签、胶囊、下拉框这类外框描边，仍按对照表取 #2D2D2D），金色标签描边按夜间稿取 #7B5A1F（不取对照表的 #735520），会员文字夜间对比度不低于 4.5:1（会员文字与会员价格取会员绿 #5EBC79）。这三处的取值仍在两条待确认项里（档位命名等其余条目还没定），只是不再作为问题提出。
 
 运行 `pnpm governance list --phase 6` 可以看两条的概述（`check` 会在有待确认项时以非 0 退出）；逐条清单在 `governance/pending/phase-6.json` 里每条的 `detail` 字段，CLI 不打印，也可以看验收记录证据里的逐条表 `docs/superpowers/reports/2026-10-09-dark-mode-evidence/D6/pending-tokens.md`。设计变量层以外的未还原项（比如分类页头部配置氛围图时顶部是否屏蔽暗黑模式；「免配送费」子卡底图在夜间是一块中灰、今日疯抢翻牌卡在夜间是一块白色，要不要出夜间版切图）和逐条的证据位置，见验收记录 `docs/superpowers/reports/2026-10-13-dark-mode-acceptance.md`。设计负责人定了之后只改设计变量（或换切图），不用改组件代码。
