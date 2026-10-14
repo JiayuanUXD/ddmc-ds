@@ -159,9 +159,10 @@ describe('页面预览跟随站点深浅色', () => {
     expect(getComputedStyle(device.querySelector('[data-ddmc-template]')!).backgroundColor).toBe('rgb(12, 12, 12)')
     await expect.poll(() => doc.querySelector('[data-part="night-dim"]') && getComputedStyle(doc.querySelector('[data-part="night-dim"]')!).display, LAZY_WAIT).toBe('block')
     expect(getComputedStyle(device).isolation).toBe('isolate')
-    // 页面预览是整页：骨架自己画页面底 #0C0C0C，那是页面本身（上面的断言），保留；它外面的设备框画布去掉了黑色底，与舞台同色（设计负责人 2026-10-13）
-    expect(getComputedStyle(frame.closest('.docs-preview-device')!).backgroundColor, '设备框的画布与舞台同色').toBe('rgb(26, 26, 26)')
-    expect(getComputedStyle(frame.closest('.docs-page-frame')!).backgroundColor, '舞台').toBe('rgb(26, 26, 26)')
+    // 页面预览是整页：骨架自己画页面底 #0C0C0C，那是页面本身（上面的断言），保留；它外面的设备框画布去掉了黑色底，是 #1A1A1A（设计负责人 2026-10-13）。
+    // 设计负责人 2026-10-14 去掉页面详情的舞台（「去掉『页面』的白色背景」）：舞台没有底色了，原来这里断言舞台是 rgb(26, 26, 26)、设备框的画布与舞台同色
+    expect(getComputedStyle(frame.closest('.docs-preview-device')!).backgroundColor, '设备框的画布').toBe('rgb(26, 26, 26)')
+    expect(getComputedStyle(frame.closest('.docs-page-frame')!).backgroundColor, '舞台没有底色').toBe('rgba(0, 0, 0, 0)')
   })
 
   it('浅色：页面底 #F5F5F5、蒙层不显示、设备容器不另建层叠上下文', async () => {
@@ -176,7 +177,9 @@ describe('页面预览跟随站点深浅色', () => {
   })
 
   // 设计负责人 2026-10-13：深色下画布与舞台同色（原来是 #0C0C0C），用例名原来是「……预览没挂载时露出的画布跟着主题（浅色白、深色 #0C0C0C）」
-  it('页面总览的缩略图框：预览没挂载时露出的画布跟着主题，与舞台同色（浅色白、深色 #1A1A1A）', async () => {
+  // 设计负责人 2026-10-14 去掉页面缩略区的底色（「去掉『页面』的白色背景」）：缩略区没有舞台了，原来这里还断言缩略图框是舞台色 rgb(26, 26, 26)，
+  // 用例名原来是「……画布跟着主题，与舞台同色（浅色白、深色 #1A1A1A）」
+  it('页面总览的缩略图：预览没挂载时露出的画布跟着主题（浅色白、深色 #1A1A1A），缩略区本身没有底色', async () => {
     lightPreviewFrames()
     document.documentElement.dataset.theme = 'light'
     const screen = await render(
@@ -191,7 +194,7 @@ describe('页面预览跟随站点深浅色', () => {
     document.documentElement.dataset.theme = 'dark'
     expect(getComputedStyle(frame).backgroundColor).toBe('rgb(26, 26, 26)')
     // 设计负责人 2026-10-13 起 iframe 在手机外壳的屏幕里，不再是缩略图框的直接子节点：原来取 frame.parentElement，现在按类名找缩略图框
-    expect(getComputedStyle(frame.closest('.docs-page-thumb')!).backgroundColor, '缩略图框的舞台').toBe('rgb(26, 26, 26)')
+    expect(getComputedStyle(frame.closest('.docs-page-thumb')!).backgroundColor, '缩略区没有底色').toBe('rgba(0, 0, 0, 0)')
   })
 })
 
