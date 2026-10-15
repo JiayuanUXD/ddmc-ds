@@ -48,23 +48,36 @@ async function ensurePriceFontLoaded(): Promise<void> {
  * 气泡下沿的交界 (374,139) 与基准差 1 个像素——正是执行机忙时偶发的那个失败；渲染前先把这张图下载完（不解码）就一直一致。
  * 平时图下载得快、来不及边下边画，所以只在执行机忙时偶发。
  *
- * 做法：先渲染一次，等全部 <img> 加载完（decode() 会等到加载并解码完），卸掉再渲染一次。第一次的 <img> 留着引用，图就留在
- * 浏览器的内存缓存里，第二次渲染时每张图一插入页面就是完整的（下面检查这一点）。图片全是 data: 地址的示例（数据随脚本一次到齐）
- * 不需要重新渲染。
+ * 做法：先渲染一次，等全部 <img> 加载完（decode() 会等到加载并解码完），卸掉再渲染一次。上一次的 <img> 留着引用，图一般就留在
+ * 浏览器的内存缓存里，再渲染时每张图一插入页面就是完整的。图片全是 data: 地址的示例（数据随脚本一次到齐）不需要重新渲染。
+ *
+ * 「一插入就完整」是浏览器缓存的行为，浏览器并不保证（2026-10-15 设计负责人的执行机上，checkout-address-delivery：default（暗色）
+ * 连续 3 次 CI 第二次渲染时 3 张图都不完整，本机 7 次都完整，查不出 CI 上是哪个条件触发的）。所以不把它当断言：再渲染后还有图不完整，
+ * 就再等这一轮加载完、卸掉重来，最多重来 3 次；还不行就至少等图都加载完再截图（只有这时才可能边下边画，与原来的偶发失败同一回事）。
  */
+const MAX_RERENDERS = 3
+/** 预热过的 <img>：放在模块级，一直被引用到下一个用例开始（局部变量在 await 之后可能被当成不再使用），图留在内存缓存里 */
+const retainedImages: HTMLImageElement[] = []
 async function renderWithImagesReady(renderDemo: () => Promise<RenderResult>): Promise<RenderResult> {
-  const first = await renderDemo()
-  const warmed = Array.from(first.container.querySelectorAll('img'))
+  const imagesOf = (screen: RenderResult) => Array.from(screen.container.querySelectorAll('img'))
   // 加载失败时 decode() 会 reject，与以前一样不拦（截图会把破图如实拍下来）
-  await Promise.all(warmed.map((img) => img.decode().catch(() => undefined)))
-  if (warmed.every((img) => img.src.startsWith('data:'))) return first
+  const loaded = (images: HTMLImageElement[]) => Promise.all(images.map((img) => img.decode().catch(() => undefined)))
 
-  await first.unmount()
-  const screen = await renderDemo()
-  const incomplete = Array.from(screen.container.querySelectorAll('img'))
-    .filter((img) => !img.complete)
-    .map((img) => img.src)
-  expect(incomplete, `第二次渲染时这些图应当已在内存缓存里、一插入页面就完整（第一次渲染的 ${warmed.length} 张图仍被引用着）`).toEqual([])
+  let screen = await renderDemo()
+  if (imagesOf(screen).every((img) => img.src.startsWith('data:'))) {
+    await loaded(imagesOf(screen))
+    return screen
+  }
+  retainedImages.length = 0
+  for (let attempt = 0; attempt < MAX_RERENDERS; attempt++) {
+    const warmed = imagesOf(screen)
+    retainedImages.push(...warmed)
+    await loaded(warmed)
+    await screen.unmount()
+    screen = await renderDemo()
+    if (imagesOf(screen).every((img) => img.complete)) return screen
+  }
+  await loaded(imagesOf(screen))
   return screen
 }
 
