@@ -127,7 +127,10 @@ describe('标题的 # 锚点链接（裁定 2）', () => {
     expect(headingText(heading.element()), '标题的文字不带 #（目录、搜索都用它）').toBe('组件页的六节')
 
     const opacity = () => getComputedStyle(anchor.element()).opacity
-    // 颜色是次级色（与「本页目录」标题一样），不是正文链接的品牌绿：指南正文里的链接规则（.docs-prose a）不该盖过它
+    // 颜色是次级色（与「本页目录」标题一样），不是正文链接的品牌绿：指南正文里的链接规则（.docs-prose a）不该盖过它。
+    // 「本页目录」比正文的标题晚出现：正文到齐后，目录在下一帧才按标题建出来（Toc.tsx：MutationObserver → requestAnimationFrame），
+    // 执行机忙时帧排得慢，标题出现了紧接着去读目录标题会读到 null（2026-10-14 main 流水线 725677）。等它出现再读
+    await expect.poll(() => document.querySelector('.docs-toc-title'), LAZY_WAIT).not.toBeNull()
     const muted = getComputedStyle(document.querySelector('.docs-toc-title')!).color
     expect(getComputedStyle(anchor.element()).color).toBe(muted)
     expect(opacity(), '平时看不见').toBe('0')

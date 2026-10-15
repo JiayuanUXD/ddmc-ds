@@ -12,7 +12,7 @@
 // 才会出现）；moved 到独立文件后，components.test.tsx 完全不受影响。overlays.test.tsx 本来就是
 // Sheet/Toast/Dialog/Menu 专属文件，同样会触发这个 global.css 副作用，但那个文件里没有"纯自研
 // 组件"跟它混在一起，从未暴露过这个问题——Swiper 分独立文件是同一个道理，不是巧合。
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import type { CSSProperties } from 'react'
@@ -114,47 +114,75 @@ describe('Swiper 交互（task-13-rulings.md 13b 裁决 2）', () => {
     await expect.poll(() => onIndexChange.mock.calls.at(-1)?.[0]?.index).toBe(1)
   })
 
+  // 自动播放的两条用例用假时钟（只换 setTimeout/clearTimeout：antd-mobile 的自动播放就是一串 window.setTimeout，弹簧动画走的
+  // requestAnimationFrame 保持真实）。原来用真实的 250ms 间隔：渲染完自动播放就开始计时，而悬停要经过「浏览器 → Vitest → Playwright → 浏览器」
+  // 一圈才真正派发到页面上（空闲时约 40ms），执行机忙时这一圈超过 250ms，悬停生效之前已经翻了页（2026-10-14：expected '第 2 张，共 3 张'
+  // to be '第 1 张，共 3 张'；本机制造负载时跑整个 ui 浏览器项目稳定复现）。换成假时钟后时间只在用例自己拨表时才走，悬停、聚焦花多久都不会翻页。
+  // 间隔取得远大于等待的上限：假时钟开着时 expect.poll 每重试一次会把假时钟拨快一个轮询间隔（Vitest 的实现，默认 50ms），
+  // 等 AUTOPLAY_WAIT.timeout 毫秒最多拨快这么多，到不了一个自动播放间隔，等待期间不会翻页。
+  const AUTOPLAY_INTERVAL = 60_000
+  const AUTOPLAY_WAIT = { timeout: 10_000 }
+  function fakeAutoplayClock() {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    onTestFinished(() => {
+      vi.useRealTimers()
+    })
+  }
+  /** 自动播放排着下一张：antd-mobile 每翻一张就排一个 setTimeout，暂停时它的 effect 清理函数把这个定时器清掉，恢复时再排上 */
+  const autoplayScheduled = () => vi.getTimerCount() > 0
+
   it('autoplay 开启时悬停轮播区域会暂停自动播放，移出后恢复（antd-mobile 本身不提供这项能力，由本组件补充，见 rules.md）', async () => {
+    fakeAutoplayClock()
     const screen = await render(
-      <Swiper aria-label="首页头图轮播" autoplay autoplayInterval={250}>
+      <Swiper aria-label="首页头图轮播" autoplay autoplayInterval={AUTOPLAY_INTERVAL}>
         {slides(3)}
       </Swiper>,
     )
     // 断言"当前 active 幻灯片是否变化"，而不是监听 onIndexChange：悬停/离开发生在挂载之后，
     // 直接观察真实渲染出的 .adm-swiper-slide-active 元素，是测量真实交互效果，不是测量回调是否被调用。
     const activeLabel = () => screen.container.querySelector('.adm-swiper-slide-active [role="group"]')?.getAttribute('aria-label')
-    const initial = activeLabel()
+    expect(activeLabel()).toBe('第 1 张，共 3 张')
+    expect(autoplayScheduled(), '前提：挂载后自动播放已经排上了下一张').toBe(true)
 
     const region = screen.getByRole('region', { name: '首页头图轮播' })
     await userEvent.hover(region)
-    await new Promise((resolve) => setTimeout(resolve, 220))
-    expect(activeLabel()).toBe(initial)
+    // 悬停在 React 重新渲染之后才生效（暂停 → antd-mobile 的 effect 清掉定时器）：等它真的清掉，再拨过三个间隔
+    await expect.poll(autoplayScheduled, { ...AUTOPLAY_WAIT, message: '悬停后自动播放暂停（排着的下一张被清掉）' }).toBe(false)
+    vi.advanceTimersByTime(AUTOPLAY_INTERVAL * 3)
+    expect(activeLabel(), '悬停期间过了三个间隔也不翻页').toBe('第 1 张，共 3 张')
 
     await userEvent.unhover(region)
-    await expect.poll(() => activeLabel(), { timeout: 2000 }).not.toBe(initial)
+    await expect.poll(autoplayScheduled, { ...AUTOPLAY_WAIT, message: '移出后自动播放恢复（重新排上下一张）' }).toBe(true)
+    vi.advanceTimersByTime(AUTOPLAY_INTERVAL)
+    await expect.poll(activeLabel, AUTOPLAY_WAIT).toBe('第 2 张，共 3 张')
     // 显式卸载：autoplay 的定时器要等组件卸载时才会被 effect 的清理函数取消（antd-mobile 的
     // useEffect cleanup），而 vitest-browser-react 的自动清理发生在"下一个测试开始前"
-    // （beforeEach(cleanup)），不是"这个测试结束时"——不主动卸载的话，这个仍在计时的 setTimeout
-    // 会带着这份 250ms 间隔活到下一个测试才触发。
+    // （beforeEach(cleanup)），不是"这个测试结束时"——在换回真实时钟之前卸载，排着的下一张跟着清掉。
     await screen.unmount()
   })
 
   it('自动播放开启时，键盘焦点进入轮播区域内部也会暂停', async () => {
+    fakeAutoplayClock()
     const screen = await render(
-      <Swiper aria-label="首页头图轮播" autoplay autoplayInterval={250}>
+      <Swiper aria-label="首页头图轮播" autoplay autoplayInterval={AUTOPLAY_INTERVAL}>
         <button>幻灯片 1 内的按钮</button>
         {slides(2).slice(1)}
       </Swiper>,
     )
     const activeLabel = () => screen.container.querySelector('.adm-swiper-slide-active [role="group"]')?.getAttribute('aria-label')
-    const initial = activeLabel()
+    expect(activeLabel()).toBe('第 1 张，共 2 张')
+    expect(autoplayScheduled(), '前提：挂载后自动播放已经排上了下一张').toBe(true)
 
-    ;(screen.getByRole('button', { name: '幻灯片 1 内的按钮' }).element() as HTMLElement).focus()
-    await new Promise((resolve) => setTimeout(resolve, 220))
-    expect(activeLabel()).toBe(initial)
+    const button = screen.getByRole('button', { name: '幻灯片 1 内的按钮' }).element() as HTMLElement
+    button.focus()
+    await expect.poll(autoplayScheduled, { ...AUTOPLAY_WAIT, message: '焦点进入后自动播放暂停（排着的下一张被清掉）' }).toBe(false)
+    vi.advanceTimersByTime(AUTOPLAY_INTERVAL * 3)
+    expect(activeLabel(), '焦点在里面时过了三个间隔也不翻页').toBe('第 1 张，共 2 张')
 
-    ;(screen.getByRole('button', { name: '幻灯片 1 内的按钮' }).element() as HTMLElement).blur()
-    await expect.poll(() => activeLabel(), { timeout: 2000 }).not.toBe(initial)
+    button.blur()
+    await expect.poll(autoplayScheduled, { ...AUTOPLAY_WAIT, message: '焦点离开后自动播放恢复（重新排上下一张）' }).toBe(true)
+    vi.advanceTimersByTime(AUTOPLAY_INTERVAL)
+    await expect.poll(activeLabel, AUTOPLAY_WAIT).toBe('第 2 张，共 2 张')
     await screen.unmount()
   })
 })

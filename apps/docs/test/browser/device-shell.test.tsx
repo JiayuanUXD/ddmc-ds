@@ -228,7 +228,7 @@ describe('页面总览 /pages：卡片缩略图外面是同比例缩放的手机
   })
 
   // 评审 M5：缩放（transform）+ 圆角裁切（overflow: hidden）+ iframe 是最容易渲染出问题的一处，与页面详情、导出一样用真实像素核对屏幕圆角裁切。
-  // 预览改指到 about:blank，屏幕里露出的是画布（浅色白）；取样点同页面详情（屏幕角沿对角线往里，在圆角以外、黑边以内），按缩放比换算
+  // 预览改指到 about:blank，屏幕里露出的是画布（浅色是组件的页面底 #F5F5F5，设计负责人 2026-10-14 起画布跟着舞台；原来是白色）；取样点同页面详情（屏幕角沿对角线往里，在圆角以外、黑边以内），按缩放比换算
   it('缩放后的屏幕圆角照样裁切：屏幕四角的真实像素是机身的黑色，屏幕中间是画布', async () => {
     lightPreviewFrames()
     const screen = await renderAt('/pages')
@@ -253,7 +253,7 @@ describe('页面总览 /pages：卡片缩略图外面是同比例缩放的手机
     ]) {
       expect(pixel(x!, y!), `缩放后的屏幕角 (${x}, ${y}) 被裁掉，露出机身黑边`).toBe('rgb(0, 0, 0)')
     }
-    expect(pixel(left + s.width / 2, top + s.height / 2), '屏幕中间是画布（浅色白）').toBe('rgb(255, 255, 255)')
+    expect(pixel(left + s.width / 2, top + s.height / 2), '屏幕中间是画布（组件的页面底 #F5F5F5）').toBe('rgb(245, 245, 245)')
   })
 
   it('缩略图的预览地址也带 shell=1，iframe 里真实页面的灵动岛胶囊隐藏（与页面详情同一个外壳、同样的处理）', async () => {

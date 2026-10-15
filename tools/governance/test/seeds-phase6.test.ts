@@ -5,10 +5,11 @@
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { run } from '../src/cli.js'
 import { computeItemDigest } from '../src/digest.js'
 import { itemSchema } from '../src/pending.js'
+import type { PendingItem } from '../src/pending.js'
 import { SEEDS } from '../src/seeds.js'
 
 // 主会话 D1 修复轮裁定：对照表的夜间值一律按原值登记（含与已有原始色色差小于 2 的 neutral.25、675、850、950），共 16 个；
@@ -46,7 +47,14 @@ const UNRESOLVED = [
 /** 语义颜色的路径（D2 起 detail 里也有组件值的行，语义颜色的名单按这个前缀挑出来比） */
 const isSemantic = (p: string) => p.startsWith('color.') || p.startsWith('gradient.')
 
-const items = () => SEEDS[6] ?? []
+// SEEDS[6] 是个 getter：每访问一次就从磁盘重新生成一遍——同步读全部 *.dark.json、600 KB 的 tokens.json 和 ui 的 800 多个图标 SVG。
+// 这份文件原来每个 item() 都访问一次，整份文件生成二十多遍：空闲时每遍约 60 毫秒，执行机磁盘忙时一遍就到过 7 秒，
+// 「7 张切图」那条因此超过默认的 5 秒（2026-10-14）。用例只读不改这些项，整份文件生成一次就够；这一次仍是整仓读文件，单独放宽到 30 秒。
+let phase6: PendingItem[] = []
+beforeAll(() => {
+  phase6 = SEEDS[6] ?? []
+}, 30_000)
+const items = () => phase6
 const item = (id: string) => items().find((i) => i.id === id)!
 /** detail 里以「路径：」开头的行（路径在行首，后面跟全角冒号） */
 const linePaths = (detail: string, prefix = '') =>
@@ -287,7 +295,8 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     }
   })
 
-  it('pnpm governance seed --phase 6 之后，check --phase 6 列出这两项并以非零退出', () => {
+  // 走真实的命令行：check、seed、check 各自从磁盘生成一遍阶段 6 的项（三遍整仓读文件，见上面 phase6 的说明），磁盘忙时会慢，单独放宽到 30 秒
+  it('pnpm governance seed --phase 6 之后，check --phase 6 列出这两项并以非零退出', { timeout: 30_000 }, () => {
     const root = mkdtempSync(join(tmpdir(), 'gov-phase6-'))
     try {
       const logs: string[] = []

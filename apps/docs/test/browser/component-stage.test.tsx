@@ -1,9 +1,9 @@
-// 设计负责人 2026-10-14 决定「画布改用页面底色」：就地展示的浮层（Dialog、Sheet、Toast、Menu，清单 src/preview/in-place-overlays.ts）只剩组件本身之后，
-// 白色的弹窗卡片、半屏面板落在白色的预览画布上看不出边界。这四个组件的预览舞台（父文档里比 iframe 宽的那一块 .docs-example-preview，「用法」与每个示例）、
-// 里面的设备框（.docs-preview-device），以及「全部组件」页这四张卡片的缩略区（.docs-overview-thumb），底色改用组件的页面底色 color.bg.page
-// （文档站变量 docs.color.preview-stage-overlay 引用它），像浮层浮在页面上；iframe 里面保持透明（见 component-preview-height.test.tsx 的浮层用例）。
-// 其他组件的舞台、设备框、缩略区不变（浅色白色、深色 #1A1A1A：docs.color.preview-stage / preview-canvas）。
-// 期望值从设计变量清单取（color.bg.page 的浅色与夜间值、docs.color.preview-stage 的浅深值），再核对一次它们就是 #F5F5F5 / #0C0C0C、#FFFFFF / #1A1A1A。
+// 设计负责人 2026-10-14 决定组件的画布用页面底色：先是就地展示的浮层（Dialog、Sheet、Toast、Menu——只剩组件本身之后，白色的弹窗卡片、半屏面板落在
+// 白色的预览画布上看不出边界），同日推广到全部组件与「全部组件」页的卡片，像组件放在真实页面上。组件页的预览舞台（父文档里比 iframe 宽的那一块
+// .docs-example-preview，「用法」与每个示例）、里面的设备框（.docs-preview-device），以及「全部组件」页每张卡片的缩略区（.docs-overview-thumb），底色都是
+// 组件的页面底 color.bg.page（文档站变量 docs.color.preview-stage 引用它，设备框的 docs.color.preview-canvas 引用舞台）；iframe 里面保持透明
+// （见 component-preview-height.test.tsx 的浮层用例）。原来浮层专用的 docs.color.preview-stage-overlay 与 data-overlay-stage 标记随之删除。
+// 期望值从设计变量清单取（color.bg.page 的浅色与夜间值），再核对一次它们就是 #F5F5F5 / #0C0C0C。
 import tokensManifest from '@ddmc-ds/tokens/tokens.json'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -25,14 +25,14 @@ const rgb = (hex: unknown) => {
   return `rgb(${parseInt(m[1]!, 16)}, ${parseInt(m[2]!, 16)}, ${parseInt(m[3]!, 16)})`
 }
 const themed = (path: string): Record<Theme, string> => ({ light: rgb(tokenOf(path).value), dark: rgb(tokenOf(path).modes?.dark ?? tokenOf(path).value) })
-/** 浮层的画布：组件的页面底色 */
+/** 组件的画布：组件的页面底色 */
 const PAGE_BG = themed('color.bg.page')
-/** 其他组件的舞台与设备框（两者同色）：预览舞台色 */
+/** 预览舞台与设备框的设计变量 */
 const STAGE = themed('docs.color.preview-stage')
+const CANVAS = themed('docs.color.preview-canvas')
 
-const OVERLAYS = Object.keys(IN_PLACE_OVERLAYS)
-/** 对照：普通组件（ui、biz）与仍整屏的 ImageViewer */
-const OTHERS = ['Button', 'ProductCard', 'ImageViewer']
+/** 抽查的组件页：四个就地展示的浮层，加基础组件、业务组件、仍整屏的 ImageViewer、楼层与骨架——每一类都是同一种底色 */
+const SAMPLED = [...Object.keys(IN_PLACE_OVERLAYS), 'Button', 'ProductCard', 'ImageViewer', 'CouponList', 'PrimaryTemplate']
 
 /** 不看 iframe 里面：示例预览的 iframe 不挂载（舞台与设备框的底色在父文档里，与 iframe 无关），免得每个用例都去加载整个预览应用 */
 function withoutPreviewFrames() {
@@ -89,47 +89,32 @@ afterEach(() => {
 })
 
 describe('期望值', () => {
-  it('浮层画布 = 组件的页面底色 color.bg.page（#F5F5F5 / #0C0C0C）；其他组件仍是预览舞台色（#FFFFFF / #1A1A1A）；清单正是四个浮层', () => {
+  it('组件的画布 = 组件的页面底色 color.bg.page（#F5F5F5 / #0C0C0C）；预览舞台与设备框的设计变量都取这个颜色', () => {
     expect(PAGE_BG).toEqual({ light: 'rgb(245, 245, 245)', dark: 'rgb(12, 12, 12)' })
-    expect(STAGE).toEqual({ light: 'rgb(255, 255, 255)', dark: 'rgb(26, 26, 26)' })
-    expect([...OVERLAYS].sort()).toEqual(['Dialog', 'Menu', 'Sheet', 'Toast'])
+    expect(STAGE).toEqual(PAGE_BG)
+    expect(CANVAS).toEqual(PAGE_BG)
   })
 })
 
 describe.each(['light', 'dark'] as const)('%s 主题', (theme) => {
-  it.each(OVERLAYS)('%s 组件页：「用法」与每个示例的预览舞台、设备框都是页面底色', async (name) => {
+  it.each(SAMPLED)('%s 组件页：「用法」与每个示例的预览舞台、设备框都是页面底色', async (name) => {
     const stages = await stagesOf(name, theme)
     for (const [i, stage] of stages.entries()) {
       expect(bg(stage), `第 ${i + 1} 个预览舞台（父文档里比 iframe 宽的那一块）`).toBe(PAGE_BG[theme])
+      expect(stage.hasAttribute('data-overlay-stage'), '不再有浮层专用的标记').toBe(false)
       const device = stage.querySelector('.docs-preview-device')!
       expect(bg(device), `第 ${i + 1} 个设备框`).toBe(PAGE_BG[theme])
     }
   })
 
-  it.each(OTHERS)('%s 组件页（对照）：预览舞台与设备框仍是预览舞台色，不变', async (name) => {
-    const stages = await stagesOf(name, theme)
-    for (const [i, stage] of stages.entries()) {
-      expect(bg(stage), `第 ${i + 1} 个预览舞台`).toBe(STAGE[theme])
-      expect(bg(stage.querySelector('.docs-preview-device')!), `第 ${i + 1} 个设备框`).toBe(STAGE[theme])
-    }
-  })
-
-  it('「全部组件」页：四个浮层卡片的缩略区是页面底色，其余卡片的缩略区仍是预览舞台色', async () => {
+  it('「全部组件」页：每张卡片的缩略区都是页面底色', async () => {
     const screen = await renderIn('/components', theme)
     await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
     const cards = [...document.querySelectorAll<HTMLAnchorElement>('[data-docs-article] a.docs-overview-card')]
     expect(cards.length, '前提：卡片都画出来了').toBeGreaterThan(90)
-    const seen: string[] = []
     for (const card of cards) {
       const name = card.getAttribute('href')!.slice('/components/'.length)
-      const thumb = card.querySelector('.docs-overview-thumb')!
-      if (OVERLAYS.includes(name)) {
-        seen.push(name)
-        expect(bg(thumb), `${name} 的缩略区`).toBe(PAGE_BG[theme])
-      } else {
-        expect(bg(thumb), `${name} 的缩略区`).toBe(STAGE[theme])
-      }
+      expect(bg(card.querySelector('.docs-overview-thumb')!), `${name} 的缩略区`).toBe(PAGE_BG[theme])
     }
-    expect(seen.sort(), '四个浮层的卡片都在').toEqual([...OVERLAYS].sort())
   })
 })

@@ -27,6 +27,7 @@ import { PROPS_TEXT_STRING_LIMIT } from '../../src/pages/components/props-format
 import { renderRulesMarkdown } from '../../src/pages/components/rules-markdown.js'
 import { UsageSection } from '../../src/pages/components/UsageSection.js'
 import { THEME_STORAGE_KEY } from '../../src/theme/theme.js'
+import { holdCopyFeedback } from './copy-feedback.js'
 import { LAZY_WAIT } from './lazy-wait.js'
 import { lightPreviewFrames } from './preview-frames.js'
 
@@ -190,11 +191,11 @@ describe('组件详情页', () => {
     await expect.poll(() => iframe.contentDocument?.querySelector('[data-ddmc-component="Button"]') ?? null, LAZY_WAIT).not.toBeNull()
     expect(iframe.contentDocument!.documentElement.dataset.theme).toBe('dark')
     // 舞台是深色的（预览舞台色，深色下是 surface 一档），不再是一大块白色
-    expect(getComputedStyle(iframe.closest('.docs-example-preview')!).backgroundColor).toBe('rgb(26, 26, 26)')
+    expect(getComputedStyle(iframe.closest('.docs-example-preview')!).backgroundColor, '深色舞台：组件的页面底 #0C0C0C（设计负责人 2026-10-14 决定组件画布用页面底色）').toBe('rgb(12, 12, 12)')
     // 设备框的画布与舞台同色（设计负责人 2026-10-13：去掉深色画布的黑色底，取代 D5 评审裁定的页面底 #0C0C0C）；iframe 自己不画底，里面的预览文档是深色方案、也不画底
     const stageColor = getComputedStyle(iframe.closest('.docs-example-preview')!).backgroundColor
     expect(getComputedStyle(iframe.closest('.docs-preview-device')!).backgroundColor, '设备框的画布与舞台同色').toBe(stageColor)
-    expect(getComputedStyle(iframe.closest('.docs-preview-device')!).backgroundColor, '设备框的画布：#1A1A1A，不是黑色底').toBe('rgb(26, 26, 26)')
+    expect(getComputedStyle(iframe.closest('.docs-preview-device')!).backgroundColor, '设备框的画布：与舞台同为组件的页面底 #0C0C0C').toBe('rgb(12, 12, 12)')
     expect(paintsDark(getComputedStyle(iframe).backgroundColor), 'iframe 本身没有画深色').toBe(false)
     const previewDocument = iframe.contentDocument!
     expect(getComputedStyle(previewDocument.documentElement).colorScheme, '预览文档是深色方案（与外壳一致）').toBe('dark')
@@ -203,15 +204,16 @@ describe('组件详情页', () => {
   })
 
   // 设计负责人 2026-10-09 的要求：设备框去掉描边（原来这里断言「带 1px 边框」）。浅色下画布与舞台同色，不再有边界
-  it('浅色外壳里，舞台与设备框的画布都是白色；设备框没有描边', async () => {
+  // 设计负责人 2026-10-14 决定组件画布用页面底色：用例名原来是「……舞台与设备框的画布都是白色……」，原来断言 rgb(255, 255, 255)
+  it('浅色外壳里，舞台与设备框的画布都是组件的页面底 #F5F5F5；设备框没有描边', async () => {
     const screen = await renderAt('/components/Button')
     await screen.getByRole('radio', { name: '浅色' }).click()
     const iframe = screen.getByTitle('组件预览')
     await expect.element(iframe).toBeInTheDocument()
     const stage = iframe.element().closest('.docs-example-preview') as HTMLElement
     const device = iframe.element().closest('.docs-preview-device') as HTMLElement
-    expect(getComputedStyle(stage).backgroundColor).toBe('rgb(255, 255, 255)')
-    expect(getComputedStyle(device).backgroundColor).toBe('rgb(255, 255, 255)')
+    expect(getComputedStyle(stage).backgroundColor).toBe('rgb(245, 245, 245)')
+    expect(getComputedStyle(device).backgroundColor).toBe('rgb(245, 245, 245)')
     expect(getComputedStyle(device).borderTopWidth).toBe('0px')
   })
 
@@ -375,10 +377,13 @@ describe('桌面宽度下的版面', () => {
     vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await renderWithoutDemos('/components/Button')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制为 Markdown' }).click()
     await screen.getByRole('button', { name: '源码' }).click()
     await expect.element(screen.getByRole('button', { name: '已复制', exact: true })).toBeInTheDocument()
     await expect.element(screen.getByRole('button', { name: '已复制源码路径' })).toBeInTheDocument()
+    // 换回真实时钟再去别的组件：两个按钮的「已复制」不会再按时自己消失（排着的回退随假时钟一起作废），回到初始文字只能是换组件把状态清掉的
+    vi.useRealTimers()
 
     const target = findContract('Icon')!
     await screen
@@ -502,6 +507,7 @@ describe('桌面宽度下的版面', () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await renderWithoutDemos('/components/PrimaryTemplate')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制为 Markdown' }).click()
     await expect.element(screen.getByRole('button', { name: '已复制', exact: true })).toBeInTheDocument()
     const text = writeText.mock.calls[0]![0]
@@ -518,6 +524,7 @@ describe('桌面宽度下的版面', () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await renderWithoutDemos('/components/SheetTemplate')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制为 Markdown' }).click()
     await expect.element(screen.getByRole('button', { name: '已复制', exact: true })).toBeInTheDocument()
     const text = writeText.mock.calls[0]![0]
@@ -598,6 +605,7 @@ describe('代码块', () => {
   it('点右上角「复制代码」把代码写进剪贴板，按钮改为「已复制」', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await render(<CodeBlock code="<Button />" language="tsx" />)
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制代码' }).click()
     expect(writeText).toHaveBeenCalledOnce()
     expect(writeText.mock.calls[0]![0]).toBe('<Button />')
@@ -607,6 +615,7 @@ describe('代码块', () => {
   it('剪贴板写入失败时提示「复制失败」，不抛出未处理的异常', async () => {
     vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'))
     const screen = await render(<CodeBlock code="x" language="tsx" />)
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制代码' }).click()
     await expect.element(screen.getByRole('button', { name: '复制失败' })).toBeInTheDocument()
   })
@@ -795,16 +804,19 @@ describe('复制结果的播报', () => {
     const status = screen.getByRole('status')
     await expect.element(status).toBeEmptyDOMElement()
     await expect.element(status).toHaveAttribute('aria-live', 'polite')
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制代码' }).click()
     await expect.element(status).toHaveTextContent('已复制')
     await expect.element(screen.getByRole('button', { name: '已复制' })).toBeInTheDocument()
-    await expect.element(status, { timeout: COPY_FEEDBACK_MS + 3000 }).toBeEmptyDOMElement()
+    vi.advanceTimersByTime(COPY_FEEDBACK_MS)
+    await expect.element(status).toBeEmptyDOMElement()
     await expect.element(screen.getByRole('button', { name: '复制代码' })).toBeInTheDocument()
   })
 
   it('复制失败也播报「复制失败」', async () => {
     vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'))
     const screen = await render(<CodeBlock code="x" language="tsx" />)
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制代码' }).click()
     await expect.element(screen.getByRole('status')).toHaveTextContent('复制失败')
   })
@@ -816,6 +828,7 @@ describe('复制结果的播报', () => {
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     const messages = () => [...document.querySelectorAll('[data-docs-article] header [role="status"]')].map((el) => el.textContent)
     expect(messages()).toEqual(['', ''])
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制为 Markdown' }).click()
     await expect.poll(messages).toEqual(['已复制', ''])
     await screen.getByRole('button', { name: '源码' }).click()

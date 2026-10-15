@@ -110,8 +110,8 @@ dist/           构建产物（提交进仓库，见下）
 - `docs.color.stage` 的深色取值引用原始白 `color.white.1000`（D1）：语义卡片底有了深色取值，原来引用的 `color.bg.card` 会把它一起变深。
   D5 起它只是设计变量页阴影、圆角演示块的浅色底；文档站设备框的画布改用 `docs.color.preview-canvas`（浅色引用卡片底 `color.bg.card`，深色引用文档站自己的舞台
   `docs.color.preview-stage`——设计负责人 2026-10-13 要求去掉深色画布的黑色底，取代 D5 评审裁定的组件页面底 `color.bg.page`）。所以文档站深色块不跟着组件的暗色变：
-  `test/dark-mode.test.ts` 比较有、没有组件暗色两种构建，文档站深色块除了一行逐字节相同：设计负责人 2026-10-14 决定浮层（Dialog、Sheet、Toast、Menu）的
-  预览画布用页面底色，`docs.color.preview-stage-overlay` 浅深都引用组件的页面底 `color.bg.page`（#F5F5F5 / #0C0C0C），有意跟着组件暗色，这一行是唯一的例外。
+  `test/dark-mode.test.ts` 比较有、没有组件暗色两种构建，文档站深色块除了两行逐字节相同：设计负责人 2026-10-14 决定所有组件的画布用页面底色，
+  预览舞台 `docs.color.preview-stage` 浅深都引用组件的页面底 `color.bg.page`（#F5F5F5 / #0C0C0C），设备框的画布 `docs.color.preview-canvas` 引用舞台，有意跟着组件暗色，这两行是仅有的例外。
 
 ### 原始色补齐
 

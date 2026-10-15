@@ -81,17 +81,9 @@
   border-bottom: 0;
   border-top-left-radius: var(--radius-12);
   border-top-right-radius: var(--radius-12);
-  /* 预览舞台：浅色下是白色，深色下是深色（docs.color.preview-stage，设计负责人 2026-09-30）。设备框的画布在里面的 .docs-preview-device 上，
-   * 组件暗黑模式 D5 起跟着主题变（原来组件只有浅色，设备框始终是浅色画布）；设计负责人 2026-10-13 起两个主题下画布都与舞台同色 */
+  /* 预览舞台（docs.color.preview-stage）：组件的页面底 color.bg.page，浅色 #F5F5F5、深色 #0C0C0C——设计负责人 2026-10-14 决定所有组件的画布用页面底色，
+   * 像组件放在真实页面上（先是浮层，同日推广到全部组件）。设备框的画布在里面的 .docs-preview-device 上，两个主题下都与舞台同色（docs.color.preview-canvas 引用舞台） */
   background-color: var(--docs-color-preview-stage);
-}
-
-/* 浮层（就地展示的 Dialog、Sheet、Toast、Menu，清单 src/preview/in-place-overlays.ts；ExampleCard、UsageSection 给舞台写 data-overlay-stage）：
- * 设计负责人 2026-10-14 决定浮层画布用页面底色——舞台与里面的设备框都改用 docs.color.preview-stage-overlay（组件的页面底 color.bg.page，浅色 #F5F5F5、深色 #0C0C0C），
- * 像浮层浮在页面上（原来白色卡片、面板落在白色舞台上看不出边界）。底色铺满整个舞台，不只是 390 宽的设备框；预览 iframe 里面仍是透明的。其余组件不变 */
-.docs-example-preview[data-overlay-stage],
-.docs-example-preview[data-overlay-stage] .docs-preview-device {
-  background-color: var(--docs-color-preview-stage-overlay);
 }
 
 .docs-example-preview-standalone {
@@ -103,8 +95,8 @@
  * 带 --radius-12 圆角。页面预览页（/pages/:id）用的也是它。
  * 画布跟着主题（组件暗黑模式 D5，docs.color.preview-canvas）：原来组件只有浅色，深色外壳里这里是一块浅色画布（docs.color.stage），D5 去掉了
  * 「深色舞台 + 浅色设备画布」，预览 iframe 里的组件也按外壳的深浅色渲染（src/preview/preview-theme.ts）。
- * 没有描边（设计负责人 2026-10-09），画布与舞台同色、看不出设备框的边界：浅色是白色；深色是舞台的 #1A1A1A——D5 评审曾裁定深色画布取页面底 #0C0C0C
- * （比舞台暗一档，看得出设备框），设计负责人 2026-10-13 看过后要求去掉这块黑色底，取代了那条裁定。
+ * 没有描边（设计负责人 2026-10-09），画布与舞台同色、看不出设备框的边界（设计负责人 2026-10-13 要求深色也去掉画布在舞台上显出的黑色底）；
+ * 2026-10-14 起舞台是组件的页面底，画布跟着是浅色 #F5F5F5、深色 #0C0C0C。
  * 画布下面不再有别的底：预览文档里组件示例的外层不画页面底，组件直接落在舞台上（页面预览是整页，骨架自己画页面底，那是页面本身）。
  * 没有边框，iframe 自然是设备整宽，不再需要 content-box 与 padding-box。
  * 圆角两个主题都保留：组件示例的内容离画布四角有一段空白，圆角看不出来也无害；骨架示例与页面预览铺满整个设备框，内容自己的底色（如页面底）
