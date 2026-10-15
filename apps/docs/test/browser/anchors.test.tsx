@@ -75,21 +75,29 @@ afterEach(async () => {
 
 describe('本页目录点击写入地址（裁定 1）', () => {
   it('Button 页点目录里的「API 参考」：地址变成 #api（replace，后退回到上一页而不是 #api 之前的 Button），外壳是同一个，滚到顶部栏下沿', async () => {
-    const screen = await renderAt(['/components', '/components/Button'])
+    // 执行机忙时（2026-10-15 本机负载均值约 70～120 实测）这条要的时间大头在三处：组件页真实的示例加载 6～9 秒、一次 userEvent.click
+    // 5 到 11 秒以上、后退到按需加载的组件总览要 3～7 秒，加起来超过 15 秒的用例时限（等 #api、等后退、点击超时、整条超时，几种报错都是它）。
+    // 后两处与要验证的事无关，所以点目录项不经过 Playwright（见下面 clickTocLink），上一页用首页：它在首屏包里，不用按需下载
+    // （路由切换是过渡更新，要去的页面下载完之前地址不会变）。
+    const screen = await renderAt(['/', '/components/Button'])
     const toc = screen.getByRole('navigation', { name: '本页目录' })
     await expect.poll(() => toc.element().querySelector('a[href="#api"]'), LAZY_WAIT).not.toBeNull()
     const header = document.querySelector('.docs-header')
-    await userEvent.click(toc.element().querySelector('a[href="#api"]')!)
+    // 目录项用页面里的 click() 点（外壳 onClick 拦的就是这个 click 事件），不用 userEvent.click：后者要走「浏览器 → Vitest 主进程 →
+    // Playwright → 浏览器」一圈，忙时这一圈会整段卡住（Playwright 光是找到这个链接就等了好几秒，同一时刻别的测试文件的命令一起卡住，
+    // 页面里的计时器照常走）。真实的鼠标点目录项由下一条「刷新后停在原处」覆盖（指南页，轻得多）。
+    const clickTocLink = (hash: string) => toc.element().querySelector<HTMLAnchorElement>(`a[href="${hash}"]`)!.click()
+    clickTocLink('#api')
     await expect.element(screen.getByTestId('location')).toHaveTextContent('/components/Button#api')
     await expect.poll(() => atHeaderOffset('api'), LAZY_WAIT).toBe(true)
     expect(document.querySelector('.docs-header'), '没有整页跳转：外壳还是原来那个').toBe(header)
     await expect.poll(() => toc.element().querySelector('a[aria-current="location"]')?.getAttribute('href')).toBe('#api')
 
     // 再点一项：仍然是替换，不叠历史
-    await userEvent.click(toc.element().querySelector('a[href="#tokens"]')!)
+    clickTocLink('#tokens')
     await expect.element(screen.getByTestId('location')).toHaveTextContent('/components/Button#tokens')
     navigateHandle!(-1)
-    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/components$/)
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/$/)
   })
 
   it('刷新后停在原处：重新打开点目录得到的地址（/guides/getting-started#状态标记），内容到齐后滚到那个标题', async () => {
@@ -119,7 +127,10 @@ describe('标题的 # 锚点链接（裁定 2）', () => {
     expect(headingText(heading.element()), '标题的文字不带 #（目录、搜索都用它）').toBe('组件页的六节')
 
     const opacity = () => getComputedStyle(anchor.element()).opacity
-    // 颜色是次级色（与「本页目录」标题一样），不是正文链接的品牌绿：指南正文里的链接规则（.docs-prose a）不该盖过它
+    // 颜色是次级色（与「本页目录」标题一样），不是正文链接的品牌绿：指南正文里的链接规则（.docs-prose a）不该盖过它。
+    // 「本页目录」比正文的标题晚出现：正文到齐后，目录在下一帧才按标题建出来（Toc.tsx：MutationObserver → requestAnimationFrame），
+    // 执行机忙时帧排得慢，标题出现了紧接着去读目录标题会读到 null（2026-10-14 main 流水线 725677）。等它出现再读
+    await expect.poll(() => document.querySelector('.docs-toc-title'), LAZY_WAIT).not.toBeNull()
     const muted = getComputedStyle(document.querySelector('.docs-toc-title')!).color
     expect(getComputedStyle(anchor.element()).color).toBe(muted)
     expect(opacity(), '平时看不见').toBe('0')
