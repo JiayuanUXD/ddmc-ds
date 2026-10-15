@@ -17,14 +17,6 @@ export const IN_PLACE_OVERLAYS: Readonly<Record<string, InPlaceCanvas>> = {
   Sheet: 'full-width',
 }
 
-/**
- * 这个契约的预览舞台、缩略区要不要换成浮层画布（设计负责人 2026-10-14 决定浮层画布用页面底色，docs.color.preview-stage-overlay）：清单里的契约给
- * 舞台（.docs-example-preview）与缩略区（.docs-overview-thumb）写 data-overlay-stage，样式在 styles/component-page.css、styles/overview.css。返回要展开到元素上的属性
- */
-export function overlayStageProps(contractName: string): { 'data-overlay-stage'?: '' } {
-  return inPlaceCanvasOf(contractName) ? { 'data-overlay-stage': '' } : {}
-}
-
 /** 这个契约的示例要不要就地展示、怎么排；不在清单里的返回 undefined（只认清单自己的键，name=constructor 这类查询参数不会顺着原型链查到东西） */
 export function inPlaceCanvasOf(contractName: string | null | undefined): InPlaceCanvas | undefined {
   return contractName != null && Object.hasOwn(IN_PLACE_OVERLAYS, contractName) ? IN_PLACE_OVERLAYS[contractName] : undefined

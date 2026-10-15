@@ -319,7 +319,7 @@
         "webpHash": "6904674bf334a05d2a7fb3077dc52e966ccd2ed7eac2e72d75ef2f88d7a9b469"
       },
       "inPlaceHashes": {
-        "apps/docs/src/preview/in-place-overlays.ts": "e4c5cffba6664258ef605c74b836702f7a5f665f1377889551619fe2624956f7",
+        "apps/docs/src/preview/in-place-overlays.ts": "07bc7de3670916a5e2cea7f09707e6f10a541001937e4ced98eea27fa40ab01f",
         "packages/ui/src/device/overlay-in-place-context.ts": "dbfc57429a6e6c66e4524098312035176e05d22b95e554b07e6cd0ab82bfa641",
         "packages/ui/src/device/overlay-in-place.tsx": "5fdda7422abb3fd6b964bada50be1fa597a8479a106b53c4e26fdf3caa4ef894",
         "packages/ui/src/device/overlay-in-place.css": "2fc977f03c29bdbc345e0b6ffada9ca407d9c0a0e8fb451aed172332f89bf4c4",
@@ -663,7 +663,7 @@
         "webpHash": "fe8f1e6a2ce0b483a67d391eae69a483c950d182d71c1a3bc855cc636d8bc35e"
       },
       "inPlaceHashes": {
-        "apps/docs/src/preview/in-place-overlays.ts": "e4c5cffba6664258ef605c74b836702f7a5f665f1377889551619fe2624956f7",
+        "apps/docs/src/preview/in-place-overlays.ts": "07bc7de3670916a5e2cea7f09707e6f10a541001937e4ced98eea27fa40ab01f",
         "packages/ui/src/device/overlay-in-place-context.ts": "dbfc57429a6e6c66e4524098312035176e05d22b95e554b07e6cd0ab82bfa641",
         "packages/ui/src/device/overlay-in-place.tsx": "5fdda7422abb3fd6b964bada50be1fa597a8479a106b53c4e26fdf3caa4ef894",
         "packages/ui/src/device/overlay-in-place.css": "2fc977f03c29bdbc345e0b6ffada9ca407d9c0a0e8fb451aed172332f89bf4c4",
@@ -1094,13 +1094,13 @@
       "baselineHash": "3e0cfc8f1d3bdaeef63e0304a382b14a636989a900a2139bd765f15b0dd7e517",
       "pixelWidth": 733,
       "pixelHeight": 594,
-      "webpHash": "cb37cc7c067fc32a94d4d748b7c0435d0d908858658d69d8f415212814241f87",
+      "webpHash": "bf0ddffa70efda0abf485093547f4f8fe7bc34ec1dabf01cac05b18bf3bfa3c2",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/profile-header-default-dark-chromium-darwin.png",
         "baselineHash": "6218aaea292220f7037e0a191b6aab33aa491aacc8190bafe42dd76706be61bd",
         "pixelWidth": 733,
         "pixelHeight": 594,
-        "webpHash": "6c96b792beff5a57b3de5a02855e70ae67f08c88d1b32ce4148933e6d802182b"
+        "webpHash": "6587f81ea35edc75f47ff131af1cdde280888e37d7776f267e99ad0a33be7ca6"
       }
     },
     "ProfileOrderBelt": {
@@ -1327,7 +1327,7 @@
         "webpHash": "bdcff97802d6583d1d4ff8134de6a792c2de1a735fb913e128d45e1522473c9e"
       },
       "inPlaceHashes": {
-        "apps/docs/src/preview/in-place-overlays.ts": "e4c5cffba6664258ef605c74b836702f7a5f665f1377889551619fe2624956f7",
+        "apps/docs/src/preview/in-place-overlays.ts": "07bc7de3670916a5e2cea7f09707e6f10a541001937e4ced98eea27fa40ab01f",
         "packages/ui/src/device/overlay-in-place-context.ts": "dbfc57429a6e6c66e4524098312035176e05d22b95e554b07e6cd0ab82bfa641",
         "packages/ui/src/device/overlay-in-place.tsx": "5fdda7422abb3fd6b964bada50be1fa597a8479a106b53c4e26fdf3caa4ef894",
         "packages/ui/src/device/overlay-in-place.css": "2fc977f03c29bdbc345e0b6ffada9ca407d9c0a0e8fb451aed172332f89bf4c4",
@@ -1543,7 +1543,7 @@
         "webpHash": "f4f8fd129e4462332020fb721504a26e57781f0fe243beaecbbe567500885643"
       },
       "inPlaceHashes": {
-        "apps/docs/src/preview/in-place-overlays.ts": "e4c5cffba6664258ef605c74b836702f7a5f665f1377889551619fe2624956f7",
+        "apps/docs/src/preview/in-place-overlays.ts": "07bc7de3670916a5e2cea7f09707e6f10a541001937e4ced98eea27fa40ab01f",
         "packages/ui/src/device/overlay-in-place-context.ts": "dbfc57429a6e6c66e4524098312035176e05d22b95e554b07e6cd0ab82bfa641",
         "packages/ui/src/device/overlay-in-place.tsx": "5fdda7422abb3fd6b964bada50be1fa597a8479a106b53c4e26fdf3caa4ef894",
         "packages/ui/src/device/overlay-in-place.css": "2fc977f03c29bdbc345e0b6ffada9ca407d9c0a0e8fb451aed172332f89bf4c4",

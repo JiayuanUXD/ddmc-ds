@@ -9,7 +9,6 @@ import { useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { useInView } from '../../hooks/useInView.js'
 import { usePreviewLoadSlot } from '../../hooks/usePreviewLoadSlot.js'
-import { overlayStageProps } from '../../preview/in-place-overlays.js'
 import { PREVIEW_HEIGHT_MESSAGE } from '../../preview/message.js'
 import { CodeBlock } from './CodeBlock.js'
 
@@ -83,8 +82,7 @@ export function ExampleCard({ contractName, demo, code, isTemplate }: ExampleCar
   const hasCode = code.trim() !== ''
   return (
     <div>
-      {/* 浮层（就地展示）的舞台用页面底色：data-overlay-stage，见 preview/in-place-overlays.ts 的 overlayStageProps */}
-      <div className={hasCode ? 'docs-example-preview' : 'docs-example-preview docs-example-preview-standalone'} {...overlayStageProps(contractName)}>
+      <div className={hasCode ? 'docs-example-preview' : 'docs-example-preview docs-example-preview-standalone'}>
         <ExamplePreview contractName={contractName} demoName={demo.name} isTemplate={isTemplate} title={`示例预览：${demo.label}`} />
       </div>
       {hasCode && <CodeBlock code={code} language="tsx" attached />}

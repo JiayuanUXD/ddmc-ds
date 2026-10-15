@@ -8,7 +8,6 @@ import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
 import { allContracts } from '../../src/data/contracts.js'
-import { IN_PLACE_OVERLAYS } from '../../src/preview/in-place-overlays.js'
 import { THEME_STORAGE_KEY } from '../../src/theme/theme.js'
 import { resetThemeStoreForTests } from '../../src/theme/theme-store.js'
 import { LAZY_WAIT } from './lazy-wait.js'
@@ -157,13 +156,13 @@ describe('组件总览', () => {
 // 2026-10-09 第一次调整：缩略图本身原来的 1px 边框去掉，组件按内容裁出来、垫在一块无描边、带 --radius-8 圆角的浅色画布上（深色下是舞台上的一块白板）。
 // 同日第二次调整去掉组件外围的白色背景：缩略图是透明背景，组件直接落在缩略框（舞台色）上，缩略图与缩略框之间没有任何带底色的层，缩略图本身也没有底色、描边；
 // 组件自己的底色（按钮的绿、卡片的白）在图里，不受影响。
-// 设计负责人 2026-10-14 决定浮层画布用页面底色：就地展示的四个浮层（Dialog、Sheet、Toast、Menu，清单 in-place-overlays.ts）的缩略框改用组件的页面底色
-// color.bg.page（浅色 #F5F5F5、深色 #0C0C0C，docs.color.preview-stage-overlay），其余卡片仍是预览舞台色（overlay-stage.test.tsx 另有逐张核对）。
+// 设计负责人 2026-10-14 决定组件的画布用页面底色（先是四个浮层，同日推广到全部组件与这一页的卡片）：预览舞台 docs.color.preview-stage 改成组件的页面底
+// color.bg.page（浅色 #F5F5F5、深色 #0C0C0C），每张卡片的缩略框都是它（component-stage.test.tsx 另有逐张核对）。
 describe.each([
-  ['light', 'rgb(255, 255, 255)', 'rgb(245, 245, 245)'],
-  ['dark', 'rgb(26, 26, 26)', 'rgb(12, 12, 12)'],
-] as const)('组件总览：%s 主题下的缩略图框', (theme, stageColor, overlayColor) => {
-  it('缩略图框是预览舞台色（四个浮层是页面底色）；组件外围没有白色画布：每张卡片的缩略图到缩略框之间没有带底色的层，缩略图本身没有底色、描边', async () => {
+  ['light', 'rgb(245, 245, 245)'],
+  ['dark', 'rgb(12, 12, 12)'],
+] as const)('组件总览：%s 主题下的缩略图框', (theme, stageColor) => {
+  it('缩略图框是预览舞台色（组件的页面底色）；组件外围没有白色画布：每张卡片的缩略图到缩略框之间没有带底色的层，缩略图本身没有底色、描边', async () => {
     const screen = await renderOverview()
     await expect.element(screen.getByRole('heading', { level: 1, name: '全部组件' })).toBeInTheDocument()
     await screen.getByRole('radio', { name: theme === 'dark' ? '深色' : '浅色' }).click()
@@ -173,8 +172,7 @@ describe.each([
       const name = card.getAttribute('href')
       const box = card.querySelector<HTMLElement>('.docs-overview-thumb')!
       const img = box.querySelector('img')!
-      const overlay = name !== null && Object.hasOwn(IN_PLACE_OVERLAYS, name.slice('/components/'.length))
-      expect(getComputedStyle(box).backgroundColor, `${name} 的缩略图框`).toBe(overlay ? overlayColor : stageColor)
+      expect(getComputedStyle(box).backgroundColor, `${name} 的缩略图框`).toBe(stageColor)
       for (let element: HTMLElement = img; element !== box; element = element.parentElement!) {
         const s = getComputedStyle(element)
         const what = element === img ? `${name} 的缩略图` : `${name} 缩略图外面的 .${element.className.split(' ')[0]}`

@@ -206,7 +206,7 @@ describe('浮层示例：画布里只有组件本身，没有整屏容器与遮�
       }
       expectNotScrollable(mounted)
       expect(pick(doc).contains(doc.activeElement), '焦点没有移进去').toBe(false)
-      // 设计负责人 2026-10-14「画布改用页面底色」：页面底色画在父文档的预览舞台与设备框上（见 overlay-stage.test.tsx），iframe 里面保持透明，
+      // 设计负责人 2026-10-14「画布改用页面底色」：页面底色画在父文档的预览舞台与设备框上（见 component-stage.test.tsx），iframe 里面保持透明，
       // 不在 iframe 里另涂一块 390 宽的底
       const transparent = 'rgba(0, 0, 0, 0)'
       const view = doc.defaultView!
