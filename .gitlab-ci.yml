@@ -1,4 +1,12 @@
-# 门禁：每个合并请求、以及 main 上的每次提交，都跑一遍 tools/ci/gates.mjs（与本地 `pnpm gates` 是同一份）。
+# 门禁：跑一遍 tools/ci/gates.mjs（与本地 `pnpm gates` 是同一份）。
+#
+# 什么时候跑（设计负责人 2026-10-15 定的方案 B：没有专用 Mac，执行机是设计负责人自己的日常 Mac，每次推送都自动跑会和日常工作抢 CPU，
+# 机器一忙对时间敏感的测试就超时误报）：
+# - 合并请求：不自动跑。每位设计师提合并请求前先在自己电脑上跑 `pnpm gates`，把结果写进合并请求；设计负责人准备合并时，
+#   在合并请求的流水线里点「运行」（▶）手动跑一次，挑电脑空闲的时候。这个任务没跑过、没通过之前流水线不算通过。
+# - main：合并以后不再自动跑（合并方式是半线性历史，分支先追上 main 才能合并，合并请求里跑过的就是合并后的内容）；
+#   需要时在 GitLab「CI/CD → 流水线 → 运行流水线」手动跑。
+# - 失败自动重跑一次：真正的错误重跑也会失败；机器忙导致的超时大多第二次能过。
 #
 # 执行机要求：截图基准是 macOS 上的 Chromium 截出来的（*-chromium-darwin.png），所以必须在 Apple 芯片的 Mac 上跑。
 # 注册一台 Mac 作 GitLab Runner：shell 执行器、标签 macos，机器上装好 Node 24、`corepack enable`、
@@ -8,10 +16,8 @@
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    # 已经有合并请求的分支只跑合并请求流水线，不重复跑分支流水线
-    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
-      when: never
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    # 在 GitLab 上手动点「运行流水线」
+    - if: $CI_PIPELINE_SOURCE == "web"
 
 stages:
   - gates
@@ -20,9 +26,21 @@ gates:
   stage: gates
   tags:
     - macos
+  rules:
+    # 合并请求里手动触发；没跑、没通过之前流水线显示为待运行，不算通过
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: manual
+      allow_failure: false
+    - when: on_success
+  retry:
+    max: 1
+    when:
+      - script_failure
+      - stuck_or_timeout_failure
+      - runner_system_failure
   # 同一分支有新提交时，取消还没跑完的旧流水线
   interruptible: true
-  timeout: 30m
+  timeout: 40m
   script:
     - uname -m
     - node --version
