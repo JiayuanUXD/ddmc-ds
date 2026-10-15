@@ -34,10 +34,10 @@ interface Expected {
   divider: string
   /** 抽屉的底色（与页面底同色） */
   drawer: string
-  /** 预览舞台：组件示例、缩略图框的底色（深色下不再是一大块白色） */
+  /** 预览舞台：组件示例、缩略图框的底色——组件的页面底 color.bg.page（设计负责人 2026-10-14 决定所有组件的画布用页面底色；原来浅色白色、深色 #1A1A1A） */
   previewStage: string
-  /** 设备框的画布（docs.color.preview-canvas）：组件暗黑模式 D5 起跟着主题变，两个主题下都与预览舞台同色（浅色白色、深色 #1A1A1A）。
-   * 设计负责人 2026-10-13 要求去掉深色画布的黑色底，取代 D5 评审裁定的页面底 #0C0C0C；原来组件只有浅色，两个主题下都是白色 */
+  /** 设备框的画布（docs.color.preview-canvas）：组件暗黑模式 D5 起跟着主题变，两个主题下都与预览舞台同色（设计负责人 2026-10-13 要求去掉深色画布在舞台上
+   * 显出的黑色底）；2026-10-14 起舞台是组件的页面底，画布跟着是浅色 #F5F5F5、深色 #0C0C0C */
   canvas: string
 }
 
@@ -52,8 +52,8 @@ const EXPECTED: Record<'light' | 'dark', Expected> = {
     fg: 'rgb(26, 26, 26)',
     divider: 'rgb(230, 230, 230)',
     drawer: 'rgb(245, 245, 245)',
-    previewStage: 'rgb(255, 255, 255)',
-    canvas: 'rgb(255, 255, 255)',
+    previewStage: 'rgb(245, 245, 245)',
+    canvas: 'rgb(245, 245, 245)',
   },
   dark: {
     page: 'rgb(0, 0, 0)',
@@ -65,10 +65,9 @@ const EXPECTED: Record<'light' | 'dark', Expected> = {
     fg: 'rgb(255, 255, 255)',
     divider: 'rgba(255, 255, 255, 0.1)',
     drawer: 'rgb(0, 0, 0)',
-    previewStage: 'rgb(26, 26, 26)',
-    // 组件暗黑模式 D5 改：原来是 'rgb(255, 255, 255)'（深色舞台里的浅色画布），D5 去掉了「深色舞台 + 浅色设备画布」，画布跟着主题；
-    // D5 评审裁定取页面底 'rgb(12, 12, 12)'，设计负责人 2026-10-13 要求去掉这块黑色底，改成与舞台同色
-    canvas: 'rgb(26, 26, 26)',
+    previewStage: 'rgb(12, 12, 12)',
+    // 画布与舞台同色（设计负责人 2026-10-13 要求去掉画布在舞台上显出的黑色底）；2026-10-14 舞台改成组件的页面底 #0C0C0C，画布跟着变
+    canvas: 'rgb(12, 12, 12)',
   },
 }
 

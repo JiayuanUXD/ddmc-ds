@@ -450,24 +450,23 @@ describe('浅色产物与文档站外壳不受组件暗色影响（去掉语义�
   // 组件暗黑模式 D5 曾改过这条：D5 让文档站设备框的画布 docs.color.preview-canvas 有意跟着组件的页面底 color.bg.page 变深，去掉组件暗色时这一行取的是页面底的
   // 浅色值，两边的文档站深色块不再逐字节相同，守卫放过这一行（TRACKS_COMPONENT_DARK）。设计负责人 2026-10-13 要求去掉深色画布的黑色底，
   // preview-canvas 的深色改为引用舞台 docs.color.preview-stage（只引用文档站自己的变量），不再跟着组件暗色：这条守卫恢复成 D5 之前的样子。
-  // 设计负责人 2026-10-14 决定浮层（Dialog、Sheet、Toast、Menu）的预览画布用页面底色：docs.color.preview-stage-overlay 浅深都引用组件的页面底 color.bg.page，
-  // 有意跟着组件暗色（深色取 #0C0C0C，「像浮层浮在页面上」）。去掉组件暗色时页面底没有夜间值，这一行的深色取值与浅色相同、不再写进深色块（:root 里的
-  // 浅色值 #F5F5F5 照样生效）。这一行是唯一的例外（TRACKS_COMPONENT_DARK），两边各自核对；其余各行仍逐字节相同
-  const TRACKS_COMPONENT_DARK = ['--docs-color-preview-stage-overlay:']
+  // 设计负责人 2026-10-14 决定所有组件的画布用页面底色（先是浮层，同日推广到全部组件与「全部组件」页的卡片）：预览舞台 docs.color.preview-stage 浅深都引用
+  // 组件的页面底 color.bg.page，有意跟着组件暗色（深色取 #0C0C0C）；设备框的画布 docs.color.preview-canvas 引用舞台，跟着一起变。原来浮层专用的
+  // docs.color.preview-stage-overlay 随之删除。去掉组件暗色时页面底没有夜间值，这两行的深色取值与浅色相同、不再写进深色块（:root 里的浅色值 #F5F5F5
+  // 照样生效）。只有这两行是例外（TRACKS_COMPONENT_DARK），两边各自核对；其余各行仍逐字节相同
+  const TRACKS_COMPONENT_DARK = ['--docs-color-preview-stage:', '--docs-color-preview-canvas:']
   const tracks = (line: string) => TRACKS_COMPONENT_DARK.some((prefix) => line.startsWith(prefix))
-  it(':root 块逐字节相同；app 级别的深色块除了浮层预览画布那一行（有意跟着组件的页面底）逐字节相同；没有语义与组件层的 *.dark.json 时没有组件/语义深色块与跟随系统块', () => {
+  it(':root 块逐字节相同；app 级别的深色块除了预览舞台与画布两行（有意跟着组件的页面底）逐字节相同；没有语义与组件层的 *.dark.json 时没有组件/语义深色块与跟随系统块', () => {
     const a = cssBlocks(readFileSync(join(withDark, 'tokens.css'), 'utf8'))
     const b = cssBlocks(readFileSync(join(withoutDark, 'tokens.css'), 'utf8'))
     expect(a[0]).toEqual(b[0])
     expect(a[1]!.head).toBe(b[1]!.head)
     expect(a[1]!.lines.filter((l) => !tracks(l))).toEqual(b[1]!.lines.filter((l) => !tracks(l)))
-    // 浮层预览画布：有组件暗色时深色块里是页面底的夜间值；去掉组件暗色时深色块里没有这一行，两边 :root 里都是页面底的浅色值
+    // 预览舞台与画布：有组件暗色时深色块里是页面底的夜间值；去掉组件暗色时深色块里没有这两行，两边 :root 里都是页面底的浅色值
     const page = byPath.get('color.bg.page')!
-    expect(a[1]!.lines.filter(tracks)).toEqual([`--docs-color-preview-stage-overlay: ${page.modes!.dark};`])
+    expect([...a[1]!.lines.filter(tracks)].sort()).toEqual([`--docs-color-preview-canvas: ${page.modes!.dark};`, `--docs-color-preview-stage: ${page.modes!.dark};`])
     expect(b[1]!.lines.filter(tracks)).toEqual([])
-    expect(b[0]!.lines.filter(tracks)).toEqual([`--docs-color-preview-stage-overlay: ${page.value};`])
-    // 画布这一行两边都在，取值是舞台的深色值
-    expect(a[1]!.lines.filter((l) => l.startsWith('--docs-color-preview-canvas:'))).toEqual([`--docs-color-preview-canvas: ${byPath.get('docs.color.preview-stage')!.modes!.dark};`])
+    expect([...b[0]!.lines.filter(tracks)].sort()).toEqual([`--docs-color-preview-canvas: ${page.value};`, `--docs-color-preview-stage: ${page.value};`])
     expect(b.map((x) => x.head)).toEqual([':root', '[data-theme="dark"]'])
   })
 
