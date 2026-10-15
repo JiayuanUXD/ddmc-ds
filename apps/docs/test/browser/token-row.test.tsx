@@ -9,8 +9,10 @@ import type { TokenCensusEvidence } from '../../src/data/coverage.js'
 import type { TokenUsage } from '../../src/data/manifest.js'
 import type { TokenEntry } from '../../src/data/tokens.js'
 import tokensManifest from '@ddmc-ds/tokens/tokens.json'
+import { COPY_FEEDBACK_MS } from '../../src/hooks/useCopy.js'
 import { TokensTable } from '../../src/pages/components/TokensTable.js'
 import { TokenRow } from '../../src/pages/tokens/TokenRow.js'
+import { holdCopyFeedback } from './copy-feedback.js'
 
 const PROVISIONAL_TOKEN: TokenEntry = {
   path: 'space.9',
@@ -165,15 +167,18 @@ describe('TokenRow：复制按钮', () => {
   it('点复制按钮把 var(--space-9) 写进剪贴板，按钮上出现「已复制」，过一会儿消失', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await openDetails()
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制 var(--space-9)' }).click()
     expect(writeText).toHaveBeenCalledWith('var(--space-9)')
     await expect.element(screen.getByText('已复制')).toBeInTheDocument()
-    await expect.element(screen.getByText('已复制'), { timeout: 5000 }).not.toBeInTheDocument()
+    vi.advanceTimersByTime(COPY_FEEDBACK_MS)
+    await expect.element(screen.getByText('已复制')).not.toBeInTheDocument()
   })
 
   it('工具类的复制按钮同理', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await openDetails()
+    holdCopyFeedback()
     await screen.getByRole('button', { name: '复制 p-9' }).click()
     expect(writeText).toHaveBeenCalledWith('p-9')
     await expect.element(screen.getByText('已复制')).toBeInTheDocument()

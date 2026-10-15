@@ -18,10 +18,12 @@ import { render } from 'vitest-browser-react'
 import { App } from '../../src/App.js'
 import { allContracts } from '../../src/data/contracts.js'
 import type { TokenEntry } from '../../src/data/tokens.js'
+import { COPY_FEEDBACK_MS } from '../../src/hooks/useCopy.js'
 import { CodeBlock } from '../../src/pages/components/CodeBlock.js'
 import { TokenRow } from '../../src/pages/tokens/TokenRow.js'
 import { THEME_STORAGE_KEY } from '../../src/theme/theme.js'
 import { resetThemeStoreForTests } from '../../src/theme/theme-store.js'
+import { holdCopyFeedback } from './copy-feedback.js'
 import { LAZY_WAIT } from './lazy-wait.js'
 import { lightPreviewFrames } from './preview-frames.js'
 
@@ -147,9 +149,11 @@ describe('代码块', () => {
     expect(boxOf(icon())).toEqual({ width: 16, height: 16 })
     expect(icon().getAttribute('aria-hidden')).toBe('true')
 
+    holdCopyFeedback()
     await button.click()
     await expect.element(screen.getByRole('button', { name: '已复制' })).toBeInTheDocument()
     expect(icon().querySelector('path')!.getAttribute('d'), '复制成功后图标换成 check').toBe(pathData(checkSvg))
+    vi.advanceTimersByTime(COPY_FEEDBACK_MS)
     await expect.poll(() => icon().querySelector('path')!.getAttribute('d'), LAZY_WAIT).toBe(pathData(copySvg))
   })
 
@@ -219,6 +223,7 @@ describe('组件页头部与本页目录', () => {
 
     // 详情没加载完时按钮是 aria-disabled，点了不做事：等它可以点
     await expect.element(markdown).toHaveAttribute('aria-disabled', 'false')
+    holdCopyFeedback()
     await markdown.click()
     await expect.element(screen.getByRole('button', { name: '已复制', exact: true })).toBeInTheDocument()
     expect(markdownIcon().querySelector('path')!.getAttribute('d'), '复制成功后图标换成 check').toBe(pathData(checkSvg))
