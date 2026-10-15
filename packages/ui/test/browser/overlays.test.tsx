@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { Toast as AntdToast } from 'antd-mobile'
 import { values } from '@ddmc-ds/tokens'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { DeviceProvider, getDeviceContainer, useDeviceContainer, useDeviceScrollLocked } from '../../src/device/index.js'
@@ -1041,6 +1041,37 @@ describe('Toast（声明式组件）', () => {
   })
 })
 
+// Toast 示例截图前的两步：渲染前 holdToastOpen()，渲染后 waitForToastFullyShown()。两步都与执行机快慢有关。
+
+/**
+ * 等气泡完全淡入。antd-mobile 的遮罩（`.adm-toast-mask`，气泡在它里面）用 react-spring 逐帧改行内 opacity，从 0 淡到 1；
+ * 截图参数 `animations: 'disabled'` 只停 CSS 动画，管不到这种 JS 驱动的动画。Vitest 以「连续两张截图相同」判稳定，
+ * 掉帧时两张截图会落在同一帧里，截到半透明的气泡——实测把每个 requestAnimationFrame 推迟 80ms，截到的是淡入第一帧
+ * （不透明度约 0.03），与基准差 5000 多个像素。所以等遮罩计算后的 opacity 真正到 1。契约标记（`data-ddmc-component`
+ * 占位 span）在 React 提交时就有了，比遮罩出现还早（上面那次实测早约 100ms），不能拿来等。等待上限与截图本身等稳定的上限（5 秒）相同。
+ */
+async function waitForToastFullyShown(container: HTMLElement): Promise<void> {
+  await expect
+    .poll(
+      () => {
+        const mask = container.querySelector('.adm-toast-mask')
+        return mask && getComputedStyle(mask).opacity
+      },
+      { timeout: 5000 },
+    )
+    .toBe('1')
+}
+
+/**
+ * 截图期间不让 Toast 自动关闭。示例没传 duration，antd-mobile 默认 2 秒后关闭并淡出；掉帧时淡入本身就更慢（react-spring
+ * 每帧前进的时间有上限，淡入固定要 7 帧左右），淡入加截图超过 2 秒就会落进淡出过程——实测每帧推迟 300ms 时，不加这一步，
+ * 气泡没等完全显示就被关掉了。把 antd 的默认时长设成 0（不自动关闭），测完恢复成 antd 自带的 2000ms。
+ */
+function holdToastOpen(): void {
+  AntdToast.config({ duration: 0 })
+  onTestFinished(() => AntdToast.config({ duration: 2000 }))
+}
+
 // final-fix E3（架构方案 §5.5「每个示例自动截图」）：遍历 Sheet/Toast 的每一个示例（都是"打开态"——
 // Toast 只在 visible 时才渲染任何东西，Sheet 的示例同样都传 visible，见各自的 demos.tsx），
 // 而不是像以前那样只截固定的第一个/唯一一个示例。
@@ -1058,12 +1089,11 @@ describe('组件示例截图基准（参考机型视口（layout.screen），每
   for (const demo of toastDemos) {
     it(`toast：${demo.name}`, async () => {
       await page.viewport(DEVICE.width, DEVICE.height)
+      holdToastOpen()
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
-      // Toast.show() 是 antd-mobile 的命令式调用，挂载到设备容器是在 React 提交之外发生的一步；
-      // 等契约标记出现在 DOM 里再截图，避免偶发截到还没挂载完成的空白帧（Sheet 走 Popup 的常规
-      // React 渲染路径，没有这个时序问题，不需要这一步）。用 expect.poll + 原生 querySelector
-      // 而不是 page.locator（vitest/browser 的 `page` 没有这个方法，只有 getByXxx 系列）。
-      await expect.poll(() => document.querySelector('[data-ddmc-component="Toast"]') !== null).toBe(true)
+      // Toast.show() 是 antd-mobile 的命令式调用，挂载到设备容器是在 React 提交之外发生的一步，之后还有一段 JS 驱动的淡入；
+      // 等它完全显示再截图（见 waitForToastFullyShown）。Sheet 走 Popup 的常规 React 渲染路径，没有这个时序问题，不需要这一步。
+      await waitForToastFullyShown(screen.container)
       await expect.element(screen.locator).toMatchScreenshot(`toast-${demo.name}`)
     })
   }
@@ -1124,7 +1154,7 @@ describe('组件示例截图基准（参考机型视口（layout.screen），每
 // 同一视口（layout.screen）、同一取景（外层 lineHeight: 0 的 <div>，截 vitest-browser-react 的 container），只是这层 <div> 写
 // data-theme="dark"（与页面根节点、设备容器写主题的做法相同）并铺上页面底（bg-page，夜间 #0C0C0C）。基准名在浅色名后加 -dark，
 // 浅色基准一张不变。
-// 打开态的等待步骤与浅色相同（Toast 等契约标记出现，Dialog 点一下遮罩钉住指针输入模态），见上面浅色循环的注释。
+// 打开态的等待步骤与浅色相同（Toast 保持打开并等淡入结束，Dialog 点一下遮罩钉住指针输入模态），见上面浅色循环的注释。
 describe('组件示例暗色截图基准（data-theme="dark"，参考机型视口（layout.screen），每个契约的每个示例）', () => {
   const darkRender = (node: ReactNode) =>
     render(
@@ -1144,8 +1174,9 @@ describe('组件示例暗色截图基准（data-theme="dark"，参考机型视�
   for (const demo of toastDemos) {
     it(`toast：${demo.name}（暗色）`, async () => {
       await page.viewport(DEVICE.width, DEVICE.height)
+      holdToastOpen()
       const screen = await darkRender(demo.render())
-      await expect.poll(() => document.querySelector('[data-ddmc-component="Toast"]') !== null).toBe(true)
+      await waitForToastFullyShown(screen.container)
       await expect.element(screen.locator).toMatchScreenshot(`toast-${demo.name}-dark`)
     })
   }
