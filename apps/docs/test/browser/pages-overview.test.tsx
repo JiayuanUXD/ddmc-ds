@@ -434,13 +434,13 @@ describe('页面总览：排队加载缩略图', () => {
 // 一整块白色，后来是深色的预览舞台（docs.color.preview-stage）；组件暗黑模式 D5、设计负责人 2026-10-13 先后改了画布（现在两个主题下都是 docs.color.preview-canvas）。
 // 设计负责人 2026-10-14「去掉『页面』的白色背景，因为已经有设备框了，白色背景有些多余」：缩略区不再有底色、边框与圆角，缩小的手机外壳直接放在页面底色上。
 // 原来这里断言缩略框是舞台色（深色 rgb(26, 26, 26)、浅色白色）、有 1px 边框、画布与舞台同色，用例名原来是「缩略图框是深色的预览舞台……框带 1px 边框与圆角」
-// 与「浅色外壳里缩略图框是白色（对照）」。页面预览本身还画在外壳屏幕里的画布上（还没挂载时露出来的就是它），画布的颜色不变。
+// 与「浅色外壳里缩略图框是白色（对照）」。页面预览本身还画在外壳屏幕里的画布上（还没挂载时露出来的就是它）；设计负责人 2026-10-14 决定组件画布用页面底色后，画布跟着舞台改成组件的页面底（原来浅色白、深色 #1A1A1A）。
 // 组件总览的缩略框照旧是舞台（组件缩略图仍需要那块舞台），见下面最后一条与 components-overview.test.tsx。
 describe.each([
-  ['light', '浅色', 'rgb(245, 245, 245)', 'rgb(255, 255, 255)'],
-  ['dark', '深色', 'rgb(0, 0, 0)', 'rgb(26, 26, 26)'],
+  ['light', '浅色', 'rgb(245, 245, 245)', 'rgb(245, 245, 245)'],
+  ['dark', '深色', 'rgb(0, 0, 0)', 'rgb(12, 12, 12)'],
 ] as const)('页面总览：%s 主题下的缩略区', (_theme, label, pageColor, canvasColor) => {
-  it('缩略区没有底色、边框与圆角，缩小的外壳直接放在页面底色上；挂载以后的页面预览画在外壳屏幕里的画布上（与原来同色）', async () => {
+  it('缩略区没有底色、边框与圆角，缩小的外壳直接放在页面底色上；挂载以后的页面预览画在外壳屏幕里的画布上（组件的页面底色）', async () => {
     const io = stubIntersectionObserver()
     await page.viewport(DESKTOP.width, DESKTOP.height)
     const screen = await renderAt('/pages')
@@ -481,14 +481,15 @@ describe('页面总览：卡片去掉缩略区的底色以后', () => {
     await expect.element(screen.getByRole('heading', { level: 1, name: allPageNav[0]!.title })).toBeInTheDocument()
   })
 
-  it('对照：组件总览的缩略框照旧是预览舞台（浅色白色），带 1px 边框与圆角', async () => {
+  // 设计负责人 2026-10-14 决定组件画布用页面底色：用例名原来是「……照旧是预览舞台（浅色白色）……」，原来断言 rgb(255, 255, 255)
+  it('对照：组件总览的缩略框是预览舞台（浅色是组件的页面底 #F5F5F5），带 1px 边框与圆角', async () => {
     await page.viewport(DESKTOP.width, DESKTOP.height)
     const screen = await renderAt('/components')
     await expect.element(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
     await screen.getByRole('radio', { name: '浅色' }).click()
     const box = document.querySelector<HTMLElement>('[data-docs-article] .docs-overview-thumb')!
     const style = getComputedStyle(box)
-    expect(style.backgroundColor).toBe('rgb(255, 255, 255)')
+    expect(style.backgroundColor).toBe('rgb(245, 245, 245)')
     expect(style.borderTopWidth).toBe('1px')
     expect(style.borderTopLeftRadius).toBe(getComputedStyle(document.documentElement).getPropertyValue('--radius-12').trim())
   })
@@ -523,8 +524,9 @@ describe('页面预览页：套着新外壳', () => {
   // 「舞台是预览舞台色，设备框是与舞台同色的画布、没有描边、带圆角，iframe 保持设备整宽整高」；现在设备框的画布还是 docs.color.preview-canvas（浅色白、深色 #1A1A1A，
   // 在外壳屏幕里、被页面盖住），不再与舞台比
   describe.each([
-    ['light', 'rgb(255, 255, 255)'],
-    ['dark', 'rgb(26, 26, 26)'],
+    // 设计负责人 2026-10-14 决定组件画布用页面底色，画布跟着舞台改成组件的页面底（原来浅色白、深色 #1A1A1A）
+    ['light', 'rgb(245, 245, 245)'],
+    ['dark', 'rgb(12, 12, 12)'],
   ] as const)('%s 主题下的舞台与设备框', (theme, canvasColor) => {
     it('舞台没有底色、边框与圆角；设备框是画布色、没有描边、带圆角，iframe 保持设备整宽整高', async () => {
       await page.viewport(DESKTOP.width, DESKTOP.height)

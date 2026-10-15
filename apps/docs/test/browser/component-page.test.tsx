@@ -190,11 +190,11 @@ describe('组件详情页', () => {
     await expect.poll(() => iframe.contentDocument?.querySelector('[data-ddmc-component="Button"]') ?? null, LAZY_WAIT).not.toBeNull()
     expect(iframe.contentDocument!.documentElement.dataset.theme).toBe('dark')
     // 舞台是深色的（预览舞台色，深色下是 surface 一档），不再是一大块白色
-    expect(getComputedStyle(iframe.closest('.docs-example-preview')!).backgroundColor).toBe('rgb(26, 26, 26)')
+    expect(getComputedStyle(iframe.closest('.docs-example-preview')!).backgroundColor, '深色舞台：组件的页面底 #0C0C0C（设计负责人 2026-10-14 决定组件画布用页面底色）').toBe('rgb(12, 12, 12)')
     // 设备框的画布与舞台同色（设计负责人 2026-10-13：去掉深色画布的黑色底，取代 D5 评审裁定的页面底 #0C0C0C）；iframe 自己不画底，里面的预览文档是深色方案、也不画底
     const stageColor = getComputedStyle(iframe.closest('.docs-example-preview')!).backgroundColor
     expect(getComputedStyle(iframe.closest('.docs-preview-device')!).backgroundColor, '设备框的画布与舞台同色').toBe(stageColor)
-    expect(getComputedStyle(iframe.closest('.docs-preview-device')!).backgroundColor, '设备框的画布：#1A1A1A，不是黑色底').toBe('rgb(26, 26, 26)')
+    expect(getComputedStyle(iframe.closest('.docs-preview-device')!).backgroundColor, '设备框的画布：与舞台同为组件的页面底 #0C0C0C').toBe('rgb(12, 12, 12)')
     expect(paintsDark(getComputedStyle(iframe).backgroundColor), 'iframe 本身没有画深色').toBe(false)
     const previewDocument = iframe.contentDocument!
     expect(getComputedStyle(previewDocument.documentElement).colorScheme, '预览文档是深色方案（与外壳一致）').toBe('dark')
@@ -203,15 +203,16 @@ describe('组件详情页', () => {
   })
 
   // 设计负责人 2026-10-09 的要求：设备框去掉描边（原来这里断言「带 1px 边框」）。浅色下画布与舞台同色，不再有边界
-  it('浅色外壳里，舞台与设备框的画布都是白色；设备框没有描边', async () => {
+  // 设计负责人 2026-10-14 决定组件画布用页面底色：用例名原来是「……舞台与设备框的画布都是白色……」，原来断言 rgb(255, 255, 255)
+  it('浅色外壳里，舞台与设备框的画布都是组件的页面底 #F5F5F5；设备框没有描边', async () => {
     const screen = await renderAt('/components/Button')
     await screen.getByRole('radio', { name: '浅色' }).click()
     const iframe = screen.getByTitle('组件预览')
     await expect.element(iframe).toBeInTheDocument()
     const stage = iframe.element().closest('.docs-example-preview') as HTMLElement
     const device = iframe.element().closest('.docs-preview-device') as HTMLElement
-    expect(getComputedStyle(stage).backgroundColor).toBe('rgb(255, 255, 255)')
-    expect(getComputedStyle(device).backgroundColor).toBe('rgb(255, 255, 255)')
+    expect(getComputedStyle(stage).backgroundColor).toBe('rgb(245, 245, 245)')
+    expect(getComputedStyle(device).backgroundColor).toBe('rgb(245, 245, 245)')
     expect(getComputedStyle(device).borderTopWidth).toBe('0px')
   })
 

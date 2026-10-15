@@ -42,14 +42,9 @@
   border-width: var(--size-1);
   border-style: solid;
   border-radius: var(--radius-12);
-  /* 预览舞台（docs.color.preview-stage）：深色下是深色。缩略图是透明背景（组件以外的像素透明），组件外围看到的就是它 */
+  /* 预览舞台（docs.color.preview-stage）：组件的页面底 color.bg.page，与组件页的预览舞台一致（设计负责人 2026-10-14 决定所有组件的画布用页面底色）。
+   * 缩略图是透明背景（组件以外的像素透明），组件外围看到的就是它 */
   background-color: var(--docs-color-preview-stage);
-}
-
-/* 浮层（就地展示的 Dialog、Sheet、Toast、Menu，ComponentsOverview 给缩略区写 data-overlay-stage）：缩略区改用页面底色
- * docs.color.preview-stage-overlay（color.bg.page），与组件页的预览舞台一致（设计负责人 2026-10-14 决定浮层画布用页面底色）。缩略图本身仍是透明底 */
-.docs-overview-thumb[data-overlay-stage] {
-  background-color: var(--docs-color-preview-stage-overlay);
 }
 
 /* 缩略图（scripts/thumbnails.ts）：透明背景、只有组件本身，直接放在缩略区里，没有画布、没有描边（设计负责人 2026-10-09 第二次调整：去掉组件的白色背景；
@@ -107,7 +102,7 @@
   transform-origin: top left;
 }
 
-/* 外壳的屏幕里：整屏大小（行内样式给，layout.screen）。页面预览还没挂载（排队等加载名额）的时候露出的是画布（docs.color.preview-canvas，浅色白、深色 #1A1A1A；
+/* 外壳的屏幕里：整屏大小（行内样式给，layout.screen）。页面预览还没挂载（排队等加载名额）的时候露出的是画布（docs.color.preview-canvas，2026-10-14 起是组件的页面底，浅色 #F5F5F5、深色 #0C0C0C；
  * 设计负责人 2026-10-13：去掉深色画布的黑色底；页面画出来以后，骨架自己的页面底是页面本身） */
 .docs-page-thumb-screen {
   background-color: var(--docs-color-preview-canvas);
