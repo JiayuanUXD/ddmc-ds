@@ -55,3 +55,7 @@ gates:
       # 截图不一致时 Vitest 生成的实际截图与差异图
       - "**/__screenshots__/**/*-[0-9].png"
       - "**/.vitest-attachments/"
+    # 上面的通配会顺着 node_modules 里指向工作区包的符号链接（如 apps/docs/node_modules/@ddmc-ds/ui → packages/ui）
+    # 把同一批失败截图重复收集几十份；排除 node_modules 后每张只收一份。exclude 不递归，要写到文件一级
+    exclude:
+      - "**/node_modules/**/*"

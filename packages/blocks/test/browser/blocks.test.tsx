@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
-import { render } from 'vitest-browser-react'
+import { render, type RenderResult } from 'vitest-browser-react'
 import { blocks, contracts, demoBlockContext, demos, templateContracts, templates } from '../../src/index.js'
 
 // 参考机型（layout.screen；设计负责人 2026-09-30 决定 D-7 起为 390×844）：视口一律从设计变量取，不写死数字（守卫：tools/structure/test/device-viewport.test.ts）
@@ -39,17 +39,46 @@ async function ensurePriceFontLoaded(): Promise<void> {
   )
 }
 
-async function ensureImagesLoaded(): Promise<void> {
-  const imgs = Array.from(document.querySelectorAll('img'))
-  await Promise.all(
-    imgs.map((img) => {
-      if (img.complete) return Promise.resolve()
-      return new Promise<void>((resolve) => {
-        img.addEventListener('load', () => resolve(), { once: true })
-        img.addEventListener('error', () => resolve(), { once: true })
-      })
-    }),
-  )
+/**
+ * 渲染楼层示例，并保证截图里每张 <img> 第一次被画出来时图片数据就已经下载完了。
+ *
+ * 图片还在下载时 Chromium 就会边下边画；下载完以后画出的最终像素，在半透明的边缘上与「数据到齐后才画」并不完全相同，
+ * 事后再等 load 或 decode() 也改不回来。实测 ProfileHeader 的会员卡底图（member-card-bg.png，414 KB、透明圆角）：只跑
+ * profile-header：default 这一条（图在刚启动的浏览器里第一次下载，最慢），8 轮里有 5 轮在卡片右上圆角与「送20元无门槛券」
+ * 气泡下沿的交界 (374,139) 与基准差 1 个像素——正是执行机忙时偶发的那个失败；渲染前先把这张图下载完（不解码）就一直一致。
+ * 平时图下载得快、来不及边下边画，所以只在执行机忙时偶发。
+ *
+ * 做法：先渲染一次，等全部 <img> 加载完（decode() 会等到加载并解码完），卸掉再渲染一次。上一次的 <img> 留着引用，图一般就留在
+ * 浏览器的内存缓存里，再渲染时每张图一插入页面就是完整的。图片全是 data: 地址的示例（数据随脚本一次到齐）不需要重新渲染。
+ *
+ * 「一插入就完整」是浏览器缓存的行为，浏览器并不保证（2026-10-15 设计负责人的执行机上，checkout-address-delivery：default（暗色）
+ * 连续 3 次 CI 第二次渲染时 3 张图都不完整，本机 7 次都完整，查不出 CI 上是哪个条件触发的）。所以不把它当断言：再渲染后还有图不完整，
+ * 就再等这一轮加载完、卸掉重来，最多重来 3 次；还不行就至少等图都加载完再截图（只有这时才可能边下边画，与原来的偶发失败同一回事）。
+ */
+const MAX_RERENDERS = 3
+/** 预热过的 <img>：放在模块级，一直被引用到下一个用例开始（局部变量在 await 之后可能被当成不再使用），图留在内存缓存里 */
+const retainedImages: HTMLImageElement[] = []
+async function renderWithImagesReady(renderDemo: () => Promise<RenderResult>): Promise<RenderResult> {
+  const imagesOf = (screen: RenderResult) => Array.from(screen.container.querySelectorAll('img'))
+  // 加载失败时 decode() 会 reject，与以前一样不拦（截图会把破图如实拍下来）
+  const loaded = (images: HTMLImageElement[]) => Promise.all(images.map((img) => img.decode().catch(() => undefined)))
+
+  let screen = await renderDemo()
+  if (imagesOf(screen).every((img) => img.src.startsWith('data:'))) {
+    await loaded(imagesOf(screen))
+    return screen
+  }
+  retainedImages.length = 0
+  for (let attempt = 0; attempt < MAX_RERENDERS; attempt++) {
+    const warmed = imagesOf(screen)
+    retainedImages.push(...warmed)
+    await loaded(warmed)
+    await screen.unmount()
+    screen = await renderDemo()
+    if (imagesOf(screen).every((img) => img.complete)) return screen
+  }
+  await loaded(imagesOf(screen))
+  return screen
 }
 
 // Track E（final-review.md I8）：`blockDemoSets` 现在从 `contracts`+`demos` 派生（见上），新增
@@ -63,9 +92,8 @@ describe('楼层示例截图基准（参考机型视口（layout.screen），每
         // describe block 顶部注释——`lineHeight: 0` 让 container 与内联级 demo 根节点之间的
         // "支柱"（CSS2.1 §10.8）恒为 0 高度，不再随 body 是否加载过 antd-mobile 的全局排版而抖动；
         // 特意不用 flex（会把没有显式宽度的子节点拉伸到跟容器一样宽）。
-        const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
+        const screen = await renderWithImagesReady(() => render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>))
         await ensurePriceFontLoaded()
-        await ensureImagesLoaded()
         await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}`)
       })
     }
@@ -117,9 +145,8 @@ describe('楼层示例暗色截图基准（data-theme="dark"，参考机型视�
     for (const demo of list) {
       it(`${kebabName}：${demo.name}（暗色）`, async () => {
         await page.viewport(DEVICE.width, DEVICE.height)
-        const screen = await darkRender(demo.render())
+        const screen = await renderWithImagesReady(() => darkRender(demo.render()))
         await ensurePriceFontLoaded()
-        await ensureImagesLoaded()
         await expect.element(screen.locator).toMatchScreenshot(`${kebabName}-${demo.name}-dark`)
       })
     }
