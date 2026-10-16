@@ -42,7 +42,8 @@ Claude Code 通过 `CLAUDE.md` 读到本文件，其它工具直接读本文件�
 - 缺取值时先找已有变量：颜色 ΔE2000 < 2、间距/尺寸/圆角/行高相差 ≤ 1px 就复用（规则在 `tools/figma/snap-rules.json`），并在描述里写明差值；全圆角用 `radius.full`。
 - 找不到才登记**组件值**：写进 `packages/tokens/src/component/<kebab>.json`，带中文 `label`、`$description`（写出处与原始取值）、`provisional: true`；夜间取值写进同名的 `.dark.json`。
 - **原始值、语义值只有设计负责人批准后才能新增或改值**（影响全部组件）；不经批准只能在合并请求里提议。
-- 已发布变量改名或删除走弃用流程：`$extensions["com.ddmc"].deprecated = { replacedBy, since }`，`$value` 改成指向替代变量的别名，再 `pnpm tokens:migrate`。
+- **删变量前先找替代**（设计负责人 2026-10-16 定）：先找一个已有的变量替代它，把所有用到它的地方——设计变量源文件里的别名引用、组件和页面代码（含 `var(--…)` 写法）、文档、测试——都改成替代变量，再删掉它；原变量不用保留，也不留弃用别名。改名同理：新名字就是替代变量。用户要删变量或改名时，先提醒这条规矩。批量改工具类和 `vars.…` 写法可以借 `pnpm tokens:migrate`（先临时给旧变量标 `deprecated`，见 `packages/tokens/README.md`「弃用」），改完连同旧变量一起删掉。
+- **覆盖率不能降**：改了取值或删了变量，跑 `pnpm tokens:coverage` 和改前比。某个普查取值因此不再被覆盖时，不靠改回去，而是登记一条例外：在 `tools/governance/src/seeds-phase<n>.ts` 加一条 `kind: 'exception'` 的待确认项，`values` 写这个取值，说明写它已由哪个现有变量替代，再 `pnpm governance seed --phase <n>`；设计负责人确认接受后覆盖率才回到原数。
 - 每次改 `packages/tokens/src` 都要：`pnpm tokens:build` → 提交 `packages/tokens/dist/` → `pnpm governance seed --phase 1` → 提交 `governance/pending/phase-1.json`。漏了会被测试拦下。
 
 ### 组件与楼层
