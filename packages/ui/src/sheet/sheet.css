@@ -42,7 +42,7 @@
   --z-index: var(--z-sheet);
   /* Mask 的背景色由 antd-mobile 按 color/opacity 参数算出后以内联样式写入（不是 CSS 变量），
    * 必须用 !important 才能覆盖；渐显/渐隐过渡用的是元素自身的 opacity（另一个属性，逐帧内联更新），
-   * 不受这条规则影响，转场动画照常工作。颜色取设计稿半屏面板遮罩的取值 rgba(0,0,0,0.5)
+   * 不受这条规则影响，转场动画照常工作。颜色取用户 2026-10-15 确认的统一遮罩规范 rgba(0,0,0,0.6)
    * （即 color.overlay.mask / opacity.mask 的来源），而不是 antd-mobile 默认的 rgba(0,0,0,0.55)。 */
   background: var(--color-overlay-mask) !important;
 }

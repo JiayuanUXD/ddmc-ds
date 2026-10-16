@@ -98,7 +98,8 @@ const EXPECTED: Record<string, { basis: Basis; dark: string | typeof SAME }> = {
   'color.bg.card': { basis: 'spec', dark: '#1F1F1F' },
   'color.bg.brand': { basis: 'spec', dark: '#00B740' },
   'color.bg.brand-subtle': { basis: 'spec', dark: '#16301F' },
-  'color.bg.mask': { basis: 'unresolved', dark: 'rgba(0,0,0,0.5)' },
+  'color.bg.mask': { basis: 'rule', dark: 'rgba(0,0,0,0.6)' },
+  'color.border.button': { basis: 'unresolved', dark: '#2D2D2D' },
   'color.border.default': { basis: 'spec', dark: '#2D2D2D' },
   // 设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151（原来按对照表规则「所有分割线换 6 号色」取 #2D2D2D）
   'color.border.subtle': { basis: 'rule', dark: '#515151' },
@@ -134,7 +135,7 @@ const EXPECTED: Record<string, { basis: Basis; dark: string | typeof SAME }> = {
   'color.member.gold': { basis: 'spec', dark: '#D29F24' },
   // 原来推不出、暂保留 #006600（夜间卡片底上 2.28:1）；设计负责人 2026-10-14 决定不低于 4.5:1
   'color.member.text': { basis: 'rule', dark: '#5EBC79' },
-  'color.overlay.mask': { basis: 'unresolved', dark: 'rgba(0,0,0,0.5)' },
+  'color.overlay.mask': { basis: 'rule', dark: 'rgba(0,0,0,0.6)' },
   // D3：夜间专用图层，浅色全透明（对照表的规则「全局叠加16%#000000」「背景图叠加60%的黑色」，见 dark-runtime.test.ts）
   'color.overlay.night-dim': { basis: 'rule', dark: 'rgba(0,0,0,0.16)' },
   'color.overlay.image-dim': { basis: 'rule', dark: 'rgba(0,0,0,0.6)' },
@@ -239,7 +240,7 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
   })
 
   it('color.light.json 里的 54 个语义颜色（46 个颜色、8 个渐变；D3 加了两个夜间专用图层，2026-10-14 加了 描边·分割线）在 color.dark.json 里逐个写了夜间取值，不多不少；预期表也正好是这 54 个', () => {
-    expect(light.size).toBe(54)
+    expect(light.size).toBe(55)
     expect([...dark.keys()].sort()).toEqual([...light.keys()].sort())
     expect(Object.keys(EXPECTED).sort()).toEqual([...light.keys()].sort())
     for (const [path, token] of dark) expect(token.$type, path).toBe(light.get(path)!.$type)
@@ -317,7 +318,7 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
     }
     // 设计负责人 2026-10-14：会员价格文字 #218F47 在对照表里是「彩色夜间不变」，为了夜间对比度不低于 4.5:1 没照这一行取
     // 描边·分割线的白天取值 #E6E6E6 在对照表里是 #E6E6E6 → #2D2D2D，分割线按设计负责人的决定取 #515151
-    expect(overridden.sort()).toEqual(['color.border.divider', 'color.border.subtle', 'color.icon.inverse', 'color.price.member', 'color.text.inverse'])
+    expect(overridden.sort()).toEqual(['color.border.button', 'color.border.divider', 'color.border.subtle', 'color.icon.inverse', 'color.price.member', 'color.text.inverse'])
   })
 
   // D1 评审 M1：说明里写的对比度要按当前的夜间底色算。设计负责人 2026-10-14 决定会员文字不低于 4.5:1 之后，说明写新取值在卡片底、页面底、
@@ -337,9 +338,9 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
   })
 
   // 设计负责人 2026-10-14：会员·文字从推不出、价格·会员从对照表改为按规则推出（文字颜色需特殊处理：夜间对比度不低于 4.5:1）
-  it('依据计数：对照表 31、按规则推出 17（D1 12 个，D3 两个夜间专用图层，2026-10-14 会员文字两个、描边·分割线一个）、推不出 6', () => {
+  it('依据计数：对照表 31、按规则推出 19（含 2026-10-15 统一遮罩两条）、推不出 4', () => {
     const count = (b: Basis) => Object.values(EXPECTED).filter((e) => e.basis === b).length
-    expect([count('spec'), count('rule'), count('unresolved')]).toEqual([31, 17, 6])
+    expect([count('spec'), count('rule'), count('unresolved')]).toEqual([31, 19, 5])
   })
 })
 
@@ -499,7 +500,7 @@ describe('浅色产物与文档站外壳不受组件暗色影响（去掉语义�
 })
 
 // D1 评审 M4：暗黑模式新登记的原始色（neutral.25/675/850/950 与 50/700/900/1000 色差只有 0.81–1.93，肉眼几乎分不出）只给夜间取值用，
-// 浅色取值（所有不是 *.dark.json 的源文件）不许引用它们，免得以后有人在浅色里选错一档。
+// 浅色取值不许引用它们；2026-10-15 统一弹窗遮罩明确复用 neutral.1000-a60，仅放行 semantic/color.light.json。
 describe('暗色原始色只给夜间取值用', () => {
   it('不是 *.dark.json 的源文件里，没有一个取值引用暗黑模式新登记的原始色', () => {
     const darkPrimitives = new Set(manifest.tokens.filter((t) => t.tier === 'primitive' && (t.description ?? '').includes('J8ggVhfJYKHceGctw21hOo')).map((t) => t.path))
@@ -515,7 +516,7 @@ describe('暗色原始色只给夜间取值用', () => {
         if (entry.isDirectory()) walkDir(full)
         else if (entry.name.endsWith('.json') && !entry.name.endsWith('.dark.json')) {
           const text = readFileSync(full, 'utf8')
-          for (const m of text.matchAll(/\{(color\.[a-z0-9.-]+)\}/g)) if (darkPrimitives.has(m[1]!)) offenders.push(`${full.slice(REAL_SRC.length + 1)}：${m[1]}`)
+          for (const m of text.matchAll(/\{(color\.[a-z0-9.-]+)\}/g)) if (darkPrimitives.has(m[1]!) && !(full === join(REAL_SRC, 'semantic/color.light.json') && m[1] === 'color.neutral.1000-a60')) offenders.push(`${full.slice(REAL_SRC.length + 1)}：${m[1]}`)
         }
       }
     }
@@ -589,6 +590,7 @@ describe('设计负责人 2026-10-14 的决定：分割线、金色标签描边�
   it('分割线：组件值里夜间仍是 #2D2D2D 的只剩这 6 个，都不是分割线（缺货描边、标签底、规格占位图标、不可选勾选按钮底、步进器分段格描边）', () => {
     const still = manifest.tokens.filter((t) => t.tier === 'component' && String(darkOf(t)).toUpperCase() === '#2D2D2D').map((t) => t.path).sort()
     expect(still).toEqual([
+      'button.neutral-border',
       'cart-button.oos-stroke', 'notification.tag-bg', 'product-summary.spec-avatar-icon-color', 'select-button.disabled-fill', 'stepper.cell-border', 'tag.bg-neutral-subtle',
     ])
   })

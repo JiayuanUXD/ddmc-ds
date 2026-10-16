@@ -180,6 +180,17 @@
           }
         },
         "$description": "别名：与 color.brand.default 同值，不单独生成 Tailwind 工具类，避免与 border-brand 重复"
+      },
+      "button": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "label": "描边·按钮"
+          }
+        },
+        "$description": "用户 2026-10-15 指定：灰色描边按钮的专用描边，浅色 #CCCCCC；绿色描边按钮仍使用品牌色。"
       }
     },
     "icon": {
@@ -304,132 +315,132 @@
         "$value": "{color.green.500}",
         "$extensions": {
           "com.ddmc": {
-            "label": "状态·成功",
+            "label": "状态与标签·绿色",
             "provisional": true
           }
         },
-        "$description": "原色板未定义独立的成功色，沿用品牌绿"
+        "$description": "原色板未定义独立的成功色，沿用品牌绿 用途补充（用户 2026-10-15 确认）：用于成功状态，也用于心智、新鲜、履约等标签。"
       },
       "warning": {
         "$type": "color",
         "$value": "{color.yellow.500}",
         "$extensions": {
           "com.ddmc": {
-            "label": "状态·警示",
+            "label": "状态与标签·黄色",
             "provisional": true
           }
         },
-        "$description": "警示状态色"
+        "$description": "警示状态色 用途补充（用户 2026-10-15 确认）：用于警示状态；标签场景暂未使用。"
       },
       "error": {
         "$type": "color",
         "$value": "{color.red.500}",
         "$extensions": {
           "com.ddmc": {
-            "label": "状态·错误",
+            "label": "状态与标签·红色",
             "provisional": true
           }
         },
-        "$description": "错误状态色"
+        "$description": "错误状态色 用途补充（用户 2026-10-15 确认）：用于错误状态，也用于营销标签。"
       },
       "info": {
         "$type": "color",
         "$value": "{color.blue.500}",
         "$extensions": {
           "com.ddmc": {
-            "label": "状态·信息",
+            "label": "状态与标签·蓝色",
             "provisional": true
           }
         },
-        "$description": "信息状态色"
+        "$description": "信息状态色 用途补充（用户 2026-10-15 确认）：用于信息状态；标签场景暂未使用。"
       },
       "success-subtle": {
         "$type": "color",
         "$value": "{color.green.50}",
         "$extensions": {
           "com.ddmc": {
-            "label": "状态·成功·浅底",
+            "label": "状态与标签·绿色·浅底",
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充：成功色浅底，用于提示条/横幅背景；与 color.brand.subtle 同值（都是 color.green.50），成功色沿用品牌绿是既有决定（见 color.status.success 的说明），浅底同理沿用"
+        "$description": "阶段方案 §4.1 要求补充：成功色浅底，用于提示条/横幅背景；与 color.brand.subtle 同值（都是 color.green.50），成功色沿用品牌绿是既有决定（见 color.status.success 的说明），浅底同理沿用 用途补充（用户 2026-10-15 确认）：用于成功状态，也用于心智、新鲜、履约等标签。"
       },
       "success-border": {
         "$type": "color",
         "$value": "{color.green.200}",
         "$extensions": {
           "com.ddmc": {
-            "label": "状态·成功·描边",
+            "label": "状态与标签·绿色·描边",
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充：成功色描边，与浅底成对使用（如成功提示条的边框）"
+        "$description": "阶段方案 §4.1 要求补充：成功色描边，与浅底成对使用（如成功提示条的边框） 用途补充（用户 2026-10-15 确认）：用于成功状态，也用于心智、新鲜、履约等标签。"
       },
       "warning-subtle": {
         "$type": "color",
         "$value": "{color.yellow.50}",
         "$extensions": {
           "com.ddmc": {
-            "label": "状态·警示·浅底",
+            "label": "状态与标签·黄色·浅底",
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充：警示色浅底；color.yellow.50 是本任务新增的推算值（见 primitive/color.json 说明），待设计负责人核对"
+        "$description": "阶段方案 §4.1 要求补充：警示色浅底；color.yellow.50 是本任务新增的推算值（见 primitive/color.json 说明），待设计负责人核对 用途补充（用户 2026-10-15 确认）：用于警示状态；标签场景暂未使用。"
       },
       "warning-border": {
         "$type": "color",
         "$value": "{color.yellow.300}",
         "$extensions": {
           "com.ddmc": {
-            "label": "状态·警示·描边",
+            "label": "状态与标签·黄色·描边",
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充：警示色描边；黄色阶没有比 300 更浅的既有档位，取现成的最浅档"
+        "$description": "阶段方案 §4.1 要求补充：警示色描边；黄色阶没有比 300 更浅的既有档位，取现成的最浅档 用途补充（用户 2026-10-15 确认）：用于警示状态；标签场景暂未使用。"
       },
       "error-subtle": {
         "$type": "color",
         "$value": "{color.red.50}",
         "$extensions": {
           "com.ddmc": {
-            "label": "状态·错误·浅底",
+            "label": "状态与标签·红色·浅底",
             "provisional": true
           }
         },
-        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：阶段方案 §4.1 要求补充成功/警示/信息三档的浅底与描边，当时遗漏了错误色这一档；按代理普查补充（#FFF5F5 精确对应 color.red.50，出现在「关联推荐」营销标签底色，8 次出现），与 success-subtle/warning-subtle/info-subtle 补齐同一模式。color.red.50 已被 tag.bg-red-subtle / promo-bar.red-chip-bg / price-estimate.header-bg 等多处组件值引用，属于「2 个以上组件共用同一取值」的语义变量场景，不是单个组件的专属色。Task 8 fix round 1 #4（ruling P3-R14）：另有两处手动归并复用本值，均高于 tools/figma/snap-rules.json 的颜色自动归并阈值（ΔE2000 < 2），是设计负责人可复核、可撤销的人工归并，不是自动吸附——FrenzyPriceTag 整体底色（#FFF0F0，ΔE2000=2.19）与 PriceTextTag 的 pinkPrice 药丸底色（#FFEFEF，ΔE2000=2.61），两个 ΔE 数值都用 tools/figma/src/color.ts 的 deltaEHex 实测，明细见 packages/ui/src/frenzy-price-tag/rules.md 与 packages/ui/src/price-text-tag/rules.md 的「实现取值」表；如果以后认为归并不成立，可以回来给这两个组件各自登记专属的 bg 组件值，不影响组件 API"
+        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：阶段方案 §4.1 要求补充成功/警示/信息三档的浅底与描边，当时遗漏了错误色这一档；按代理普查补充（#FFF5F5 精确对应 color.red.50，出现在「关联推荐」营销标签底色，8 次出现），与 success-subtle/warning-subtle/info-subtle 补齐同一模式。color.red.50 已被 tag.bg-red-subtle / promo-bar.red-chip-bg / price-estimate.header-bg 等多处组件值引用，属于「2 个以上组件共用同一取值」的语义变量场景，不是单个组件的专属色。Task 8 fix round 1 #4（ruling P3-R14）：另有两处手动归并复用本值，均高于 tools/figma/snap-rules.json 的颜色自动归并阈值（ΔE2000 < 2），是设计负责人可复核、可撤销的人工归并，不是自动吸附——FrenzyPriceTag 整体底色（#FFF0F0，ΔE2000=2.19）与 PriceTextTag 的 pinkPrice 药丸底色（#FFEFEF，ΔE2000=2.61），两个 ΔE 数值都用 tools/figma/src/color.ts 的 deltaEHex 实测，明细见 packages/ui/src/frenzy-price-tag/rules.md 与 packages/ui/src/price-text-tag/rules.md 的「实现取值」表；如果以后认为归并不成立，可以回来给这两个组件各自登记专属的 bg 组件值，不影响组件 API 用途补充（用户 2026-10-15 确认）：用于错误状态，也用于营销标签。"
       },
       "error-border": {
         "$type": "color",
         "$value": "{color.red.200}",
         "$extensions": {
           "com.ddmc": {
-            "label": "状态·错误·描边",
+            "label": "状态与标签·红色·描边",
             "provisional": true
           }
         },
-        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：与 error-subtle 成对补齐；按代理普查补充（#FFC1C2 精确对应 color.red.200，与 error-subtle 底色同一处「关联推荐」营销标签的描边，8 次出现，两者成对使用）；color.red.200 已被 promo-bar 的红色描边等组件值引用"
+        "$description": "final-fix-D（D3，ruling P2-R6 第①类）：与 error-subtle 成对补齐；按代理普查补充（#FFC1C2 精确对应 color.red.200，与 error-subtle 底色同一处「关联推荐」营销标签的描边，8 次出现，两者成对使用）；color.red.200 已被 promo-bar 的红色描边等组件值引用 用途补充（用户 2026-10-15 确认）：用于错误状态，也用于营销标签。"
       },
       "info-subtle": {
         "$type": "color",
         "$value": "{color.blue.50}",
         "$extensions": {
           "com.ddmc": {
-            "label": "状态·信息·浅底",
+            "label": "状态与标签·蓝色·浅底",
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充：信息色浅底"
+        "$description": "阶段方案 §4.1 要求补充：信息色浅底 用途补充（用户 2026-10-15 确认）：用于信息状态；标签场景暂未使用。"
       },
       "info-border": {
         "$type": "color",
         "$value": "{color.blue.200}",
         "$extensions": {
           "com.ddmc": {
-            "label": "状态·信息·描边",
+            "label": "状态与标签·蓝色·描边",
             "provisional": true
           }
         },
-        "$description": "阶段方案 §4.1 要求补充：信息色描边"
+        "$description": "阶段方案 §4.1 要求补充：信息色描边 用途补充（用户 2026-10-15 确认）：用于信息状态；标签场景暂未使用。"
       }
     },
     "member": {
@@ -492,14 +503,14 @@
     "overlay": {
       "mask": {
         "$type": "color",
-        "$value": "{color.neutral.1000-a50}",
+        "$value": "{color.neutral.1000-a60}",
         "$extensions": {
           "com.ddmc": {
             "label": "遮罩·默认",
             "provisional": true
           }
         },
-        "$description": "「弹窗」「半屏面板」遮罩均为 rgba(0,0,0,0.5)（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915；非阶段方案 §2 建议的 0.6）"
+        "$description": "用户 2026-10-15 确认的统一规范：所有弹窗、半屏面板的遮罩均为 60% 黑色（rgba(0,0,0,0.6)），浅色、深色主题一致。"
       },
       "night-dim": {
         "$type": "color",

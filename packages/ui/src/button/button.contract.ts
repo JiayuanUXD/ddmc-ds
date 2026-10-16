@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
 import { buttonMeta } from './button.meta.js'
 
-const VARIANTS = ['primary', 'secondary'] as const
+const VARIANTS = ['primary', 'secondary', 'neutral'] as const
 const SIZES = ['xlarge', 'large', 'medium', 'small'] as const
 
 export const buttonContract = defineContract({
@@ -15,7 +15,7 @@ export const buttonContract = defineContract({
   props: z.object({
     variant: z.enum(VARIANTS).optional().meta({
       label: '类型',
-      description: 'Figma variant「类型」，primary=绿色渐变主操作，secondary=白底绿描边次操作；默认 primary',
+      description: 'Figma variant「类型」，primary=绿色渐变主操作，secondary=绿描边次操作，neutral=灰描边次操作；默认 primary',
     }),
     size: z.enum(SIZES).optional().meta({
       label: '尺寸',
@@ -36,6 +36,7 @@ export const buttonContract = defineContract({
   }),
   callbacks: [{ name: 'onPress', label: '点击回调' }],
   variants: [
+    { name: 'neutral-large', label: '灰色描边·大', props: { variant: 'neutral', size: 'large' } },
     { name: 'primary-xlarge', label: '主要·超大（底部固定操作栏）', props: { variant: 'primary', size: 'xlarge', fullWidth: true } },
     { name: 'primary-large', label: '主要·大（弹窗/卡片内主操作）', props: { variant: 'primary', size: 'large' } },
     { name: 'secondary-large', label: '次要·大（弹窗内取消/返回）', props: { variant: 'secondary', size: 'large' } },

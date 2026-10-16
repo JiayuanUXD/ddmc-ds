@@ -4,8 +4,7 @@
 // 对这些具名值是误导。
 //
 // 原始值（阶段 2 任务 7 修复轮 1，重要项 1）：尺寸阶梯本身也是 `dimension.*` 的别名，但原始值
-// 只在间距页渐染一次（见 SpacingScale.tsx 顶部注释），这里只留一句话链接过去，不重复渐染。
-import { Link } from 'react-router'
+// 不单独展示；页面使用对应的语义阶梯。
 import { pxValue, sizeTokens } from '../../data/tokens.js'
 import { TokenRow } from './TokenRow.js'
 
@@ -13,13 +12,7 @@ export function SizeScale() {
   const sorted = [...sizeTokens].sort((a, b) => pxValue(a.value) - pxValue(b.value))
   return (
     <div className="flex flex-col gap-16">
-      <p className="type-standard-12 docs-fg-subtle">
-        尺寸阶梯是像素原始值（`dimension.*`）的别名，原始阶梯见
-        <Link className="docs-fg-accent" to="/tokens/spacing">
-          间距页的「原始值」一节
-        </Link>
-        。
-      </p>
+      <p className="type-standard-12 docs-fg-subtle">尺寸阶梯引用底层像素原始值（`dimension.*`），业务代码使用对应的语义变量。</p>
       <div className="flex flex-col">
         {sorted.map((t) => (
           <TokenRow

@@ -235,7 +235,8 @@ describe('build（真实源目录 → 临时输出目录）', () => {
     const typeBlocks = utilitySection.match(/@utility type-[\w-]+\s*\{[^}]*\}/g) ?? []
     // 阶段 2 任务 5：新增 text.standard.12-tight、text.price.14-tight 两种组合样式，34 → 36
     // final-fix-D（D3，ruling P2-R6 第①类）：新增 text.header.10、text.paragraph.14-loose，36 → 38
-    expect(typeBlocks.length).toBe(38)
+    // 2026-10-15：按用户提供的字体规范补齐 Header 11px、12px。
+    expect(typeBlocks.length).toBe(40)
     for (const block of typeBlocks) {
       expect(block, `${block} 应引用 var(--text-...)，不能展开成 font-family/font-size/line-height/font-weight 字面量`).toMatch(
         /font:\s*var\(--text-[\w-]+\);/,

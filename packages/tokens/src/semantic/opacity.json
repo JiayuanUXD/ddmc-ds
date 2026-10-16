@@ -13,14 +13,14 @@
     },
     "mask": {
       "$type": "number",
-      "$value": 0.5,
+      "$value": 0.6,
       "$extensions": {
         "com.ddmc": {
           "label": "透明度·遮罩",
           "provisional": true
         }
       },
-      "$description": "「弹窗」「半屏面板」遮罩均为 rgba(0,0,0,0.5)（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915），取 0.5（非阶段方案 §2 建议默认值 0.6）"
+      "$description": "用户 2026-10-15 确认的统一规范：所有弹窗、半屏面板的遮罩均为 60% 黑色（rgba(0,0,0,0.6)），浅色、深色主题一致。"
     },
     "pressed": {
       "$type": "number",

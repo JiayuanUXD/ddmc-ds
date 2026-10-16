@@ -1,12 +1,7 @@
 // 文字样式阶梯：`text.*` 语义组合样式（header/paragraph/price/standard/strike）。每一档用它自己的
 // 样式渐染一行示例文字——`font: var(--text-xxx)` 直接引用 tokens.css 里的组合变量，不展开成字面量。
 //
-// 字间距（阶段 2 任务 7 需求 1「文字（样张含字间距）」）：CSS 的 `font` 简写装不下 letter-spacing，
-// 带这个字段的变量在构建期额外输出了一条 `<cssVar>-letter-spacing` CSS 变量（见
-// packages/tokens/scripts/build.ts），这里额外应用它。语义层 `text.*` 阶梯目前还没有任何一条带
-// 字间距，单独开一节「字间距示例」展示确实带这个字段的变量（目前都是组件层样式），证明字间距
-// 渐染链路本身是通的；一旦语义层阶梯补上带字间距的档位，会同时出现在下面的主阶梯列表和这一节里，
-// 不需要改代码。
+// 带字间距的文字样式仍应用额外的 letter-spacing CSS 变量，不单独展示组件层字间距示例。
 //
 // 原始值（阶段 2 任务 7 修复轮 1，重要项 1，ruling P2-R7）：`font.*`（41 条：字族 family、行高
 // line-height、字号 size、字重 weight）——上面的语义组合样式就是拼装这些原始值得到的，此前这
@@ -14,7 +9,7 @@
 // font.size.12，改动前完全搜不到）。按标签的「组·」前缀分组（字族/行高/字号/字重），与颜色页
 // 语义色/原始色板的分组方式（ColorPalette.tsx）用同一份 groupByLabelPrefix。
 import type { TokenEntry, TypographyValue } from '../../data/tokens.js'
-import { fontTokens, groupByLabelPrefix, letterSpacingTypographyTokens, pxValue, typographyTokens } from '../../data/tokens.js'
+import { fontTokens, groupByLabelPrefix, pxValue, typographyTokens } from '../../data/tokens.js'
 import { DocsHeading } from '../../layout/DocsHeading.js'
 import { TokenRow } from './TokenRow.js'
 
@@ -73,10 +68,11 @@ function FontWeightPreview({ token }: { token: TokenEntry }) {
   )
 }
 
-/** 「原始值」一节四个分组各自的预览与排序：字族/字重按原始顺序（都只有个数位数，不需要排序），
- * 行高/字号是像素值，按数值从小到大排（与间距/尺寸阶梯一致的排序习惯）。 */
+/** 字重按数值从粗到细，字族保留原顺序；行高/字号的预览能力保留。 */
 function FontPrimitiveGroup({ group, tokens }: { group: string; tokens: TokenEntry[] }) {
-  const sorted = group === '行高' || group === '字号' ? [...tokens].sort((a, b) => pxValue(a.value) - pxValue(b.value)) : tokens
+  const sorted = group === '字重'
+    ? [...tokens].sort((a, b) => Number(b.value) - Number(a.value))
+    : group === '行高' || group === '字号' ? [...tokens].sort((a, b) => pxValue(a.value) - pxValue(b.value)) : tokens
   // JSX 把小写开头的标签名当成原生 DOM 元素——组件引用要存进大写开头的变量才会被当成组件渐染。
   const Preview = group === '字族' ? FontFamilyPreview : group === '字号' ? FontSizePreview : group === '行高' ? FontLineHeightPreview : FontWeightPreview
   return (
@@ -92,29 +88,33 @@ function FontPrimitiveGroup({ group, tokens }: { group: string; tokens: TokenEnt
 }
 
 export function TypeScale() {
+  const groups = [
+    { key: 'standard', title: '常规文字' },
+    { key: 'header', title: '标题文字' },
+    { key: 'paragraph', title: '正文文字' },
+    { key: 'price', title: '价格文字' },
+    { key: 'strike', title: '删除线文字' },
+  ]
   return (
     <div className="flex flex-col gap-32">
-      <div className="flex flex-col">
-        {typographyTokens.map((t) => (
-          <TokenRow key={t.path} token={t} preview={<SamplePreview token={t} />} />
-        ))}
-      </div>
-      {letterSpacingTypographyTokens.length > 0 && (
-        <section>
-          <DocsHeading level={2} className="mb-16 type-header-18 docs-fg">字间距示例</DocsHeading>
-          <p className="mb-16 type-standard-12 docs-fg-subtle">目前带字间距字段的都是组件层文字样式，语义层阶梯暂无。</p>
+      {groups.map(({ key, title }) => (
+        <section key={key}>
+          <DocsHeading level={2} className="mb-16 type-header-18 docs-fg">{title}</DocsHeading>
           <div className="flex flex-col">
-            {letterSpacingTypographyTokens.map((t) => (
+            {typographyTokens
+              .filter((t) => t.path.split('.')[1] === key && !['text.standard.12-tight', 'text.paragraph.14-loose', 'text.price.14-tight'].includes(t.path))
+              .sort((a, b) => pxValue((b.value as TypographyValue).fontSize) - pxValue((a.value as TypographyValue).fontSize))
+              .map((t) => (
               <TokenRow key={t.path} token={t} preview={<SamplePreview token={t} />} />
             ))}
           </div>
         </section>
-      )}
+      ))}
       <section>
         <DocsHeading level={2} className="mb-16 type-header-18 docs-fg">原始值</DocsHeading>
         <p className="mb-16 type-standard-12 docs-fg-subtle">语义组合文字样式在实现里引用这些原始值；业务代码不应直接使用原始值。</p>
         <div className="flex flex-col gap-16">
-          {groupByLabelPrefix(fontTokens).map(([group, tokens]) => (
+          {groupByLabelPrefix(fontTokens.filter((t) => !t.path.startsWith('font.line-height.') && !t.path.startsWith('font.size.'))).map(([group, tokens]) => (
             <FontPrimitiveGroup key={group} group={group} tokens={tokens} />
           ))}
         </div>

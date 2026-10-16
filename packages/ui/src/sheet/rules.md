@@ -90,7 +90,7 @@
 
 `sheet.css` 把 antd-mobile 消费的 CSS 变量（`--adm-color-background` 等）映射到设计变量，并覆盖
 `.adm-popup`/`.adm-mask`/`.adm-popup-body` 默认的 `position: fixed`（改 `absolute`，相对设备容器定位/
-裁切）。遮罩颜色（`rgba(0,0,0,0.5)`，即 `color.overlay.mask`）由 antd-mobile 以内联样式写入、不是
+裁切）。遮罩颜色（`rgba(0,0,0,0.6)`，即 `color.overlay.mask`）由 antd-mobile 以内联样式写入、不是
 CSS 变量驱动，只能用 `!important` 覆盖——过渡动画用的是元素自身另一个属性（`opacity`，逐帧内联更新），
 不受这条规则影响。详细取舍写在 `sheet.css` 的注释里。
 

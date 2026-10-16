@@ -5,11 +5,11 @@ import { componentMarkers } from '../contract/index.js'
 import type { IconProps } from '../icon/Icon.js'
 import { buttonMeta } from './button.meta.js'
 
-export type ButtonVariant = 'primary' | 'secondary'
+export type ButtonVariant = 'primary' | 'secondary' | 'neutral'
 export type ButtonSize = 'xlarge' | 'large' | 'medium' | 'small'
 
 export interface ButtonProps {
-  /** 类型：primary=绿色渐变主操作，secondary=白底绿描边次操作。默认 primary */
+  /** 类型：primary=绿色渐变主操作，secondary=绿描边次操作，neutral=灰描边次操作。默认 primary */
   variant?: ButtonVariant
   /** 尺寸：XLarge(42)/Large(30)/Medium(24)/Small(20)。默认 large */
   size?: ButtonSize
@@ -46,6 +46,7 @@ const SIZE_SPEC: Record<ButtonSize, SizeSpec> = {
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   primary: 'text-inverse',
   secondary: 'bg-transparent text-brand',
+  neutral: 'bg-transparent text-primary',
 }
 
 const markers = componentMarkers(buttonMeta)
@@ -57,7 +58,7 @@ function withIconSize(icon: ReactNode, size: 12 | 16): ReactNode {
 
 /**
  * 通用按钮：内部用原生 `<button>` 实现（允许），对外只暴露 `onPress`。
- * 类型仅 primary/secondary，无 danger 型；无 loading 态，"提交中" 由调用方 disabled + 改文案实现（见 rules.md）。
+ * 类型为 primary/secondary/neutral，无 danger 型；无 loading 态，"提交中" 由调用方 disabled + 改文案实现（见 rules.md）。
  */
 export function Button({
   variant = 'primary',
@@ -77,6 +78,7 @@ export function Button({
   // secondary 的 0.5px 绿描边用内侧阴影画，不用 CSS border（接手整修 A，同订单楼层 order-button.tsx 的做法）：Chromium 在 1 倍屏上把
   // 0.5px 的 border 取整成 1px，而 hit-area-min 的 ::before 容纳块是 padding box，按钮宽于 44 时上下探出去的热区左右各缺 1px
   //（packages/ui/test/browser/outline-hit-area.test.tsx 量到）。内侧阴影不占盒子，描边位置与粗细在 2 倍屏上与原来相同
+  if (variant === 'neutral') style.boxShadow = `inset 0 0 0 ${vars.size['0-5']} ${vars.button.neutralBorder}`
   if (variant === 'secondary') style.boxShadow = `inset 0 0 0 ${vars.size['0-5']} ${vars.color.brand.default}`
 
   const wrapClassName = [

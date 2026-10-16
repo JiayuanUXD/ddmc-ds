@@ -3,6 +3,7 @@ import { Icon } from '../icon/Icon.js'
 import { Button } from './Button.js'
 
 export const demos: Demo[] = [
+  { name: 'neutral-large', label: '灰色描边·大', render: () => <Button variant="neutral" onPress={() => {}}>取消</Button> },
   {
     name: 'primary-large',
     label: '主要·大（默认）',
