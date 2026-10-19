@@ -99,7 +99,7 @@ const EXPECTED: Record<string, { basis: Basis; dark: string | typeof SAME }> = {
   'color.bg.brand': { basis: 'spec', dark: '#00B740' },
   'color.bg.brand-subtle': { basis: 'spec', dark: '#16301F' },
   'color.bg.mask': { basis: 'rule', dark: 'rgba(0,0,0,0.6)' },
-  'color.border.button': { basis: 'unresolved', dark: '#2D2D2D' },
+  'color.border.button': { basis: 'rule', dark: '#515151' },
   'color.border.default': { basis: 'spec', dark: '#2D2D2D' },
   // 设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151（原来按对照表规则「所有分割线换 6 号色」取 #2D2D2D）
   'color.border.subtle': { basis: 'rule', dark: '#515151' },
@@ -338,9 +338,9 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
   })
 
   // 设计负责人 2026-10-14：会员·文字从推不出、价格·会员从对照表改为按规则推出（文字颜色需特殊处理：夜间对比度不低于 4.5:1）
-  it('依据计数：对照表 31、按规则推出 19（含 2026-10-15 统一遮罩两条）、推不出 4', () => {
+  it('依据计数：对照表 31、按规则推出 20（含 2026-10-16 统一遮罩两条与按钮描边）、推不出 4', () => {
     const count = (b: Basis) => Object.values(EXPECTED).filter((e) => e.basis === b).length
-    expect([count('spec'), count('rule'), count('unresolved')]).toEqual([31, 19, 5])
+    expect([count('spec'), count('rule'), count('unresolved')]).toEqual([31, 20, 4])
   })
 })
 
@@ -500,15 +500,15 @@ describe('浅色产物与文档站外壳不受组件暗色影响（去掉语义�
 })
 
 // D1 评审 M4：暗黑模式新登记的原始色（neutral.25/675/850/950 与 50/700/900/1000 色差只有 0.81–1.93，肉眼几乎分不出）只给夜间取值用，
-// 浅色取值不许引用它们；2026-10-15 统一弹窗遮罩明确复用 neutral.1000-a60，仅放行 semantic/color.light.json。
+// 浅色取值不许引用夜间专用原始色；neutral.1000-a60 为两种主题共用，不在此清单。
 describe('暗色原始色只给夜间取值用', () => {
   it('不是 *.dark.json 的源文件里，没有一个取值引用暗黑模式新登记的原始色', () => {
     const darkPrimitives = new Set(manifest.tokens.filter((t) => t.tier === 'primitive' && (t.description ?? '').includes('J8ggVhfJYKHceGctw21hOo')).map((t) => t.path))
     // D1 登记 16 个（对照表的夜间值），D2 又按夜间设计稿登记 15 个、评审修复再登记 4 个（dark-components.test.ts 钉住取值），
-    // D3 登记黑色 16%、60% 两个（夜间整屏蒙层与背景图压暗，dark-runtime.test.ts 钉住取值）；
+    // D3 登记黑色 16%、60% 两个；2026-10-16 将 60% 黑色转为浅深共用，夜间专用清单仅保留 16%；
     // D4 登记 3 个（会员券面额文字 #FFF4CB、「我的」页子卡光晕用的绿 0%/80%，dark-review.test.ts 钉住取值）；
     // 设计负责人 2026-10-14 决定金色标签描边按夜间稿取 #7B5A1F，登记 1 个（color.rank-gold.810，本文件末尾钉住取值）
-    expect(darkPrimitives.size).toBe(41)
+    expect(darkPrimitives.size).toBe(40)
     const offenders: string[] = []
     const walkDir = (dir: string): void => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -516,7 +516,7 @@ describe('暗色原始色只给夜间取值用', () => {
         if (entry.isDirectory()) walkDir(full)
         else if (entry.name.endsWith('.json') && !entry.name.endsWith('.dark.json')) {
           const text = readFileSync(full, 'utf8')
-          for (const m of text.matchAll(/\{(color\.[a-z0-9.-]+)\}/g)) if (darkPrimitives.has(m[1]!) && !(full === join(REAL_SRC, 'semantic/color.light.json') && m[1] === 'color.neutral.1000-a60')) offenders.push(`${full.slice(REAL_SRC.length + 1)}：${m[1]}`)
+          for (const m of text.matchAll(/\{(color\.[a-z0-9.-]+)\}/g)) if (darkPrimitives.has(m[1]!)) offenders.push(`${full.slice(REAL_SRC.length + 1)}：${m[1]}`)
         }
       }
     }
@@ -590,7 +590,6 @@ describe('设计负责人 2026-10-14 的决定：分割线、金色标签描边�
   it('分割线：组件值里夜间仍是 #2D2D2D 的只剩这 6 个，都不是分割线（缺货描边、标签底、规格占位图标、不可选勾选按钮底、步进器分段格描边）', () => {
     const still = manifest.tokens.filter((t) => t.tier === 'component' && String(darkOf(t)).toUpperCase() === '#2D2D2D').map((t) => t.path).sort()
     expect(still).toEqual([
-      'button.neutral-border',
       'cart-button.oos-stroke', 'notification.tag-bg', 'product-summary.spec-avatar-icon-color', 'select-button.disabled-fill', 'stepper.cell-border', 'tag.bg-neutral-subtle',
     ])
   })

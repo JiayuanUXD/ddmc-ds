@@ -129,4 +129,4 @@ Enter/Space 键盘测试——`Button` 内部直接渲染原生 `<button>`（与
 
 ## 灰色描边变体（2026-10-15）
 
-用户指定新增 `neutral` 变体，原绿色 `secondary` 保留。描边使用 `button.neutral-border`（引用语义色 `color.border.button`「描边·按钮」）：浅色 #CCCCCC，深色先复用 `color.border.default`（#2D2D2D，暂定待确认）；文字使用 `color.text.primary`。四档尺寸、图标、禁用和交互规则与其他按钮一致，0.5px 描边同样以内侧阴影绘制。
+用户指定新增 `neutral` 变体，原绿色 `secondary` 保留。描边使用 `button.neutral-border`（引用语义色 `color.border.button`「描边·按钮」）：浅色 #CCCCCC，深色引用 `color.neutral.675`（#515151，设计负责人 2026-10-16 决定，依据为按规则推出）；文字使用 `color.text.primary`。四档尺寸、图标、禁用和交互规则与其他按钮一致，0.5px 描边同样以内侧阴影绘制。

@@ -19,3 +19,7 @@
 | 磁贴排版 | `vars.dingdongFeatures.tileLabelText` 专用字族与字重规范 | 精准对齐品牌装饰性字体 |
 | 磁贴样式 | `vars.dingdongFeatures.tileWidth` 与 `cardGradient` tokens | 规范化样式并消除硬编码 |
 | 回调签名 | 单一对象规范入参：`onTilePress?: (payload: { label: string }) => void` | 遵循单一对象参数契约与 `on*Press` 命名规范 |
+
+## 全圆角统一（2026-10-19）
+
+搜索按钮、活动入口按钮或规格切换器的圆角组件变量引用 `radius.full`。保留非选中项及普通内容容器的原圆角。

@@ -51,7 +51,7 @@ import { FrenzyPriceTag } from '@ddmc-ds/ui'
 |---|---|---|
 | 整体高度 | `size.16` |  |
 | 整体底色 | `color.status.errorSubtle`（= `color.red.50` = `#FFF5F5`，ΔE2000=2.19，已作为例外归并，见 `frenzy-price-tag.json` 说明） | 近似（#FFF0F0 归并为 #FFF5F5） |
-| 整体圆角 | `radius.8` |  |
+| 整体圆角 | `radius.full` |  |
 | 价格区左/右内边距 | `space.4`/`space.2` |  |
 | ¥ 符号字体 | `text.price.10` |  |
 | 价格数字字体 | `text.price.14` |  |
@@ -67,3 +67,7 @@ import { FrenzyPriceTag } from '@ddmc-ds/ui'
 |------|---------|
 | 非标准疯抢价（尝鲜价/补贴价） | `PriceTextTag` |
 | 普通促销标注 | `Tag`（红色实心） |
+
+## 全圆角统一（2026-10-19）
+
+固定尺寸的胶囊/圆形位置统一使用 `radius.full`，保持其尺寸、颜色、布局与非对称圆角不变。具体适用位置见组件实现。

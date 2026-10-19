@@ -41,7 +41,7 @@ const SPEC: Record<string, string> = {
   '#FFF8F2': '#392A1C', '#FFD7B3': '#975415', '#F2FAFF': '#1A2B36', '#B3E1FF': '#146498', '#E3CA9E': '#735520',
 }
 
-/** 浅色改成引用语义颜色的 19 个组件值（白天取值与这个语义颜色相同，或就是这个语义角色；解析值不变） */
+/** 浅色改成引用语义颜色的 20 个组件值（白天取值与这个语义颜色相同，或就是这个语义角色；解析值不变） */
 const SEMANTIC_REPOINT: Record<string, string | string[]> = {
   'button.neutral-border': '{color.border.button}',
   'dingdong-features.tile-text-color': '{color.text.primary}',
@@ -297,7 +297,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     expect(offenders).toEqual([])
   })
 
-  it('改引用语义颜色的恰好是这 19 个，浅色写法与预期一致；夜间解析值就是所引用语义颜色的夜间值', () => {
+  it('改引用语义颜色的恰好是这 20 个，浅色写法与预期一致；夜间解析值就是所引用语义颜色的夜间值', () => {
     const repointed = colorLike.filter((p) => !darkLeaves.has(p))
     expect(repointed).toEqual(Object.keys(SEMANTIC_REPOINT).sort())
     for (const [p, want] of Object.entries(SEMANTIC_REPOINT)) {
@@ -472,7 +472,7 @@ describe('组件值的暗色取值：底与字的夜间对比度（评审 I1）'
 })
 
 describe('组件值的暗色取值：处理方式计数与产物', () => {
-  it('处理方式：改引用语义 19、新增夜间取值 59（D2 52 个，D3 跟随页面主题的横条 1 个，D4 底部导航底、会员券面额文字与按钮文字、规格占位图标、灰色标签浅底 5 个，2026-10-14 底部导航上边线 1 个）、夜间不变 85（D4 品控溯源标题字两个改为推不出）、待确认（推不出）41', () => {
+  it('处理方式：改引用语义 20、新增夜间取值 59（D2 52 个，D3 跟随页面主题的横条 1 个，D4 底部导航底、会员券面额文字与按钮文字、规格占位图标、灰色标签浅底 5 个，2026-10-14 底部导航上边线 1 个）、夜间不变 85（D4 品控溯源标题字两个改为推不出）、待确认（推不出）41', () => {
     const kinds = { 改引用语义: 0, 新增夜间取值: 0, 夜间不变: 0, 待确认: 0 }
     for (const p of colorLike) {
       if (!darkLeaves.has(p)) kinds.改引用语义++
@@ -483,7 +483,7 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
     expect(kinds).toEqual({ 改引用语义: 20, 新增夜间取值: 59, 夜间不变: 85, 待确认: 41 })
   })
 
-  it('夜间取值变了的组件值（101 个：D2 89 个，D3 横条 1 个，2026-10-14 底部导航上边线 1 个，D4 10 个——新增的底部导航底、会员券按钮文字、规格占位图标、灰色标签浅底，改了夜间取值的会员券面额文字、绿卡单选未选中底、「我的」页子卡光晕、品控溯源提亮层与标题字渐变、叠加层）都进了 tokens.css 的组件与语义深色块（夜间值）与显式浅色块（浅色值）；没变的不进', () => {
+  it('夜间取值变了的组件值（102 个，含新增灰色按钮描边：D2 89 个，D3 横条 1 个，2026-10-14 底部导航上边线 1 个，D4 10 个——新增的底部导航底、会员券按钮文字、规格占位图标、灰色标签浅底，改了夜间取值的会员券面额文字、绿卡单选未选中底、「我的」页子卡光晕、品控溯源提亮层与标题字渐变、叠加层）都进了 tokens.css 的组件与语义深色块（夜间值）与显式浅色块（浅色值）；没变的不进', () => {
     const css = readFileSync(join(DIST, 'tokens.css'), 'utf8')
     const block = (head: string, nth = 0) => {
       const starts = [...css.matchAll(new RegExp(`^${head.replace(/[[\]"]/g, (m) => `\\${m}`)} \\{$`, 'gm'))].map((m) => m.index!)

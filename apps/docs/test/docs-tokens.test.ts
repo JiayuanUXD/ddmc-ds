@@ -34,13 +34,13 @@ const lightSource = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/tokens/src
 const CODE_KINDS = ['keyword', 'string', 'string-expression', 'constant', 'function', 'parameter', 'punctuation', 'comment']
 const COLOR_NAMES = [
   'bg', 'surface', 'surface-muted', 'nav-selected', 'nav-hover', 'drawer', 'border', 'fg', 'fg-muted', 'fg-subtle', 'fg-nav', 'accent', 'accent-subtle', 'on-accent', 'overlay', 'stage',
-  'preview-stage', 'segmented-selected', 'preview-canvas',
+  'preview-stage', 'segmented-selected', 'preview-canvas', 'mask-preview',
   ...CODE_KINDS.map((kind) => `code-${kind}`),
 ]
 const byPath = new Map(manifest.tokens.map((t) => [t.path, t]))
 
 describe('文档站设计变量', () => {
-  it('docs.color.* 恰好是方案 §4 列出的 12 个，加跟进计划 F1 新增的 4 个、修复轮 1 新增的 1 个、F2 修复轮 1 新增的 1 个、F5 新增的代码高亮 8 个、暗黑模式 D5 新增的 1 个', () => {
+  it('docs.color.* 恰好是方案 §4 列出的 12 个，加跟进计划 F1 新增的 4 个、修复轮 1 新增的 1 个、F2 修复轮 1 新增的 1 个、F5 新增的代码高亮 8 个、暗黑模式 D5 新增的 1 个、遮罩透明度预览新增的 1 个', () => {
     const names = manifest.tokens.filter((t) => t.path.startsWith('docs.color.')).map((t) => t.path.slice('docs.color.'.length))
     expect(names.sort()).toEqual([...COLOR_NAMES].sort())
   })

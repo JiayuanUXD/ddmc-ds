@@ -82,20 +82,20 @@ function ButtonContent({ button, theme }: { button: CouponCardButton; theme: The
   switch (button) {
     case 'use':
       return (
-        <span className="flex items-center gap-3 rounded-14 px-9 py-6" style={buttonPillStyle(theme.useBg, theme.useText)}>
+        <span className="flex items-center gap-3 rounded-full px-9 py-6" style={buttonPillStyle(theme.useBg, theme.useText)}>
           去使用 <Icon name="Right 2" size={12} />
         </span>
       )
     case 'claim':
       return (
-        <span className="flex items-center justify-center rounded-14 px-9 py-6" style={buttonPillStyle(vars.couponCard.ctaBg, vars.color.text.inverse)}>
+        <span className="flex items-center justify-center rounded-full px-9 py-6" style={buttonPillStyle(vars.couponCard.ctaBg, vars.color.text.inverse)}>
           立即领取
         </span>
       )
     case 'expand':
       return (
         <span
-          className="relative flex items-center rounded-14 py-6 pl-9 pr-12"
+          className="relative flex items-center rounded-full py-6 pl-9 pr-12"
           style={{ height: vars.couponCard.expandHeight, ...buttonPillStyle(vars.couponCard.expandBg, vars.color.text.inverse) }}
         >
           立即膨胀

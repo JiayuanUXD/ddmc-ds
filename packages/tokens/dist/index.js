@@ -237,7 +237,6 @@ export const vars = {
     "tileWidth": "var(--dingdong-features-tile-width)"
   },
   "dividerTitle": {
-    "diamondRadius": "var(--divider-title-diamond-radius)",
     "diamondSize": "var(--divider-title-diamond-size)",
     "diamondTextGapLeft": "var(--divider-title-diamond-text-gap-left)",
     "diamondTextGapRight": "var(--divider-title-diamond-text-gap-right)",
@@ -273,6 +272,7 @@ export const vars = {
       "fgMuted": "var(--docs-color-fg-muted)",
       "fgNav": "var(--docs-color-fg-nav)",
       "fgSubtle": "var(--docs-color-fg-subtle)",
+      "maskPreview": "var(--docs-color-mask-preview)",
       "navHover": "var(--docs-color-nav-hover)",
       "navSelected": "var(--docs-color-nav-selected)",
       "onAccent": "var(--docs-color-on-accent)",
@@ -741,7 +741,6 @@ export const vars = {
     "42": "var(--radius-42)",
     "44": "var(--radius-44)",
     "72": "var(--radius-72)",
-    "0-5": "var(--radius-0-5)",
     "1-5": "var(--radius-1-5)",
     "card": "var(--radius-card)",
     "full": "var(--radius-full)",
@@ -1612,7 +1611,7 @@ export const values = {
       }
     ],
     "activityButtonHeight": "18px",
-    "activityButtonRadius": "10.22px",
+    "activityButtonRadius": "9999px",
     "activityButtonShadow": {
       "offsetX": "0px",
       "offsetY": "1px",
@@ -1653,7 +1652,6 @@ export const values = {
     "tileWidth": "74px"
   },
   "dividerTitle": {
-    "diamondRadius": "0.5px",
     "diamondSize": "4px",
     "diamondTextGapLeft": "7.17px",
     "diamondTextGapRight": "6.83px",
@@ -1694,6 +1692,7 @@ export const values = {
       "fgMuted": "#4D4D4D",
       "fgNav": "#737373",
       "fgSubtle": "#808080",
+      "maskPreview": "#000000",
       "navHover": "#E6E6E6",
       "navSelected": "#FFFFFF",
       "onAccent": "#FFFFFF",
@@ -2093,9 +2092,9 @@ export const values = {
         "position": 1
       }
     ],
-    "switcherActiveRadius": "14px",
+    "switcherActiveRadius": "9999px",
     "switcherBg": "#F8F8F9",
-    "switcherRadius": "13px",
+    "switcherRadius": "9999px",
     "tableFadeWidth": "40px",
     "tableFirstColPaddingRight": "11px",
     "titleText": {
@@ -2723,7 +2722,6 @@ export const values = {
     "42": "42px",
     "44": "44px",
     "72": "72px",
-    "0-5": "0.5px",
     "1-5": "1.5px",
     "card": "12px",
     "full": "9999px",
@@ -2761,7 +2759,7 @@ export const values = {
   "searchBar": {
     "btnBg": "#2F2D30",
     "btnHeight": "28px",
-    "btnRadius": "31.2px",
+    "btnRadius": "9999px",
     "btnWidth": "52px",
     "dividerBg": "#CCCCCC",
     "dividerHeight": "18px",
@@ -3816,7 +3814,6 @@ export const values = {
       "42": "42px",
       "44": "44px",
       "72": "72px",
-      "0-5": "0.5px",
       "1-5": "1.5px",
       "card": "12px",
       "full": "9999px",
@@ -4502,7 +4499,7 @@ export const values = {
         }
       ],
       "activityButtonHeight": "18px",
-      "activityButtonRadius": "10.22px",
+      "activityButtonRadius": "9999px",
       "activityButtonShadow": {
         "offsetX": "0px",
         "offsetY": "1px",
@@ -4543,7 +4540,6 @@ export const values = {
       "tileWidth": "74px"
     },
     "dividerTitle": {
-      "diamondRadius": "0.5px",
       "diamondSize": "4px",
       "diamondTextGapLeft": "7.17px",
       "diamondTextGapRight": "6.83px",
@@ -4652,9 +4648,9 @@ export const values = {
           "position": 1
         }
       ],
-      "switcherActiveRadius": "14px",
+      "switcherActiveRadius": "9999px",
       "switcherBg": "#F8F8F9",
-      "switcherRadius": "13px",
+      "switcherRadius": "9999px",
       "tableFadeWidth": "40px",
       "tableFirstColPaddingRight": "11px",
       "titleText": {
@@ -5262,7 +5258,7 @@ export const values = {
     "searchBar": {
       "btnBg": "#2F2D30",
       "btnHeight": "28px",
-      "btnRadius": "31.2px",
+      "btnRadius": "9999px",
       "btnWidth": "52px",
       "dividerBg": "#CCCCCC",
       "dividerHeight": "18px",
@@ -5549,6 +5545,7 @@ export const values = {
         "fgMuted": "#4D4D4D",
         "fgNav": "#737373",
         "fgSubtle": "#808080",
+        "maskPreview": "#000000",
         "navHover": "#E6E6E6",
         "navSelected": "#FFFFFF",
         "onAccent": "#FFFFFF",

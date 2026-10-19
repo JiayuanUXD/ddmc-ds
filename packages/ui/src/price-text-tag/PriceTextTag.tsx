@@ -37,7 +37,7 @@ export function PriceTextTag({ variant, price, originalPrice, text, className }:
       paddingLeft: spaceToPx('3'),
       paddingRight: spaceToPx('3'),
       background: PINK_BG,
-      borderRadius: vars.radius['10'],
+      borderRadius: vars.radius.full,
       flexShrink: 0,
       lineHeight: 0,
     }
@@ -76,7 +76,7 @@ export function PriceTextTag({ variant, price, originalPrice, text, className }:
     paddingLeft: spaceToPx('4'),
     paddingRight: spaceToPx('4'),
     background: isRed ? vars.color.status.error : PINK_BG,
-    borderRadius: vars.radius['8'],
+    borderRadius: vars.radius.full,
     flexShrink: 0,
   }
   const textStyle: CSSProperties = {

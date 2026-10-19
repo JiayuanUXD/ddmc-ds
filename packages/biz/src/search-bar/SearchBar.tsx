@@ -75,7 +75,7 @@ export function SearchBar({
           flex: 1,
           alignItems: 'center',
           gap: vars.space['9'],
-          borderRadius: vars.radius['16'],
+          borderRadius: vars.radius.full,
           backgroundColor: vars.color.bg.card,
           paddingTop: vars.space['2'],
           paddingBottom: vars.space['2'],

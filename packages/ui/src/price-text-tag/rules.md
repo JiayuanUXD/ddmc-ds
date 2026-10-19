@@ -62,13 +62,13 @@ import { PriceTextTag } from '@ddmc-ds/ui'
 | pinkPrice 药丸高度 | `size.16` |  |
 | pinkPrice 药丸左右内边距 | `space.3` |  |
 | pinkPrice 药丸底色 | `color.status.errorSubtle`（ΔE2000=2.61，见上） | 近似（#FFEFEF 归并为 errorSubtle） |
-| pinkPrice 药丸圆角 | `radius.10` |  |
+| pinkPrice 药丸圆角 | `radius.full` |  |
 | pinkPrice 价格文字 | `text.price.12` + `color.price.default` |  |
 | 药丸与原价间距 | `space.3` |  |
 | 原价文字 | `text.standard.11` + `color.text.tertiary` + `textDecoration: line-through` |  |
 | pinkText/redText 高度 | `size.16` |  |
 | pinkText/redText 左右内边距 | `space.4` |  |
-| pinkText/redText 圆角 | `radius.8` |  |
+| pinkText/redText 圆角 | `radius.full` |  |
 | pinkText/redText 文字 | `price-text-tag.label-text`（新增组件值） |  |
 | redText 底色/文字色 | `color.status.error` / `color.text.inverse` |  |
 | pinkText 文字色 | `color.price.default` |  |
@@ -79,3 +79,7 @@ import { PriceTextTag } from '@ddmc-ds/ui'
 |------|---------|
 | 标准疯抢价格 | `FrenzyPriceTag` |
 | 普通促销文字 | `Tag`（红色） |
+
+## 全圆角统一（2026-10-19）
+
+固定尺寸的胶囊/圆形位置统一使用 `radius.full`，保持其尺寸、颜色、布局与非对称圆角不变。具体适用位置见组件实现。

@@ -106,12 +106,12 @@ describe('OrderActionBar 按「订单操作」10204:23480 与帧实例 25708:176
     expect(css(iconWrap).color).toBe('rgb(46, 176, 87)')
   })
 
-  it('追加商品胶囊（25929:24272/24273）：渐变背景、r=20、高 30，商品切图（25929:24274）与「免配送费」角标（25929:24295）都加载成功', async () => {
+  it('追加商品胶囊（25929:24272/24273）：渐变背景、全圆角、高 30，商品切图（25929:24274）与「免配送费」角标（25929:24295）都加载成功', async () => {
     const { screen } = await renderIn('OrderActionBar', 'delivering-add-items')
     const pill = screen.getByRole('button', { name: '追加商品' }).element() as HTMLElement
     const s = css(pill)
     expect(s.backgroundImage).toContain('linear-gradient')
-    expect(px(s.borderTopLeftRadius)).toBe(20)
+    expect(s.borderTopLeftRadius).toBe('9999px')
     expect(pill.getBoundingClientRect().height).toBeCloseTo(30, 0)
     const imgs = [...pill.querySelectorAll('img')]
     expect(imgs.length, '切图与角标两张图').toBe(2)

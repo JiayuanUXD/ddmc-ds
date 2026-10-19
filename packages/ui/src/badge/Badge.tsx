@@ -148,7 +148,7 @@ export function Badge({
       {...markers}
       aria-label={ariaLabel}
       className={[
-        'inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-8 bg-status-error text-inverse',
+        'inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-status-error text-inverse',
         COUNT_HEIGHT_CLASS[size],
         single ? COUNT_SQUARE_CLASS[size] : COUNT_MIN_WIDTH_CLASS[size],
         className,

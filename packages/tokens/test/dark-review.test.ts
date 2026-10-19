@@ -13,13 +13,13 @@ function leaf(file: Record<string, unknown>, path: string): Leaf {
 }
 const basis = (l: Leaf) => l.$extensions?.['com.ddmc']?.darkBasis
 
-describe('用户 2026-10-15 确认：所有弹窗、半屏面板统一使用 60% 黑色遮罩', () => {
+describe('设计负责人 2026-10-16 确认：所有弹窗、半屏面板统一使用 60% 黑色遮罩', () => {
   it('浅色、深色的遮罩及透明度均遵循统一规范', () => {
     for (const file of ['semantic/color.light.json', 'semantic/color.dark.json']) {
       const colors = read(file)
       const mask = leaf(colors, 'color.overlay.mask')
       expect(mask.$value).toBe('{color.neutral.1000-a60}')
-      expect(mask.$description).toContain('2026-10-15')
+      expect(mask.$description).toContain('2026-10-16')
       expect(leaf(colors, 'color.bg.mask').$value).toBe('{color.overlay.mask}')
     }
     expect(leaf(read('semantic/opacity.json'), 'opacity.mask').$value).toBe(0.6)

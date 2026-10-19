@@ -126,14 +126,14 @@
     },
     "activity-button-radius": {
       "$type": "dimension",
-      "$value": "10.22px",
+      "$value": "{radius.full}",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮圆角",
           "provisional": true
         }
       },
-      "$description": "活动入口按钮圆角 10.22px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）"
+      "$description": "活动入口按钮圆角 10.22px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478） 用户 2026-10-19 确认统一全圆角：原值 10.22px 已达到固定高度的一半，现引用 radius.full；保留原始取值说明作为设计来源记录。"
     },
     "tile-width": {
       "$type": "dimension",

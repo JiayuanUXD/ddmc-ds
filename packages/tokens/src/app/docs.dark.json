@@ -15,6 +15,7 @@
       "accent": { "$type": "color", "$value": "{color.brand.default}", "$description": "与浅色相同：品牌绿在黑底上对比度足够" },
       "accent-subtle": { "$type": "color", "$value": "{color.green.500-a9}", "$description": "深色强调浅底：品牌绿 9% 叠在深色上。浅色用的浅绿在黑底上过亮" },
       "on-accent": { "$type": "color", "$value": "{color.text.inverse}", "$description": "与浅色相同：品牌绿上的白字" },
+      "mask-preview": { "$type": "color", "$value": "{color.neutral.1000}", "$description": "与浅色相同：遮罩透明度预览始终使用黑色，再叠加 opacity.mask。" },
       "overlay": { "$type": "color", "$value": "{color.overlay.mask}", "$description": "与浅色相同：半透明黑遮罩" },
       "stage": { "$type": "color", "$value": "{color.white.1000}", "$description": "与浅色相同：设计变量页阴影、圆角演示块的浅色底，深色外壳里也始终是浅色（阴影要落在浅色底上才看得见，方案 §4、总体方案 §7.2）。引用原始白 color.white.1000，不引用 color.bg.card：组件暗黑模式 D1 给语义卡片底登记了深色取值，跟着它会把这块浅色底一起变深。设备框的画布在组件暗黑模式 D5 起改用跟着主题变的 preview-canvas，不再用它" },
       "preview-stage": { "$type": "color", "$value": "{color.bg.page}", "$description": "深色预览舞台：与浅色一样引用组件的页面底 color.bg.page，取它的夜间值 #0C0C0C（对照表 Figma J8ggVhfJYKHceGctw21hOo 7256:28010「#F5F5F5→#0C0C0C（页面背景）」）。设计负责人 2026-10-14 决定所有组件的画布用页面底色（先是浮层，同日推广到全部组件与总览卡片），比文档站页面底 #000 亮一档。此前是 color.neutral.900（#1A1A1A，设计负责人 2026-09-30），与下面接着的代码面板同色；改成页面底后舞台比代码面板暗一档。有意跟着组件暗色：tokens 包 test/dark-mode.test.ts 里「文档站深色块不受组件暗色影响」只放过这一行" },

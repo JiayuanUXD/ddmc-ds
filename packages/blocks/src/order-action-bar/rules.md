@@ -65,7 +65,7 @@
 - 卡片：白底、`radius.card`（12）、内边距与上下两部分间距 `space.15`（`10204:23480`）。上半纵向间距 `space.6`：标题 `type-header-16 text-primary`（`10204:23440`）→ 提示条（地址距离提示「无法送货上门」`5702:192114`：`bg-page`、`radius.9`、上下 `space.9` 左 `space.6`、间距 `space.6`；Notice 16 的描边 #2FB157 用本楼层组件值 `order-action-bar.tip-icon`（#2EB057，ΔE2000 0.32，不引用 `faq.*`）；文字 `type-standard-12 text-primary`）→「超时补偿」`type-standard-14 text-primary` + Question circle 16，间距 `space.3`（`10204:23442`）→ 说明 `type-standard-14 text-tertiary`（`10204:23446`）。
 - 下半两端对齐：「更多」`type-standard-14 text-primary`（`10204:23448`），按钮组间距 `space.6`（`10204:23449`）。
 - 按钮（`order-button.tsx`，OrderItem 共用）：高 `size.30`、`radius.full`、左右 `space.12`、`type-standard-14 text-primary`；描边是 0.5px 内侧描边，用 `inset` box-shadow 画（颜色 `order-action-bar.button-border`），不用 CSS border——Chromium 在 1 倍屏上把 0.5px 的 border 取整成 1px，热区 `::before` 只盖 padding box，左右会各缺 1px。实心「去支付」：`gradient.brand` 底、`text-inverse`。
-- 追加商品胶囊（`25929:24272`）：高 `size.30`、`radius.20`、左 `space.3` 右 `space.9`、间距 `space.1`；渐变 #24D74E→#2EBA5A 与 `gradient.brand` 两个色标 ΔE2000 0.25、0.15，复用 `gradient.brand`；左侧商品切图（`25929:24274`）与右上「免配送费」角标（`25929:24295`）是 T10 导出的切图，放在 `assets/`，位置写在 `assets/layers.ts`（百分比 inset）。
+- 追加商品胶囊（`25929:24272`）：高 `size.30`、`radius.full`、左 `space.3` 右 `space.9`、间距 `space.1`；渐变 #24D74E→#2EBA5A 与 `gradient.brand` 两个色标 ΔE2000 0.25、0.15，复用 `gradient.brand`；左侧商品切图（`25929:24274`）与右上「免配送费」角标（`25929:24295`）是 T10 导出的切图，放在 `assets/`，位置写在 `assets/layers.ts`（百分比 inset）。
 
 ## 常见误用
 
@@ -112,3 +112,7 @@
 - 按钮（30 高）、「超时补偿」（16 高）、追加商品胶囊（30 高）挂 `hit-area-min-y`，纵向扩到 44、横向保持自身宽度；按钮之间间距 6，横向不重叠。
 - 「更多」只有 28×16 的文字（`10204:23448`），挂 `hit-area-min`，四周扩到 44×44；左边是卡片内边距 15，上下是两部分之间的 15 与卡片内边距 15，不压到别的目标——由 `packages/blocks/test/browser/touch-targets.test.tsx:343`（`pending-payment`、`delivering`）钉住 5 个探针都落在自身。
 - 触控热区守卫遍历全部 3 个变体，本楼层不再登记例外：原来的 `'*'`（允许 2 个探针落在别处）是描边按钮用 CSS border 造成的（见「结构与设计变量」），接手 T11 改用内侧 box-shadow 后删除（治理项 `rules.touchTargetExceptions`，Q3 订单部分）。
+
+## 全圆角统一（2026-10-19）
+
+固定尺寸的胶囊/圆形位置统一使用 `radius.full`，保持其尺寸、颜色、布局与非对称圆角不变。具体适用位置见组件实现。

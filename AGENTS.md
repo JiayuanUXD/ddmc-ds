@@ -42,7 +42,8 @@ Claude Code 通过 `CLAUDE.md` 读到本文件，其它工具直接读本文件�
 - 缺取值时先找已有变量：颜色 ΔE2000 < 2、间距/尺寸/圆角/行高相差 ≤ 1px 就复用（规则在 `tools/figma/snap-rules.json`），并在描述里写明差值；全圆角用 `radius.full`。
 - 找不到才登记**组件值**：写进 `packages/tokens/src/component/<kebab>.json`，带中文 `label`、`$description`（写出处与原始取值）、`provisional: true`；夜间取值写进同名的 `.dark.json`。
 - **原始值、语义值只有设计负责人批准后才能新增或改值**（影响全部组件）；不经批准只能在合并请求里提议。
-- 已发布变量改名或删除走弃用流程：`$extensions["com.ddmc"].deprecated = { replacedBy, since }`，`$value` 改成指向替代变量的别名，再 `pnpm tokens:migrate`。
+- 删除或合并设计变量前，先找一个已有变量替代，把设计变量源文件里的引用、组件和页面代码、文档、测试全部迁移到替代变量，确认没有残留引用后再删除原变量，不保留原变量或弃用别名（设计负责人 2026-10-16 决定）。找不到替代变量时先提请设计负责人决定。
+- 设计变量覆盖率不能下降。旧取值被已批准的新规则替代、无法再精确覆盖时，登记 `kind: 'exception'` 的治理待确认项，写明旧值、替代变量与决定依据；由设计负责人本人接受，贡献者和 AI 不代跑 `resolve`。运行 `pnpm tokens:coverage` 更新报告，以实际结果核对覆盖率。
 - 每次改 `packages/tokens/src` 都要：`pnpm tokens:build` → 提交 `packages/tokens/dist/` → `pnpm governance seed --phase 1` → 提交 `governance/pending/phase-1.json`。漏了会被测试拦下。
 
 ### 组件与楼层
@@ -64,6 +65,7 @@ Claude Code 通过 `CLAUDE.md` 读到本文件，其它工具直接读本文件�
 
 - 组件只引用 CSS 变量，不判断主题。新组件只用语义颜色或带夜间取值的组件值。
 - 分割线用 `border-divider`，外框描边用描边·默认。细节见 [docs/guides/dark-mode.md](docs/guides/dark-mode.md)。
+- 灰色描边按钮的外框使用 `color.border.button`（组件值 `button.neutral-border`）：浅色 #CCCCCC，深色引用 `color.neutral.675`（#515151），`darkBasis: "rule"`；它不是分割线。弹窗、半屏面板遮罩浅深色统一为 60% 黑色，`opacity.mask` 为 0.6（设计负责人 2026-10-16 确认）。
 
 ### 图片素材
 

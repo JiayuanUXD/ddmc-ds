@@ -134,7 +134,7 @@
             "darkBasis": "rule"
           }
         },
-        "$description": "按统一遮罩规则：别名，跟随 color.overlay.mask；所有弹窗、半屏面板在浅色、深色主题下均为 60% 黑色（用户 2026-10-15 确认）。"
+        "$description": "按统一遮罩规则：别名，跟随 color.overlay.mask；所有弹窗、半屏面板在浅色、深色主题下均为 60% 黑色（设计负责人 2026-10-16 确认）。"
       }
     },
     "border": {
@@ -186,15 +186,15 @@
       },
       "button": {
         "$type": "color",
-        "$value": "{color.border.default}",
+        "$value": "{color.neutral.675}",
         "$extensions": {
           "com.ddmc": {
             "provisional": true,
-            "darkBasis": "unresolved",
+            "darkBasis": "rule",
             "darkSpecOverride": "#CCCCCC → #515151"
           }
         },
-        "$description": "推不出：按钮灰色描边的夜间值尚未指定，暂复用 color.border.default（#2D2D2D），与当前按钮实现一致，待确认。"
+        "$description": "按规则推出：设计负责人 2026-10-16 决定夜间取 #515151（color.neutral.675），与分割线、订单操作栏按钮描边（order-action-bar.button-border）的夜间值一致。"
       }
     },
     "icon": {
@@ -516,7 +516,7 @@
             "darkBasis": "rule"
           }
         },
-        "$description": "用户 2026-10-15 确认的统一遮罩规则：所有弹窗、半屏面板的遮罩均为 60% 黑色（rgba(0,0,0,0.6)），浅色、深色主题一致。"
+        "$description": "设计负责人 2026-10-16 确认的统一遮罩规则：所有弹窗、半屏面板的遮罩均为 60% 黑色（rgba(0,0,0,0.6)），浅色、深色主题一致。"
       },
       "night-dim": {
         "$type": "color",

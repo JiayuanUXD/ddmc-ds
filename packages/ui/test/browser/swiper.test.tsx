@@ -142,7 +142,8 @@ describe('Swiper 交互（task-13-rulings.md 13b 裁决 2）', () => {
     // 直接观察真实渲染出的 .adm-swiper-slide-active 元素，是测量真实交互效果，不是测量回调是否被调用。
     const activeLabel = () => screen.container.querySelector('.adm-swiper-slide-active [role="group"]')?.getAttribute('aria-label')
     expect(activeLabel()).toBe('第 1 张，共 3 张')
-    expect(autoplayScheduled(), '前提：挂载后自动播放已经排上了下一张').toBe(true)
+    // 自动播放定时器由 antd-mobile 的 effect 安排，挂载完成不保证 effect 已经执行。
+    await expect.poll(autoplayScheduled, { ...AUTOPLAY_WAIT, message: '前提：挂载后自动播放已经排上了下一张' }).toBe(true)
 
     const region = screen.getByRole('region', { name: '首页头图轮播' })
     await userEvent.hover(region)
@@ -171,7 +172,7 @@ describe('Swiper 交互（task-13-rulings.md 13b 裁决 2）', () => {
     )
     const activeLabel = () => screen.container.querySelector('.adm-swiper-slide-active [role="group"]')?.getAttribute('aria-label')
     expect(activeLabel()).toBe('第 1 张，共 2 张')
-    expect(autoplayScheduled(), '前提：挂载后自动播放已经排上了下一张').toBe(true)
+    await expect.poll(autoplayScheduled, { ...AUTOPLAY_WAIT, message: '前提：挂载后自动播放已经排上了下一张' }).toBe(true)
 
     const button = screen.getByRole('button', { name: '幻灯片 1 内的按钮' }).element() as HTMLElement
     button.focus()

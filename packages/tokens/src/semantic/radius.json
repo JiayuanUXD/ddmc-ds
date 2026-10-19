@@ -264,17 +264,6 @@
       },
       "$description": "圆角阶梯，别名 dimension.72；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
     },
-    "0-5": {
-      "$type": "dimension",
-      "$value": "{dimension.0-5}",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·0-5",
-          "provisional": true
-        }
-      },
-      "$description": "圆角阶梯，别名 dimension.0-5；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
-    },
     "1-5": {
       "$type": "dimension",
       "$value": "{dimension.1-5}",
@@ -306,7 +295,7 @@
           "provisional": true
         }
       },
-      "$description": "胶囊/全圆角；多处设计用 100px 或 50% 实现同等效果（如 按钮、标签、HomeIndicator），统一为足够大的值，不纳入 dimension 阶梯"
+      "$description": "胶囊/全圆角；多处设计用 100px 或 50% 实现同等效果（如 按钮、标签、HomeIndicator），统一为足够大的值，不纳入 dimension 阶梯 用户 2026-10-19 确认：固定尺寸、四角一致且原半径达到短边一半的胶囊和圆形统一使用本变量；非对称造型、可变尺寸及未达到半高的圆角矩形不自动替换。"
     },
     "smoothing": {
       "$type": "number",

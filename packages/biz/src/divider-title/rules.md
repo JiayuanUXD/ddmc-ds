@@ -29,7 +29,7 @@
 | 容器高度 | `vars.dividerTitle.height` | 36px |
 | 左侧线至菱形间距 | `vars.dividerTitle.lineDiamondGapLeft` | 10.83px |
 | 左侧菱形至文字间距 | `vars.dividerTitle.diamondTextGapLeft` | 7.17px |
-| 菱形尺寸与圆角 | `vars.dividerTitle.diamondSize` / `vars.dividerTitle.diamondRadius` | 4px / 0.5px |
+| 菱形尺寸与圆角 | `vars.dividerTitle.diamondSize` / `vars.radius['0']` | 4px / 直角 |
 | 菱形上偏移与旋转 | `vars.dividerTitle.diamondTop` / `rotate(45deg)` | 17px / 45deg |
 | 菱形颜色 | `vars.color.text.secondary` | #4D4D4D |
 | 标题文字排版 | `vars.dividerTitle.titleText` | 16px/22px regular |
@@ -45,3 +45,7 @@
 ```tsx
 <DividerTitle text="猜你喜欢" />
 ```
+
+## 菱形直角化（2026-10-19）
+
+用户确认两侧 4×4px 菱形装饰改为直角，复用 `radius.0`；移除原 `divider-title.diamond-radius` 与 `radius.0-5`。

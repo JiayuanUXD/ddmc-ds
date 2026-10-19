@@ -72,25 +72,25 @@
     },
     "switcher-radius": {
       "$type": "dimension",
-      "$value": "13px",
+      "$value": "{radius.full}",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·切换器外圆角",
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：「配料营养」规格切换器外框圆角 13px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）"
+      "$description": "阶段 4 任务 8：「配料营养」规格切换器外框圆角 13px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034） 用户 2026-10-19 确认统一全圆角：原值 13px 已达到固定高度的一半，现引用 radius.full；保留原始取值说明作为设计来源记录。"
     },
     "switcher-active-radius": {
       "$type": "dimension",
-      "$value": "14px",
+      "$value": "{radius.full}",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·切换器激活圆角",
           "provisional": true
         }
       },
-      "$description": "阶段 4 任务 8：「配料营养」规格切换器选中项圆角 14px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）"
+      "$description": "阶段 4 任务 8：「配料营养」规格切换器选中项圆角 14px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034） 用户 2026-10-19 确认统一全圆角：原值 14px 已达到固定高度的一半，现引用 radius.full；保留原始取值说明作为设计来源记录。"
     },
     "first-col-border-width": {
       "$type": "dimension",

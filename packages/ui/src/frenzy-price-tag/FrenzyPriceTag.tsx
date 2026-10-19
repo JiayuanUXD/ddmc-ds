@@ -27,7 +27,7 @@ export function FrenzyPriceTag({ price, className }: FrenzyPriceTagProps) {
     alignItems: 'center',
     height: vars.size['16'],
     background: vars.color.status.errorSubtle,
-    borderRadius: vars.radius['8'],
+    borderRadius: vars.radius.full,
     overflow: 'hidden',
     flexShrink: 0,
   }

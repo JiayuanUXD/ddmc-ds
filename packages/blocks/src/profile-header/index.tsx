@@ -261,7 +261,7 @@ export const profileHeaderBlock = defineBlock({
                 className="hit-area-min-y relative inline-flex shrink-0 items-center text-center"
                 style={{
                   height: vars.size['24'],
-                  borderRadius: vars.radius['15'],
+                  borderRadius: vars.radius.full,
                   background: vars.profileHeader.actionBg,
                   paddingLeft: vars.space['9'],
                   paddingRight: vars.space['6'],

@@ -121,7 +121,7 @@
             "figmaPath": "color/border/button",
             "modes": {
               "light": "#CCCCCC",
-              "dark": "#2D2D2D"
+              "dark": "#515151"
             }
           }
         }
@@ -402,7 +402,7 @@
       "mask": {
         "$type": "color",
         "$value": "{color.neutral.1000-a60}",
-        "$description": "用户 2026-10-15 确认的统一规范：所有弹窗、半屏面板的遮罩均为 60% 黑色（rgba(0,0,0,0.6)），浅色、深色主题一致。",
+        "$description": "设计负责人 2026-10-16 确认的统一规范：所有弹窗、半屏面板的遮罩均为 60% 黑色（rgba(0,0,0,0.6)），浅色、深色主题一致。",
         "$extensions": {
           "com.ddmc": {
             "label": "遮罩·默认",
@@ -914,7 +914,7 @@
     "mask": {
       "$type": "number",
       "$value": 0.6,
-      "$description": "用户 2026-10-15 确认的统一规范：所有弹窗、半屏面板的遮罩均为 60% 黑色（rgba(0,0,0,0.6)），浅色、深色主题一致。",
+      "$description": "设计负责人 2026-10-16 确认的统一规范：所有弹窗、半屏面板的遮罩均为 60% 黑色（rgba(0,0,0,0.6)），浅色、深色主题一致。",
       "$extensions": {
         "com.ddmc": {
           "label": "透明度·遮罩",
@@ -1225,18 +1225,6 @@
         }
       }
     },
-    "0-5": {
-      "$type": "dimension",
-      "$value": "{dimension.0-5}",
-      "$description": "圆角阶梯，别名 dimension.0-5；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·0-5",
-          "provisional": true,
-          "figmaPath": "radius/0-5"
-        }
-      }
-    },
     "1-5": {
       "$type": "dimension",
       "$value": "{dimension.1-5}",
@@ -1264,7 +1252,7 @@
     "full": {
       "$type": "dimension",
       "$value": "9999px",
-      "$description": "胶囊/全圆角；多处设计用 100px 或 50% 实现同等效果（如 按钮、标签、HomeIndicator），统一为足够大的值，不纳入 dimension 阶梯",
+      "$description": "胶囊/全圆角；多处设计用 100px 或 50% 实现同等效果（如 按钮、标签、HomeIndicator），统一为足够大的值，不纳入 dimension 阶梯 用户 2026-10-19 确认：固定尺寸、四角一致且原半径达到短边一半的胶囊和圆形统一使用本变量；非对称造型、可变尺寸及未达到半高的圆角矩形不自动替换。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·全圆",

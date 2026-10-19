@@ -435,6 +435,12 @@
         "$extensions": { "com.ddmc": { "label": "文档站·颜色·强调色上的文字", "provisional": true } },
         "$description": "强调色背景上的文字。取叮咚 color.text.inverse（DS-1），用途见方案 §4"
       },
+      "mask-preview": {
+        "$type": "color",
+        "$value": "{color.neutral.1000}",
+        "$extensions": { "com.ddmc": { "label": "文档站·颜色·遮罩预览", "provisional": true } },
+        "$description": "透明度页的遮罩预览底色：固定黑色，叠加 opacity.mask 展示实际遮罩透明度。"
+      },
       "overlay": {
         "$type": "color",
         "$value": "{color.overlay.mask}",

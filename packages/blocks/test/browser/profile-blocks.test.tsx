@@ -123,11 +123,11 @@ describe('ProfileHeader：顶部通栏 + 会员栏（「我的」页，过期会
     expect(css(bg).borderTopLeftRadius).toBe('12px')
   })
 
-  it('「立即开通」高 24px、圆角 15px、93deg 金色渐变 rgb(255,236,190)→rgb(241,206,124)，文字 #55331D', async () => {
+  it('「立即开通」高 24px、全圆角、93deg 金色渐变 rgb(255,236,190)→rgb(241,206,124)，文字 #55331D', async () => {
     const { screen } = await renderVariant('ProfileHeader')
     const action = screen.getByRole('button', { name: '立即开通' }).element() as HTMLElement
     expect(css(action).height).toBe('24px')
-    expect(css(action).borderTopLeftRadius).toBe('15px')
+    expect(css(action).borderTopLeftRadius).toBe('9999px')
     expect(css(action).backgroundImage).toBe('linear-gradient(93deg, rgb(255, 236, 190) 0%, rgb(241, 206, 124) 100%)')
     expect(css(byText(action, '立即开通')).color).toBe('rgb(85, 51, 29)')
   })
@@ -254,11 +254,11 @@ describe('ProfileAdRow：广告位（「我的」页）', () => {
     expect(img.getBoundingClientRect().height).toBe(40)
   })
 
-  it('导航点 18×3、圆角 1.5，左半 #00B740、右半 #E8F9EE，上下内边距 8', async () => {
+  it('导航点 18×3、全圆角，左半 #00B740、右半 #E8F9EE，上下内边距 8', async () => {
     const { root } = await renderVariant('ProfileAdRow')
     const track = [...root.querySelectorAll<HTMLElement>('*')].find((e) => css(e).width === '18px' && css(e).height === '3px')
     expect(track, '没有 18×3 的导航点').toBeTruthy()
-    expect(css(track!).borderTopLeftRadius).toBe('1.5px')
+    expect(css(track!).borderTopLeftRadius).toBe('9999px')
     const [left, right] = [...track!.children] as HTMLElement[]
     expect(css(left!).backgroundColor).toBe('rgb(0, 183, 64)')
     expect(css(right!).backgroundColor).toBe('rgb(232, 249, 238)')

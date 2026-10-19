@@ -50,7 +50,7 @@ export function DividerTitle({
             marginLeft: vars.dividerTitle.lineDiamondGapLeft,
             width: vars.dividerTitle.diamondSize,
             height: vars.dividerTitle.diamondSize,
-            borderRadius: vars.dividerTitle.diamondRadius,
+            borderRadius: vars.radius['0'],
             backgroundColor: vars.color.text.secondary,
             transform: 'rotate(45deg)',
           }}
@@ -77,7 +77,7 @@ export function DividerTitle({
             marginLeft: vars.dividerTitle.diamondTextGapRight,
             width: vars.dividerTitle.diamondSize,
             height: vars.dividerTitle.diamondSize,
-            borderRadius: vars.dividerTitle.diamondRadius,
+            borderRadius: vars.radius['0'],
             backgroundColor: vars.color.text.secondary,
             transform: 'rotate(45deg)',
           }}

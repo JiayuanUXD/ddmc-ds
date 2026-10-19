@@ -6,9 +6,12 @@ import { layoutTokens } from '../../data/tokens.js'
 import { TokenRow } from './TokenRow.js'
 
 export function LayoutScale() {
+  const order = ['layout.screen.height', 'layout.screen.width', 'layout.safe-area.top', 'layout.safe-area.bottom']
+  const rank = (path: string) => order.includes(path) ? order.indexOf(path) : order.length
+  const sorted = [...layoutTokens].sort((a, b) => rank(a.path) - rank(b.path))
   return (
     <div className="flex flex-col">
-      {layoutTokens.map((t) => (
+      {sorted.map((t) => (
         <TokenRow key={t.path} token={t} preview={<Icon name="iPhone" size={24} className="docs-fg-muted" />} />
       ))}
     </div>

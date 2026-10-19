@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-10-14T03:31:12.570Z",
+  "generatedAt": "2026-10-19T06:13:42.096Z",
   "census": "2026-09-26-proxy-5",
   "total": {
     "occurrences": 1819,
-    "covered": 1810,
-    "ratio": 0.9951
+    "covered": 1809,
+    "ratio": 0.9945
   },
   "byCategory": {
     "color": {
       "occurrences": 277,
-      "covered": 277,
-      "ratio": 1
+      "covered": 276,
+      "ratio": 0.9964
     },
     "gradient": {
       "occurrences": 41,
@@ -54,12 +54,12 @@
     }
   },
   "byTier": {
-    "semantic": 1610,
-    "componentPhase1": 29,
-    "componentPhase2": 130,
+    "semantic": 1623,
+    "componentPhase1": 20,
+    "componentPhase2": 125,
     "exception": 41
   },
-  "coverageWithoutPhase2Components": 0.9236,
+  "coverageWithoutPhase2Components": 0.9258,
   "values": [
     {
       "group": "spacing",
@@ -1633,9 +1633,9 @@
       "key": "PingFang SC|500|12|14|0",
       "count": 6,
       "status": "exact",
-      "token": "coupon-card.button-text",
+      "token": "text.header.12",
       "tokens": [
-        "coupon-card.button-text"
+        "text.header.12"
       ],
       "distance": 0,
       "samples": [
@@ -2197,10 +2197,9 @@
       "key": "PingFang SC|500|11|14|0",
       "count": 3,
       "status": "exact",
-      "token": "coupon-card.hint-text",
+      "token": "text.header.11",
       "tokens": [
-        "coupon-card.hint-text",
-        "frenzy-price-tag.badge-text"
+        "text.header.11"
       ],
       "distance": 0,
       "samples": [
@@ -2372,9 +2371,10 @@
       "key": "GRADIENT_LINEAR|#000000@0.6:0,#000000@0.6:1@90",
       "count": 2,
       "status": "exact",
-      "token": "quality-traceability.title-gradient-overlay",
+      "token": "color.bg.mask",
       "tokens": [
-        "quality-traceability.title-gradient-overlay"
+        "color.bg.mask",
+        "color.overlay.mask"
       ],
       "distance": 0,
       "samples": [
@@ -2492,12 +2492,14 @@
       "group": "radius",
       "key": "13",
       "count": 2,
-      "status": "exact",
-      "token": "ingredient-nutrition.switcher-radius",
+      "status": "snapped",
+      "token": "radius.12",
       "tokens": [
-        "ingredient-nutrition.switcher-radius"
+        "radius.12",
+        "radius.14",
+        "radius.card"
       ],
-      "distance": 0,
+      "distance": 1,
       "samples": [
         {
           "source": "设计上下文",
@@ -2893,13 +2895,7 @@
       "group": "color",
       "key": "#000000@0.5",
       "count": 1,
-      "status": "exact",
-      "token": "color.bg.mask",
-      "tokens": [
-        "color.bg.mask",
-        "color.overlay.mask"
-      ],
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3851,9 +3847,9 @@
       "key": "0.5",
       "count": 1,
       "status": "exact",
-      "token": "radius.0-5",
+      "token": "divider-title.line-thickness",
       "tokens": [
-        "radius.0-5"
+        "divider-title.line-thickness"
       ],
       "distance": 0,
       "samples": [
@@ -3884,12 +3880,12 @@
       "group": "radius",
       "key": "10.22",
       "count": 1,
-      "status": "exact",
-      "token": "dingdong-features.activity-button-radius",
+      "status": "snapped",
+      "token": "radius.10",
       "tokens": [
-        "dingdong-features.activity-button-radius"
+        "radius.10"
       ],
-      "distance": 0,
+      "distance": 0.22,
       "samples": [
         {
           "source": "旧仓库源码",
@@ -3982,12 +3978,12 @@
       "group": "radius",
       "key": "31.2",
       "count": 1,
-      "status": "exact",
-      "token": "search-bar.btn-radius",
+      "status": "snapped",
+      "token": "radius.32",
       "tokens": [
-        "search-bar.btn-radius"
+        "radius.32"
       ],
-      "distance": 0,
+      "distance": 0.8,
       "samples": [
         {
           "source": "旧仓库源码",

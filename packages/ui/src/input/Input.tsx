@@ -41,7 +41,7 @@ const markers = componentMarkers(inputMeta)
 // 的临时样式一致，无独立 Figma 取值，见 rules.md）。
 const TYPE_CLASS: Record<InputType, string> = {
   text: 'rounded-6 bg-page px-9 py-9',
-  search: 'rounded-16 bg-card px-9',
+  search: 'rounded-full bg-card px-9',
 }
 
 const CLEAR_ICON_SIZE = 16

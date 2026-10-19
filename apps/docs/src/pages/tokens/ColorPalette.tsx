@@ -44,7 +44,7 @@ function ColorGroups({ tokens, darkToLight = false }: { tokens: TokenEntry[]; da
                 <TokenRow token={t} preview={<ColorSwatch token={t} />} />
                 {t.path === 'color.overlay.mask' && (
                   <p className="type-standard-12 docs-fg-subtle">
-                    别名：<code>color.bg.mask</code>（工具类 <code>bg-mask</code>），与本变量共用取值。
+                    别名：<code>color.bg.mask</code>，与本变量共用取值。
                   </p>
                 )}
               </div>
@@ -57,7 +57,7 @@ function ColorGroups({ tokens, darkToLight = false }: { tokens: TokenEntry[]; da
 }
 
 export function ColorPalette() {
-  // bg.mask 仅为 bg-mask 工具类提供别名，合并到 overlay.mask 展示，保留底层定义与搜索索引。
+  // color.bg.mask 为遮罩别名，合并到 overlay.mask 展示，保留底层定义与搜索索引。
   const semantic = colorTokens.filter((t) => t.tier === 'semantic' && t.path !== 'color.bg.mask')
   const primitive = colorTokens.filter((t) => t.tier === 'primitive')
 

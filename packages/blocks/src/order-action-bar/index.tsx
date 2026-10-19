@@ -93,7 +93,7 @@ export const orderActionBarBlock = defineBlock({
                 )
               })}
               {props.showAddItems && (
-                // 追单按钮 25929:24272：胶囊 99×30 r=20（radius.20），渐变 #24D74E→#2EBA5A 与 gradient.brand（#24D64E→#2DBA59）
+                // 追单按钮 25929:24272：胶囊 99×30 原 r=20，统一为 radius.full，渐变 #24D74E→#2EBA5A 与 gradient.brand（#24D64E→#2DBA59）
                 // 两个色标 ΔE2000 分别 0.25、0.15，按 G5 复用 gradient.brand；pad 左 3 右 9、gap 1；文字 14/16/400 白（25929:24294）
                 <OptionalPressable
                   onPress={onAddItemsPress && (() => onAddItemsPress())}
@@ -104,7 +104,7 @@ export const orderActionBarBlock = defineBlock({
                     paddingLeft: vars.space['3'],
                     paddingRight: vars.space['9'],
                     gap: vars.space['1'],
-                    borderRadius: vars.radius['20'],
+                    borderRadius: vars.radius.full,
                     backgroundImage: vars.gradient.brand,
                   }}
                 >

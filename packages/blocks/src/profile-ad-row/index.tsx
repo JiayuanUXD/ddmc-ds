@@ -32,7 +32,7 @@ export const profileAdRowBlock = defineBlock({
         </div>
         {/* 导航点：上下 8；18×3、圆角 1.5，左半品牌绿、右半浅绿，固定装饰 */}
         <div className="flex justify-center" aria-hidden="true" style={{ paddingTop: vars.space['8'], paddingBottom: vars.space['8'] }}>
-          <div className="flex overflow-hidden" style={{ width: vars.size['18'], height: vars.size['3'], borderRadius: vars.radius['1-5'] }}>
+          <div className="flex overflow-hidden" style={{ width: vars.size['18'], height: vars.size['3'], borderRadius: vars.radius.full }}>
             <div style={{ ...dotHalf, backgroundColor: vars.color.bg.brand }} />
             <div style={{ ...dotHalf, backgroundColor: vars.profileAdRow.indicatorTrack }} />
           </div>

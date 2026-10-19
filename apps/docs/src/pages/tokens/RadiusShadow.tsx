@@ -29,7 +29,7 @@ export function RadiusShadow({ category }: RadiusShadowProps) {
   }
 
   const shapeTokens = radiusTokens
-    .filter((t) => t.type === 'dimension' && !['radius.0-5', 'radius.1', 'radius.1-5', 'radius.5', 'radius.10', 'radius.14', 'radius.16', 'radius.card'].includes(t.path))
+    .filter((t) => t.type === 'dimension' && !['radius.0', 'radius.1', 'radius.1-5', 'radius.5', 'radius.8', 'radius.10', 'radius.14', 'radius.16', 'radius.44', 'radius.card'].includes(t.path))
     .sort((a, b) => pxValue(a.value) - pxValue(b.value))
   const valueTokens = radiusTokens.filter((t) => t.type !== 'dimension')
 
@@ -42,7 +42,11 @@ export function RadiusShadow({ category }: RadiusShadowProps) {
             key={t.path}
             token={t}
             preview={<div className="h-44 w-44 border docs-border docs-bg-stage" style={{ borderRadius: `var(${t.cssVar})` }} />}
-            note={t.path === 'radius.12' ? '卡片圆角 radius.card 当前引用此档位（12px）。' : undefined}
+            note={t.path === 'radius.12'
+              ? '卡片圆角 radius.card 当前引用此档位（12px）。'
+              : t.path === 'radius.full'
+                ? '用于胶囊、圆形及固定尺寸的全圆角控件，包括价格标签、搜索框、优惠券按钮、会员操作按钮与指示条。非对称圆角及普通圆角矩形保留各自档位。'
+                : undefined}
           />
         ))}
         {valueTokens.map((t) => (
