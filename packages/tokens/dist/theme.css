@@ -48,7 +48,6 @@
   --spacing-stack-xs: 3px;
 
   --radius-0: 0px;
-  --radius-0-5: 0.5px;
   --radius-1: 1px;
   --radius-1-5: 1.5px;
   --radius-10: 10px;
@@ -99,6 +98,9 @@
 }
 @utility bg-page {
   background-color: var(--color-bg-page);
+}
+@utility border-button {
+  border-color: var(--color-border-button);
 }
 @utility border-default {
   border-color: var(--color-border-default);
@@ -364,6 +366,12 @@
 
 @utility type-header-10 {
   font: var(--text-header-10);
+}
+@utility type-header-11 {
+  font: var(--text-header-11);
+}
+@utility type-header-12 {
+  font: var(--text-header-12);
 }
 @utility type-header-14 {
   font: var(--text-header-14);

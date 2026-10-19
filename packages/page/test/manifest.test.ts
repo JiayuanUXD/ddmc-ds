@@ -260,8 +260,10 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
     // 12,24}）、text.header/standard.*（type-* 工具类精确匹配）。
     expect(button!.tokens.map((t) => t.path)).toEqual([
       'button.label-md',
+      'button.neutral-border',
       'color.brand.default',
       'color.text.inverse',
+      'color.text.primary',
       'gradient.brand',
       'opacity.disabled',
       'radius.full',

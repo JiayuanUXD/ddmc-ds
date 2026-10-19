@@ -28,6 +28,7 @@
 |------|---------|
 | 每个页面/弹窗的唯一主操作 | `primary`（绿色渐变，默认） |
 | 与 primary 并列的取消/返回 | `secondary`（白底绿描边） |
+| 不强调品牌色的次要操作 | `neutral`（灰色描边、主要文字色） |
 
 **纯图标按钮（不传 `children`）：** 只传 `iconLeft` 或 `iconRight`、不传文案即为纯图标按钮，呈近正方形。当前实现没有为纯图标场景单独定宽，宽度仍由内容撑开。**没有文案子节点时必须传 `aria-label`**（如 `<Button iconLeft={<Icon name="Share" />} aria-label="分享" onPress={...} />`），否则屏幕阅读器读不出这个按钮是做什么的；有文案子节点时按钮的无障碍名称自动取自内部文字，可以不传。
 
@@ -37,7 +38,7 @@
 - `disabled`：条件未满足时（购物车为空、表单未填完）使用；置灰且不触发 `onPress`
 - `iconLeft` / `iconRight`：**必须传 `<Icon>` 元素**（禁止内联 svg / 第三方图标库）；渲染时组件会按 `size` 自动改写图标的 `size`（xlarge/large→16，medium/small→12），调用方不需要自己计算
 - `aria-label`：**没有文案子节点（纯图标按钮）时必须传**，供屏幕阅读器朗读；有文案子节点时按钮的无障碍名称自动取自内部文字，可以不传
-- `variant` 仅 `primary` / `secondary`，**无 danger 型**；破坏性操作放 `弹窗` 的 `action kind=danger`（尚未迁移）
+- `variant` 支持 `primary` / `secondary` / `neutral`，**无 danger 型**；破坏性操作放 `弹窗` 的 `action kind=danger`（尚未迁移）
 - **暂无 `loading` prop**："提交中" 由调用方 `disabled` + 改文案实现
 - 形状：各尺寸均为胶囊形；文字建议 ≤6 字、不换行
 - **一行最多 2 个按钮**（不考虑 3 个）；底部双按钮等分宽度、间距 12px，主操作（`primary`）放右侧
@@ -125,3 +126,7 @@ Enter/Space 键盘测试——`Button` 内部直接渲染原生 `<button>`（与
 | 设计变量 | 取值 | 出处 | 为什么保留 |
 |---|---|---|---|
 | `button.danger-gradient-bg` | `#FF3133 0% → #EC1212 100%` | 设计上下文「Button/_Button Medium」参考实例的红色渐变底，角度 90°（节点 23635:8897 / 23635:8909）；两个色标即 `color.red.500`、`color.red.700` | 普查里这道渐变（1 次）只靠它精确命中；删了会落回例外 |
+
+## 灰色描边变体（2026-10-15）
+
+用户指定新增 `neutral` 变体，原绿色 `secondary` 保留。描边使用 `button.neutral-border`（引用语义色 `color.border.button`「描边·按钮」）：浅色 #CCCCCC，深色引用 `color.neutral.675`（#515151，设计负责人 2026-10-16 决定，依据为按规则推出）；文字使用 `color.text.primary`。四档尺寸、图标、禁用和交互规则与其他按钮一致，0.5px 描边同样以内侧阴影绘制。

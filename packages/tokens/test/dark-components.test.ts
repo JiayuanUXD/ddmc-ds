@@ -41,8 +41,9 @@ const SPEC: Record<string, string> = {
   '#FFF8F2': '#392A1C', '#FFD7B3': '#975415', '#F2FAFF': '#1A2B36', '#B3E1FF': '#146498', '#E3CA9E': '#735520',
 }
 
-/** 浅色改成引用语义颜色的 19 个组件值（白天取值与这个语义颜色相同，或就是这个语义角色；解析值不变） */
+/** 浅色改成引用语义颜色的 20 个组件值（白天取值与这个语义颜色相同，或就是这个语义角色；解析值不变） */
 const SEMANTIC_REPOINT: Record<string, string | string[]> = {
+  'button.neutral-border': '{color.border.button}',
   'dingdong-features.tile-text-color': '{color.text.primary}',
   'faq.question-tag-bg': '{color.status.warning}',
   'icon-grid.badge-bg': '{color.status.error}',
@@ -116,6 +117,7 @@ const D3_ADDED: Record<string, unknown> = {
 
 /** 主会话裁定（2026-10-14）后新增的颜色类组件值：浅色解析值与组件原来用的颜色相同（像素不变），单独钉住 */
 const DECIDED_ADDED: Record<string, unknown> = {
+  'button.neutral-border': '#CCCCCC',
   // 底部导航上边线原来用语义颜色 描边·默认（#E6E6E6），它是分割线：夜间取 描边·分割线 #515151、夜间稿 2102:33437 是 #2D2D2D（反向证据），单独登记
   'tab-bar.top-border': '#E6E6E6',
 }
@@ -276,9 +278,9 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     expect(colorLike.filter((p) => !COLOR_TYPES.has(lightLeaves.get(p)!.leaf.$type ?? ''))).toEqual(['keyboard.key-shadow', 'switch.thumb-shadow'])
   })
 
-  it('颜色类组件值共 204 个（D2 的 197 个：color、gradient、shadow 195 个，值里带颜色的 string 2 个；D3 新增 1 个；D4 新增 5 个；2026-10-14 裁定后新增 1 个），D2 那 197 个的浅色解析值与 D2 之前逐条相同（fixtures/component-colors-light.json），D3、D4 与裁定后新增的浅色解析值与预期相同', () => {
+  it('颜色类组件值共 205 个（含 2026-10-15 新增按钮灰色描边）（D2 的 197 个：color、gradient、shadow 195 个，值里带颜色的 string 2 个；D3 新增 1 个；D4 新增 5 个；2026-10-14 裁定后新增 1 个），D2 那 197 个的浅色解析值与 D2 之前逐条相同（fixtures/component-colors-light.json），D3、D4 与裁定后新增的浅色解析值与预期相同', () => {
     const added: Record<string, unknown> = { ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED }
-    expect(colorLike).toHaveLength(204)
+    expect(colorLike).toHaveLength(205)
     expect(colorLike).toEqual([...Object.keys(fixture.values), ...Object.keys(added)].sort())
     for (const p of colorLike) expect(lightOf(byPath.get(p)!), p).toEqual(p in added ? added[p] : fixture.values[p])
   })
@@ -295,7 +297,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     expect(offenders).toEqual([])
   })
 
-  it('改引用语义颜色的恰好是这 19 个，浅色写法与预期一致；夜间解析值就是所引用语义颜色的夜间值', () => {
+  it('改引用语义颜色的恰好是这 20 个，浅色写法与预期一致；夜间解析值就是所引用语义颜色的夜间值', () => {
     const repointed = colorLike.filter((p) => !darkLeaves.has(p))
     expect(repointed).toEqual(Object.keys(SEMANTIC_REPOINT).sort())
     for (const [p, want] of Object.entries(SEMANTIC_REPOINT)) {
@@ -308,7 +310,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
   })
 
   it('<组件>.dark.json 只写颜色类组件值：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变', () => {
-    expect(darkLeaves.size).toBe(204 - Object.keys(SEMANTIC_REPOINT).length)
+    expect(darkLeaves.size).toBe(205 - Object.keys(SEMANTIC_REPOINT).length)
     for (const [p, { leaf, file }] of darkLeaves) {
       const light = lightLeaves.get(p)
       expect(light, `${file} 里的 ${p} 在浅色源文件里没有`).toBeDefined()
@@ -470,7 +472,7 @@ describe('组件值的暗色取值：底与字的夜间对比度（评审 I1）'
 })
 
 describe('组件值的暗色取值：处理方式计数与产物', () => {
-  it('处理方式：改引用语义 19、新增夜间取值 59（D2 52 个，D3 跟随页面主题的横条 1 个，D4 底部导航底、会员券面额文字与按钮文字、规格占位图标、灰色标签浅底 5 个，2026-10-14 底部导航上边线 1 个）、夜间不变 85（D4 品控溯源标题字两个改为推不出）、待确认（推不出）41', () => {
+  it('处理方式：改引用语义 20、新增夜间取值 59（D2 52 个，D3 跟随页面主题的横条 1 个，D4 底部导航底、会员券面额文字与按钮文字、规格占位图标、灰色标签浅底 5 个，2026-10-14 底部导航上边线 1 个）、夜间不变 85（D4 品控溯源标题字两个改为推不出）、待确认（推不出）41', () => {
     const kinds = { 改引用语义: 0, 新增夜间取值: 0, 夜间不变: 0, 待确认: 0 }
     for (const p of colorLike) {
       if (!darkLeaves.has(p)) kinds.改引用语义++
@@ -478,10 +480,10 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       else if (JSON.stringify(darkOf(byPath.get(p)!)) === JSON.stringify(lightOf(byPath.get(p)!))) kinds.夜间不变++
       else kinds.新增夜间取值++
     }
-    expect(kinds).toEqual({ 改引用语义: 19, 新增夜间取值: 59, 夜间不变: 85, 待确认: 41 })
+    expect(kinds).toEqual({ 改引用语义: 20, 新增夜间取值: 59, 夜间不变: 85, 待确认: 41 })
   })
 
-  it('夜间取值变了的组件值（101 个：D2 89 个，D3 横条 1 个，2026-10-14 底部导航上边线 1 个，D4 10 个——新增的底部导航底、会员券按钮文字、规格占位图标、灰色标签浅底，改了夜间取值的会员券面额文字、绿卡单选未选中底、「我的」页子卡光晕、品控溯源提亮层与标题字渐变、叠加层）都进了 tokens.css 的组件与语义深色块（夜间值）与显式浅色块（浅色值）；没变的不进', () => {
+  it('夜间取值变了的组件值（102 个，含新增灰色按钮描边：D2 89 个，D3 横条 1 个，2026-10-14 底部导航上边线 1 个，D4 10 个——新增的底部导航底、会员券按钮文字、规格占位图标、灰色标签浅底，改了夜间取值的会员券面额文字、绿卡单选未选中底、「我的」页子卡光晕、品控溯源提亮层与标题字渐变、叠加层）都进了 tokens.css 的组件与语义深色块（夜间值）与显式浅色块（浅色值）；没变的不进', () => {
     const css = readFileSync(join(DIST, 'tokens.css'), 'utf8')
     const block = (head: string, nth = 0) => {
       const starts = [...css.matchAll(new RegExp(`^${head.replace(/[[\]"]/g, (m) => `\\${m}`)} \\{$`, 'gm'))].map((m) => m.index!)
@@ -504,7 +506,7 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       expect(inDark, p).toBeDefined()
       expect(inLight, p).toBeDefined()
     }
-    expect(changed).toBe(101)
+    expect(changed).toBe(102)
   })
 
   it('D2 新登记 19 个暗色原始色（夜间设计稿里的取值，按原值登记）：取值、中文标签、暂定，说明写 Figma 暗黑模式文件的节点与治理项 tokens.darkPalette', () => {

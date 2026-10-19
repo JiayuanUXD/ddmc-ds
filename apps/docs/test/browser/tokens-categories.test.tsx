@@ -38,11 +38,11 @@ describe('设计变量：各类别页至少一条渲染断言', () => {
     expect(screen.container.textContent).toContain('text.header.16')
   })
 
-  it('文字：展示原始值一节里的字号 font.size.12（字号·12）（修复轮 1 repro：搜索「字号」以前找不到任何东西；当时的页内搜索用例 2026-10-14 随页内搜索删掉，全站搜索按中文名找得到）', async () => {
+  it('文字：隐藏原始字号，保留字体与字重并展示新增标题样式', async () => {
     const screen = await renderCategory('typography')
-    await expect.element(screen.getByRole('heading', { name: '原始值' })).toBeInTheDocument()
-    expect(screen.container.textContent).toContain('font.size.12')
-    expect(screen.container.textContent).toContain('字号·12')
+    expect(screen.container.textContent).not.toContain('font.size.12')
+    expect(screen.container.textContent).toContain('text.header.11')
+    expect(screen.container.textContent).toContain('text.header.12')
     expect(screen.container.textContent).toContain('font.family.base')
     expect(screen.container.textContent).toContain('font.weight.bold')
   })
@@ -52,13 +52,11 @@ describe('设计变量：各类别页至少一条渲染断言', () => {
     expect(screen.container.textContent).toContain('space.16')
   })
 
-  it('间距：展示原始值一节里的像素阶梯 dimension.16（像素·16）（修复轮 1，重要项 1：原来任何类别页/搜索都找不到 dimension.*）', async () => {
+  it('间距：只展示语义间距，隐藏原始值', async () => {
     const screen = await renderCategory('spacing')
-    // getByRole 收窄到标题元素本身——正文里另有一句提示文字也包含「原始值」子串，getByText 会
-    // 命中两个元素触发 strict mode 报错。
-    await expect.element(screen.getByRole('heading', { name: '原始值' })).toBeInTheDocument()
-    expect(screen.container.textContent).toContain('dimension.16')
-    expect(screen.container.textContent).toContain('像素·16')
+    await expect.element(screen.getByRole('heading', { name: '原始值' })).not.toBeInTheDocument()
+    expect(screen.container.textContent).not.toContain('dimension.16')
+    expect(screen.container.textContent).toContain('space.16')
   })
 
   it('尺寸：展示尺寸阶梯里的图标具名值 size.icon.24', async () => {

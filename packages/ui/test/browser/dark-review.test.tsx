@@ -324,7 +324,7 @@ describe('标题栏 NavBar（Figma J8ggVhfJYKHceGctw21hOo 4755:14943 我的优�
 })
 
 describe('半屏面板 Sheet（Figma J8ggVhfJYKHceGctw21hOo 2102:33254 分类页打开底部弹框的夜间帧）', () => {
-  it('2102:33463 标题 #F9F9F9、次要文字 #999999；面板底 #1F1F1F 与遮罩黑色 50% 按推不出保留（夜间稿 2102:33453 面板底 #2D2D2D、2102:33452 遮罩 60%，待设计负责人定）', async () => {
+  it('2102:33463 标题 #F9F9F9、次要文字 #999999；面板底 #1F1F1F；遮罩按设计负责人 2026-10-16 确认统一黑色 60%（夜间稿 2102:33453 面板底 #2D2D2D）', async () => {
     const screen = await render(
       <div data-theme="dark">
         <DeviceProvider>
@@ -342,7 +342,7 @@ describe('半屏面板 Sheet（Figma J8ggVhfJYKHceGctw21hOo 2102:33254 分类页
     expect(getComputedStyle(screen.getByText('购买数量').element()).color).toBe(rgb('#F9F9F9'))
     expect(getComputedStyle(screen.getByText('次要文字').element()).color).toBe(rgb('#999999'))
     expect(getComputedStyle(body).backgroundColor).toBe(rgb('#1F1F1F'))
-    expect(getComputedStyle(document.querySelector('.ddmc-sheet .adm-mask')!).backgroundColor).toBe('rgba(0, 0, 0, 0.5)')
+    expect(getComputedStyle(document.querySelector('.ddmc-sheet .adm-mask')!).backgroundColor).toBe('rgba(0, 0, 0, 0.6)')
   })
 })
 

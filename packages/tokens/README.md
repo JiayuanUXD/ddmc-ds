@@ -35,22 +35,14 @@ dist/           构建产物（提交进仓库，见下）
 引用会报错。唯一的例外是手机外壳的样式表 `packages/ui/src/device/device-shell.css`：外壳放在 ui 包供文档站与导出查看器共用，
 `exemptions.json` 只放行这一份文件引用 `device-shell.*`（`tools/token-lint/test/lint.test.ts` 钉住范围）。
 
-## 弃用（阶段 2 任务 4 需求 2）
-
-> 现行规矩（设计负责人 2026-10-16）：删变量或改名不留弃用别名——先找已有的变量替代，把用到旧变量的地方全部改过去，再删掉旧变量；覆盖率不能降。下面的弃用机制只用来借 `pnpm tokens:migrate` 批量改引用，改完连同旧变量一起删。细则见仓库根目录 `AGENTS.md`「设计变量」。
+## 替代与删除（设计负责人 2026-10-16 更新）
 
 阶梯改名/合并不直接改名（会波及所有引用它的组件），走弃用流程：在源文件给要弃用的变量加
 `$extensions["com.ddmc"].deprecated = { "replacedBy": "<替代变量路径>", "since": "<版本>" }`，
 并把 `$value` 改成指向替代变量的别名（如 `"{radius.16}"`）——构建期会校验这个别名解析出的值
 必须与替代变量一致，写错了直接报错，不会静默产出一个取值对不上的"已弃用"变量。
 
-构建仍然正常输出这个变量（CSS 变量、Tailwind 主题键/工具类都在），`tokens.json` 对应条目带
-`deprecated` 字段。`pnpm lint:tokens` 的 `TL_DEPRECATED` 规则对用到已弃用变量或工具类的地方
-报警告（不影响退出码——弃用是渐进迁移，阶段 3 开工前才升级为错误）。`pnpm tokens:migrate` 会
-扫描 `packages/*/src`、`apps/*/src`，把已弃用的 Tailwind 工具类与 `vars.*` 属性访问路径改写成
-替代项，并打印每一处改动；裸的 `var(--x)` CSS 变量引用不在改写范围内，需要人工处理。
-
-本阶段（含任务 5「按覆盖率补全设计变量」）没有对任何真实变量做阶梯合并/改名，没有任何真实变量被弃用；机制与测试已就位，供后续阶段真的需要合并/改名某个阶梯档位时使用。
+已有的 `deprecated` 与 `pnpm tokens:migrate` 机制可辅助清理历史弃用引用；迁移工具只处理源码中的工具类和 `vars.*`，源文件别名、文档、测试与 `var(--…)` 仍须检查。修改源文件后重新构建产物并生成治理清单；覆盖率不能下降，旧值已被新规范替代时登记治理例外，由设计负责人接受。
 
 弃用别名在引用全部迁走后可以删除：2026-10-09 舍弃文档站「设计变量 · 组件值」页时，阶段 3 留下的 13 条组件值弃用别名
 （`tab.*`、`product-image-tag-single.*` 两组整组，以及 `add-to-cart-bar.badge-text`、`nav-bar.badge-text`、`promo-bar.surge-label-text`、
@@ -146,11 +138,11 @@ dist/           构建产物（提交进仓库，见下）
 
 ### 语义颜色的夜间取值（`src/semantic/color.dark.json`）
 
-54 个语义颜色（46 个颜色、8 个渐变；D1 的 51 个，加 D3 的两个夜间专用图层、2026-10-14 裁定后的 描边·分割线）逐个写了夜间取值，每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`：
+55 个语义颜色（47 个颜色、8 个渐变；D1 的 51 个，加 D3 的两个夜间专用图层、2026-10-14 裁定后的 描边·分割线、2026-10-16 批准的按钮描边）逐个写了夜间取值，每条用 `$extensions["com.ddmc"].darkBasis` 标依据、`provisional: true`：
 
 - `spec`（31 个）：白天取值在对照表里有，夜间取对照表的原值（经上面的原始色），页面底、卡片底、主要文字与主要图标分别是
   `#0C0C0C`、`#1F1F1F`、`#F9F9F9`。
-- `rule`（17 个）：对照表里没有（或按用途没照对照表取），按对照表的规则推出——反白文字与图标不变（按钮填充色不变）；`color.border.subtle` 用作分割线，
+- `rule`（20 个）：对照表里没有（或按用途没照对照表取），按对照表的规则推出——反白文字与图标不变（按钮填充色不变）；`color.border.subtle` 用作分割线，
   设计负责人 2026-10-14 决定取 5 号色 `#515151`（依据业务页走查标注「分割线统一改为5号色（即515151）」5834:21145、「这5个弹窗分割线统一改为5号色（即515151）」
   5834:23918；原来按对照表规则「所有分割线换 6 号色」取 `#2D2D2D`）；主会话裁定这是全部分割线，从 描边·默认 里分出 描边·分割线 `color.border.divider`
   （浅色同为 `#E6E6E6`，工具类 `border-divider`；夜间 `#515151`，白天取值对照表是 `#E6E6E6 → #2D2D2D`，记 `darkSpecOverride`），原来用 描边·默认 画的分割线都改用它，
@@ -159,8 +151,8 @@ dist/           构建产物（提交进仓库，见下）
   「背景图叠加60%的黑色」取黑色 16%、60%；会员文字 `color.member.text`（白天 `#006600`）与会员价格 `color.price.member`（白天 `#218F47`，对照表是彩色不变）按规则「文字颜色或透明度需特殊处理」
   与设计负责人 2026-10-14 的决定（会员文字夜间对比度不低于 4.5:1）取会员绿色阶里更浅的一档 `#5EBC79`（`color.member-green.300`）：卡片底上 7.02:1、页面底上 8.33:1、会员浅底上 6.06:1
   （原来 `#006600` 只有 2.28:1、`#218F47` 只有 3.99:1）。会员·默认 `color.member.default` 仍按对照表不变：它给会员年限角标做字，字写在不随主题变的浅金底切图上；
-  「我的」页子卡的会员价改用 价格·会员（浅色同值）。
-- `unresolved`（6 个）：推不出，先取最接近规则的取值——遮罩（`color.overlay.mask`、`color.bg.mask`）保留黑色 50%；黄色的描边、浅底借对照表里
+  「我的」页子卡的会员价改用 价格·会员（浅色同值）。设计负责人 2026-10-16 确认弹窗与半屏面板遮罩浅深色统一为 60% 黑色（`color.overlay.mask` 与 `color.bg.mask`，`opacity.mask` 为 0.6）；按钮描边 `color.border.button` 夜间引用 `color.neutral.675`（#515151），与分割线、订单操作栏按钮描边夜间同值，按用途标为 rule。
+- `unresolved`（4 个）：推不出，先取最接近规则的取值——黄色的描边、浅底借对照表里
   最接近的棕色描边、橙色浅底；会员深绿、会员金两个渐变保留浅色取值。
 
 每条的取值与理由写在源文件说明里，汇总成阶段 6 的两条待确认项：`tokens.darkPalette`（新原始色与按对照表的映射）、`tokens.darkDerived`
@@ -169,12 +161,12 @@ dist/           构建产物（提交进仓库，见下）
 
 ### 组件值的夜间取值（`src/component/<组件>.dark.json`，组件暗黑模式 D2）
 
-204 个颜色类组件值（D2 的 197 个，加 D3 的 `home-indicator.bar-color`、D4 的 5 个，见下方「组件逐个核对时补的设计变量」一节，2026-10-14 裁定后的底部导航上边线 `tab-bar.top-border`）每个都有着落，二者只居其一（`test/dark-components.test.ts` 守卫）。颜色类按取值认，不只看 `$type`：`color`、`gradient`、
+205 个颜色类组件值（D2 的 197 个，加 D3 的 `home-indicator.bar-color`、D4 的 5 个，见下方「组件逐个核对时补的设计变量」一节，2026-10-14 裁定后的底部导航上边线 `tab-bar.top-border`、新增灰色按钮描边 `button.neutral-border`）每个都有着落，二者只居其一（`test/dark-components.test.ts` 守卫）。颜色类按取值认，不只看 `$type`：`color`、`gradient`、
 `shadow` 195 个，加上 `$type` 是 `string`、取值里带颜色的 2 个（`keyboard.key-shadow`、`switch.thumb-shadow` 两个 box-shadow 原始写法）——
 取值里有颜色字面值、或引用了颜色类设计变量的都算（D2 评审 I3）。
 
-- **浅色改引用语义颜色**（19 个）：白天取值与某个语义颜色相同、角色也对得上的（主要/次要/辅助文字、卡片底与页面底、红蓝浅底与描边、
-  警示黄、错误红），浅色取值改成引用这个语义颜色，解析值不变；夜间跟着语义颜色的夜间值走，不另写 `.dark.json`。
+- **浅色改引用语义颜色**（20 个）：白天取值与某个语义颜色相同、角色也对得上的（主要/次要/辅助文字、卡片底与页面底、红蓝浅底与描边、
+  警示黄、错误红，以及 `button.neutral-border`），浅色取值改成引用这个语义颜色，解析值不变；夜间跟着语义颜色的夜间值走，不另写 `.dark.json`。
   渐变的色标也可以全部改引用（`icon-grid.block-bg-gradient` 是卡片底 → 页面底，`secondary-template.header-backdrop` 是品牌绿 → 页面底）。
   **耦合**：其中 9 个营销标签与角标（`faq.question-tag-bg` → 状态·警示，`promo-bar.red-chip-*`、`tag.bg-red-subtle`、`price-estimate.header-bg` → 状态·错误浅底/描边，
   `product-card.tag-blue-*`、`service-bar.delivery-badge-*`、`tag.bg-blue-subtle` → 状态·信息浅底/描边）只是取值与状态语义色相同，角色并不完全对应；
@@ -238,7 +230,7 @@ dist/           构建产物（提交进仓库，见下）
 - 两个遮罩的浅色取值是全透明（新原始色 `color.neutral.1000-a0`，说明不写暗黑模式文件，浅色源文件可以引用）；这两层在组件里只在暗黑模式下
   显示（`@ddmc-ds/ui` 的 `ddmc-dark-only`：开关是一个 CSS 变量，与本包 `tokens.css` 用同一套主题选择器），浅色下不渲染。
 - 夜间稿里各处背景的压暗并不统一（54%–80%），按规则统一取 60%，写在 `color.overlay.image-dim` 的夜间说明里等设计负责人确认。
-- 新登记的两个暗色原始色（`color.neutral.1000-a16`、`color.neutral.1000-a60`，到 D3 为止暗黑模式原始色共 37 个，D4 再登记 3 个、共 40 个）只给夜间取值用；新变量都标暂定。
+- 新登记的两个暗色原始色（`color.neutral.1000-a16`、`color.neutral.1000-a60`，到 D3 为止暗黑模式原始色共 37 个，D4 再登记 3 个、共 40 个）其中 `color.neutral.1000-a60` 也用于浅色主题的统一弹窗遮罩；新变量都标暂定。
 
 ### 组件逐个核对时补的设计变量（组件暗黑模式 D4）
 
@@ -328,7 +320,7 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 | `dark.black20` | `color.neutral.200` | `#CCCCCC` |
 | `dark.black10` | `color.neutral.100` | `#E6E6E6` |
 | `dark.black4` | `color.neutral.50` | `#F5F5F5` |
-| （组件内联，不属于色板分组）弹窗/半屏面板遮罩 `rgba(0,0,0,0.5)` | `color.neutral.1000-a50` | `rgba(0,0,0,0.5)` |
+| （组件内联，不属于色板分组）弹窗/半屏面板遮罩（2026-10-15 统一规范） | `color.neutral.1000-a60` | `rgba(0,0,0,0.6)` |
 
 **本仓库新增的一档（不来自原色板）**：`color.neutral.600` = `#737373`。设计负责人 2026-09-30 的决定（文档站跟进计划 D2）：文档站里未选中的导航文字用它，对齐 HeroUI 文档站实测（v3.2.6，浅色、深色下都是 #737373）。按取值插在 500（`#808080`）与 700（`#4D4D4D`）之间，与这两档的色差 ΔE2000 分别是 5.13 和 13.92，都超过自动合并阈值 2（`tools/figma/snap-rules.json`），所以登记为新档位，不合并。同样标 `provisional: true`，目前只有 `docs.color.fg-nav` 引用它；Figma 的原始色集合里还没有这一档（回写待办）。
 
@@ -489,7 +481,7 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 | `color.status.success` | `green.500` | 成功色沿用品牌绿 |
 | `color.status.warning/error/info` | `yellow.500`/`red.500`/`blue.500` | 警示、错误、信息三种状态色 |
 | `color.member.default/pressed/subtle/gold/text` | `member-green.500/700/50`、`member-gold.500`、`member-green.700` | |
-| `color.overlay.mask` | `neutral.1000-a50` | 「弹窗」「半屏面板」两处遮罩都是 `rgba(0,0,0,0.5)`；**没有采用阶段方案 §2 建议的默认值 0.6** |
+| `color.overlay.mask` | `neutral.1000-a60` | 用户 2026-10-15 确认：所有弹窗、半屏面板统一使用 `rgba(0,0,0,0.6)`，浅色、深色主题一致 |
 
 **工具类冲突与解决**：`color.text.brand`/`color.bg.brand`/`color.border.brand`/`color.text.price` 分别与 `color.brand.default`/`color.price.default` 是完全同值的别名。按阶段方案 §3.3，`brand`/`price`/`status`/`member`/`overlay` 生成 `text-`/`bg-`/`border-` 三种工具类，`text`/`bg`/`border`/`icon` 各自也生成一种——这两条规则在 `brand`/`price` 上会撞出同名工具类（比如 `color.text.brand` 想要 `text-brand`，`color.brand.default` 也想要 `text-brand`）。构建脚本按「先到先得」（按变量路径的字母序）分配工具类归属，`color.brand.*`/`color.price.*` 侧胜出，`color.text.brand`/`color.text.price`/`color.bg.brand`/`color.border.brand` 不再单独生成工具类（`tokens.json` 里对应条目没有 `utilities` 字段），但变量本身仍然存在，可以在需要区分语义的地方直接用 `vars.color.text.brand`。`color.bg.brand-subtle`（字母序上先于 `color.brand.subtle`）拿到了 `bg-brand-subtle`，`color.brand.subtle` 只保留 `text-brand-subtle`/`border-brand-subtle`。
 
@@ -501,7 +493,7 @@ cd packages/tokens && pnpm run build   # 包内直接跑
   - `radius.smoothing`：取 Figma/iOS「连续圆角」通行默认值 `0.6`（60%）作为暂定值。
 - 阴影：`shadow.level-1..4`，四级投影。
 - 层级：`z.base/sticky/overlay/sheet/toast` = `0/10/100/200/300`，阶段方案 §2 给定的固定值（与组件内联的 z-index 无对应关系）。
-- 透明度：`opacity.disabled` = `0.4`（「按钮」组件禁用态）；`opacity.mask` = `0.5`（弹窗/半屏面板遮罩，不是阶段方案建议的 0.6）。
+- 透明度：`opacity.disabled` = `0.4`（「按钮」组件禁用态）；`opacity.mask` = `0.6`（用户 2026-10-15 确认的统一弹窗/半屏面板遮罩）。
 - 模糊：`blur.glass` = `9.7px`（「商品主图区」锚点胶囊）。
 - 版式：`layout.screen.width` × `layout.screen.height` = `390px` × `844px`（设计负责人 2026-09-30 决定 D-7，原为 375×812）、`layout.safe-area.top` = `44px`、`layout.safe-area.bottom` = `34px`（与 HomeIndicator 组件高度一致）。
 
@@ -535,3 +527,5 @@ cd packages/tokens && pnpm run build   # 包内直接跑
 - `dist/figma/composite.json`：`typography`/`shadow`/`gradient` 三种组合类型，Figma 变量装不下结构化的值，这里单独归档供参考，不纳入前三个"变量"集合（对应 Figma 里的文本样式/效果样式，导入方式不同，不在这次回写范围内）。渐变的 `$extensions["com.ddmc"]` 额外带一个 `angle` 字段（渐变角度，deg）。具体有多少个、每个是什么取值，看 `dist/figma/composite-checklist.md`（按类型分组的中文清单，每次构建自动重新生成，不在这里写一个会过时的数字）。
 - 每个 token 对象的字段严格是 `$type`/`$value`/`$description`（可选）/`$extensions` 的子集；原来挂在 token 上的非 `$` 字段 `label`，连同 `provisional`、`figmaPath`，都收进了 `$extensions["com.ddmc"]`。
 - 操作说明见 `docs/guides/figma-writeback.md`（面向设计负责人，含四个文件的导入顺序、别名怎么跨文件、候选插件的验证清单）。
+
+统一遮罩规范（用户 2026-10-15 确认）：`color.overlay.mask`、别名 `color.bg.mask` 与 `opacity.mask` 在浅色、深色主题下均使用 60% 黑色（`rgba(0,0,0,0.6)`）；两条夜间遮罩变量按统一规则归为 `rule`。

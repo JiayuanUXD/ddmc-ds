@@ -24,7 +24,8 @@ export const vars = {
   },
   "button": {
     "dangerGradientBg": "var(--button-danger-gradient-bg)",
-    "labelMd": "var(--button-label-md)"
+    "labelMd": "var(--button-label-md)",
+    "neutralBorder": "var(--button-neutral-border)"
   },
   "cartButton": {
     "disabledFill": "var(--cart-button-disabled-fill)",
@@ -106,6 +107,7 @@ export const vars = {
     },
     "border": {
       "brand": "var(--color-border-brand)",
+      "button": "var(--color-border-button)",
       "default": "var(--color-border-default)",
       "divider": "var(--color-border-divider)",
       "subtle": "var(--color-border-subtle)"
@@ -235,7 +237,6 @@ export const vars = {
     "tileWidth": "var(--dingdong-features-tile-width)"
   },
   "dividerTitle": {
-    "diamondRadius": "var(--divider-title-diamond-radius)",
     "diamondSize": "var(--divider-title-diamond-size)",
     "diamondTextGapLeft": "var(--divider-title-diamond-text-gap-left)",
     "diamondTextGapRight": "var(--divider-title-diamond-text-gap-right)",
@@ -271,6 +272,7 @@ export const vars = {
       "fgMuted": "var(--docs-color-fg-muted)",
       "fgNav": "var(--docs-color-fg-nav)",
       "fgSubtle": "var(--docs-color-fg-subtle)",
+      "maskPreview": "var(--docs-color-mask-preview)",
       "navHover": "var(--docs-color-nav-hover)",
       "navSelected": "var(--docs-color-nav-selected)",
       "onAccent": "var(--docs-color-on-accent)",
@@ -739,7 +741,6 @@ export const vars = {
     "42": "var(--radius-42)",
     "44": "var(--radius-44)",
     "72": "var(--radius-72)",
-    "0-5": "var(--radius-0-5)",
     "1-5": "var(--radius-1-5)",
     "card": "var(--radius-card)",
     "full": "var(--radius-full)",
@@ -947,6 +948,8 @@ export const vars = {
   "text": {
     "header": {
       "10": "var(--text-header-10)",
+      "11": "var(--text-header-11)",
+      "12": "var(--text-header-12)",
       "14": "var(--text-header-14)",
       "16": "var(--text-header-16)",
       "18": "var(--text-header-18)",
@@ -1114,7 +1117,8 @@ export const values = {
       "fontSize": "12px",
       "lineHeight": "14px",
       "fontWeight": 500
-    }
+    },
+    "neutralBorder": "#CCCCCC"
   },
   "cartButton": {
     "disabledFill": "#CCCCCC",
@@ -1246,7 +1250,7 @@ export const values = {
       "brand": "#00B740",
       "brandSubtle": "#F2FBF5",
       "card": "#FFFFFF",
-      "mask": "rgba(0,0,0,0.5)",
+      "mask": "rgba(0,0,0,0.6)",
       "page": "#F5F5F5"
     },
     "blue": {
@@ -1262,6 +1266,7 @@ export const values = {
     },
     "border": {
       "brand": "#00B740",
+      "button": "#CCCCCC",
       "default": "#E6E6E6",
       "divider": "#E6E6E6",
       "subtle": "#F5F5F5"
@@ -1354,7 +1359,7 @@ export const values = {
     },
     "overlay": {
       "imageDim": "rgba(0,0,0,0)",
-      "mask": "rgba(0,0,0,0.5)",
+      "mask": "rgba(0,0,0,0.6)",
       "nightDim": "rgba(0,0,0,0)"
     },
     "price": {
@@ -1606,7 +1611,7 @@ export const values = {
       }
     ],
     "activityButtonHeight": "18px",
-    "activityButtonRadius": "10.22px",
+    "activityButtonRadius": "9999px",
     "activityButtonShadow": {
       "offsetX": "0px",
       "offsetY": "1px",
@@ -1647,7 +1652,6 @@ export const values = {
     "tileWidth": "74px"
   },
   "dividerTitle": {
-    "diamondRadius": "0.5px",
     "diamondSize": "4px",
     "diamondTextGapLeft": "7.17px",
     "diamondTextGapRight": "6.83px",
@@ -1688,10 +1692,11 @@ export const values = {
       "fgMuted": "#4D4D4D",
       "fgNav": "#737373",
       "fgSubtle": "#808080",
+      "maskPreview": "#000000",
       "navHover": "#E6E6E6",
       "navSelected": "#FFFFFF",
       "onAccent": "#FFFFFF",
-      "overlay": "rgba(0,0,0,0.5)",
+      "overlay": "rgba(0,0,0,0.6)",
       "previewCanvas": "#F5F5F5",
       "previewStage": "#F5F5F5",
       "segmentedSelected": "#FFFFFF",
@@ -2087,9 +2092,9 @@ export const values = {
         "position": 1
       }
     ],
-    "switcherActiveRadius": "14px",
+    "switcherActiveRadius": "9999px",
     "switcherBg": "#F8F8F9",
-    "switcherRadius": "13px",
+    "switcherRadius": "9999px",
     "tableFadeWidth": "40px",
     "tableFirstColPaddingRight": "11px",
     "titleText": {
@@ -2252,7 +2257,7 @@ export const values = {
   },
   "opacity": {
     "disabled": 0.4,
-    "mask": 0.5,
+    "mask": 0.6,
     "pressed": 0.7
   },
   "orderActionBar": {
@@ -2717,7 +2722,6 @@ export const values = {
     "42": "42px",
     "44": "44px",
     "72": "72px",
-    "0-5": "0.5px",
     "1-5": "1.5px",
     "card": "12px",
     "full": "9999px",
@@ -2755,7 +2759,7 @@ export const values = {
   "searchBar": {
     "btnBg": "#2F2D30",
     "btnHeight": "28px",
-    "btnRadius": "31.2px",
+    "btnRadius": "9999px",
     "btnWidth": "52px",
     "dividerBg": "#CCCCCC",
     "dividerHeight": "18px",
@@ -3020,6 +3024,18 @@ export const values = {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "10px",
         "lineHeight": "12px",
+        "fontWeight": 500
+      },
+      "11": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "11px",
+        "lineHeight": "14px",
+        "fontWeight": 500
+      },
+      "12": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "14px",
         "fontWeight": 500
       },
       "14": {
@@ -3602,11 +3618,12 @@ export const values = {
         "brand": "#00B740",
         "brandSubtle": "#F2FBF5",
         "card": "#FFFFFF",
-        "mask": "rgba(0,0,0,0.5)",
+        "mask": "rgba(0,0,0,0.6)",
         "page": "#F5F5F5"
       },
       "border": {
         "brand": "#00B740",
+        "button": "#CCCCCC",
         "default": "#E6E6E6",
         "divider": "#E6E6E6",
         "subtle": "#F5F5F5"
@@ -3632,7 +3649,7 @@ export const values = {
       },
       "overlay": {
         "imageDim": "rgba(0,0,0,0)",
-        "mask": "rgba(0,0,0,0.5)",
+        "mask": "rgba(0,0,0,0.6)",
         "nightDim": "rgba(0,0,0,0)"
       },
       "price": {
@@ -3769,7 +3786,7 @@ export const values = {
     },
     "opacity": {
       "disabled": 0.4,
-      "mask": 0.5,
+      "mask": 0.6,
       "pressed": 0.7
     },
     "radius": {
@@ -3797,7 +3814,6 @@ export const values = {
       "42": "42px",
       "44": "44px",
       "72": "72px",
-      "0-5": "0.5px",
       "1-5": "1.5px",
       "card": "12px",
       "full": "9999px",
@@ -3930,6 +3946,18 @@ export const values = {
           "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
           "fontSize": "10px",
           "lineHeight": "12px",
+          "fontWeight": 500
+        },
+        "11": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "11px",
+          "lineHeight": "14px",
+          "fontWeight": 500
+        },
+        "12": {
+          "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "14px",
           "fontWeight": 500
         },
         "14": {
@@ -4227,7 +4255,8 @@ export const values = {
         "fontSize": "12px",
         "lineHeight": "14px",
         "fontWeight": 500
-      }
+      },
+      "neutralBorder": "#CCCCCC"
     },
     "cartButton": {
       "disabledFill": "#CCCCCC",
@@ -4470,7 +4499,7 @@ export const values = {
         }
       ],
       "activityButtonHeight": "18px",
-      "activityButtonRadius": "10.22px",
+      "activityButtonRadius": "9999px",
       "activityButtonShadow": {
         "offsetX": "0px",
         "offsetY": "1px",
@@ -4511,7 +4540,6 @@ export const values = {
       "tileWidth": "74px"
     },
     "dividerTitle": {
-      "diamondRadius": "0.5px",
       "diamondSize": "4px",
       "diamondTextGapLeft": "7.17px",
       "diamondTextGapRight": "6.83px",
@@ -4620,9 +4648,9 @@ export const values = {
           "position": 1
         }
       ],
-      "switcherActiveRadius": "14px",
+      "switcherActiveRadius": "9999px",
       "switcherBg": "#F8F8F9",
-      "switcherRadius": "13px",
+      "switcherRadius": "9999px",
       "tableFadeWidth": "40px",
       "tableFirstColPaddingRight": "11px",
       "titleText": {
@@ -5230,7 +5258,7 @@ export const values = {
     "searchBar": {
       "btnBg": "#2F2D30",
       "btnHeight": "28px",
-      "btnRadius": "31.2px",
+      "btnRadius": "9999px",
       "btnWidth": "52px",
       "dividerBg": "#CCCCCC",
       "dividerHeight": "18px",
@@ -5517,10 +5545,11 @@ export const values = {
         "fgMuted": "#4D4D4D",
         "fgNav": "#737373",
         "fgSubtle": "#808080",
+        "maskPreview": "#000000",
         "navHover": "#E6E6E6",
         "navSelected": "#FFFFFF",
         "onAccent": "#FFFFFF",
-        "overlay": "rgba(0,0,0,0.5)",
+        "overlay": "rgba(0,0,0,0.6)",
         "previewCanvas": "#F5F5F5",
         "previewStage": "#F5F5F5",
         "segmentedSelected": "#FFFFFF",

@@ -104,3 +104,7 @@ import { CouponCard } from '@ddmc-ds/biz'
 | 设计变量 | 取值 | 出处 | 为什么保留 |
 |---|---|---|---|
 | `coupon-card.content-padding-right-with-button` | `78px` | 优惠券卡片带按钮时信息区的右内边距 78px（Figma AJikPirZmrpaP59L6Gqhnn 25708:144224） | 普查间距 78（1 次）只靠它覆盖 |
+
+## 全圆角统一（2026-10-19）
+
+固定尺寸的胶囊/圆形位置统一使用 `radius.full`，保持其尺寸、颜色、布局与非对称圆角不变。具体适用位置见组件实现。

@@ -20,3 +20,11 @@
 | 推荐热词 | `type-standard-14` 排版类与 `vars.color.text.secondary` | 使用统一排版与文本颜色 token |
 | 搜索按钮 | 原生 button，`vars.searchBar.btnWidth` 等组件 token | 规范化样式并消除硬编码 |
 | 回调签名 | `onSearch?: (payload: { keyword: string }) => void` | 遵循单一对象回调参数契约 |
+
+## 全圆角统一（2026-10-19）
+
+固定尺寸的胶囊/圆形位置统一使用 `radius.full`，保持其尺寸、颜色、布局与非对称圆角不变。具体适用位置见组件实现。
+
+## 全圆角统一（2026-10-19）
+
+搜索按钮、活动入口按钮或规格切换器的圆角组件变量引用 `radius.full`。保留非选中项及普通内容容器的原圆角。

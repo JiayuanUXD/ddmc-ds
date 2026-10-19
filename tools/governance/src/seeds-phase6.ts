@@ -352,7 +352,7 @@ export function buildDarkDerivedItem(root: string = REPO_ROOT): PendingItem {
       `组件值按规则推出 ${componentCount(rule)} 个、推不出 ${componentCount(unresolved)} 个（D2，按规则推出的多数是夜间不变：彩色、按钮底、商品图与背景图上的遮罩、黑色投影）。` +
       `其中白天取值对照表里有、故意没照表取的，请单独看：语义颜色 ${overriddenSemantic.length} 条——` +
       overriddenSemantic.map((e) => `${e.path}（对照表有 ${e.specOverride}）`).join('、') +
-      '，反白文字与图标用在彩色填充上，表里那一行是商卡背景；浅描边用作分割线，表里那一行是页面背景；描边·分割线白天与描边·默认同值，表里那一行（#E6E6E6 → #2D2D2D）留给描边·默认，分割线按设计负责人 2026-10-14 的决定取 #515151；会员价是文字，表里那一行是彩色夜间不变，#218F47 在夜间卡片底上只有 3.99:1（设计负责人 2026-10-14 决定会员文字不低于 4.5:1）；' +
+      '，按钮外框描边按设计负责人 2026-10-16 决定取 #515151（color.neutral.675，与对照表同值，按用途标 rule）；反白文字与图标用在彩色填充上，表里那一行是商卡背景；浅描边用作分割线，表里那一行是页面背景；描边·分割线白天与描边·默认同值，表里那一行（#E6E6E6 → #2D2D2D）留给描边·默认，分割线按设计负责人 2026-10-14 的决定取 #515151；会员价是文字，表里那一行是彩色夜间不变，#218F47 在夜间卡片底上只有 3.99:1（设计负责人 2026-10-14 决定会员文字不低于 4.5:1）；' +
       `组件值 ${overriddenComponent.length} 条——` +
       overriddenComponent.map((e) => `${e.path}（对照表有 ${e.specOverride}）`).join('、') +
       '，横条、灵动岛、键盘文字与字母键底（整套浅色键盘，D4）、按钮与加号的禁用填充、轮播选中点按用途保持原值，标签底按规则「标签填充色换 6 号色」取 #2D2D2D，底部导航上边线是分割线、按设计负责人 2026-10-14 的决定取 #515151，勾选按钮的未选中描边按配色说明的 checkbox 规则「checkbox-描边色替换为3号色」取 #999999（D4 核对 checkbox 时改正，D2 曾按中性灰一行取 #515151），' +
@@ -377,10 +377,10 @@ export function buildDarkDerivedItem(root: string = REPO_ROOT): PendingItem {
       `夜间整屏蒙层与背景图压暗（D3）：color.overlay.night-dim、color.overlay.image-dim 白天全透明，夜间按对照表的规则取黑色 16%、60%，夜间稿各处背景的压暗并不统一（54%–80%），统一按规则取 60%。` +
       `Icon 里写死颜色的图标 ${icons.length} 个（D3：单色图标都换成了 currentColor，夜间跟着颜色变；这几个换完仍写死了颜色，Figma 里没有夜间版，保留原样）：${icons.map((i) => i.name).join('、')}。` +
       `组件里直接用的切图（D4）：单色的深色、浅灰切图（底部导航、今日疯抢标题字、「我的」页设置与通知与账号图标、骑手联系图标、提单页箭头与页签连接块、灵魂菜谱难度图标、商详规格占位图标）夜间换成同形状、颜色取设计变量的单色图层；保持原样、等设计负责人定的 ${assets.length} 张：${assets.map((a) => a.path.split('/').at(-1)).join('、')}（榜单选中图标、展开箭头、今日疯抢翻牌卡、会员年限徽章、「免配送费」子卡底图、广告位占位图、真诚卡）。` +
-      '推不出的先取最接近规则的取值（D4 把暗色截图里三处浅色块也改成这样：绿卡单选未选中底取色板对比 yellow-opacity02 一行 #8A650F 40%，「我的」页子卡光晕取对照表绿色描边一行 #1F723C、透明度沿用白天，品控溯源卡片的白色提亮层取全透明，卡片底变深后近黑深绿的标题字看不清，标题字取品牌绿 #00B740、黑色叠加层取全透明）：遮罩保留黑色 50%（夜间稿的弹框遮罩各处 50%–70% 不统一，分类页底部弹框的遮罩 2102:33452 是 60%；同一帧的面板底 2102:33453 是 #2D2D2D，Sheet 用的卡片底夜间是 #1F1F1F，订单页、疯抢页夜间稿的弹窗底也是 #1F1F1F，D4 回写），黄色的浅底与描边借对照表里最接近的橙色浅底、棕色描边，' +
+      '推不出的先取最接近规则的取值（D4 把暗色截图里三处浅色块也改成这样：绿卡单选未选中底取色板对比 yellow-opacity02 一行 #8A650F 40%，「我的」页子卡光晕取对照表绿色描边一行 #1F723C、透明度沿用白天，品控溯源卡片的白色提亮层取全透明，卡片底变深后近黑深绿的标题字看不清，标题字取品牌绿 #00B740、黑色叠加层取全透明）：设计负责人 2026-10-16 确认遮罩浅深色统一黑色 60%（夜间稿的弹框遮罩各处 50%–70% 不统一，分类页底部弹框的遮罩 2102:33452 是 60%；同一帧的面板底 2102:33453 是 #2D2D2D，Sheet 用的卡片底夜间是 #1F1F1F，订单页、疯抢页夜间稿的弹窗底也是 #1F1F1F，D4 回写），黄色的浅底与描边借对照表里最接近的橙色浅底、棕色描边，' +
       '会员深绿与会员金两个渐变保留浅色取值；组件值推不出的（夜间稿里没有，或夜间稿明显没改），浅底有对照表相近一行的先取那一行的夜间值，其余暂保留浅色取值。每条的取值与理由见 detail，全部标暂定。' +
       '选项：A. 逐条认可；B. 逐条给出夜间取值（在 Figma 配色方案里补行，或直接指定）。' +
-      `建议：先看「推不出」的 ${unresolved.length} 条，尤其遮罩深浅；按规则推出的建议认可。` +
+      `建议：先看「推不出」的 ${unresolved.length} 条，按规则推出的建议认可。` +
       '决定前的做法：按 detail 的取值实现，取值都经设计变量，改值不改组件代码。',
     ref: REF,
     detail,
@@ -390,5 +390,16 @@ export function buildDarkDerivedItem(root: string = REPO_ROOT): PendingItem {
 
 /** 阶段 6 的固定项（seeds.ts 里懒加载：只有访问 SEEDS[6] 才读文件） */
 export function buildPhase6(root: string = REPO_ROOT): PendingItem[] {
-  return [buildDarkPaletteItem(root), buildDarkDerivedItem(root)]
+  const detail = '旧弹窗遮罩 50% 已统一为 60%，由 color.overlay.mask 替代（设计负责人 2026-10-16）'
+  return [buildDarkPaletteItem(root), buildDarkDerivedItem(root), {
+    id: 'exception.mask-50-replaced-by-overlay-mask',
+    phase: 6,
+    kind: 'exception',
+    title: '旧弹窗遮罩 50% 由统一 60% 遮罩替代',
+    summary: detail + '。现状：旧普查值无法再精确匹配。选项：接受此替代例外或进一步核对。建议接受。决定前仅登记待确认，由设计负责人本人接受后重算覆盖率。',
+    ref: REF,
+    detail,
+    digest: computeItemDigest({ detail }),
+    values: [{ group: 'color', key: '#000000@0.5' }],
+  }]
 }

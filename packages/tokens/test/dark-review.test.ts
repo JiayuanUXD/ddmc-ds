@@ -13,21 +13,22 @@ function leaf(file: Record<string, unknown>, path: string): Leaf {
 }
 const basis = (l: Leaf) => l.$extensions?.['com.ddmc']?.darkBasis
 
-describe('D3 评审 Minor 2：半屏面板遮罩的夜间稿证据回写到 color.overlay.mask（取值不改，仍是推不出）', () => {
-  const dark = read('semantic/color.dark.json')
-  it('color.overlay.mask 夜间：仍引用黑色 50%、依据仍是 unresolved；说明写出分类页底部弹框的遮罩 2102:33452（60%）与各处不统一（50%–70%），面板底 2102:33453 #2D2D2D', () => {
-    const l = leaf(dark, 'color.overlay.mask')
-    expect(l.$value).toBe('{color.neutral.1000-a50}')
-    expect(basis(l)).toBe('unresolved')
-    expect(l.$description).toMatch(/2102:33452[^；。]*60%/)
-    expect(l.$description).toMatch(/50%–70%/)
-    expect(l.$description).toMatch(/2102:33453[^；。]*#2D2D2D/)
+describe('设计负责人 2026-10-16 确认：所有弹窗、半屏面板统一使用 60% 黑色遮罩', () => {
+  it('浅色、深色的遮罩及透明度均遵循统一规范', () => {
+    for (const file of ['semantic/color.light.json', 'semantic/color.dark.json']) {
+      const colors = read(file)
+      const mask = leaf(colors, 'color.overlay.mask')
+      expect(mask.$value).toBe('{color.neutral.1000-a60}')
+      expect(mask.$description).toContain('2026-10-16')
+      expect(leaf(colors, 'color.bg.mask').$value).toBe('{color.overlay.mask}')
+    }
+    expect(leaf(read('semantic/opacity.json'), 'opacity.mask').$value).toBe(0.6)
   })
-  it('color.bg.mask（别名）的说明同样指向新证据', () => {
-    const l = leaf(dark, 'color.bg.mask')
-    expect(l.$value).toBe('{color.overlay.mask}')
-    expect(basis(l)).toBe('unresolved')
-    expect(l.$description).toContain('2102:33452')
+  it('夜间遮罩及别名按统一规则取值，不再标为推不出', () => {
+    const dark = read('semantic/color.dark.json')
+    for (const path of ['color.overlay.mask', 'color.bg.mask']) {
+      expect(basis(leaf(dark, path))).toBe('rule')
+    }
   })
 })
 

@@ -649,11 +649,11 @@ describe('CLI：pnpm tokens:compare-figma <文件1> [文件2 …]（main() 里�
   })
 
   it('fix round 1：扁平插件式导出（裸数字、8 位十六进制、需要顺着真实别名链解析才能对上的取值）只报出真实差异', async () => {
-    // color.bg.mask 在真实仓库里是两跳别名（→ color.overlay.mask → color.neutral.1000-a50），
+    // color.bg.mask 在真实仓库里是两跳别名（→ color.overlay.mask → color.neutral.1000-a60），
     // 最终解析到 "rgba(0,0,0,0.5)"；这里给它的 8 位十六进制等价写法，验证别名解析之后颜色归一化
     // 依然生效。space.9 真实取值别名解析到 "9px"（dimension.9）；给裸数字 9，验证数字归一化。
     // color.text.primary 给一个故意错误的值，验证真实差异不会被这两条归一化规则误吞掉。
-    const figmaFile = tmpFigmaFile({ 'color.bg.mask': '#00000080', 'space.9': 9, 'color.text.primary': '#000000' })
+    const figmaFile = tmpFigmaFile({ 'color.bg.mask': '#00000099', 'space.9': 9, 'color.text.primary': '#000000' })
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
     try {
       expect(await main(['compare-figma', figmaFile])).toBe(1)

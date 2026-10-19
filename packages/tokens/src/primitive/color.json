@@ -241,7 +241,7 @@
             "provisional": true
           }
         },
-        "$description": "背景图压暗 rgba(0,0,0,0.6)：Figma J8ggVhfJYKHceGctw21hOo 7256:28010 对照表的规则「背景图叠加60%的黑色」，色板对比 7768:8352「页面背景图蒙层」夜间 60%，首页夜间帧「背景图」上的蒙版 1119:36097 同值；只给夜间取值用（color.overlay.image-dim 的夜间值），治理项 tokens.darkPalette"
+        "$description": "黑色 60% 透明：浅色、深色的遮罩（color.overlay.mask，设计负责人 2026-10-16 统一为 60%）与夜间背景图压暗（color.overlay.image-dim）共用"
       }
     },
     "white": {

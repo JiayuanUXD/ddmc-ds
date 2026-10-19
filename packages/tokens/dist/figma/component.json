@@ -125,6 +125,24 @@
       }
     }
   },
+  "button": {
+    "neutral-border": {
+      "$type": "color",
+      "$value": "{color.border.button}",
+      "$description": "用户 2026-10-15 指定新增灰色描边按钮变体，描边 #CCCCCC；与现有 color.neutral.200 同值（色差 0），按按钮用途登记组件值，保留原绿色次按钮。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "按钮·灰色描边",
+          "provisional": true,
+          "figmaPath": "button/neutral-border",
+          "modes": {
+            "light": "#CCCCCC",
+            "dark": "#515151"
+          }
+        }
+      }
+    }
+  },
   "cart-button": {
     "disabled-fill": {
       "$type": "color",
@@ -982,8 +1000,8 @@
     },
     "activity-button-radius": {
       "$type": "dimension",
-      "$value": "10.22px",
-      "$description": "活动入口按钮圆角 10.22px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）",
+      "$value": "{radius.full}",
+      "$description": "活动入口按钮圆角 10.22px（Figma AJikPirZmrpaP59L6Gqhnn 22716:25478） 用户 2026-10-19 确认统一全圆角：原值 10.22px 已达到固定高度的一半，现引用 radius.full；保留原始取值说明作为设计来源记录。",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮圆角",
@@ -1106,18 +1124,6 @@
     }
   },
   "divider-title": {
-    "diamond-radius": {
-      "$type": "dimension",
-      "$value": "{radius.0-5}",
-      "$description": "分隔标题菱形圆角 0.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "分隔标题·菱形圆角",
-          "provisional": true,
-          "figmaPath": "divider-title/diamond-radius"
-        }
-      }
-    },
     "diamond-size": {
       "$type": "dimension",
       "$value": "{size.4}",
@@ -1636,8 +1642,8 @@
     },
     "switcher-active-radius": {
       "$type": "dimension",
-      "$value": "14px",
-      "$description": "阶段 4 任务 8：「配料营养」规格切换器选中项圆角 14px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）",
+      "$value": "{radius.full}",
+      "$description": "阶段 4 任务 8：「配料营养」规格切换器选中项圆角 14px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034） 用户 2026-10-19 确认统一全圆角：原值 14px 已达到固定高度的一半，现引用 radius.full；保留原始取值说明作为设计来源记录。",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·切换器激活圆角",
@@ -1664,8 +1670,8 @@
     },
     "switcher-radius": {
       "$type": "dimension",
-      "$value": "13px",
-      "$description": "阶段 4 任务 8：「配料营养」规格切换器外框圆角 13px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034）",
+      "$value": "{radius.full}",
+      "$description": "阶段 4 任务 8：「配料营养」规格切换器外框圆角 13px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143034） 用户 2026-10-19 确认统一全圆角：原值 13px 已达到固定高度的一半，现引用 radius.full；保留原始取值说明作为设计来源记录。",
       "$extensions": {
         "com.ddmc": {
           "label": "营养成分·切换器外圆角",
@@ -3926,8 +3932,8 @@
     },
     "btn-radius": {
       "$type": "dimension",
-      "$value": "31.2px",
-      "$description": "搜索栏右侧搜索按钮圆角 31.2px（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908）",
+      "$value": "{radius.full}",
+      "$description": "搜索栏右侧搜索按钮圆角 31.2px（Figma AJikPirZmrpaP59L6Gqhnn 25699:17908） 用户 2026-10-19 确认统一全圆角：原值 31.2px 已达到固定高度的一半，现引用 radius.full；保留原始取值说明作为设计来源记录。",
       "$extensions": {
         "com.ddmc": {
           "label": "搜索栏·搜索按钮圆角",

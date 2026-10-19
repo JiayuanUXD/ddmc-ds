@@ -24,7 +24,7 @@
 - 头像行：内边距 8/15/12，头像 48 圆形 + 右下 14 性别角标（叠层位置写在 `assets/layers.ts`），昵称 18/22 字重 500，会员年限灰色角标 48×18（底图见 `assets/member-years-badge.svg`；「18年」用 HTML 文字叠在胶囊上），账号图标 13 + 手机号 12/14 次要文字。
 - 右侧设置、通知两个 22×22 图标，不透明度 0.9，间距 15、底对齐；通知角标在铃铛右上 top 0 / right −7，红底 16 高、1px 白描边（用 `Badge size="large" bordered`）。
 - 会员栏：外边距 9 9 0；卡片 180 高、圆角 12，底图拉伸铺满。圆角做在底图上，不用卡片 `overflow: hidden` 裁切（「立即开通」44px 纵向热区上沿要伸出卡片 2px，卡片裁切会把它裁掉，CONVENTIONS §8.4），视觉相同。
-- 卡片顶部信息行：top 5 / left 5 / right 9、间距 6；绿卡会员 logo 77×30、状态文案 12 字重 500 `#FFE3A0`、「立即开通」24 高、圆角 15、93deg 金色渐变、文字 `#55331D`（箭头用 `<Icon name="Right 2" size={12}>`）。
+- 卡片顶部信息行：top 5 / left 5 / right 9、间距 6；绿卡会员 logo 77×30、状态文案 12 字重 500 `#FFE3A0`、「立即开通」24 高、全圆角（原 15）、93deg 金色渐变、文字 `#55331D`（箭头用 `<Icon name="Right 2" size={12}>`）。
 - 气泡「送20元无门槛券」84×19.438，在卡片右上方上移 13，画在卡片之上、不接收指针。
 - 三张子卡：top 49、左右下 9、间距 6；绿卡会员日（flex 2）、免费领菜两张是底部绿色渐变叠白底，商品图 60×60 圆角 12；免配送费是底图拉伸铺满。子卡的文字与图片是过期会员态的固定内容，写在楼层里，不做成参数。
 
@@ -34,10 +34,14 @@
 
 ## 3. 设计变量
 - 组件值 `profile-header.*`（`packages/tokens/src/component/profile-header.json`）：顶栏渐变区高与光晕色、头像尺寸、设置/通知图标尺寸与不透明度、通知角标偏移、会员卡高、气泡偏移、状态文字、按钮渐变与文字、子卡位置/渐变/标签/商品图尺寸、子卡标题与价格说明字、会员年限文字。
-- 复用：`space.*`、`radius.card`/`radius.15`/`radius.3`、`size.16`/`size.24`、`color.text.*`、`color.price.member`（会员价格，浅色 `#218F47`，子卡价格；原来用 `color.member.default`，浅色同值。设计负责人 2026-10-14 决定会员文字夜间对比度不低于 4.5:1，价格·会员夜间取更浅的会员绿 `#5EBC79`，会员·默认 夜间不变）、`color.bg.page`（商品图灰底，设计稿 `#f5f5f5`）、`text.header.18`、`text.standard.12`、`text.price.14`、`text.paragraph.11`、`text.header.10`。
+- 复用：`space.*`、`radius.card`/`radius.full`/`radius.3`、`size.16`/`size.24`、`color.text.*`、`color.price.member`（会员价格，浅色 `#218F47`，子卡价格；原来用 `color.member.default`，浅色同值。设计负责人 2026-10-14 决定会员文字夜间对比度不低于 4.5:1，价格·会员夜间取更浅的会员绿 `#5EBC79`，会员·默认 夜间不变）、`color.bg.page`（商品图灰底，设计稿 `#f5f5f5`）、`text.header.18`、`text.standard.12`、`text.price.14`、`text.paragraph.11`、`text.header.10`。
 - 暗黑模式（组件暗黑模式 D3）：顶栏光晕、会员卡底图、「免配送费」子卡底图是「背景图」，叠 `color.overlay.image-dim`（浅色全透明或不渲染，夜间 60% 黑）——
   光晕用 `withImageDim`（背景最上面多一层纯色），两张底图后面各放一个 `ImageDim`（在底图之上、卡片内容之下）。「我的」页没有夜间稿，
   按对照表规则「背景图叠加60%的黑色」取；同类的购物车页头光晕在夜间稿里叠的是 54% 黑。子卡 1、2 的底（卡片底 + 底部浅绿光晕）不是背景图，不叠。
 
 ## 触控热区
 设置、通知都用 `hit-area-min`。两个 22px 图标只隔 15，中心距 37，两个 44px 热区横向必然重叠，设置热区右侧 2 个探针落在通知按钮上（CONVENTIONS §8.3，登记在 `touch-targets.test.tsx` 与治理项 `rules.touchTargetExceptions`）。「立即开通」用 `hit-area-min-y`，探针全部命中。
+
+## 全圆角统一（2026-10-19）
+
+固定尺寸的胶囊/圆形位置统一使用 `radius.full`，保持其尺寸、颜色、布局与非对称圆角不变。具体适用位置见组件实现。

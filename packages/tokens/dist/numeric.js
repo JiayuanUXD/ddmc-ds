@@ -29,7 +29,6 @@ export const numeric = {
     "42": "42px",
     "44": "44px",
     "72": "72px",
-    "0-5": "0.5px",
     "1-5": "1.5px",
     "card": "12px",
     "full": "9999px",

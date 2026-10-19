@@ -284,7 +284,7 @@
           "provisional": true
         }
       },
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 0.5px；供 space.0-5/size.0-5/radius.0-5 三个语义别名引用（docs/conventions/naming.md §2.2.1）。"
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 0.5px；供 space.0-5/size.0-5 两个语义别名引用（docs/conventions/naming.md §2.2.1）。"
     },
     "0-6": {
       "$type": "dimension",

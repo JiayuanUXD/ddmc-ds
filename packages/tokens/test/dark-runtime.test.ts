@@ -106,11 +106,11 @@ describe('夜间专用图层的设计变量（组件暗黑模式 D3）', () => {
     })
   }
 
-  it('新原始色：neutral.1000-a0（全透明，浅色取值用，说明不写暗黑模式文件）、neutral.1000-a16、neutral.1000-a60（夜间取值用，说明写 Figma 暗黑模式文件与治理项 tokens.darkPalette）', () => {
+  it('新原始色：neutral.1000-a0（全透明，浅色取值用，说明不写暗黑模式文件）、neutral.1000-a60（浅深共用）、neutral.1000-a16（夜间取值用，说明写 Figma 暗黑模式文件与治理项 tokens.darkPalette）', () => {
     const want: Record<string, { value: string; label: string; dark: boolean }> = {
       'color.neutral.1000-a0': { value: 'rgba(0,0,0,0)', label: '中性色·1000·0%透明', dark: false },
       'color.neutral.1000-a16': { value: 'rgba(0,0,0,0.16)', label: '中性色·1000·16%透明', dark: true },
-      'color.neutral.1000-a60': { value: 'rgba(0,0,0,0.6)', label: '中性色·1000·60%透明', dark: true },
+      'color.neutral.1000-a60': { value: 'rgba(0,0,0,0.6)', label: '中性色·1000·60%透明', dark: false },
     }
     for (const [path, w] of Object.entries(want)) {
       const e = entry(path)

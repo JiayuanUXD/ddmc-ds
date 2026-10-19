@@ -15,6 +15,7 @@
   --blur-glass: 9.7px;
   --button-danger-gradient-bg: linear-gradient(90deg, #FF3133 0%, #EC1212 100%);
   --button-label-md: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --button-neutral-border: #CCCCCC;
   --cart-button-disabled-fill: #CCCCCC;
   --cart-button-oos-stroke: #DCDCDC;
   --cart-button-size-large: 26px;
@@ -70,9 +71,10 @@
   --color-bg-brand: #00B740;
   --color-bg-brand-subtle: #F2FBF5;
   --color-bg-card: #FFFFFF;
-  --color-bg-mask: rgba(0,0,0,0.5);
+  --color-bg-mask: rgba(0,0,0,0.6);
   --color-bg-page: #F5F5F5;
   --color-border-brand: #00B740;
+  --color-border-button: #CCCCCC;
   --color-border-default: #E6E6E6;
   --color-border-divider: #E6E6E6;
   --color-border-subtle: #F5F5F5;
@@ -90,7 +92,7 @@
   --color-member-subtle: #EFF7F2;
   --color-member-text: #006600;
   --color-overlay-image-dim: rgba(0,0,0,0);
-  --color-overlay-mask: rgba(0,0,0,0.5);
+  --color-overlay-mask: rgba(0,0,0,0.6);
   --color-overlay-night-dim: rgba(0,0,0,0);
   --color-price-default: #FF3133;
   --color-price-member: #218F47;
@@ -163,7 +165,7 @@
   --dialog-width: 320px;
   --dingdong-features-activity-button-gradient: linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%);
   --dingdong-features-activity-button-height: 18px;
-  --dingdong-features-activity-button-radius: 10.22px;
+  --dingdong-features-activity-button-radius: 9999px;
   --dingdong-features-activity-button-shadow: 0px 1px 4px 0px rgba(0,0,0,0.3);
   --dingdong-features-activity-button-text: 400 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --dingdong-features-card-gradient: linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%);
@@ -177,7 +179,6 @@
   --dingdong-features-tile-radius: 9px;
   --dingdong-features-tile-text-color: #1A1A1A;
   --dingdong-features-tile-width: 74px;
-  --divider-title-diamond-radius: 0.5px;
   --divider-title-diamond-size: 4px;
   --divider-title-diamond-text-gap-left: 7.17px;
   --divider-title-diamond-text-gap-right: 6.83px;
@@ -210,10 +211,11 @@
   --docs-color-fg-muted: #4D4D4D;
   --docs-color-fg-nav: #737373;
   --docs-color-fg-subtle: #808080;
+  --docs-color-mask-preview: #000000;
   --docs-color-nav-hover: #E6E6E6;
   --docs-color-nav-selected: #FFFFFF;
   --docs-color-on-accent: #FFFFFF;
-  --docs-color-overlay: rgba(0,0,0,0.5);
+  --docs-color-overlay: rgba(0,0,0,0.6);
   --docs-color-preview-canvas: #F5F5F5;
   --docs-color-preview-stage: #F5F5F5;
   --docs-color-segmented-selected: #FFFFFF;
@@ -317,9 +319,9 @@
   --ingredient-nutrition-card-bg: #FAFAFC;
   --ingredient-nutrition-first-col-border-width: 0.6px;
   --ingredient-nutrition-right-fade-gradient: linear-gradient(270deg, #FAFAFC 0%, rgba(250,250,252,0) 100%);
-  --ingredient-nutrition-switcher-active-radius: 14px;
+  --ingredient-nutrition-switcher-active-radius: 9999px;
   --ingredient-nutrition-switcher-bg: #F8F8F9;
-  --ingredient-nutrition-switcher-radius: 13px;
+  --ingredient-nutrition-switcher-radius: 9999px;
   --ingredient-nutrition-table-fade-width: 40px;
   --ingredient-nutrition-table-first-col-padding-right: 11px;
   --ingredient-nutrition-title-text: 600 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
@@ -385,7 +387,7 @@
   --notification-tag-bg: #808080;
   --notification-tag-bg-important: #FFE9EA;
   --opacity-disabled: 0.4;
-  --opacity-mask: 0.5;
+  --opacity-mask: 0.6;
   --opacity-pressed: 0.7;
   --order-action-bar-button-border: #CCCCCC;
   --order-action-bar-tip-icon: #2EB057;
@@ -550,7 +552,6 @@
   --quantity-control-disabled-fill: #CCCCCC;
   --quantity-control-width: 69px;
   --radius-0: 0px;
-  --radius-0-5: 0.5px;
   --radius-1: 1px;
   --radius-1-5: 1.5px;
   --radius-10: 10px;
@@ -588,7 +589,7 @@
   --review-area-star-gap: 4.5px;
   --search-bar-btn-bg: #2F2D30;
   --search-bar-btn-height: 28px;
-  --search-bar-btn-radius: 31.2px;
+  --search-bar-btn-radius: 9999px;
   --search-bar-btn-width: 52px;
   --search-bar-divider-bg: #CCCCCC;
   --search-bar-divider-height: 18px;
@@ -726,6 +727,8 @@
   --tag-bg-red-subtle: #FFF5F5;
   --text-area-min-height: 80px;
   --text-header-10: 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --text-header-11: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --text-header-12: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --text-header-14: 500 14px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --text-header-16: 500 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --text-header-18: 500 18px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
@@ -842,6 +845,7 @@
 
 /* 组件与语义的深色：页面根节点写 data-theme="dark" */
 [data-theme="dark"] {
+  --button-neutral-border: #515151;
   --cart-button-oos-stroke: #2D2D2D;
   --checkout-address-delivery-remark-border: #515151;
   --checkout-address-delivery-tip-tag-bg: #352020;
@@ -856,6 +860,7 @@
   --color-bg-brand-subtle: #16301F;
   --color-bg-card: #1F1F1F;
   --color-bg-page: #0C0C0C;
+  --color-border-button: #515151;
   --color-border-default: #2D2D2D;
   --color-border-divider: #515151;
   --color-border-subtle: #515151;
@@ -975,6 +980,7 @@
 /* 跟随系统：系统是深色、页面又没有写 data-theme="light" 时，用同一套深色取值 */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --button-neutral-border: #515151;
     --cart-button-oos-stroke: #2D2D2D;
     --checkout-address-delivery-remark-border: #515151;
     --checkout-address-delivery-tip-tag-bg: #352020;
@@ -989,6 +995,7 @@
     --color-bg-brand-subtle: #16301F;
     --color-bg-card: #1F1F1F;
     --color-bg-page: #0C0C0C;
+    --color-border-button: #515151;
     --color-border-default: #2D2D2D;
     --color-border-divider: #515151;
     --color-border-subtle: #515151;
@@ -1108,6 +1115,7 @@
 
 /* 显式浅色：嵌套元素上写 data-theme="light" 时用回浅色取值，压住外层的深色与系统深色 */
 [data-theme="light"] {
+  --button-neutral-border: #CCCCCC;
   --cart-button-oos-stroke: #DCDCDC;
   --checkout-address-delivery-remark-border: #EBEBEB;
   --checkout-address-delivery-tip-tag-bg: #FFE9EA;
@@ -1122,6 +1130,7 @@
   --color-bg-brand-subtle: #F2FBF5;
   --color-bg-card: #FFFFFF;
   --color-bg-page: #F5F5F5;
+  --color-border-button: #CCCCCC;
   --color-border-default: #E6E6E6;
   --color-border-divider: #E6E6E6;
   --color-border-subtle: #F5F5F5;

@@ -80,19 +80,19 @@
       }
     },
     "Button": {
-      "demo": "primary-large",
-      "baseline": "packages/ui/test/browser/__screenshots__/components.test.tsx/button-primary-large-chromium-darwin.png",
-      "demoHash": "790dc16840c353a28db6f22bb06eb4950096f0e97c25e7ace17d863167f1f685",
-      "baselineHash": "e7354d057bc9a46eef3f86497b1926740086adb8e4c3a61cf9a375bf3b821c6a",
+      "demo": "neutral-large",
+      "baseline": "packages/ui/test/browser/__screenshots__/components.test.tsx/button-neutral-large-chromium-darwin.png",
+      "demoHash": "f4840476c1baa985f65c0d4f14aca2f36a65a1e31bc5274f532d17967ca5d4b6",
+      "baselineHash": "187d27ce4fe5e7619e3e0af272c406971bb4ff6b038d7c8150ace8f8ec6b30d1",
       "pixelWidth": 156,
       "pixelHeight": 90,
-      "webpHash": "19aa63873ef750d824e156524d83892bf02a6630739ac4df02f8ff69189cfdaf",
+      "webpHash": "33ff0bb2109a337d75b36a5397eba40cab165f5caa00b62834317a5dce7d9b64",
       "dark": {
-        "baseline": "packages/ui/test/browser/__screenshots__/components.test.tsx/button-primary-large-dark-chromium-darwin.png",
-        "baselineHash": "ace54dba7ec19cf2ec12314d14f746686366bf0ddae52deec24a8b9d283ffbfc",
+        "baseline": "packages/ui/test/browser/__screenshots__/components.test.tsx/button-neutral-large-dark-chromium-darwin.png",
+        "baselineHash": "f8f4fd5d995470763bea26fdc7f157230003bc6e96f93022f886d43c3562ee5a",
         "pixelWidth": 156,
         "pixelHeight": 90,
-        "webpHash": "19aa63873ef750d824e156524d83892bf02a6630739ac4df02f8ff69189cfdaf"
+        "webpHash": "1152b55ad9b11606dc89e3bc4db2421c50dfede1591e2c9a17179b66dc2e57e4"
       }
     },
     "CartButton": {
@@ -243,16 +243,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/checkout-pay-bar-default-chromium-darwin.png",
       "demoHash": "4857a4fcbae17345027373215abdcd63d7904c7e448d150cdc1f94f572564fa3",
-      "baselineHash": "49bb2915592397240596cb5ec84640f42ebd582f7c463ba5a6be74293b4b10b3",
+      "baselineHash": "ef1634aefa5a91fbe3a126b1da52fc8a04b36b42f4353e38c172efdf22db9127",
       "pixelWidth": 1170,
       "pixelHeight": 162,
-      "webpHash": "d33ed5acdf9750c5d5eba7dfeedbe5fa20a22dec893d5db1211ac26db165c3da",
+      "webpHash": "6cfe7fd083bde05eb207ac15ae341904def103afbfd53164580863729e4896ad",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/checkout-pay-bar-default-dark-chromium-darwin.png",
-        "baselineHash": "d5a350dcdb9250a74eb1dc10811b997b14a0147a1f362fedfa8d5610d41e6f24",
+        "baselineHash": "a9db3182d73965b9ce4574c0becac667b3b59823e2db0924de744fed59c275ee",
         "pixelWidth": 1170,
         "pixelHeight": 162,
-        "webpHash": "a9a91cff31f8488bdcbaf8b3c7cc322f943ee16787bdffd9f626abb60b552c61"
+        "webpHash": "de4881aafe08f4d241fbaeee26e53b9657e39f0e504df3078453e139e43c8938"
       }
     },
     "CheckoutPriceDetail": {
@@ -350,13 +350,13 @@
       "baselineHash": "75224c9fe7365e0f26b11e2436b7e480d8b86f7ac685828c41083d612a31015a",
       "pixelWidth": 1170,
       "pixelHeight": 48,
-      "webpHash": "afd67ae6dcb90e0ea1a35342850069075028b7b86c8ae9b73c9cf29e29953281",
+      "webpHash": "0816ca23045852a3abb3ee694b5cf035e264dae7d7293f11b6241a6d6a298a9d",
       "dark": {
         "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/divider-title-default-dark-chromium-darwin.png",
         "baselineHash": "54fa2441ac3547de7df581d2c88bf7d10917813b982dd7731246660b0a92dde2",
         "pixelWidth": 1170,
         "pixelHeight": 48,
-        "webpHash": "54590e1987e4e37af7485437de5366b0cdd55608e5632dd8e0aae589d24291b2"
+        "webpHash": "e4ea097f04d564735c14df6e0329680cb53309876855b4fc732c35c6ceb7a8f6"
       }
     },
     "Faq": {
@@ -1342,13 +1342,13 @@
       "baselineHash": "624708cc94a8a71551c73fcba572bfe9cd4d7fc7e383f8db9134862885a43f86",
       "pixelWidth": 274,
       "pixelHeight": 594,
-      "webpHash": "e8da26e9b6026991099dd965471340d6051642aaa863b19e63afff06e45fb6d1",
+      "webpHash": "0fc7fc12122b93c34bf87507e7c651937cca4c3bb6e6c13e2f28f53ec1c12619",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-sheet-default-dark-chromium-darwin.png",
         "baselineHash": "9e9a507e02417b0e9e19956bcc40681484990d6ea6d9f6f2af509912277d42a4",
         "pixelWidth": 274,
         "pixelHeight": 594,
-        "webpHash": "cb700ce406962e1bf1cac303a9abdd2723d204f5ae43d718ebf13b5da1da1ac8"
+        "webpHash": "0b2db1ef6ddedd5672c9fcdafbd1eb99f14d02ebc22ecfa25644f5a3e3327149"
       }
     },
     "SoulRecipe": {

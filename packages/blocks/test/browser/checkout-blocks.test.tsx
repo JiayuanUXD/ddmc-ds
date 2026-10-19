@@ -298,13 +298,13 @@ describe('CheckoutPayBar（「支付栏」25720:189034）', () => {
     expect(css(discount).color).toBe('rgb(255, 49, 51)')
   })
 
-  it('「立即支付」按钮 112×42、r=20、gradient.promo-red #FF5758→#EF3D3E、16/18/500 白（25720:189040）', async () => {
+  it('「立即支付」按钮 112×42、全圆角、gradient.promo-red #FF5758→#EF3D3E、16/18/500 白（25720:189040）', async () => {
     const { screen } = await renderBlock('CheckoutPayBar')
     const button = screen.getByRole('button', { name: '立即支付' }).element()
     const r = button.getBoundingClientRect()
     expect([Math.round(r.width), Math.round(r.height)]).toEqual([112, 42])
     const s = css(button)
-    expect(s.borderTopLeftRadius).toBe('20px')
+    expect(s.borderTopLeftRadius).toBe('9999px')
     expect(s.backgroundImage).toContain('rgb(255, 87, 88)')
     expect(s.backgroundImage).toContain('rgb(239, 61, 62)')
     const text = screen.getByText('立即支付', { exact: true }).element()

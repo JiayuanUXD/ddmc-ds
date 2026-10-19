@@ -1,5 +1,11 @@
 {
   "button": {
+    "neutral-border": {
+      "$type": "color",
+      "$value": "{color.border.button}",
+      "$extensions": { "com.ddmc": { "label": "按钮·灰色描边", "provisional": true } },
+      "$description": "用户 2026-10-15 指定新增灰色描边按钮变体，描边 #CCCCCC；与现有 color.neutral.200 同值（色差 0），按按钮用途登记组件值，保留原绿色次按钮。"
+    },
     "label-md": {
       "$type": "typography",
       "$value": {

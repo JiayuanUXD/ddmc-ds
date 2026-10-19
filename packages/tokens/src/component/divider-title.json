@@ -22,17 +22,6 @@
       },
       "$description": "分隔标题两侧菱形尺寸 4×4px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
     },
-    "diamond-radius": {
-      "$type": "dimension",
-      "$value": "{radius.0-5}",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "分隔标题·菱形圆角",
-          "provisional": true
-        }
-      },
-      "$description": "分隔标题菱形圆角 0.5px（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
-    },
     "diamond-top": {
       "$type": "dimension",
       "$value": "17px",

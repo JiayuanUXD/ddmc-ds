@@ -131,10 +131,10 @@
         "$extensions": {
           "com.ddmc": {
             "provisional": true,
-            "darkBasis": "unresolved"
+            "darkBasis": "rule"
           }
         },
-        "$description": "推不出：别名，跟随 color.overlay.mask——对照表没有遮罩的夜间取值，暂保留浅色取值（黑色 50% 半透明）；夜间稿的弹框遮罩（如分类页底部弹框 2102:33452 60%）各处不统一，见 color.overlay.mask"
+        "$description": "按统一遮罩规则：别名，跟随 color.overlay.mask；所有弹窗、半屏面板在浅色、深色主题下均为 60% 黑色（设计负责人 2026-10-16 确认）。"
       }
     },
     "border": {
@@ -183,6 +183,18 @@
           }
         },
         "$description": "对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）：#00B740 → #00B740（彩色夜间不变，由整屏 16% 黑蒙层统一压暗）。别名，跟随 color.brand.default"
+      },
+      "button": {
+        "$type": "color",
+        "$value": "{color.neutral.675}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "darkBasis": "rule",
+            "darkSpecOverride": "#CCCCCC → #515151"
+          }
+        },
+        "$description": "按规则推出：设计负责人 2026-10-16 决定夜间取 #515151（color.neutral.675），与分割线、订单操作栏按钮描边（order-action-bar.button-border）的夜间值一致。"
       }
     },
     "icon": {
@@ -497,14 +509,14 @@
     "overlay": {
       "mask": {
         "$type": "color",
-        "$value": "{color.neutral.1000-a50}",
+        "$value": "{color.neutral.1000-a60}",
         "$extensions": {
           "com.ddmc": {
             "provisional": true,
-            "darkBasis": "unresolved"
+            "darkBasis": "rule"
           }
         },
-        "$description": "推不出：对照表没有弹窗、半屏面板遮罩的夜间取值。夜间稿（Figma J8ggVhfJYKHceGctw21hOo）各处不统一（50%–70%）：分类页打开底部弹框的夜间帧里遮罩 2102:33452 是黑色、图层不透明度 0.6（60%），购物车 3644:29752、订单 5821:12000 也是 60%，我的优惠券 4852:33245 是 70%，深色模式开关 2018:4502 是 50%；同一夜间帧的底部弹框 2102:33453 面板底是 #2D2D2D（Sheet 用的卡片底夜间是 #1F1F1F，订单页夜间稿的弹窗 919:100025、疯抢页夜间稿的弹窗 3808:52476 底也是 #1F1F1F）。暂保留浅色取值（黑色 50% 半透明）：黑色遮罩叠在夜间更深的内容上仍起压暗作用，只是不如白天明显；要不要改成 60%（与夜间稿里最常见的取值、与「背景图叠加60%的黑色」相同）等设计负责人定"
+        "$description": "设计负责人 2026-10-16 确认的统一遮罩规则：所有弹窗、半屏面板的遮罩均为 60% 黑色（rgba(0,0,0,0.6)），浅色、深色主题一致。"
       },
       "night-dim": {
         "$type": "color",

@@ -98,7 +98,8 @@ const EXPECTED: Record<string, { basis: Basis; dark: string | typeof SAME }> = {
   'color.bg.card': { basis: 'spec', dark: '#1F1F1F' },
   'color.bg.brand': { basis: 'spec', dark: '#00B740' },
   'color.bg.brand-subtle': { basis: 'spec', dark: '#16301F' },
-  'color.bg.mask': { basis: 'unresolved', dark: 'rgba(0,0,0,0.5)' },
+  'color.bg.mask': { basis: 'rule', dark: 'rgba(0,0,0,0.6)' },
+  'color.border.button': { basis: 'rule', dark: '#515151' },
   'color.border.default': { basis: 'spec', dark: '#2D2D2D' },
   // 设计负责人 2026-10-14 决定分割线夜间取 5 号色 #515151（原来按对照表规则「所有分割线换 6 号色」取 #2D2D2D）
   'color.border.subtle': { basis: 'rule', dark: '#515151' },
@@ -134,7 +135,7 @@ const EXPECTED: Record<string, { basis: Basis; dark: string | typeof SAME }> = {
   'color.member.gold': { basis: 'spec', dark: '#D29F24' },
   // 原来推不出、暂保留 #006600（夜间卡片底上 2.28:1）；设计负责人 2026-10-14 决定不低于 4.5:1
   'color.member.text': { basis: 'rule', dark: '#5EBC79' },
-  'color.overlay.mask': { basis: 'unresolved', dark: 'rgba(0,0,0,0.5)' },
+  'color.overlay.mask': { basis: 'rule', dark: 'rgba(0,0,0,0.6)' },
   // D3：夜间专用图层，浅色全透明（对照表的规则「全局叠加16%#000000」「背景图叠加60%的黑色」，见 dark-runtime.test.ts）
   'color.overlay.night-dim': { basis: 'rule', dark: 'rgba(0,0,0,0.16)' },
   'color.overlay.image-dim': { basis: 'rule', dark: 'rgba(0,0,0,0.6)' },
@@ -239,7 +240,7 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
   })
 
   it('color.light.json 里的 54 个语义颜色（46 个颜色、8 个渐变；D3 加了两个夜间专用图层，2026-10-14 加了 描边·分割线）在 color.dark.json 里逐个写了夜间取值，不多不少；预期表也正好是这 54 个', () => {
-    expect(light.size).toBe(54)
+    expect(light.size).toBe(55)
     expect([...dark.keys()].sort()).toEqual([...light.keys()].sort())
     expect(Object.keys(EXPECTED).sort()).toEqual([...light.keys()].sort())
     for (const [path, token] of dark) expect(token.$type, path).toBe(light.get(path)!.$type)
@@ -317,7 +318,7 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
     }
     // 设计负责人 2026-10-14：会员价格文字 #218F47 在对照表里是「彩色夜间不变」，为了夜间对比度不低于 4.5:1 没照这一行取
     // 描边·分割线的白天取值 #E6E6E6 在对照表里是 #E6E6E6 → #2D2D2D，分割线按设计负责人的决定取 #515151
-    expect(overridden.sort()).toEqual(['color.border.divider', 'color.border.subtle', 'color.icon.inverse', 'color.price.member', 'color.text.inverse'])
+    expect(overridden.sort()).toEqual(['color.border.button', 'color.border.divider', 'color.border.subtle', 'color.icon.inverse', 'color.price.member', 'color.text.inverse'])
   })
 
   // D1 评审 M1：说明里写的对比度要按当前的夜间底色算。设计负责人 2026-10-14 决定会员文字不低于 4.5:1 之后，说明写新取值在卡片底、页面底、
@@ -337,9 +338,9 @@ describe('语义颜色的夜间取值（semantic/color.dark.json）', () => {
   })
 
   // 设计负责人 2026-10-14：会员·文字从推不出、价格·会员从对照表改为按规则推出（文字颜色需特殊处理：夜间对比度不低于 4.5:1）
-  it('依据计数：对照表 31、按规则推出 17（D1 12 个，D3 两个夜间专用图层，2026-10-14 会员文字两个、描边·分割线一个）、推不出 6', () => {
+  it('依据计数：对照表 31、按规则推出 20（含 2026-10-16 统一遮罩两条与按钮描边）、推不出 4', () => {
     const count = (b: Basis) => Object.values(EXPECTED).filter((e) => e.basis === b).length
-    expect([count('spec'), count('rule'), count('unresolved')]).toEqual([31, 17, 6])
+    expect([count('spec'), count('rule'), count('unresolved')]).toEqual([31, 20, 4])
   })
 })
 
@@ -499,15 +500,15 @@ describe('浅色产物与文档站外壳不受组件暗色影响（去掉语义�
 })
 
 // D1 评审 M4：暗黑模式新登记的原始色（neutral.25/675/850/950 与 50/700/900/1000 色差只有 0.81–1.93，肉眼几乎分不出）只给夜间取值用，
-// 浅色取值（所有不是 *.dark.json 的源文件）不许引用它们，免得以后有人在浅色里选错一档。
+// 浅色取值不许引用夜间专用原始色；neutral.1000-a60 为两种主题共用，不在此清单。
 describe('暗色原始色只给夜间取值用', () => {
   it('不是 *.dark.json 的源文件里，没有一个取值引用暗黑模式新登记的原始色', () => {
     const darkPrimitives = new Set(manifest.tokens.filter((t) => t.tier === 'primitive' && (t.description ?? '').includes('J8ggVhfJYKHceGctw21hOo')).map((t) => t.path))
     // D1 登记 16 个（对照表的夜间值），D2 又按夜间设计稿登记 15 个、评审修复再登记 4 个（dark-components.test.ts 钉住取值），
-    // D3 登记黑色 16%、60% 两个（夜间整屏蒙层与背景图压暗，dark-runtime.test.ts 钉住取值）；
+    // D3 登记黑色 16%、60% 两个；2026-10-16 将 60% 黑色转为浅深共用，夜间专用清单仅保留 16%；
     // D4 登记 3 个（会员券面额文字 #FFF4CB、「我的」页子卡光晕用的绿 0%/80%，dark-review.test.ts 钉住取值）；
     // 设计负责人 2026-10-14 决定金色标签描边按夜间稿取 #7B5A1F，登记 1 个（color.rank-gold.810，本文件末尾钉住取值）
-    expect(darkPrimitives.size).toBe(41)
+    expect(darkPrimitives.size).toBe(40)
     const offenders: string[] = []
     const walkDir = (dir: string): void => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {

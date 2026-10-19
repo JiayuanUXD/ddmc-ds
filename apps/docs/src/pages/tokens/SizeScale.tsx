@@ -4,31 +4,49 @@
 // 对这些具名值是误导。
 //
 // 原始值（阶段 2 任务 7 修复轮 1，重要项 1）：尺寸阶梯本身也是 `dimension.*` 的别名，但原始值
-// 只在间距页渐染一次（见 SpacingScale.tsx 顶部注释），这里只留一句话链接过去，不重复渐染。
-import { Link } from 'react-router'
-import { pxValue, sizeTokens } from '../../data/tokens.js'
+// 不单独展示；页面使用对应的语义阶梯。
+import { sizeTokens } from '../../data/tokens.js'
+import { DocsHeading } from '../../layout/DocsHeading.js'
 import { TokenRow } from './TokenRow.js'
 
 export function SizeScale() {
-  const sorted = [...sizeTokens].sort((a, b) => pxValue(a.value) - pxValue(b.value))
+  const groups = [
+    { title: '图标尺寸', items: [
+      { path: 'size.icon.12' }, { path: 'size.icon.16' }, { path: 'size.icon.24' }, { path: 'size.icon.32' },
+    ] },
+    { title: '按钮高度', items: [
+      { path: 'size.20', note: '小号按钮（small）高度' },
+      { path: 'size.24', note: '中号按钮（medium）高度' },
+      { path: 'size.30', note: '大号按钮（large）高度' },
+      { path: 'size.42', note: '超大号按钮（xlarge）高度' },
+    ] },
+    { title: '图片尺寸', items: [
+      { path: 'size.thumbnail.md' }, { path: 'size.avatar.md' },
+    ] },
+    { title: '触控区域', items: [
+      { path: 'size.touch.min', note: '最小触控区域为 44 × 44px；可大于图标或按钮本身的可见尺寸。' },
+    ] },
+  ]
   return (
-    <div className="flex flex-col gap-16">
-      <p className="type-standard-12 docs-fg-subtle">
-        尺寸阶梯是像素原始值（`dimension.*`）的别名，原始阶梯见
-        <Link className="docs-fg-accent" to="/tokens/spacing">
-          间距页的「原始值」一节
-        </Link>
-        。
-      </p>
-      <div className="flex flex-col">
-        {sorted.map((t) => (
+    <div className="flex flex-col gap-32">
+      {groups.map(({ title, items }) => (
+        <section key={title}>
+          <DocsHeading level={2} className="mb-16 type-header-18 docs-fg">{title}</DocsHeading>
+          <div className="flex flex-col">
+        {items.map(({ path, ...item }) => {
+          const t = sizeTokens.find((token) => token.path === path)!
+          return (
           <TokenRow
             key={t.path}
             token={t}
+            note={'note' in item ? item.note : undefined}
             preview={<div className="rounded-4 docs-bg-accent" style={{ width: `var(${t.cssVar})`, height: `var(${t.cssVar})` }} />}
           />
-        ))}
-      </div>
+          )
+        })}
+          </div>
+        </section>
+      ))}
     </div>
   )
 }

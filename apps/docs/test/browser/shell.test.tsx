@@ -1060,6 +1060,12 @@ describe('桌面宽度的正文表格', () => {
     const screen = await renderAt('/components/SoulRecipe')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     expect(document.querySelector('[data-docs-article] .docs-prose table'), '前提：使用规则里的表格已经渲染').not.toBeNull()
+    // 固定一个足够长的代码样本，避免「现有文案恰好撑宽表格」随字体和正文列宽变化而失效。
+    // 使用真实规则表格及其滚动容器，仍验证超宽内容能滚动、整页不被撑宽。
+    const cell = document.querySelector<HTMLTableCellElement>('[data-docs-article] .docs-prose table td')!
+    const longCode = document.createElement('code')
+    longCode.textContent = 'vars.soulRecipe.coverText'.repeat(8)
+    cell.append(longCode)
     await twoFrames()
     expect(pageWidths()).toEqual({ scrollWidth: width, clientWidth: width })
     // 不是把溢出藏起来：每张表格外面都有横向滚动容器，这一档宽度下有表格比正文列还宽，撑出来的部分在容器里滚得到
