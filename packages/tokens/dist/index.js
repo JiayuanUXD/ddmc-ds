@@ -485,8 +485,7 @@ export const vars = {
   },
   "navBar": {
     "height": "var(--nav-bar-height)",
-    "sideWidth": "var(--nav-bar-side-width)",
-    "titleLarge": "var(--nav-bar-title-large)"
+    "sideWidth": "var(--nav-bar-side-width)"
   },
   "noticeBar": {
     "actionText": "var(--notice-bar-action-text)",
@@ -2223,13 +2222,7 @@ export const values = {
   },
   "navBar": {
     "height": "42px",
-    "sideWidth": "125px",
-    "titleLarge": {
-      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-      "fontSize": "18px",
-      "lineHeight": "22px",
-      "fontWeight": 600
-    }
+    "sideWidth": "125px"
   },
   "noticeBar": {
     "actionText": {
@@ -4767,13 +4760,7 @@ export const values = {
     },
     "navBar": {
       "height": "42px",
-      "sideWidth": "125px",
-      "titleLarge": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-        "fontSize": "18px",
-        "lineHeight": "22px",
-        "fontWeight": 600
-      }
+      "sideWidth": "125px"
     },
     "noticeBar": {
       "actionText": {

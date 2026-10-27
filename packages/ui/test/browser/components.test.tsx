@@ -956,6 +956,42 @@ describe('TabBar 交互', () => {
     await screen.getByRole('tab', { name: 'AI' }).click()
     expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'ai' })
   })
+
+  // 设计负责人 2026-10-27：精确复刻图标在选中/未选中切换时加过渡动画（见 rules.md
+  // 「决策：选中/未选中切换动画」）。两套图层始终同时挂载、由 data-state 决定可见性；
+  // 过渡参数取语义动效变量（motion.duration.normal=200ms、motion.easing.standard），
+  // 切换完成后回到稳定的最终状态（opacity 0/1，缩放 88%/100%）。
+  it('iconAsset 图标切换带过渡动画：两套图层同时挂载，data-state 跟随选中变化，时长/缓动来自动效变量', async () => {
+    const items = [
+      { key: 'home', label: '首页', icon: 'Home' as const, iconAsset: 'home' as const },
+      { key: 'cart', label: '购物车', icon: 'Cart' as const, iconAsset: 'cart' as const },
+    ]
+    const screen = await render(<TabBar items={items} defaultValue="home" onChange={() => {}} />)
+    const homeTab = screen.getByRole('tab', { name: '首页' }).element() as HTMLElement
+    const swap = homeTab.querySelector<HTMLElement>('.tab-bar-icon-swap')!
+    const layers = [...homeTab.querySelectorAll<HTMLElement>('.tab-bar-icon-swap__layer')]
+    const label = homeTab.querySelector<HTMLElement>('.tab-bar-label')!
+
+    // 两套图层始终在 DOM 里（未选中那套靠透明度隐藏），data-state 指向当前状态
+    expect(swap.dataset.state).toBe('selected')
+    expect(layers.map((layer) => layer.dataset.layer)).toEqual(['default', 'selected'])
+    const style = getComputedStyle(layers[0]!)
+    expect(style.transitionProperty).toContain('opacity')
+    expect(style.transitionProperty).toContain('transform')
+    expect([...style.transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.2s'])
+    expect(style.transitionTimingFunction).toContain('cubic-bezier(0.4, 0, 0.2, 1)')
+    expect(getComputedStyle(label).transitionProperty).toContain('color')
+    expect(Number(getComputedStyle(layers[0]!).opacity)).toBe(0)
+    expect(Number(getComputedStyle(layers[1]!).opacity)).toBe(1)
+
+    // 点到「购物车」：data-state 立刻翻到 default，过渡结束后两套图层的透明度/缩放落在最终值
+    await screen.getByRole('tab', { name: '购物车' }).click()
+    expect(swap.dataset.state).toBe('default')
+    await expect.poll(() => Number(getComputedStyle(layers[0]!).opacity)).toBe(1)
+    await expect.poll(() => Number(getComputedStyle(layers[1]!).opacity)).toBe(0)
+    expect(Number(getComputedStyle(layers[0]!).opacity)).toBeCloseTo(1, 5)
+    expect(getComputedStyle(layers[1]!).transform).not.toBe('none')
+  })
 })
 
 describe('LocationBar 交互', () => {
@@ -1464,7 +1500,7 @@ describe('组件示例暗色截图基准（data-theme="dark"，参考机型视�
 // 接手 T12：import 写在这里而不是文件头，不挪动上面各行的行号（各 rules.md 按行号引用本文件）
 import { NavBar } from '../../src/nav-bar/NavBar.js'
 
-// 接手 T12（提单页按帧补齐）：NoticeBar 新类型 white 与 NavBar 可选标题档位 titleSize="large" 的计算样式。期望值取自
+// 接手 T12（提单页按帧补齐）：NoticeBar 新类型 white 的计算样式（NavBar 的 titleSize 已于 2026-10-27 移除）。期望值取自
 // docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md §1.1（文件 AJikPirZmrpaP59L6Gqhnn，帧 25720:188895）。
 describe('NoticeBar type="white"（Figma 通知条 10139:52293「左边=icon+文字信息, 右边=关闭, 颜色=白色」，帧实例 25720:188906）', () => {
   it('白底 r=12、内边距 9、高 34；图标与文字间距 3、文字与关闭间距 9；文字 12/14/400 #00B740；Notice 图标 #00B740；关闭图标 #808080', async () => {
@@ -1492,16 +1528,13 @@ describe('NoticeBar type="white"（Figma 通知条 10139:52293「左边=icon+文
   })
 })
 
-describe('NavBar titleSize="large"（提单页标题 25720:188904：18/22/600）', () => {
-  it('large：标题 18/22/600；默认（medium）仍是 16/18/500', async () => {
+// 2026-10-27：titleSize 移除后，标题只有 16/18/500 一档（设计负责人决定）
+describe('NavBar 标题字号（唯一一档 16/18/500）', () => {
+  it('标题 16/18/500；不再有 large 档', async () => {
     await page.viewport(DEVICE.width, DEVICE.height)
-    const large = await render(<NavBar title="确认订单" titleSize="large" />)
-    const l = getComputedStyle(large.getByText('确认订单', { exact: true }).element())
-    expect([l.fontSize, l.lineHeight, l.fontWeight]).toEqual(['18px', '22px', '600'])
-    await large.unmount() // 接手 T13：unmount 返回 Promise，原来没有 await，留下的 act 与下一条用例的 render 重叠（下一条用例渲染为空）
-    const medium = await render(<NavBar title="商品详情" />)
-    const m = getComputedStyle(medium.getByText('商品详情', { exact: true }).element())
-    expect([m.fontSize, m.lineHeight, m.fontWeight]).toEqual(['16px', '18px', '500'])
+    const screen = await render(<NavBar title="确认订单" />)
+    const t = getComputedStyle(screen.getByText('确认订单', { exact: true }).element())
+    expect([t.fontSize, t.lineHeight, t.fontWeight]).toEqual(['16px', '18px', '500'])
   })
 })
 
@@ -1555,13 +1588,12 @@ describe('NavBar showService（订单详情标题栏 25708:176038 右侧 Headpho
 })
 
 describe('NavBar 交互、触控热区与高度', () => {
-  it('三种配置高度一致：都等于组件值 nav-bar.height（42），不再随内容塌陷', async () => {
+  it('各种配置高度一致：都等于组件值 nav-bar.height（42），不再随内容塌陷', async () => {
     await page.viewport(DEVICE.width, DEVICE.height)
     const expected = Number.parseFloat(values.navBar.height)
     const configs = [
       { label: '标准（有返回图标）', node: <NavBar title="商品详情" showCart badge={{ count: 3 }} showShare onBack={() => {}} /> },
       { label: '无左操作（以前会塌到 18px）', node: <NavBar leftAction="none" title="账号设置" /> },
-      { label: '大号标题 + 无左操作（以前 40px）', node: <NavBar leftAction="none" title="确认订单" titleSize="large" /> },
     ]
     for (const { label, node } of configs) {
       const screen = await render(node)

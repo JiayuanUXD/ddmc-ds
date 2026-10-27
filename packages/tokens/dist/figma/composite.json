@@ -1319,25 +1319,6 @@
       }
     }
   },
-  "nav-bar": {
-    "title-large": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.base}",
-        "fontSize": "{font.size.18}",
-        "lineHeight": "{font.line-height.22}",
-        "fontWeight": "{font.weight.semibold}"
-      },
-      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 25720:188904（提单页标题「确认订单」）18/22/600 PingFang SC，原值 18/22/600；text.header.18 是 18/22/500，字重不同，登记为组件值。NavBar titleSize=\"large\" 使用（接手 T12）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "标题栏·大号标题",
-          "provisional": true,
-          "figmaPath": "nav-bar/title-large"
-        }
-      }
-    }
-  },
   "notice-bar": {
     "action-text": {
       "$type": "typography",

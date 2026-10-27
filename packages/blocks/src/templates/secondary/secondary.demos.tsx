@@ -111,7 +111,7 @@ export const demos: Demo[] = [
     label: '渐变页头（提单页，Figma 25720:188895）',
     render: () =>
       secondaryTemplate.render(
-        { header: 'immersive', title: '确认订单', titleSize: 'large', headerBackdrop: true },
+        { header: 'immersive', title: '确认订单', headerBackdrop: true },
         {
           content: (
             <>

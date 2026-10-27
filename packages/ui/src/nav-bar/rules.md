@@ -46,7 +46,7 @@
 - **沉浸式目前只有静态形态，滚动渐变仍未实现**：`appearance="immersive"` 是透明背景+反白图标，不带随滚动渐变过渡到 `standard` 的行为。阶段 1 记录里说「放到阶段 4 实现」，但阶段 4、5 都没有落地这件事，代码里也没有任何滚动监听 —— 这条待办仍然有效，不要再按「阶段 4 已做」理解。
 - **沉浸式的可读性保护在骨架，不在组件**：`NavBar` 只决定文字与图标的颜色，叠在浅色主图上时由 `SecondaryTemplate` 在状态栏+标题栏外面加一层 `secondary-template.header-scrim`（顶部 60% 黑 → 透明）。状态栏在 NavBar 之外，只有骨架同时持有两者，所以 scrim 不放在组件里。这个渐变的取值没有 Figma 出处，是工程补的默认值，**待设计负责人确认**；有渐变页头（`headerBackdrop`）时不再叠。
 - **触控热区**：左侧返回/关闭图标用 `hit-area-min-e`（纵向扩到 44、横向只往右扩，左边贴着组件左边缘），右侧图标与右侧文案用 `hit-area-min-y`（纵向扩到 44、横向保持自身宽度）。右侧没有用对称的 `hit-area-min`：三个图标之间只有 18px 间距，横向各扩 10px 会让相邻热区重叠 2px，违反「相邻目标不重叠」。代价是右侧图标的横向命中宽度仍是 24px —— 侧栏 125px 里放不下 3 个 44px 宽的目标（需要 132px），要改就得动间距或侧栏宽度，属于设计决定。
-- **高度统一为 42px**：根节点用 `min-height` 引用组件值 `nav-bar.height`。以前高度靠内边距+图标撑出来，`leftAction="none"` 且右侧无图标时会塌到 18px、大号标题无图标时是 40px。三种配置现在都是 42。
+- **高度统一为 42px**：根节点用 `min-height` 引用组件值 `nav-bar.height`。以前高度靠内边距+图标撑出来，`leftAction="none"` 且右侧无图标时会塌到 18px。现在各种配置都是 42。
 - **侧栏宽度用 `min-width` 而不是 `width`**：125px 是设计值（三列 125 | flex-1 | 125）。右栏放三个图标时内容需要 108px，而 125 − 左右内边距 18 = 107px，固定宽度会溢出 1px，因此侧栏允许被内容撑开到 126px；只有三个图标同开时中间标题会右移 0.5px，肉眼不可见。
 - **不再用自定义像素定位还原图标**：不再把每个图标做成手工定位在 24×24 容器内的局部 SVG 切片，统一改用 `<Icon>`（`Left 2`=返回、`Close`=关闭、`Share`=分享、`Cart`=购物车），图标自身已经是居中、自适应尺寸的 24×24 元素，不需要再手工定位。
 - **左侧/分享/购物车三个图标入口用 `<Pressable>` 包裹**（而不是手写 `<span onClick>`），并各自带 `aria-label`（"返回"/"关闭"/"分享"/"购物车"）：图标本身没有可读文字，`Pressable` 是原生 `<button>`，键盘 Tab 能聚焦、Enter/Space 能触发，`aria-label` 供屏幕阅读器朗读。右侧文案（`rightText`）本身是文字，`Pressable` 不需要再传 `aria-label`。
@@ -108,14 +108,14 @@ import { NavBar } from '@ddmc-ds/ui'
 
 **交互与键盘测试已在 2026-10-27 补齐**：`test/browser/components.test.tsx` 的「NavBar 交互、触控热区与高度」
 一组用例在真实浏览器里派发了点击与键盘事件，断言 `onBack`/`onCartPress`/`onSharePress`/`onServicePress`/`onRightTextPress`
-真的被调用，并用 `elementFromPoint` 探针验证了 44px 热区、相邻热区不重叠、三种配置高度都是 42。
+真的被调用，并用 `elementFromPoint` 探针验证了 44px 热区、相邻热区不重叠、各种配置高度都是 42。
 此前只有 `renderToStaticMarkup`（SSR）的静态结构检查。
 
 **升级为 stable 需要**：补设计稿「标题栏」（Figma An7YbG0EWIpL2ha3r1Wd0B 4030:60946）的属性级对照表。
 
-接手 T12：新增可选参数 `titleSize`（`medium` 默认 16/18/500，`large` 18/22/600 = 组件值 `nav-bar.title-large`，Figma `AJikPirZmrpaP59L6Gqhnn`
-提单页标题 `25720:188904`），默认不变；示例 `large-title`，计算样式测试在 `packages/ui/test/browser/components.test.tsx` 末尾
-「NavBar titleSize="large"」。同时给 `nav-bar` 组三条旧描述补上可复核的出处（现为 Figma 节点；`packages/tokens/test/provenance.test.ts`
+接手 T12：给 `nav-bar` 组三条旧描述补上可复核的出处（现为 Figma 节点；`packages/tokens/test/provenance.test.ts`
 从本任务起检查 `nav-bar` 组）。提单页帧的标题行高 44（`25720:188900`），本组件保持 42（Q10 取 A，治理项 `rules.navBarHeightConflict`）。
+
+2026-10-27 移除 `titleSize`（设计负责人决定）：标题栏只保留 16/18/500 一档，`large`（18/22/600、组件值 `nav-bar.title-large`）与示例 `large-title` 一并删除，提单页标题回落 16/18/500。同日起高度统一为 42（`min-height` 引用 `nav-bar.height`），上面 Q10 的高度冲突随之只剩「设计稿 44 / 组件 42」这一个待定项。
 
 接手 T13：新增可选参数 `showService` 与回调 `onServicePress`（Figma `AJikPirZmrpaP59L6Gqhnn` 订单详情标题栏 `25708:176038` 右侧 `Headphones` 24，`25708:176044`），图标与购物车、分享同样排在右侧区里（gap 18、pad 9），颜色随 `appearance`；没有回调时图标仍画出但不可交互（`OptionalPressable`，元素带 `data-part="service"` 便于定位）。默认不变；示例 `service`，计算样式与可交互形态测试在 `packages/ui/test/browser/components.test.tsx` 末尾「NavBar showService」。同一标题栏右侧的红包（`25708:176045`）本任务没有做：它是帧里可见、没有还原的元素，不属于治理项 `rules.orderPagesStatesSource`（Q7 只管状态与去向），已单列在对照表 §6，交 T16 待设计负责人认可（接手 T14）。

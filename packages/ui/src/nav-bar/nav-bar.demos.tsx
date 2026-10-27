@@ -13,15 +13,10 @@ export const demos: Demo[] = [
     name: 'immersive',
     label: '沉浸式（叠在深色主图上）',
     render: () => (
-      <div className="bg-brand-pressed p-9">
+      <div className="w-full bg-brand-pressed">
         <NavBar appearance="immersive" showCart badge={{ count: 12 }} showShare onBack={() => {}} onCartPress={() => {}} onSharePress={() => {}} />
       </div>
     ),
-  },
-  {
-    name: 'large-title',
-    label: '大号标题（提单页，18/22/600）',
-    render: () => <NavBar title="确认订单" titleSize="large" onBack={() => {}} />,
   },
   {
     name: 'service',

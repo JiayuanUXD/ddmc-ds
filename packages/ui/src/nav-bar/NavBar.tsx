@@ -9,7 +9,6 @@ import { navBarMeta } from './nav-bar.meta.js'
 
 export type NavBarLeftAction = 'back' | 'close' | 'none'
 export type NavBarAppearance = 'standard' | 'immersive'
-export type NavBarTitleSize = 'medium' | 'large'
 
 export interface NavBarProps {
   /** standard=白底深色图标（默认），immersive=透明背景+反白图标（叠在主图上） */
@@ -19,8 +18,6 @@ export interface NavBarProps {
   onBack?: () => void
   /** 标题：居中单行，超长省略号截断 */
   title?: string
-  /** 标题档位（接手 T12）：medium=16/18/500（默认，type-header-16）；large=18/22/600（nav-bar.title-large，Figma 提单页标题 25720:188904） */
-  titleSize?: NavBarTitleSize
   /** 右侧文案，与图标入口（购物车/分享）互斥 */
   rightText?: string
   onRightTextPress?: () => void
@@ -47,16 +44,14 @@ const markers = componentMarkers(navBarMeta)
  *
  * 高度：根节点用 `min-height` 引用组件值 `nav-bar.height`（42px，出处见 `packages/tokens/src/component/
  * nav-bar.json`），不再靠内部内边距和图标撑出来。以前没有显式高度时，`leftAction="none"` 且右侧没有
- * 图标会塌到标题行高 18px，`titleSize="large"` 无图标时是 40px，同一组件出现三套高度。
- * 用 `min-height` 而不是 `height`：大号标题行高 22 时上下留白自然，将来标题换行也能撑开。
- * 同一个值也被 `Menu` 用来算菜单顶部偏移。
+ * 图标会塌到标题行高 18px，同一组件出现两套高度。用 `min-height` 而不是 `height`：将来标题换行时
+ * 仍能撑开。同一个值也被 `Menu` 用来算菜单顶部偏移。
  */
 export function NavBar({
   appearance = 'standard',
   leftAction = 'back',
   onBack,
   title,
-  titleSize = 'medium',
   rightText,
   onRightTextPress,
   showCart = false,
@@ -92,12 +87,7 @@ export function NavBar({
 
       <div className="flex flex-1 items-center justify-center overflow-hidden">
         {title != null && (
-          <span
-            className={`${titleSize === 'large' ? '' : 'type-header-16 '}overflow-hidden text-ellipsis whitespace-nowrap ${textClassName}`}
-            style={titleSize === 'large' ? { font: vars.navBar.titleLarge } : undefined}
-          >
-            {title}
-          </span>
+          <span className={`type-header-16 overflow-hidden text-ellipsis whitespace-nowrap ${textClassName}`}>{title}</span>
         )}
       </div>
 

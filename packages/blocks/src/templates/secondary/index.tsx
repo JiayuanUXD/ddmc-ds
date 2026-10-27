@@ -69,7 +69,6 @@ export const secondaryTemplate = defineTemplate({
       <NavBar
         appearance={immersive ? 'immersive' : 'standard'}
         title={props.title}
-        titleSize={props.titleSize}
         showCart={props.showCart}
         badge={props.badge}
         showShare={props.showShare}
