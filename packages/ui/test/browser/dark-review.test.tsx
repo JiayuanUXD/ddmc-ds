@@ -115,27 +115,30 @@ describe('底部导航 TabBar（Figma J8ggVhfJYKHceGctw21hOo 2102:33436 分类�
   it('2102:33440、2102:33450、2102:33451 未选中的切图图标：夜间换成 #F9F9F9 的单色图层（切图隐藏）；浅色仍画原切图', async () => {
     const dark = await renderTabBar('dark')
     for (const tab of [dark.tabs[0]!, dark.tabs[2]!, dark.tabs[3]!]) {
-      const tints = [...tab.querySelectorAll<HTMLElement>('[data-part="tinted-img"]')]
+      const layer = visibleIconLayer(tab)
+      const tints = [...layer.querySelectorAll<HTMLElement>('[data-part="tinted-img"]')]
       expect(tints.length, tab.textContent!).toBe(1)
       expect(getComputedStyle(tints[0]!).display).toBe('block')
       expect(getComputedStyle(tints[0]!).backgroundColor).toBe(rgb('#F9F9F9'))
-      for (const img of tab.querySelectorAll('img')) expect(getComputedStyle(img).display, tab.textContent!).toBe('none')
+      for (const img of layer.querySelectorAll('img')) expect(getComputedStyle(img).display, tab.textContent!).toBe('none')
     }
     await dark.screen.unmount()
     const light = await renderTabBar('light')
     for (const tab of light.tabs) {
-      for (const t of tab.querySelectorAll('[data-part="tinted-img"]')) expect(getComputedStyle(t).display).toBe('none')
-      for (const img of tab.querySelectorAll('img')) expect(getComputedStyle(img).display).toBe('block')
+      const layer = visibleIconLayer(tab)
+      for (const t of layer.querySelectorAll('[data-part="tinted-img"]')) expect(getComputedStyle(t).display).toBe('none')
+      for (const img of layer.querySelectorAll('img')) expect(getComputedStyle(img).display).toBe('block')
     }
   })
 
   it('2102:33444 选中的分类：绿色渐变块不变（仍是原切图），线条换成 #F9F9F9；文字未选中 #999999（2102:33441）、选中 #00B740（2102:33445）', async () => {
     const dark = await renderTabBar('dark')
     const selected = dark.tabs[1]!
-    const imgs = [...selected.querySelectorAll('img')]
+    const layer = visibleIconLayer(selected)
+    const imgs = [...layer.querySelectorAll('img')]
     const shown = imgs.filter((i) => getComputedStyle(i).display !== 'none')
     expect(shown, '渐变块').toHaveLength(1)
-    const tints = [...selected.querySelectorAll<HTMLElement>('[data-part="tinted-img"]')]
+    const tints = [...layer.querySelectorAll<HTMLElement>('[data-part="tinted-img"]')]
     expect(tints).toHaveLength(1)
     expect(getComputedStyle(tints[0]!).backgroundColor).toBe(rgb('#F9F9F9'))
     const label = (tab: HTMLElement) => getComputedStyle(tab.querySelector('span.type-standard-11')!).color
@@ -356,6 +359,16 @@ const contrast = (a: string, b: string) => {
   return (hi! + 0.05) / (lo! + 0.05)
 }
 
+/** 精确复刻图标（iconAsset）现在是「选中/未选中两套图层同时挂载」（切换动画用，见 tab-bar-icon-swap.css）：
+ * 视觉上只显示 data-state 对应的那一套，另一套只是 opacity 0。暗色断言只看当前显示的那一层，避免把
+ * 隐藏层里的 img / 单色图层也算进来（隐藏层的 img 在 Light-only 开关下 display 是 block）。 */
+const visibleIconLayer = (tab: HTMLElement): HTMLElement => {
+  const swap = tab.querySelector<HTMLElement>('.tab-bar-icon-swap')
+  if (!swap) throw new Error('tab 里没有精确复刻图标容器 .tab-bar-icon-swap')
+  const state = swap.dataset.state ?? 'default'
+  return tab.querySelector<HTMLElement>(`.tab-bar-icon-swap__layer[data-layer="${state}"]`)!
+}
+
 describe('底部导航每个切图图标夜间都看得见（评审 I1：6-tab 示例里的「榜单」）', () => {
   it('Figma J8ggVhfJYKHceGctw21hOo 2102:33436；6-tab 示例夜间，每个未选中 tab 的切图都换成单色图层（原切图不显示），与底部导航底的对比不低于 3:1', async () => {
     const d = demos.TabBar!.find((x) => x.name === 'six-tab')!
@@ -365,9 +378,10 @@ describe('底部导航每个切图图标夜间都看得见（评审 I1：6-tab �
     const unselected = [...bar.querySelectorAll<HTMLElement>('[role="tab"][aria-selected="false"]')]
     expect(unselected.map((t) => t.textContent)).toEqual(['首页', '分类', '榜单', '购物车', '我的'])
     for (const tab of unselected) {
-      const shown = [...tab.querySelectorAll('img')].filter((i) => getComputedStyle(i).display !== 'none')
+      const layer = visibleIconLayer(tab)
+      const shown = [...layer.querySelectorAll('img')].filter((i) => getComputedStyle(i).display !== 'none')
       expect(shown, `${tab.textContent} 夜间还显示原切图`).toHaveLength(0)
-      const tints = [...tab.querySelectorAll<HTMLElement>('[data-part="tinted-img"]')].filter((t) => getComputedStyle(t).display !== 'none')
+      const tints = [...layer.querySelectorAll<HTMLElement>('[data-part="tinted-img"]')].filter((t) => getComputedStyle(t).display !== 'none')
       expect(tints.length, `${tab.textContent} 没有单色图层`).toBeGreaterThan(0)
       for (const t of tints) expect(contrast(getComputedStyle(t).backgroundColor, barBg), tab.textContent!).toBeGreaterThanOrEqual(3)
     }

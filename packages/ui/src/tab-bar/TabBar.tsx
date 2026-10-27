@@ -11,6 +11,7 @@ import type { IconName } from '../icon/names.js'
 import { LayeredImage, LayerImg } from '../layered-image.js'
 import { AI_CIRCLE_SRC, AI_TEXT_LAYER, TAB_ICON_ASSET_LAYERS } from './assets/layers.js'
 import type { TabBarIconAssetKey } from './assets/layers.js'
+import './tab-bar-icon-swap.css'
 import { tabBarMeta } from './tab-bar.meta.js'
 
 export type { TabBarIconAssetKey } from './assets/layers.js'
@@ -64,10 +65,15 @@ export { wrapIndex } from '../behavior/roving-focus.js'
  * （见 rules.md 的 iconAsset 补充说明）。「吃什么」以外的容器都 `overflow:hidden`
  * （「吃什么」的 Union 轮廓本来就略微溢出，见 assets/layers.ts 的 `overflowHidden`）。分层渲染
  * 用共享的 `LayeredImage`（Track C：与 LocationBar 的福利中心图形共用同一份实现，不再各自维护一份
- * LayerImg 拷贝，见 `src/layered-image.tsx`）。 */
+ * LayerImg 拷贝，见 `src/layered-image.tsx`）。
+ *
+ * 选中/未选中切换动画（设计负责人 2026-10-27 决定）：两套分层图**始终同时挂载**、绝对定位重叠在
+ * 同一个 30×30 容器里，由 `data-state` 决定哪一套可见；切换时按 `tab-bar-icon-swap.css` 的
+ * 透明度 + 轻微缩放做交叉过渡（200ms、标准缓动，`prefers-reduced-motion` 下直接切换）。这样做的
+ * 原因是精确复刻的选中/未选中是两套完全不同的图层组合，直接换图只能瞬切；两套叠放不改变布局尺寸，
+ * 也不会让相邻 tab 跳动。 */
 function TabBarAssetIcon({ assetKey, selected }: { assetKey: TabBarIconAssetKey; selected: boolean }) {
   const spec = TAB_ICON_ASSET_LAYERS[assetKey]
-  const layers = selected ? spec.selected : spec.default
   return (
     <div
       style={{
@@ -78,7 +84,13 @@ function TabBarAssetIcon({ assetKey, selected }: { assetKey: TabBarIconAssetKey;
         flexShrink: 0,
       }}
     >
-      <LayeredImage layers={layers} />
+      <span className="tab-bar-icon-swap" data-state={selected ? 'selected' : 'default'} aria-hidden="true">
+        {(['default', 'selected'] as const).map((state) => (
+          <span key={state} className="tab-bar-icon-swap__layer" data-layer={state}>
+            <LayeredImage layers={spec[state]} />
+          </span>
+        ))}
+      </span>
     </div>
   )
 }
@@ -193,7 +205,7 @@ export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator
                       />
                     )}
                   </span>
-                  <span className={['type-standard-11 whitespace-nowrap', selected ? 'text-brand' : 'text-secondary'].join(' ')}>{item.label}</span>
+                  <span className={['tab-bar-label', 'type-standard-11', 'whitespace-nowrap', selected ? 'text-brand' : 'text-secondary'].join(' ')}>{item.label}</span>
                 </>
               )}
             </button>

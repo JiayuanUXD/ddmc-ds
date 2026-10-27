@@ -158,7 +158,7 @@ describe('TabBar（SSR 渲染：tablist 语义、roving tabindex、Badge 复用�
   })
 })
 
-describe('TabBar：iconAsset 原始分层图形（fix round 1，P3-R19/P3-R20）', () => {
+describe('TabBar：iconAsset 原始分层图形（fix round 1，P3-R19/P3-R20；2026-10-27 起五个一级页默认）', () => {
   const ITEMS_WITH_ASSET = [
     { key: 'home', label: '首页', icon: 'Home' as const, iconAsset: 'home' as const },
     { key: 'category', label: '分类', icon: 'Category' as const, iconAsset: 'category' as const },
@@ -172,24 +172,51 @@ describe('TabBar：iconAsset 原始分层图形（fix round 1，P3-R19/P3-R20）
     expect(cartButtonHtml).toContain('data-ddmc-component="Icon"')
   })
 
-  it('iconAsset 存在且未选中：渲染 default 层资产（<img>），不再渲染 <Icon>', () => {
+  it('iconAsset 存在：选中/未选中两套图层始终同时挂载（供切换动画交叉淡入淡出），data-state 决定哪一套可见', () => {
     const html = renderToStaticMarkup(<TabBar items={ITEMS_WITH_ASSET} defaultValue="cart" onChange={() => {}} />)
     const homeTag = tabOpenTag(html, '首页')
     const homeButtonHtml = html.slice(html.indexOf(homeTag), html.indexOf('首页<'))
-    expect(homeButtonHtml).not.toContain('data-ddmc-component="Icon"')
+    // 未选中 -> data-state="default"；两套资产都已经渲染（选中态那套靠 CSS 透明度 0 隐藏，不卸载，切换时才有过渡）
+    expect(homeButtonHtml).toContain('data-state="default"')
+    expect(homeButtonHtml).toContain('data-layer="default"')
+    expect(homeButtonHtml).toContain('data-layer="selected"')
     expect(homeButtonHtml).toContain(htmlAttrEscape(TAB_ICON_ASSET_LAYERS.home.default[0]!.src))
-    expect(homeButtonHtml).not.toContain(htmlAttrEscape(TAB_ICON_ASSET_LAYERS.home.selected[0]!.src))
+    expect(homeButtonHtml).toContain(htmlAttrEscape(TAB_ICON_ASSET_LAYERS.home.selected[0]!.src))
+    expect(homeButtonHtml).not.toContain('data-ddmc-component="Icon"')
   })
 
-  it('iconAsset 存在且选中：按登记的层序渲染 selected 的每一层（背景渐变在前、轮廓在后）', () => {
+  it('iconAsset 存在且选中：data-state="selected"，selected 的每一层按登记层序渲染（背景渐变在前、轮廓在后）', () => {
     const html = renderToStaticMarkup(<TabBar items={ITEMS_WITH_ASSET} defaultValue="home" onChange={() => {}} />)
     const homeTag = tabOpenTag(html, '首页')
     const homeButtonHtml = html.slice(html.indexOf(homeTag), html.indexOf('首页<'))
-    const bgSrc = htmlAttrEscape(TAB_ICON_ASSET_LAYERS.home.selected[0]!.src)
-    const iconSrc = htmlAttrEscape(TAB_ICON_ASSET_LAYERS.home.selected[1]!.src)
-    expect(homeButtonHtml).toContain(bgSrc)
-    expect(homeButtonHtml).toContain(iconSrc)
-    expect(homeButtonHtml.indexOf(bgSrc)).toBeLessThan(homeButtonHtml.indexOf(iconSrc))
+    expect(homeButtonHtml).toContain('data-state="selected"')
+    // 两套图层都渲染后，不能再用「src 在整个按钮 HTML 里的位置」比较层序：SVG 内联成 data URI 后两个
+    // 图标的字符串开头有一段共同前缀（svg 包装属性），选中图标的 src 可能先在未选中层里被 indexOf 命中。
+    // 只比较「selected 图层内部」的层序——取 data-layer="selected" 之后的片段，按 inset 定位
+    // （背景层与轮廓层的 inset 不同，字符串唯一）。
+    const selectedLayerHtml = homeButtonHtml.slice(homeButtonHtml.indexOf('data-layer="selected"'))
+    expect(selectedLayerHtml).toContain(htmlAttrEscape(TAB_ICON_ASSET_LAYERS.home.selected[0]!.src))
+    expect(selectedLayerHtml).toContain(htmlAttrEscape(TAB_ICON_ASSET_LAYERS.home.selected[1]!.src))
+    const bgInset = TAB_ICON_ASSET_LAYERS.home.selected[0]!.inset
+    const iconInset = TAB_ICON_ASSET_LAYERS.home.selected[1]!.inset
+    expect(bgInset).not.toBe(iconInset)
+    expect(selectedLayerHtml.indexOf(bgInset)).toBeLessThan(selectedLayerHtml.indexOf(iconInset))
+  })
+
+  it('切换选中值后 data-state 跟着变（受控/非受控都走同一个 selected 计算）', () => {
+    const selectedHtml = renderToStaticMarkup(<TabBar items={ITEMS_WITH_ASSET} value="home" onChange={() => {}} />)
+    const selectedHome = selectedHtml.slice(selectedHtml.indexOf(tabOpenTag(selectedHtml, '首页')), selectedHtml.indexOf('首页<'))
+    expect(selectedHome).toContain('data-state="selected"')
+
+    const unselectedHtml = renderToStaticMarkup(<TabBar items={ITEMS_WITH_ASSET} value="cart" onChange={() => {}} />)
+    const unselectedHome = unselectedHtml.slice(unselectedHtml.indexOf(tabOpenTag(unselectedHtml, '首页')), unselectedHtml.indexOf('首页<'))
+    expect(unselectedHome).toContain('data-state="default"')
+  })
+
+  it('文案带 tab-bar-label（与图标同节奏的颜色过渡类）', () => {
+    const html = renderToStaticMarkup(<TabBar items={ITEMS_WITH_ASSET} defaultValue="home" onChange={() => {}} />)
+    const homeButtonHtml = html.slice(html.indexOf(tabOpenTag(html, '首页')), html.indexOf('首页<'))
+    expect(homeButtonHtml).toContain('tab-bar-label')
   })
 
   it('「吃什么」的资产容器不裁切（不设 overflow:hidden），其余 tab 的容器裁切', () => {
@@ -209,10 +236,11 @@ describe('TabBar：iconAsset 原始分层图形（fix round 1，P3-R19/P3-R20）
     const unselected = renderToStaticMarkup(<TabBar items={items} onChange={() => {}} />)
     expect(unselected).toContain(htmlAttrEscape(TAB_ICON_ASSET_LAYERS.rank.default[0]!.src))
     expect(unselected).toContain(TAB_ICON_ASSET_LAYERS.rank.default[0]!.inset)
+    expect(unselected).toContain('data-state="default"')
 
     const selected = renderToStaticMarkup(<TabBar items={items} defaultValue="rank" onChange={() => {}} />)
     expect(selected).toContain(htmlAttrEscape(TAB_ICON_ASSET_LAYERS.rank.selected[0]!.src))
-    expect(selected).not.toContain(htmlAttrEscape(TAB_ICON_ASSET_LAYERS.rank.default[0]!.src))
+    expect(selected).toContain('data-state="selected"')
   })
 })
 

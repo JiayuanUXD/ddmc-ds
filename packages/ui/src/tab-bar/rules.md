@@ -17,11 +17,12 @@
 
 | 场景 | 用法 |
 |------|------|
-| 标准 tab（图标 + 文案，通用配色路径） | 每项传 `icon`（`<Icon>` 图标名）+ `label` |
-| 标准 tab 且要用原始分层图形（fix round 1） | 该项额外传 `iconAsset`（`home`/`category`/`eat`/`rank`/`cart`/`mine` 之一），忽略 `icon`/`selectedIcon`，见「决策：iconAsset」 |
+| **App 五个一级页（默认）**：首页、分类、吃什么、购物车、我的 | 每项传 `iconAsset`（`home`/`category`/`eat`/`cart`/`mine`），30×30 原始分层图，选中/未选中切换带过渡动画，见「决策：图标统一精确复刻」与「决策：选中/未选中切换动画」 |
+| 通用配色路径（6 个标准 tab 之外的图标兜底） | 每项传 `icon`（`<Icon>` 图标名）+ `label`，选中态用颜色区分，见「决策：选中态视觉改由颜色区分」 |
+| 标准 tab 且要用原始分层图形 | 该项额外传 `iconAsset`（`home`/`category`/`eat`/`rank`/`cart`/`mine` 之一），忽略 `icon`/`selectedIcon` |
 | 需要角标提示（如购物车数量） | 该项传 `badge`，形状与 `Badge` 组件一致（`type`/`count`/`max`/`showZero`/`text`）；`variant:"ai"` 不适用 |
 | 选中态用不同图案（而不只是变色，仅通用配色路径） | 该项额外传 `selectedIcon`（`iconAsset` 存在时不生效） |
-| 设计稿的"AI 广告位"（38×38 渐变圆+"Ai✦"文字，fix round 1） | 该项传 `variant: 'ai'`，不需要 `icon`，见「决策：AI 广告位」 |
+| 设计稿的"AI 广告位"（38×38 渐变圆+"Ai✦"文字） | 该项传 `variant: 'ai'`，不需要 `icon`；这是组件保留的可选能力，**App 五个一级页不再使用**（设计负责人 2026-10-27 决定），见「决策：AI 广告位」 |
 | 页面外层已经有一条 Home Indicator，不想重复叠加 | `showHomeIndicator={false}` |
 
 ## 关键 Props
@@ -32,9 +33,11 @@
   「决策：手动激活」）
 - `showHomeIndicator`：默认 `true`
 - `ariaLabel`：`role="tablist"` 的无障碍名称，默认 `"主导航"`，可覆盖（CONVENTIONS.md §5）
-- `items[].icon`：标准 tab 必填（`variant:"ai"` 的广告位 tab 不需要，类型上放宽为可选）
-- `items[].iconAsset`：可选，见「决策：选中态视觉改由颜色区分」一节的 iconAsset 补充
-- `items[].variant`：可选，`'ai'` 对应设计稿广告位，见「决策：AI 广告位」
+- `items[].icon`：标准 tab 必填（`variant:"ai"` 的广告位 tab 不需要，类型上放宽为可选）；五个一级页统一用
+  `iconAsset`，不传它时 `icon` 是通用配色路径的兜底
+- `items[].iconAsset`：可选；App 五个一级页默认传（见「决策：图标统一精确复刻」），选中/未选中切换
+  有过渡动画，见「决策：选中/未选中切换动画」
+- `items[].variant`：可选，`'ai'` 对应设计稿广告位；是可选用法，App 五个一级页不再使用，见「决策：AI 广告位」
 
 ## 决策：tablist 语义 + 手动激活（task-11-rulings.md 裁决 1）
 
@@ -57,6 +60,11 @@
 `activeIndex`/`useEffect`。
 
 ## 决策：选中态视觉改由颜色区分，不复刻设计稿的多层渐变图案
+
+> **2026-10-27 更新**：设计负责人决定 App 五个一级页（首页、分类、吃什么、购物车、我的）统一走
+> `iconAsset` 精确复刻（见下面「决策：图标统一精确复刻」），本章的「颜色区分」降级为**通用兜底路径**：
+> 只用在 6 个标准 tab 之外的图标/场景，不再是页面底部导航的默认样式。本章的推理（`<Icon>` 表达不了
+> 多层渐变）仍然成立，只是页面已经改用 `<Icon>` 之外的静态资产路径。
 
 设计稿底部导航每个 tab 图标的选中/未选中态是两套完全不同的图形（如「首页」未选中是纯轮廓，选中是叠加
 渐变色底的轮廓）。本设计系统的 `<Icon>` 是单色线性图标库（通过
@@ -101,7 +109,55 @@
 既有规则执行。**`iconAsset` 存在时不适用这条规则**：那条路径渲染的是搬运来的原始资产（不经过
 `<Icon>`），容器按原尺寸 30×30（`size['30']`），见上一条决策。
 
+## 决策：图标统一精确复刻（设计负责人 2026-10-27）
+
+**底部导航的五个 tab（首页、分类、吃什么、购物车、我的）统一用 `iconAsset` 精确复刻路径的样式**，
+不再用通用配色路径的 24px 单色线性图标；页面骨架（`PrimaryTemplate`）与组件文档的默认示例都用同一套
+数据，避免"文档里的默认样式"和页面不一致。具体：
+
+- 五个 tab 各自传 `iconAsset`：`home`/`category`/`eat`/`cart`/`mine`，渲染 30×30 原始分层图
+  （选中/未选中两套图层组合，见 `assets/layers.ts`）；
+- 中间的「吃什么」是标准 tab（图标 + 文案），**不再是 AI 广告位**：之前 `PrimaryTemplate` 把中间一格
+  渲染成 `variant:'ai'` 的渐变圆 + "Ai✦"，这次统一后五个一级页的底部导航是五个标准 tab。组件的
+  `variant:'ai'` 能力保留（仍可显式使用，见「决策：AI 广告位」），只是页面默认不再用它；
+- 「吃什么」页还没有落地页面配置，点击该 tab 的跳转载荷仍是中文页名「吃什么」（与之前一致，见
+  `PrimaryTemplate` 的 `TAB_PAGES`）；
+- 组件文档的默认示例同步换成精确复刻五 tab；通用配色路径单独留一个 `generic-icons` 示例，说明
+  6 个标准 tab 之外的图标仍可用 `icon`/`selectedIcon` 兜底。
+
+**为什么不再两套并存**：同一屏底部导航里混用 24px 单色图标和 30px 分层图，选中态一个变色、一个换图，
+视觉上不统一；精确复刻资产本来就是按设计稿 1:1 搬过来的，页面用它是更诚实的还原方式。
+
+## 决策：选中/未选中切换动画（设计负责人 2026-10-27）
+
+**方案：交叉淡入淡出 + 轻微缩放（crossfade + pop）**，只作用于 `iconAsset` 路径的图标，文字颜色同节奏过渡。
+
+| 项 | 取值 | 依据 |
+|---|---|---|
+| 过渡对象 | 选中/未选中两套分层图（同时挂载、绝对定位重叠） | 两套图是不同图形组合，直接换图只能瞬切 |
+| 过渡方式 | 旧图层淡出并缩到 88%，新图层从 88% 放大到 100% 并淡入；方向反过来时对称 | 轻微"弹一下"给出选中反馈，不改变布局尺寸、不引起相邻 tab 跳动 |
+| 时长 | `motion.duration.normal`（200ms） | 沿用既有语义动效值（与 Switch 的过渡同一档），不新增 token |
+| 缓动 | `motion.easing.standard`（`cubic-bezier(0.4, 0, 0.2, 1)`） | 无明确"进入/退出"方向的状态切换用标准曲线 |
+| 文字颜色 | `text-secondary` → `text-brand`，同时长过渡 | 与图标同步，避免图标动、文字瞬变 |
+| 减少动效 | `prefers-reduced-motion: reduce` 时去掉过渡、直接切到最终状态 | 无障碍要求；最终视觉不变 |
+
+实现上：`TabBarAssetIcon` 把 `spec.default`/`spec.selected` 两套图层都渲染进同一个 30×30 容器，由
+`data-state`（`default`/`selected`）决定哪一套可见；过渡写在 `tab-bar-icon-swap.css`（组件目录内的
+样式文件，由 `TabBar.tsx` import），时长/曲线用 `--motion-duration-normal`/`--motion-easing-standard`
+两个设计变量，不写字面量。两套图层始终 `aria-hidden`（图标是装饰，无障碍名称来自 tab 文案与
+`aria-label`），动画不产生额外读屏内容。
+
+**动画不适用于通用配色路径**：那条路径是 `<Icon>` 换颜色/换图案，没有两套图层可交叉淡化；它只作为
+兜底，见上一条决策。
+
+**UI 走查要点**：切换时图标不能有位移（容器尺寸/位置不变）、不能遮挡相邻 tab、不能因缩放被 30×30 容器
+裁掉（缩放只往小走，`overflow:hidden` 的容器也不会裁）；减少动效开启时不得有任何过渡时间。
+
 ## 决策：AI 广告位改为 `variant: 'ai'`（fix round 1，P3-R19 控制方裁决推翻原结论）
+
+> **2026-10-27 更新**：设计负责人决定五个一级页的底部导航统一为五个精确复刻标准 tab，中间一格是
+> 「吃什么」而不是 AI 广告位，页面默认不再使用 `variant:'ai'`。本节保留的 `variant:'ai'` 仍是组件的
+> 可用能力（有需要时显式传即可），但不再是页面默认样式。
 
 **fix round 1 之前的结论（已推翻；原文见历史记录，这里只转述）：** 中间一格（38×38 渐变圆 + "Ai✦"
 文字，无 label）点击时与其它 tab 共用同一个切换回调，只是视觉不同；task-11-rulings.md 裁决 2 第 4 条只在
@@ -139,11 +195,30 @@ TabBar 的总高因此是 44 + 34 = 78；不另造一个"TabBar 专属总高"组
 
 ## 示例
 
+App 默认（五个一级页：精确复刻 tab + 购物车角标）：
+
+```tsx
+<TabBar
+  items={[
+    { key: 'home', label: '首页', iconAsset: 'home' },
+    { key: 'category', label: '分类', iconAsset: 'category' },
+    { key: 'eat', label: '吃什么', iconAsset: 'eat' },
+    { key: 'cart', label: '购物车', iconAsset: 'cart', badge: { count: cartCount } },
+    { key: 'mine', label: '我的', iconAsset: 'mine' },
+  ]}
+  value={currentTab}
+  onChange={({ key }) => setCurrentTab(key)}
+/>
+```
+
+通用配色路径（6 个标准 tab 之外的图标兜底，如新增的一级页面）：
+
 ```tsx
 <TabBar
   items={[
     { key: 'home', label: '首页', icon: 'Home' },
     { key: 'category', label: '分类', icon: 'Category' },
+    { key: 'newPage', label: '新页面', icon: 'NewPageIcon' },
     { key: 'cart', label: '购物车', icon: 'Cart', badge: { count: cartCount } },
     { key: 'mine', label: '我的', icon: 'User' },
   ]}
@@ -152,16 +227,16 @@ TabBar 的总高因此是 44 + 34 = 78；不另造一个"TabBar 专属总高"组
 />
 ```
 
-应用主框架（`iconAsset` + `variant:'ai'`，fix round 1）：
+AI 广告位（可选能力，五个一级页不再使用）：
 
 ```tsx
 <TabBar
   items={[
-    { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
-    { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
+    { key: 'home', label: '首页', iconAsset: 'home' },
+    { key: 'category', label: '分类', iconAsset: 'category' },
     { key: 'ai', label: 'AI', variant: 'ai' },
-    { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart', badge: { count: cartCount } },
-    { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
+    { key: 'cart', label: '购物车', iconAsset: 'cart', badge: { count: cartCount } },
+    { key: 'mine', label: '我的', iconAsset: 'mine' },
   ]}
   value={currentTab}
   onChange={({ key }) => setCurrentTab(key)}
@@ -171,14 +246,19 @@ TabBar 的总高因此是 44 + 34 = 78；不另造一个"TabBar 专属总高"组
 ## 常见误用
 
 - 二级页面（商品详情、订单详情等）也显示底部导航（二级页面应隐藏，用 `NavBar` 返回）
-- 方向键移动焦点时期待触发页面跳转（手动激活模式下方向键只移动焦点，Enter/Space 才激活）
+- 方向键移动焦点时期待页面跳转（手动激活模式下方向键只移动焦点，Enter/Space 才激活）
 - 给 `badge` 传裸数字（早期 `badge?: number` 的写法）——本组件的 `badge` 是 Badge 数据形状的对象
   `{ count: n }`，不是裸数字
+- **五个一级页的底部导航又用回 `icon` 的 24px 单色线性图标**：这五个 tab 统一用 `iconAsset` 精确复刻
+  （设计负责人 2026-10-27）；`icon` 只是 6 个标准 tab 之外的兜底
+- **把 AI 广告位当成页面默认用法**：`variant:'ai'` 是保留的可选能力，五个一级页默认是五个标准 tab
 - 图标不用 `icon`/`selectedIcon` 传 `IconName`，改成内联 SVG 或 `<img>`（违反"图标必须用 `<Icon>`
   组件"）——`iconAsset`/`variant:'ai'` 是例外：它们渲染的是搬运来的、组件内部自带的静态资产，不是
   调用方自己内联 SVG，不违反这条规则
 - 给 `variant:'ai'` 的项额外传 `icon`/`iconAsset`/`badge`（没有意义，渲染分支不会用到）
 - 给非 `variant:'ai'` 的标准 tab 漏传 `icon` 也不传 `iconAsset`（两者都没有时该 tab 不会渲染任何图标）
+- 自己写动画/过渡去改 `iconAsset` 图标：切换动画由组件统一提供（见「决策：选中/未选中切换动画」），
+  页面不要给 tab 图标再叠 `transition`
 
 ## 可替代组件
 

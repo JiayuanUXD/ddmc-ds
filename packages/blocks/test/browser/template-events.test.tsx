@@ -39,7 +39,7 @@ describe('PrimaryTemplate：底部 TabBar 的 tabChange', () => {
     expect(onTabChange).toHaveBeenCalledWith({ key: 'category', page: 'category' })
   })
 
-  it('每个 Tab 的载荷 page：首页 home、分类 category、购物车 cart、我的 profile（与 content/pages 的页面 id 一致），中间 AI 位没有页面写中文页名「吃什么」', async () => {
+  it('每个 Tab 的载荷 page：首页 home、分类 category、购物车 cart、我的 profile（与 content/pages 的页面 id 一致），「吃什么」没有页面写中文页名', async () => {
     const onTabChange = vi.fn()
     const screen = await renderPrimary({ handler: ((event: string) => (event === 'tabChange' ? onTabChange : undefined)) as TemplateContext['handler'] })
     for (const name of ['首页', '分类', '吃什么', '我的']) await screen.getByRole('tab', { name }).click()
@@ -49,6 +49,18 @@ describe('PrimaryTemplate：底部 TabBar 的 tabChange', () => {
       { key: 'eat', page: '吃什么' },
       { key: 'mine', page: 'profile' },
     ])
+  })
+
+  // 设计负责人 2026-10-27：五个一级页底部导航统一用精确复刻图标（首页/分类/吃什么/购物车/我的），
+  // 中间不再渲染 AI 广告位。每个标准 tab 的图标容器都会挂两套图层（选中/未选中，切换动画用）。
+  it('底部导航五个 tab 都走精确复刻 iconAsset：每个 tab 都有切换动画容器，不再有 AI 广告位', async () => {
+    const screen = await renderPrimary({ handler: (() => undefined) as TemplateContext['handler'] })
+    const tabs = [...screen.container.querySelectorAll<HTMLElement>('[role="tab"]')]
+    expect(tabs.map((tab) => tab.textContent)).toEqual(['首页', '分类', '吃什么', '购物车', '我的'])
+    for (const tab of tabs) {
+      expect(tab.querySelectorAll('.tab-bar-icon-swap')).toHaveLength(1)
+      expect(tab.querySelectorAll('.tab-bar-icon-swap__layer')).toHaveLength(2)
+    }
   })
 
   it('点当前已选中的 Tab（activeTab: cart 时点「购物车」）不发 tabChange——已经在这一页，不提示跳转', async () => {

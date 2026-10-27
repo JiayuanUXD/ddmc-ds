@@ -41,7 +41,7 @@ const tabBarItemSchema = z.object({
     .meta({
       label: '精确复刻资产',
       description:
-        '传入后忽略 icon/selectedIcon，改用搬运来的原始分层图形按选中/未选中状态渲染（30×30），仅覆盖底部导航的 6 个标准 tab；不传时走 icon/selectedIcon 的通用配色路径，见 rules.md 的 iconAsset 补充说明',
+        '传入后忽略 icon/selectedIcon，改用搬运来的原始分层图形按选中/未选中状态渲染（30×30），仅覆盖底部导航的 6 个标准 tab；五个一级页（首页/分类/吃什么/购物车/我的）统一用这条路径（设计负责人 2026-10-27），选中/未选中切换带交叉淡入淡出动画；不传时走 icon/selectedIcon 的通用配色路径，见 rules.md 的 iconAsset 补充说明',
     }),
   badge: badgeDataSchema.optional().meta({
     label: '角标',
@@ -53,7 +53,7 @@ const tabBarItemSchema = z.object({
     .meta({
       label: '变体',
       description:
-        '不传即标准 tab（图标+文案）。传 "ai" 对应底部导航中间的"AI 广告位"——38×38 渐变圆+"Ai✦"文字，没有 label/badge，无障碍名称改用 label 做 aria-label；参与和标准 tab 完全相同的 onChange/aria-selected/roving tabindex，见 rules.md「决策：AI 广告位」',
+        '不传即标准 tab（图标+文案）。传 "ai" 对应底部导航中间的"AI 广告位"——38×38 渐变圆+"Ai✦"文字，没有 label/badge，无障碍名称改用 label 做 aria-label；参与和标准 tab 完全相同的 onChange/aria-selected/roving tabindex，见 rules.md「决策：AI 广告位」。这是可选能力：设计负责人 2026-10-27 决定五个一级页底部导航统一用精确复刻的五个标准 tab，页面不再使用 AI 广告位',
     }),
 })
 
@@ -91,14 +91,14 @@ export const tabBarContract = defineContract({
   variants: [
     {
       name: 'default',
-      label: '默认（5 个标准 tab）',
+      label: '默认（5 个精确复刻 tab，App 一级页同款）',
       props: {
         items: [
-          { key: 'home', label: '首页', icon: 'Home' },
-          { key: 'category', label: '分类', icon: 'Category' },
-          { key: 'eat', label: '吃什么', icon: 'Burger' },
-          { key: 'cart', label: '购物车', icon: 'Cart' },
-          { key: 'mine', label: '我的', icon: 'User' },
+          { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
+          { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
+          { key: 'eat', label: '吃什么', icon: 'Burger', iconAsset: 'eat' },
+          { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart' },
+          { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
         ],
         defaultValue: 'home',
       },
@@ -108,11 +108,11 @@ export const tabBarContract = defineContract({
       label: '购物车角标（购物车 tab 传购物车商品数量）',
       props: {
         items: [
-          { key: 'home', label: '首页', icon: 'Home' },
-          { key: 'category', label: '分类', icon: 'Category' },
-          { key: 'eat', label: '吃什么', icon: 'Burger' },
-          { key: 'cart', label: '购物车', icon: 'Cart', badge: { count: 3 } },
-          { key: 'mine', label: '我的', icon: 'User' },
+          { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
+          { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
+          { key: 'eat', label: '吃什么', icon: 'Burger', iconAsset: 'eat' },
+          { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart', badge: { count: 3 } },
+          { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
         ],
         defaultValue: 'home',
       },
@@ -122,18 +122,47 @@ export const tabBarContract = defineContract({
       label: '不显示 Home Indicator',
       props: {
         items: [
-          { key: 'home', label: '首页', icon: 'Home' },
-          { key: 'category', label: '分类', icon: 'Category' },
-          { key: 'cart', label: '购物车', icon: 'Cart' },
-          { key: 'mine', label: '我的', icon: 'User' },
+          { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
+          { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
+          { key: 'eat', label: '吃什么', icon: 'Burger', iconAsset: 'eat' },
+          { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart' },
+          { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
         ],
         defaultValue: 'home',
         showHomeIndicator: false,
       },
     },
     {
+      name: 'selected-mine',
+      label: '选中「我的」（对比其余四项的未选中态）',
+      props: {
+        items: [
+          { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
+          { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
+          { key: 'eat', label: '吃什么', icon: 'Burger', iconAsset: 'eat' },
+          { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart' },
+          { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
+        ],
+        defaultValue: 'mine',
+      },
+    },
+    {
+      name: 'generic-icons',
+      label: '通用配色路径（icon/selectedIcon 兜底，非精确复刻）',
+      props: {
+        items: [
+          { key: 'home', label: '首页', icon: 'Home' },
+          { key: 'category', label: '分类', icon: 'Category' },
+          { key: 'eat', label: '吃什么', icon: 'Burger' },
+          { key: 'cart', label: '购物车', icon: 'Cart' },
+          { key: 'mine', label: '我的', icon: 'User' },
+        ],
+        defaultValue: 'home',
+      },
+    },
+    {
       name: 'six-tab',
-      label: '6-tab 全标签（iconAsset 精确复刻）',
+      label: '6-tab 全标签（含榜单，精确复刻）',
       props: {
         items: [
           { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
@@ -148,7 +177,7 @@ export const tabBarContract = defineContract({
     },
     {
       name: 'with-ai-slot',
-      label: '5-tab 含 AI 广告位',
+      label: '5-tab 含 AI 广告位（可选能力，App 一级页不再使用）',
       props: {
         items: [
           { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
