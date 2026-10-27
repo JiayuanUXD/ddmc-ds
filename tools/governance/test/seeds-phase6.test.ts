@@ -143,17 +143,18 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
   // D2 起组件值按规则推出的、推不出的也列在这里（评审修复后 58、39）；D3 加两个夜间专用图层（按规则推出）
   // D4：品控溯源标题字的渐变与叠加层从按规则推出改为推不出（卡片底改深后看不清），字母键底新增为推不出，会员券面额文字从推不出改按夜间稿
   // 设计负责人 2026-10-14：会员·文字（推不出）、价格·会员（对照表）改为按规则推出（会员文字夜间对比度不低于 4.5:1）
-  it('tokens.darkDerived：列出没照对照表逐值取的 24 个语义颜色（按规则推出 20、推不出 4）与 100 个组件值（按规则推出 59、推不出 41），每条带推导理由', () => {
+  // 设计负责人 2026-10-27：标题栏高度统一为 42（NavBar 改用 nav-bar.height）+ 沉浸式页头压暗层（secondary-template.header-scrim，按规则推出）→ 组件值按规则推出 59 → 60
+  it('tokens.darkDerived：列出没照对照表逐值取的 24 个语义颜色（按规则推出 20、推不出 4）与 101 个组件值（按规则推出 60、推不出 41），每条带推导理由', () => {
     const detail = item('tokens.darkDerived').detail!
     const rule = linePaths(detail, '[按规则推出] ')
     const unresolved = linePaths(detail, '[推不出] ')
     expect(rule.filter(isSemantic).sort()).toEqual(RULE.slice().sort())
     expect(unresolved.filter(isSemantic).sort()).toEqual(UNRESOLVED.slice().sort())
-    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(59)
+    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(60)
     expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(41)
     for (const line of detail.split('\n').filter((l) => l.startsWith('['))) expect(line.split('：').slice(2).join('：').length, line).toBeGreaterThan(20)
     expect(item('tokens.darkDerived').summary).toMatch(/语义颜色按规则推出 20 个、推不出 4 个/)
-    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 59 个、推不出 41 个/)
+    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 60 个、推不出 41 个/)
   })
 
   // 评审修复 I2：分割线按规则取 #2D2D2D，夜间稿的 #515151 是反向证据。设计负责人 2026-10-14 决定分割线取 5 号色 #515151（依据业务页走查标注），
