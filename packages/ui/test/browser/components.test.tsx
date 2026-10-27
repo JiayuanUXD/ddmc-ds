@@ -1553,3 +1553,62 @@ describe('NavBar showService（订单详情标题栏 25708:176038 右侧 Headpho
     expect(without.container.querySelector('[data-part="service"] [data-ddmc-component="Icon"]'), '图标仍然画出').toBeTruthy()
   })
 })
+
+describe('NavBar 交互、触控热区与高度', () => {
+  it('三种配置高度一致：都等于组件值 nav-bar.height（42），不再随内容塌陷', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const expected = Number.parseFloat(values.navBar.height)
+    const configs = [
+      { label: '标准（有返回图标）', node: <NavBar title="商品详情" showCart badge={{ count: 3 }} showShare onBack={() => {}} /> },
+      { label: '无左操作（以前会塌到 18px）', node: <NavBar leftAction="none" title="账号设置" /> },
+      { label: '大号标题 + 无左操作（以前 40px）', node: <NavBar leftAction="none" title="确认订单" titleSize="large" /> },
+    ]
+    for (const { label, node } of configs) {
+      const screen = await render(node)
+      const bar = screen.container.querySelector('[data-ddmc-component="NavBar"]') as HTMLElement
+      expect(bar.getBoundingClientRect().height, `${label} 的高度`).toBeCloseTo(expected, 0)
+      await screen.unmount()
+    }
+  })
+
+  it('左返回、右分享/购物车/客服的热区纵向都达到 size-touch-min，右侧相邻热区不重叠', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const min = touchMinPx()
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <NavBar title="商品详情" showShare showCart showService onBack={() => {}} onSharePress={() => {}} onCartPress={() => {}} onServicePress={() => {}} />
+      </div>,
+    )
+    const back = screen.getByRole('button', { name: '返回' }).element()
+    expectHitBoxHits(back, pinnedHitBox(back, min, 'end'))
+
+    const share = screen.getByRole('button', { name: '分享' }).element()
+    const cart = screen.getByRole('button', { name: '购物车' }).element()
+    const service = screen.getByRole('button', { name: '客服' }).element()
+    const boxes = [share, cart, service].map((el) => verticalOnlyHitBox(el, min))
+    for (const [i, el] of [share, cart, service].entries()) expectHitBoxHits(el, boxes[i]!)
+    expect(boxesOverlap(boxes[0]!, boxes[1]!), '分享与购物车的热区不应重叠').toBe(false)
+    expect(boxesOverlap(boxes[1]!, boxes[2]!), '购物车与客服的热区不应重叠').toBe(false)
+  })
+
+  it('点击与键盘都能触发回调', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const onBack = vi.fn()
+    const onCartPress = vi.fn()
+    const onSharePress = vi.fn()
+    const onServicePress = vi.fn()
+    const screen = await render(
+      <NavBar title="商品详情" showShare showCart showService onBack={onBack} onSharePress={onSharePress} onCartPress={onCartPress} onServicePress={onServicePress} />,
+    )
+    await screen.getByRole('button', { name: '返回' }).click()
+    await screen.getByRole('button', { name: '分享' }).click()
+    await screen.getByRole('button', { name: '购物车' }).click()
+    await screen.getByRole('button', { name: '客服' }).click()
+    expect([onBack, onSharePress, onCartPress, onServicePress].map((fn) => fn.mock.calls.length)).toEqual([1, 1, 1, 1])
+
+    const back = screen.getByRole('button', { name: '返回' }).element() as HTMLElement
+    back.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onBack, '键盘 Enter 也应触发返回').toHaveBeenCalledTimes(2)
+  })
+})

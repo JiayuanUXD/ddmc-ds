@@ -596,6 +596,7 @@
   --search-bar-input-height: 32px;
   --secondary-template-header-backdrop: linear-gradient(180deg, #00B740 62%, #F5F5F5 98%);
   --secondary-template-header-backdrop-height: 196px;
+  --secondary-template-header-scrim: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
   --select-button-disabled-fill: #F4F4F5;
   --select-button-disabled-stroke: #EAEAEB;
   --select-button-gold-fill: #EFD573;

@@ -110,6 +110,15 @@ export const secondaryTemplate = defineTemplate({
         </ScrollableContent>
         {immersive && !backdrop && (
           <div className="absolute inset-x-0 top-0 z-sticky">
+            {/* 沉浸式页头的可读性保护：顶部 60%→透明的压暗层，盖住状态栏与标题栏（组件值
+                secondary-template.header-scrim，无 Figma 出处、待设计负责人确认）。
+                有渐变页头（headerBackdrop）时不再叠，那层品牌绿渐变本身已经提供了对比。 */}
+            <div
+              data-part="header-scrim"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{ backgroundImage: vars.secondaryTemplate.headerScrim }}
+            />
             <StatusBar theme="light" />
             {navBar}
           </div>

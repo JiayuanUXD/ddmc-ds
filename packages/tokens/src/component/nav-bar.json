@@ -20,7 +20,7 @@
           "provisional": true
         }
       },
-      "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。标题栏高度 42px（上下内边距 9 + 24px 内容，设计参考 Figma An7YbG0EWIpL2ha3r1Wd0B 4030:60946）本身就是固定值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。NavBar.tsx 本身的布局不变（内边距 py-9 + 图标 size-24 两条路径本来就等于 42px），这个字段目前只供 Menu 消费，不是 NavBar 自己引用的布局尺寸"
+      "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。标题栏高度 42px（上下内边距 9 + 24px 内容，设计参考 Figma An7YbG0EWIpL2ha3r1Wd0B 4030:60946）本身就是固定值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。2026-10-27 起 NavBar 自己用 min-height 引用这个值：以前没有显式高度，leftAction=\"none\" 且右侧无图标时会塌到标题行高 18px、large 标题无图标时是 40px，同一组件出现三套高度；统一后三种配置都是 42"
     },
     "title-large": {
       "$type": "typography",

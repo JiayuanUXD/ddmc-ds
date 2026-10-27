@@ -2266,6 +2266,28 @@
           }
         }
       }
+    },
+    "header-scrim": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.overlay.mask}",
+          "position": 0
+        },
+        {
+          "color": "rgba(0,0,0,0)",
+          "position": 1
+        }
+      ],
+      "$description": "无出处（待设计负责人确认，治理项 tokens.provisional）：沉浸式页头（透明背景+反白图标叠在主图上）在浅色主图上白图标不可读，这里补一层自上而下从 60% 黑渐变到透明的压暗层（linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%)），覆盖状态栏与标题栏；顶端取语义颜色 color.overlay.mask（浅深色同为 rgba(0,0,0,0.6)，设计负责人 2026-10-16 确认的遮罩取值），夜间取值相同、写在 secondary-template.dark.json（darkBasis=rule）。60% 与渐变的终止位置是工程默认值，不是设计稿取值——设计负责人给出手值后按手值改，或改为按主图亮度自动决定",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "二级页·沉浸式页头压暗渐变",
+          "provisional": true,
+          "figmaPath": "secondary-template/header-scrim",
+          "angle": 180
+        }
+      }
     }
   },
   "shadow": {

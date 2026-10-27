@@ -1,0 +1,24 @@
+{
+  "secondary-template": {
+    "header-scrim": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.overlay.mask}",
+          "position": 0
+        },
+        {
+          "color": "rgba(0,0,0,0)",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出、夜间不变：沉浸式页头的压暗层在浅色、深色下相同（遮罩黑色 60% 是浅深色统一取值，设计负责人 2026-10-16 确认），渐变色标个数与位置不变，只是重写一遍以满足「颜色类组件值要么全引用语义颜色、要么有夜间取值」的守卫"
+    }
+  }
+}

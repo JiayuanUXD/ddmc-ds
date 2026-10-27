@@ -36,19 +36,20 @@ export interface NavBarProps {
   className?: string
 }
 
-const sideStyle: CSSProperties = { width: vars.navBar.sideWidth }
+const sideStyle: CSSProperties = { minWidth: vars.navBar.sideWidth }
 
 const markers = componentMarkers(navBarMeta)
 
 /**
- * 二级及以下页面顶部导航栏：`appearance="immersive"` 时透明背景+反白图标，用于叠在商品主图上
- * （按滚动渐变过渡到 standard 的行为放到阶段 4，见 rules.md）。
+ * 二级及以下页面顶部导航栏：`appearance="immersive"` 时透明背景+反白图标，用于叠在商品主图上。
+ * 沉浸式的可读性保护（顶部渐变 scrim）由骨架 `SecondaryTemplate` 加，组件本身只决定文字与图标的颜色
+ * —— 状态栏在 NavBar 之外，只有骨架同时持有两者。
  *
- * 本组件的实际高度由 `py-9`（`space.9`，上下各一份）+ 图标 `size.24` 撑出（42px），不是一个显式
- * `height` 样式——组件值 `nav-bar.height`（fix round 1，P3-R18，`packages/tokens/src/component/
- * nav-bar.json`，出处见其描述）目前只供 `Menu`（菜单顶部偏移）消费，本组件自身
- * 的布局不引用它，也不需要因为多了这个 token 而改动。以后如果本组件自己也需要引用高度（比如页面
- * 布局要在 NavBar 下方留出确切间距），可以直接复用这个 token，不用另外登记。
+ * 高度：根节点用 `min-height` 引用组件值 `nav-bar.height`（42px，出处见 `packages/tokens/src/component/
+ * nav-bar.json`），不再靠内部内边距和图标撑出来。以前没有显式高度时，`leftAction="none"` 且右侧没有
+ * 图标会塌到标题行高 18px，`titleSize="large"` 无图标时是 40px，同一组件出现三套高度。
+ * 用 `min-height` 而不是 `height`：大号标题行高 22 时上下留白自然，将来标题换行也能撑开。
+ * 同一个值也被 `Menu` 用来算菜单顶部偏移。
  */
 export function NavBar({
   appearance = 'standard',
@@ -75,10 +76,15 @@ export function NavBar({
     <div
       {...markers}
       className={['flex w-full items-center justify-between', immersive ? 'bg-transparent' : 'bg-card', className].filter(Boolean).join(' ')}
+      style={{ minHeight: vars.navBar.height }}
     >
       <div className="flex shrink-0 items-center px-9 py-9" style={sideStyle}>
         {leftAction !== 'none' && (
-          <OptionalPressable aria-label={leftAction === 'close' ? '关闭' : '返回'} onPress={onBack} className="flex">
+          <OptionalPressable
+            aria-label={leftAction === 'close' ? '关闭' : '返回'}
+            onPress={onBack}
+            className="relative flex hit-area-min-e"
+          >
             <Icon name={leftAction === 'close' ? 'Close' : 'Left 2'} size={24} className={iconClassName} />
           </OptionalPressable>
         )}
@@ -97,18 +103,18 @@ export function NavBar({
 
       <div className="flex shrink-0 items-center justify-end gap-18 px-9 py-9" style={sideStyle}>
         {rightText != null ? (
-          <OptionalPressable onPress={onRightTextPress} className={`type-header-16 whitespace-nowrap ${textClassName}`}>
+          <OptionalPressable onPress={onRightTextPress} className={`type-header-16 relative whitespace-nowrap hit-area-min-y ${textClassName}`}>
             {rightText}
           </OptionalPressable>
         ) : (
           <>
             {showShare && (
-              <OptionalPressable aria-label="分享" onPress={onSharePress} className="flex">
+              <OptionalPressable aria-label="分享" onPress={onSharePress} className="relative flex hit-area-min-y">
                 <Icon name="Share" size={24} className={iconClassName} />
               </OptionalPressable>
             )}
             {showCart && (
-              <OptionalPressable aria-label="购物车" onPress={onCartPress} className="relative flex">
+              <OptionalPressable aria-label="购物车" onPress={onCartPress} className="relative flex hit-area-min-y">
                 <Icon name="Cart" size={24} className={iconClassName} />
                 {badge != null && (
                   <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} bordered className="absolute -top-4 -right-4" />
@@ -117,7 +123,7 @@ export function NavBar({
             )}
             {showService && (
               // 接手 T13：订单详情标题栏右侧「Headphones」24（25708:176044，描边 #1A1A1A → icon-primary），与其它图标入口同样排在右侧区里（gap 18、pad 9）
-              <OptionalPressable aria-label="客服" data-part="service" onPress={onServicePress} className="flex">
+              <OptionalPressable aria-label="客服" data-part="service" onPress={onServicePress} className="relative flex hit-area-min-y">
                 <Icon name="Headphones" size={24} className={iconClassName} />
               </OptionalPressable>
             )}

@@ -767,7 +767,8 @@ export const vars = {
   },
   "secondaryTemplate": {
     "headerBackdrop": "var(--secondary-template-header-backdrop)",
-    "headerBackdropHeight": "var(--secondary-template-header-backdrop-height)"
+    "headerBackdropHeight": "var(--secondary-template-header-backdrop-height)",
+    "headerScrim": "var(--secondary-template-header-scrim)"
   },
   "selectButton": {
     "disabledFill": "var(--select-button-disabled-fill)",
@@ -2776,7 +2777,17 @@ export const values = {
         "position": 0.98
       }
     ],
-    "headerBackdropHeight": "196px"
+    "headerBackdropHeight": "196px",
+    "headerScrim": [
+      {
+        "color": "rgba(0,0,0,0.6)",
+        "position": 0
+      },
+      {
+        "color": "rgba(0,0,0,0)",
+        "position": 1
+      }
+    ]
   },
   "selectButton": {
     "disabledFill": "#F4F4F5",
@@ -5275,7 +5286,17 @@ export const values = {
           "position": 0.98
         }
       ],
-      "headerBackdropHeight": "196px"
+      "headerBackdropHeight": "196px",
+      "headerScrim": [
+        {
+          "color": "rgba(0,0,0,0.6)",
+          "position": 0
+        },
+        {
+          "color": "rgba(0,0,0,0)",
+          "position": 1
+        }
+      ]
     },
     "selectButton": {
       "disabledFill": "#F4F4F5",
