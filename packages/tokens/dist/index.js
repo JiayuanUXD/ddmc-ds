@@ -2223,7 +2223,7 @@ export const values = {
     }
   },
   "navBar": {
-    "height": "42px",
+    "height": "44px",
     "sideWidth": "125px"
   },
   "noticeBar": {
@@ -4763,7 +4763,7 @@ export const values = {
       "frenzyWidth": "60px"
     },
     "navBar": {
-      "height": "42px",
+      "height": "44px",
       "sideWidth": "125px"
     },
     "noticeBar": {

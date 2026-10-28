@@ -1599,7 +1599,7 @@ describe('NavBar showService（订单详情标题栏 25708:176038 右侧 Headpho
 })
 
 describe('NavBar 交互、触控热区与高度', () => {
-  it('各种配置高度一致：都等于组件值 nav-bar.height（42），不再随内容塌陷', async () => {
+  it('各种配置高度一致：都等于组件值 nav-bar.height（44），不再随内容塌陷', async () => {
     await page.viewport(DEVICE.width, DEVICE.height)
     const expected = Number.parseFloat(values.navBar.height)
     const configs = [

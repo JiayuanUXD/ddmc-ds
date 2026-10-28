@@ -372,7 +372,7 @@
   --motion-easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
   --motion-easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
   --motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --nav-bar-height: 42px;
+  --nav-bar-height: 44px;
   --nav-bar-side-width: 125px;
   --notice-bar-action-text: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --notice-bar-bg-dark: #3C3C3C;

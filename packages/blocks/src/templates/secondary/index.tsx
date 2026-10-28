@@ -33,7 +33,8 @@ function ScrollableContent({ children }: { children?: ReactNode }) {
  * 高 secondary-template.header-backdrop-height、渐变 secondary-template.header-backdrop，不接收指针），头部与插槽内容用 `relative` 包住——
  * 后出现的定位元素画在上面，所以头部与所有楼层都在背景之上；整个外层在可滚动内容区里，背景随内容一起滚动（与一级页 HeroLayer 同样做法）。
  * 帧里头部（25720:188898：StatusBar 25720:188899 + 标题行 25720:188900）是内容列 Frame 59 的第一项、和卡片一起排版，所以这里也把头部放进内容流，
- * 楼层从标题栏下方开始。标题行在帧里高 44，NavBar 保持 42（Q10 取 A，治理项 rules.navBarHeightConflict）。
+ * 楼层从标题栏下方开始。标题行在帧里高 44，组件值 `nav-bar.height` 2026-10-28 起也是 44，头部 59 + 44 = 103 与帧一致
+ *（治理项 rules.navBarHeightConflict 结案）。
  * 组件暗黑模式 D3：渐变页头是「背景图」，暗黑模式下在渐变上再叠一层 60% 黑（withImageDim，对照表规则「背景图叠加60%的黑色」），
  * 浅色下这一层全透明、像素不变。
  */

@@ -1976,8 +1976,8 @@
   "nav-bar": {
     "height": {
       "$type": "dimension",
-      "$value": "42px",
-      "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。标题栏高度 42px（上下内边距 9 + 24px 内容，设计参考 Figma An7YbG0EWIpL2ha3r1Wd0B 4030:60946）本身就是固定值，不是需要反推的估算值，登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移，不再自己重复这个公式。2026-10-27 起 NavBar 自己用 min-height 引用这个值：以前没有显式高度，leftAction=\"none\" 且右侧无图标时会塌到标题行高 18px，同一组件出现两套高度；统一后各种配置都是 42",
+      "$value": "44px",
+      "$description": "阶段 3 任务 10 fix round 1（P3-R18）：Task 10 落地 Menu 时需要推出「菜单顶部偏移」=安全区+标题栏高度，但 NavBar 自己没有登记显式的高度组件值，只能临时按内部布局公式（2×space.9 + size.24）反推。登记为组件值后 Menu.tsx 用 calc(var(--layout-safe-area-top) + var(--nav-bar-height)) 算菜单顶部偏移。2026-10-27 起 NavBar 自己用 min-height 引用这个值：以前没有显式高度，leftAction=\"none\" 且右侧无图标时会塌到标题行高 18px，同一组件出现两套高度。取值 2026-10-28 由 42 改为 44（设计负责人决定，治理项 rules.navBarHeightConflict）：取 Figma AJikPirZmrpaP59L6Gqhnn 提单页帧的标题行 25720:188900 高 44（返回区 pad 10/0/10/9 + 24 图标）；改后提单页头部 59+44=103 与帧一致，而订单详情帧 25708:176038 的标题行是 42，订单详情页因此比自己的帧高 2px。内部布局不变（py-9 + size.24 = 42），多出的 2px 由 min-height 均匀分到上下（上下内边距各 10）。",
       "$extensions": {
         "com.ddmc": {
           "label": "标题栏·高度",

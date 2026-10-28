@@ -314,6 +314,18 @@
       "note": "设计负责人授权按推荐执行（2026-09-30）：Q7 取 C 不变。整体评审 I-2：detail 里订单详情「加购物车」的绑定按接手 T16 之后的实情改写——原来 increment 页面变量 cartCount + toast「已加入购物车」，帧里没有显示购物车计数的位置，导出页点了看不到任何变化，T16 逐页点击判为「只弹 toast」，改为 navigate cart 并删除没有读者的 cartCount；这一改动待设计负责人认可（最终验收记录 §8）。其余内容不变（红包错放在本项 detail 里的说明照旧记录在案）。",
       "decidedAt": "2026-10-08",
       "decidedBy": "Claude Code（设计负责人授权）"
+    },
+    {
+      "id": "rules.navBarHeightConflict",
+      "phase": 5,
+      "kind": "rule",
+      "title": "标题栏高度：订单详情帧 42 与提单页帧 44 不一致（Q10）",
+      "summary": "现状：订单详情帧的 TitleBar（AJikPirZmrpaP59L6Gqhnn 25708:176038）高 42，与 ddds 标题栏（src/components/标题栏/标题栏.tsx:4「高度 42px」）、组件值 nav-bar.height 一致；提单页帧的标题行（25720:188900）高 44（返回区 pad 10/0/10/9 + 24 图标）。接手 T12 提单页沿用 NavBar（42），头部总高 59 + 42 = 101，比帧（103）少 2，下面的楼层整体上移 2。选项：A 保持 42；B 提单页单独 44（给 NavBar 加高度档位或页面自己画标题行）；C 统一改为 44（只为一种高度）。建议：A（与 ddds、订单详情帧一致，改动最小）。决定前的做法：保持 42，提单页 rules.md（SecondaryTemplate、CheckoutAddressDelivery）与对照表写明 2px 偏差。已决定：2026-09-30 设计负责人授权按推荐执行，取 A（保持 42）。2026-10-28 复评后改取 C（提单页帧 25720:188900 的 44 才是本次对齐的基准，ddds 本身不是设计来源）：组件值 nav-bar.height 由 42 改为 44，NavBar 内部布局不变（py-9 + size.24 = 42，多出的 2px 由 min-height 均分到上下）；提单页头部 59 + 44 = 103 与帧一致，订单详情页（帧标题栏 42）比自己的帧高 2px，偏差方向与 A 相反；Menu 的顶部偏移由 86 自动变 88（calc 引用同一个组件值，代码不动）。结论：2026-10-28 取 C（44）。",
+      "ref": "packages/blocks/src/templates/secondary/rules.md",
+      "status": "modified",
+      "note": "2026-10-28 设计负责人复评，推翻 2026-09-30 的「取 A 保持 42」，改取 C：组件值 nav-bar.height 由 42 改为 44（以提单页帧 25720:188900 的 44 为基准，提单页头部 59 + 44 = 103 与帧一致）。代价是订单详情页（帧标题栏 42）比自己的帧高 2px，偏差写进 packages/blocks/src/templates/secondary/rules.md；Menu 顶部偏移按 calc 自动由 86 变 88，代码不动。",
+      "decidedAt": "2026-10-28",
+      "decidedBy": "设计负责人"
     }
   ]
 }

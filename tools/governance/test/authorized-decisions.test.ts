@@ -20,7 +20,7 @@ const AUTHORIZED_IDS: Record<string, string> = {
   '5:rules.p3r9Residual': 'Q5：主会话依据授权裁定取 A′（接手 T3 修复轮 1）',
   '5:rules.orderBlocksRulesDraft': 'Q6 确认：三份订单楼层 rules.md 按 Figma 重做后改写，接手 T11 评审通过后由主会话入账',
   '5:rules.orderPagesStatesSource': 'Q7 取 C（帧里推不出的状态删除）：设计负责人授权按推荐执行（2026-09-30），接手 T12 按 T12 补充裁定 1 入账提单页部分，接手 T13 补全订单详情部分后按 T13 补充裁定 1 重新入账',
-  '5:rules.navBarHeightConflict': 'Q10 取 A（NavBar 保持 42，提单页写明 2px 偏差）：设计负责人授权按推荐执行（2026-09-30），接手 T12 按 T12 补充裁定 1 入账',
+  '5:rules.navBarHeightConflict': 'Q10：2026-09-30 授权按推荐执行取 A（NavBar 保持 42，提单页写明 2px 偏差）；2026-10-28 设计负责人复评改为取 C（统一 44，提单页对齐、订单详情页留 2px 偏差，另追加一条「设计负责人」的决定）',
   '5:component.orderTimelineOrphan': 'Q8 取 A（删除自创且无页面使用的 OrderTimeline 楼层）：设计负责人授权按推荐执行（2026-09-30），接手 T13 按 T13 补充裁定 1 入账',
   '5:rules.epidemicContent': 'Q9 取 B（防疫相关结构保留为可选参数，页面 mock 不传或换中性文案）：设计负责人授权按推荐执行（2026-09-30），接手 T13 按 T13 补充裁定 1 入账',
   '2:exception.insufficient-attribution-evidence': 'Q5 A′ 的执行：整条例外仍为 accepted，只改决定人标注（接手 T3 修复轮 1）',

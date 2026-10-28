@@ -42,10 +42,11 @@ const markers = componentMarkers(navBarMeta)
  * 沉浸式的可读性保护（顶部渐变 scrim）由骨架 `SecondaryTemplate` 加，组件本身只决定文字与图标的颜色
  * —— 状态栏在 NavBar 之外，只有骨架同时持有两者。
  *
- * 高度：根节点用 `min-height` 引用组件值 `nav-bar.height`（42px，出处见 `packages/tokens/src/component/
+ * 高度：根节点用 `min-height` 引用组件值 `nav-bar.height`（44px，出处见 `packages/tokens/src/component/
  * nav-bar.json`），不再靠内部内边距和图标撑出来。以前没有显式高度时，`leftAction="none"` 且右侧没有
  * 图标会塌到标题行高 18px，同一组件出现两套高度。用 `min-height` 而不是 `height`：将来标题换行时
- * 仍能撑开。同一个值也被 `Menu` 用来算菜单顶部偏移。
+ * 仍能撑开。内部布局仍是 py-9 + 24 图标 = 42，多出的 2px 由 `min-height` 均分到上下（各 10）。
+ * 同一个值也被 `Menu` 用来算菜单顶部偏移。
  */
 export function NavBar({
   appearance = 'standard',
