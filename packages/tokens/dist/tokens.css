@@ -717,6 +717,8 @@
   --switch-width-medium: 48px;
   --tab-bar-ai-circle-size: 38px;
   --tab-bar-bg: #F5F5F5;
+  --tab-bar-icon-swap-easing: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --tab-bar-icon-swap-scale: 0.7;
   --tab-bar-top-border: #E6E6E6;
   --tabs-padding-x-two-col: 60px;
   --tabs-vertical-inactive-bg: #F3F3F3;

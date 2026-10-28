@@ -4,11 +4,12 @@ import { AI_CIRCLE_SRC, AI_TEXT_LAYER, TAB_ICON_ASSET_LAYERS } from '../src/tab-
 import { TabBar, wrapIndex } from '../src/tab-bar/TabBar.js'
 import { tabBarContract } from '../src/tab-bar/tab-bar.contract.js'
 
+/** 底部导航只有精确复刻一条图标路径（2026-10-28 移除通用配色路径），标准 tab 都带 iconAsset。 */
 const ITEMS = [
-  { key: 'home', label: '首页', icon: 'Home' as const },
-  { key: 'category', label: '分类', icon: 'Category' as const },
-  { key: 'cart', label: '购物车', icon: 'Cart' as const },
-  { key: 'mine', label: '我的', icon: 'User' as const },
+  { key: 'home', label: '首页', iconAsset: 'home' as const },
+  { key: 'category', label: '分类', iconAsset: 'category' as const },
+  { key: 'cart', label: '购物车', iconAsset: 'cart' as const },
+  { key: 'mine', label: '我的', iconAsset: 'mine' as const },
 ]
 
 /** 找到最靠近 labelText 出现位置之前的 <button ...> 开标签，返回它的属性字符串——不依赖属性
@@ -41,6 +42,17 @@ function tabOpenTagByAriaLabel(html: string, ariaLabel: string): string {
  * 统一处理，不需要区分。 */
 function htmlAttrEscape(raw: string): string {
   return raw.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
+
+/** 精确切出某个 tab（按可见文案定位）的完整 <button>…</button>：未选中 tab 的开标签属性完全相同，
+ * 直接 `indexOf(开标签)` 会命中前面 tab 的同款开标签；必须从文案位置向前找 <button>、向后找
+ * 该按钮自己的 </button>。 */
+function buttonHtmlFor(html: string, labelText: string): string {
+  const idx = html.indexOf(`>${labelText}<`)
+  if (idx === -1) throw new Error(`未找到文案 "${labelText}"；html: ${html}`)
+  const open = html.lastIndexOf('<button', idx)
+  const close = html.indexOf('</button>', idx)
+  return html.slice(open, close + '</button>'.length)
 }
 
 /** 从某个 <button ...> 开标签开始，切到它对应的 </button>（tab 不会嵌套 button，直接找下一个
@@ -135,22 +147,6 @@ describe('TabBar（SSR 渲染：tablist 语义、roving tabindex、Badge 复用�
     expect(html).not.toContain('data-ddmc-component="HomeIndicator"')
   })
 
-  it('选中态图标：selectedIcon 传入时选中态用它（Category 用 <rect>，Home 用 <path>，两者 SVG 结构不同，据此判断渲染的是哪一个），未选中时仍用 icon', () => {
-    const items = [
-      { key: 'home', label: '首页', icon: 'Home' as const, selectedIcon: 'Category' as const },
-      ...ITEMS.slice(1),
-    ]
-    const selectedHtml = renderToStaticMarkup(<TabBar items={items} defaultValue="home" onChange={() => {}} />)
-    const homeTag = tabOpenTag(selectedHtml, '首页')
-    const homeButtonHtml = selectedHtml.slice(selectedHtml.indexOf(homeTag), selectedHtml.indexOf('首页<'))
-    expect(homeButtonHtml).toContain('<rect') // selected：用 selectedIcon="Category"（方块图标，含 <rect>）
-
-    const unselectedHtml = renderToStaticMarkup(<TabBar items={items} defaultValue="cart" onChange={() => {}} />)
-    const homeTag2 = tabOpenTag(unselectedHtml, '首页')
-    const homeButtonHtml2 = unselectedHtml.slice(unselectedHtml.indexOf(homeTag2), unselectedHtml.indexOf('首页<'))
-    expect(homeButtonHtml2).not.toContain('<rect') // 未选中：仍用 icon="Home"（房子轮廓，只有 <path>）
-  })
-
   it('携带契约观测标记', () => {
     const html = renderToStaticMarkup(<TabBar items={ITEMS} defaultValue="home" onChange={() => {}} />)
     expect(html).toContain(`data-ddmc-component="${tabBarContract.name}"`)
@@ -160,22 +156,22 @@ describe('TabBar（SSR 渲染：tablist 语义、roving tabindex、Badge 复用�
 
 describe('TabBar：iconAsset 原始分层图形（fix round 1，P3-R19/P3-R20；2026-10-27 起五个一级页默认）', () => {
   const ITEMS_WITH_ASSET = [
-    { key: 'home', label: '首页', icon: 'Home' as const, iconAsset: 'home' as const },
-    { key: 'category', label: '分类', icon: 'Category' as const, iconAsset: 'category' as const },
-    { key: 'cart', label: '购物车', icon: 'Cart' as const },
-    { key: 'mine', label: '我的', icon: 'User' as const },
+    { key: 'home', label: '首页', iconAsset: 'home' as const },
+    { key: 'category', label: '分类', iconAsset: 'category' as const },
+    { key: 'cart', label: '购物车' },
+    { key: 'mine', label: '我的' },
   ]
 
-  it('iconAsset 缺席的 tab 仍走 <Icon> 通用兜底路径（不受影响）', () => {
+  it('iconAsset 缺席的标准 tab 不渲染任何图标（2026-10-28 起不再有 <Icon> 通用兜底）', () => {
     const html = renderToStaticMarkup(<TabBar items={ITEMS_WITH_ASSET} defaultValue="home" onChange={() => {}} />)
-    const cartButtonHtml = html.slice(html.indexOf(tabOpenTag(html, '购物车')), html.indexOf('购物车<'))
-    expect(cartButtonHtml).toContain('data-ddmc-component="Icon"')
+    const cartButtonHtml = buttonHtmlFor(html, '购物车')
+    expect(cartButtonHtml).not.toContain('data-ddmc-component="Icon"')
+    expect(cartButtonHtml).not.toContain('<img')
   })
 
   it('iconAsset 存在：选中/未选中两套图层始终同时挂载（供切换动画交叉淡入淡出），data-state 决定哪一套可见', () => {
     const html = renderToStaticMarkup(<TabBar items={ITEMS_WITH_ASSET} defaultValue="cart" onChange={() => {}} />)
-    const homeTag = tabOpenTag(html, '首页')
-    const homeButtonHtml = html.slice(html.indexOf(homeTag), html.indexOf('首页<'))
+    const homeButtonHtml = buttonHtmlFor(html, '首页')
     // 未选中 -> data-state="default"；两套资产都已经渲染（选中态那套靠 CSS 透明度 0 隐藏，不卸载，切换时才有过渡）
     expect(homeButtonHtml).toContain('data-state="default"')
     expect(homeButtonHtml).toContain('data-layer="default"')
@@ -187,8 +183,7 @@ describe('TabBar：iconAsset 原始分层图形（fix round 1，P3-R19/P3-R20；
 
   it('iconAsset 存在且选中：data-state="selected"，selected 的每一层按登记层序渲染（背景渐变在前、轮廓在后）', () => {
     const html = renderToStaticMarkup(<TabBar items={ITEMS_WITH_ASSET} defaultValue="home" onChange={() => {}} />)
-    const homeTag = tabOpenTag(html, '首页')
-    const homeButtonHtml = html.slice(html.indexOf(homeTag), html.indexOf('首页<'))
+    const homeButtonHtml = buttonHtmlFor(html, '首页')
     expect(homeButtonHtml).toContain('data-state="selected"')
     // 两套图层都渲染后，不能再用「src 在整个按钮 HTML 里的位置」比较层序：SVG 内联成 data URI 后两个
     // 图标的字符串开头有一段共同前缀（svg 包装属性），选中图标的 src 可能先在未选中层里被 indexOf 命中。
@@ -205,29 +200,27 @@ describe('TabBar：iconAsset 原始分层图形（fix round 1，P3-R19/P3-R20；
 
   it('切换选中值后 data-state 跟着变（受控/非受控都走同一个 selected 计算）', () => {
     const selectedHtml = renderToStaticMarkup(<TabBar items={ITEMS_WITH_ASSET} value="home" onChange={() => {}} />)
-    const selectedHome = selectedHtml.slice(selectedHtml.indexOf(tabOpenTag(selectedHtml, '首页')), selectedHtml.indexOf('首页<'))
+    const selectedHome = buttonHtmlFor(selectedHtml, '首页')
     expect(selectedHome).toContain('data-state="selected"')
 
     const unselectedHtml = renderToStaticMarkup(<TabBar items={ITEMS_WITH_ASSET} value="cart" onChange={() => {}} />)
-    const unselectedHome = unselectedHtml.slice(unselectedHtml.indexOf(tabOpenTag(unselectedHtml, '首页')), unselectedHtml.indexOf('首页<'))
+    const unselectedHome = buttonHtmlFor(unselectedHtml, '首页')
     expect(unselectedHome).toContain('data-state="default"')
   })
 
   it('文案带 tab-bar-label（与图标同节奏的颜色过渡类）', () => {
     const html = renderToStaticMarkup(<TabBar items={ITEMS_WITH_ASSET} defaultValue="home" onChange={() => {}} />)
-    const homeButtonHtml = html.slice(html.indexOf(tabOpenTag(html, '首页')), html.indexOf('首页<'))
+    const homeButtonHtml = buttonHtmlFor(html, '首页')
     expect(homeButtonHtml).toContain('tab-bar-label')
   })
 
   it('「吃什么」的资产容器不裁切（不设 overflow:hidden），其余 tab 的容器裁切', () => {
-    const items = [{ key: 'eat', label: '吃什么', icon: 'Burger' as const, iconAsset: 'eat' as const }, ...ITEMS_WITH_ASSET.slice(1)]
+    const items = [{ key: 'eat', label: '吃什么', iconAsset: 'eat' as const }, ...ITEMS_WITH_ASSET.slice(1)]
     const html = renderToStaticMarkup(<TabBar items={items} defaultValue="cart" onChange={() => {}} />)
-    const eatTag = tabOpenTag(html, '吃什么')
-    const eatButtonHtml = html.slice(html.indexOf(eatTag), html.indexOf('吃什么<'))
+    const eatButtonHtml = buttonHtmlFor(html, '吃什么')
     expect(eatButtonHtml).not.toContain('overflow:hidden')
 
-    const categoryTag = tabOpenTag(html, '分类')
-    const categoryButtonHtml = html.slice(html.indexOf(categoryTag), html.indexOf('分类<'))
+    const categoryButtonHtml = buttonHtmlFor(html, '分类')
     expect(categoryButtonHtml).toContain('overflow:hidden')
   })
 
@@ -246,9 +239,9 @@ describe('TabBar：iconAsset 原始分层图形（fix round 1，P3-R19/P3-R20；
 
 describe('TabBar：variant "ai" 广告位（fix round 1，P3-R19）', () => {
   const ITEMS_WITH_AI = [
-    { key: 'home', label: '首页', icon: 'Home' as const },
+    { key: 'home', label: '首页', iconAsset: 'home' as const },
     { key: 'ai', label: 'AI', variant: 'ai' as const },
-    { key: 'mine', label: '我的', icon: 'User' as const },
+    { key: 'mine', label: '我的', iconAsset: 'mine' as const },
   ]
 
   it('渲染 ai-circle + ai-text 两层资产，不渲染 <Icon>', () => {

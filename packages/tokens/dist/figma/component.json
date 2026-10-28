@@ -4534,6 +4534,30 @@
         }
       }
     },
+    "icon-swap-easing": {
+      "$type": "string",
+      "$value": "cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+      "$description": "设计负责人 2026-10-28 定：精确复刻图标切换要有「果冻弹跳」的感觉，用经典的 easeInOutBack 曲线 cubic-bezier(0.68, -0.55, 0.265, 1.55)——先轻微回抽、再越过终点回弹，配合 70% → 100% 的缩放形成果冻弹跳。语义动效变量 motion.easing.* 里只有标准/减速/加速三条无回弹的曲线，没有带回弹的这一条，按「缺取值先找已有变量、找不到才登记组件值」登记为组件值（与 switch.thumb-shadow 用 string 保存原始 CSS 值是同一种做法）；时长仍用语义值 motion.duration.slow（250ms，回弹要看得出来），不另登记时长",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "底部导航·图标切换缓动（果冻弹跳）",
+          "provisional": true,
+          "figmaPath": "tab-bar/icon-swap-easing"
+        }
+      }
+    },
+    "icon-swap-scale": {
+      "$type": "number",
+      "$value": 0.7,
+      "$description": "设计负责人 2026-10-28 定：精确复刻图标在选中/未选中切换时，隐藏的那一套图层缩到 70%（切换时旧图层缩小淡出、新图层从 70% 弹到 100% 并淡入）。这是动效参数、不是尺寸，公共阶梯（size/space/radius）里没有对应这一档，登记为组件值；缩放只做 70% → 100%，不改变布局尺寸，也不影响 30×30 容器裁切（只往小缩）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "底部导航·图标切换缩放比例",
+          "provisional": true,
+          "figmaPath": "tab-bar/icon-swap-scale"
+        }
+      }
+    },
     "top-border": {
       "$type": "color",
       "$value": "{color.neutral.100}",

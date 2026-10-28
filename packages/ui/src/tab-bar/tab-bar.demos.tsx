@@ -6,21 +6,11 @@ import { TabBar } from './TabBar.js'
  * 底部导航统一用精确复刻版本——首页/分类/吃什么/购物车/我的）。组件文档的默认示例与 App 页面
  * 用同一套数据结构，避免「文档里的默认样式」和页面不一致。 */
 const EXACT_ITEMS: TabBarItemData[] = [
-  { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
-  { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
-  { key: 'eat', label: '吃什么', icon: 'Burger', iconAsset: 'eat' },
-  { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart' },
-  { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
-]
-
-/** 通用配色路径（`icon`/`selectedIcon`，24px 单色线性图标）：只给精确复刻的 6 个标准 tab 之外的
- * 图标兜底，见 rules.md「决策：选中态视觉改由颜色区分」——App 的五个一级页不用这条路径。 */
-const GENERIC_ITEMS: TabBarItemData[] = [
-  { key: 'home', label: '首页', icon: 'Home' },
-  { key: 'category', label: '分类', icon: 'Category' },
-  { key: 'eat', label: '吃什么', icon: 'Burger' },
-  { key: 'cart', label: '购物车', icon: 'Cart' },
-  { key: 'mine', label: '我的', icon: 'User' },
+  { key: 'home', label: '首页', iconAsset: 'home' },
+  { key: 'category', label: '分类', iconAsset: 'category' },
+  { key: 'eat', label: '吃什么', iconAsset: 'eat' },
+  { key: 'cart', label: '购物车', iconAsset: 'cart' },
+  { key: 'mine', label: '我的', iconAsset: 'mine' },
 ]
 
 const ITEMS_WITH_BADGE: TabBarItemData[] = EXACT_ITEMS.map((item) => (item.key === 'cart' ? { ...item, badge: { count: 3 } } : item))
@@ -47,22 +37,17 @@ export const demos: Demo[] = [
     render: () => <TabBar items={EXACT_ITEMS} defaultValue="mine" onChange={() => {}} />,
   },
   {
-    name: 'generic-icons',
-    label: '通用配色路径（`icon`/`selectedIcon` 兜底，非精确复刻）',
-    render: () => <TabBar items={GENERIC_ITEMS} defaultValue="home" onChange={() => {}} />,
-  },
-  {
     name: 'six-tab',
     label: '6-tab 全标签（含榜单，精确复刻）',
     render: () => (
       <TabBar
         items={[
-          { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
-          { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
-          { key: 'eat', label: '吃什么', icon: 'Burger', iconAsset: 'eat' },
+          { key: 'home', label: '首页', iconAsset: 'home' },
+          { key: 'category', label: '分类', iconAsset: 'category' },
+          { key: 'eat', label: '吃什么', iconAsset: 'eat' },
           { key: 'rank', label: '榜单', iconAsset: 'rank' },
-          { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart' },
-          { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
+          { key: 'cart', label: '购物车', iconAsset: 'cart' },
+          { key: 'mine', label: '我的', iconAsset: 'mine' },
         ]}
         defaultValue="eat"
         onChange={() => {}}
@@ -75,11 +60,11 @@ export const demos: Demo[] = [
     render: () => (
       <TabBar
         items={[
-          { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
-          { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
+          { key: 'home', label: '首页', iconAsset: 'home' },
+          { key: 'category', label: '分类', iconAsset: 'category' },
           { key: 'ai', label: 'AI', variant: 'ai' },
-          { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart', badge: { count: 3 } },
-          { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
+          { key: 'cart', label: '购物车', iconAsset: 'cart', badge: { count: 3 } },
+          { key: 'mine', label: '我的', iconAsset: 'mine' },
         ]}
         defaultValue="cart"
         onChange={() => {}}

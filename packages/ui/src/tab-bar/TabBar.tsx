@@ -6,8 +6,6 @@ import { Badge } from '../badge/Badge.js'
 import { useRovingFocus } from '../behavior/roving-focus.js'
 import { componentMarkers } from '../contract/index.js'
 import { HomeIndicator } from '../home-indicator/HomeIndicator.js'
-import { Icon } from '../icon/Icon.js'
-import type { IconName } from '../icon/names.js'
 import { LayeredImage, LayerImg } from '../layered-image.js'
 import { AI_CIRCLE_SRC, AI_TEXT_LAYER, TAB_ICON_ASSET_LAYERS } from './assets/layers.js'
 import type { TabBarIconAssetKey } from './assets/layers.js'
@@ -24,14 +22,9 @@ export type TabBarBadgeData = BadgeData
 export interface TabBarItemData {
   key: string
   label: string
-  /** fix round 1（P3-R19）：`variant:'ai'` 的广告位 tab 没有图标概念，`icon` 不适用，因此这里放宽成
-   * 可选——普通 tab 仍然必须传（rules.md「关键 Props」有说明，属于文档层面的约定，不是类型层面的
-   * 强制，与本仓库其它 item 数据形状一贯的"扁平可选字段"写法一致，见 menu/Menu.tsx 的 menuItemSchema） */
-  icon?: IconName
-  selectedIcon?: IconName
-  /** 原始分层图形（P3-R19，见 rules.md「决策：选中态视觉改由颜色区分」一节的 iconAsset 补充）。传入后
-   * 忽略 icon/selectedIcon，改用原始资产按选中/未选中状态分层渲染；不传时走 icon/selectedIcon
-   * 的通用配色路径（文档化为"generic path"）。 */
+  /** 精确复刻资产（唯一图标路径，见 rules.md「决策：图标统一精确复刻」）：标准 tab 必填，
+   * 渲染 30×30 原始分层图；`variant:'ai'` 的广告位 tab 没有图标概念，不传。
+   * （2026-10-28 起移除了通用配色路径：不再支持 `icon`/`selectedIcon` 的单色线性图标兜底。） */
   iconAsset?: TabBarIconAssetKey
   badge?: TabBarBadgeData
   /** 默认标准 tab（图标+文案）。'ai' 对应底部导航中间的"AI 广告位"（整格一张图，见 rules.md
@@ -67,11 +60,12 @@ export { wrapIndex } from '../behavior/roving-focus.js'
  * 用共享的 `LayeredImage`（Track C：与 LocationBar 的福利中心图形共用同一份实现，不再各自维护一份
  * LayerImg 拷贝，见 `src/layered-image.tsx`）。
  *
- * 选中/未选中切换动画（设计负责人 2026-10-27 决定）：两套分层图**始终同时挂载**、绝对定位重叠在
- * 同一个 30×30 容器里，由 `data-state` 决定哪一套可见；切换时按 `tab-bar-icon-swap.css` 的
- * 透明度 + 轻微缩放做交叉过渡（200ms、标准缓动，`prefers-reduced-motion` 下直接切换）。这样做的
- * 原因是精确复刻的选中/未选中是两套完全不同的图层组合，直接换图只能瞬切；两套叠放不改变布局尺寸，
- * 也不会让相邻 tab 跳动。 */
+ * 选中/未选中切换动画（设计负责人 2026-10-27 决定，2026-10-28 调整为 70% + 果冻弹跳）：两套分层图
+ * **始终同时挂载**、绝对定位重叠在同一个 30×30 容器里，由 `data-state` 决定哪一套可见；切换时按
+ * `tab-bar-icon-swap.css` 做「淡出缩到 70% / 从 70% 回弹放大到 100%」的交叉过渡，缩放用带
+ * easeInOutBack 回弹的组件值曲线（`prefers-reduced-motion` 下直接切换）。这样做的原因是精确复刻的
+ * 选中/未选中是两套完全不同的图层组合，直接换图只能瞬切；两套叠放不改变布局尺寸，也不会让相邻
+ * tab 跳动。 */
 function TabBarAssetIcon({ assetKey, selected }: { assetKey: TabBarIconAssetKey; selected: boolean }) {
   const spec = TAB_ICON_ASSET_LAYERS[assetKey]
   return (
@@ -165,7 +159,6 @@ export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator
         {items.map((item, index) => {
           const selected = item.key === current
           const isAI = item.variant === 'ai'
-          const iconName = selected ? (item.selectedIcon ?? item.icon) : item.icon
           return (
             <button
               key={item.key}
@@ -188,11 +181,7 @@ export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator
               ) : (
                 <>
                   <span className="relative flex shrink-0">
-                    {item.iconAsset ? (
-                      <TabBarAssetIcon assetKey={item.iconAsset} selected={selected} />
-                    ) : (
-                      iconName && <Icon name={iconName} size={24} className={selected ? 'icon-brand' : 'icon-primary'} />
-                    )}
+                    {item.iconAsset !== undefined && <TabBarAssetIcon assetKey={item.iconAsset} selected={selected} />}
                     {item.badge != null && (
                       <Badge
                         type={item.badge.type ?? 'count'}

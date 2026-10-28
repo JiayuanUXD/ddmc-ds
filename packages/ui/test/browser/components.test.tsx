@@ -852,11 +852,12 @@ describe('Notification 交互（关闭：task-9-rulings.md 裁决 2，OptionalPr
 })
 
 describe('TabBar 交互', () => {
+  // 底部导航只有精确复刻一条图标路径（2026-10-28 移除通用配色路径）
   const ITEMS = [
-    { key: 'home', label: '首页', icon: 'Home' as const },
-    { key: 'category', label: '分类', icon: 'Category' as const },
-    { key: 'cart', label: '购物车', icon: 'Cart' as const },
-    { key: 'mine', label: '我的', icon: 'User' as const },
+    { key: 'home', label: '首页', iconAsset: 'home' as const },
+    { key: 'category', label: '分类', iconAsset: 'category' as const },
+    { key: 'cart', label: '购物车', iconAsset: 'cart' as const },
+    { key: 'mine', label: '我的', iconAsset: 'mine' as const },
   ]
 
   it('点击 tab 触发 onChange({ key })（对象载荷，不是位置参数）', async () => {
@@ -957,40 +958,50 @@ describe('TabBar 交互', () => {
     expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'ai' })
   })
 
-  // 设计负责人 2026-10-27：精确复刻图标在选中/未选中切换时加过渡动画（见 rules.md
+  // 设计负责人 2026-10-27 决定加切换动画，2026-10-28 调整为「缩放到 70% + 果冻弹跳」（见 rules.md
   // 「决策：选中/未选中切换动画」）。两套图层始终同时挂载、由 data-state 决定可见性；
-  // 过渡参数取语义动效变量（motion.duration.normal=200ms、motion.easing.standard），
-  // 切换完成后回到稳定的最终状态（opacity 0/1，缩放 88%/100%）。
-  it('iconAsset 图标切换带过渡动画：两套图层同时挂载，data-state 跟随选中变化，时长/缓动来自动效变量', async () => {
+  // 显示中的那一层缩放用组件值 tab-bar.icon-swap-easing（easeInOutBack）与 motion.duration.slow，
+  // 透明度用 motion.duration.normal 交叉淡化；正在退出的那一层用快一档的时长干净让位。
+  it('iconAsset 图标切换带「70% + 果冻弹跳」过渡：缩放/缓动取组件值，透明度过期取语义动效值', async () => {
     const items = [
-      { key: 'home', label: '首页', icon: 'Home' as const, iconAsset: 'home' as const },
-      { key: 'cart', label: '购物车', icon: 'Cart' as const, iconAsset: 'cart' as const },
+      { key: 'home', label: '首页', iconAsset: 'home' as const },
+      { key: 'cart', label: '购物车', iconAsset: 'cart' as const },
     ]
     const screen = await render(<TabBar items={items} defaultValue="home" onChange={() => {}} />)
     const homeTab = screen.getByRole('tab', { name: '首页' }).element() as HTMLElement
     const swap = homeTab.querySelector<HTMLElement>('.tab-bar-icon-swap')!
     const layers = [...homeTab.querySelectorAll<HTMLElement>('.tab-bar-icon-swap__layer')]
     const label = homeTab.querySelector<HTMLElement>('.tab-bar-label')!
+    const [defaultLayer, selectedLayer] = [layers[0]!, layers[1]!]
 
-    // 两套图层始终在 DOM 里（未选中那套靠透明度隐藏），data-state 指向当前状态
+    // 两套图层始终在 DOM 里（未选中那套靠透明度 0 / 缩放 70% 隐藏），data-state 指向当前状态
     expect(swap.dataset.state).toBe('selected')
     expect(layers.map((layer) => layer.dataset.layer)).toEqual(['default', 'selected'])
-    const style = getComputedStyle(layers[0]!)
-    expect(style.transitionProperty).toContain('opacity')
-    expect(style.transitionProperty).toContain('transform')
-    expect([...style.transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.2s'])
-    expect(style.transitionTimingFunction).toContain('cubic-bezier(0.4, 0, 0.2, 1)')
-    expect(getComputedStyle(label).transitionProperty).toContain('color')
-    expect(Number(getComputedStyle(layers[0]!).opacity)).toBe(0)
-    expect(Number(getComputedStyle(layers[1]!).opacity)).toBe(1)
+    expect(Number(getComputedStyle(selectedLayer).opacity)).toBe(1)
+    expect(Number(getComputedStyle(defaultLayer).opacity)).toBe(0)
+    // 隐藏图层缩到组件值 tab-bar.icon-swap-scale（0.7）
+    expect(getComputedStyle(defaultLayer).transform).toContain('matrix(0.7, 0, 0, 0.7')
 
-    // 点到「购物车」：data-state 立刻翻到 default，过渡结束后两套图层的透明度/缩放落在最终值
+    // 显示中的那一层：缩放用 250ms + 果冻回弹曲线（easeInOutBack），透明度过期用 200ms + 标准缓动
+    const shownStyle = getComputedStyle(selectedLayer)
+    expect([...shownStyle.transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.25s'])
+    expect(shownStyle.transitionTimingFunction).toContain('cubic-bezier(0.4, 0, 0.2, 1)')
+    expect(shownStyle.transitionTimingFunction).toContain('cubic-bezier(0.68, -0.55, 0.265, 1.55)')
+    // 正在退出的那一层：缩放用快一档（100ms）+ 标准缓动，不回弹
+    const hiddenStyle = getComputedStyle(defaultLayer)
+    expect([...hiddenStyle.transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.1s'])
+    expect(hiddenStyle.transitionTimingFunction).toContain('cubic-bezier(0.4, 0, 0.2, 1)')
+    expect(getComputedStyle(label).transitionProperty).toContain('color')
+
+    // 点到「购物车」：data-state 立刻翻到 default；过渡结束后两套图层的透明度/缩放落到最终值
     await screen.getByRole('tab', { name: '购物车' }).click()
     expect(swap.dataset.state).toBe('default')
-    await expect.poll(() => Number(getComputedStyle(layers[0]!).opacity)).toBe(1)
-    await expect.poll(() => Number(getComputedStyle(layers[1]!).opacity)).toBe(0)
-    expect(Number(getComputedStyle(layers[0]!).opacity)).toBeCloseTo(1, 5)
-    expect(getComputedStyle(layers[1]!).transform).not.toBe('none')
+    await expect.poll(() => Number(getComputedStyle(defaultLayer).opacity)).toBe(1)
+    await expect.poll(() => Number(getComputedStyle(selectedLayer).opacity)).toBe(0)
+    // 缩放比透明度过期慢（250ms vs 200ms），并且回弹曲线在终点前后还会过冲，等它落稳再断言最终值
+    await expect.poll(() => getComputedStyle(defaultLayer).transform).toBe('matrix(1, 0, 0, 1, 0, 0)')
+    expect(Number(getComputedStyle(defaultLayer).opacity)).toBeCloseTo(1, 5)
+    expect(getComputedStyle(selectedLayer).transform).toContain('matrix(0.7, 0, 0, 0.7')
   })
 })
 

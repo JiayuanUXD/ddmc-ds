@@ -929,6 +929,8 @@ export const vars = {
   "tabBar": {
     "aiCircleSize": "var(--tab-bar-ai-circle-size)",
     "bg": "var(--tab-bar-bg)",
+    "iconSwapEasing": "var(--tab-bar-icon-swap-easing)",
+    "iconSwapScale": "var(--tab-bar-icon-swap-scale)",
     "topBorder": "var(--tab-bar-top-border)"
   },
   "tabs": {
@@ -3006,6 +3008,8 @@ export const values = {
   "tabBar": {
     "aiCircleSize": "38px",
     "bg": "#F5F5F5",
+    "iconSwapEasing": "cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+    "iconSwapScale": 0.7,
     "topBorder": "#E6E6E6"
   },
   "tabs": {
@@ -5388,6 +5392,8 @@ export const values = {
     "tabBar": {
       "aiCircleSize": "38px",
       "bg": "#F5F5F5",
+      "iconSwapEasing": "cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+      "iconSwapScale": 0.7,
       "topBorder": "#E6E6E6"
     },
     "tabs": {

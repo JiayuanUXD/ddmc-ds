@@ -1254,13 +1254,13 @@
       "baselineHash": "2f4ef409702a7fec6c045a75306a9df6ee97bbb8a163d97aaa09edb0306a7992",
       "pixelWidth": 274,
       "pixelHeight": 594,
-      "webpHash": "13945ef8f26f0a09db46665fe0f27f49e50a3f9bb86370940d7330223a82f4c3",
+      "webpHash": "ba8efea7d3112eb5eddcb0522a174a730f599c5cf07b5b6aff6eae1f1b650d9e",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-secondary-default-dark-chromium-darwin.png",
         "baselineHash": "e28ab98093341bf332b95464262c2258820b807e92709ad3db7d8e850c258bc9",
         "pixelWidth": 274,
         "pixelHeight": 594,
-        "webpHash": "a620b06466b0b5b43d4d6d0e0daf7600d89c0603e45209bdad430cf1a68e4682"
+        "webpHash": "ceb5d3af90de618eabfe3e2c9654bac3893f285fada159af66042d81197525ef"
       }
     },
     "SegmentedFilter": {
