@@ -1456,7 +1456,7 @@ const demoSets: Array<[string, Demo[]]> = contracts
 
 describe('组件示例截图基准（参考机型视口（layout.screen），每个契约的每个示例）', () => {
   for (const [kebabName, demoList] of demoSets) {
-    for (const demo of demoList) {
+    for (const demo of demoList.filter((d) => !(kebabName === 'notice-bar' && d.name === 'marquee'))) { // marquee 示例会动，专用截图用例在文件末尾（先停在第 0 帧）
       it(`${kebabName}：${demo.name}`, async () => {
         await page.viewport(DEVICE.width, DEVICE.height)
         // Track E（final-review.md I7，「Button flake」）：screenshot 的目标（`screen.locator`指向
@@ -1501,7 +1501,7 @@ describe('组件示例截图基准（参考机型视口（layout.screen），每
 // 浅色基准一张不变。
 describe('组件示例暗色截图基准（data-theme="dark"，参考机型视口（layout.screen），每个契约的每个示例）', () => {
   for (const [kebabName, demoList] of demoSets) {
-    for (const demo of demoList) {
+    for (const demo of demoList.filter((d) => !(kebabName === 'notice-bar' && d.name === 'marquee'))) { // marquee 示例会动，专用截图用例在文件末尾（先停在第 0 帧）
       it(`${kebabName}：${demo.name}（暗色）`, async () => {
         await page.viewport(DEVICE.width, DEVICE.height)
         const screen = await render(
@@ -1817,4 +1817,29 @@ describe('NoticeBar 文案溢出时停顿滚动（跑马灯）', () => {
     const frames = (inner.getAnimations()[0]!.effect as KeyframeEffect).getKeyframes()
     expect(frames[2]!.transform).toBe(`translateX(-${distance}px)`)
   })
+})
+
+// marquee 示例会动，截图循环（上面两处）行内排除了它，这里用专用用例：等动画挂上，再暂停并停在第 0 帧（开头停顿的那一刻）截图，画面才稳定。
+describe('NoticeBar marquee 示例截图基准（动画停在第 0 帧）', () => {
+  const marquee = demos.NoticeBar!.find((d) => d.name === 'marquee')!
+  for (const dark of [false, true]) {
+    it(`notice-bar：marquee${dark ? '（暗色）' : ''}`, async () => {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await render(
+        dark ? (
+          <div data-theme="dark" className="bg-page" style={{ lineHeight: 0 }}>
+            {marquee.render()}
+          </div>
+        ) : (
+          <div style={{ lineHeight: 0 }}>{marquee.render()}</div>
+        ),
+      )
+      await expect.poll(() => screen.container.querySelector('[data-marquee]')).not.toBeNull()
+      for (const a of document.getAnimations()) {
+        a.pause()
+        a.currentTime = 0
+      }
+      await expect.element(screen.locator).toMatchScreenshot(dark ? 'notice-bar-marquee-dark' : 'notice-bar-marquee')
+    })
+  }
 })

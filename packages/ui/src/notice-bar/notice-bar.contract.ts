@@ -21,7 +21,7 @@ export const noticeBarContract = defineContract({
         'white=白底品牌绿字、r=12、内边距 9、高 34（接手 T12 新增：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10139:52293「颜色=白色」，提单页帧实例 25720:188906）。' +
         'white-button=白底深灰字、关闭在左、右侧渐变按钮（actionText）、内边距 6/9、高 36（接手 T13 新增：Figma 通知条组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，订单详情帧实例 25708:176002）',
     }),
-    text: z.string().meta({ label: '文案', description: '单行展示，超出宽度用省略号截断，不换行、不自动滚动' }),
+    text: z.string().meta({ label: '文案', description: '单行展示，不换行；超出宽度时停顿滚动（开头停住、匀速滚到末尾、末尾停住、回到开头，循环；速度与停顿是暂定值）。没超出宽度、或用户开了「减少动态效果」时，超出部分用省略号截断' }),
     iconName: z
       .enum(ICON_NAMES as unknown as [string, ...string[]])
       .optional()
@@ -53,6 +53,7 @@ export const noticeBarContract = defineContract({
       label: '白色·左关闭右按钮（订单详情，Figma 10079:54927）',
       props: { type: 'white-button', text: '开启消息通知，及时获取订单配送信息', actionText: '去开启' },
     },
+    { name: 'marquee', label: '文案过长时自动滚动', props: { text: '12:06前您可在「我的订单」中追加商品，满 99 元免运费，更多优惠活动请前往活动页查看' } },
     {
       name: 'no-callbacks',
       label: '无回调（mockup：CTA 与关闭均不可交互）',

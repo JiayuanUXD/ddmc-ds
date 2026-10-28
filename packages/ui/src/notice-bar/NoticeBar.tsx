@@ -13,7 +13,7 @@ export interface NoticeBarProps {
   /** 类型：general=深色底白字（默认），important=浅黄底深黄棕字（夜间为警示黄），green-card=浅灰底深字，white=白底品牌绿字（Figma 10139:52293「颜色=白色」，接手 T12），
    * white-button=白底深灰字、关闭在左、右侧渐变按钮（Figma 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，接手 T13） */
   type?: NoticeBarType
-  /** 文案：单行展示，超出宽度用省略号截断 */
+  /** 文案：单行展示；超出宽度时停顿滚动（开了「减少动态效果」或没超出时用省略号截断），见 NoticeBarText */
   text: string
   /** 左侧图标名：适用于 general/important；与 imageSrc 同传时 imageSrc 优先 */
   iconName?: IconName
