@@ -30,7 +30,7 @@
 | 场景 | type |
 |------|------|
 | 系统通知、订单提醒等普通消息 | `general`（深色底，白字，默认） |
-| 需要用户注意的重要提示 | `important`（浅黄底，警示色字） |
+| 需要用户注意的重要提示 | `important`（浅黄底，深黄棕字；夜间为警示黄） |
 | 绿卡到期续费提醒 | `green-card`（浅灰底，深字，通常配 `actionText`） |
 | 页面内容列里的白色通知（提单页「通知条」） | `white`（白底品牌绿字，接手 T12） |
 | 页面内容列里带按钮的白色通知（订单详情「通知条」，关闭在左、按钮在右） | `white-button`（接手 T13） |
@@ -124,7 +124,8 @@ QuantityControl 的加减号都在用同一对 `hit-area-min-e`/`hit-area-min-s`
 | 属性 | 设计取值 | 解析 |
 |------|-----------|------|
 | `general` 底色 | `#3C3C3C` | 无匹配语义值，登记 `notice-bar.bg-dark` |
-| `general`/`important`/`green-card` 文字色 | `#FFFFFF`/`#FFB51C`/`#1A1A1A` | 精确等于 `color.text.inverse`/`color.status.warning`/`color.text.primary`，直接复用 |
+| `general`/`green-card` 文字色 | `#FFFFFF`/`#1A1A1A` | 精确等于 `color.text.inverse`/`color.text.primary`，直接复用 |
+| `important` 文字色 | 设计稿 `#FFB51C`；浅色实际取 `#8A650F` | 组件值 `notice-bar.important-text`：浅色 `#8A650F`、夜间 `color.status.warning`（`#FFB51C`）。设计稿的 `#FFB51C`（`color.status.warning`）在浅黄底上对比度约 1.68:1，2026-10-28 liujiayuan 决定浅色改深；`#8A650F` 对浅黄底约 5.05:1，与夜间专用原始色 `color.yellow.800` 同值，但夜间专用原始色不许被浅色取值引用，所以直接登记取值；夜间底是深色，深棕字看不清，保持警示黄 |
 | `important` 底色 | `#FFFBE6` | 极近似 `color.status.warning-subtle`（`#FFF9E5`，ΔE2000=1.13），语义完全贴合（重要=警示），直接复用，不重复登记 |
 | `general` 关闭图标 | `rgba(255,255,255,.6)` | 无匹配语义值（透明度阶梯只有 93/65/35/10/2），登记 `notice-bar.close-icon-inverse` |
 | `important`/`green-card` 关闭图标 | `#B3B3B3` | 精确等于 `color.text.disabled`，直接复用 |
