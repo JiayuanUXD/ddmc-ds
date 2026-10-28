@@ -16,7 +16,8 @@
 // 其它组件页共享的 chunk 体积不变，全量图标只出现在独立的、按需请求的 chunk 里（见本轮修复报告）。
 import { Icon, ICON_NAMES } from '@ddmc-ds/ui'
 import type { IconSize } from '@ddmc-ds/ui'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 
 const SIZES: readonly IconSize[] = [12, 16, 24, 32]
 
@@ -48,20 +49,25 @@ function useFullIconSetRegistered(): boolean {
   return ready
 }
 
-/** 图标名是否匹配搜索词：不区分大小写的子串匹配（"包含即命中"；原来与设计变量页的页内搜索是同一种心智模型，
- * 那个页内搜索 2026-10-14 按设计负责人的要求去掉了，图库的搜索框照旧）。 */
-function matchesQuery(name: string, query: string): boolean {
-  return name.toLowerCase().includes(query)
-}
+/** 默认展示的尺寸：24 是最常用的一档（Icon 的默认尺寸）。 */
+const DEFAULT_SIZE: IconSize = 24
 
 export function IconGallery() {
   const ready = useFullIconSetRegistered()
-  const [query, setQuery] = useState('')
+  const [size, setSize] = useState<IconSize>(DEFAULT_SIZE)
+  const buttons = useRef<(HTMLButtonElement | null)[]>([])
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    return q ? ICON_NAMES.filter((name) => matchesQuery(name, q)) : ICON_NAMES
-  }, [query])
+  // WAI-ARIA radiogroup：Tab 只停在选中项，方向键移动并立即生效（与顶栏的深浅色切换一致）。
+  const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown'
+    const backward = event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+    if (!forward && !backward) return
+    event.preventDefault()
+    const current = SIZES.indexOf(size)
+    const next = (current + (forward ? 1 : -1) + SIZES.length) % SIZES.length
+    setSize(SIZES[next]!)
+    buttons.current[next]?.focus()
+  }
 
   // 图库要等全量图标集真正注册完成才渲染——渲染早了会先短暂闪出一批缺失占位（size 相同、不塌陷
   // 布局，但视觉上是错的），不符合裁决 5「无闪烁」的要求。加载中只是一句文案，不是骨架屏：这个
@@ -72,35 +78,40 @@ export function IconGallery() {
 
   return (
     <div className="flex flex-col gap-16">
-      <label className="flex w-full flex-1 items-center gap-8">
-        <span className="shrink-0 type-standard-12 docs-fg-muted">搜索</span>
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="搜索图标名称"
-          className="w-full rounded-8 border docs-border docs-bg-surface px-9 py-4 type-standard-12 docs-fg"
-        />
-      </label>
-
-      <p className="type-standard-12 docs-fg-subtle">共 {filtered.length} 个图标</p>
-
-      {filtered.length === 0 ? (
-        <p className="type-standard-14 docs-fg-muted">没有找到匹配「{query}」的图标。</p>
-      ) : (
-        <ul className="flex flex-wrap gap-12">
-          {filtered.map((name) => (
-            <li key={name} className="flex flex-col items-center gap-8 rounded-8 border docs-border p-12">
-              <div className="flex items-end gap-8">
-                {SIZES.map((size) => (
-                  <Icon key={size} name={name} size={size} />
-                ))}
-              </div>
-              <span className="type-standard-11 docs-fg-muted">{name}</span>
-            </li>
+      <div className="flex items-center gap-12">
+        <span className="shrink-0 type-standard-12 docs-fg-muted">尺寸</span>
+        <div role="radiogroup" aria-label="图标尺寸" className="docs-segmented" onKeyDown={onKeyDown}>
+          {SIZES.map((option, index) => (
+            <button
+              key={option}
+              ref={(el) => {
+                buttons.current[index] = el
+              }}
+              type="button"
+              role="radio"
+              aria-checked={size === option}
+              aria-label={`${option} 尺寸`}
+              tabIndex={size === option ? 0 : -1}
+              className="docs-segmented-item type-standard-12"
+              onClick={() => setSize(option)}
+            >
+              {option}
+            </button>
           ))}
-        </ul>
-      )}
+        </div>
+        <span className="type-standard-12 docs-fg-subtle">共 {ICON_NAMES.length} 个图标</span>
+      </div>
+
+      <ul className="docs-icon-grid">
+        {ICON_NAMES.map((name) => (
+          <li key={name} className="docs-icon-cell" tabIndex={0} aria-label={name}>
+            <Icon name={name} size={size} />
+            <span className="docs-icon-cell-name type-standard-11" aria-hidden="true">
+              {name}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
