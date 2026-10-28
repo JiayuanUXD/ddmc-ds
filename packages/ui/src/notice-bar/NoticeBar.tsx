@@ -5,6 +5,7 @@ import { Icon } from '../icon/Icon.js'
 import type { IconName } from '../icon/names.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
 import { noticeBarMeta } from './notice-bar.meta.js'
+import { NoticeBarText } from './NoticeBarText.js'
 
 export type NoticeBarType = 'general' | 'important' | 'green-card' | 'white' | 'white-button'
 
@@ -149,7 +150,7 @@ export function NoticeBar({
               <Icon name="Close" size={16} />
             </OptionalPressable>
           )}
-          <span className="type-standard-14 min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{text}</span>
+          <NoticeBarText text={text} className="type-standard-14 min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap" />
         </span>
 
         {actionText != null && (
@@ -177,7 +178,7 @@ export function NoticeBar({
           ) : (
             iconName && <Icon name={iconName} size={16} className="shrink-0" />
           )}
-          <span className="type-standard-12 min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{text}</span>
+          <NoticeBarText text={text} className="type-standard-12 min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap" />
         </span>
 
         {actionText != null && (
@@ -215,9 +216,7 @@ export function NoticeBar({
         iconName && <Icon name={iconName} size={16} className="shrink-0" />
       )}
 
-      <span className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap" style={{ font: vars.noticeBar.text }}>
-        {text}
-      </span>
+      <NoticeBarText text={text} className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap" style={{ font: vars.noticeBar.text }} />
 
       {actionText != null && (
         <OptionalPressable onPress={onActionPress} className="hit-area-min-y relative inline-flex shrink-0 items-center justify-center text-center">

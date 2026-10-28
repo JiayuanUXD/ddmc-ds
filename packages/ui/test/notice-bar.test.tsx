@@ -152,3 +152,15 @@ describe('NoticeBar type="white-button"（SSR）', () => {
     expect(noticeBarContract.variants?.some((v) => v.name === 'white-button' && v.props.type === 'white-button')).toBe(true)
   })
 })
+
+// 2026-10-28：文案溢出时的停顿滚动要先量宽度，服务端渲染量不了，所以 SSR 输出一律是静态文本（与客户端首帧一致，不产生 hydration 差异）
+describe('NoticeBar 文案过长（SSR）', () => {
+  it('长文案的服务端渲染：文字是外层 span 的直接文本，没有 data-marquee 与内层包裹', () => {
+    const html = renderToStaticMarkup(<NoticeBar text="12:06前您可在「我的订单」中追加商品，满 99 元免运费，更多优惠活动请前往活动页查看" />)
+    expect(html).not.toContain('data-marquee')
+    expect(html).not.toContain('notice-bar-text__inner')
+    expect(html).toContain('text-ellipsis')
+    expect(html).toMatch(/<span class="[^"]*min-w-0[^"]*"[^>]*>12:06前您可在/)
+  })
+})
+

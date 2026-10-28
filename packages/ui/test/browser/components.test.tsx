@@ -1705,3 +1705,116 @@ describe('NoticeBar type="important"：文字对比度（notice-bar.important-te
     expect(getComputedStyle(bar).color).toBe('rgb(255, 181, 28)')
   })
 })
+
+// 2026-10-28（liujiayuan 的决定）：通知条文案溢出时停顿滚动（开头停 → 匀速滚到末尾 → 末尾停 → 瞬间复位，循环）；
+// 没溢出、或开了「减少动态效果」时与原来一样（省略号）。写在文件末尾，import 也放在这里，不挪动上面各行的行号（各 rules.md 按行号引用本文件）。
+import { NOTICE_BAR_MARQUEE_HOLD_MS, NOTICE_BAR_MARQUEE_SPEED_PX_PER_S } from '../../src/token-values.js'
+
+describe('NoticeBar 文案溢出时停顿滚动（跑马灯）', () => {
+  const LONG = '12:06前您可在「我的订单」中追加商品，满 99 元免运费，更多优惠活动请前往活动页查看'
+  const OTHER_LONG = '您有一张即将到期的优惠券，请在 24 小时内前往「我的优惠券」使用，过期将自动作废不予补发'
+  const barOf = (container: HTMLElement) => container.querySelector('[data-ddmc-component="NoticeBar"]') as HTMLElement
+  const textOf = (bar: HTMLElement) => bar.querySelector('span.min-w-0') as HTMLElement
+  const marqueeOf = (bar: HTMLElement) => bar.querySelector('[data-marquee]') as HTMLElement | null
+
+  it('文案溢出：出现 data-marquee，只有 1 个动画；关键帧位移 = 文字宽 − 可视宽，时长 = 2×停顿 + 位移÷速度；开头与末尾各停顿', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(
+      <div style={{ width: '240px' }}>
+        <NoticeBar text={LONG} onClose={() => {}} />
+      </div>,
+    )
+    const bar = barOf(screen.container)
+    await expect.poll(() => marqueeOf(bar)).not.toBeNull()
+    const text = marqueeOf(bar)!
+    const inner = text.querySelector('.notice-bar-text__inner') as HTMLElement
+    const animations = inner.getAnimations()
+    expect(animations).toHaveLength(1)
+    const distance = inner.offsetWidth - text.clientWidth
+    expect(distance).toBeGreaterThan(0)
+    const timing = animations[0]!.effect!.getComputedTiming()
+    const total = 2 * NOTICE_BAR_MARQUEE_HOLD_MS + (distance / NOTICE_BAR_MARQUEE_SPEED_PX_PER_S) * 1000
+    expect(Number(timing.duration)).toBeCloseTo(total, -1)
+    expect(timing.iterations).toBe(Infinity)
+    const frames = (animations[0]!.effect as KeyframeEffect).getKeyframes()
+    expect(frames.map((f) => f.transform)).toEqual(['translateX(0px)', 'translateX(0px)', `translateX(-${distance}px)`, `translateX(-${distance}px)`])
+    expect(frames.map((f) => Number(f.offset))[1]).toBeCloseTo(NOTICE_BAR_MARQUEE_HOLD_MS / total, 3)
+    expect(getComputedStyle(text).textOverflow, '滚动时不再画省略号').toBe('clip')
+  })
+
+  it('文案没溢出：没有 data-marquee、没有动画，仍是省略号样式，文字是外层 span 的直接文本', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(<NoticeBar text="您有新的系统消息" onClose={() => {}} />)
+    const bar = barOf(screen.container)
+    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+    expect(marqueeOf(bar)).toBeNull()
+    const text = textOf(bar)
+    expect(text.getAnimations({ subtree: true })).toHaveLength(0)
+    expect(getComputedStyle(text).textOverflow).toBe('ellipsis')
+    expect(text.querySelector('.notice-bar-text__inner')).toBeNull()
+    expect(text.textContent).toBe('您有新的系统消息')
+  })
+
+  it('开了「减少动态效果」：不滚动，一直是省略号', async () => {
+    const original = window.matchMedia.bind(window)
+    const spy = vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => {
+      const real = original(query)
+      return query.includes('prefers-reduced-motion') ? ({ ...real, matches: true, addEventListener: () => {}, removeEventListener: () => {} } as MediaQueryList) : real
+    })
+    try {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await render(
+        <div style={{ width: '240px' }}>
+          <NoticeBar text={LONG} onClose={() => {}} />
+        </div>,
+      )
+      const bar = barOf(screen.container)
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+      expect(marqueeOf(bar)).toBeNull()
+      const text = textOf(bar)
+      expect(text.getAnimations({ subtree: true })).toHaveLength(0)
+      expect(getComputedStyle(text).textOverflow).toBe('ellipsis')
+      expect(text.scrollWidth, '文字确实比可视宽度长（才是被省略号截断）').toBeGreaterThan(text.clientWidth)
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('容器变宽到放得下：动画被取消，data-marquee 去掉，退回省略号样式', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(
+      <div data-wrap style={{ width: '240px' }}>
+        <NoticeBar text={LONG} onClose={() => {}} />
+      </div>,
+    )
+    const bar = barOf(screen.container)
+    await expect.poll(() => marqueeOf(bar)).not.toBeNull()
+    ;(screen.container.querySelector('[data-wrap]') as HTMLElement).style.width = '1200px'
+    await expect.poll(() => marqueeOf(bar)).toBeNull()
+    expect(textOf(bar).getAnimations({ subtree: true })).toHaveLength(0)
+    expect(getComputedStyle(textOf(bar)).textOverflow).toBe('ellipsis')
+  })
+
+  it('文案变化：重新量、只剩 1 个动画（旧动画不叠加），位移按新文字算', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(
+      <div style={{ width: '240px' }}>
+        <NoticeBar text={LONG} onClose={() => {}} />
+      </div>,
+    )
+    const bar = barOf(screen.container)
+    await expect.poll(() => marqueeOf(bar)).not.toBeNull()
+    await screen.rerender(
+      <div style={{ width: '240px' }}>
+        <NoticeBar text={OTHER_LONG} onClose={() => {}} />
+      </div>,
+    )
+    await expect.poll(() => (marqueeOf(bar)?.textContent ?? '') === OTHER_LONG).toBe(true)
+    const text = marqueeOf(bar)!
+    const inner = text.querySelector('.notice-bar-text__inner') as HTMLElement
+    await expect.poll(() => inner.getAnimations()).toHaveLength(1)
+    const distance = inner.offsetWidth - text.clientWidth
+    const frames = (inner.getAnimations()[0]!.effect as KeyframeEffect).getKeyframes()
+    expect(frames[2]!.transform).toBe(`translateX(-${distance}px)`)
+  })
+})

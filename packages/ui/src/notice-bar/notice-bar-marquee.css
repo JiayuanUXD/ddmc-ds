@@ -1,0 +1,16 @@
+/*
+ * 通知条文案溢出时的停顿滚动（NoticeBarText，2026-10-28 liujiayuan 决定）。
+ *
+ * 只有文字真的溢出、且用户没开「减少动态效果」时，NoticeBarText 才给外层加 data-marquee 并把文字包进内层：
+ * - 外层不再画省略号（滚动时文字要完整露出来，右边不能有一个省略号盖着）；
+ * - 内层改成 inline-block，才能整体位移（行内的文字不能 transform）。
+ * 没溢出或开了「减少动态效果」时这两条规则都不生效，文字就是外层的直接文本，与原来逐像素一致。
+ * 位移的距离、时长、首尾停顿都由 NoticeBarText 用设计变量算好后交给 Web Animations API（关键帧的百分比不能引用 CSS 变量）。
+ */
+.notice-bar-text[data-marquee] {
+  text-overflow: clip;
+}
+
+.notice-bar-text__inner {
+  display: inline-block;
+}
