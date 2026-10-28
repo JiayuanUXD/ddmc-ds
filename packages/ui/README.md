@@ -41,7 +41,7 @@ DDMC 设计系统的基础组件包。三个入口：
   App 页面预览的展示层——文档站页面详情、页面总览卡片与单文件导出查看器用同一个，组件预览不加。纯 CSS 绘制的 iPhone 16 Pro 外观：黑色机身（黑边 + 深灰边缘、外圆角）、
   圆角屏幕（裁切内容）、顶部不画刘海也不画灵动岛、左侧操作按钮与两个音量键、右侧侧边按钮与相机控制（与机身齐平）。外壳加在屏幕外面，屏幕就是内容的大小
   （页面预览是 `layout.screen` 390×844，外壳按 iPhone 16 Pro 的比例、以屏幕宽度比 390/402 缩放），不缩小页面、不改页面本身。外壳给屏幕里的内容套上
-  `InDeviceShell`（`src/device/in-device-shell.tsx`），状态栏 `StatusBar` 读到它就隐藏自己画的灵动岛胶囊、保留占位；外壳画在别的文档里时（文档站的预览 iframe），
+  `InDeviceShell`（`src/device/in-device-shell.tsx`），告诉页面「在外壳的屏幕里」（2026-10-28 状态栏不再画灵动岛后目前没有组件消费它，保留给预览链路与以后的壳内外差异）；外壳画在别的文档里时（文档站的预览 iframe），
   由页面那一侧自己套 `InDeviceShell`（同一个子路径导出）。要不要套外壳由宿主决定（导出查看器在窄视口里不套）。只从这个子路径导出，不进主入口，
   不登记组件契约，不进组件清单与 AI 上下文（`device-shell.*` 等 app 层变量也不进 `pnpm manifest` 生成的 `tokenKind` 候选）。
   尺寸与颜色是 app 层的 `device-shell.*` 设计变量（`packages/tokens/src/app/device-shell.json`），只在 `src/device/device-shell.css` 里引用——

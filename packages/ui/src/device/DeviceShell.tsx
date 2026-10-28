@@ -8,9 +8,9 @@
 // 两个 app 共同能依赖、又最靠下的是 ui；尺寸与颜色是 app 层的 device-shell.* 设计变量，只在 device-shell.css 里引用（见该文件头注释）。
 //
 // 外壳是展示层：加在屏幕外面，屏幕里的内容保持自己的尺寸（页面预览是参考机型 layout.screen，390×844；导出查看器切到 375 对照屏宽时外壳跟着变窄），
-// 不改页面本身——页面的截图基准不受影响。状态栏、底部横条仍是页面自己画的；状态栏自己画的灵动岛胶囊在外壳里隐藏、保留占位：
-// 外壳给屏幕里的内容套上 InDeviceShell（in-device-shell.tsx），StatusBar 读到它就把胶囊设成不可见。外壳画在别的文档里时（文档站的预览 iframe），
-// 由页面那一侧自己套 InDeviceShell，所以它也从这个子路径导出。
+// 不改页面本身——页面的截图基准不受影响。状态栏、底部横条仍是页面自己画的；2026-10-28 起状态栏不再画灵动岛，外壳内外视觉一致：
+// 外壳仍给屏幕里的内容套上 InDeviceShell（in-device-shell.tsx，告诉页面「在外壳的屏幕里」，保留给预览链路与以后的壳内外差异）；
+// 外壳画在别的文档里时（文档站的预览 iframe），由页面那一侧自己套 InDeviceShell，所以它也从这个子路径导出。
 import type { ReactNode } from 'react'
 import { InDeviceShell } from './in-device-shell.js'
 import './device-shell.css'

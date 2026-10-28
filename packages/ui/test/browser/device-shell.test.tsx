@@ -2,7 +2,7 @@
 // 纯 CSS 绘制的展示层：iPhone 16 Pro 外观——黑色机身（黑边 + 深灰边缘、外圆角）、圆角屏幕（裁切内容）、顶部什么都不画（16 Pro 没有刘海，灵动岛按要求不画），
 // 左侧操作按钮与两个音量键、右侧侧边按钮（凸出机身）与相机控制（与机身边缘齐平）；尺寸与颜色是 app 层的 device-shell.* 设计变量。
 // 外壳加在屏幕外面：屏幕里的内容保持自己的尺寸（参考机型 layout.screen，390×844），不缩小页面。
-// 页面状态栏 StatusBar 自己画的灵动岛胶囊：在外壳的屏幕里隐藏、保留占位（时间与图标位置不变）；外壳外面照旧显示。
+// 页面状态栏 StatusBar 2026-10-28 起不再画灵动岛（黑色圆角背景），只按设计稿保留 125px 占位间距：外壳内外都不画胶囊，布局不再有差别。
 // 文档站页面详情、页面总览卡片、导出查看器三处接入的测试在 apps/docs/test/browser/device-shell.test.tsx 与 apps/export/test/export.test.ts。
 // 视口取外壳自己的外框尺寸（由设计变量算出，不写死数字，守卫 tools/structure/test/device-viewport.test.ts），截图像素比例 1:1。
 import { values } from '@ddmc-ds/tokens'
@@ -35,7 +35,7 @@ function Fill({ width = DEVICE.width, height = DEVICE.height, children }: { widt
   )
 }
 
-/** 页面顶部的状态栏（按参考机型排版），垫一层内容色的底：胶囊隐藏以后露出来的是这层底，不是机身的黑 */
+/** 页面顶部的状态栏（按参考机型排版），垫一层内容色的底：原来胶囊的位置露出来的是这层底，不是机身的黑 */
 function StatusBarPage() {
   return (
     <DeviceProvider>
@@ -49,14 +49,14 @@ function StatusBarPage() {
 const part = (root: ParentNode, name: string) => root.querySelector<HTMLElement>(`[data-part="${name}"]`)!
 const rectOf = (element: Element) => element.getBoundingClientRect()
 
-/** 状态栏里各部分相对状态栏左上角的位置与大小：灵动岛胶囊（data-part="dynamic-island"）、时间、三个图标 */
+/** 状态栏里各部分相对状态栏左上角的位置与大小：时间文字、右侧三个图标（2026-10-28 起不再有胶囊） */
 function statusBarLayout(bar: Element) {
   const base = rectOf(bar)
   const box = (element: Element) => {
     const r = rectOf(element)
     return [r.left - base.left, r.top - base.top, r.width, r.height]
   }
-  return { island: box(bar.querySelector('[data-part="dynamic-island"]')!), time: box(bar.querySelector('span')!), icons: [...bar.querySelectorAll('svg')].map(box) }
+  return { time: box(bar.querySelector('span')!), icons: [...bar.querySelectorAll('svg')].map(box) }
 }
 
 /** 截一张元素的图（base64 PNG，1:1），按 CSS 像素坐标（相对元素左上角）取色 */
@@ -162,7 +162,7 @@ describe('手机外壳 DeviceShell（设计负责人 2026-10-13；2026-10-14 改
     for (const y of [1, 10, 30, 50]) expect(pixel(s.left - base.left + s.width / 2, s.top - base.top + y), `屏幕上沿往下 ${y}`).toBe(CONTENT_COLOR)
   })
 
-  it('页面状态栏 StatusBar 自己画的灵动岛：在外壳里隐藏、保留占位（胶囊、时间、三个图标的位置与大小和外壳外一样）；外壳外照旧显示', async () => {
+  it('页面状态栏不再画灵动岛：外壳内外都是 390 宽，时间在左 1/3 居中、右侧三个设计稿图标居中，中间没有黑色胶囊', async () => {
     await page.viewport(OUTER.width, OUTER.height)
     const screen = await render(
       <>
@@ -177,32 +177,46 @@ describe('手机外壳 DeviceShell（设计负责人 2026-10-13；2026-10-14 改
       </>,
     )
     const bar = (id: string) => screen.container.querySelector<HTMLElement>(`[data-testid="${id}"] [data-ddmc-component="StatusBar"]`)!
-    const island = (id: string) => bar(id).querySelector<HTMLElement>('[data-part="dynamic-island"]')!
-    expect(island('in-shell'), '胶囊带 data-part="dynamic-island"').not.toBeNull()
-    expect(getComputedStyle(island('in-shell')).visibility, '外壳里：隐藏').toBe('hidden')
-    expect(getComputedStyle(island('no-shell')).visibility, '外壳外：照旧显示').toBe('visible')
-    expect(bar('in-shell').querySelector('span')!.textContent).toBe('9:41')
-    expect(statusBarLayout(bar('in-shell')).icons).toHaveLength(3)
-    expect(statusBarLayout(bar('in-shell')), '占位不变：胶囊、时间、图标的位置与大小和外壳外一样').toEqual(statusBarLayout(bar('no-shell')))
-    expect(statusBarLayout(bar('in-shell')).island.slice(2), '胶囊仍占 status-bar.pill-* 那么大').toEqual([px(values.statusBar.pillWidth), px(values.statusBar.pillHeight)])
-
-    // 真实像素：外壳里胶囊的位置露出的是页面的底（内容色），外壳外是胶囊的黑
-    const center = (id: string) => {
-      const r = rectOf(island(id))
-      return [r.left + r.width / 2, r.top + r.height / 2] as const
+    for (const id of ['in-shell', 'no-shell']) {
+      expect(bar(id).querySelector('[data-part="dynamic-island"]'), `${id}：没有灵动岛胶囊`).toBeNull()
     }
+    expect(bar('in-shell').querySelector('span')!.textContent).toBe('9:41')
+
+    // 布局取设计稿：宽 390（layout.screen.width）；左/右两侧各 (390 - island-gap)/2，时间和图标各自居中
+    const width = px(values.layout.screen.width)
+    const height = px(values.statusBar.height)
+    const side = (width - px(values.statusBar.islandGap)) / 2
+    for (const id of ['in-shell', 'no-shell']) {
+      const barRect = rectOf(bar(id))
+      expect([barRect.width, barRect.height], `${id}：状态栏尺寸`).toEqual([width, height])
+      const { time, icons } = statusBarLayout(bar(id))
+      expect(time[0]! + time[2]! / 2, `${id}：时间水平居中在左侧 1/3`).toBeCloseTo(side / 2, 1)
+      expect(time[1]! + time[3]! / 2, `${id}：时间垂直居中`).toBeCloseTo(height / 2, 1)
+      expect(icons, `${id}：三个图标`).toHaveLength(3)
+      const iconsLeft = icons[0]![0]!
+      const iconsRight = icons[2]![0]! + icons[2]![2]!
+      expect((iconsLeft + iconsRight) / 2, `${id}：图标组水平居中在右侧 1/3`).toBeCloseTo(width - side / 2, 1)
+      expect(icons[0]![1]! + icons[0]![3]! / 2, `${id}：图标垂直居中`).toBeCloseTo(height / 2, 1)
+    }
+    expect(statusBarLayout(bar('in-shell')), '外壳内外布局一样').toEqual(statusBarLayout(bar('no-shell')))
+
+    // 真实像素：原来胶囊的位置（状态栏横向正中）现在是页面的底，不再是黑色
     const inShell = screen.container.querySelector<HTMLElement>('[data-testid="in-shell"] [data-ddmc-device-shell]')!
     const pixelIn = await pixelsOf(inShell)
-    const [xIn, yIn] = center('in-shell')
-    expect(pixelIn(xIn - rectOf(inShell).left, yIn - rectOf(inShell).top), '外壳里胶囊的位置是页面的底').toBe(CONTENT_COLOR)
+    const barRect = rectOf(bar('in-shell'))
+    const shellRect = rectOf(inShell)
+    const midX = barRect.left - shellRect.left + barRect.width / 2
+    const midY = barRect.top - shellRect.top + barRect.height / 2
+    expect(pixelIn(midX, midY), '外壳里状态栏正中是页面的底').toBe(CONTENT_COLOR)
     const noShell = screen.container.querySelector<HTMLElement>('[data-testid="no-shell"]')!
     const pixelOut = await pixelsOf(noShell)
-    const [xOut, yOut] = center('no-shell')
-    expect(pixelOut(xOut - rectOf(noShell).left, yOut - rectOf(noShell).top), '外壳外胶囊照旧是黑色').toBe(BLACK)
+    const outRect = rectOf(noShell)
+    expect(pixelOut(barRect.left - outRect.left + barRect.width / 2, barRect.top - outRect.top + barRect.height / 2), '外壳外状态栏正中也不是黑色').toBe(CONTENT_COLOR)
   })
 
-  // 文档站的页面预览在 iframe 里：外壳画在父文档，屏幕里的页面在另一份文档，靠 InDeviceShell 告诉页面「在外壳的屏幕里」（预览地址带 shell=1 时套上）
-  it('InDeviceShell：外壳画在别处（文档站外壳在父文档、页面在预览 iframe 里）时，套上它同样隐藏胶囊、保留占位', async () => {
+  // 文档站的页面预览在 iframe 里：外壳画在父文档，屏幕里的页面在另一份文档，靠 InDeviceShell 告诉页面「在外壳的屏幕里」（预览地址带 shell=1 时套上）。
+  // 2026-10-28 状态栏不再画灵动岛后，套不套它都没有视觉差别；这里守住「不再有胶囊、布局一致」，外壳上下文本身留给预览链路。
+  it('InDeviceShell：套上它不再改变状态栏（没有胶囊、布局与外壳外一致），它自己也不画外壳', async () => {
     await page.viewport(OUTER.width, OUTER.height)
     const screen = await render(
       <>
@@ -218,9 +232,10 @@ describe('手机外壳 DeviceShell（设计负责人 2026-10-13；2026-10-14 改
     )
     const bar = (id: string) => screen.container.querySelector<HTMLElement>(`[data-testid="${id}"] [data-ddmc-component="StatusBar"]`)!
     expect(screen.container.querySelector('[data-ddmc-device-shell]'), 'InDeviceShell 自己不画外壳').toBeNull()
-    expect(getComputedStyle(bar('in-shell').querySelector('[data-part="dynamic-island"]')!).visibility).toBe('hidden')
-    expect(getComputedStyle(bar('no-shell').querySelector('[data-part="dynamic-island"]')!).visibility).toBe('visible')
-    expect(statusBarLayout(bar('in-shell'))).toEqual(statusBarLayout(bar('no-shell')))
+    for (const id of ['in-shell', 'no-shell']) {
+      expect(bar(id).querySelector('[data-part="dynamic-island"]'), `${id}：没有胶囊`).toBeNull()
+    }
+    expect(statusBarLayout(bar('in-shell')), '套不套 InDeviceShell 布局都一样').toEqual(statusBarLayout(bar('no-shell')))
   })
 
   it('侧键：操作按钮、音量加、音量减凸出在机身左外沿，侧边按钮凸出在右外沿；相机控制在右侧下半部、画在机身边缘上（齐平、不凸出）；位置与长度取 device-shell.*', async () => {

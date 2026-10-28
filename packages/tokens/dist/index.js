@@ -901,9 +901,7 @@ export const vars = {
   },
   "statusBar": {
     "height": "var(--status-bar-height)",
-    "pillBg": "var(--status-bar-pill-bg)",
-    "pillHeight": "var(--status-bar-pill-height)",
-    "pillWidth": "var(--status-bar-pill-width)",
+    "islandGap": "var(--status-bar-island-gap)",
     "timeText": "var(--status-bar-time-text)",
     "timeTextLetterSpacing": "var(--status-bar-time-text-letter-spacing)"
   },
@@ -2976,9 +2974,7 @@ export const values = {
   },
   "statusBar": {
     "height": "59px",
-    "pillBg": "#000000",
-    "pillHeight": "37px",
-    "pillWidth": "125px",
+    "islandGap": "125px",
     "timeText": {
       "fontFamily": "SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif",
       "fontSize": "17px",
@@ -5361,9 +5357,7 @@ export const values = {
     },
     "statusBar": {
       "height": "59px",
-      "pillBg": "#000000",
-      "pillHeight": "37px",
-      "pillWidth": "125px",
+      "islandGap": "125px",
       "timeText": {
         "fontFamily": "SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif",
         "fontSize": "17px",

@@ -4,7 +4,7 @@
 // 顶部注释说明原因。
 // 手机外壳（设计负责人 2026-10-13 加，2026-10-14 改为 iPhone 16 Pro 外观、去掉顶部的灵动岛，@ddmc-ds/ui/device-shell）：与页面总览卡片、导出查看器同一个；
 // 组件页的示例预览不加。外壳加在屏幕外面，iframe 仍是参考机型的整宽整高。预览地址带 shell=1：外壳画在这份文档里、页面在 iframe 里，
-// 由地址告诉预览页「在外壳的屏幕里」，页面状态栏自己画的灵动岛胶囊隐藏、保留占位（地址的写法见 src/preview/page-preview-src.ts）。
+// 由地址告诉预览页「在外壳的屏幕里」（外壳上下文；2026-10-28 起状态栏不再画灵动岛、外壳内外视觉一致，地址的写法见 src/preview/page-preview-src.ts）。
 // 「状态」下拉框用文档站共用的 DocsSelect（设计负责人 2026-10-14「下拉框的样式修复一下」，原来是浏览器自带外观的原生 <select>）。
 import { vars } from '@ddmc-ds/tokens'
 import { DeviceShell } from '@ddmc-ds/ui/device-shell'

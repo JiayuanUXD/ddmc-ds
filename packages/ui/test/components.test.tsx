@@ -284,11 +284,13 @@ describe('StatusBar', () => {
     expect(html).toContain('letter-spacing:var(--status-bar-time-text-letter-spacing)')
   })
 
-  // Track F 控制器追加范围：见 input.test.tsx 同名测试的注释——补 w-full 是让隐式行为显式化，
-  // 不改变任何已提交的截图基准。
-  it('根节点显式声明 w-full（不再只靠隐式 block 布局撑满宽度）', () => {
+  // 2026-10-28：按设计稿固定宽度 390、高 59；不再画灵动岛黑色胶囊（只保留 125px 占位间距）。
+  it('根节点固定为参考机型宽度 390（layout.screen.width）与状态栏高度；不再有灵动岛胶囊', () => {
     const html = renderToStaticMarkup(<StatusBar />)
-    expect(html).toMatch(/class="[^"]*\bw-full\b[^"]*"/)
+    expect(html).toContain('width:var(--layout-screen-width)')
+    expect(html).toContain('height:var(--status-bar-height)')
+    expect(html).not.toContain('dynamic-island')
+    expect(html).toContain('width:var(--status-bar-island-gap)')
   })
 })
 

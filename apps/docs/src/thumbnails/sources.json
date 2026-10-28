@@ -427,16 +427,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/home-header-default-chromium-darwin.png",
       "demoHash": "98964f3fae12f40301ee74946c06d3b2faa50dc9f9e2a29ebe2c92f08c94b6b2",
-      "baselineHash": "edf592093e42556b1251d6b849c20e3896688e57cef5da992f6a042faf1dafb5",
+      "baselineHash": "0473fe3084116e8634e5f1153fb28ccf0afd303993203e73e4a13cfe168663e5",
       "pixelWidth": 1170,
       "pixelHeight": 399,
-      "webpHash": "a4b3c022a651160ab7a783e33a6a11b8149d11c46b01cf14ec027f549fc63b20",
+      "webpHash": "0b458c2fb79b62c507e9948096395514fbd00b63845dbd3ce5fb5f67ebbcfbcb",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/home-header-default-dark-chromium-darwin.png",
-        "baselineHash": "84506fafe02d1a6f0edf04f896e99d07b3fe75e0e3e1159643826342078a6d54",
+        "baselineHash": "11fae759764e04e2356c002aba03f79529a25e1ec570ac39f8edb706625fce5c",
         "pixelWidth": 1170,
         "pixelHeight": 399,
-        "webpHash": "12426e3fb966251fecb7a57a8b9f085321aa15bc9f3c04602614272b8bacc0e1"
+        "webpHash": "4b4065915808c9f7ef9498e57b251f9839ae224601d17b5eaef863b7f3bf8c52"
       }
     },
     "HomeIconGrid": {
@@ -1091,16 +1091,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/profile-header-default-chromium-darwin.png",
       "demoHash": "33d8af3e44ec4ec2c079f10d7583f179269ca09433e467d549eeac16c830c442",
-      "baselineHash": "3e0cfc8f1d3bdaeef63e0304a382b14a636989a900a2139bd765f15b0dd7e517",
+      "baselineHash": "c6dd13b3d8aaf4f7cdc54a22192d5d894e9c86d87563f49512665a73cd042a37",
       "pixelWidth": 733,
       "pixelHeight": 594,
-      "webpHash": "bf0ddffa70efda0abf485093547f4f8fe7bc34ec1dabf01cac05b18bf3bfa3c2",
+      "webpHash": "6dc9bd109f2fdf23e30027cc33aada6654e005a5deaa4ee20b502ede30d4c192",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/profile-header-default-dark-chromium-darwin.png",
-        "baselineHash": "6218aaea292220f7037e0a191b6aab33aa491aacc8190bafe42dd76706be61bd",
+        "baselineHash": "86360e15505239ff8941c0457abb97041bcaa3e35f05f5cdf9e837921743f491",
         "pixelWidth": 733,
         "pixelHeight": 594,
-        "webpHash": "6587f81ea35edc75f47ff131af1cdde280888e37d7776f267e99ad0a33be7ca6"
+        "webpHash": "f6f6a119a2663483c49db0cc79ca75d0b0ce97521fc74efbda423183864a9bdb"
       }
     },
     "ProfileOrderBelt": {
@@ -1251,16 +1251,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-secondary-default-chromium-darwin.png",
       "demoHash": "02ad0d8f19140e1dc4931399e3807ce093bce4d55e98a1921332877d4f687954",
-      "baselineHash": "402b864d5729c0ceea95ae992792d5240bf2a435696bd4858e653a5b53cac378",
+      "baselineHash": "47f36a19fe093e2bb5e6ec9b60eee71568c7f3fc9afc46691f90c8e5adcf9670",
       "pixelWidth": 274,
       "pixelHeight": 594,
-      "webpHash": "ba8efea7d3112eb5eddcb0522a174a730f599c5cf07b5b6aff6eae1f1b650d9e",
+      "webpHash": "63c348e4ac1af6955a1216d81e823ee68666761b7580235ea50df504d776b9c5",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-secondary-default-dark-chromium-darwin.png",
-        "baselineHash": "3e00e8e52e49069a66fc8d438cb369846b114c84d82cce660dab96885f157029",
+        "baselineHash": "ecd4398d80ffc30a6114734aa940135e837eb83c3e8c2f130e3e9d20c09bbf50",
         "pixelWidth": 274,
         "pixelHeight": 594,
-        "webpHash": "ceb5d3af90de618eabfe3e2c9654bac3893f285fada159af66042d81197525ef"
+        "webpHash": "a09b75525305f50ac04b802658a23f6dc13bd459ef795f08f20a13cda0466c80"
       }
     },
     "SegmentedFilter": {
@@ -1387,16 +1387,16 @@
       "demo": "light-on-dark-bg",
       "baseline": "packages/ui/test/browser/__screenshots__/components.test.tsx/status-bar-light-on-dark-bg-chromium-darwin.png",
       "demoHash": "43b4c92797c270ec285d66f22266c29befe8a10e01a6e8d5cada568005966704",
-      "baselineHash": "c48c5620234194b0560661f9947471ff4fbec34da5e768d7142f5bfc34fd3483",
+      "baselineHash": "3ba3a18801047f6af2eb1329a50c7c7c39dd6163e76723aaf5c5999e164226e0",
       "pixelWidth": 1170,
       "pixelHeight": 177,
-      "webpHash": "456a12903b1cc6b8ccfd93e0cbd7f467637e6b70595cd08ebc9162ae3f95afd9",
+      "webpHash": "d33c640fa44969524b2ec43b114280c84e1f8965db9fbab5d1ae624fa99a14a4",
       "dark": {
         "baseline": "packages/ui/test/browser/__screenshots__/components.test.tsx/status-bar-light-on-dark-bg-dark-chromium-darwin.png",
-        "baselineHash": "c48c5620234194b0560661f9947471ff4fbec34da5e768d7142f5bfc34fd3483",
+        "baselineHash": "3ba3a18801047f6af2eb1329a50c7c7c39dd6163e76723aaf5c5999e164226e0",
         "pixelWidth": 1170,
         "pixelHeight": 177,
-        "webpHash": "456a12903b1cc6b8ccfd93e0cbd7f467637e6b70595cd08ebc9162ae3f95afd9"
+        "webpHash": "d33c640fa44969524b2ec43b114280c84e1f8965db9fbab5d1ae624fa99a14a4"
       }
     },
     "Stepper": {
