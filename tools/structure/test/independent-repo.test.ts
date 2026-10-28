@@ -64,8 +64,7 @@ const LINE_ALLOWLIST: Record<string, { reason: string; sha256: string[] }> = {
       '3adad13ffb4047d0bd58f73fff8470e9f97fced1e19cbd3066001d8a46ef87d5',
       'cbea25e7c166690b5b9d6c2f113234e51d6e468d2d169788737c025899c2a5d8',
       '25caefbbdad69dc47cc37fe88f1f14c5cf5cbf6cabd8f628c08723efe0f4b485',
-      '4d6115109c823783b3cc6c7617ca872a8035e603439bc7c2ada9951256bf7752',
-      '1e52b20642f3c788e9d4a15974dbd275ed3c4c67e6c16dec342a86bbf0b8c8f7',
+            '1e52b20642f3c788e9d4a15974dbd275ed3c4c67e6c16dec342a86bbf0b8c8f7',
     ],
   },
   'packages/blocks/test/browser/touch-targets.test.tsx': {

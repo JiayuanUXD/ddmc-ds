@@ -211,7 +211,7 @@
   },
   "NavBar": {
     "width": 390,
-    "height": 42,
+    "height": 44,
     "fillsScreen": false
   },
   "NoticeBar": {

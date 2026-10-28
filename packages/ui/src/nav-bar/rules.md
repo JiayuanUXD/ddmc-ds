@@ -119,6 +119,6 @@ import { NavBar } from '@ddmc-ds/ui'
 
 2026-10-27 移除 `titleSize`（设计负责人决定）：标题栏只保留 16/18/500 一档，`large`（18/22/600、组件值 `nav-bar.title-large`）与示例 `large-title` 一并删除，提单页标题回落 16/18/500。同日起高度统一为 42（`min-height` 引用 `nav-bar.height`），上面 Q10 的高度冲突随之只剩「设计稿 44 / 组件 42」这一个待定项。
 
-2026-10-28 设计负责人决定把 `nav-bar.height` 由 42 改为 44，Q10 结案（治理项 `rules.navBarHeightConflict`）：取提单页帧标题行 `25720:188900` 的 44（返回区 pad 10/0/10/9 + 24 图标），原先的 42 来自订单详情帧 `25708:176038` 与 ddds。改 44 后两种页面的偏差方向互换：提单页头部 59 + 44 = 103 与帧一致；订单详情页（帧标题栏 42）比自己的帧高 2px，偏差记录在 `packages/blocks/src/templates/secondary/rules.md`（订单详情页与提单页共用这个骨架）。内部布局没有跟着改（仍是 `py-9` + `size.24` = 42），多出的 2px 由 `min-height` 均分到上下。
+2026-10-28 设计负责人决定把 `nav-bar.height` 由 42 改为 44，Q10 结案（治理项 `rules.navBarHeightConflict`）：取提单页帧标题行 `25720:188900` 的 44（返回区 pad 10/0/10/9 + 24 图标），原先的 42 来自订单详情帧 `25708:176038` 与更早一版的实现。改 44 后两种页面的偏差方向互换：提单页头部 59 + 44 = 103 与帧一致；订单详情页（帧标题栏 42）比自己的帧高 2px，偏差记录在 `packages/blocks/src/templates/secondary/rules.md`（订单详情页与提单页共用这个骨架）。内部布局没有跟着改（仍是 `py-9` + `size.24` = 42），多出的 2px 由 `min-height` 均分到上下。
 
 接手 T13：新增可选参数 `showService` 与回调 `onServicePress`（Figma `AJikPirZmrpaP59L6Gqhnn` 订单详情标题栏 `25708:176038` 右侧 `Headphones` 24，`25708:176044`），图标与购物车、分享同样排在右侧区里（gap 18、pad 9），颜色随 `appearance`；没有回调时图标仍画出但不可交互（`OptionalPressable`，元素带 `data-part="service"` 便于定位）。默认不变；示例 `service`，计算样式与可交互形态测试在 `packages/ui/test/browser/components.test.tsx` 末尾「NavBar showService」。同一标题栏右侧的红包（`25708:176045`）本任务没有做：它是帧里可见、没有还原的元素，不属于治理项 `rules.orderPagesStatesSource`（Q7 只管状态与去向），已单列在对照表 §6，交 T16 待设计负责人认可（接手 T14）。
