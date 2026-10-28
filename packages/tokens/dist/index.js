@@ -492,6 +492,7 @@ export const vars = {
     "bgDark": "var(--notice-bar-bg-dark)",
     "closeIconInverse": "var(--notice-bar-close-icon-inverse)",
     "closeIconMuted": "var(--notice-bar-close-icon-muted)",
+    "importantText": "var(--notice-bar-important-text)",
     "minHeight": "var(--notice-bar-min-height)",
     "text": "var(--notice-bar-text)",
     "whiteButtonText": "var(--notice-bar-white-button-text)"
@@ -2236,6 +2237,7 @@ export const values = {
     "bgDark": "#3C3C3C",
     "closeIconInverse": "rgba(255,255,255,0.6)",
     "closeIconMuted": "#999999",
+    "importantText": "#8A650F",
     "minHeight": "40px",
     "text": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -4776,6 +4778,7 @@ export const values = {
       "bgDark": "#3C3C3C",
       "closeIconInverse": "rgba(255,255,255,0.6)",
       "closeIconMuted": "#999999",
+      "importantText": "#8A650F",
       "minHeight": "40px",
       "text": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",

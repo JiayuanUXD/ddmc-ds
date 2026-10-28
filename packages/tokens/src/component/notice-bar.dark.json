@@ -43,6 +43,17 @@
         }
       },
       "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6009:20795「通知条」，订单详情页的白色带按钮通知条）文字是 #F9F9F9、底是 #1F1F1F，取语义颜色 文字·主要 的夜间值"
+    },
+    "important-text": {
+      "$type": "color",
+      "$value": "{color.status.warning}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按规则推出：对照表（Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」）彩色夜间取值不变；浅色取深黄棕（color.yellow.800）是为了在浅黄底上看清，夜间底是深色（color.status.warning-subtle 夜间 #392A1C），深棕字反而看不清，所以夜间保持 color.status.warning（#FFB51C）。2026-10-28 liujiayuan 的决定"
     }
   }
 }

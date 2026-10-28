@@ -197,6 +197,7 @@
     "notice-bar.bg-dark": "#3C3C3C",
     "notice-bar.close-icon-inverse": "rgba(255,255,255,0.6)",
     "notice-bar.close-icon-muted": "#999999",
+    "notice-bar.important-text": "#8A650F",
     "notice-bar.white-button-text": "#333333",
     "notification.bg-default": "rgba(255,255,255,0.8)",
     "notification.tag-bg": "#808080",
