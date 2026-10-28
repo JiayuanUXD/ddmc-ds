@@ -22,6 +22,7 @@ export interface NoticeBarTextProps {
  * - 溢出：外层写 data-marquee，文字包进内层 span 并播放动画。量宽度放在 useLayoutEffect 里，浏览器画第一帧之前就切好，不会闪；
  * - 整段时长 = 2 × 首尾停顿 + 滚动距离 ÷ 速度；速度与停顿取自设计变量 notice-bar.marquee-speed / marquee-hold（暂定值，见 token-values.ts）；
  * - 容器宽度、文字、「减少动态效果」偏好任一变化都会重量；卸载或不再溢出时取消动画、断开观察，不留空转的动画。
+ * - 浏览器缺 ResizeObserver / Element.animate / MediaQueryList.addEventListener 任一能力时保持静态省略号（不抛错）。
  */
 export function NoticeBarText({ text, className, style }: NoticeBarTextProps): ReactElement {
   const containerRef = useRef<HTMLSpanElement>(null)
@@ -32,7 +33,11 @@ export function NoticeBarText({ text, className, style }: NoticeBarTextProps): R
   useLayoutEffect(() => {
     const container = containerRef.current
     if (!container) return
+    // 缺浏览器能力（老 WebView 没有 ResizeObserver、Element.animate、MediaQueryList.addEventListener）时保持静态省略号，不抛错：
+    // layout effect 里一抛错，没有错误边界就整页白屏，不能为了一个通知条的滚动拖垮整页（同包 Squircle.tsx 对 ResizeObserver 也这样降级）
+    if (typeof ResizeObserver === 'undefined' || typeof window.matchMedia !== 'function' || typeof container.animate !== 'function') return
     const motion = window.matchMedia(REDUCED_MOTION_QUERY)
+    if (typeof motion.addEventListener !== 'function') return
     const measure = () => {
       if (motion.matches) {
         setDistance(null)

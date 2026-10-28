@@ -43,13 +43,13 @@ Figma `AJikPirZmrpaP59L6Gqhnn` 通知条组件集 `10139:52282` 的变体 `10139
 背景模糊 4，实例覆盖成实白）、`radius.card`、四周内边距 `space.9`、高 9 + 16 + 9 = 34（不套 `notice-bar.min-height` 40，那是其它类型的值）；
 图标与文字间距 `space.3`、左组与关闭间距 `space.9`；Notice 16 与文字 `type-standard-12` 都是 `color.text.brand`；关闭 16 `color.text.tertiary`。
 新增类型、默认不变，其余三种类型的版式与截图不变（按主会话既有裁定：新增可选类型不触发降级，`status` 仍是 stable）。
-测试：`packages/ui/test/notice-bar.test.tsx` 末尾「NoticeBar type="white"（SSR）」、`packages/ui/test/browser/components.test.tsx` 末尾
+测试：`packages/ui/test/notice-bar.test.tsx` 里「NoticeBar type="white"（SSR）」一组、`packages/ui/test/browser/components.test.tsx` 里
 「NoticeBar type="white"」（计算样式）；示例 `white` 与截图基准 `notice-bar-white-chromium-darwin.png`。
 同时给关闭图标与 CTA 按钮显式写 `text-center`（交接 §5.5：以 `<button>` 渲染、里面有块级后代的按钮要显式写对齐），视觉不变。
 
 ## 决策：`white-button` 类型按 Figma 通知条 10079:54927（接手 T13）
 
-Figma `AJikPirZmrpaP59L6Gqhnn` 通知条组件集 `10079:54910` 的变体 `10079:54927`「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，以订单详情帧实例 `25708:176002` 为准（组件母版是远程库组件、按 key 查不到，inventory §2.5）：底 `color.bg.card`、`radius.card`、内边距 `space.6`/`space.9`、高 6 + 24 + 6 = 36；关闭 16 在最左（描边 #999999 → 组件值 `notice-bar.close-icon-muted`，`I25708:176002;4566:38500;1041:23656`），与文字间距 `space.3`；文字 `type-standard-14` #333333（`notice-bar.white-button-text`，`I25708:176002;4566:38493`）；左组与按钮间距 `space.9`；按钮（`I25708:176002;4566:38494`，组件 `5303:190815` Medium Primary）高 `size.24`、`radius.full`、`gradient.brand`、左右 `space.9`、文字 `type-standard-12` 白。这个类型不画左侧图标（`iconName`/`imageSrc` 不生效）。关闭在最左，热区用 `hit-area-min-s`（右缘钉在图标右缘、往左扩），不盖住右边的文字；左组因此不加 `overflow-hidden`（文字自己截断）。按钮热区 `hit-area-min-y`。新增类型、默认不变，其余类型的版式与截图不变（按既有裁定：新增可选类型不触发降级，`status` 仍是 stable）。测试：`packages/ui/test/notice-bar.test.tsx` 末尾「NoticeBar type="white-button"（SSR）」、`packages/ui/test/browser/components.test.tsx` 末尾「NoticeBar type="white-button"」；示例 `white-button` 与截图基准 `notice-bar-white-button-chromium-darwin.png`。`notice-bar` 组从接手 T13 起由 `packages/tokens/test/provenance.test.ts` 检查，五条旧描述补写了可复核的出处（现为 Figma 节点，取值不变）。
+Figma `AJikPirZmrpaP59L6Gqhnn` 通知条组件集 `10079:54910` 的变体 `10079:54927`「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，以订单详情帧实例 `25708:176002` 为准（组件母版是远程库组件、按 key 查不到，inventory §2.5）：底 `color.bg.card`、`radius.card`、内边距 `space.6`/`space.9`、高 6 + 24 + 6 = 36；关闭 16 在最左（描边 #999999 → 组件值 `notice-bar.close-icon-muted`，`I25708:176002;4566:38500;1041:23656`），与文字间距 `space.3`；文字 `type-standard-14` #333333（`notice-bar.white-button-text`，`I25708:176002;4566:38493`）；左组与按钮间距 `space.9`；按钮（`I25708:176002;4566:38494`，组件 `5303:190815` Medium Primary）高 `size.24`、`radius.full`、`gradient.brand`、左右 `space.9`、文字 `type-standard-12` 白。这个类型不画左侧图标（`iconName`/`imageSrc` 不生效）。关闭在最左，热区用 `hit-area-min-s`（右缘钉在图标右缘、往左扩），不盖住右边的文字；左组因此不加 `overflow-hidden`（文字自己截断）。按钮热区 `hit-area-min-y`。新增类型、默认不变，其余类型的版式与截图不变（按既有裁定：新增可选类型不触发降级，`status` 仍是 stable）。测试：`packages/ui/test/notice-bar.test.tsx` 里「NoticeBar type="white-button"（SSR）」一组、`packages/ui/test/browser/components.test.tsx` 里「NoticeBar type="white-button"」一组；示例 `white-button` 与截图基准 `notice-bar-white-button-chromium-darwin.png`。`notice-bar` 组从接手 T13 起由 `packages/tokens/test/provenance.test.ts` 检查，五条旧描述补写了可复核的出处（现为 Figma 节点，取值不变）。
 
 ## 关键 Props
 

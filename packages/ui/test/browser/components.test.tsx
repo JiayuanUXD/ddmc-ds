@@ -1843,3 +1843,133 @@ describe('NoticeBar marquee 示例截图基准（动画停在第 0 帧）', () =
     })
   }
 })
+
+// 复核补充（2026-10-28）：跑马灯的三条核心行为守卫 + 缺浏览器能力时不崩。
+describe('NoticeBar 跑马灯：运行中切换「减少动态效果」、卸载清理、末尾对齐、缺能力时降级', () => {
+  const LONG = '12:06前您可在「我的订单」中追加商品，满 99 元免运费，更多优惠活动请前往活动页查看'
+  const barOf = (container: HTMLElement) => container.querySelector('[data-ddmc-component="NoticeBar"]') as HTMLElement
+  const marqueeOf = (bar: HTMLElement) => bar.querySelector('[data-marquee]') as HTMLElement | null
+
+  /** 可控的「减少动态效果」偏好：收集 change 监听器，测试里手动触发 */
+  function controllableReducedMotion() {
+    const original = window.matchMedia.bind(window)
+    const state = { matches: false, listeners: new Set<() => void>() }
+    const spy = vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => {
+      if (!query.includes('prefers-reduced-motion')) return original(query)
+      return {
+        get matches() {
+          return state.matches
+        },
+        media: query,
+        addEventListener: (_: string, fn: () => void) => state.listeners.add(fn),
+        removeEventListener: (_: string, fn: () => void) => state.listeners.delete(fn),
+      } as unknown as MediaQueryList
+    })
+    const fire = (matches: boolean) => {
+      state.matches = matches
+      for (const fn of [...state.listeners]) fn()
+    }
+    return { state, fire, restore: () => spy.mockRestore() }
+  }
+
+  it('运行中把「减少动态效果」打开：立刻停下并退回省略号；再关掉：重新滚动', async () => {
+    const motion = controllableReducedMotion()
+    try {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await render(
+        <div style={{ width: '240px' }}>
+          <NoticeBar text={LONG} onClose={() => {}} />
+        </div>,
+      )
+      const bar = barOf(screen.container)
+      await expect.poll(() => marqueeOf(bar)).not.toBeNull()
+      motion.fire(true)
+      await expect.poll(() => marqueeOf(bar)).toBeNull()
+      expect(document.getAnimations()).toHaveLength(0)
+      motion.fire(false)
+      await expect.poll(() => marqueeOf(bar)).not.toBeNull()
+      expect(document.getAnimations()).toHaveLength(1)
+    } finally {
+      motion.restore()
+    }
+  })
+
+  it('卸载：动画取消，偏好监听器移除，不留空转的动画', async () => {
+    const motion = controllableReducedMotion()
+    try {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await render(
+        <div style={{ width: '240px' }}>
+          <NoticeBar text={LONG} onClose={() => {}} />
+        </div>,
+      )
+      await expect.poll(() => marqueeOf(barOf(screen.container))).not.toBeNull()
+      expect(document.getAnimations()).toHaveLength(1)
+      expect(motion.state.listeners.size).toBe(1)
+      screen.unmount()
+      expect(document.getAnimations()).toHaveLength(0)
+      expect(motion.state.listeners.size).toBe(0)
+    } finally {
+      motion.restore()
+    }
+  })
+
+  it('滚到末尾停顿段：文字右缘与可视区右缘对齐（不是用实现里的同一个公式重算）', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(
+      <div style={{ width: '240px' }}>
+        <NoticeBar text={LONG} onClose={() => {}} />
+      </div>,
+    )
+    const bar = barOf(screen.container)
+    await expect.poll(() => marqueeOf(bar)).not.toBeNull()
+    const text = marqueeOf(bar)!
+    const inner = text.querySelector('.notice-bar-text__inner') as HTMLElement
+    const animation = inner.getAnimations()[0]!
+    const total = Number(animation.effect!.getComputedTiming().duration)
+    animation.pause()
+    animation.currentTime = total * 0.99 // 末尾停顿段
+    expect(Math.abs(inner.getBoundingClientRect().right - text.getBoundingClientRect().right)).toBeLessThanOrEqual(1)
+    animation.currentTime = 0 // 开头停顿段：左缘对齐
+    expect(Math.abs(inner.getBoundingClientRect().left - text.getBoundingClientRect().left)).toBeLessThanOrEqual(1)
+  })
+
+  it('浏览器没有 ResizeObserver：保持静态省略号，不抛错', async () => {
+    vi.stubGlobal('ResizeObserver', undefined)
+    try {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await render(
+        <div style={{ width: '240px' }}>
+          <NoticeBar text={LONG} onClose={() => {}} />
+        </div>,
+      )
+      const bar = barOf(screen.container)
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+      expect(bar.isConnected).toBe(true)
+      expect(marqueeOf(bar)).toBeNull()
+      expect(getComputedStyle(bar.querySelector('span.min-w-0') as HTMLElement).textOverflow).toBe('ellipsis')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('浏览器没有 Element.animate：保持静态省略号，不抛错', async () => {
+    const original = Object.getOwnPropertyDescriptor(Element.prototype, 'animate')!
+    Object.defineProperty(Element.prototype, 'animate', { value: undefined, configurable: true, writable: true })
+    try {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await render(
+        <div style={{ width: '240px' }}>
+          <NoticeBar text={LONG} onClose={() => {}} />
+        </div>,
+      )
+      const bar = barOf(screen.container)
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+      expect(bar.isConnected).toBe(true)
+      expect(marqueeOf(bar)).toBeNull()
+      expect(getComputedStyle(bar.querySelector('span.min-w-0') as HTMLElement).textOverflow).toBe('ellipsis')
+    } finally {
+      Object.defineProperty(Element.prototype, 'animate', original)
+    }
+  })
+})

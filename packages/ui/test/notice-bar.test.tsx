@@ -163,4 +163,3 @@ describe('NoticeBar 文案过长（SSR）', () => {
     expect(html).toMatch(/<span class="[^"]*min-w-0[^"]*"[^>]*>12:06前您可在/)
   })
 })
-
