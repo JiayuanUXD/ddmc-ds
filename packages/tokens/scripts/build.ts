@@ -803,7 +803,7 @@ function quoteKey(k: string): string {
 // 的数据。新增一个 token-values.ts 需要的数值分组/字段时，在下面两个白名单常量里加一行，
 // build.test.ts 的等值断言会保证这份小模块跟 values 对应子树永远同步、不会分叉。
 const NUMERIC_MODULE_GROUPS: readonly string[] = ['space', 'radius']
-const NUMERIC_MODULE_LEAF_PATHS: readonly string[] = ['menu.arrow-right']
+const NUMERIC_MODULE_LEAF_PATHS: readonly string[] = ['menu.arrow-right', 'notice-bar.marquee-speed', 'notice-bar.marquee-hold']
 
 function buildNumericModule(entries: TokenEntry[]): { js: string; dts: string } {
   const groupPrefixes = NUMERIC_MODULE_GROUPS.map((g) => `${g}.`)

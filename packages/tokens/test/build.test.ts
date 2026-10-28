@@ -121,21 +121,22 @@ describe('build（真实源目录 → 临时输出目录）', () => {
       expect(existsSync(join(outDir, 'numeric.d.ts')), '缺少产物 numeric.d.ts').toBe(true)
     })
 
-    it('只含 token-values.ts 需要的顶层分组（space/radius/menu），不含其它任何组件值分组', async () => {
+    it('只含 token-values.ts 需要的顶层分组（space/radius/menu/noticeBar），不含其它任何组件值分组', async () => {
       const mod = (await import(pathToFileURL(join(outDir, 'numeric.js')).href)) as { numeric: Record<string, unknown> }
-      expect(Object.keys(mod.numeric).sort()).toEqual(['menu', 'radius', 'space'])
+      expect(Object.keys(mod.numeric).sort()).toEqual(['menu', 'noticeBar', 'radius', 'space'])
     })
 
-    it('space/radius 子树与完整 values 里的对应子树逐字段一致，menu.arrowRight 也一致——不是另外维护一份、可能漂移的副本', async () => {
+    it('space/radius 子树与完整 values 里的对应子树逐字段一致，menu.arrowRight、noticeBar 的跑马灯速度与停顿也一致——不是另外维护一份、可能漂移的副本', async () => {
       const full = (await import(pathToFileURL(join(outDir, 'index.js')).href)) as {
-        values: { space: unknown; radius: unknown; menu: { arrowRight: unknown } }
+        values: { space: unknown; radius: unknown; menu: { arrowRight: unknown }; noticeBar: { marqueeSpeed: unknown; marqueeHold: unknown } }
       }
       const numericMod = (await import(pathToFileURL(join(outDir, 'numeric.js')).href)) as {
-        numeric: { space: unknown; radius: unknown; menu: { arrowRight: unknown } }
+        numeric: { space: unknown; radius: unknown; menu: { arrowRight: unknown }; noticeBar: unknown }
       }
       expect(numericMod.numeric.space).toEqual(full.values.space)
       expect(numericMod.numeric.radius).toEqual(full.values.radius)
       expect(numericMod.numeric.menu).toEqual({ arrowRight: full.values.menu.arrowRight })
+      expect(numericMod.numeric.noticeBar).toEqual({ marqueeHold: full.values.noticeBar.marqueeHold, marqueeSpeed: full.values.noticeBar.marqueeSpeed })
     })
 
     it('numeric.js 体积远小于含全部分组的 index.js（证明真的是"小模块"，不是整份 values 换个文件名）', () => {

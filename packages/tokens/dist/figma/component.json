@@ -2052,6 +2052,30 @@
         }
       }
     },
+    "marquee-hold": {
+      "$type": "number",
+      "$value": 1500,
+      "$description": "无出处（待设计负责人确认，治理项 tokens.provisional）：文案溢出时的停顿滚动，开头与末尾各停住的时间 1500ms。2026-10-28 liujiayuan 决定做跑马灯，停顿时间是工程暂定值，不是设计稿取值，设计负责人认可前暂定",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "NoticeBar·跑马灯首尾停顿",
+          "provisional": true,
+          "figmaPath": "notice-bar/marquee-hold"
+        }
+      }
+    },
+    "marquee-speed": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "无出处（待设计负责人确认，治理项 tokens.provisional）：文案溢出时的停顿滚动，匀速滚动的速度，按「每秒 40px」使用（用 dimension 类型承载，值里的 px 是每秒的像素数，不是一段长度）。2026-10-28 liujiayuan 决定做跑马灯，速度是工程暂定值，不是设计稿取值，设计负责人认可前暂定",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "NoticeBar·跑马灯滚动速度",
+          "provisional": true,
+          "figmaPath": "notice-bar/marquee-speed"
+        }
+      }
+    },
     "min-height": {
       "$type": "dimension",
       "$value": "40px",

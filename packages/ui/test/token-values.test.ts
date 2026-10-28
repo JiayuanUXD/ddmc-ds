@@ -1,6 +1,6 @@
 import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it } from 'vitest'
-import { radiusToPx, spaceToPx } from '../src/token-values.js'
+import { NOTICE_BAR_MARQUEE_HOLD_MS, NOTICE_BAR_MARQUEE_SPEED_PX_PER_S, radiusToPx, spaceToPx } from '../src/token-values.js'
 
 describe('spaceToPx', () => {
   it('把 values.space 的像素阶梯解析成不带单位的数字', () => {
@@ -31,5 +31,15 @@ describe('radiusToPx', () => {
       if (key === 'smoothing') continue
       expect(radiusToPx(key)).toBe(Number.parseFloat(values.radius[key]))
     }
+  })
+})
+
+// 2026-10-28：通知条跑马灯的速度与首尾停顿，工程暂定值（见 notice-bar.marquee-speed / notice-bar.marquee-hold 的描述）
+describe('通知条跑马灯的数值', () => {
+  it('速度按每秒像素、停顿按毫秒解析，与设计变量的取值一致，且是正数', () => {
+    expect(NOTICE_BAR_MARQUEE_SPEED_PX_PER_S).toBe(Number.parseFloat(values.noticeBar.marqueeSpeed))
+    expect(NOTICE_BAR_MARQUEE_HOLD_MS).toBe(Number.parseFloat(values.noticeBar.marqueeHold))
+    expect(NOTICE_BAR_MARQUEE_SPEED_PX_PER_S).toBeGreaterThan(0)
+    expect(NOTICE_BAR_MARQUEE_HOLD_MS).toBeGreaterThan(0)
   })
 })

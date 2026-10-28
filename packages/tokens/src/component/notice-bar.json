@@ -97,6 +97,28 @@
         }
       },
       "$description": "由 color.yellow.800 推导：「重要」类型浅色下文字原用 color.status.warning（#FFB51C），在 color.status.warning-subtle（#FFF9E5）底上对比度约 1.68:1，低于常见的 4.5:1；改取 #8A650F，对比度约 5.05:1；这个取值与暗黑模式新登记的原始黄 color.yellow.800 相同，但夜间专用的原始色不许被浅色取值引用（dark-mode.test.ts），所以这里直接写取值。2026-10-28 liujiayuan 的决定，不是设计稿取值，设计负责人认可前暂定。夜间沿用 color.status.warning（见 notice-bar.dark.json）。type=\"important\" 使用"
+    },
+    "marquee-speed": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "NoticeBar·跑马灯滚动速度",
+          "provisional": true
+        }
+      },
+      "$description": "无出处（待设计负责人确认，治理项 tokens.provisional）：文案溢出时的停顿滚动，匀速滚动的速度，按「每秒 40px」使用（用 dimension 类型承载，值里的 px 是每秒的像素数，不是一段长度）。2026-10-28 liujiayuan 决定做跑马灯，速度是工程暂定值，不是设计稿取值，设计负责人认可前暂定"
+    },
+    "marquee-hold": {
+      "$type": "duration",
+      "$value": "1500ms",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "NoticeBar·跑马灯首尾停顿",
+          "provisional": true
+        }
+      },
+      "$description": "无出处（待设计负责人确认，治理项 tokens.provisional）：文案溢出时的停顿滚动，开头与末尾各停住的时间 1500ms。2026-10-28 liujiayuan 决定做跑马灯，停顿时间是工程暂定值，不是设计稿取值，设计负责人认可前暂定"
     }
   }
 }

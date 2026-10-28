@@ -4,6 +4,10 @@ export const numeric = {
   "menu": {
     "arrowRight": "18px"
   },
+  "noticeBar": {
+    "marqueeHold": "1500ms",
+    "marqueeSpeed": "40px"
+  },
   "radius": {
     "0": "0px",
     "1": "1px",

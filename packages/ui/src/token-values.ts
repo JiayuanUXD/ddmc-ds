@@ -40,3 +40,10 @@ export const DEFAULT_SMOOTHING: number = numeric.radius.smoothing
  * 未传入时作为默认值——`arrowRight` 参与 `paddingRight` 数值运算（渲染时才拼进 style 对象），
  * 不能直接用 `vars.menu.arrowRight` 拿到的 `var(--menu-arrow-right)` 引用字符串。 */
 export const MENU_ARROW_RIGHT_PX: number = Number.parseFloat(numeric.menu.arrowRight)
+
+/** notice-bar.marquee-speed（暂定 40px，按「每秒 40px」使用）解析成数字，供 `NoticeBar` 文案溢出时的停顿滚动算整段时长；
+ * 滚动时长要在 JS 里按距离算，不能直接用 `var(--…)` 引用字符串。 */
+export const NOTICE_BAR_MARQUEE_SPEED_PX_PER_S: number = Number.parseFloat(numeric.noticeBar.marqueeSpeed)
+
+/** notice-bar.marquee-hold（暂定 1500ms）解析成毫秒数：停顿滚动开头与末尾各停住的时间，同上要参与数值运算。 */
+export const NOTICE_BAR_MARQUEE_HOLD_MS: number = Number.parseFloat(numeric.noticeBar.marqueeHold)

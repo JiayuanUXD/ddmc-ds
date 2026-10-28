@@ -171,3 +171,12 @@ QuantityControl 的加减号都在用同一对 `hit-area-min-e`/`hit-area-min-s`
 | 需要用户确认的提示 | `弹窗`（尚未迁移） |
 | 轻量自动消失反馈 | `Toast` |
 | 页面内单行提示条 | `Notification` |
+
+## 间接使用的设计变量
+
+下面两条组件值本组件确实用到，但用法在组件目录之外，`pnpm manifest` 的静态扫描（只读组件目录里的代码）看不到，所以本页「设计变量」一节里没有它们（格式照 `menu/rules.md`）。两条都是工程暂定值，不是设计稿取值（2026-10-28 liujiayuan 决定做文案溢出时的停顿滚动）。
+
+| 设计变量 | 取值 | 用在哪里 | 为什么「设计变量」一节列不出 |
+|---|---|---|---|
+| `notice-bar.marquee-speed` | `40px` | `packages/ui/src/token-values.ts` 解析成 `NOTICE_BAR_MARQUEE_SPEED_PX_PER_S`（按每秒 40px 使用），`NoticeBarText` 用它按滚动距离算整段动画时长 | 滚动时长要在 JS 里按距离做数值运算，只能在 `token-values.ts`（允许导入 `@ddmc-ds/tokens/numeric`）里取数字 |
+| `notice-bar.marquee-hold` | `1500ms` | `packages/ui/src/token-values.ts` 解析成 `NOTICE_BAR_MARQUEE_HOLD_MS`，`NoticeBarText` 用它算开头与末尾的停顿占整段动画的比例 | 同上，参与数值运算 |
