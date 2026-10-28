@@ -130,6 +130,12 @@ const TEMPLATE_SCRIM_ADDED: Record<string, unknown> = {
   ],
 }
 
+/** 2026-10-28 新增的颜色类组件值：通知条「重要」类型的文字色。浅色 #8A650F（原用警示黄 #FFB51C，浅黄底上对比度约 1.68:1，改后约 5.05:1），
+ * 夜间保持警示黄；浅色解析值单独钉住 */
+const NOTICE_IMPORTANT_ADDED: Record<string, unknown> = {
+  'notice-bar.important-text': '#8A650F',
+}
+
 /** D4（组件逐个核对）新增的颜色类组件值：浅色解析值与组件原来用的颜色相同（像素不变），单独钉住 */
 const D4_ADDED: Record<string, unknown> = {
   // 底部导航原来用 bg-page 类（#F5F5F5），夜间稿的底是卡片底，单独登记
@@ -287,7 +293,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
   })
 
   it('颜色类组件值共 207 个（含 2026-10-15 新增按钮灰色描边、2026-10-27 新增沉浸式页头压暗渐变、2026-10-28 新增通知条重要类型文字色）（D2 的 197 个：color、gradient、shadow 195 个，值里带颜色的 string 2 个；D3 新增 1 个；D4 新增 5 个；2026-10-14 裁定后新增 1 个；2026-10-27 新增 1 个），D2 那 197 个的浅色解析值与 D2 之前逐条相同（fixtures/component-colors-light.json），D3、D4 与裁定后新增的浅色解析值与预期相同', () => {
-    const added: Record<string, unknown> = { ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED }
+    const added: Record<string, unknown> = { ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED }
     expect(colorLike).toHaveLength(207)
     expect(colorLike).toEqual([...Object.keys(fixture.values), ...Object.keys(added)].sort())
     for (const p of colorLike) expect(lightOf(byPath.get(p)!), p).toEqual(p in added ? added[p] : fixture.values[p])
@@ -357,7 +363,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
 })
 
 describe('组件值的暗色取值：依据（darkBasis）', () => {
-  it('每条都标了依据（spec、design、rule、unresolved 之一）与暂定（provisional: true）；计数：对照表 9（D2 11 个，D3 跟随页面主题的横条 1 个，D4 加规格占位图标 1 个、勾选按钮未选中描边改按 checkbox 规则减 1 个，2026-10-14 金色标签描边 3 个改按夜间稿）、夜间设计稿 76（D2 70 个，D4 底部导航底、会员券面额文字与按钮文字 3 个，2026-10-14 金色标签描边 3 个）、按规则推出 60（D4 勾选按钮未选中描边从对照表改按 checkbox 规则，不可选的填充与描边仍是按规则、改按 checkbox 规则取值；新增灰色标签浅底 1 个；2026-10-14 裁定后新增底部导航上边线 1 个；2026-10-27 沉浸式页头压暗渐变 1 个；2026-10-28 通知条重要类型文字夜间保持警示黄 1 个）、推不出 41（D4：会员券面额文字改按夜间稿、字母键底新登记为推不出；品控溯源标题字的渐变与叠加层原来按规则夜间不变，卡片底改深后看不清，改为推不出）', () => {
+  it('每条都标了依据（spec、design、rule、unresolved 之一）与暂定（provisional: true）；计数：对照表 9（D2 11 个，D3 跟随页面主题的横条 1 个，D4 加规格占位图标 1 个、勾选按钮未选中描边改按 checkbox 规则减 1 个，2026-10-14 金色标签描边 3 个改按夜间稿）、夜间设计稿 76（D2 70 个，D4 底部导航底、会员券面额文字与按钮文字 3 个，2026-10-14 金色标签描边 3 个）、按规则推出 61（D4 勾选按钮未选中描边从对照表改按 checkbox 规则，不可选的填充与描边仍是按规则、改按 checkbox 规则取值；新增灰色标签浅底 1 个；2026-10-14 裁定后新增底部导航上边线 1 个；2026-10-27 沉浸式页头压暗渐变 1 个；2026-10-28 通知条重要类型文字夜间保持警示黄 1 个）、推不出 41（D4：会员券面额文字改按夜间稿、字母键底新登记为推不出；品控溯源标题字的渐变与叠加层原来按规则夜间不变，卡片底改深后看不清，改为推不出）', () => {
     const count: Record<string, number> = {}
     for (const [p, { leaf }] of darkLeaves) {
       const ext = leaf.$extensions?.['com.ddmc']
