@@ -958,50 +958,57 @@ describe('TabBar 交互', () => {
     expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'ai' })
   })
 
-  // 设计负责人 2026-10-27 决定加切换动画，2026-10-28 调整为「缩放到 70% + 果冻弹跳」（见 rules.md
-  // 「决策：选中/未选中切换动画」）。两套图层始终同时挂载、由 data-state 决定可见性；
-  // 显示中的那一层缩放用组件值 tab-bar.icon-swap-easing（easeInOutBack）与 motion.duration.slow，
-  // 透明度用 motion.duration.normal 交叉淡化；正在退出的那一层用快一档的时长干净让位。
-  it('iconAsset 图标切换带「70% + 果冻弹跳」过渡：缩放/缓动取组件值，透明度过期取语义动效值', async () => {
+  // 设计负责人 2026-10-27 决定加切换动画，2026-10-28 调整为「缩放到 70% + 果冻弹跳」，
+  // 同日修复：只有「刚被点中的那一颗图标」有果冻回弹；上一个 tab 的未选中图标只淡入、不做缩放
+  // 动画（之前会把前一个 icon 也弹一次，看起来像下一次点击触发了上一个 icon 的动画）。
+  it('只有被点中的图标有「70% + 果冻弹跳」；上一个 tab 的图标只淡入、无缩放过渡', async () => {
     const items = [
       { key: 'home', label: '首页', iconAsset: 'home' as const },
       { key: 'cart', label: '购物车', iconAsset: 'cart' as const },
     ]
     const screen = await render(<TabBar items={items} defaultValue="home" onChange={() => {}} />)
-    const homeTab = screen.getByRole('tab', { name: '首页' }).element() as HTMLElement
-    const swap = homeTab.querySelector<HTMLElement>('.tab-bar-icon-swap')!
-    const layers = [...homeTab.querySelectorAll<HTMLElement>('.tab-bar-icon-swap__layer')]
-    const label = homeTab.querySelector<HTMLElement>('.tab-bar-label')!
-    const [defaultLayer, selectedLayer] = [layers[0]!, layers[1]!]
+    const tabOf = (name: string) => screen.getByRole('tab', { name }).element() as HTMLElement
+    const layersOf = (tab: HTMLElement) => [...tab.querySelectorAll<HTMLElement>('.tab-bar-icon-swap__layer')]
+    const swapOf = (tab: HTMLElement) => tab.querySelector<HTMLElement>('.tab-bar-icon-swap')!
 
-    // 两套图层始终在 DOM 里（未选中那套靠透明度 0 / 缩放 70% 隐藏），data-state 指向当前状态
-    expect(swap.dataset.state).toBe('selected')
-    expect(layers.map((layer) => layer.dataset.layer)).toEqual(['default', 'selected'])
-    expect(Number(getComputedStyle(selectedLayer).opacity)).toBe(1)
-    expect(Number(getComputedStyle(defaultLayer).opacity)).toBe(0)
-    // 隐藏图层缩到组件值 tab-bar.icon-swap-scale（0.7）
-    expect(getComputedStyle(defaultLayer).transform).toContain('matrix(0.7, 0, 0, 0.7')
+    const homeLayers = layersOf(tabOf('首页'))
+    const [homeDefault, homeSelected] = [homeLayers[0]!, homeLayers[1]!]
+    const label = tabOf('首页').querySelector<HTMLElement>('.tab-bar-label')!
 
-    // 显示中的那一层：缩放用 250ms + 果冻回弹曲线（easeInOutBack），透明度过期用 200ms + 标准缓动
-    const shownStyle = getComputedStyle(selectedLayer)
-    expect([...shownStyle.transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.25s'])
-    expect(shownStyle.transitionTimingFunction).toContain('cubic-bezier(0.4, 0, 0.2, 1)')
-    expect(shownStyle.transitionTimingFunction).toContain('cubic-bezier(0.68, -0.55, 0.265, 1.55)')
-    // 正在退出的那一层：缩放用快一档（100ms）+ 标准缓动，不回弹
-    const hiddenStyle = getComputedStyle(defaultLayer)
-    expect([...hiddenStyle.transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.1s'])
-    expect(hiddenStyle.transitionTimingFunction).toContain('cubic-bezier(0.4, 0, 0.2, 1)')
+    // 初始：首页选中。选中的那一颗用回弹曲线；未选中态那一套在下面藏着（70% + 透明度 0）
+    expect(swapOf(tabOf('首页')).dataset.state).toBe('selected')
+    expect(homeLayers.map((layer) => layer.dataset.layer)).toEqual(['default', 'selected'])
+    expect(Number(getComputedStyle(homeSelected).opacity)).toBe(1)
+    expect(Number(getComputedStyle(homeDefault).opacity)).toBe(0)
+    expect(getComputedStyle(homeDefault).transform).toContain('matrix(0.7, 0, 0, 0.7')
+    const selectedStyle = getComputedStyle(homeSelected)
+    expect([...selectedStyle.transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.25s'])
+    expect(selectedStyle.transitionTimingFunction).toContain('cubic-bezier(0.4, 0, 0.2, 1)')
+    expect(selectedStyle.transitionTimingFunction).toContain('cubic-bezier(0.68, -0.55, 0.265, 1.55)')
+    // 收起的图层用快一档的缩放过渡（避免尺寸瞬跳），它那个状态组合不回弹
+    expect([...getComputedStyle(homeDefault).transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.1s'])
     expect(getComputedStyle(label).transitionProperty).toContain('color')
 
-    // 点到「购物车」：data-state 立刻翻到 default；过渡结束后两套图层的透明度/缩放落到最终值
+    // 点到「购物车」：首页变成上一个 tab。它的未选中图标只淡入，不再有缩放过渡（修复点）
     await screen.getByRole('tab', { name: '购物车' }).click()
-    expect(swap.dataset.state).toBe('default')
-    await expect.poll(() => Number(getComputedStyle(defaultLayer).opacity)).toBe(1)
-    await expect.poll(() => Number(getComputedStyle(selectedLayer).opacity)).toBe(0)
-    // 缩放比透明度过期慢（250ms vs 200ms），并且回弹曲线在终点前后还会过冲，等它落稳再断言最终值
-    await expect.poll(() => getComputedStyle(defaultLayer).transform).toBe('matrix(1, 0, 0, 1, 0, 0)')
-    expect(Number(getComputedStyle(defaultLayer).opacity)).toBeCloseTo(1, 5)
-    expect(getComputedStyle(selectedLayer).transform).toContain('matrix(0.7, 0, 0, 0.7')
+    expect(swapOf(tabOf('首页')).dataset.state).toBe('default')
+    expect(getComputedStyle(homeDefault).transitionProperty).toBe('opacity')
+    expect(getComputedStyle(homeDefault).transitionDuration).toBe('0.2s')
+    expect(getComputedStyle(homeDefault).transform).toBe('matrix(1, 0, 0, 1, 0, 0)')
+    await expect.poll(() => Number(getComputedStyle(homeDefault).opacity)).toBe(1)
+    // 首页的选中态图层收起（快一档缩小淡出）
+    expect([...getComputedStyle(homeSelected).transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.1s'])
+    expect(getComputedStyle(homeSelected).transitionTimingFunction).not.toContain('cubic-bezier(0.68, -0.55, 0.265, 1.55)')
+    await expect.poll(() => Number(getComputedStyle(homeSelected).opacity)).toBe(0)
+    expect(getComputedStyle(homeSelected).transform).toContain('matrix(0.7, 0, 0, 0.7')
+
+    // 被点中的「购物车」才是唯一带果冻回弹的那一颗
+    const cartLayers = layersOf(tabOf('购物车'))
+    const cartSelected = cartLayers[1]!
+    expect(swapOf(tabOf('购物车')).dataset.state).toBe('selected')
+    expect([...getComputedStyle(cartSelected).transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.25s'])
+    expect(getComputedStyle(cartSelected).transitionTimingFunction).toContain('cubic-bezier(0.68, -0.55, 0.265, 1.55)')
+    await expect.poll(() => Number(getComputedStyle(cartSelected).opacity)).toBe(1)
   })
 })
 
