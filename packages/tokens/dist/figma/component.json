@@ -2036,6 +2036,22 @@
         }
       }
     },
+    "important-text": {
+      "$type": "color",
+      "$value": "#8A650F",
+      "$description": "由 color.yellow.800 推导：「重要」类型浅色下文字原用 color.status.warning（#FFB51C），在 color.status.warning-subtle（#FFF9E5）底上对比度约 1.68:1，低于常见的 4.5:1；改取 #8A650F，对比度约 5.05:1；这个取值与暗黑模式新登记的原始黄 color.yellow.800 相同，但夜间专用的原始色不许被浅色取值引用（dark-mode.test.ts），所以这里直接写取值。2026-10-28 liujiayuan 的决定，不是设计稿取值，设计负责人认可前暂定。夜间沿用 color.status.warning（见 notice-bar.dark.json）。type=\"important\" 使用",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "NoticeBar·重要类型文字色",
+          "provisional": true,
+          "figmaPath": "notice-bar/important-text",
+          "modes": {
+            "light": "#8A650F",
+            "dark": "#FFB51C"
+          }
+        }
+      }
+    },
     "min-height": {
       "$type": "dimension",
       "$value": "40px",
