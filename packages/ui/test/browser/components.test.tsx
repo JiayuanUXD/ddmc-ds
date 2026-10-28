@@ -852,11 +852,12 @@ describe('Notification 交互（关闭：task-9-rulings.md 裁决 2，OptionalPr
 })
 
 describe('TabBar 交互', () => {
+  // 底部导航只有精确复刻一条图标路径（2026-10-28 移除通用配色路径）
   const ITEMS = [
-    { key: 'home', label: '首页', icon: 'Home' as const },
-    { key: 'category', label: '分类', icon: 'Category' as const },
-    { key: 'cart', label: '购物车', icon: 'Cart' as const },
-    { key: 'mine', label: '我的', icon: 'User' as const },
+    { key: 'home', label: '首页', iconAsset: 'home' as const },
+    { key: 'category', label: '分类', iconAsset: 'category' as const },
+    { key: 'cart', label: '购物车', iconAsset: 'cart' as const },
+    { key: 'mine', label: '我的', iconAsset: 'mine' as const },
   ]
 
   it('点击 tab 触发 onChange({ key })（对象载荷，不是位置参数）', async () => {
@@ -955,6 +956,59 @@ describe('TabBar 交互', () => {
     const screen = await render(<TabBar items={items} defaultValue="home" onChange={onChange} />)
     await screen.getByRole('tab', { name: 'AI' }).click()
     expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'ai' })
+  })
+
+  // 设计负责人 2026-10-27 决定加切换动画，2026-10-28 调整为「缩放到 70% + 果冻弹跳」，
+  // 同日修复：只有「刚被点中的那一颗图标」有果冻回弹；上一个 tab 的未选中图标只淡入、不做缩放
+  // 动画（之前会把前一个 icon 也弹一次，看起来像下一次点击触发了上一个 icon 的动画）。
+  it('只有被点中的图标有「70% + 果冻弹跳」；上一个 tab 的图标只淡入、无缩放过渡', async () => {
+    const items = [
+      { key: 'home', label: '首页', iconAsset: 'home' as const },
+      { key: 'cart', label: '购物车', iconAsset: 'cart' as const },
+    ]
+    const screen = await render(<TabBar items={items} defaultValue="home" onChange={() => {}} />)
+    const tabOf = (name: string) => screen.getByRole('tab', { name }).element() as HTMLElement
+    const layersOf = (tab: HTMLElement) => [...tab.querySelectorAll<HTMLElement>('.tab-bar-icon-swap__layer')]
+    const swapOf = (tab: HTMLElement) => tab.querySelector<HTMLElement>('.tab-bar-icon-swap')!
+
+    const homeLayers = layersOf(tabOf('首页'))
+    const [homeDefault, homeSelected] = [homeLayers[0]!, homeLayers[1]!]
+    const label = tabOf('首页').querySelector<HTMLElement>('.tab-bar-label')!
+
+    // 初始：首页选中。选中的那一颗用回弹曲线；未选中态那一套在下面藏着（70% + 透明度 0）
+    expect(swapOf(tabOf('首页')).dataset.state).toBe('selected')
+    expect(homeLayers.map((layer) => layer.dataset.layer)).toEqual(['default', 'selected'])
+    expect(Number(getComputedStyle(homeSelected).opacity)).toBe(1)
+    expect(Number(getComputedStyle(homeDefault).opacity)).toBe(0)
+    expect(getComputedStyle(homeDefault).transform).toContain('matrix(0.7, 0, 0, 0.7')
+    const selectedStyle = getComputedStyle(homeSelected)
+    expect([...selectedStyle.transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.25s'])
+    expect(selectedStyle.transitionTimingFunction).toContain('cubic-bezier(0.4, 0, 0.2, 1)')
+    expect(selectedStyle.transitionTimingFunction).toContain('cubic-bezier(0.68, -0.55, 0.265, 1.55)')
+    // 收起的图层用快一档的缩放过渡（避免尺寸瞬跳），它那个状态组合不回弹
+    expect([...getComputedStyle(homeDefault).transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.1s'])
+    expect(getComputedStyle(label).transitionProperty).toContain('color')
+
+    // 点到「购物车」：首页变成上一个 tab。它的未选中图标只淡入，不再有缩放过渡（修复点）
+    await screen.getByRole('tab', { name: '购物车' }).click()
+    expect(swapOf(tabOf('首页')).dataset.state).toBe('default')
+    expect(getComputedStyle(homeDefault).transitionProperty).toBe('opacity')
+    expect(getComputedStyle(homeDefault).transitionDuration).toBe('0.2s')
+    expect(getComputedStyle(homeDefault).transform).toBe('matrix(1, 0, 0, 1, 0, 0)')
+    await expect.poll(() => Number(getComputedStyle(homeDefault).opacity)).toBe(1)
+    // 首页的选中态图层收起（快一档缩小淡出）
+    expect([...getComputedStyle(homeSelected).transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.1s'])
+    expect(getComputedStyle(homeSelected).transitionTimingFunction).not.toContain('cubic-bezier(0.68, -0.55, 0.265, 1.55)')
+    await expect.poll(() => Number(getComputedStyle(homeSelected).opacity)).toBe(0)
+    expect(getComputedStyle(homeSelected).transform).toContain('matrix(0.7, 0, 0, 0.7')
+
+    // 被点中的「购物车」才是唯一带果冻回弹的那一颗
+    const cartLayers = layersOf(tabOf('购物车'))
+    const cartSelected = cartLayers[1]!
+    expect(swapOf(tabOf('购物车')).dataset.state).toBe('selected')
+    expect([...getComputedStyle(cartSelected).transitionDuration.split(',')].map((v) => v.trim())).toEqual(['0.2s', '0.25s'])
+    expect(getComputedStyle(cartSelected).transitionTimingFunction).toContain('cubic-bezier(0.68, -0.55, 0.265, 1.55)')
+    await expect.poll(() => Number(getComputedStyle(cartSelected).opacity)).toBe(1)
   })
 })
 
@@ -1464,7 +1518,7 @@ describe('组件示例暗色截图基准（data-theme="dark"，参考机型视�
 // 接手 T12：import 写在这里而不是文件头，不挪动上面各行的行号（各 rules.md 按行号引用本文件）
 import { NavBar } from '../../src/nav-bar/NavBar.js'
 
-// 接手 T12（提单页按帧补齐）：NoticeBar 新类型 white 与 NavBar 可选标题档位 titleSize="large" 的计算样式。期望值取自
+// 接手 T12（提单页按帧补齐）：NoticeBar 新类型 white 的计算样式（NavBar 的 titleSize 已于 2026-10-27 移除）。期望值取自
 // docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md §1.1（文件 AJikPirZmrpaP59L6Gqhnn，帧 25720:188895）。
 describe('NoticeBar type="white"（Figma 通知条 10139:52293「左边=icon+文字信息, 右边=关闭, 颜色=白色」，帧实例 25720:188906）', () => {
   it('白底 r=12、内边距 9、高 34；图标与文字间距 3、文字与关闭间距 9；文字 12/14/400 #00B740；Notice 图标 #00B740；关闭图标 #808080', async () => {
@@ -1492,16 +1546,13 @@ describe('NoticeBar type="white"（Figma 通知条 10139:52293「左边=icon+文
   })
 })
 
-describe('NavBar titleSize="large"（提单页标题 25720:188904：18/22/600）', () => {
-  it('large：标题 18/22/600；默认（medium）仍是 16/18/500', async () => {
+// 2026-10-27：titleSize 移除后，标题只有 16/18/500 一档（设计负责人决定）
+describe('NavBar 标题字号（唯一一档 16/18/500）', () => {
+  it('标题 16/18/500；不再有 large 档', async () => {
     await page.viewport(DEVICE.width, DEVICE.height)
-    const large = await render(<NavBar title="确认订单" titleSize="large" />)
-    const l = getComputedStyle(large.getByText('确认订单', { exact: true }).element())
-    expect([l.fontSize, l.lineHeight, l.fontWeight]).toEqual(['18px', '22px', '600'])
-    await large.unmount() // 接手 T13：unmount 返回 Promise，原来没有 await，留下的 act 与下一条用例的 render 重叠（下一条用例渲染为空）
-    const medium = await render(<NavBar title="商品详情" />)
-    const m = getComputedStyle(medium.getByText('商品详情', { exact: true }).element())
-    expect([m.fontSize, m.lineHeight, m.fontWeight]).toEqual(['16px', '18px', '500'])
+    const screen = await render(<NavBar title="确认订单" />)
+    const t = getComputedStyle(screen.getByText('确认订单', { exact: true }).element())
+    expect([t.fontSize, t.lineHeight, t.fontWeight]).toEqual(['16px', '18px', '500'])
   })
 })
 
@@ -1551,5 +1602,63 @@ describe('NavBar showService（订单详情标题栏 25708:176038 右侧 Headpho
     const without = await render(<NavBar title="订单详情" showService />)
     expect(without.getByRole('button', { name: '客服' }).elements()).toHaveLength(0)
     expect(without.container.querySelector('[data-part="service"] [data-ddmc-component="Icon"]'), '图标仍然画出').toBeTruthy()
+  })
+})
+
+describe('NavBar 交互、触控热区与高度', () => {
+  it('各种配置高度一致：都等于组件值 nav-bar.height（44），不再随内容塌陷', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const expected = Number.parseFloat(values.navBar.height)
+    const configs = [
+      { label: '标准（有返回图标）', node: <NavBar title="商品详情" showCart badge={{ count: 3 }} showShare onBack={() => {}} /> },
+      { label: '无左操作（以前会塌到 18px）', node: <NavBar leftAction="none" title="账号设置" /> },
+    ]
+    for (const { label, node } of configs) {
+      const screen = await render(node)
+      const bar = screen.container.querySelector('[data-ddmc-component="NavBar"]') as HTMLElement
+      expect(bar.getBoundingClientRect().height, `${label} 的高度`).toBeCloseTo(expected, 0)
+      await screen.unmount()
+    }
+  })
+
+  it('左返回、右分享/购物车/客服的热区纵向都达到 size-touch-min，右侧相邻热区不重叠', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const min = touchMinPx()
+    const screen = await render(
+      <div style={PROBE_WRAPPER_STYLE}>
+        <NavBar title="商品详情" showShare showCart showService onBack={() => {}} onSharePress={() => {}} onCartPress={() => {}} onServicePress={() => {}} />
+      </div>,
+    )
+    const back = screen.getByRole('button', { name: '返回' }).element()
+    expectHitBoxHits(back, pinnedHitBox(back, min, 'end'))
+
+    const share = screen.getByRole('button', { name: '分享' }).element()
+    const cart = screen.getByRole('button', { name: '购物车' }).element()
+    const service = screen.getByRole('button', { name: '客服' }).element()
+    const boxes = [share, cart, service].map((el) => verticalOnlyHitBox(el, min))
+    for (const [i, el] of [share, cart, service].entries()) expectHitBoxHits(el, boxes[i]!)
+    expect(boxesOverlap(boxes[0]!, boxes[1]!), '分享与购物车的热区不应重叠').toBe(false)
+    expect(boxesOverlap(boxes[1]!, boxes[2]!), '购物车与客服的热区不应重叠').toBe(false)
+  })
+
+  it('点击与键盘都能触发回调', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const onBack = vi.fn()
+    const onCartPress = vi.fn()
+    const onSharePress = vi.fn()
+    const onServicePress = vi.fn()
+    const screen = await render(
+      <NavBar title="商品详情" showShare showCart showService onBack={onBack} onSharePress={onSharePress} onCartPress={onCartPress} onServicePress={onServicePress} />,
+    )
+    await screen.getByRole('button', { name: '返回' }).click()
+    await screen.getByRole('button', { name: '分享' }).click()
+    await screen.getByRole('button', { name: '购物车' }).click()
+    await screen.getByRole('button', { name: '客服' }).click()
+    expect([onBack, onSharePress, onCartPress, onServicePress].map((fn) => fn.mock.calls.length)).toEqual([1, 1, 1, 1])
+
+    const back = screen.getByRole('button', { name: '返回' }).element() as HTMLElement
+    back.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onBack, '键盘 Enter 也应触发返回').toHaveBeenCalledTimes(2)
   })
 })

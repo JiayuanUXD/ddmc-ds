@@ -45,7 +45,7 @@ function expectGutter(host: HTMLElement, card: HTMLElement) {
 describe('SecondaryTemplate 渐变页头 headerBackdrop（「提单页背景」25720:188896，组件 21814:32819「常规」）', () => {
   async function renderBackdrop() {
     await page.viewport(DEVICE.width, DEVICE.height)
-    const props = templates.secondary!.props.parse({ header: 'immersive', headerBackdrop: true, title: '确认订单', titleSize: 'large' })
+    const props = templates.secondary!.props.parse({ header: 'immersive', headerBackdrop: true, title: '确认订单' })
     return render(<>{templates.secondary!.render(props, { content: <div data-testid="content">内容</div> }, {})}</>)
   }
 
@@ -69,10 +69,10 @@ describe('SecondaryTemplate 渐变页头 headerBackdrop（「提单页背景」2
     expect(backdrop.contains(content)).toBe(false)
   })
 
-  it('头部（25720:188898）：标题「确认订单」18/22/600 白（25720:188904）、返回箭头白（25720:188902），内容从头部下方开始', async () => {
+  it('头部（25720:188898）：标题「确认订单」16/18/500 白、返回箭头白（25720:188902），内容从头部下方开始（2026-10-27 移除大号标题后，设计稿的 18/22/600 不再保留，标题统一 16/18/500）', async () => {
     const screen = await renderBackdrop()
     const title = screen.getByText('确认订单', { exact: true }).element()
-    expect(font(title)).toEqual(['18px', '22px', '600'])
+    expect(font(title)).toEqual(['16px', '18px', '500'])
     expect(css(title).color).toBe('rgb(255, 255, 255)')
     const back = screen.container.querySelector('[data-ddmc-component="NavBar"] [data-ddmc-component="Icon"]') as HTMLElement
     expect(css(back).color, '返回箭头白色').toBe('rgb(255, 255, 255)')

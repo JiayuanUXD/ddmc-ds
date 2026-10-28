@@ -485,8 +485,7 @@ export const vars = {
   },
   "navBar": {
     "height": "var(--nav-bar-height)",
-    "sideWidth": "var(--nav-bar-side-width)",
-    "titleLarge": "var(--nav-bar-title-large)"
+    "sideWidth": "var(--nav-bar-side-width)"
   },
   "noticeBar": {
     "actionText": "var(--notice-bar-action-text)",
@@ -767,7 +766,8 @@ export const vars = {
   },
   "secondaryTemplate": {
     "headerBackdrop": "var(--secondary-template-header-backdrop)",
-    "headerBackdropHeight": "var(--secondary-template-header-backdrop-height)"
+    "headerBackdropHeight": "var(--secondary-template-header-backdrop-height)",
+    "headerScrim": "var(--secondary-template-header-scrim)"
   },
   "selectButton": {
     "disabledFill": "var(--select-button-disabled-fill)",
@@ -929,6 +929,8 @@ export const vars = {
   "tabBar": {
     "aiCircleSize": "var(--tab-bar-ai-circle-size)",
     "bg": "var(--tab-bar-bg)",
+    "iconSwapEasing": "var(--tab-bar-icon-swap-easing)",
+    "iconSwapScale": "var(--tab-bar-icon-swap-scale)",
     "topBorder": "var(--tab-bar-top-border)"
   },
   "tabs": {
@@ -2221,14 +2223,8 @@ export const values = {
     }
   },
   "navBar": {
-    "height": "42px",
-    "sideWidth": "125px",
-    "titleLarge": {
-      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-      "fontSize": "18px",
-      "lineHeight": "22px",
-      "fontWeight": 600
-    }
+    "height": "44px",
+    "sideWidth": "125px"
   },
   "noticeBar": {
     "actionText": {
@@ -2776,7 +2772,17 @@ export const values = {
         "position": 0.98
       }
     ],
-    "headerBackdropHeight": "196px"
+    "headerBackdropHeight": "196px",
+    "headerScrim": [
+      {
+        "color": "rgba(0,0,0,0.6)",
+        "position": 0
+      },
+      {
+        "color": "rgba(0,0,0,0)",
+        "position": 1
+      }
+    ]
   },
   "selectButton": {
     "disabledFill": "#F4F4F5",
@@ -3002,6 +3008,8 @@ export const values = {
   "tabBar": {
     "aiCircleSize": "38px",
     "bg": "#F5F5F5",
+    "iconSwapEasing": "cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+    "iconSwapScale": 0.7,
     "topBorder": "#E6E6E6"
   },
   "tabs": {
@@ -4755,14 +4763,8 @@ export const values = {
       "frenzyWidth": "60px"
     },
     "navBar": {
-      "height": "42px",
-      "sideWidth": "125px",
-      "titleLarge": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
-        "fontSize": "18px",
-        "lineHeight": "22px",
-        "fontWeight": 600
-      }
+      "height": "44px",
+      "sideWidth": "125px"
     },
     "noticeBar": {
       "actionText": {
@@ -5275,7 +5277,17 @@ export const values = {
           "position": 0.98
         }
       ],
-      "headerBackdropHeight": "196px"
+      "headerBackdropHeight": "196px",
+      "headerScrim": [
+        {
+          "color": "rgba(0,0,0,0.6)",
+          "position": 0
+        },
+        {
+          "color": "rgba(0,0,0,0)",
+          "position": 1
+        }
+      ]
     },
     "selectButton": {
       "disabledFill": "#F4F4F5",
@@ -5380,6 +5392,8 @@ export const values = {
     "tabBar": {
       "aiCircleSize": "38px",
       "bg": "#F5F5F5",
+      "iconSwapEasing": "cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+      "iconSwapScale": 0.7,
       "topBorder": "#E6E6E6"
     },
     "tabs": {

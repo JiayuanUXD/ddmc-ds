@@ -23,10 +23,6 @@ export const navBarContract = defineContract({
       description: 'Figma variant「左操作」的取值子集：back=返回（默认）、close=关闭、none=无。「用户信息」左操作本阶段未迁移',
     }),
     title: z.string().optional().meta({ label: '标题', description: '居中单行，超长省略号截断' }),
-    titleSize: z.enum(['medium', 'large']).optional().meta({
-      label: '标题档位',
-      description: 'medium=16/18/500（默认）；large=18/22/600（nav-bar.title-large，Figma AJikPirZmrpaP59L6Gqhnn 提单页标题 25720:188904，接手 T12 新增）',
-    }),
     rightText: z.string().optional().meta({ label: '右侧文案', description: '与图标入口（购物车/分享）互斥' }),
     showCart: z.boolean().optional().meta({ label: '显示购物车入口' }),
     badge: badgeDataSchema.optional().meta({
@@ -49,7 +45,6 @@ export const navBarContract = defineContract({
   variants: [
     { name: 'standard', label: '标准（默认，白底）', props: { title: '商品详情', leftAction: 'back', showCart: true, showShare: true, badge: { count: 3 } } },
     { name: 'immersive', label: '沉浸式（叠在主图上）', props: { appearance: 'immersive', leftAction: 'back', showCart: true, showShare: true } },
-    { name: 'large-title', label: '大号标题（提单页，18/22/600）', props: { leftAction: 'back', title: '确认订单', titleSize: 'large' } },
     { name: 'service', label: '右侧客服图标（订单详情，25708:176038）', props: { leftAction: 'back', title: '订单详情', showService: true } },
     { name: 'close-with-right-text', label: '关闭 + 右侧文案', props: { leftAction: 'close', title: '筛选', rightText: '重置' } },
   ],

@@ -19,10 +19,6 @@ export const secondaryProps = z.object({
     label: '显示客服入口',
     description: '透传给内部 NavBar 的 showService：右侧 Headphones 图标（Figma AJikPirZmrpaP59L6Gqhnn 订单详情标题栏 25708:176038 右侧 25708:176044）。接手 T13 新增；点了发 service 事件',
   }),
-  titleSize: z.enum(['medium', 'large']).optional().meta({
-    label: '标题档位',
-    description: '透传给内部 NavBar 的 titleSize：medium=16/18/500（默认）；large=18/22/600（Figma AJikPirZmrpaP59L6Gqhnn 提单页标题 25720:188904）。接手 T12 新增',
-  }),
   headerBackdrop: z.boolean().optional().meta({
     label: '渐变页头背景',
     description:
@@ -56,7 +52,7 @@ export const secondaryDef = templateDef({
     {
       name: 'immersive-backdrop',
       label: '渐变页头（提单页，Figma 25720:188895）',
-      props: { header: 'immersive', title: '确认订单', titleSize: 'large', headerBackdrop: true },
+      props: { header: 'immersive', title: '确认订单', headerBackdrop: true },
     },
   ],
 })

@@ -31,6 +31,27 @@
         }
       },
       "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25720:188896;925:14534（「提单页背景」里的矩形）GRADIENT_LINEAR #00B740→#F5F5F5，渐变把手 (0.32,0.62)→(0.32,0.98)：竖直向下（180°），色标落在高度的 62% 与 98%，原值 #00B740 / #F5F5F5；两色分别与 color.brand.default、color.bg.page 相同。组件集 21814:32818 另有「大促」变体，母版是远程库组件、按 key 查不到（inventory §2.5），不做。组件暗黑模式 D2：浅色取值改为引用语义颜色 color.brand.default、color.bg.page（解析值相同，#00B740 → #F5F5F5），夜间跟着语义颜色变"
+    },
+    "header-scrim": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.overlay.mask}",
+          "position": 0
+        },
+        {
+          "color": "rgba(0,0,0,0)",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "二级页·沉浸式页头压暗渐变",
+          "provisional": true,
+          "angle": 180
+        }
+      },
+      "$description": "无出处（待设计负责人确认，治理项 tokens.provisional）：沉浸式页头（透明背景+反白图标叠在主图上）在浅色主图上白图标不可读，这里补一层自上而下从 60% 黑渐变到透明的压暗层（linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%)），覆盖状态栏与标题栏；顶端取语义颜色 color.overlay.mask（浅深色同为 rgba(0,0,0,0.6)，设计负责人 2026-10-16 确认的遮罩取值），夜间取值相同、写在 secondary-template.dark.json（darkBasis=rule）。60% 与渐变的终止位置是工程默认值，不是设计稿取值——设计负责人给出手值后按手值改，或改为按主图亮度自动决定"
     }
   }
 }

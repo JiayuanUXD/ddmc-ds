@@ -51,14 +51,14 @@ export const primaryTemplate = defineTemplate({
     const isStandard = props.header === 'standard'
     const onTabChange = ctx.handler?.('tabChange')
 
-    // 底部导航默认 **5 个 tab**，中间那个是 AI 广告位：
-    // `['首页', '分类', '吃什么', '购物车', '我的']`（资产键见
-    // 本仓库 `tab-bar/assets/icon-asset-keys.ts` 的 6 个资产键）。阶段 4–5 修复波 Track 5（评审 I4）
-    // 之前这里只渲染了 4 个，把中间的 AI 位漏掉了。
+    // 底部导航固定 **5 个 tab**：`['首页', '分类', '吃什么', '购物车', '我的']`，全部走
+    // `iconAsset` 精确复刻路径（设计负责人 2026-10-27 决定：底部导航统一用精确复刻版本，五个 tab 的
+    // 选中/未选中都用原始分层图，不再用通用线性图标；中间的「吃什么」也不再是 AI 广告位——`variant:'ai'`
+    // 仍保留在 TabBar 组件能力里，只是五个一级页默认不再使用）。
     const tabItems: TabBarItemData[] = [
       { key: 'home', label: '首页', iconAsset: 'home' },
       { key: 'category', label: '分类', iconAsset: 'category' },
-      { key: 'eat', label: '吃什么', variant: 'ai' },
+      { key: 'eat', label: '吃什么', iconAsset: 'eat' },
       {
         key: 'cart',
         label: '购物车',

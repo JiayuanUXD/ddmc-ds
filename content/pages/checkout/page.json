@@ -9,7 +9,6 @@
     "props": {
       "header": "immersive",
       "title": "确认订单",
-      "titleSize": "large",
       "headerBackdrop": true,
       "showCart": false,
       "showShare": false

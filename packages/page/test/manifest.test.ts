@@ -454,9 +454,9 @@ describe('manifest：「用到的设计变量」补上 css 文件、带数字段
     expect(tokensOf('blocks.json', 'CheckoutPriceDetail')).toContain('checkout-price-detail.tag-border')
   })
 
-  it('注释里出现的路径不算用到：Tag 不列 promo-bar.discount-bg，NavBar 不列 nav-bar.height', () => {
+  it('注释里出现的路径不算用到：Tag 不列 promo-bar.discount-bg；NavBar 自己引用 nav-bar.height（标题栏高度统一后），所以要列它', () => {
     expect(tokensOf('components.json', 'Tag')).not.toContain('promo-bar.discount-bg')
-    expect(tokensOf('components.json', 'NavBar')).not.toContain('nav-bar.height')
+    expect(tokensOf('components.json', 'NavBar')).toContain('nav-bar.height')
   })
 })
 

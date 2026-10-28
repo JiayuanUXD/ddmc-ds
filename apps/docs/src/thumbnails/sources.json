@@ -651,13 +651,13 @@
       "demo": "default",
       "baseline": "packages/ui/test/browser/__screenshots__/overlays.test.tsx/menu-default-chromium-darwin.png",
       "demoHash": "943b969e6297be5eb8deec2e7d841495974075c610e2b5079288758ecfa9990e",
-      "baselineHash": "58efc592199ef69ac2ee88335b9f8662b8e1cb215447345c9e45af8ce022e1c4",
+      "baselineHash": "dbe0fc838d758a7602106a91052e03efb224b70362535ea2275b964150c31d3c",
       "pixelWidth": 390,
       "pixelHeight": 384,
       "webpHash": "ad2e944141c83f03a18e0545b873afa12da3408ca7ba11cf8f484cdb34fe7bae",
       "dark": {
         "baseline": "packages/ui/test/browser/__screenshots__/overlays.test.tsx/menu-default-dark-chromium-darwin.png",
-        "baselineHash": "bd596ab69244ffff7b435c5a0cb9ad308425e8e7517c3be060c4e8244f020253",
+        "baselineHash": "8d1d7ee849c1629066546cb2634919fcfe41b4a04d1df02b5a8f58a039e2d390",
         "pixelWidth": 390,
         "pixelHeight": 384,
         "webpHash": "fe8f1e6a2ce0b483a67d391eae69a483c950d182d71c1a3bc855cc636d8bc35e"
@@ -707,16 +707,16 @@
       "demo": "standard",
       "baseline": "packages/ui/test/browser/__screenshots__/components.test.tsx/nav-bar-standard-chromium-darwin.png",
       "demoHash": "2959bf92639e9d4e64875bd54afc43acd037979d90e20318713321fa8bd34e86",
-      "baselineHash": "99ed48115610af1cafad84d3b495e4ff992b040ae73a6032435cc9e95a65049d",
+      "baselineHash": "3d486add4acac7bcb3bd0d4bd4803ee74a10092b1e3a93fcb094d465d3d469b3",
       "pixelWidth": 1170,
-      "pixelHeight": 126,
-      "webpHash": "9a22adcdf594bcfc05ed8e326ec6cebcee85738045fbb5771cebe0657fec092b",
+      "pixelHeight": 132,
+      "webpHash": "242b1e675ac983ae12e02aa46ff609c554882fb2033ad7df8a9611fe891958fb",
       "dark": {
         "baseline": "packages/ui/test/browser/__screenshots__/components.test.tsx/nav-bar-standard-dark-chromium-darwin.png",
-        "baselineHash": "ea5b2648dbbca938fe46a7e2436b424859da5d195f5bd3b575e0f58f074c3b76",
+        "baselineHash": "337ea0797239e531334342adeb7df09fdb20eb776a92e7f34a28a6fac1d7d851",
         "pixelWidth": 1170,
-        "pixelHeight": 126,
-        "webpHash": "e0adabb1dd5e556304581f4bbc21fe9eb71479d518f66fd68588ba9ccd7332bd"
+        "pixelHeight": 132,
+        "webpHash": "62607c33360adec1bc439e8dd5afbea6bc5064b4798fea05825ea835a5fb649f"
       }
     },
     "NoticeBar": {
@@ -947,16 +947,16 @@
       "demo": "home",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-primary-home-chromium-darwin.png",
       "demoHash": "018b8d95a5c15922ca017658f2bab9b4b3709713ad91a047b75b68a6c232c780",
-      "baselineHash": "5af196785ecc0243df7ce2ed47306df9bee1efb6b67667ebc7e0b8ce16ef7647",
+      "baselineHash": "27d2fd542adbc11f31355ab4cf837f6b1a36140b46f38d319ca205f611888ffe",
       "pixelWidth": 274,
       "pixelHeight": 594,
-      "webpHash": "15d6507882a4174786f5bb282ba8825c0ad96f9d46043aa8847ace6e3977afb4",
+      "webpHash": "0d23a6b8a921becdc4b87f6d517ff86ea127431d57c8adb44b0bdea57b059ddc",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-primary-home-dark-chromium-darwin.png",
-        "baselineHash": "9e467ed4fe1ab09ed397e6e282beee39572a72aca5868449f0d2c1ab4652b44e",
+        "baselineHash": "9121c13104b0db82a98f6b283c6fbd76d094bbee656755c396355b8e30e3af03",
         "pixelWidth": 274,
         "pixelHeight": 594,
-        "webpHash": "c5db437319144fcd90a1c0e695ce7d8309e6af2d6ca665fc9219e2c36da13d07"
+        "webpHash": "89b92a69b2db81c891baf53707b4e824bca1046a325fd6e9948a13219022ae7d"
       }
     },
     "ProductCard": {
@@ -1251,16 +1251,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-secondary-default-chromium-darwin.png",
       "demoHash": "02ad0d8f19140e1dc4931399e3807ce093bce4d55e98a1921332877d4f687954",
-      "baselineHash": "276efa8b8577ea7b01b7f766eb8873c2992193ff94177570011f5650e000cc2d",
+      "baselineHash": "402b864d5729c0ceea95ae992792d5240bf2a435696bd4858e653a5b53cac378",
       "pixelWidth": 274,
       "pixelHeight": 594,
-      "webpHash": "bc5606219f54877c9206e49ac4c56ac6bdbdec14b0ea62b57d99d2ba2feeaad4",
+      "webpHash": "ba8efea7d3112eb5eddcb0522a174a730f599c5cf07b5b6aff6eae1f1b650d9e",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-secondary-default-dark-chromium-darwin.png",
-        "baselineHash": "6b0097fac6c09cf912441e25fccb1633df6a264d2f59de0049abef8683efc4e8",
+        "baselineHash": "3e00e8e52e49069a66fc8d438cb369846b114c84d82cce660dab96885f157029",
         "pixelWidth": 274,
         "pixelHeight": 594,
-        "webpHash": "e5b62c02e4b447d8b83166ebdc3390ae6a2ef7cfe62822d91275849723521a5d"
+        "webpHash": "ceb5d3af90de618eabfe3e2c9654bac3893f285fada159af66042d81197525ef"
       }
     },
     "SegmentedFilter": {
@@ -1450,17 +1450,17 @@
     "TabBar": {
       "demo": "default",
       "baseline": "packages/ui/test/browser/__screenshots__/components.test.tsx/tab-bar-default-chromium-darwin.png",
-      "demoHash": "44884d0e931ef2152ae84f8efe6e8b9c15c061251fd1739b4039d656852137de",
-      "baselineHash": "701abd0357a05d92cc569ee9a04a8eefe34a65e1fcf110253dd910dbb6cf2a1e",
+      "demoHash": "098c7ce9bd24091054cf7eace4fb858d08228ce9e1b48c6af3a448687e9352ba",
+      "baselineHash": "cc00562d1f763bbcde789c93a0318d446695a696c2973a118700ddfabfa7d382",
       "pixelWidth": 1170,
       "pixelHeight": 237,
-      "webpHash": "c7e3feb1415ad28f89fa4358704b181e76b1ec13bd1d366ec7e5a6d1f13dd357",
+      "webpHash": "5db563dcb9c74a4ae47850c7dc0e1080f908f595b988851d73b99f92acf9d1dc",
       "dark": {
         "baseline": "packages/ui/test/browser/__screenshots__/components.test.tsx/tab-bar-default-dark-chromium-darwin.png",
-        "baselineHash": "530be3cd4cb090a3f3abf37e2b02950cbe45d037161ba8bb1456a7b8df538a78",
+        "baselineHash": "dc1f6bb096d2a01af35f7e81458af53e319ee19a993d473f37a68810be7c9bb6",
         "pixelWidth": 1170,
         "pixelHeight": 237,
-        "webpHash": "7e14bb6c08d271a6b4c6cc670d2782fa23f92d396d978b5356c9c99a9f0285ac"
+        "webpHash": "1dacb5e561be2707f13f2f3f3699c0d0e1335dcf815ae5b2b281060fbbbc0e65"
       }
     },
     "Tabs": {

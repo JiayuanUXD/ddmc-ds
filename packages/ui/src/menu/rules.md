@@ -96,7 +96,7 @@ Menu 没有全屏遮罩，因此"点击外部关闭"不能像 Dialog 那样靠�
 
 菜单出现在标题栏正下方（task-10-rulings.md 裁决 5）。Menu 本身不做绝对定位（定位、遮罩与
 关闭由调用方负责），没有给出这个偏移量本身的具体像素值，但两个加数各自都有直接数值，不需要推算：
-`layout.safe-area.top`（44px，状态栏高度）+ 标题栏高度 `nav-bar.height`（42px）。
+`layout.safe-area.top`（44px，状态栏高度）+ 标题栏高度 `nav-bar.height`（写这段时为 42px，2026-10-28 起 44px）。
 
 fix round 1 之前，标题栏高度这部分没有对应的组件值，本组件按 `NavBar` 的内部布局公式
 （2×`space.9` + `size.24` = 42px）反推出同一个 42px，再把两个加数相加的结果（86px）另外登记成一个
@@ -108,13 +108,13 @@ fix round 1（P3-R18）把标题栏高度登记为 `nav-bar.height`（`packages/
 出处见其描述），`menu.top` 随之直接删除（不保留废弃别名——它是本任务内部新增的值，
 除了本组件没有其它消费方）。本组件现在用 `calc(var(--layout-safe-area-top) + var(--nav-bar-height))`
 （`Menu.tsx` 里的 `MENU_TOP`）直接算出顶部偏移，86px 这个具体像素值不再出现在任何 JSON 或组件源码
-里；`calc()` 求值结果不变，菜单的实际渲染位置和截图基准都不受影响。
+里；登记当时 `nav-bar.height` 仍是 42，所以 `calc()` 的求值结果与之前一致、菜单渲染位置没变。2026-10-28
+标题栏改 44 后这个偏移自动跟着变成 88px——`Menu` 一行代码都不用改，截图基准随标题栏一起变高 2px。
 
-`NavBar` 自己的布局（`packages/ui/src/nav-bar/NavBar.tsx`）不因此改变——`nav-bar.height` 目前只
-供 Menu 消费，不是 NavBar 自己引用的尺寸（`NavBar.tsx` 里留了一行指向这个新 token 的注释，供以后
-NavBar 自己需要引用高度时复用，不是本次改动的一部分）。如果未来出现标题栏高度不是 42px 的场景（比如
-另一种 NavBar 变体），这个偏移量需要重新评估，但那属于"标题栏本身有几种高度"这个更大的问题，不再是
-"这个值是不是估算出来的"这个问题。
+fix round 1 当时 `nav-bar.height` 只供 Menu 消费，`NavBar` 自己不引用（只留了一行指向该 token 的注释）；
+2026-10-27 起 `NavBar` 也用它做 `min-height`（见 `packages/ui/src/nav-bar/rules.md`），两边从此共用同一个值，
+不会再各算一套。如果未来出现标题栏高度不是 44px 的场景（比如另一种 NavBar 变体），这个偏移量需要重新评估，
+但那属于"标题栏本身有几种高度"这个更大的问题，不再是"这个值是不是估算出来的"这个问题。
 
 ## 组件文档里的示例
 

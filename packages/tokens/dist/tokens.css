@@ -372,9 +372,8 @@
   --motion-easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
   --motion-easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
   --motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --nav-bar-height: 42px;
+  --nav-bar-height: 44px;
   --nav-bar-side-width: 125px;
-  --nav-bar-title-large: 600 18px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --notice-bar-action-text: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --notice-bar-bg-dark: #3C3C3C;
   --notice-bar-close-icon-inverse: rgba(255,255,255,0.6);
@@ -596,6 +595,7 @@
   --search-bar-input-height: 32px;
   --secondary-template-header-backdrop: linear-gradient(180deg, #00B740 62%, #F5F5F5 98%);
   --secondary-template-header-backdrop-height: 196px;
+  --secondary-template-header-scrim: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
   --select-button-disabled-fill: #F4F4F5;
   --select-button-disabled-stroke: #EAEAEB;
   --select-button-gold-fill: #EFD573;
@@ -717,6 +717,8 @@
   --switch-width-medium: 48px;
   --tab-bar-ai-circle-size: 38px;
   --tab-bar-bg: #F5F5F5;
+  --tab-bar-icon-swap-easing: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --tab-bar-icon-swap-scale: 0.7;
   --tab-bar-top-border: #E6E6E6;
   --tabs-padding-x-two-col: 60px;
   --tabs-vertical-inactive-bg: #F3F3F3;

@@ -9,7 +9,6 @@ import { navBarMeta } from './nav-bar.meta.js'
 
 export type NavBarLeftAction = 'back' | 'close' | 'none'
 export type NavBarAppearance = 'standard' | 'immersive'
-export type NavBarTitleSize = 'medium' | 'large'
 
 export interface NavBarProps {
   /** standard=白底深色图标（默认），immersive=透明背景+反白图标（叠在主图上） */
@@ -19,8 +18,6 @@ export interface NavBarProps {
   onBack?: () => void
   /** 标题：居中单行，超长省略号截断 */
   title?: string
-  /** 标题档位（接手 T12）：medium=16/18/500（默认，type-header-16）；large=18/22/600（nav-bar.title-large，Figma 提单页标题 25720:188904） */
-  titleSize?: NavBarTitleSize
   /** 右侧文案，与图标入口（购物车/分享）互斥 */
   rightText?: string
   onRightTextPress?: () => void
@@ -36,26 +33,26 @@ export interface NavBarProps {
   className?: string
 }
 
-const sideStyle: CSSProperties = { width: vars.navBar.sideWidth }
+const sideStyle: CSSProperties = { minWidth: vars.navBar.sideWidth }
 
 const markers = componentMarkers(navBarMeta)
 
 /**
- * 二级及以下页面顶部导航栏：`appearance="immersive"` 时透明背景+反白图标，用于叠在商品主图上
- * （按滚动渐变过渡到 standard 的行为放到阶段 4，见 rules.md）。
+ * 二级及以下页面顶部导航栏：`appearance="immersive"` 时透明背景+反白图标，用于叠在商品主图上。
+ * 沉浸式的可读性保护（顶部渐变 scrim）由骨架 `SecondaryTemplate` 加，组件本身只决定文字与图标的颜色
+ * —— 状态栏在 NavBar 之外，只有骨架同时持有两者。
  *
- * 本组件的实际高度由 `py-9`（`space.9`，上下各一份）+ 图标 `size.24` 撑出（42px），不是一个显式
- * `height` 样式——组件值 `nav-bar.height`（fix round 1，P3-R18，`packages/tokens/src/component/
- * nav-bar.json`，出处见其描述）目前只供 `Menu`（菜单顶部偏移）消费，本组件自身
- * 的布局不引用它，也不需要因为多了这个 token 而改动。以后如果本组件自己也需要引用高度（比如页面
- * 布局要在 NavBar 下方留出确切间距），可以直接复用这个 token，不用另外登记。
+ * 高度：根节点用 `min-height` 引用组件值 `nav-bar.height`（44px，出处见 `packages/tokens/src/component/
+ * nav-bar.json`），不再靠内部内边距和图标撑出来。以前没有显式高度时，`leftAction="none"` 且右侧没有
+ * 图标会塌到标题行高 18px，同一组件出现两套高度。用 `min-height` 而不是 `height`：将来标题换行时
+ * 仍能撑开。内部布局仍是 py-9 + 24 图标 = 42，多出的 2px 由 `min-height` 均分到上下（各 10）。
+ * 同一个值也被 `Menu` 用来算菜单顶部偏移。
  */
 export function NavBar({
   appearance = 'standard',
   leftAction = 'back',
   onBack,
   title,
-  titleSize = 'medium',
   rightText,
   onRightTextPress,
   showCart = false,
@@ -75,10 +72,15 @@ export function NavBar({
     <div
       {...markers}
       className={['flex w-full items-center justify-between', immersive ? 'bg-transparent' : 'bg-card', className].filter(Boolean).join(' ')}
+      style={{ minHeight: vars.navBar.height }}
     >
       <div className="flex shrink-0 items-center px-9 py-9" style={sideStyle}>
         {leftAction !== 'none' && (
-          <OptionalPressable aria-label={leftAction === 'close' ? '关闭' : '返回'} onPress={onBack} className="flex">
+          <OptionalPressable
+            aria-label={leftAction === 'close' ? '关闭' : '返回'}
+            onPress={onBack}
+            className="relative flex hit-area-min-e"
+          >
             <Icon name={leftAction === 'close' ? 'Close' : 'Left 2'} size={24} className={iconClassName} />
           </OptionalPressable>
         )}
@@ -86,29 +88,24 @@ export function NavBar({
 
       <div className="flex flex-1 items-center justify-center overflow-hidden">
         {title != null && (
-          <span
-            className={`${titleSize === 'large' ? '' : 'type-header-16 '}overflow-hidden text-ellipsis whitespace-nowrap ${textClassName}`}
-            style={titleSize === 'large' ? { font: vars.navBar.titleLarge } : undefined}
-          >
-            {title}
-          </span>
+          <span className={`type-header-16 overflow-hidden text-ellipsis whitespace-nowrap ${textClassName}`}>{title}</span>
         )}
       </div>
 
       <div className="flex shrink-0 items-center justify-end gap-18 px-9 py-9" style={sideStyle}>
         {rightText != null ? (
-          <OptionalPressable onPress={onRightTextPress} className={`type-header-16 whitespace-nowrap ${textClassName}`}>
+          <OptionalPressable onPress={onRightTextPress} className={`type-header-16 relative whitespace-nowrap hit-area-min-y ${textClassName}`}>
             {rightText}
           </OptionalPressable>
         ) : (
           <>
             {showShare && (
-              <OptionalPressable aria-label="分享" onPress={onSharePress} className="flex">
+              <OptionalPressable aria-label="分享" onPress={onSharePress} className="relative flex hit-area-min-y">
                 <Icon name="Share" size={24} className={iconClassName} />
               </OptionalPressable>
             )}
             {showCart && (
-              <OptionalPressable aria-label="购物车" onPress={onCartPress} className="relative flex">
+              <OptionalPressable aria-label="购物车" onPress={onCartPress} className="relative flex hit-area-min-y">
                 <Icon name="Cart" size={24} className={iconClassName} />
                 {badge != null && (
                   <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} bordered className="absolute -top-4 -right-4" />
@@ -117,7 +114,7 @@ export function NavBar({
             )}
             {showService && (
               // 接手 T13：订单详情标题栏右侧「Headphones」24（25708:176044，描边 #1A1A1A → icon-primary），与其它图标入口同样排在右侧区里（gap 18、pad 9）
-              <OptionalPressable aria-label="客服" data-part="service" onPress={onServicePress} className="flex">
+              <OptionalPressable aria-label="客服" data-part="service" onPress={onServicePress} className="relative flex hit-area-min-y">
                 <Icon name="Headphones" size={24} className={iconClassName} />
               </OptionalPressable>
             )}

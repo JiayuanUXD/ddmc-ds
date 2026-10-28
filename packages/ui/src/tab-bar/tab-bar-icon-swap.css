@@ -1,0 +1,81 @@
+/*
+ * 底部导航「精确复刻」图标（`iconAsset`）的选中/未选中切换动画。
+ *
+ * 设计负责人 2026-10-27：底部导航统一用精确复刻版本，并在 icon 选中/未选中切换时加过渡动画；
+ * 2026-10-28 调整参数：缩放改为 70%，并且要「果冻弹跳」的感觉。
+ *
+ * 为什么用「两套图层同时挂载 + 交叉淡入淡出」而不是单纯换图：精确复刻的选中/未选中是两套不同的
+ * 分层图（选中态多一层渐变底/彩色层），直接换 src 会瞬切、没有过渡可言；两套都挂在同一个 30×30
+ * 容器里、绝对定位重叠，切换时只改透明度与缩放，就能做出"旧图层缩小淡出、新图层放大淡入"的交叉
+ * 过渡，同时不改变任何布局尺寸（不引起相邻 tab 跳动）。
+ *
+ * 参数（全部引用设计变量，不写字面量）：
+ * - 「果冻回弹」只给**刚被这个点击选中的那一颗图标**（选中态图层，data-state="selected"）：
+ *   从组件值 tab-bar.icon-swap-scale（70%）弹到 100%，用 250ms + 组件值
+ *   tab-bar.icon-swap-easing（easeInOutBack：先轻微回抽、再越过 100% 回弹）。
+ * - 其它图层的换态只做透明度交叉，不做回弹：
+ *   - 上一个 tab 切回未选中态时，它的未选中图标直接以 100% 淡入（不做缩放过渡）。
+ *     2026-10-28 修复：之前把「当前显示的那一套」都配了回弹曲线，导致点下一个 tab 时
+ *     上一个 tab 的未选中图标也弹一次（看起来像"下一次点击触发了前一个 icon 的动画"）。
+ *   - 正在收起的图层（旧选中态图层、新 tab 的未选中底层）快速缩小淡出——透明度还是 1 时
+ *     如果尺寸瞬跳会看见，所以这两个图层保留 fast 时长的缩放过渡。
+ * - 透明度统一 motion.duration.normal（200ms）+ motion.easing.standard，交叉淡化比缩放跟手，
+ *   避免切换瞬间出现两层都半透明的"糊影"。
+ *
+ * 无障碍：`prefers-reduced-motion: reduce` 时去掉过渡，直接切到最终状态；两套图层始终 `aria-hidden`
+ * （图标本身是装饰，无障碍名称来自 tab 的文案），动画不产生额外的读屏内容。
+ */
+
+/* 两套图层共用的定位上下文：铺满外层的 30×30 容器（容器自己负责 overflow 裁切/不裁切）。 */
+.tab-bar-icon-swap {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* 每一套状态图层：绝对定位叠在同一位置。默认只过渡透明度（100% 即不声明 opacity）；
+ * 需要缩放过渡的图层由下面按「状态 + 图层」单独覆盖。 */
+.tab-bar-icon-swap__layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: scale(1);
+  transform-origin: center;
+  transition: opacity var(--motion-duration-normal) var(--motion-easing-standard);
+}
+
+/* 正在收起的两个图层：旧选中态图层（离开的 tab）、新 tab 的未选中底层。
+ * 它们从"看得见"的状态收起，尺寸瞬跳会被看见，所以保留快一档的缩小过渡；不回弹。 */
+.tab-bar-icon-swap[data-state='default'] .tab-bar-icon-swap__layer[data-layer='selected'],
+.tab-bar-icon-swap[data-state='selected'] .tab-bar-icon-swap__layer[data-layer='default'] {
+  opacity: 0;
+  transform: scale(var(--tab-bar-icon-swap-scale));
+  transition:
+    opacity var(--motion-duration-normal) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* 只有「刚被点中的那一颗图标」（选中态图层）有果冻回弹：从组件值 70% 弹回 100%。 */
+.tab-bar-icon-swap[data-state='selected'] .tab-bar-icon-swap__layer[data-layer='selected'] {
+  transition:
+    opacity var(--motion-duration-normal) var(--motion-easing-standard),
+    transform var(--motion-duration-slow) var(--tab-bar-icon-swap-easing);
+}
+
+/* 上一个 tab 切回未选中态：未选中图标只淡入，不做缩放过渡（隐藏时缩在 70%，这里直接回到 100%，
+ * 因为此时透明度从 0 开始，尺寸瞬变看不见）。这样点下一个 tab 时，前一个 icon 不会再弹一次。 */
+.tab-bar-icon-swap[data-state='default'] .tab-bar-icon-swap__layer[data-layer='default'] {
+  transform: scale(1);
+}
+
+/* 文案颜色与图标同节奏过渡（未选中 text-secondary → 选中 text-brand，颜色本身仍由工具类决定）。 */
+.tab-bar-label {
+  transition: color var(--motion-duration-normal) var(--motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-bar-icon-swap__layer,
+  .tab-bar-label {
+    transition: none;
+  }
+}

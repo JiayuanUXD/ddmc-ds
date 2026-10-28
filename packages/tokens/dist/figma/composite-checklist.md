@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（99 个）
+## 文字样式（98 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -38,7 +38,6 @@
 | 定位·福利中心印章文字排版 | 700 6.5px/6.5px "Source Han Serif CN", "Noto Serif CJK SC", serif，字间距 -0.5px | location-bar/welfare-stamp-text | 是 |
 | 会员角标·年限数字 | 700 9px/8px DdmcSans, 'PingFang SC', sans-serif，字间距 0.63px | member-badge/number-text | 是 |
 | 会员角标·年限单位 | 600 8px/8px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.56px | member-badge/unit-text | 是 |
-| 标题栏·大号标题 | 600 18px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | nav-bar/title-large | 是 |
 | NoticeBar·CTA 按钮文案 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | notice-bar/action-text | 是 |
 | NoticeBar·文案 | 400 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | notice-bar/text | 是 |
 | 小哥面板·安心配送头部说明文字 | 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | order-rider-panel/safety-text-font | 是 |
@@ -123,7 +122,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（43 个）
+## 渐变（44 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -165,6 +164,7 @@
 | 品控溯源·标题深绿底色 | linear-gradient(90deg, #007B40 0%, #00924C 100%) | quality-traceability/title-gradient-base | 是 |
 | 评价区·评价卡渐隐底色 | linear-gradient(180deg, #FAFAFC 20%, rgba(250,250,252,0) 100%) | review-area/review-card-fade-gradient | 是 |
 | 二级页·渐变页头背景 | linear-gradient(180deg, #00B740 62%, #F5F5F5 98%) | secondary-template/header-backdrop | 是 |
+| 二级页·沉浸式页头压暗渐变 | linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%) | secondary-template/header-scrim | 是 |
 | 灵魂菜谱·封面底部压暗渐变 | linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%) | soul-recipe/cover-dim-gradient | 是 |
 | 灵魂菜谱·灵魂食材条渐变底 | linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%) | soul-recipe/ingredient-bar-gradient | 是 |
 | 标题前标签·新品渐变 | linear-gradient(90deg, #9DFF4C 0%, #CBF529 100%) | title-tag/gradient/new | 是 |

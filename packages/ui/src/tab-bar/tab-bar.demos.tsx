@@ -2,21 +2,24 @@ import type { Demo } from '../contract/index.js'
 import type { TabBarItemData } from './TabBar.js'
 import { TabBar } from './TabBar.js'
 
-const DEFAULT_ITEMS: TabBarItemData[] = [
-  { key: 'home', label: '首页', icon: 'Home' },
-  { key: 'category', label: '分类', icon: 'Category' },
-  { key: 'eat', label: '吃什么', icon: 'Burger' },
-  { key: 'cart', label: '购物车', icon: 'Cart' },
-  { key: 'mine', label: '我的', icon: 'User' },
+/** 五个一级页底部导航的标准 tab：全部走 `iconAsset` 精确复刻路径（设计负责人 2026-10-27 决定：
+ * 底部导航统一用精确复刻版本——首页/分类/吃什么/购物车/我的）。组件文档的默认示例与 App 页面
+ * 用同一套数据结构，避免「文档里的默认样式」和页面不一致。 */
+const EXACT_ITEMS: TabBarItemData[] = [
+  { key: 'home', label: '首页', iconAsset: 'home' },
+  { key: 'category', label: '分类', iconAsset: 'category' },
+  { key: 'eat', label: '吃什么', iconAsset: 'eat' },
+  { key: 'cart', label: '购物车', iconAsset: 'cart' },
+  { key: 'mine', label: '我的', iconAsset: 'mine' },
 ]
 
-const ITEMS_WITH_BADGE: TabBarItemData[] = DEFAULT_ITEMS.map((item) => (item.key === 'cart' ? { ...item, badge: { count: 3 } } : item))
+const ITEMS_WITH_BADGE: TabBarItemData[] = EXACT_ITEMS.map((item) => (item.key === 'cart' ? { ...item, badge: { count: 3 } } : item))
 
 export const demos: Demo[] = [
   {
     name: 'default',
-    label: '默认（5 个标准 tab）',
-    render: () => <TabBar items={DEFAULT_ITEMS} defaultValue="home" onChange={() => {}} />,
+    label: '默认（5 个精确复刻 tab，App 一级页同款）',
+    render: () => <TabBar items={EXACT_ITEMS} defaultValue="home" onChange={() => {}} />,
   },
   {
     name: 'with-badge',
@@ -26,25 +29,25 @@ export const demos: Demo[] = [
   {
     name: 'no-home-indicator',
     label: '不显示 Home Indicator',
-    render: () => <TabBar items={DEFAULT_ITEMS} defaultValue="home" onChange={() => {}} showHomeIndicator={false} />,
+    render: () => <TabBar items={EXACT_ITEMS} defaultValue="home" onChange={() => {}} showHomeIndicator={false} />,
   },
   {
     name: 'selected-mine',
-    label: '选中「我的」（对比其余四项的未选中态颜色）',
-    render: () => <TabBar items={DEFAULT_ITEMS} defaultValue="mine" onChange={() => {}} />,
+    label: '选中「我的」（对比其余四项的未选中态）',
+    render: () => <TabBar items={EXACT_ITEMS} defaultValue="mine" onChange={() => {}} />,
   },
   {
     name: 'six-tab',
-    label: '6-tab 全标签（iconAsset 精确复刻，fix round 1）',
+    label: '6-tab 全标签（含榜单，精确复刻）',
     render: () => (
       <TabBar
         items={[
-          { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
-          { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
-          { key: 'eat', label: '吃什么', icon: 'Burger', iconAsset: 'eat' },
+          { key: 'home', label: '首页', iconAsset: 'home' },
+          { key: 'category', label: '分类', iconAsset: 'category' },
+          { key: 'eat', label: '吃什么', iconAsset: 'eat' },
           { key: 'rank', label: '榜单', iconAsset: 'rank' },
-          { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart' },
-          { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
+          { key: 'cart', label: '购物车', iconAsset: 'cart' },
+          { key: 'mine', label: '我的', iconAsset: 'mine' },
         ]}
         defaultValue="eat"
         onChange={() => {}}
@@ -53,15 +56,15 @@ export const demos: Demo[] = [
   },
   {
     name: 'with-ai-slot',
-    label: '5-tab 含 AI 广告位（fix round 1）',
+    label: '5-tab 含 AI 广告位（可选能力，App 一级页不再使用）',
     render: () => (
       <TabBar
         items={[
-          { key: 'home', label: '首页', icon: 'Home', iconAsset: 'home' },
-          { key: 'category', label: '分类', icon: 'Category', iconAsset: 'category' },
+          { key: 'home', label: '首页', iconAsset: 'home' },
+          { key: 'category', label: '分类', iconAsset: 'category' },
           { key: 'ai', label: 'AI', variant: 'ai' },
-          { key: 'cart', label: '购物车', icon: 'Cart', iconAsset: 'cart', badge: { count: 3 } },
-          { key: 'mine', label: '我的', icon: 'User', iconAsset: 'mine' },
+          { key: 'cart', label: '购物车', iconAsset: 'cart', badge: { count: 3 } },
+          { key: 'mine', label: '我的', iconAsset: 'mine' },
         ]}
         defaultValue="cart"
         onChange={() => {}}
