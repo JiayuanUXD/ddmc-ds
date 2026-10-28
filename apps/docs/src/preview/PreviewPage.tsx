@@ -3,7 +3,7 @@
 //
 // `shell=1`：这个预览放在手机外壳的屏幕里（页面详情、页面总览卡片的外壳画在父文档里，设计负责人 2026-10-14 起是 iPhone 16 Pro 外观、去掉顶部的灵动岛）。
 // 父文档的样式与 React 上下文都进不了 iframe，所以由地址告诉预览：带 shell=1（参数名与写法见 page-preview-src.ts）就把页面放进 InDeviceShell（@ddmc-ds/ui/device-shell），
-// 页面状态栏自己画的灵动岛胶囊隐藏、保留占位。不带（单独打开 preview.html、组件预览）照旧显示胶囊。
+// 用来给页面套外壳上下文（InDeviceShell）。2026-10-28 起状态栏不再画灵动岛、外壳内外视觉一致，带不带 shell=1 都一样。
 //
 // 阶段 2 任务 7：id/state 都改从查询参数读，不再是 `/preview/page/:id` 路径参数 + `?state=` 混合
 // 的写法——原因见 PreviewComponent.tsx 顶部注释（独立构建入口，避开 Vitest 浏览器模式下

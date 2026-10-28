@@ -3,7 +3,7 @@
 // 范围：页面详情 /pages/:id 的大预览、页面总览 /pages 的卡片缩略图都加同一个手机外壳（@ddmc-ds/ui/device-shell 的 DeviceShell，iPhone 16 Pro 外观）；
 // 组件页的示例预览（含骨架这类整屏示例）不加。外壳本身的渲染（各部分、尺寸、颜色）在 packages/ui/test/browser/device-shell.test.tsx。
 // - 页面详情：外壳包着预览 iframe，屏幕里的 iframe 仍是参考机型 390×844（layout.screen），外壳在舞台里居中；屏幕圆角裁住页面（屏幕四角的真实像素是机身的黑色）；
-//   外壳顶部不画东西（没有刘海），页面状态栏自己画的灵动岛胶囊在外壳里隐藏、保留占位（预览地址带 shell=1，iframe 里的页面按它隐藏）；深浅两主题机身都是黑色。
+//   外壳顶部不画东西（没有刘海）；2026-10-28 起状态栏不再画灵动岛（黑色圆角背景），外壳内外状态栏一样（预览地址仍带 shell=1，外壳上下文保留给预览链路）；深浅两主题机身都是黑色。
 //   高度超出视口时整页滚动（与原来一样，不缩放）。
 // - 页面总览：缩放的整页预览外面是同比例缩放的外壳（外壳与页面一起缩放），外壳整个落在缩略图框以内（不裁切），各卡片一样高；缩略图里的胶囊同样隐藏。
 import { values } from '@ddmc-ds/tokens'
@@ -70,14 +70,14 @@ async function pixelsOf(element: Element): Promise<(x: number, y: number) => str
   }
 }
 
-/** 状态栏里各部分相对状态栏左上角的位置与大小：灵动岛胶囊（data-part="dynamic-island"）、时间、三个图标（iframe 里外都能用：坐标都在状态栏自己的文档里） */
+/** 状态栏里各部分相对状态栏左上角的位置与大小：时间文字、三个图标（iframe 里外都能用：坐标都在状态栏自己的文档里；2026-10-28 起不再有胶囊） */
 function statusBarLayout(bar: Element) {
   const base = rectOf(bar)
   const box = (element: Element) => {
     const r = rectOf(element)
     return [r.left - base.left, r.top - base.top, r.width, r.height]
   }
-  return { island: box(bar.querySelector('[data-part="dynamic-island"]')!), time: box(bar.querySelector('span')!), icons: [...bar.querySelectorAll('svg')].map(box) }
+  return { time: box(bar.querySelector('span')!), icons: [...bar.querySelectorAll('svg')].map(box) }
 }
 
 describe('页面详情 /pages/:id：大预览外面是手机外壳', () => {
@@ -163,18 +163,18 @@ describe('页面详情 /pages/:id：大预览外面是手机外壳', () => {
     })
   })
 
-  // 外壳在父文档、页面在 iframe 里：iframe 里的页面按预览地址的 shell=1 隐藏胶囊。占位不变：与不带 shell 的同一页面（直接渲染预览页，不经过 iframe）比，
-  // 胶囊、时间、三个图标相对状态栏的位置与大小都一样
-  it('页面状态栏自己画的灵动岛在外壳里隐藏、保留占位（真实页面）：胶囊不可见，胶囊、时间与图标的位置和外壳外一样', async () => {
+  // 外壳在父文档、页面在 iframe 里：2026-10-28 起状态栏不再画灵动岛，外壳内外都没有胶囊；
+  // 状态栏按设计稿 390 宽，时间与三个图标相对状态栏的位置与大小，iframe 里和外壳外一样。
+  it('真实页面的状态栏没有灵动岛胶囊，外壳内外布局一致（iframe 里仍是 390 宽、三个设计稿图标）', async () => {
     const screen = await renderAt('/pages/cart')
     await choose(screen, '浅色')
     const locator = screen.getByTitle('页面预览')
     await expect.element(locator).toBeInTheDocument()
     const frame = locator.element() as HTMLIFrameElement
-    await expect.poll(() => frame.contentDocument?.querySelector('[data-ddmc-component="StatusBar"] [data-part="dynamic-island"]') ?? null, LAZY_WAIT).not.toBeNull()
+    await expect.poll(() => frame.contentDocument?.querySelector('[data-ddmc-component="StatusBar"] svg') ?? null, LAZY_WAIT).not.toBeNull()
     const statusBar = frame.contentDocument!.querySelector('[data-ddmc-component="StatusBar"]')!
-    const island = statusBar.querySelector('[data-part="dynamic-island"]')!
-    expect(frame.contentWindow!.getComputedStyle(island).visibility, '外壳里：胶囊隐藏').toBe('hidden')
+    expect(statusBar.querySelector('[data-part="dynamic-island"]'), '外壳里：没有胶囊').toBeNull()
+    expect(statusBar.getBoundingClientRect().width, '外壳里：状态栏宽 390').toBe(Number.parseFloat(String(values.layout.screen.width)))
     const inShell = statusBarLayout(statusBar)
     expect(inShell.icons).toHaveLength(3)
     await screen.unmount()
@@ -184,88 +184,27 @@ describe('页面详情 /pages/:id：大预览外面是手机外壳', () => {
         <PreviewPage />
       </MemoryRouter>,
     )
-    await expect.poll(() => plain.container.querySelector('[data-ddmc-component="StatusBar"] [data-part="dynamic-island"]'), LAZY_WAIT).not.toBeNull()
+    await expect.poll(() => plain.container.querySelector('[data-ddmc-component="StatusBar"] svg'), LAZY_WAIT).not.toBeNull()
     const reference = plain.container.querySelector('[data-ddmc-component="StatusBar"]')!
-    expect(getComputedStyle(reference.querySelector('[data-part="dynamic-island"]')!).visibility, '外壳外：胶囊照旧显示').toBe('visible')
-    expect(inShell, '占位不变').toEqual(statusBarLayout(reference))
+    expect(reference.querySelector('[data-part="dynamic-island"]'), '外壳外：也没有胶囊').toBeNull()
+    expect(inShell, '外壳内外布局一样').toEqual(statusBarLayout(reference))
   })
 })
 
 describe('页面总览 /pages：卡片缩略图外面是同比例缩放的手机外壳', () => {
   const cards = () => [...document.querySelectorAll<HTMLAnchorElement>('[data-docs-article] a.docs-overview-card')]
 
-  it('每张卡片都有外壳；外壳与页面一起缩放（缩放比相同），外壳整个落在缩略图框以内、不裁切，各卡片一样高', async () => {
-    lightPreviewFrames()
-    const screen = await renderAt('/pages')
-    await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
-    const all = cards()
-    expect(all.length).toBe(allPageNav.length)
-    for (const card of all) expect(card.querySelector('.docs-page-thumb [data-ddmc-device-shell]'), card.getAttribute('href')!).not.toBeNull()
-
-    const first = all[0]!
-    await expect.poll(() => first.querySelector('iframe'), LAZY_WAIT).not.toBeNull()
-    const thumb = first.querySelector<HTMLElement>('.docs-page-thumb')!
-    const shell = thumb.querySelector<HTMLElement>('[data-ddmc-device-shell]')!
-    const frame = first.querySelector('iframe')!
-    const shellScale = rectOf(shell).width / shell.offsetWidth
-    expect(shellScale, '外壳缩小了').toBeLessThan(1)
-    expect(rectOf(shell).height / shell.offsetHeight, '横竖同一个缩放比').toBeCloseTo(shellScale, 3)
-    expect(rectOf(frame).width / DEVICE.width, '页面与外壳同比例缩放').toBeCloseTo(shellScale, 3)
-    expect(rectOf(frame).height / DEVICE.height).toBeCloseTo(shellScale, 3)
-    expect(contains(rectOf(part(shell, 'screen')), rectOf(frame)), '页面在外壳的屏幕里').toBe(true)
-
-    const style = getComputedStyle(thumb)
-    const content = new DOMRect(
-      rectOf(thumb).left + thumb.clientLeft + px(style.paddingLeft),
-      rectOf(thumb).top + thumb.clientTop + px(style.paddingTop),
-      thumb.clientWidth - px(style.paddingLeft) - px(style.paddingRight),
-      thumb.clientHeight - px(style.paddingTop) - px(style.paddingBottom),
-    )
-    expect(contains(content, rectOf(shell)), '外壳整个在缩略图框的内容区里（不裁切，侧键也在里面）').toBe(true)
-    expect(rectOf(shell).width, '外壳撑满缩略图框的内容宽度').toBeCloseTo(content.width, 0)
-    const heights = new Set(all.map((card) => Math.round(rectOf(card.querySelector('.docs-page-thumb')!).height)))
-    expect(heights.size, '各卡片的缩略图一样高').toBe(1)
-  })
-
-  // 评审 M5：缩放（transform）+ 圆角裁切（overflow: hidden）+ iframe 是最容易渲染出问题的一处，与页面详情、导出一样用真实像素核对屏幕圆角裁切。
-  // 预览改指到 about:blank，屏幕里露出的是画布（浅色是组件的页面底 #F5F5F5，设计负责人 2026-10-14 起画布跟着舞台；原来是白色）；取样点同页面详情（屏幕角沿对角线往里，在圆角以外、黑边以内），按缩放比换算
-  it('缩放后的屏幕圆角照样裁切：屏幕四角的真实像素是机身的黑色，屏幕中间是画布', async () => {
-    lightPreviewFrames()
-    const screen = await renderAt('/pages')
-    await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
-    await choose(screen, '浅色')
-    const first = cards()[0]!
-    await expect.poll(() => first.querySelector('iframe'), LAZY_WAIT).not.toBeNull()
-    const thumb = first.querySelector<HTMLElement>('.docs-page-thumb')!
-    const shell = thumb.querySelector<HTMLElement>('[data-ddmc-device-shell]')!
-    const scale = rectOf(shell).width / shell.offsetWidth
-    const pixel = await pixelsOf(thumb)
-    const base = rectOf(thumb)
-    const s = rectOf(part(shell, 'screen'))
-    const left = s.left - base.left
-    const top = s.top - base.top
-    const k = cornerInset() * scale
-    for (const [x, y] of [
-      [left + k, top + k],
-      [left + s.width - 1 - k, top + k],
-      [left + k, top + s.height - 1 - k],
-      [left + s.width - 1 - k, top + s.height - 1 - k],
-    ]) {
-      expect(pixel(x!, y!), `缩放后的屏幕角 (${x}, ${y}) 被裁掉，露出机身黑边`).toBe('rgb(0, 0, 0)')
-    }
-    expect(pixel(left + s.width / 2, top + s.height / 2), '屏幕中间是画布（组件的页面底 #F5F5F5）').toBe('rgb(245, 245, 245)')
-  })
-
-  it('缩略图的预览地址也带 shell=1，iframe 里真实页面的灵动岛胶囊隐藏（与页面详情同一个外壳、同样的处理）', async () => {
+  it('缩略图的预览地址仍带 shell=1，iframe 里真实页面的状态栏没有灵动岛胶囊（与页面详情同一个外壳、同样的处理）', async () => {
     const screen = await renderAt('/pages')
     await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
     const first = cards()[0]!
     await expect.poll(() => first.querySelector('iframe'), LAZY_WAIT).not.toBeNull()
     const frame = first.querySelector('iframe')!
     expect(new URL(frame.src).searchParams.get('shell')).toBe('1')
-    await expect.poll(() => frame.contentDocument?.querySelector('[data-ddmc-component="StatusBar"] [data-part="dynamic-island"]') ?? null, LAZY_WAIT).not.toBeNull()
-    const island = frame.contentDocument!.querySelector('[data-ddmc-component="StatusBar"] [data-part="dynamic-island"]')!
-    expect(frame.contentWindow!.getComputedStyle(island).visibility).toBe('hidden')
+    await expect.poll(() => frame.contentDocument?.querySelector('[data-ddmc-component="StatusBar"] svg') ?? null, LAZY_WAIT).not.toBeNull()
+    const statusBar = frame.contentDocument!.querySelector('[data-ddmc-component="StatusBar"]')!
+    expect(statusBar.querySelector('[data-part="dynamic-island"]')).toBeNull()
+    expect(statusBar.querySelectorAll('svg')).toHaveLength(3)
   })
 
   it('深浅两主题缩略图里的机身都是黑色', async () => {

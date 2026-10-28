@@ -77,7 +77,6 @@ const SPEC_OVERRIDES: Record<string, string> = {
   'promo-bar.gold-chip-text': '#955931 → #955931',
   'promo-bar.surge-text': '#955931 → #955931',
   'quantity-control.disabled-fill': '#CCCCCC → #515151',
-  'status-bar.pill-bg': '#000000 → #FFFFFF',
   'swiper.indicator-active-dot-color': '#FFFFFF → #1F1F1F',
   // D4：会员券的面额文字与按钮文字按优惠券夜间稿换色（#FFF4CB、#77553A）；整套浅色键盘的字母键底保持白色；底部导航夜间按夜间稿取卡片底
   'coupon-card.member-accent': '#955931 → #955931',
@@ -286,9 +285,9 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     expect(colorLike.filter((p) => !COLOR_TYPES.has(lightLeaves.get(p)!.leaf.$type ?? ''))).toEqual(['keyboard.key-shadow', 'switch.thumb-shadow'])
   })
 
-  it('颜色类组件值共 206 个（含 2026-10-15 新增按钮灰色描边、2026-10-27 新增沉浸式页头压暗渐变）（D2 的 197 个：color、gradient、shadow 195 个，值里带颜色的 string 2 个；D3 新增 1 个；D4 新增 5 个；2026-10-14 裁定后新增 1 个；2026-10-27 新增 1 个），D2 那 197 个的浅色解析值与 D2 之前逐条相同（fixtures/component-colors-light.json），D3、D4 与裁定后新增的浅色解析值与预期相同', () => {
+  it('颜色类组件值共 205 个（含 2026-10-15 新增按钮灰色描边、2026-10-27 新增沉浸式页头压暗渐变；2026-10-28 去掉状态栏灵动岛背景 status-bar.pill-bg 后减 1）（D2 的 196 个：color、gradient、shadow 195 个，值里带颜色的 string 2 个，减掉已删除的 pill-bg；D3 新增 1 个；D4 新增 5 个；2026-10-14 裁定后新增 1 个；2026-10-27 新增 1 个），D2 那 196 个的浅色解析值与 D2 之前逐条相同（fixtures/component-colors-light.json），D3、D4 与裁定后新增的浅色解析值与预期相同', () => {
     const added: Record<string, unknown> = { ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED }
-    expect(colorLike).toHaveLength(206)
+    expect(colorLike).toHaveLength(205)
     expect(colorLike).toEqual([...Object.keys(fixture.values), ...Object.keys(added)].sort())
     for (const p of colorLike) expect(lightOf(byPath.get(p)!), p).toEqual(p in added ? added[p] : fixture.values[p])
   })
@@ -318,7 +317,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
   })
 
   it('<组件>.dark.json 只写颜色类组件值：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变', () => {
-    expect(darkLeaves.size).toBe(206 - Object.keys(SEMANTIC_REPOINT).length)
+    expect(darkLeaves.size).toBe(205 - Object.keys(SEMANTIC_REPOINT).length)
     for (const [p, { leaf, file }] of darkLeaves) {
       const light = lightLeaves.get(p)
       expect(light, `${file} 里的 ${p} 在浅色源文件里没有`).toBeDefined()
@@ -357,7 +356,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
 })
 
 describe('组件值的暗色取值：依据（darkBasis）', () => {
-  it('每条都标了依据（spec、design、rule、unresolved 之一）与暂定（provisional: true）；计数：对照表 9（D2 11 个，D3 跟随页面主题的横条 1 个，D4 加规格占位图标 1 个、勾选按钮未选中描边改按 checkbox 规则减 1 个，2026-10-14 金色标签描边 3 个改按夜间稿）、夜间设计稿 76（D2 70 个，D4 底部导航底、会员券面额文字与按钮文字 3 个，2026-10-14 金色标签描边 3 个）、按规则推出 60（D4 勾选按钮未选中描边从对照表改按 checkbox 规则，不可选的填充与描边仍是按规则、改按 checkbox 规则取值；新增灰色标签浅底 1 个；2026-10-14 裁定后新增底部导航上边线 1 个；2026-10-27 沉浸式页头压暗渐变 1 个）、推不出 41（D4：会员券面额文字改按夜间稿、字母键底新登记为推不出；品控溯源标题字的渐变与叠加层原来按规则夜间不变，卡片底改深后看不清，改为推不出）', () => {
+  it('每条都标了依据（spec、design、rule、unresolved 之一）与暂定（provisional: true）；计数：对照表 9（D2 11 个，D3 跟随页面主题的横条 1 个，D4 加规格占位图标 1 个、勾选按钮未选中描边改按 checkbox 规则减 1 个，2026-10-14 金色标签描边 3 个改按夜间稿）、夜间设计稿 76（D2 70 个，D4 底部导航底、会员券面额文字与按钮文字 3 个，2026-10-14 金色标签描边 3 个）、按规则推出 59（D4 勾选按钮未选中描边从对照表改按 checkbox 规则，不可选的填充与描边仍是按规则、改按 checkbox 规则取值；新增灰色标签浅底 1 个；2026-10-14 裁定后新增底部导航上边线 1 个；2026-10-27 沉浸式页头压暗渐变 1 个；2026-10-28 去掉状态栏灵动岛背景减 1 个）、推不出 41（D4：会员券面额文字改按夜间稿、字母键底新登记为推不出；品控溯源标题字的渐变与叠加层原来按规则夜间不变，卡片底改深后看不清，改为推不出）', () => {
     const count: Record<string, number> = {}
     for (const [p, { leaf }] of darkLeaves) {
       const ext = leaf.$extensions?.['com.ddmc']
@@ -365,7 +364,7 @@ describe('组件值的暗色取值：依据（darkBasis）', () => {
       expect(ext?.provisional, p).toBe(true)
       count[ext!.darkBasis!] = (count[ext!.darkBasis!] ?? 0) + 1
     }
-    expect(count).toEqual({ spec: 9, design: 76, rule: 60, unresolved: 41 })
+    expect(count).toEqual({ spec: 9, design: 76, rule: 59, unresolved: 41 })
   })
 
   it('对照表（spec）：浅色解析值的每个颜色都在对照表里，夜间解析值就是对照表的夜间值，说明写对照表出处与这一行', () => {
@@ -394,7 +393,7 @@ describe('组件值的暗色取值：依据（darkBasis）', () => {
     }
   })
 
-  it('白天取值在对照表里、夜间又没照那一行取的，写 darkSpecOverride（被偏离的那一行）；名单恰好是这 22 条（D2 14 条，D4 6 条，2026-10-14 金色标签描边 3 条、分割线 2 条不再偏离，裁定后底部导航上边线 1 条），其余不写', () => {
+  it('白天取值在对照表里、夜间又没照那一行取的，写 darkSpecOverride（被偏离的那一行）；名单恰好是这 21 条（D2 14 条，D4 6 条，2026-10-14 金色标签描边 3 条、分割线 2 条不再偏离，裁定后底部导航上边线 1 条；2026-10-28 去掉状态栏灵动岛背景减 1 条），其余不写', () => {
     const overrides: Record<string, string> = {}
     for (const [p, { leaf }] of darkLeaves) {
       const o = leaf.$extensions?.['com.ddmc']?.darkSpecOverride
@@ -480,7 +479,7 @@ describe('组件值的暗色取值：底与字的夜间对比度（评审 I1）'
 })
 
 describe('组件值的暗色取值：处理方式计数与产物', () => {
-  it('处理方式：改引用语义 20、新增夜间取值 59（D2 52 个，D3 跟随页面主题的横条 1 个，D4 底部导航底、会员券面额文字与按钮文字、规格占位图标、灰色标签浅底 5 个，2026-10-14 底部导航上边线 1 个）、夜间不变 86（D4 品控溯源标题字两个改为推不出；2026-10-27 沉浸式页头压暗渐变夜间不变）、待确认（推不出）41', () => {
+  it('处理方式：改引用语义 20、新增夜间取值 59（D2 52 个，D3 跟随页面主题的横条 1 个，D4 底部导航底、会员券面额文字与按钮文字、规格占位图标、灰色标签浅底 5 个，2026-10-14 底部导航上边线 1 个）、夜间不变 85（D4 品控溯源标题字两个改为推不出；2026-10-27 沉浸式页头压暗渐变夜间不变；2026-10-28 去掉状态栏灵动岛背景减 1）、待确认（推不出）41', () => {
     const kinds = { 改引用语义: 0, 新增夜间取值: 0, 夜间不变: 0, 待确认: 0 }
     for (const p of colorLike) {
       if (!darkLeaves.has(p)) kinds.改引用语义++
@@ -488,7 +487,7 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       else if (JSON.stringify(darkOf(byPath.get(p)!)) === JSON.stringify(lightOf(byPath.get(p)!))) kinds.夜间不变++
       else kinds.新增夜间取值++
     }
-    expect(kinds).toEqual({ 改引用语义: 20, 新增夜间取值: 59, 夜间不变: 86, 待确认: 41 })
+    expect(kinds).toEqual({ 改引用语义: 20, 新增夜间取值: 59, 夜间不变: 85, 待确认: 41 })
   })
 
   it('夜间取值变了的组件值（102 个，含新增灰色按钮描边：D2 89 个，D3 横条 1 个，2026-10-14 底部导航上边线 1 个，D4 10 个——新增的底部导航底、会员券按钮文字、规格占位图标、灰色标签浅底，改了夜间取值的会员券面额文字、绿卡单选未选中底、「我的」页子卡光晕、品控溯源提亮层与标题字渐变、叠加层）都进了 tokens.css 的组件与语义深色块（夜间值）与显式浅色块（浅色值）；没变的不进', () => {

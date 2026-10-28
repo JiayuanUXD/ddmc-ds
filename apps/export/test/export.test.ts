@@ -315,7 +315,7 @@ describe('导出 product-detail（单文件 HTML）', () => {
   })
 
   // 设计负责人 2026-10-13：App 页面预览加手机外壳（@ddmc-ds/ui/device-shell 的 DeviceShell），查看器的设备容器外面也包一层，与文档站页面详情、页面总览卡片是同一个外壳；
-  // 2026-10-14 改为 iPhone 16 Pro 外观、去掉顶部的灵动岛（外壳顶部不画东西，页面状态栏自己画的灵动岛胶囊在外壳里隐藏、保留占位）。
+  // 2026-10-14 改为 iPhone 16 Pro 外观、去掉顶部的灵动岛（外壳顶部不画东西；2026-10-28 起页面状态栏自己也不再画灵动岛，外壳内外视觉一致）。
   // 外壳加在屏幕外面：屏幕里仍是参考机型 390×844（layout.screen），屏幕圆角裁住页面；屏宽切换「375」时外壳跟着变窄；深浅两主题机身都是黑色。
   // 外壳本身的渲染细节在 packages/ui/test/browser/device-shell.test.tsx。
   it('手机外壳：设备容器外面包着外壳（机身，左侧操作按钮与两个音量键、右侧侧边按钮与相机控制，没有刘海），屏幕里是 390×844；屏幕圆角裁住页面（屏幕四角被裁掉，真实像素是机身的黑色）', async () => {
@@ -355,9 +355,9 @@ describe('导出 product-detail（单文件 HTML）', () => {
     }
   })
 
-  // 外壳直接包着 PageView：外壳里状态栏的灵动岛胶囊隐藏、保留占位；窄视口（不画外壳）照旧显示。占位不变：与窄视口里（同样 390 宽的设备容器、不在外壳里）
-  // 胶囊、时间、三个图标相对状态栏的位置与大小都一样
-  it('手机外壳：页面状态栏自己画的灵动岛在外壳里隐藏、保留占位（位置与不画外壳的窄视口一样）；窄视口不画外壳，胶囊照旧显示', async () => {
+  // 外壳直接包着 PageView：2026-10-28 起页面状态栏不再画灵动岛，宽视口（外壳里）与窄视口（不画外壳）都没有胶囊；
+  // 状态栏固定 390 宽，时间与三个图标相对状态栏的位置与大小在两种视口里一样。
+  it('手机外壳：页面状态栏没有灵动岛胶囊，宽视口（外壳里）与窄视口（不画外壳）布局一致', async () => {
     const measure = async (viewport: { width: number; height: number }) => {
       const context = await browser.newContext({ viewport })
       const page = await context.newPage()
@@ -366,7 +366,6 @@ describe('导出 product-detail（单文件 HTML）', () => {
         await page.locator('[data-ddmc-component="StatusBar"]').first().waitFor({ state: 'visible' })
         return await page.evaluate(() => {
           const bar = document.querySelector('[data-ddmc-component="StatusBar"]')!
-          const island = bar.querySelector('[data-part="dynamic-island"]')
           const base = bar.getBoundingClientRect()
           const box = (el: Element) => {
             const r = el.getBoundingClientRect()
@@ -374,8 +373,9 @@ describe('导出 product-detail（单文件 HTML）', () => {
           }
           return {
             shells: document.querySelectorAll('[data-ddmc-device-shell]').length,
-            visibility: island ? getComputedStyle(island).visibility : null,
-            layout: island ? { island: box(island), time: box(bar.querySelector('span')!), icons: [...bar.querySelectorAll('svg')].map(box) } : null,
+            hasIsland: bar.querySelector('[data-part="dynamic-island"]') !== null,
+            width: base.width,
+            layout: { time: box(bar.querySelector('span')!), icons: [...bar.querySelectorAll('svg')].map(box) },
             timeText: bar.querySelector('span')!.textContent,
           }
         })
@@ -386,11 +386,11 @@ describe('导出 product-detail（单文件 HTML）', () => {
     const wide = await measure(DESKTOP)
     const narrow = await measure({ width: DEVICE.width, height: DEVICE.height })
     expect([wide.shells, narrow.shells], '宽视口画外壳、窄视口不画').toEqual([1, 0])
-    expect(wide.visibility, '外壳里：胶囊隐藏').toBe('hidden')
-    expect(narrow.visibility, '窄视口（不画外壳）：胶囊照旧显示').toBe('visible')
+    expect([wide.hasIsland, narrow.hasIsland], '两种视口都没有灵动岛胶囊').toEqual([false, false])
+    expect([wide.width, narrow.width], '状态栏都固定为参考机型宽度').toEqual([DEVICE.width, DEVICE.width])
     expect(wide.timeText).toBe('9:41')
-    expect(wide.layout?.icons).toHaveLength(3)
-    expect(wide.layout, '占位不变：胶囊、时间、图标的位置与大小和不画外壳时一样').toEqual(narrow.layout)
+    expect(wide.layout.icons).toHaveLength(3)
+    expect(wide.layout, '外壳内外布局一样').toEqual(narrow.layout)
   })
 
   it('手机外壳：屏宽切换「375」时外壳跟着变窄（屏幕 375、机身 = 375 + 两侧黑边与边缘），右侧侧键仍贴着机身右沿；切回「390」恢复', async () => {
