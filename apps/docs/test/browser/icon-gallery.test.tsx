@@ -14,7 +14,7 @@ describe('IconGallery：Icon 组件页的全部图标图库', () => {
   it('全量图标集注册完成后，渲染出全部 ICON_NAMES（先经历"加载中"再出现列表）', async () => {
     const screen = await render(<IconGallery />)
 
-    // 断言"共 N 个图标"用真实的 ICON_NAMES.length（199），不是写死的数字——数据源变化时这条
+    // 断言"共 N 个图标"用真实的 ICON_NAMES.length，不是写死的数字——数据源变化时这条
     // 断言跟着变化，不会因为图标库以后新增/删减图标而失真。
     await expect.element(screen.getByText(`共 ${ICON_NAMES.length} 个图标`)).toBeInTheDocument()
 
@@ -23,21 +23,32 @@ describe('IconGallery：Icon 组件页的全部图标图库', () => {
     }
   })
 
-  it('搜索框按名称过滤列表（不区分大小写），且能触发"没有找到匹配"的空状态', async () => {
+  it('没有搜索框；默认只显示一个尺寸（24），可切换到 12、16、24、32', async () => {
     const screen = await render(<IconGallery />)
     await expect.element(screen.getByText(`共 ${ICON_NAMES.length} 个图标`)).toBeInTheDocument()
 
-    const input = screen.getByPlaceholder('搜索图标名称')
+    expect(screen.container.querySelector('input')).toBeNull()
 
-    // ICON_NAMES 里恰好只有 "Cart"、"Cart2" 两个名字包含 "cart"（不区分大小写）；用小写输入验证
-    // 过滤本身不区分大小写。
-    await input.fill('cart')
-    await expect.element(screen.getByText('共 2 个图标')).toBeInTheDocument()
-    expect(screen.container.textContent).toContain('Cart2')
-    expect(screen.container.textContent).not.toContain('Bell')
+    const iconSizes = () => new Set([...screen.container.querySelectorAll('li > span:first-child')].map((el) => String(Math.round(el.getBoundingClientRect().width))))
+    const radios = [...screen.container.querySelectorAll('[role="radio"]')]
+    expect(radios.map((r) => r.textContent)).toEqual(['12', '16', '24', '32'])
+    expect(screen.container.querySelector('[role="radio"][aria-checked="true"]')?.textContent).toBe('24')
+    expect(iconSizes()).toEqual(new Set(['24']))
 
-    await input.fill('这个字符串不会匹配任何图标zzz')
-    await expect.element(screen.getByText(/没有找到匹配/)).toBeInTheDocument()
-    expect(screen.container.textContent).toContain('共 0 个图标')
+    // 格子大小、列数不随尺寸变化；图标名平时不可见，悬停才显示
+    const cell = () => screen.container.querySelector('li')!.getBoundingClientRect()
+    const before = cell()
+    const nameOf = () => getComputedStyle(screen.container.querySelector('li .docs-icon-cell-name')!).visibility
+    expect(nameOf()).toBe('hidden')
+    await screen.getByLabelText(ICON_NAMES[0]!, { exact: true }).hover()
+    await expect.poll(nameOf).toBe('visible')
+
+    for (const size of ['12', '16', '32']) {
+      await screen.getByRole('radio', { name: `${size} 尺寸` }).click()
+      expect(cell().width).toBe(before.width)
+      expect(cell().height).toBe(before.height)
+      await expect.element(screen.getByRole('radio', { name: `${size} 尺寸` })).toHaveAttribute('aria-checked', 'true')
+      expect(iconSizes()).toEqual(new Set([size]))
+    }
   })
 })

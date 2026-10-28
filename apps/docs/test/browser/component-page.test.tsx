@@ -594,8 +594,8 @@ describe('示例预览与全部图标', () => {
     const screen = await renderWithoutDemos('/components/Icon')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     expect([...document.querySelectorAll('[data-docs-article] h2')].map((h) => h.textContent)).toEqual(['用法', '示例', '全部图标', '使用规则', 'API 参考', '设计变量'])
-    // 图库要等全量图标集注册完才出现搜索框
-    await expect.element(screen.getByPlaceholder('搜索图标名称')).toBeInTheDocument()
+    // 图库要等全量图标集注册完才出现尺寸切换
+    await expect.element(screen.getByRole('radiogroup', { name: '图标尺寸' })).toBeInTheDocument()
   })
 })
 

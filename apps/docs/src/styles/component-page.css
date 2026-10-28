@@ -293,3 +293,48 @@
 .docs-code-token-comment {
   color: var(--docs-color-code-comment);
 }
+
+/* Icon 组件页「全部图标」图库：定宽方格排成网格，切换图标尺寸时格子大小、列数都不变（图标在格子里居中）。
+ * 格子边长取 size.72（能放下 32 的图标并留出边距）；图标名不占版面，悬停（或键盘聚焦）时才在格子上方冒出来。 */
+.docs-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--size-72));
+  gap: var(--space-8);
+}
+
+.docs-icon-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-72);
+  height: var(--size-72);
+  border-radius: var(--radius-8);
+  color: var(--docs-color-fg);
+}
+
+.docs-icon-cell:hover,
+.docs-icon-cell:focus-visible {
+  background-color: var(--docs-color-surface-muted);
+}
+
+.docs-icon-cell-name {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  z-index: var(--z-dropdown);
+  margin-bottom: var(--space-4);
+  padding: var(--space-2) var(--space-6);
+  border-radius: var(--radius-4);
+  background-color: var(--docs-color-fg);
+  color: var(--docs-color-bg);
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translateX(-50%);
+}
+
+.docs-icon-cell:hover .docs-icon-cell-name,
+.docs-icon-cell:focus-visible .docs-icon-cell-name {
+  visibility: visible;
+}
