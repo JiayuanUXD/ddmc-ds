@@ -1563,7 +1563,7 @@ describe('NoticeBar type="white-button"（Figma 通知条 10079:54927「左边=�
     await page.viewport(DEVICE.width, DEVICE.height)
     const screen = await render(
       <div style={{ width: '372px' }}>
-        <NoticeBar type="white-button" text="开启消息通知，及时获取订单配送信息" actionText="去开启" onActionPress={() => {}} onClose={() => {}} />
+        <NoticeBar type="white-neutral" layout="close-first" text="开启消息通知，及时获取订单配送信息" actionText="去开启" onActionPress={() => {}} onClose={() => {}} />
       </div>,
     )
     const bar = screen.container.querySelector('[data-ddmc-component="NoticeBar"]') as HTMLElement

@@ -3,7 +3,8 @@ import { defineContract } from '../contract/index.js'
 import { ICON_NAMES } from '../icon/names.js'
 import { noticeBarMeta } from './notice-bar.meta.js'
 
-const TYPES = ['general', 'important', 'green-card', 'white', 'white-button'] as const
+const TYPES = ['general', 'important', 'green-card', 'white', 'white-neutral'] as const
+const LAYOUTS = ['default', 'close-first'] as const
 
 export const noticeBarContract = defineContract({
   ...noticeBarMeta,
@@ -19,7 +20,15 @@ export const noticeBarContract = defineContract({
       description:
         '设计稿 NoticeBar「类型」变体的子集（task-9-brief.md 只落地一般/重要/绿卡三种）：general=深色底白字（原「一般」，默认），important=浅黄底深黄棕字（原「重要」；浅色文字取 notice-bar.important-text，夜间保持警示黄），green-card=浅灰底深字（原「绿卡」）。「红包」「倒计时」两种未落地（需要倒计时实时刷新与专属图片资源，超出本任务静态展示范围，见 rules.md）。' +
         'white=白底品牌绿字、r=12、内边距 9、高 34（接手 T12 新增：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10139:52293「颜色=白色」，提单页帧实例 25720:188906）。' +
-        'white-button=白底深灰字、关闭在左、右侧渐变按钮（actionText）、内边距 6/9、高 36（接手 T13 新增：Figma 通知条组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，订单详情帧实例 25708:176002）',
+        'white-neutral=白底深灰字（接手 T13 新增：Figma 通知条组件 10079:54927「颜色=白色」的配色，订单详情帧实例 25708:176002；2026-10-28 从 white-button 拆出，原 white-button 迁移为 type=white-neutral + layout=close-first，不留别名）。' +
+        '2026-10-28 起 type 只管配色；白色两种（white / white-neutral）自带白色卡片外框（r=12、内边距 9），深色/浅灰三种用通栏外框',
+    }),
+    layout: z.enum(LAYOUTS).optional().meta({
+      label: '排版',
+      description:
+        'default=图标·文字·按钮·关闭（默认，现状）；close-first=关闭在最左、不画左侧图标（iconName / imageSrc 不生效）、文字 14、右侧渐变按钮（actionText）高 24、内边距上下 6 左右 9、高 36' +
+        '（接手 T13：Figma 通知条组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，订单详情帧实例 25708:176002；2026-10-28 从原 type=white-button 拆出）。' +
+        '只有 type=white-neutral + layout=close-first 有设计稿；其它配色搭 close-first 没有设计稿，不保证视觉',
     }),
     text: z.string().meta({ label: '文案', description: '单行展示，不换行；超出宽度时停顿滚动（开头停住、匀速滚到末尾、末尾停住、回到开头，循环；速度与停顿是暂定值）。没超出宽度、或用户开了「减少动态效果」时，超出部分用省略号截断' }),
     iconName: z
@@ -51,7 +60,7 @@ export const noticeBarContract = defineContract({
     {
       name: 'white-button',
       label: '白色·左关闭右按钮（订单详情，Figma 10079:54927）',
-      props: { type: 'white-button', text: '开启消息通知，及时获取订单配送信息', actionText: '去开启' },
+      props: { type: 'white-neutral', layout: 'close-first', text: '开启消息通知，及时获取订单配送信息', actionText: '去开启' },
     },
     { name: 'marquee', label: '文案过长时自动滚动', props: { text: '12:06前您可在「我的订单」中追加商品，满 99 元免运费，更多优惠活动请前往活动页查看' } },
     {

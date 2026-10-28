@@ -30,7 +30,7 @@ export const demos: Demo[] = [
   {
     name: 'white-button',
     label: '白色·左关闭右按钮（订单详情，Figma 10079:54927）',
-    render: () => <NoticeBar type="white-button" text="开启消息通知，及时获取订单配送信息" actionText="去开启" onActionPress={() => {}} onClose={() => {}} />,
+    render: () => <NoticeBar type="white-neutral" layout="close-first" text="开启消息通知，及时获取订单配送信息" actionText="去开启" onActionPress={() => {}} onClose={() => {}} />,
   },
   {
     name: 'marquee',

@@ -135,9 +135,10 @@ describe('NoticeBar type="white"（SSR）', () => {
 })
 
 // 接手 T13：Figma 通知条 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」（订单详情帧实例 25708:176002，文件 AJikPirZmrpaP59L6Gqhnn）
+// 2026-10-28 起拆成配色与排版：旧 type="white-button" = type="white-neutral"（白底深灰字）+ layout="close-first"（关闭在左、按钮在右），断言一字不改
 describe('NoticeBar type="white-button"（SSR）', () => {
   it('白底、文字 notice-bar.white-button-text（#333333）、关闭图标 notice-bar.close-icon-muted（#999999）、按钮 gradient.brand；关闭在文字前面', () => {
-    const html = renderToStaticMarkup(<NoticeBar type="white-button" text="文案" actionText="去开启" />)
+    const html = renderToStaticMarkup(<NoticeBar type="white-neutral" layout="close-first" text="文案" actionText="去开启" />)
     expect(html).toContain('role="status"')
     expect(html).toContain('background-color:var(--color-bg-card)')
     expect(html).toContain('color:var(--notice-bar-white-button-text)')
@@ -146,10 +147,39 @@ describe('NoticeBar type="white-button"（SSR）', () => {
     expect(html.indexOf('关闭通知')).toBeLessThan(html.indexOf('文案'))
   })
 
-  it('契约的 type 枚举含 white-button，且有同名变体（G7：变体与示例同名）', () => {
+  it('契约：type 枚举不再含 white-button（不留别名）、含 white-neutral；layout 枚举恰好 default / close-first；变体 white-button 写成 white-neutral + close-first（G7：变体与示例同名）', () => {
     const typeSchema = noticeBarContract.props.shape.type
-    expect(typeSchema.safeParse('white-button').success).toBe(true)
-    expect(noticeBarContract.variants?.some((v) => v.name === 'white-button' && v.props.type === 'white-button')).toBe(true)
+    expect(typeSchema.safeParse('white-button').success).toBe(false)
+    expect(typeSchema.safeParse('white-neutral').success).toBe(true)
+    const layoutSchema = noticeBarContract.props.shape.layout
+    expect(layoutSchema.safeParse('default').success).toBe(true)
+    expect(layoutSchema.safeParse('close-first').success).toBe(true)
+    expect(layoutSchema.safeParse('white-button').success).toBe(false)
+    expect(layoutSchema.safeParse(undefined).success, 'layout 可选，缺省按 default').toBe(true)
+    expect(noticeBarContract.variants?.some((v) => v.name === 'white-button' && v.props.type === 'white-neutral' && v.props.layout === 'close-first')).toBe(true)
+  })
+
+  it('close-first 不画左侧图标（iconName / imageSrc 不生效）；closable={false} 不画关闭', () => {
+    const withClose = renderToStaticMarkup(<NoticeBar type="white-neutral" layout="close-first" text="文案" iconName="Notice" imageSrc="x.png" onClose={() => {}} />)
+    expect(withClose, '有回调时关闭是带名字的按钮').toContain('关闭通知')
+    expect(withClose.match(/data-ddmc-component="Icon"/g), '只有关闭图标这一个 Icon，没有左侧图标').toHaveLength(1)
+    expect(withClose).not.toContain('<img')
+    const noClose = renderToStaticMarkup(<NoticeBar type="white-neutral" layout="close-first" text="文案" closable={false} onClose={() => {}} />)
+    expect(noClose).not.toContain('关闭通知')
+    expect(noClose).not.toContain('data-ddmc-component="Icon"')
+  })
+
+  it('close-first 可以搭其它配色（无设计稿，只验证不崩、颜色取该配色）：general + close-first 是深色底', () => {
+    const html = renderToStaticMarkup(<NoticeBar type="general" layout="close-first" text="文案" actionText="去开启" onClose={() => {}} />)
+    expect(html).toContain('background-color:var(--notice-bar-bg-dark)')
+    expect(html).toContain('color:var(--color-text-inverse)')
+    expect(html.indexOf('关闭通知')).toBeGreaterThan(-1)
+    expect(html.indexOf('关闭通知')).toBeLessThan(html.indexOf('文案'))
+  })
+
+  it('不写 layout = default：type="white" 仍是白色卡片版式（关闭在右）', () => {
+    const html = renderToStaticMarkup(<NoticeBar type="white" text="文案" onClose={() => {}} />)
+    expect(html.indexOf('关闭通知')).toBeGreaterThan(html.indexOf('文案'))
   })
 })
 

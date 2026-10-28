@@ -6,7 +6,8 @@
     "status": "待支付"
   },
   "notice": {
-    "type": "white-button",
+    "type": "white-neutral",
+    "layout": "close-first",
     "text": "开启消息通知，及时获取订单配送信息",
     "actionText": "去开启"
   },

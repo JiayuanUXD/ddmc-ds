@@ -28,13 +28,13 @@
 
 ## 变体选择
 
-| 场景 | type |
-|------|------|
-| 系统通知、订单提醒等普通消息 | `general`（深色底，白字，默认） |
-| 需要用户注意的重要提示 | `important`（浅黄底，深黄棕字；夜间为警示黄） |
-| 绿卡到期续费提醒 | `green-card`（浅灰底，深字，通常配 `actionText`） |
-| 页面内容列里的白色通知（提单页「通知条」） | `white`（白底品牌绿字，接手 T12） |
-| 页面内容列里带按钮的白色通知（订单详情「通知条」，关闭在左、按钮在右） | `white-button`（接手 T13） |
+| 场景 | type（配色） | layout（排版） |
+|------|------|------|
+| 系统通知、订单提醒等普通消息 | `general`（深色底，白字，默认） | `default` |
+| 需要用户注意的重要提示 | `important`（浅黄底，深黄棕字；夜间为警示黄） | `default` |
+| 绿卡到期续费提醒 | `green-card`（浅灰底，深字，通常配 `actionText`） | `default` |
+| 页面内容列里的白色通知（提单页「通知条」） | `white`（白底品牌绿字，接手 T12） | `default` |
+| 页面内容列里带按钮的白色通知（订单详情「通知条」，关闭在左、按钮在右） | `white-neutral`（白底深灰字，接手 T13） | `close-first` |
 
 ## 决策：`white` 类型按 Figma 通知条 10139:52293（接手 T12）
 
@@ -47,12 +47,29 @@ Figma `AJikPirZmrpaP59L6Gqhnn` 通知条组件集 `10139:52282` 的变体 `10139
 「NoticeBar type="white"」（计算样式）；示例 `white` 与截图基准 `notice-bar-white-chromium-darwin.png`。
 同时给关闭图标与 CTA 按钮显式写 `text-center`（交接 §5.5：以 `<button>` 渲染、里面有块级后代的按钮要显式写对齐），视觉不变。
 
-## 决策：`white-button` 类型按 Figma 通知条 10079:54927（接手 T13）
+## 决策：类型拆成配色（type）与排版（layout）（2026-10-28 liujiayuan）
+
+原来的 `type="white-button"` 实际是排版（关闭在左、按钮在右），却和配色混在同一个选项里。2026-10-28 liujiayuan 决定完整拆分，**不留兼容别名**：
+
+| 迁移前 | 迁移后 |
+|---|---|
+| `type="white-button"` | `type="white-neutral"` + `layout="close-first"` |
+
+- **`type`（配色）**：`general` / `important` / `green-card` / `white`（白底品牌绿字）/ `white-neutral`（白底深灰字，新增，取原 white-button 的配色）。
+- **`layout`（排版）**：`default`（默认，图标·文字·按钮·关闭，现状）/ `close-first`（关闭在最左、不画左侧图标——`iconName` / `imageSrc` 不生效、文字 14 号、右侧渐变按钮高 24、内边距上下 6 左右 9、高 36，即原 white-button 的全部排版）。
+- **像素不变**：迁移前后渲染结果逐字一致（5 种传参组合的服务端渲染输出与改前完全相同），截图基准一张都没变；示例/变体的名字 `white-button` 保持不变，所以截图文件名也不变。
+- **`white` 与 `white-neutral` 默认排版**：白色两种都自带白色卡片外框（`radius.card`、内边距 `space.9`、文字 12 号）；`general` / `important` / `green-card` 用通栏外框。也就是 `type` 虽主要管配色，白色家族与其它三种在外框几何上本来就不同，这是现状，没有改。
+- **无设计稿的组合**：只有 `white-neutral` + `close-first` 有设计稿（Figma 10079:54927）。其它配色搭 `close-first`（如 `general` + `close-first`）、`white-neutral` + `default` 代码允许、不会崩、颜色取该配色，但没有设计稿，不保证视觉；按钮样式在 `close-first` 下固定是渐变（设计稿只有这一种）。没有加互斥校验（YAGNI）。
+- **设计变量名不改**：`notice-bar.white-button-text`、`notice-bar.close-icon-muted` 仍沿用旧名（它们记录的是 Figma 节点来源）。改名要走「找替代变量→全部迁移→删旧」的流程、波及设计变量产物与治理清单，单独提。
+- **接口变更**：`NoticeBar` 是 stable，`type` 枚举去掉 `white-button`、新增 `layout`，影响 `PageNotice` 楼层与订单详情页配置（`content/mocks/order-detail.json`），已同步迁移。
+
+## 决策：`white-neutral` + `close-first` 按 Figma 通知条 10079:54927（接手 T13；2026-10-28 由原 `white-button` 拆出，数值与出处不变）
 
 Figma `AJikPirZmrpaP59L6Gqhnn` 通知条组件集 `10079:54910` 的变体 `10079:54927`「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，以订单详情帧实例 `25708:176002` 为准（组件母版是远程库组件、按 key 查不到，inventory §2.5）：底 `color.bg.card`、`radius.card`、内边距 `space.6`/`space.9`、高 6 + 24 + 6 = 36；关闭 16 在最左（描边 #999999 → 组件值 `notice-bar.close-icon-muted`，`I25708:176002;4566:38500;1041:23656`），与文字间距 `space.3`；文字 `type-standard-14` #333333（`notice-bar.white-button-text`，`I25708:176002;4566:38493`）；左组与按钮间距 `space.9`；按钮（`I25708:176002;4566:38494`，组件 `5303:190815` Medium Primary）高 `size.24`、`radius.full`、`gradient.brand`、左右 `space.9`、文字 `type-standard-12` 白。这个类型不画左侧图标（`iconName`/`imageSrc` 不生效）。关闭在最左，热区用 `hit-area-min-s`（右缘钉在图标右缘、往左扩），不盖住右边的文字；左组因此不加 `overflow-hidden`（文字自己截断）。按钮热区 `hit-area-min-y`。新增类型、默认不变，其余类型的版式与截图不变（按既有裁定：新增可选类型不触发降级，`status` 仍是 stable）。测试：`packages/ui/test/notice-bar.test.tsx` 里「NoticeBar type="white-button"（SSR）」一组、`packages/ui/test/browser/components.test.tsx` 里「NoticeBar type="white-button"」一组；示例 `white-button` 与截图基准 `notice-bar-white-button-chromium-darwin.png`。`notice-bar` 组从接手 T13 起由 `packages/tokens/test/provenance.test.ts` 检查，五条旧描述补写了可复核的出处（现为 Figma 节点，取值不变）。
 
 ## 关键 Props
 
+- `type`（配色）+ `layout`（排版，默认 `default`；`close-first` = 关闭在左、不画左图标）：见上方「决策：类型拆成配色（type）与排版（layout）」
 - `text`：单行展示，不换行；超出宽度时停顿滚动，没超出或用户开了「减少动态效果」时用省略号截断（见下方「决策：文案溢出时停顿滚动」）
 - `iconName`：适用于 `general`/`important`；与 `imageSrc` 同传时 `imageSrc` 优先（有图片就不再画图标）
 - `imageSrc`：适用于 `general` 的自定义图、`green-card` 的会员卡 logo；`green-card` 态显示为

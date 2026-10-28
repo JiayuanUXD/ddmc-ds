@@ -17,6 +17,7 @@ export const pageNoticeBlock = defineBlock({
       <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
         <NoticeBar
           type={props.type}
+          layout={props.layout}
           text={props.text}
           iconName={props.iconName as React.ComponentProps<typeof NoticeBar>['iconName']}
           imageSrc={props.imageSrc}

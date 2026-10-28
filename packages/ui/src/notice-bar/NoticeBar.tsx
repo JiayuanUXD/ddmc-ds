@@ -7,12 +7,21 @@ import { OptionalPressable } from '../pressable/Pressable.js'
 import { noticeBarMeta } from './notice-bar.meta.js'
 import { NoticeBarText } from './NoticeBarText.js'
 
-export type NoticeBarType = 'general' | 'important' | 'green-card' | 'white' | 'white-button'
+/** 配色（2026-10-28 起 type 只管配色；原 white-button 迁移为 white-neutral + layout="close-first"，不留别名） */
+export type NoticeBarType = 'general' | 'important' | 'green-card' | 'white' | 'white-neutral'
+
+/** 排版：default=图标·文字·按钮·关闭（现状）；close-first=关闭在最左、不画左侧图标、文字 14、渐变按钮 24（原 white-button 的全部排版） */
+export type NoticeBarLayout = 'default' | 'close-first'
 
 export interface NoticeBarProps {
   /** 类型：general=深色底白字（默认），important=浅黄底深黄棕字（夜间为警示黄），green-card=浅灰底深字，white=白底品牌绿字（Figma 10139:52293「颜色=白色」，接手 T12），
-   * white-button=白底深灰字、关闭在左、右侧渐变按钮（Figma 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，接手 T13） */
+   * white-neutral=白底深灰字（Figma 10079:54927「颜色=白色」的配色，接手 T13；2026-10-28 从 white-button 拆出）。
+   * 白色两种（white / white-neutral）自带白色卡片外框（radius.card、内边距 9）；深色/浅灰三种用通栏外框 */
   type?: NoticeBarType
+  /** 排版：默认 default。close-first=关闭在最左、不画左侧图标（iconName / imageSrc 不生效）、文字 14、右侧渐变按钮高 24、内边距上下 6 左右 9
+   * （Figma 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，接手 T13）。只有 type="white-neutral" + layout="close-first" 有设计稿，
+   * 其它配色搭 close-first 没有设计稿，不保证视觉 */
+  layout?: NoticeBarLayout
   /** 文案：单行展示；超出宽度时停顿滚动（开了「减少动态效果」或没超出时用省略号截断），见 NoticeBarText */
   text: string
   /** 左侧图标名：适用于 general/important；与 imageSrc 同传时 imageSrc 优先 */
@@ -51,9 +60,9 @@ const TYPE_STYLE: Record<NoticeBarType, TypeStyle> = {
   // 接手 T12：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10139:52293「左边=icon+文字信息, 右边=关闭, 颜色=白色」，以提单页帧实例 25720:188906 为准：
   // 底 #FFFFFF（实例覆盖；母版是 #FFFFFF@0.9 + 背景模糊 4）、Notice 16 描边 #00B740、文字 #00B740、关闭 16 描边 #808080
   white: { bg: vars.color.bg.card, text: vars.color.text.brand, closeIcon: vars.color.text.tertiary },
-  // 接手 T13：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，以订单详情帧实例 25708:176002 为准：
+  // 接手 T13：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，以订单详情帧实例 25708:176002 为准（2026-10-28 起这是 white-neutral 的配色，排版见 layout="close-first"；变量名 white-button-text 沿用旧名）：
   // 底 #FFFFFF、文字 #333333（I25708:176002;4566:38493 → notice-bar.white-button-text）、关闭 16 描边 #999999（I25708:176002;4566:38500;1041:23656 → notice-bar.close-icon-muted）
-  'white-button': { bg: vars.color.bg.card, text: vars.noticeBar.whiteButtonText, closeIcon: vars.noticeBar.closeIconMuted },
+  'white-neutral': { bg: vars.color.bg.card, text: vars.noticeBar.whiteButtonText, closeIcon: vars.noticeBar.closeIconMuted },
 }
 
 const rowStyle: CSSProperties = {
@@ -73,11 +82,11 @@ const whiteRowStyle: CSSProperties = {
   gap: vars.space['9'],
 }
 
-// 接手 T13：white-button 类型的版式按帧实例 25708:176002——r=12（radius.card）、内边距 6/9（25708:176002 pad 6/9/6/9）、左组与按钮之间 9
+// 接手 T13：close-first 排版（原 white-button 类型）的版式按帧实例 25708:176002——r=12（radius.card）、内边距 6/9（25708:176002 pad 6/9/6/9）、左组与按钮之间 9
 // （I25708:176002;4566:38492 gap 9）、关闭与文字之间 3（I25708:176002;4566:38506 gap 3）、文字 14/16/400（type-standard-14）；高 6 + 24 + 6 = 36。
 // 按钮「去开启」（I25708:176002;4566:38494，组件 5303:190815 Medium Primary）：高 24、r=100（radius.full）、渐变 #24D64E→#2DBA59（gradient.brand）、
 // 左右内边距 9（3175:13729 pad 5/9）、文字 12/14/400 白（3175:13732，type-standard-12）。
-const whiteButtonRowStyle: CSSProperties = {
+const closeFirstRowStyle: CSSProperties = {
   borderRadius: vars.radius.card,
   paddingTop: vars.space['6'],
   paddingBottom: vars.space['6'],
@@ -116,6 +125,7 @@ const actionPillStyle: CSSProperties = {
  */
 export function NoticeBar({
   type = 'general',
+  layout = 'default',
   text,
   iconName,
   imageSrc,
@@ -129,13 +139,13 @@ export function NoticeBar({
   const style = TYPE_STYLE[type]
   const imageSize = type === 'green-card' ? vars.size['30'] : vars.size['18']
 
-  if (type === 'white-button') {
+  if (layout === 'close-first') {
     return (
       <div
         {...markers}
         role="status"
         className={['flex w-full items-center', className].filter(Boolean).join(' ')}
-        style={{ ...whiteButtonRowStyle, backgroundColor: style.bg, color: style.text }}
+        style={{ ...closeFirstRowStyle, backgroundColor: style.bg, color: style.text }}
       >
         {/* 左组不加 overflow-hidden：关闭图标的 hit-area-min-s 热区要往左探出左组（文字自己截断） */}
         <span className="flex min-w-0 flex-1 items-center" style={{ gap: vars.space['3'] }}>
@@ -164,7 +174,7 @@ export function NoticeBar({
     )
   }
 
-  if (type === 'white') {
+  if (type === 'white' || type === 'white-neutral') {
     return (
       <div
         {...markers}

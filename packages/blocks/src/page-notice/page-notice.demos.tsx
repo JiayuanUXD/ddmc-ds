@@ -18,7 +18,7 @@ export const demos: Demo[] = [
     label: '订单详情帧（白色、左关闭右按钮，25708:176002）',
     render: () =>
       pageNoticeBlock.render(
-        pageNoticeBlock.props.parse({ type: 'white-button', text: '开启消息通知，及时获取订单配送信息', actionText: '去开启' }),
+        pageNoticeBlock.props.parse({ type: 'white-neutral', layout: 'close-first', text: '开启消息通知，及时获取订单配送信息', actionText: '去开启' }),
         demoBlockContext('page-notice-demo-white-button'),
       ),
   },
