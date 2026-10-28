@@ -492,6 +492,7 @@ export const vars = {
     "bgDark": "var(--notice-bar-bg-dark)",
     "closeIconInverse": "var(--notice-bar-close-icon-inverse)",
     "closeIconMuted": "var(--notice-bar-close-icon-muted)",
+    "importantText": "var(--notice-bar-important-text)",
     "minHeight": "var(--notice-bar-min-height)",
     "text": "var(--notice-bar-text)",
     "whiteButtonText": "var(--notice-bar-white-button-text)"
@@ -900,9 +901,7 @@ export const vars = {
   },
   "statusBar": {
     "height": "var(--status-bar-height)",
-    "pillBg": "var(--status-bar-pill-bg)",
-    "pillHeight": "var(--status-bar-pill-height)",
-    "pillWidth": "var(--status-bar-pill-width)",
+    "islandGap": "var(--status-bar-island-gap)",
     "timeText": "var(--status-bar-time-text)",
     "timeTextLetterSpacing": "var(--status-bar-time-text-letter-spacing)"
   },
@@ -2236,6 +2235,7 @@ export const values = {
     "bgDark": "#3C3C3C",
     "closeIconInverse": "rgba(255,255,255,0.6)",
     "closeIconMuted": "#999999",
+    "importantText": "#8A650F",
     "minHeight": "40px",
     "text": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -2974,9 +2974,7 @@ export const values = {
   },
   "statusBar": {
     "height": "59px",
-    "pillBg": "#000000",
-    "pillHeight": "37px",
-    "pillWidth": "125px",
+    "islandGap": "125px",
     "timeText": {
       "fontFamily": "SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif",
       "fontSize": "17px",
@@ -4776,6 +4774,7 @@ export const values = {
       "bgDark": "#3C3C3C",
       "closeIconInverse": "rgba(255,255,255,0.6)",
       "closeIconMuted": "#999999",
+      "importantText": "#8A650F",
       "minHeight": "40px",
       "text": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -5358,9 +5357,7 @@ export const values = {
     },
     "statusBar": {
       "height": "59px",
-      "pillBg": "#000000",
-      "pillHeight": "37px",
-      "pillWidth": "125px",
+      "islandGap": "125px",
       "timeText": {
         "fontFamily": "SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif",
         "fontSize": "17px",

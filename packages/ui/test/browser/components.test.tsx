@@ -1662,3 +1662,46 @@ describe('NavBar 交互、触控热区与高度', () => {
     expect(onBack, '键盘 Enter 也应触发返回').toHaveBeenCalledTimes(2)
   })
 })
+
+// 2026-10-28（liujiayuan 的决定）：通知条「重要」类型文字浅色改深黄棕（notice-bar.important-text，#8A650F），原警示黄在浅黄底上对比度只有约 1.7:1；
+// 夜间仍是警示黄（深底上深棕字看不清）。写在文件末尾，不挪动上面各行的行号（各 rules.md 按行号引用本文件）。
+describe('NoticeBar type="important"：文字对比度（notice-bar.important-text）', () => {
+  const channel = (v: number) => {
+    const c = v / 255
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  }
+  const luminance = (rgb: string) => {
+    const [r, g, b] = rgb.match(/\d+/g)!.map(Number) as [number, number, number]
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+  }
+  const contrast = (a: string, b: string) => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number]
+    return (hi + 0.05) / (lo + 0.05)
+  }
+
+  it('浅色：文字 #8A650F、与浅黄底的对比度不低于 4.5:1；关闭前的图标与文字同色', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(
+      <div style={{ width: '372px' }}>
+        <NoticeBar type="important" text="请在截止时间前完成支付" iconName="Notice" closable={false} />
+      </div>,
+    )
+    const bar = screen.container.querySelector('[data-ddmc-component="NoticeBar"]') as HTMLElement
+    const text = getComputedStyle(bar).color
+    expect(text).toBe('rgb(138, 101, 15)')
+    expect(contrast(text, getComputedStyle(bar).backgroundColor), '文字与底的对比度').toBeGreaterThanOrEqual(4.5)
+    const icon = bar.querySelector('[data-ddmc-component="Icon"]') as HTMLElement
+    expect(getComputedStyle(icon).color, '图标跟随文字色').toBe(text)
+  })
+
+  it('夜间：文字仍是警示黄 #FFB51C（不是深棕）', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(
+      <div data-theme="dark" className="bg-page" style={{ width: '372px' }}>
+        <NoticeBar type="important" text="请在截止时间前完成支付" iconName="Notice" closable={false} />
+      </div>,
+    )
+    const bar = screen.container.querySelector('[data-ddmc-component="NoticeBar"]') as HTMLElement
+    expect(getComputedStyle(bar).color).toBe('rgb(255, 181, 28)')
+  })
+})

@@ -9,7 +9,7 @@ import { noticeBarMeta } from './notice-bar.meta.js'
 export type NoticeBarType = 'general' | 'important' | 'green-card' | 'white' | 'white-button'
 
 export interface NoticeBarProps {
-  /** 类型：general=深色底白字（默认），important=浅黄底警示色字，green-card=浅灰底深字，white=白底品牌绿字（Figma 10139:52293「颜色=白色」，接手 T12），
+  /** 类型：general=深色底白字（默认），important=浅黄底深黄棕字（夜间为警示黄），green-card=浅灰底深字，white=白底品牌绿字（Figma 10139:52293「颜色=白色」，接手 T12），
    * white-button=白底深灰字、关闭在左、右侧渐变按钮（Figma 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，接手 T13） */
   type?: NoticeBarType
   /** 文案：单行展示，超出宽度用省略号截断 */
@@ -45,7 +45,7 @@ interface TypeStyle {
 // （isDark）单独用一档深色底专属反白关闭图标色。
 const TYPE_STYLE: Record<NoticeBarType, TypeStyle> = {
   general: { bg: vars.noticeBar.bgDark, text: vars.color.text.inverse, closeIcon: vars.noticeBar.closeIconInverse },
-  important: { bg: vars.color.status.warningSubtle, text: vars.color.status.warning, closeIcon: vars.color.text.disabled },
+  important: { bg: vars.color.status.warningSubtle, text: vars.noticeBar.importantText, closeIcon: vars.color.text.disabled },
   'green-card': { bg: vars.color.bg.page, text: vars.color.text.primary, closeIcon: vars.color.text.disabled },
   // 接手 T12：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10139:52293「左边=icon+文字信息, 右边=关闭, 颜色=白色」，以提单页帧实例 25720:188906 为准：
   // 底 #FFFFFF（实例覆盖；母版是 #FFFFFF@0.9 + 背景模糊 4）、Notice 16 描边 #00B740、文字 #00B740、关闭 16 描边 #808080

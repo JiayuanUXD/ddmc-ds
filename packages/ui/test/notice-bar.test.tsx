@@ -11,10 +11,11 @@ describe('NoticeBar（SSR 渲染：类型→样式映射、语义、关闭/CTA �
     expect(html).toContain('color:var(--color-text-inverse)')
   })
 
-  it('type="important"：浅黄底、警示色文字（复用语义值，不是组件专属色）', () => {
+  it('type="important"：浅黄底（复用语义值）、深黄棕文字（组件值 notice-bar.important-text，浅色对比度 ≥ 4.5，夜间保持警示黄）', () => {
     const html = renderToStaticMarkup(<NoticeBar type="important" text="请在截止时间前完成支付" />)
     expect(html).toContain('background-color:var(--color-status-warning-subtle)')
-    expect(html).toContain('color:var(--color-status-warning)')
+    expect(html).toContain('color:var(--notice-bar-important-text)')
+    expect(html).not.toContain('color:var(--color-status-warning)')
   })
 
   it('type="green-card"：浅灰底、深色文字（复用语义值）', () => {

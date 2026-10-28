@@ -2036,6 +2036,22 @@
         }
       }
     },
+    "important-text": {
+      "$type": "color",
+      "$value": "#8A650F",
+      "$description": "由 color.yellow.800 推导：「重要」类型浅色下文字原用 color.status.warning（#FFB51C），在 color.status.warning-subtle（#FFF9E5）底上对比度约 1.68:1，低于常见的 4.5:1；改取 #8A650F，对比度约 5.05:1；这个取值与暗黑模式新登记的原始黄 color.yellow.800 相同，但夜间专用的原始色不许被浅色取值引用（dark-mode.test.ts），所以这里直接写取值。2026-10-28 liujiayuan 的决定，不是设计稿取值，设计负责人认可前暂定。夜间沿用 color.status.warning（见 notice-bar.dark.json）。type=\"important\" 使用",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "NoticeBar·重要类型文字色",
+          "provisional": true,
+          "figmaPath": "notice-bar/important-text",
+          "modes": {
+            "light": "#8A650F",
+            "dark": "#FFB51C"
+          }
+        }
+      }
+    },
     "min-height": {
       "$type": "dimension",
       "$value": "40px",
@@ -4273,7 +4289,7 @@
     "height": {
       "$type": "dimension",
       "$value": "59px",
-      "$description": "状态栏 mockup 组件自身高度（含 Dynamic Island），tokens/README 已说明与通用版式变量 layout.safe-area.top 不同，登记为组件值",
+      "$description": "状态栏 mockup 组件自身高度（不含 tab/标题栏）：设计稿 StatusBar（Figma AJikPirZmrpaP59L6Gqhnn 19359:28308）高 58.98 ≈ 59，时间与右侧图标组在高度内垂直居中。与通用版式变量 layout.safe-area.top 不同，登记为组件值。2026-10-28 起组件不再画灵动岛黑色胶囊，高度不变（灵动岛占位是宽度方向的间距，不影响高度）。",
       "$extensions": {
         "com.ddmc": {
           "label": "状态栏·高度",
@@ -4282,39 +4298,15 @@
         }
       }
     },
-    "pill-bg": {
-      "$type": "color",
-      "$value": "{color.neutral.1000}",
-      "$description": "Dynamic Island 胶囊固定为纯黑，不随 theme 切换；语义层没有暴露 neutral.1000 对应的背景工具类",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "状态栏·灵动岛背景",
-          "provisional": true,
-          "figmaPath": "status-bar/pill-bg"
-        }
-      }
-    },
-    "pill-height": {
-      "$type": "dimension",
-      "$value": "37px",
-      "$description": "状态栏 Dynamic Island 胶囊高度；与 pill-width 成对使用，不在通用 dimension 阶梯里",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "状态栏·灵动岛高度",
-          "provisional": true,
-          "figmaPath": "status-bar/pill-height"
-        }
-      }
-    },
-    "pill-width": {
+    "island-gap": {
       "$type": "dimension",
       "$value": "125px",
-      "$description": "状态栏 Dynamic Island 胶囊宽度；与标题栏侧栏宽度数值巧合相同但语义无关，分别登记",
+      "$description": "设计稿（Figma AJikPirZmrpaP59L6Gqhnn 19359:28308）里灵动岛胶囊宽 125px。设计负责人 2026-10-28 要求去掉状态栏里的灵动岛（黑色圆角背景）：组件不再画胶囊，但按设计稿保留这段间距，让时间（左侧 1/3 居中）与右侧信号/WiFi/电池图标保持设计稿里的位置。原组件值 pill-width 改名而来（改名即替代，旧名字已删除）。与标题栏侧栏宽度 125px 数值巧合相同但语义无关，分别登记。",
       "$extensions": {
         "com.ddmc": {
-          "label": "状态栏·灵动岛宽度",
+          "label": "状态栏·灵动岛占位间距",
           "provisional": true,
-          "figmaPath": "status-bar/pill-width"
+          "figmaPath": "status-bar/island-gap"
         }
       }
     }
