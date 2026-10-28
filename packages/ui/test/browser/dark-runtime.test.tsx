@@ -355,7 +355,7 @@ describe('状态栏、横条与图标在暗黑模式下的颜色', () => {
     expect(timeColor(screen.container.querySelector('[data-testid="dark"]')!)).toBe(rgb('#F9F9F9'))
   })
 
-  it('StatusBar theme="light" 与不传（深色、彩色背景上的白字，首页头部等强制浅色状态栏）：两种模式都是白色；灵动岛两种模式都是纯黑', async () => {
+  it('StatusBar theme="light" 与不传（深色、彩色背景上的白字，首页头部等强制浅色状态栏）：两种模式都是白色', async () => {
     const screen = await render(
       <>
         <div data-theme="light" data-testid="l1"><StatusBar theme="light" /></div>
@@ -366,7 +366,6 @@ describe('状态栏、横条与图标在暗黑模式下的颜色', () => {
     for (const id of ['l1', 'd1', 'd2']) {
       const root = screen.container.querySelector(`[data-testid="${id}"]`)!
       expect(timeColor(root), id).toBe(rgb('#FFFFFF'))
-      expect(getComputedStyle(root.querySelector('.rounded-full')!).backgroundColor, id).toBe(rgb('#000000'))
     }
   })
 
