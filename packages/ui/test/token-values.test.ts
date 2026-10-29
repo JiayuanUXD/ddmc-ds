@@ -1,6 +1,6 @@
 import { values } from '@ddmc-ds/tokens'
 import { describe, expect, it } from 'vitest'
-import { NOTICE_BAR_MARQUEE_HOLD_MS, NOTICE_BAR_MARQUEE_SPEED_PX_PER_S, radiusToPx, spaceToPx } from '../src/token-values.js'
+import { durationToMs, NOTICE_BAR_MARQUEE_HOLD_MS, NOTICE_BAR_MARQUEE_ROUNDS, NOTICE_BAR_MARQUEE_SPEED_PX_PER_S, radiusToPx, spaceToPx } from '../src/token-values.js'
 
 describe('spaceToPx', () => {
   it('把 values.space 的像素阶梯解析成不带单位的数字', () => {
@@ -34,13 +34,31 @@ describe('radiusToPx', () => {
   })
 })
 
-// 2026-10-28：通知条跑马灯的速度与首尾停顿，工程暂定值（见 notice-bar.marquee-speed / notice-bar.marquee-hold 的描述）
+describe('durationToMs', () => {
+  it('认毫秒与秒两种写法', () => {
+    expect(durationToMs('1500ms')).toBe(1500)
+    expect(durationToMs('1.5s')).toBe(1500)
+    expect(durationToMs(' 250ms ')).toBe(250)
+  })
+
+  it('单位不认识、没有单位、带负号时抛错，不静默当成毫秒', () => {
+    expect(() => durationToMs('1500')).toThrow(/无法解析时长/)
+    expect(() => durationToMs('2min')).toThrow(/无法解析时长/)
+    expect(() => durationToMs('-5ms')).toThrow(/无法解析时长/)
+  })
+})
+
+// 2026-10-28：通知条跑马灯的速度与首尾停顿；2026-10-29 加滚动轮数，均为工程暂定值（见 notice-bar.marquee-* 的描述）
 describe('通知条跑马灯的数值', () => {
-  it('速度按每秒像素、停顿按毫秒解析，与设计变量的取值一致，且是正数', () => {
+  it('速度按每秒像素、停顿按毫秒、轮数按整数解析，与设计变量的取值一致，且是正数', () => {
     expect(NOTICE_BAR_MARQUEE_SPEED_PX_PER_S).toBe(values.noticeBar.marqueeSpeed)
     expect(typeof values.noticeBar.marqueeSpeed).toBe('number')
-    expect(NOTICE_BAR_MARQUEE_HOLD_MS).toBe(Number.parseFloat(values.noticeBar.marqueeHold))
+    expect(NOTICE_BAR_MARQUEE_HOLD_MS).toBe(durationToMs(values.noticeBar.marqueeHold))
+    expect(NOTICE_BAR_MARQUEE_ROUNDS).toBe(values.noticeBar.marqueeRounds)
+    expect(typeof values.noticeBar.marqueeRounds).toBe('number')
     expect(NOTICE_BAR_MARQUEE_SPEED_PX_PER_S).toBeGreaterThan(0)
     expect(NOTICE_BAR_MARQUEE_HOLD_MS).toBeGreaterThan(0)
+    expect(Number.isInteger(NOTICE_BAR_MARQUEE_ROUNDS)).toBe(true)
+    expect(NOTICE_BAR_MARQUEE_ROUNDS).toBeGreaterThan(0)
   })
 })

@@ -19,8 +19,8 @@ export interface NoticeBarProps {
    * 白色两种（white / white-neutral）自带白色卡片外框（radius.card、内边距 9）；深色/浅灰三种用通栏外框 */
   type?: NoticeBarType
   /** 排版：默认 default。close-first=关闭在最左、不画左侧图标（iconName / imageSrc 不生效）、文字 14、右侧渐变按钮高 24、内边距上下 6 左右 9
-   * （Figma 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，接手 T13）。只有 type="white-neutral" + layout="close-first" 有设计稿，
-   * 其它配色搭 close-first 没有设计稿，不保证视觉 */
+   * （Figma 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，接手 T13）。只有 type="white-neutral" 有 close-first 的设计稿：
+   * 其它配色搭 close-first 时退回 default 排版（开发环境在控制台提示一次，见 resolveLayout） */
   layout?: NoticeBarLayout
   /** 文案：单行展示；超出宽度时停顿滚动（开了「减少动态效果」或没超出时用省略号截断），见 NoticeBarText */
   text: string
@@ -60,9 +60,9 @@ const TYPE_STYLE: Record<NoticeBarType, TypeStyle> = {
   // 接手 T12：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10139:52293「左边=icon+文字信息, 右边=关闭, 颜色=白色」，以提单页帧实例 25720:188906 为准：
   // 底 #FFFFFF（实例覆盖；母版是 #FFFFFF@0.9 + 背景模糊 4）、Notice 16 描边 #00B740、文字 #00B740、关闭 16 描边 #808080
   white: { bg: vars.color.bg.card, text: vars.color.text.brand, closeIcon: vars.color.text.tertiary },
-  // 接手 T13：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，以订单详情帧实例 25708:176002 为准（2026-10-28 起这是 white-neutral 的配色，排版见 layout="close-first"；变量名 white-button-text 沿用旧名）：
-  // 底 #FFFFFF、文字 #333333（I25708:176002;4566:38493 → notice-bar.white-button-text）、关闭 16 描边 #999999（I25708:176002;4566:38500;1041:23656 → notice-bar.close-icon-muted）
-  'white-neutral': { bg: vars.color.bg.card, text: vars.noticeBar.whiteButtonText, closeIcon: vars.noticeBar.closeIconMuted },
+  // 接手 T13：Figma AJikPirZmrpaP59L6Gqhnn 通知条组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，以订单详情帧实例 25708:176002 为准（2026-10-28 起这是 white-neutral 的配色，排版见 layout="close-first"）：
+  // 底 #FFFFFF、文字 #333333（I25708:176002;4566:38493 → notice-bar.white-neutral-text，2026-10-29 由 white-button-text 改名）、关闭 16 描边 #999999（I25708:176002;4566:38500;1041:23656 → notice-bar.close-icon-muted）
+  'white-neutral': { bg: vars.color.bg.card, text: vars.noticeBar.whiteNeutralText, closeIcon: vars.noticeBar.closeIconMuted },
 }
 
 const rowStyle: CSSProperties = {
@@ -104,6 +104,17 @@ const gradientPillStyle: CSSProperties = {
 }
 
 const markers = componentMarkers(noticeBarMeta)
+
+/** 只有 white-neutral 有 close-first 的设计稿；别的配色搭 close-first 退回 default 排版，并在开发环境提示一次（同一种组合不重复刷屏）。 */
+const warnedLayoutCombos = new Set<string>()
+function resolveLayout(type: NoticeBarType, layout: NoticeBarLayout): NoticeBarLayout {
+  if (layout !== 'close-first' || type === 'white-neutral') return layout
+  if (import.meta.env?.DEV && !warnedLayoutCombos.has(type)) {
+    warnedLayoutCombos.add(type)
+    console.warn(`[NoticeBar] layout="close-first" 只支持 type="white-neutral"（没有其它配色的设计稿），type="${type}" 已退回 default 排版`)
+  }
+  return 'default'
+}
 // 接手 T12：关闭图标与 CTA 按钮显式写 text-center（交接 §5.5：以 <button> 渲染、里面有块级后代的按钮要显式写对齐；
 // PageNotice 楼层把 NoticeBar 放进页面后由 packages/blocks/test/browser/card-buttons.test.tsx 守着）。视觉不变
 
@@ -139,7 +150,7 @@ export function NoticeBar({
   const style = TYPE_STYLE[type]
   const imageSize = type === 'green-card' ? vars.size['30'] : vars.size['18']
 
-  if (layout === 'close-first') {
+  if (resolveLayout(type, layout) === 'close-first') {
     return (
       <div
         {...markers}

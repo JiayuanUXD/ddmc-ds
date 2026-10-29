@@ -5,6 +5,8 @@
  * - 外层不再画省略号（滚动时文字要完整露出来，右边不能有一个省略号盖着）；
  * - 内层改成 inline-block，才能整体位移（行内的文字不能 transform）。
  * 没溢出或开了「减少动态效果」时这两条规则都不生效，文字就是外层的直接文本，与原来逐像素一致。
+ * 完整滚完（NoticeBarText 把 data-marquee 改成 "done"）后回到静止的省略号：内层退回行内元素、外层恢复省略号——
+ * 行内元素才能被 text-overflow 截断（inline-block 作为整体要么全显示、要么整个被拿掉，只剩一个省略号）。
  * 位移的距离、时长、首尾停顿都由 NoticeBarText 用设计变量算好后交给 Web Animations API（关键帧的百分比不能引用 CSS 变量）。
  */
 .notice-bar-text[data-marquee] {
@@ -13,4 +15,12 @@
 
 .notice-bar-text__inner {
   display: inline-block;
+}
+
+.notice-bar-text[data-marquee='done'] {
+  text-overflow: ellipsis;
+}
+
+.notice-bar-text[data-marquee='done'] .notice-bar-text__inner {
+  display: inline;
 }

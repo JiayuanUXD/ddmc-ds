@@ -34,7 +34,7 @@ export const pageNoticeDef = blockDef({
       props: { type: 'white', iconName: 'Notice', text: '开启消息通知，及时获取订单配送信息' },
     },
     {
-      name: 'white-button',
+      name: 'white-neutral-close-first',
       label: '订单详情帧（白色、左关闭右按钮，25708:176002）',
       // 接手 T13：Figma 通知条 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，文案与按钮取帧实例原文（I25708:176002;4566:38493、;4566:38494）
       props: { type: 'white-neutral', layout: 'close-first', text: '开启消息通知，及时获取订单配送信息', actionText: '去开启' },

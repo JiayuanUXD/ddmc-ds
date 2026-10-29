@@ -68,9 +68,9 @@ describe('OrderStatusHeader（「订单详情/状态栏」25708:175997）', () =
   })
 })
 
-describe('PageNotice type="white-button"（「通知条」25708:176002，组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」）', () => {
+describe('PageNotice 变体 white-neutral-close-first（「通知条」25708:176002，组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」）', () => {
   it('白底 r=12、高 36、内边距 6/9、左右各留 9（25708:176002 pad 6/9/6/9）', async () => {
-    const { host, card } = await renderBlock('PageNotice', 'white-button')
+    const { host, card } = await renderBlock('PageNotice', 'white-neutral-close-first')
     expectGutter(host, card)
     const s = css(card)
     expect(s.backgroundColor).toBe('rgb(255, 255, 255)')
@@ -80,7 +80,7 @@ describe('PageNotice type="white-button"（「通知条」25708:176002，组件 
   })
 
   it('关闭图标在左、描边 #999999（I25708:176002;4566:38500;1041:23656），文字 14/16/400 #333333（I25708:176002;4566:38493），间距 3（4566:38506 gap 3）', async () => {
-    const { screen, props } = await renderBlock('PageNotice', 'white-button')
+    const { screen, props } = await renderBlock('PageNotice', 'white-neutral-close-first')
     const close = screen.getByRole('button', { name: '关闭通知' }).element()
     const text = screen.getByText(String(props.text), { exact: true }).element()
     expect(close.getBoundingClientRect().right, '关闭在文字左边').toBeLessThanOrEqual(text.getBoundingClientRect().left)
@@ -91,7 +91,7 @@ describe('PageNotice type="white-button"（「通知条」25708:176002，组件 
   })
 
   it('按钮「去开启」高 24、r=100、渐变 #24D64E→#2DBA59（gradient.brand）、左右内边距 9、文字 12/14/400 白（I25708:176002;4566:38494;3175:13729/13732）', async () => {
-    const { screen } = await renderBlock('PageNotice', 'white-button')
+    const { screen } = await renderBlock('PageNotice', 'white-neutral-close-first')
     const button = screen.getByRole('button', { name: '去开启' }).element()
     const pill = button.firstElementChild as HTMLElement
     const s = css(pill)

@@ -33,7 +33,7 @@
       },
       "$description": "夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 6009:20795「通知条」）的关闭图标仍是 #999999，与对照表「辅助文字、图标」的夜间值相同，夜间不变"
     },
-    "white-button-text": {
+    "white-neutral-text": {
       "$type": "color",
       "$value": "{color.text.primary}",
       "$extensions": {

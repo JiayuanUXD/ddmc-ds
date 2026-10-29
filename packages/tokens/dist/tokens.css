@@ -380,10 +380,11 @@
   --notice-bar-close-icon-muted: #999999;
   --notice-bar-important-text: #8A650F;
   --notice-bar-marquee-hold: 1500ms;
+  --notice-bar-marquee-rounds: 3;
   --notice-bar-marquee-speed: 40;
   --notice-bar-min-height: 40px;
   --notice-bar-text: 400 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
-  --notice-bar-white-button-text: #333333;
+  --notice-bar-white-neutral-text: #333333;
   --notification-bg-default: rgba(255,255,255,0.8);
   --notification-blur: 4px;
   --notification-tag-bg: #808080;
@@ -910,7 +911,7 @@
   --ingredient-nutrition-switcher-bg: #515151;
   --menu-divider: #515151;
   --notice-bar-important-text: #FFB51C;
-  --notice-bar-white-button-text: #F9F9F9;
+  --notice-bar-white-neutral-text: #F9F9F9;
   --notification-bg-default: #1F1F1F;
   --notification-tag-bg: #2D2D2D;
   --notification-tag-bg-important: #352020;
@@ -1046,7 +1047,7 @@
     --ingredient-nutrition-switcher-bg: #515151;
     --menu-divider: #515151;
     --notice-bar-important-text: #FFB51C;
-    --notice-bar-white-button-text: #F9F9F9;
+    --notice-bar-white-neutral-text: #F9F9F9;
     --notification-bg-default: #1F1F1F;
     --notification-tag-bg: #2D2D2D;
     --notification-tag-bg-important: #352020;
@@ -1182,7 +1183,7 @@
   --ingredient-nutrition-switcher-bg: #F8F8F9;
   --menu-divider: rgba(255, 255, 255, 0.2);
   --notice-bar-important-text: #8A650F;
-  --notice-bar-white-button-text: #333333;
+  --notice-bar-white-neutral-text: #333333;
   --notification-bg-default: rgba(255,255,255,0.8);
   --notification-tag-bg: #808080;
   --notification-tag-bg-important: #FFE9EA;

@@ -57,10 +57,10 @@ Figma `AJikPirZmrpaP59L6Gqhnn` 通知条组件集 `10139:52282` 的变体 `10139
 
 - **`type`（配色）**：`general` / `important` / `green-card` / `white`（白底品牌绿字）/ `white-neutral`（白底深灰字，新增，取原 white-button 的配色）。
 - **`layout`（排版）**：`default`（默认，图标·文字·按钮·关闭，现状）/ `close-first`（关闭在最左、不画左侧图标——`iconName` / `imageSrc` 不生效、文字 14 号、右侧渐变按钮高 24、内边距上下 6 左右 9、高 36，即原 white-button 的全部排版）。
-- **像素不变**：迁移前后渲染结果逐字一致（5 种传参组合的服务端渲染输出与改前完全相同），截图基准一张都没变；示例/变体的名字 `white-button` 保持不变，所以截图文件名也不变。
+- **像素不变**：迁移前后渲染结果逐字一致（5 种传参组合的服务端渲染输出与改前完全相同），截图基准的画面一张都没变；2026-10-29 起示例/变体名由 `white-button` 改为 `white-neutral-close-first`（与它的 props 对应），四张截图基准文件（浅色、暗色各两张）随之改名，内容不变。
 - **`white` 与 `white-neutral` 默认排版**：白色两种都自带白色卡片外框（`radius.card`、内边距 `space.9`、文字 12 号）；`general` / `important` / `green-card` 用通栏外框。也就是 `type` 虽主要管配色，白色家族与其它三种在外框几何上本来就不同，这是现状，没有改。
-- **无设计稿的组合**：只有 `white-neutral` + `close-first` 有设计稿（Figma 10079:54927）。其它配色搭 `close-first`（如 `general` + `close-first`）、`white-neutral` + `default` 代码允许、不会崩、颜色取该配色，但没有设计稿，不保证视觉；按钮样式在 `close-first` 下固定是渐变（设计稿只有这一种）。没有加互斥校验（YAGNI）。
-- **设计变量名不改**：`notice-bar.white-button-text`、`notice-bar.close-icon-muted` 仍沿用旧名（它们记录的是 Figma 节点来源）。改名要走「找替代变量→全部迁移→删旧」的流程、波及设计变量产物与治理清单，单独提。
+- **无设计稿的组合**：只有 `white-neutral` + `close-first` 有设计稿（Figma 10079:54927）。其它配色搭 `close-first`（如 `general` + `close-first`）时，2026-10-29 起组件退回 `default` 排版（颜色仍取该配色），开发环境在控制台提示一次，不再画出没有设计稿的版式；`white-neutral` + `default` 代码允许、不会崩，同样没有设计稿，不保证视觉；按钮样式在 `close-first` 下固定是渐变（设计稿只有这一种）。契约层面（zod）没有加互斥校验：对象契约要被 `PageNotice` 的 `extend` 继承，加校验会破坏继承，所以在组件里兜底。
+- **设计变量改名**（2026-10-29）：`notice-bar.white-button-text` 改名为 `notice-bar.white-neutral-text`（改名即替代：设计变量源文件、夜间取值、组件、测试、夹具都已迁到新名，旧名不保留）；`notice-bar.close-icon-muted` 只是记录 Figma 节点来源的名字，没有 white-button 字样，不动。
 - **接口变更**：`NoticeBar` 是 stable，`type` 枚举去掉 `white-button`、新增 `layout`，影响 `PageNotice` 楼层与订单详情页配置（`content/mocks/order-detail.json`），已同步迁移。
 
 ## 决策：`white-neutral` + `close-first` 按 Figma 通知条 10079:54927（接手 T13；2026-10-28 由原 `white-button` 拆出，数值与出处不变）
@@ -135,17 +135,20 @@ QuantityControl 的加减号都在用同一对 `hit-area-min-e`/`hit-area-min-s`
 原来的裁决 1 是「只做单行省略号、不做跑马灯、不自动滚动」。问题是被截断的往往是最关键的信息（如支付截止时间），用户看不到。
 2026-10-28 liujiayuan 决定：文案溢出时做跑马灯，并选了「停顿滚动」这一种（备选是无缝循环）。**这推翻了裁决 1 里「不做跑马灯」的部分。**
 
-**行为**：一个循环 = 开头停住 → 匀速滚到末尾（文字右端对齐可视区右端）→ 末尾停住 → 瞬间回到开头 → 重复。
+**行为**：一轮 = 开头停住 → 匀速滚到末尾（文字右端对齐可视区右端）→ 末尾停住 → 瞬间回到开头。**完整滚 `notice-bar.marquee-rounds` 轮（暂定 3 轮）后停在开头，恢复成省略号静止**（2026-10-29 liujiayuan 选定，此前是无限循环）。
 
 - 只有文字**真的溢出**才滚动；没溢出时与原来完全一样（省略号，截图基准不变）。
 - 用户开了系统的「减少动态效果」（`prefers-reduced-motion: reduce`）时**不滚动**，保持省略号；运行中切换这个偏好会立即生效。
 - 滚动时文字区右侧不再画省略号（要让文字完整露出来）；右侧的 CTA 按钮和关闭图标不动，只有文字区滚动。
 - 容器变宽到放得下、文字改变时会重新量，旧动画取消、不叠加；卸载时取消动画。
 - 文字在 DOM 里始终只有一份（不复制），无障碍名称与读屏内容不变；`role="status"` 不变。服务端渲染与客户端首帧都是静态文本，没有 hydration 差异。
+- 滚完后外层 `data-marquee` 变成 `done`、内层退回行内元素，视觉与静态省略号一致；之后文字、容器宽度或偏好变化让滚动距离变了，就重新滚满轮数。
+- 字体晚加载（`document.fonts` 的 `loadingdone`）会重新量一次：容器没变、文字却变宽时，ResizeObserver 不会触发。
+- **为什么不无限循环**：超过 5 秒、会自动开始的动态内容要有办法停下来（WCAG 2.2.2「暂停、停止、隐藏」），只认系统的「减少动态效果」不够。滚几轮是设计取舍（备选：点按文案区暂停/继续；或保持无限循环、记风险），**待设计负责人确认**。
 - 不做：点击展开、多行、悬停或按住暂停、关闭滚动的开关（YAGNI）。
 
-**速度与停顿是暂定值**：每秒 40 像素（`notice-bar.marquee-speed`，number 类型，值 40）、开头与末尾各停 1500ms（`notice-bar.marquee-hold`）。两条都是工程暂定值、不是设计稿取值，
-设计负责人认可前暂定，描述里如实写明（见下方「间接使用的设计变量」）。整段动画时长 = 2 × 停顿 + 滚动距离 ÷ 速度。
+**速度、停顿、轮数是暂定值**：每秒 40 像素（`notice-bar.marquee-speed`，number 类型，值 40）、开头与末尾各停 1500ms（`notice-bar.marquee-hold`）、滚 3 轮（`notice-bar.marquee-rounds`，number 类型）。三条都是工程暂定值、不是设计稿取值，
+设计负责人认可前暂定，描述里如实写明（见下方「间接使用的设计变量」）。一轮动画时长 = 2 × 停顿 + 滚动距离 ÷ 速度。
 
 **实现**：`NoticeBarText.tsx`（同目录内部组件，不对外导出）。静态时文字是外层 span 的直接文本；溢出时外层加 `data-marquee`、文字包进内层，
 用 Web Animations API 播放（关键帧的百分比不能引用设计变量，所以不用 CSS keyframes）。样式见 `notice-bar-marquee.css`。
@@ -213,9 +216,10 @@ QuantityControl 的加减号都在用同一对 `hit-area-min-e`/`hit-area-min-s`
 
 ## 间接使用的设计变量
 
-下面两条组件值本组件确实用到，但用法在组件目录之外，`pnpm manifest` 的静态扫描（只读组件目录里的代码）看不到，所以本页「设计变量」一节里没有它们（格式照 `menu/rules.md`）。两条都是工程暂定值，不是设计稿取值（2026-10-28 liujiayuan 决定做文案溢出时的停顿滚动）。
+下面三条组件值本组件确实用到，但用法在组件目录之外，`pnpm manifest` 的静态扫描（只读组件目录里的代码）看不到，所以本页「设计变量」一节里没有它们（格式照 `menu/rules.md`）。两条都是工程暂定值，不是设计稿取值（2026-10-28 liujiayuan 决定做文案溢出时的停顿滚动）。
 
 | 设计变量 | 取值 | 用在哪里 | 为什么「设计变量」一节列不出 |
 |---|---|---|---|
 | `notice-bar.marquee-speed` | `40` | `packages/ui/src/token-values.ts` 直接取数值（number 类型，按每秒 40 像素使用），`NoticeBarText` 用它按滚动距离算整段动画时长 | 滚动时长要在 JS 里按距离做数值运算，只能在 `token-values.ts`（允许导入 `@ddmc-ds/tokens/numeric`）里取数字 |
-| `notice-bar.marquee-hold` | `1500ms` | `packages/ui/src/token-values.ts` 解析成 `NOTICE_BAR_MARQUEE_HOLD_MS`，`NoticeBarText` 用它算开头与末尾的停顿占整段动画的比例 | 同上，参与数值运算 |
+| `notice-bar.marquee-hold` | `1500ms` | `packages/ui/src/token-values.ts` 经 `durationToMs` 解析成 `NOTICE_BAR_MARQUEE_HOLD_MS`，`NoticeBarText` 用它算开头与末尾的停顿占整段动画的比例 | 同上，参与数值运算 |
+| `notice-bar.marquee-rounds` | `3` | `packages/ui/src/token-values.ts` 直接取数值（number 类型），`NoticeBarText` 用它做动画的 `iterations`，滚满就停 | 同上，是 JS 里传给动画的数值 |

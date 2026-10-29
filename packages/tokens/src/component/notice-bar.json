@@ -65,27 +65,27 @@
       },
       "$description": "阶段 3 任务 9：「NoticeBar」整条最小高度 40px（Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16421），不在通用 dimension 阶梯里（阶梯 36 之后直接跳到 42），登记为组件值。"
     },
-    "white-button-text": {
+    "white-neutral-text": {
       "$type": "color",
       "$value": "#333333",
       "$extensions": {
         "com.ddmc": {
-          "label": "NoticeBar·白色带按钮类型文字色",
+          "label": "NoticeBar·白色（深灰字）类型文字色",
           "provisional": true
         }
       },
-      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25708:176002;4566:38493（订单详情帧「通知条」实例，组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」）文字 14/16/400 填充 #333333，原值 #333333；语义层没有这个灰，由 NoticeBar 自己持有（与 checkout-address-delivery.tip-text 等同值，但不跨组件引用）。type=\"white-button\" 使用（接手 T13）"
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25708:176002;4566:38493（订单详情帧「通知条」实例，组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」）文字 14/16/400 填充 #333333，原值 #333333；语义层没有这个灰，由 NoticeBar 自己持有（与 checkout-address-delivery.tip-text 等同值，但不跨组件引用）。type=\"white-neutral\" 使用（接手 T13；2026-10-29 由 white-button-text 改名，原 white-button 类型 2026-10-28 已拆成 white-neutral + layout=close-first）"
     },
     "close-icon-muted": {
       "$type": "color",
       "$value": "#999999",
       "$extensions": {
         "com.ddmc": {
-          "label": "NoticeBar·白色带按钮类型关闭图标色",
+          "label": "NoticeBar·白色（深灰字）类型关闭图标色",
           "provisional": true
         }
       },
-      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25708:176002;4566:38500;1041:23656（订单详情帧「通知条」左侧 Close 16 的描边）#999999，原值 #999999；语义层没有可归并的灰（到最近的已有灰 ΔE2000 4.33，见 T10 value-map.md），登记为组件值。type=\"white-button\" 使用（接手 T13）"
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn I25708:176002;4566:38500;1041:23656（订单详情帧「通知条」左侧 Close 16 的描边）#999999，原值 #999999；语义层没有可归并的灰（到最近的已有灰 ΔE2000 4.33，见 T10 value-map.md），登记为组件值。type=\"white-neutral\" 使用（接手 T13；2026-10-29 由 white-button-text 改名，原 white-button 类型 2026-10-28 已拆成 white-neutral + layout=close-first）"
     },
     "important-text": {
       "$type": "color",
@@ -119,6 +119,17 @@
         }
       },
       "$description": "无出处（待设计负责人确认，治理项 tokens.provisional）：文案溢出时的停顿滚动，开头与末尾各停住的时间 1500ms。2026-10-28 liujiayuan 决定做跑马灯，停顿时间是工程暂定值，不是设计稿取值，设计负责人认可前暂定"
+    },
+    "marquee-rounds": {
+      "$type": "number",
+      "$value": 3,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "NoticeBar·跑马灯滚动轮数",
+          "provisional": true
+        }
+      },
+      "$description": "无出处（待设计负责人确认，治理项 tokens.provisional）：文案溢出时的停顿滚动，完整滚动的轮数，滚完后回到开头、恢复省略号静止（不无限循环：超过 5 秒的自动动态内容需要能停下来，WCAG 2.2.2）。2026-10-29 liujiayuan 选了「滚动 3 轮后停在开头」，轮数是工程暂定值，不是设计稿取值，设计负责人认可前暂定"
     }
   }
 }
