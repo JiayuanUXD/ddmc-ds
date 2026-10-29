@@ -2065,9 +2065,9 @@
       }
     },
     "marquee-speed": {
-      "$type": "dimension",
-      "$value": "40px",
-      "$description": "无出处（待设计负责人确认，治理项 tokens.provisional）：文案溢出时的停顿滚动，匀速滚动的速度，按「每秒 40px」使用（用 dimension 类型承载，值里的 px 是每秒的像素数，不是一段长度）。2026-10-28 liujiayuan 决定做跑马灯，速度是工程暂定值，不是设计稿取值，设计负责人认可前暂定",
+      "$type": "number",
+      "$value": 40,
+      "$description": "无出处（待设计负责人确认，治理项 tokens.provisional）：文案溢出时的停顿滚动，匀速滚动的速度，按「每秒 40 像素」使用（number 类型，单位是像素/秒，由使用方按秒理解）。2026-10-28 liujiayuan 决定做跑马灯，速度是工程暂定值，不是设计稿取值，设计负责人认可前暂定",
       "$extensions": {
         "com.ddmc": {
           "label": "NoticeBar·跑马灯滚动速度",

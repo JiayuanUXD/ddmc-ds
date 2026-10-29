@@ -37,7 +37,8 @@ describe('radiusToPx', () => {
 // 2026-10-28：通知条跑马灯的速度与首尾停顿，工程暂定值（见 notice-bar.marquee-speed / notice-bar.marquee-hold 的描述）
 describe('通知条跑马灯的数值', () => {
   it('速度按每秒像素、停顿按毫秒解析，与设计变量的取值一致，且是正数', () => {
-    expect(NOTICE_BAR_MARQUEE_SPEED_PX_PER_S).toBe(Number.parseFloat(values.noticeBar.marqueeSpeed))
+    expect(NOTICE_BAR_MARQUEE_SPEED_PX_PER_S).toBe(values.noticeBar.marqueeSpeed)
+    expect(typeof values.noticeBar.marqueeSpeed).toBe('number')
     expect(NOTICE_BAR_MARQUEE_HOLD_MS).toBe(Number.parseFloat(values.noticeBar.marqueeHold))
     expect(NOTICE_BAR_MARQUEE_SPEED_PX_PER_S).toBeGreaterThan(0)
     expect(NOTICE_BAR_MARQUEE_HOLD_MS).toBeGreaterThan(0)

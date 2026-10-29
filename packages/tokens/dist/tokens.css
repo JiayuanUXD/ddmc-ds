@@ -380,7 +380,7 @@
   --notice-bar-close-icon-muted: #999999;
   --notice-bar-important-text: #8A650F;
   --notice-bar-marquee-hold: 1500ms;
-  --notice-bar-marquee-speed: 40px;
+  --notice-bar-marquee-speed: 40;
   --notice-bar-min-height: 40px;
   --notice-bar-text: 400 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --notice-bar-white-button-text: #333333;

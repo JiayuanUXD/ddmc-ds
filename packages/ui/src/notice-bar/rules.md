@@ -144,7 +144,7 @@ QuantityControl 的加减号都在用同一对 `hit-area-min-e`/`hit-area-min-s`
 - 文字在 DOM 里始终只有一份（不复制），无障碍名称与读屏内容不变；`role="status"` 不变。服务端渲染与客户端首帧都是静态文本，没有 hydration 差异。
 - 不做：点击展开、多行、悬停或按住暂停、关闭滚动的开关（YAGNI）。
 
-**速度与停顿是暂定值**：每秒 40px（`notice-bar.marquee-speed`）、开头与末尾各停 1500ms（`notice-bar.marquee-hold`）。两条都是工程暂定值、不是设计稿取值，
+**速度与停顿是暂定值**：每秒 40 像素（`notice-bar.marquee-speed`，number 类型，值 40）、开头与末尾各停 1500ms（`notice-bar.marquee-hold`）。两条都是工程暂定值、不是设计稿取值，
 设计负责人认可前暂定，描述里如实写明（见下方「间接使用的设计变量」）。整段动画时长 = 2 × 停顿 + 滚动距离 ÷ 速度。
 
 **实现**：`NoticeBarText.tsx`（同目录内部组件，不对外导出）。静态时文字是外层 span 的直接文本；溢出时外层加 `data-marquee`、文字包进内层，
@@ -217,5 +217,5 @@ QuantityControl 的加减号都在用同一对 `hit-area-min-e`/`hit-area-min-s`
 
 | 设计变量 | 取值 | 用在哪里 | 为什么「设计变量」一节列不出 |
 |---|---|---|---|
-| `notice-bar.marquee-speed` | `40px` | `packages/ui/src/token-values.ts` 解析成 `NOTICE_BAR_MARQUEE_SPEED_PX_PER_S`（按每秒 40px 使用），`NoticeBarText` 用它按滚动距离算整段动画时长 | 滚动时长要在 JS 里按距离做数值运算，只能在 `token-values.ts`（允许导入 `@ddmc-ds/tokens/numeric`）里取数字 |
+| `notice-bar.marquee-speed` | `40` | `packages/ui/src/token-values.ts` 直接取数值（number 类型，按每秒 40 像素使用），`NoticeBarText` 用它按滚动距离算整段动画时长 | 滚动时长要在 JS 里按距离做数值运算，只能在 `token-values.ts`（允许导入 `@ddmc-ds/tokens/numeric`）里取数字 |
 | `notice-bar.marquee-hold` | `1500ms` | `packages/ui/src/token-values.ts` 解析成 `NOTICE_BAR_MARQUEE_HOLD_MS`，`NoticeBarText` 用它算开头与末尾的停顿占整段动画的比例 | 同上，参与数值运算 |

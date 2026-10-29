@@ -6,7 +6,7 @@ export const numeric = {
   },
   "noticeBar": {
     "marqueeHold": "1500ms",
-    "marqueeSpeed": "40px"
+    "marqueeSpeed": 40
   },
   "radius": {
     "0": "0px",

@@ -137,6 +137,8 @@ describe('build（真实源目录 → 临时输出目录）', () => {
       expect(numericMod.numeric.radius).toEqual(full.values.radius)
       expect(numericMod.numeric.menu).toEqual({ arrowRight: full.values.menu.arrowRight })
       expect(numericMod.numeric.noticeBar).toEqual({ marqueeHold: full.values.noticeBar.marqueeHold, marqueeSpeed: full.values.noticeBar.marqueeSpeed })
+      expect((numericMod.numeric.noticeBar as { marqueeSpeed: unknown }).marqueeSpeed).toBe(40)
+      expect(typeof full.values.noticeBar.marqueeSpeed).toBe('number')
     })
 
     it('numeric.js 体积远小于含全部分组的 index.js（证明真的是"小模块"，不是整份 values 换个文件名）', () => {

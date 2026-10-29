@@ -2239,7 +2239,7 @@ export const values = {
     "closeIconMuted": "#999999",
     "importantText": "#8A650F",
     "marqueeHold": "1500ms",
-    "marqueeSpeed": "40px",
+    "marqueeSpeed": 40,
     "minHeight": "40px",
     "text": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -4780,7 +4780,7 @@ export const values = {
       "closeIconMuted": "#999999",
       "importantText": "#8A650F",
       "marqueeHold": "1500ms",
-      "marqueeSpeed": "40px",
+      "marqueeSpeed": 40,
       "minHeight": "40px",
       "text": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
