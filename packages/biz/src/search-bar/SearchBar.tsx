@@ -58,7 +58,7 @@ export function SearchBar({
             height: vars.size['32'],
             flexShrink: 0,
             cursor: 'pointer',
-            padding: vars.space['0'],
+            padding: 0,
             border: 'none',
             background: 'transparent',
           }}
@@ -94,7 +94,7 @@ export function SearchBar({
             position: 'relative',
             flexShrink: 0,
             cursor: 'pointer',
-            padding: vars.space['0'],
+            padding: 0,
             border: 'none',
             background: 'transparent',
             color: vars.color.text.primary,
@@ -144,7 +144,7 @@ export function SearchBar({
             backgroundColor: vars.searchBar.btnBg,
             color: vars.color.text.inverse,
             border: 'none',
-            padding: vars.space['0'],
+            padding: 0,
           }}
         >
           <span className="type-standard-14" style={{ color: vars.color.text.inverse }}>

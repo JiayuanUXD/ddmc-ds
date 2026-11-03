@@ -14,7 +14,7 @@ export const profileAdRowBlock = defineBlock({
 
     return (
       // 卡片：外边距 9 9 0、白底、圆角 12、上内边距 9
-      <div className="rounded-card bg-card" style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0`, paddingTop: vars.space['9'] }}>
+      <div className="rounded-card bg-card" style={{ margin: `${vars.space['9']} ${vars.space['9']} 0`, paddingTop: vars.space['9'] }}>
         <div className="flex">
           {props.items.map((item) => (
             <OptionalPressable

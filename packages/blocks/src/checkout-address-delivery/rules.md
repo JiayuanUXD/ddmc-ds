@@ -45,7 +45,7 @@
 
 ## 结构与设计变量
 
-- 外包 div：左右与上方 `space.page.gutter`（9）。卡片白底、`radius.card`、纵向间距 `space.12`。
+- 外包 div：左右与上方 `space.9`（9）。卡片白底、`radius.card`、纵向间距 `space.12`。
 - 页签（`25720:188908`）：高 `size.36`，`bg-page`，上两角 `radius.card`，裁切；左「送货上门」白底 + `checkout-address-delivery.tab-shadow`（0 0 28 #000@0.06，`25720:188909`），文字 `type-header-16 text-primary`；中间异形连接切图（`assets/tab-connector.png`，`25720:188911`）宽 `checkout-address-delivery.tab-connector-width`（50）；右「站点自提」`type-standard-14 text-tertiary`。两侧等宽。帧里页签条是裁切的，所以分两层：裁切的视觉层画选中块、阴影与切图，不裁切的控件层放「站点自提」按钮，它的 44 热区不会被裁掉。左块阴影只在视觉层里，伸到右页签上的部分与帧一致；连接切图自带阴影。
 - 下半（`25720:188917`）：左右 `space.9`、间距 `space.12`。
   - 地址（`25720:188922`，组件 `21814:31524`）：间距 `space.6`；地址 `type-header-16 text-primary` + 右箭头（「Right-居右」`19516:58222`，图标库没有这个 7×16 的窄箭头，用 T10 切图 `assets/arrow-right.png`，宽 `checkout-address-delivery.arrow-width`、高 `size.16`）；联系人 `type-standard-14 text-tertiary`。

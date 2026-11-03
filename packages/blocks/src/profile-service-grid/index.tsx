@@ -16,7 +16,7 @@ export const profileServiceGridBlock = defineBlock({
       <div
         className="grid grid-cols-5 rounded-card bg-card"
         style={{
-          margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0`,
+          margin: `${vars.space['9']} ${vars.space['9']} 0`,
           padding: `${vars.space['9']} ${vars.space['1']} ${vars.space['15']}`,
           rowGap: vars.space['12'],
         }}

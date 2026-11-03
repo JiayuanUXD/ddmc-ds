@@ -12,7 +12,7 @@ export const profileBenefitBarBlock = defineBlock({
 
     return (
       // 卡片：外边距 9 9 0、白底、圆角 12
-      <div className="rounded-card bg-card" style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+      <div className="rounded-card bg-card" style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         {/* 一行等分，上 9、下 15 */}
         <div className="flex" style={{ paddingTop: vars.space['9'], paddingBottom: vars.space['15'] }}>
           {props.items.map((item) => (

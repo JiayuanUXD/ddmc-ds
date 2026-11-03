@@ -36,7 +36,7 @@ export const orderActionBarBlock = defineBlock({
     const onAddItemsPress = ctx.handler('addItemsPress')
 
     return (
-      <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+      <div style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         <div
           className="bg-card flex flex-col"
           style={{ borderRadius: vars.radius.card, padding: vars.space['15'], gap: vars.space['15'] }}

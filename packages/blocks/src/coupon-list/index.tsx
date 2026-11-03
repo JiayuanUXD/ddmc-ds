@@ -11,7 +11,7 @@ export const couponListBlock = defineBlock({
     const use = ctx.handler('use')
     const scopePress = ctx.handler('scopePress')
     return (
-      <div className="px-page-gutter pb-page-gutter">
+      <div className="px-9 pb-9">
         <p className="type-header-14 mb-6 text-primary">{props.title}</p>
         <div className="flex flex-col gap-9">
           {props.coupons.map((coupon) => {

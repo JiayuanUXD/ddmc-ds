@@ -35,7 +35,7 @@
 | 标题渐变 | `vars.qualityTraceability.titleGradientOverlay/Base` | 登记为组件值 |
 | 虚线 | `vars.qualityTraceability.timelineLineHeight/Opacity/DotColor` + `vars.space['2']/['4']` | 线高、透明度、虚线间隔都走设计变量 |
 | 盾牌 | 外框尺寸 `shield-width/height`，各层位置在 `assets/layers.ts` 百分比 inset（P3-R20） | 图层坐标不登记成逐层设计变量 |
-| 外卡 | `vars.size['0-5']` + `vars.space['14']` + `vars.space.card.padding` + `vars.space['12']` | 内阴影与内边距走空间刻度 |
+| 外卡 | `vars.size['0-5']` + `vars.space['14']` + `vars.space['9']` + `vars.space['12']` | 内阴影与内边距走空间刻度 |
 | 标题字 | `vars.qualityTraceability.titleText` + `titleTextLetterSpacing` | 复合排版变量 |
 | 时间轴圆点 | `vars.qualityTraceability.timelineDotSize` + `vars.qualityTraceability.timelineDotColor` | 设计变量驱动节点样式 |
 | 步骤文案 | `vars.text.paragraph['12']`（12/16/400）+ `vars.color.text.secondary` | 接手整修 A 由 `text.standard.12` 的 12/14 改为 12/16（对照表 §3.9，计算样式用例 `packages/blocks/test/browser/restore.test.tsx`「建议修复 2」） |

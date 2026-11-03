@@ -44,7 +44,7 @@ export const checkoutAddressDeliveryBlock = defineBlock({
     const onPickupTabPress = ctx.handler('pickupTabPress')
 
     return (
-      <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+      <div style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         <div className="bg-card flex flex-col" style={{ borderRadius: vars.radius.card, gap: vars.space['12'] }}>
           <div data-part="tabs" className="relative bg-page" style={{ height: vars.size['36'], borderTopLeftRadius: vars.radius.card, borderTopRightRadius: vars.radius.card }}>
             <div className="absolute inset-0 flex overflow-hidden" style={{ borderTopLeftRadius: vars.radius.card, borderTopRightRadius: vars.radius.card }}>

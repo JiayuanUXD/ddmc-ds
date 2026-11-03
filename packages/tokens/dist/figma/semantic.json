@@ -1081,18 +1081,6 @@
         }
       }
     },
-    "15": {
-      "$type": "dimension",
-      "$value": "{dimension.15}",
-      "$description": "圆角阶梯，别名 dimension.15；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·15",
-          "provisional": true,
-          "figmaPath": "radius/15"
-        }
-      }
-    },
     "16": {
       "$type": "dimension",
       "$value": "{dimension.16}",
@@ -1105,58 +1093,10 @@
         }
       }
     },
-    "18": {
-      "$type": "dimension",
-      "$value": "{dimension.18}",
-      "$description": "圆角阶梯，别名 dimension.18；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·18",
-          "provisional": true,
-          "figmaPath": "radius/18"
-        }
-      }
-    },
-    "20": {
-      "$type": "dimension",
-      "$value": "{dimension.20}",
-      "$description": "圆角阶梯，别名 dimension.20；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·20",
-          "provisional": true,
-          "figmaPath": "radius/20"
-        }
-      }
-    },
-    "24": {
-      "$type": "dimension",
-      "$value": "{dimension.24}",
-      "$description": "圆角阶梯，别名 dimension.24；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·24",
-          "provisional": true,
-          "figmaPath": "radius/24"
-        }
-      }
-    },
-    "28": {
-      "$type": "dimension",
-      "$value": "{dimension.28}",
-      "$description": "圆角阶梯，别名 dimension.28；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·28",
-          "provisional": true,
-          "figmaPath": "radius/28"
-        }
-      }
-    },
     "30": {
       "$type": "dimension",
       "$value": "{dimension.30}",
-      "$description": "圆角阶梯，别名 dimension.30；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "30px 圆角暂作历史兼容保留；当前代理普查中有 1 次 30px 圆角由本变量覆盖（governance/census/2026-09-26-proxy-5/coverage.json）。用户 2026-11-03 确认保留以维持覆盖率，不作为新组件默认选项；待历史用途核对后再决定是否删除。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·30",
@@ -1168,36 +1108,12 @@
     "32": {
       "$type": "dimension",
       "$value": "{dimension.32}",
-      "$description": "圆角阶梯，别名 dimension.32；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "32px 圆角暂作历史兼容保留；当前代理普查中有 1 次 31.2px 圆角按既有吸附规则由本变量覆盖，差值 0.8px（governance/census/2026-09-26-proxy-5/coverage.json）。用户 2026-11-03 确认保留以维持覆盖率，不作为新组件默认选项；待历史用途核对后再决定是否删除。",
       "$extensions": {
         "com.ddmc": {
           "label": "圆角·32",
           "provisional": true,
           "figmaPath": "radius/32"
-        }
-      }
-    },
-    "36": {
-      "$type": "dimension",
-      "$value": "{dimension.36}",
-      "$description": "圆角阶梯，别名 dimension.36；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·36",
-          "provisional": true,
-          "figmaPath": "radius/36"
-        }
-      }
-    },
-    "42": {
-      "$type": "dimension",
-      "$value": "{dimension.42}",
-      "$description": "圆角阶梯，别名 dimension.42；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·42",
-          "provisional": true,
-          "figmaPath": "radius/42"
         }
       }
     },
@@ -1210,18 +1126,6 @@
           "label": "圆角·44",
           "provisional": true,
           "figmaPath": "radius/44"
-        }
-      }
-    },
-    "72": {
-      "$type": "dimension",
-      "$value": "{dimension.72}",
-      "$description": "圆角阶梯，别名 dimension.72；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·72",
-          "provisional": true,
-          "figmaPath": "radius/72"
         }
       }
     },
@@ -1693,22 +1597,10 @@
     }
   },
   "space": {
-    "0": {
-      "$type": "dimension",
-      "$value": "{dimension.0}",
-      "$description": "间距阶梯，别名 dimension.0；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "间距·0",
-          "provisional": true,
-          "figmaPath": "space/0"
-        }
-      }
-    },
     "1": {
       "$type": "dimension",
       "$value": "{dimension.1}",
-      "$description": "间距阶梯，别名 dimension.1；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，别名 dimension.1；组件可按实际用途直接引用这个数字阶梯（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·1",
@@ -1720,7 +1612,7 @@
     "2": {
       "$type": "dimension",
       "$value": "{dimension.2}",
-      "$description": "间距阶梯，别名 dimension.2；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，别名 dimension.2；组件可按实际用途直接引用这个数字阶梯（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·2",
@@ -1732,7 +1624,7 @@
     "3": {
       "$type": "dimension",
       "$value": "{dimension.3}",
-      "$description": "间距阶梯，别名 dimension.3；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，别名 dimension.3；横向排列、纵向堆叠共用。按代理普查 governance/census/2026-09-26-proxy-3/values.json 的 itemSpacing/gap 分布，3px 出现 63 次；普查不区分排列方向。用户 2026-10-19 确认将两个极小间距别名统一到本变量。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·3",
@@ -1744,7 +1636,7 @@
     "4": {
       "$type": "dimension",
       "$value": "{dimension.4}",
-      "$description": "间距阶梯，别名 dimension.4；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，别名 dimension.4；组件可按实际用途直接引用这个数字阶梯（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·4",
@@ -1756,7 +1648,7 @@
     "5": {
       "$type": "dimension",
       "$value": "{dimension.5}",
-      "$description": "间距阶梯，别名 dimension.5；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，别名 dimension.5；组件可按实际用途直接引用这个数字阶梯（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·5",
@@ -1768,7 +1660,7 @@
     "6": {
       "$type": "dimension",
       "$value": "{dimension.6}",
-      "$description": "间距阶梯，别名 dimension.6；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，引用 dimension.6（6px）；横向排列、纵向堆叠共用。依据代理普查 governance/census/2026-09-26-proxy-3/values.json 的 itemSpacing/gap 分布，6px 出现 61 次；普查不区分排列方向。用户 2026-10-19 确认将两个小间距别名统一到本变量。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·6",
@@ -1780,7 +1672,7 @@
     "8": {
       "$type": "dimension",
       "$value": "{dimension.8}",
-      "$description": "间距阶梯，别名 dimension.8；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，别名 dimension.8；组件可按实际用途直接引用这个数字阶梯（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·8",
@@ -1792,7 +1684,7 @@
     "9": {
       "$type": "dimension",
       "$value": "{dimension.9}",
-      "$description": "间距阶梯，别名 dimension.9；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，引用 dimension.9（9px）；页面边距、卡片内边距、横向排列及纵向堆叠共用。依据商详促销栏、服务栏等卡片的外边距与内边距，以及代理普查 governance/census/2026-09-26-proxy-3/values.json 的 itemSpacing/gap 分布（9px 出现 36 次）。用户 2026-10-19 确认将这些同值用途统一到本变量。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·9",
@@ -1804,7 +1696,7 @@
     "10": {
       "$type": "dimension",
       "$value": "{dimension.10}",
-      "$description": "间距阶梯，别名 dimension.10；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，别名 dimension.10；组件可按实际用途直接引用这个数字阶梯（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·10",
@@ -1816,7 +1708,7 @@
     "12": {
       "$type": "dimension",
       "$value": "{dimension.12}",
-      "$description": "间距阶梯，别名 dimension.12；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，引用 dimension.12（12px）；横向排列、纵向堆叠共用。依据代理普查 governance/census/2026-09-26-proxy-3/values.json 的 itemSpacing/gap 分布，12px 出现 16 次；普查不区分排列方向。用户 2026-10-19 确认将两个大间距别名统一到本变量。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·12",
@@ -1828,7 +1720,7 @@
     "14": {
       "$type": "dimension",
       "$value": "{dimension.14}",
-      "$description": "间距阶梯，别名 dimension.14；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，别名 dimension.14；组件可按实际用途直接引用这个数字阶梯（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·14",
@@ -1840,7 +1732,7 @@
     "15": {
       "$type": "dimension",
       "$value": "{dimension.15}",
-      "$description": "间距阶梯，别名 dimension.15；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，别名 dimension.15；组件可按实际用途直接引用这个数字阶梯（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·15",
@@ -1852,7 +1744,7 @@
     "16": {
       "$type": "dimension",
       "$value": "{dimension.16}",
-      "$description": "间距阶梯，别名 dimension.16；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，别名 dimension.16；组件可按实际用途直接引用这个数字阶梯（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·16",
@@ -1864,7 +1756,7 @@
     "18": {
       "$type": "dimension",
       "$value": "{dimension.18}",
-      "$description": "间距阶梯，别名 dimension.18；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，别名 dimension.18；组件可按实际用途直接引用这个数字阶梯（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·18",
@@ -1873,22 +1765,10 @@
         }
       }
     },
-    "20": {
-      "$type": "dimension",
-      "$value": "{dimension.20}",
-      "$description": "间距阶梯，别名 dimension.20；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "间距·20",
-          "provisional": true,
-          "figmaPath": "space/20"
-        }
-      }
-    },
     "24": {
       "$type": "dimension",
       "$value": "{dimension.24}",
-      "$description": "间距阶梯，别名 dimension.24；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距阶梯，别名 dimension.24；组件可按实际用途直接引用这个数字阶梯（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·24",
@@ -1897,22 +1777,10 @@
         }
       }
     },
-    "28": {
-      "$type": "dimension",
-      "$value": "{dimension.28}",
-      "$description": "间距阶梯，别名 dimension.28；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "间距·28",
-          "provisional": true,
-          "figmaPath": "space/28"
-        }
-      }
-    },
     "30": {
       "$type": "dimension",
       "$value": "{dimension.30}",
-      "$description": "间距阶梯，别名 dimension.30；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "30px 间距暂保留，用于覆盖历史图文详情的 1 次普查取值（governance/census/2026-09-26-proxy-5/values.json）。用户 2026-11-03 确认暂不删除，维持覆盖率；新布局的大间距优先选 32px。分类页空态改用组件变量 category-view.empty-state-padding-y，实际取值不变。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·30",
@@ -1924,224 +1792,12 @@
     "32": {
       "$type": "dimension",
       "$value": "{dimension.32}",
-      "$description": "间距阶梯，别名 dimension.32；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
+      "$description": "32px 公共大间距，引用 dimension.32；用于弹窗文字区上下留白、文档站区块分隔等。用户 2026-11-03 确认保留为新布局容器与区域留白的优先档位。",
       "$extensions": {
         "com.ddmc": {
           "label": "间距·32",
           "provisional": true,
           "figmaPath": "space/32"
-        }
-      }
-    },
-    "34": {
-      "$type": "dimension",
-      "$value": "{dimension.34}",
-      "$description": "阶段 2 任务 5：按代理普查补充（「键盘」组件底部内边距 34px，Figma An7YbG0EWIpL2ha3r1Wd0B 248:72583）",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "间距·34",
-          "provisional": true,
-          "figmaPath": "space/34"
-        }
-      }
-    },
-    "36": {
-      "$type": "dimension",
-      "$value": "{dimension.36}",
-      "$description": "间距阶梯，别名 dimension.36；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "间距·36",
-          "provisional": true,
-          "figmaPath": "space/36"
-        }
-      }
-    },
-    "42": {
-      "$type": "dimension",
-      "$value": "{dimension.42}",
-      "$description": "间距阶梯，别名 dimension.42；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "间距·42",
-          "provisional": true,
-          "figmaPath": "space/42"
-        }
-      }
-    },
-    "44": {
-      "$type": "dimension",
-      "$value": "{dimension.44}",
-      "$description": "间距阶梯，别名 dimension.44；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "间距·44",
-          "provisional": true,
-          "figmaPath": "space/44"
-        }
-      }
-    },
-    "72": {
-      "$type": "dimension",
-      "$value": "{dimension.72}",
-      "$description": "间距阶梯，别名 dimension.72；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "间距·72",
-          "provisional": true,
-          "figmaPath": "space/72"
-        }
-      }
-    },
-    "0-5": {
-      "$type": "dimension",
-      "$value": "{dimension.0-5}",
-      "$description": "间距阶梯，别名 dimension.0-5；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "间距·0-5",
-          "provisional": true,
-          "figmaPath": "space/0-5"
-        }
-      }
-    },
-    "1-5": {
-      "$type": "dimension",
-      "$value": "{dimension.1-5}",
-      "$description": "间距阶梯，别名 dimension.1-5；组件可以直接引用这个数字阶梯，也可以改用 space.page.gutter 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "间距·1-5",
-          "provisional": true,
-          "figmaPath": "space/1-5"
-        }
-      }
-    },
-    "card": {
-      "padding": {
-        "$type": "dimension",
-        "$value": "{dimension.9}",
-        "$description": "白色信息卡内边距 9px（首屏信息区/促销栏/服务栏一致）",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "间距·卡片内边距",
-            "provisional": true,
-            "figmaPath": "space/card/padding"
-          }
-        }
-      }
-    },
-    "inline": {
-      "lg": {
-        "$type": "dimension",
-        "$value": "{dimension.12}",
-        "$description": "final-fix-D（D1）：同 space.inline.xs 的证据来源与别名说明，别名 space.12",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "间距·横向排列·大",
-            "provisional": true,
-            "figmaPath": "space/inline/lg"
-          }
-        }
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "{dimension.9}",
-        "$description": "final-fix-D（D1）：同 space.inline.xs 的证据来源与别名说明，别名 space.9",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "间距·横向排列·中",
-            "provisional": true,
-            "figmaPath": "space/inline/md"
-          }
-        }
-      },
-      "sm": {
-        "$type": "dimension",
-        "$value": "{dimension.6}",
-        "$description": "final-fix-D（D1）：同 space.inline.xs 的证据来源与别名说明，别名 space.6",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "间距·横向排列·小",
-            "provisional": true,
-            "figmaPath": "space/inline/sm"
-          }
-        }
-      },
-      "xs": {
-        "$type": "dimension",
-        "$value": "{dimension.3}",
-        "$description": "final-fix-D（D1，spec §4.1）：元素间距语义——横向排列元素（如图标与文字、行内标签之间）之间的间距，别名 space.3。代理普查的 itemSpacing/gap 取值不区分方向记录（Figma auto-layout 的 itemSpacing、Tailwind 的 gap 都可能用于纵向或横向），space.stack.* 与 space.inline.* 因此共用同一批高频取值（3/6/9/12）——这是同一份间距阶梯按「纵向/横向」两种使用场景各起一个语义别名，取值本身不因方向而不同，与 space.stack.xs 同值不代表两者是重复登记",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "间距·横向排列·极小",
-            "provisional": true,
-            "figmaPath": "space/inline/xs"
-          }
-        }
-      }
-    },
-    "page": {
-      "gutter": {
-        "$type": "dimension",
-        "$value": "{dimension.9}",
-        "$description": "商详卡片外边距 9px（如 促销栏/服务栏外边距 9px 9px 0）",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "间距·页面边距",
-            "provisional": true,
-            "figmaPath": "space/page/gutter"
-          }
-        }
-      }
-    },
-    "stack": {
-      "lg": {
-        "$type": "dimension",
-        "$value": "{dimension.12}",
-        "$description": "final-fix-D（D1）：同 space.stack.xs 的证据来源（itemSpacing/gap 分布），别名 space.12（出现 16 次）",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "间距·纵向堆叠·大",
-            "provisional": true,
-            "figmaPath": "space/stack/lg"
-          }
-        }
-      },
-      "md": {
-        "$type": "dimension",
-        "$value": "{dimension.9}",
-        "$description": "final-fix-D（D1）：同 space.stack.xs 的证据来源（itemSpacing/gap 分布），别名 space.9（出现 36 次）",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "间距·纵向堆叠·中",
-            "provisional": true,
-            "figmaPath": "space/stack/md"
-          }
-        }
-      },
-      "sm": {
-        "$type": "dimension",
-        "$value": "{dimension.6}",
-        "$description": "final-fix-D（D1）：同 space.stack.xs 的证据来源（itemSpacing/gap 分布），别名 space.6（出现 61 次，次高频）",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "间距·纵向堆叠·小",
-            "provisional": true,
-            "figmaPath": "space/stack/sm"
-          }
-        }
-      },
-      "xs": {
-        "$type": "dimension",
-        "$value": "{dimension.3}",
-        "$description": "final-fix-D（D1，spec §4.1）：元素间距语义——垂直堆叠元素（如文字行之间、列表项之间）之间的间距，别名 space.3；按代理普查 governance/census/2026-09-26-proxy-3/values.json 的 itemSpacing/gap 分布补充（3/6/9/12 是最高频的四档，3 出现 63 次），供组件按「纵向排布」的语义直接引用，取值仍是既有阶梯，不新增数值",
-        "$extensions": {
-          "com.ddmc": {
-            "label": "间距·纵向堆叠·极小",
-            "provisional": true,
-            "figmaPath": "space/stack/xs"
-          }
         }
       }
     }

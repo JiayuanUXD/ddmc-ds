@@ -35,8 +35,8 @@ const CONFIG: Record<TitleTagType, TypeConfig> = {
   meiQiLin: { label: '美麒麟', background: vars.titleTag.color.brandDarkred, textColor: vars.color.text.inverse },
 }
 
-const SIZE_SPEC: Record<TitleTagSize, { paddingX: number; paddingY: number; font: string }> = {
-  small: { paddingX: spaceToPx('3'), paddingY: spaceToPx('1-5'), font: vars.titleTag.textSm },
+const SIZE_SPEC: Record<TitleTagSize, { paddingX: number; paddingY: CSSProperties['paddingTop']; font: string }> = {
+  small: { paddingX: spaceToPx('3'), paddingY: vars.titleTag.smallPaddingY, font: vars.titleTag.textSm },
   large: { paddingX: spaceToPx('4'), paddingY: spaceToPx('2'), font: vars.titleTag.textLg },
 }
 

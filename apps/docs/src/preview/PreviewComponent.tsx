@@ -98,7 +98,7 @@ export function PreviewComponent() {
   const inPlace = inPlaceCanvasOf(contract?.name)
 
   // 设备容器高度跟着内容走（size="content"）：iframe 高度就是下面 measureRef 的高度，容器不能比它高，否则 iframe 里的文档可以滚动。
-  // 楼层自己带页边距（如 mt-page-gutter）：楼层层的 measureRef 是普通块，楼层根节点的上、下外边距会穿过它（外边距折叠）算到它外面，量到的高度就
+  // 楼层自己带页边距（如 mt-9）：楼层层的 measureRef 是普通块，楼层根节点的上、下外边距会穿过它（外边距折叠）算到它外面，量到的高度就
   // 少了这一截，容器却包得住——iframe 比文档矮 9px，又能滚了，楼层底部那一截也被裁掉。flow-root 让 measureRef 自成块格式化上下文，外边距留在它里面。
   // ui/biz 层的预览内边距 p-24 让组件不贴着 iframe 的边；示例自己带整屏设备容器（ImageViewer：整屏组件）时，内边距会把这层容器挤成 342 宽的 flex 子项、
   // 四周露出白边、iframe 多出 2×24 高，所以直接子元素是 `[data-ddmc-device]` 时内边距去掉（`:has()` 自动识别，不用每个示例标记）。

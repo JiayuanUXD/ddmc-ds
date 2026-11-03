@@ -65,3 +65,7 @@ import { TitleTag } from '@ddmc-ds/ui'
 因此已标 stable；`TitleTag` 没有被 Task 8 或任何后续任务改动过，仍然只有阶段 1 的实现，按
 task-14-rulings.md 裁决 5「absence of evidence means draft」保持 draft。**升级为 stable 需要**：
 补一份 `TitleTag` 各业务类型（疯抢/预售/叮咚甄选等）vs 设计稿「标题前标签」（Figma An7YbG0EWIpL2ha3r1Wd0B 2190:4487）的属性级对照表。
+
+## 组件内边距（2026-11-03）
+
+小号标题前标签的上下内边距使用 `title-tag.small-padding-y`（1.5px，引用 `dimension.1-5`），由现有公共间距迁移为组件变量；取值与浅色、深色外观均保持不变。

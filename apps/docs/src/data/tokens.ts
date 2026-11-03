@@ -84,7 +84,7 @@ export const letterSpacingTypographyTokens: TokenEntry[] = allTokens
   .filter((t) => t.type === 'typography' && (t.value as TypographyValue).letterSpacing !== undefined)
   .sort((a, b) => a.path.localeCompare(b.path))
 
-/** 间距阶梯：`space.*`（数字阶梯 0-72，加 card.padding/page.gutter 两个具名值） */
+/** 间距阶梯：`space.*`（数字间距阶梯） */
 export const spacingTokens: TokenEntry[] = allTokens.filter((t) => topSegment(t.path) === 'space')
 
 /** 尺寸阶梯：`size.*`（数字阶梯 0-72，加图标 icon.12/16/24/32、最小触控 touch.min 等具名值） */

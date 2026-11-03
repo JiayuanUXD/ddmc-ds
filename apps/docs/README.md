@@ -138,3 +138,9 @@
    `serve --single` 式的配置），预览 iframe 打开后拿不到 `kind`/`name`/`demo`，渲染不出内容。
 3. 用 `vite preview`（对未知路径回退到 `index.html`，并按原样转发查询字符串）验证；换成别的静态服务器时，按上面两条核对它的
    回退与重写规则。
+
+## 文档站的 20px 布局变量（2026-11-03）
+
+头部、主内容容器和页脚的左右内边距使用 `docs.container-padding-x`；正文无序、有序列表的左侧缩进使用 `docs.list-indent`。两者都引用 `dimension.20`，由现有 20px 取值迁移，保持布局不变；公共间距阶梯不再登记 20px。
+
+第三级目录项（使用规则的三级标题，`data-level="4"`）使用 `docs.toc-level-4-indent`（36px，引用 `dimension.36`）；沿用第二级 24px 再缩进 12px 的现有布局。

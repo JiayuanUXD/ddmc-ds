@@ -274,7 +274,7 @@
     "CouponCard": {
       "demo": "regular-use",
       "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/coupon-card-regular-use-chromium-darwin.png",
-      "demoHash": "d85a49b12d008f0a3baa920f18b169dad0a86febb4ccc4b05f1e1224235530fb",
+      "demoHash": "da64814cecd62396f00d44514f6f82eb88db8ce6884831e836fb858a89d61f22",
       "baselineHash": "31b44f0327a1870549325ff8147a7223b401caa183da1594acde4f8fdf640d4b",
       "pixelWidth": 1116,
       "pixelHeight": 333,
@@ -674,7 +674,7 @@
     "MindBelt": {
       "demo": "default",
       "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/mind-belt-default-chromium-darwin.png",
-      "demoHash": "5c9bf2860c63f6edb32ab43edd395da3afcd5f13e621a9e43d607aaca946d0fc",
+      "demoHash": "b602f0378afb7b52b3faaaa648146bcf78392f7dc87db89624c522b43c9ac53c",
       "baselineHash": "ba56cb31fef68e9f3c50c76def376eccb555df3de34f7090eab99df204663e4a",
       "pixelWidth": 1116,
       "pixelHeight": 156,
@@ -1338,7 +1338,7 @@
     "SheetTemplate": {
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-sheet-default-chromium-darwin.png",
-      "demoHash": "facd0250655762d314804b5d6e0bf2e71e17fd9da9750b201f23e1038c35f76d",
+      "demoHash": "8cea4f953da551c3928731eb9034f66908669c935ae5695ef63886b335dac64f",
       "baselineHash": "624708cc94a8a71551c73fcba572bfe9cd4d7fc7e383f8db9134862885a43f86",
       "pixelWidth": 274,
       "pixelHeight": 594,

@@ -61,6 +61,7 @@ export const vars = {
     "listPaddingTop": "var(--category-header-list-padding-top)"
   },
   "categoryView": {
+    "emptyStatePaddingY": "var(--category-view-empty-state-padding-y)",
     "sidebarActiveShadow": "var(--category-view-sidebar-active-shadow)",
     "sidebarActiveText": "var(--category-view-sidebar-active-text)",
     "sidebarRowHeight": "var(--category-view-sidebar-row-height)",
@@ -286,6 +287,7 @@ export const vars = {
     },
     "componentPreviewMinHeight": "var(--docs-component-preview-min-height)",
     "containerMaxWidth": "var(--docs-container-max-width)",
+    "containerPaddingX": "var(--docs-container-padding-x)",
     "contentMaxWidth": "var(--docs-content-max-width)",
     "examplePreviewPadding": "var(--docs-example-preview-padding)",
     "font": {
@@ -313,6 +315,7 @@ export const vars = {
       "cjkUnicodeRange": "var(--docs-font-cjk-unicode-range)"
     },
     "headerRowHeight": "var(--docs-header-row-height)",
+    "listIndent": "var(--docs-list-indent)",
     "overviewCardMinWidth": "var(--docs-overview-card-min-width)",
     "overviewGridRowGap": "var(--docs-overview-grid-row-gap)",
     "overviewThumbnailDensity": "var(--docs-overview-thumbnail-density)",
@@ -341,6 +344,7 @@ export const vars = {
       "tableHead": "var(--docs-text-table-head)",
       "toc": "var(--docs-text-toc)"
     },
+    "tocLevel4Indent": "var(--docs-toc-level-4-indent)",
     "tocWidth": "var(--docs-toc-width)",
     "topNavHeight": "var(--docs-top-nav-height)",
     "viewportHeight": "var(--docs-viewport-height)"
@@ -523,7 +527,8 @@ export const vars = {
     "itemSize": "var(--order-item-corridor-item-size)",
     "moreShadow": "var(--order-item-corridor-more-shadow)",
     "moreShadowBlur": "var(--order-item-corridor-more-shadow-blur)",
-    "temperatureTagGradient": "var(--order-item-corridor-temperature-tag-gradient)"
+    "temperatureTagGradient": "var(--order-item-corridor-temperature-tag-gradient)",
+    "temperatureTagPaddingY": "var(--order-item-corridor-temperature-tag-padding-y)"
   },
   "orderItem": {
     "feeRowPaddingY": "var(--order-item-fee-row-padding-y)",
@@ -537,6 +542,7 @@ export const vars = {
   "orderRiderPanel": {
     "avatarSize": "var(--order-rider-panel-avatar-size)",
     "checkDot": "var(--order-rider-panel-check-dot)",
+    "checkTagPaddingY": "var(--order-rider-panel-check-tag-padding-y)",
     "checkText": "var(--order-rider-panel-check-text)",
     "safetyBadgeHeight": "var(--order-rider-panel-safety-badge-height)",
     "safetyBg": "var(--order-rider-panel-safety-bg)",
@@ -731,18 +737,10 @@ export const vars = {
     "10": "var(--radius-10)",
     "12": "var(--radius-12)",
     "14": "var(--radius-14)",
-    "15": "var(--radius-15)",
     "16": "var(--radius-16)",
-    "18": "var(--radius-18)",
-    "20": "var(--radius-20)",
-    "24": "var(--radius-24)",
-    "28": "var(--radius-28)",
     "30": "var(--radius-30)",
     "32": "var(--radius-32)",
-    "36": "var(--radius-36)",
-    "42": "var(--radius-42)",
     "44": "var(--radius-44)",
-    "72": "var(--radius-72)",
     "1-5": "var(--radius-1-5)",
     "card": "var(--radius-card)",
     "full": "var(--radius-full)",
@@ -855,7 +853,6 @@ export const vars = {
     "quoteTextShadow": "var(--soul-recipe-quote-text-shadow)"
   },
   "space": {
-    "0": "var(--space-0)",
     "1": "var(--space-1)",
     "2": "var(--space-2)",
     "3": "var(--space-3)",
@@ -870,36 +867,9 @@ export const vars = {
     "15": "var(--space-15)",
     "16": "var(--space-16)",
     "18": "var(--space-18)",
-    "20": "var(--space-20)",
     "24": "var(--space-24)",
-    "28": "var(--space-28)",
     "30": "var(--space-30)",
-    "32": "var(--space-32)",
-    "34": "var(--space-34)",
-    "36": "var(--space-36)",
-    "42": "var(--space-42)",
-    "44": "var(--space-44)",
-    "72": "var(--space-72)",
-    "0-5": "var(--space-0-5)",
-    "1-5": "var(--space-1-5)",
-    "card": {
-      "padding": "var(--space-card-padding)"
-    },
-    "inline": {
-      "lg": "var(--space-inline-lg)",
-      "md": "var(--space-inline-md)",
-      "sm": "var(--space-inline-sm)",
-      "xs": "var(--space-inline-xs)"
-    },
-    "page": {
-      "gutter": "var(--space-page-gutter)"
-    },
-    "stack": {
-      "lg": "var(--space-stack-lg)",
-      "md": "var(--space-stack-md)",
-      "sm": "var(--space-stack-sm)",
-      "xs": "var(--space-stack-xs)"
-    }
+    "32": "var(--space-32)"
   },
   "statusBar": {
     "height": "var(--status-bar-height)",
@@ -1011,6 +981,7 @@ export const vars = {
     "gradient": {
       "new": "var(--title-tag-gradient-new)"
     },
+    "smallPaddingY": "var(--title-tag-small-padding-y)",
     "textLg": "var(--title-tag-text-lg)",
     "textSm": "var(--title-tag-text-sm)"
   },
@@ -1176,6 +1147,7 @@ export const values = {
     "listPaddingTop": "3px"
   },
   "categoryView": {
+    "emptyStatePaddingY": "30px",
     "sidebarActiveShadow": {
       "color": "rgba(0,0,0,0.38)",
       "offsetX": "-1px",
@@ -1709,6 +1681,7 @@ export const values = {
     },
     "componentPreviewMinHeight": "96px",
     "containerMaxWidth": "1400px",
+    "containerPaddingX": "20px",
     "contentMaxWidth": "912px",
     "examplePreviewPadding": "40px",
     "font": {
@@ -1763,6 +1736,7 @@ export const values = {
       "cjkUnicodeRange": "U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF"
     },
     "headerRowHeight": "60px",
+    "listIndent": "20px",
     "overviewCardMinWidth": "200px",
     "overviewGridRowGap": "40px",
     "overviewThumbnailDensity": 3,
@@ -1866,6 +1840,7 @@ export const values = {
         "fontWeight": 400
       }
     },
+    "tocLevel4Indent": "36px",
     "tocWidth": "240px",
     "topNavHeight": "100px",
     "viewportHeight": "100dvh"
@@ -2282,7 +2257,8 @@ export const values = {
         "color": "#265BE1",
         "position": 1
       }
-    ]
+    ],
+    "temperatureTagPaddingY": "1.5px"
   },
   "orderItem": {
     "feeRowPaddingY": "7.5px",
@@ -2305,6 +2281,7 @@ export const values = {
   "orderRiderPanel": {
     "avatarSize": "40px",
     "checkDot": "#00BF30",
+    "checkTagPaddingY": "1.5px",
     "checkText": "#2FB157",
     "safetyBadgeHeight": "22px",
     "safetyBg": "#F2FFF4",
@@ -2710,18 +2687,10 @@ export const values = {
     "10": "10px",
     "12": "12px",
     "14": "14px",
-    "15": "15px",
     "16": "16px",
-    "18": "18px",
-    "20": "20px",
-    "24": "24px",
-    "28": "28px",
     "30": "30px",
     "32": "32px",
-    "36": "36px",
-    "42": "42px",
     "44": "44px",
-    "72": "72px",
     "1-5": "1.5px",
     "card": "12px",
     "full": "9999px",
@@ -2930,7 +2899,6 @@ export const values = {
     }
   },
   "space": {
-    "0": "0px",
     "1": "1px",
     "2": "2px",
     "3": "3px",
@@ -2945,36 +2913,9 @@ export const values = {
     "15": "15px",
     "16": "16px",
     "18": "18px",
-    "20": "20px",
     "24": "24px",
-    "28": "28px",
     "30": "30px",
-    "32": "32px",
-    "34": "34px",
-    "36": "36px",
-    "42": "42px",
-    "44": "44px",
-    "72": "72px",
-    "0-5": "0.5px",
-    "1-5": "1.5px",
-    "card": {
-      "padding": "9px"
-    },
-    "inline": {
-      "lg": "12px",
-      "md": "9px",
-      "sm": "6px",
-      "xs": "3px"
-    },
-    "page": {
-      "gutter": "9px"
-    },
-    "stack": {
-      "lg": "12px",
-      "md": "9px",
-      "sm": "6px",
-      "xs": "3px"
-    }
+    "32": "32px"
   },
   "statusBar": {
     "height": "59px",
@@ -3300,6 +3241,7 @@ export const values = {
         }
       ]
     },
+    "smallPaddingY": "1.5px",
     "textLg": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "12px",
@@ -3812,18 +3754,10 @@ export const values = {
       "10": "10px",
       "12": "12px",
       "14": "14px",
-      "15": "15px",
       "16": "16px",
-      "18": "18px",
-      "20": "20px",
-      "24": "24px",
-      "28": "28px",
       "30": "30px",
       "32": "32px",
-      "36": "36px",
-      "42": "42px",
       "44": "44px",
-      "72": "72px",
       "1-5": "1.5px",
       "card": "12px",
       "full": "9999px",
@@ -3904,7 +3838,6 @@ export const values = {
       }
     },
     "space": {
-      "0": "0px",
       "1": "1px",
       "2": "2px",
       "3": "3px",
@@ -3919,36 +3852,9 @@ export const values = {
       "15": "15px",
       "16": "16px",
       "18": "18px",
-      "20": "20px",
       "24": "24px",
-      "28": "28px",
       "30": "30px",
-      "32": "32px",
-      "34": "34px",
-      "36": "36px",
-      "42": "42px",
-      "44": "44px",
-      "72": "72px",
-      "0-5": "0.5px",
-      "1-5": "1.5px",
-      "card": {
-        "padding": "9px"
-      },
-      "inline": {
-        "lg": "12px",
-        "md": "9px",
-        "sm": "6px",
-        "xs": "3px"
-      },
-      "page": {
-        "gutter": "9px"
-      },
-      "stack": {
-        "lg": "12px",
-        "md": "9px",
-        "sm": "6px",
-        "xs": "3px"
-      }
+      "32": "32px"
     },
     "text": {
       "header": {
@@ -4321,6 +4227,7 @@ export const values = {
       "listPaddingTop": "3px"
     },
     "categoryView": {
+      "emptyStatePaddingY": "30px",
       "sidebarActiveShadow": {
         "color": "rgba(0,0,0,0.38)",
         "offsetX": "-1px",
@@ -4818,7 +4725,8 @@ export const values = {
           "color": "#265BE1",
           "position": 1
         }
-      ]
+      ],
+      "temperatureTagPaddingY": "1.5px"
     },
     "orderItem": {
       "feeRowPaddingY": "7.5px",
@@ -4841,6 +4749,7 @@ export const values = {
     "orderRiderPanel": {
       "avatarSize": "40px",
       "checkDot": "#00BF30",
+      "checkTagPaddingY": "1.5px",
       "checkText": "#2FB157",
       "safetyBadgeHeight": "22px",
       "safetyBg": "#F2FFF4",
@@ -5433,6 +5342,7 @@ export const values = {
           }
         ]
       },
+      "smallPaddingY": "1.5px",
       "textLg": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "12px",
@@ -5576,6 +5486,7 @@ export const values = {
       },
       "componentPreviewMinHeight": "96px",
       "containerMaxWidth": "1400px",
+      "containerPaddingX": "20px",
       "contentMaxWidth": "912px",
       "examplePreviewPadding": "40px",
       "font": {
@@ -5630,6 +5541,7 @@ export const values = {
         "cjkUnicodeRange": "U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF"
       },
       "headerRowHeight": "60px",
+      "listIndent": "20px",
       "overviewCardMinWidth": "200px",
       "overviewGridRowGap": "40px",
       "overviewThumbnailDensity": 3,
@@ -5733,6 +5645,7 @@ export const values = {
           "fontWeight": 400
         }
       },
+      "tocLevel4Indent": "36px",
       "tocWidth": "240px",
       "topNavHeight": "100px",
       "viewportHeight": "100dvh"

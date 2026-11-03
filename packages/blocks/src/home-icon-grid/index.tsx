@@ -31,7 +31,7 @@ export const homeIconGridBlock = defineBlock({
           style={{
             backgroundColor: 'transparent',
             borderRadius: vars.radius['0'],
-            paddingBottom: vars.space['0'],
+            paddingBottom: 0,
           }}
         />
       </div>

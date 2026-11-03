@@ -61,7 +61,7 @@
 
 ## 结构与设计变量
 
-- 外包 div 负责页面边距：左右与上方 `space.page.gutter`（9，两帧内容容器 `25708:175996` pad 9、gap 9）；卡片宽度随容器，不写死。
+- 外包 div 负责页面边距：左右与上方 `space.9`（9，两帧内容容器 `25708:175996` pad 9、gap 9）；卡片宽度随容器，不写死。
 - 卡片：白底、`radius.card`（12）、内边距与上下两部分间距 `space.15`（`10204:23480`）。上半纵向间距 `space.6`：标题 `type-header-16 text-primary`（`10204:23440`）→ 提示条（地址距离提示「无法送货上门」`5702:192114`：`bg-page`、`radius.9`、上下 `space.9` 左 `space.6`、间距 `space.6`；Notice 16 的描边 #2FB157 用本楼层组件值 `order-action-bar.tip-icon`（#2EB057，ΔE2000 0.32，不引用 `faq.*`）；文字 `type-standard-12 text-primary`）→「超时补偿」`type-standard-14 text-primary` + Question circle 16，间距 `space.3`（`10204:23442`）→ 说明 `type-standard-14 text-tertiary`（`10204:23446`）。
 - 下半两端对齐：「更多」`type-standard-14 text-primary`（`10204:23448`），按钮组间距 `space.6`（`10204:23449`）。
 - 按钮（`order-button.tsx`，OrderItem 共用）：高 `size.30`、`radius.full`、左右 `space.12`、`type-standard-14 text-primary`；描边是 0.5px 内侧描边，用 `inset` box-shadow 画（颜色 `order-action-bar.button-border`），不用 CSS border——Chromium 在 1 倍屏上把 0.5px 的 border 取整成 1px，热区 `::before` 只盖 padding box，左右会各缺 1px。实心「去支付」：`gradient.brand` 底、`text-inverse`。

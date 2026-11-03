@@ -8,7 +8,7 @@ const cardBorder: CSSProperties = { borderWidth: vars.size['0-5'], borderStyle: 
 export const priceEstimateBlock = defineBlock({
   ...priceEstimateDef,
   render: (props) => (
-    <div className="px-page-gutter pb-page-gutter">
+    <div className="px-9 pb-9">
       <p className="type-standard-12 mb-6 text-secondary">{props.title}</p>
       <div className="overflow-hidden rounded-12 bg-card" style={cardBorder}>
         <div className="flex items-baseline justify-between px-12 py-9" style={{ background: vars.priceEstimate.headerBg }}>

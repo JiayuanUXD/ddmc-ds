@@ -40,7 +40,7 @@
 
 ## 结构与设计变量
 
-- 外包 div：左右与上方 `space.page.gutter`；整卡 `color.bg.card`、`radius.card` 裁切、高 `ad-slot.height`（75，帧实例 372×75；组件母版 357×90，以实例为准）；以 `<button>` 渲染时写左对齐与铺满（交接 §5.5）。
+- 外包 div：左右与上方 `space.9`；整卡 `color.bg.card`、`radius.card` 裁切、高 `ad-slot.height`（75，帧实例 372×75；组件母版 357×90，以实例为准）；以 `<button>` 渲染时写左对齐与铺满（交接 §5.5）。
 - 图片 `object-fit: cover` 铺满卡片；高度写成变量，图片加载前卡片也有确定的高度。
 
 ## 触控热区

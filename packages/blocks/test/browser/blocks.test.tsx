@@ -9,6 +9,24 @@ import { blocks, contracts, demoBlockContext, demos, templateContracts, template
 // 参考机型（layout.screen；设计负责人 2026-09-30 决定 D-7 起为 390×844）：视口一律从设计变量取，不写死数字（守卫：tools/structure/test/device-viewport.test.ts）
 const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
 
+// 检测标签按规则不进入默认示例；单独检查这个可选分支，确保组件变量迁移保持实际内边距。
+describe('骑手检测标签的组件内边距', () => {
+  it.each(['light', 'dark'] as const)('%s：上下仍为 1.5px，左右仍为 3px', async (theme) => {
+    const block = blocks.OrderRiderPanel!
+    const screen = await render(
+      <div data-theme={theme}>
+        {block.render(block.props.parse({ riderName: '丁小咚', checkTags: ['检测样本'] }), demoBlockContext('rider-padding'))}
+      </div>,
+    )
+    const tag = screen.getByText('检测样本').element().parentElement!
+    const style = getComputedStyle(tag)
+    expect(style.paddingTop).toBe('1.5px')
+    expect(style.paddingBottom).toBe('1.5px')
+    expect(style.paddingLeft).toBe('3px')
+    expect(style.paddingRight).toBe('3px')
+  })
+})
+
 // Track E（final-review.md I8）：以前是一份手写的 8 项 [kebabName, demos] 数组，新增楼层容易忘记
 // 同步。`contracts`（`../../src/contracts.ts`，`pnpm manifest`/`check:pages` 依赖其完整性）里
 // 混了楼层与骨架（两者共用 `layer:'block'`），骨架另外用 `template-secondary-`/`template-sheet-`
@@ -295,12 +313,12 @@ describe('ProductSummary 交互', () => {
   })
 })
 
-// fix round 1 #1（ruling P3-R15）：`mx-page-gutter mt-page-gutter` 写在 OptionalPressable 上时，
+// fix round 1 #1（ruling P3-R15）：`mx-9 mt-9` 写在 OptionalPressable 上时，
 // 有 press 绑定的分支渲染成原生 <button>，宽度 shrink-wrap 到内容最宽的一行，不是撑满"容器 − 2×页面
 // 边距"。修复是页面边距挪到外层纯布局 <div>、OptionalPressable 自己 `w-full`（与 Cell.tsx 同一做法）。
 // 这里量的是真正的卡片——有 press 绑定时 OptionalPressable 渲染出的那个 <button>，而不是外层布局 div
 // （外层 div 是块级元素，永远等于容器减边距，量它测不出 w-full 被删掉的回归，Task 8 复审指出）。
-// 期望宽度 = 楼层标记宽度 − 2×页面边距；页面边距从设计变量 `--space-page-gutter` 的计算值读取，
+// 期望宽度 = 楼层标记宽度 − 2×页面边距；页面边距从设计变量 `--space-9` 的计算值读取，
 // 不在测试里手抄数值。内容故意很短（shrink-wrap 时会比整宽窄得多），回归会被明确捕获。
 // 接手 T2：参考机型换成 390 后逐张查看截图基准，发现 QualityTraceability 是同一个坑——品控溯源卡片要整宽
 // （外边距 9 9 0，整宽减页边距），这里页面边距写在 OptionalPressable 上，
@@ -309,9 +327,9 @@ describe('ProductSummary 交互', () => {
 // 外边距 9 9 0）；现有示例的回答很长所以看着是整宽，内容一短就会收缩，这里用短文案量。
 describe('PromoBar/ServiceBar/QualityTraceability/Faq 卡片宽度铺满容器（fix round 1 #1；QualityTraceability 接手 T2 补，Faq 接手 T2 修复轮 1 补）', () => {
   function pageGutterPx(): number {
-    const raw = getComputedStyle(document.documentElement).getPropertyValue('--space-page-gutter').trim()
+    const raw = getComputedStyle(document.documentElement).getPropertyValue('--space-9').trim()
     const px = Number.parseFloat(raw)
-    if (!Number.isFinite(px) || px <= 0) throw new Error(`读不到设计变量 --space-page-gutter（得到 "${raw}"）`)
+    if (!Number.isFinite(px) || px <= 0) throw new Error(`读不到设计变量 --space-9（得到 "${raw}"）`)
     return px
   }
 

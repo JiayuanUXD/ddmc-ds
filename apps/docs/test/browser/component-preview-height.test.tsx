@@ -63,7 +63,7 @@ describe('组件示例预览：不能被滚动（设计负责人 2026-10-14）',
     ['ui', 'Button', 'default', '[data-ddmc-component="Button"]'],
     ['biz', 'ProductCard', 'default', '[data-ddmc-component="ProductCard"]'],
     ['blocks（非骨架）', 'ProductGallery', 'default', '[data-ddmc-block="ProductGallery"]'],
-    // 楼层根节点带 mt-page-gutter（9）：外边距穿过楼层层的测量盒子（外边距折叠）算到它外面，量到的高度少 9，iframe 就比文档矮 9、又能滚，楼层底部 9 也被裁掉
+    // 楼层根节点带 mt-9（9）：外边距穿过楼层层的测量盒子（外边距折叠）算到它外面，量到的高度少 9，iframe 就比文档矮 9、又能滚，楼层底部 9 也被裁掉
     ['blocks（楼层自带页边距）', 'PromoBar', 'default', '[data-ddmc-block="PromoBar"]'],
   ])(
     '%s（%s）：文档不比 iframe 高，scrollTop 设成 100 读回 0；设备容器宽度还是设备宽度、高度是内容高度，不是整屏',

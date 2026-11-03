@@ -9,7 +9,7 @@ export const promoActivitiesBlock = defineBlock({
     // 的 <span>（视觉不变），不需要楼层自己判断要不要渲染按钮（P1-R11）。
     const viewAll = ctx.handler('viewAll')
     return (
-      <div className="px-page-gutter pb-page-gutter">
+      <div className="px-9 pb-9">
         <p className="type-header-14 mb-6 text-primary">优惠活动</p>
         <div className="flex flex-col gap-10">
           {props.activities.map((activity, i) => (

@@ -30,7 +30,7 @@ export const orderRiderPanelBlock = defineBlock({
     ]
 
     return (
-      <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+      <div style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         <div className="flex flex-col overflow-hidden" style={{ borderRadius: vars.radius.card }}>
           {hasSafety && (
             <div
@@ -101,7 +101,7 @@ export const orderRiderPanelBlock = defineBlock({
                     style={{
                       backgroundColor: vars.orderRiderPanel.safetyBg,
                       borderRadius: vars.radius['3'],
-                      padding: `${vars.space['1-5']} ${vars.space['3']}`,
+                      padding: `${vars.orderRiderPanel.checkTagPaddingY} ${vars.space['3']}`,
                       gap: vars.space['1'],
                     }}
                   >

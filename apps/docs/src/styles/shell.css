@@ -20,7 +20,7 @@
   box-sizing: content-box;
   max-width: var(--docs-container-max-width);
   margin: 0 auto;
-  padding: 0 var(--space-20);
+  padding: 0 var(--docs-container-padding-x);
 }
 
 .docs-header-row {
@@ -91,7 +91,7 @@
   align-items: flex-start;
   max-width: var(--docs-container-max-width);
   margin: 0 auto;
-  padding: 0 var(--space-20);
+  padding: 0 var(--docs-container-padding-x);
 }
 
 /* 页脚（F2 修复轮 1）：只有一个指向第三方许可声明的链接，与 .docs-layout 同宽（容器最大宽度，左右各 20），在正文与本页目录的下面，居中：
@@ -100,7 +100,7 @@
   box-sizing: content-box;
   max-width: var(--docs-container-max-width);
   margin: 0 auto;
-  padding: var(--space-32) var(--space-20) var(--space-24);
+  padding: var(--space-32) var(--docs-container-padding-x) var(--space-24);
   text-align: center;
 }
 
@@ -221,7 +221,7 @@
 /* 第三级：只有组件页「使用规则」里 rules.md 的三级标题（裁决 P27）。36 是控制者的决定：方案 §14 只实测了两级（12、24），
  * 三级在第二级的基础上再缩进 12。 */
 .docs-toc-link[data-level='4'] {
-  padding-left: var(--space-36);
+  padding-left: var(--docs-toc-level-4-indent);
 }
 
 .docs-toc-link[aria-current='location'] {

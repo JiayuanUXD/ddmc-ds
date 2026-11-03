@@ -113,7 +113,7 @@ function FlipCard({
           width: vars.todayFrenzy.flipBtnWidth,
           height: vars.todayFrenzy.flipBtnHeight,
           border: 'none',
-          padding: vars.space['0'],
+          padding: 0,
           cursor: 'pointer',
           background: 'none',
           display: 'flex',
@@ -189,7 +189,7 @@ function ProductItem({
         cursor: 'pointer',
         border: 'none',
         background: 'transparent',
-        padding: vars.space['0'],
+        padding: 0,
       }}
     >
       {hasBrand && (
@@ -356,7 +356,7 @@ export function TodayFrenzy({
             position: 'relative',
             background: 'none',
             border: 'none',
-            padding: vars.space['0'],
+            padding: 0,
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',

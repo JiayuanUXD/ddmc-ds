@@ -420,6 +420,18 @@
     }
   },
   "category-view": {
+    "empty-state-padding-y": {
+      "$type": "dimension",
+      "$value": "{dimension.30}",
+      "$description": "由 dimension.30 推导（直接别名，差值 0px）；分类页当前空态容器的上下留白，原始取值 30px，来源为本组件现有实现。用户 2026-11-03 确认迁移为组件变量，保持空态外观不变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页主视图·空态上下内边距",
+          "provisional": true,
+          "figmaPath": "category-view/empty-state-padding-y"
+        }
+      }
+    },
     "sidebar-row-height": {
       "$type": "dimension",
       "$value": "48px",
@@ -2279,6 +2291,18 @@
           "figmaPath": "order-item-corridor/more-shadow-blur"
         }
       }
+    },
+    "temperature-tag-padding-y": {
+      "$type": "dimension",
+      "$value": "{dimension.1-5}",
+      "$description": "由 dimension.1-5 推导（直接别名，差值 0px）；从订单商品泳道温层标签的现有实现迁移，原始上下内边距 1.5px（代码与同目录 rules.md）；用户 2026-11-03 要求移为组件变量、保持外观不变，引用既有 dimension.1-5（差值 0px），不新增取值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单商品泳道·温层标签上下内边距",
+          "provisional": true,
+          "figmaPath": "order-item-corridor/temperature-tag-padding-y"
+        }
+      }
     }
   },
   "order-item": {
@@ -2355,6 +2379,18 @@
           "label": "小哥面板·检测标签勾选圆点色",
           "provisional": true,
           "figmaPath": "order-rider-panel/check-dot"
+        }
+      }
+    },
+    "check-tag-padding-y": {
+      "$type": "dimension",
+      "$value": "{dimension.1-5}",
+      "$description": "由 dimension.1-5 推导（直接别名，差值 0px）；从骑手面板检测标签的现有实现迁移，原始上下内边距 1.5px（代码与同目录 rules.md）；用户 2026-11-03 要求移为组件变量、保持外观不变，引用既有 dimension.1-5（差值 0px），不新增取值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "小哥面板·检测标签上下内边距",
+          "provisional": true,
+          "figmaPath": "order-rider-panel/check-tag-padding-y"
         }
       }
     },
@@ -4773,6 +4809,18 @@
             "provisional": true,
             "figmaPath": "title-tag/color/trend"
           }
+        }
+      }
+    },
+    "small-padding-y": {
+      "$type": "dimension",
+      "$value": "{dimension.1-5}",
+      "$description": "由 dimension.1-5 推导（直接别名，差值 0px）；从小号标题前标签的现有实现迁移，原始上下内边距 1.5px（代码与同目录 rules.md）；用户 2026-11-03 要求移为组件变量、保持外观不变，引用既有 dimension.1-5（差值 0px），不新增取值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "标题前标签·小号上下内边距",
+          "provisional": true,
+          "figmaPath": "title-tag/small-padding-y"
         }
       }
     }

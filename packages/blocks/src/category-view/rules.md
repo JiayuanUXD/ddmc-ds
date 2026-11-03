@@ -42,3 +42,7 @@
 ## 触控热区
 
 三级胶囊行的祖先是 `overflow-x-auto`，胶囊之间只隔 `space.6`（设计取值）。胶囊视觉高 22px（`category-view.sub-tag-height`），「全部」宽约 38px，两向都扩不到 44px（CONVENTIONS §8.3/§8.4）。排序文字（综合 / 销量 / 价格）间距 `space.16`，横向扩到 44px 会互相重叠；纵向用 `hit-area-min-y` 扩到 44，视觉宽约 28px。
+
+## 空态留白（2026-11-03）
+
+空态容器上下内边距使用 `category-view.empty-state-padding-y`（30px，引用 `dimension.30`）。从现有实现迁移为组件变量，取值与浅色、深色外观保持不变。

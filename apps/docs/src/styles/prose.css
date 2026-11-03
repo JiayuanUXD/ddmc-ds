@@ -48,7 +48,7 @@
 
 .docs-prose ul,
 .docs-prose ol {
-  padding-left: var(--space-20);
+  padding-left: var(--docs-list-indent);
 }
 
 /* 引用块（最终评审 G8）：30 份 rules.md 开头的出处说明、figma-writeback.md 开头的提示都是引用块，原来没有任何样式（外边距、

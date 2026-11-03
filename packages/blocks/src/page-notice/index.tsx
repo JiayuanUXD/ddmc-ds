@@ -5,7 +5,7 @@ import { defineBlock } from '../define.js'
 import { pageNoticeDef } from './page-notice.contract.js'
 
 // 接手 T12：Figma AJikPirZmrpaP59L6Gqhnn 提单页帧 25720:188895 的「通知条」25720:188906（372×34，在内容列 Frame 59 25720:188897 里，
-// 列的左右内边距 9、项间距 9）。外包 div 负责页面边距（P3-R15）：左右与上方 space.page.gutter；通知条本身的视觉全部交给 ui NoticeBar。
+// 列的左右内边距 9、项间距 9）。外包 div 负责页面边距（P3-R15）：左右与上方 space.9；通知条本身的视觉全部交给 ui NoticeBar。
 
 export const pageNoticeBlock = defineBlock({
   ...pageNoticeDef,
@@ -14,7 +14,7 @@ export const pageNoticeBlock = defineBlock({
     const onClosePress = ctx.handler('closePress')
     const onActionPress = ctx.handler('actionPress')
     return (
-      <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+      <div style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         <NoticeBar
           type={props.type}
           layout={props.layout}

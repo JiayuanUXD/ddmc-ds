@@ -13,10 +13,10 @@ export const soulRecipeBlock = defineBlock({
     return (
       <div
         style={{
-          margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0`,
+          margin: `${vars.space['9']} ${vars.space['9']} 0`,
           background: vars.color.bg.card,
           borderRadius: vars.radius.card,
-          padding: `${vars.space['18']} ${vars.space.card.padding}`,
+          padding: `${vars.space['18']} ${vars.space['9']}`,
           display: 'flex',
           flexDirection: 'column',
           gap: vars.space['12'],
@@ -30,8 +30,8 @@ export const soulRecipeBlock = defineBlock({
             display: 'flex',
             gap: vars.space['9'],
             overflowX: 'auto',
-            margin: `0 calc(${vars.space.card.padding} * -1)`,
-            padding: `0 ${vars.space.card.padding}`,
+            margin: `0 calc(${vars.space['9']} * -1)`,
+            padding: `0 ${vars.space['9']}`,
           }}
         >
           {props.recipes.map((c, i) => (

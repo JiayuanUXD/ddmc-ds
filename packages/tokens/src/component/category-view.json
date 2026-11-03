@@ -1,5 +1,16 @@
 {
   "category-view": {
+    "empty-state-padding-y": {
+      "$type": "dimension",
+      "$value": "{dimension.30}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分类页主视图·空态上下内边距",
+          "provisional": true
+        }
+      },
+      "$description": "由 dimension.30 推导（直接别名，差值 0px）；分类页当前空态容器的上下留白，原始取值 30px，来源为本组件现有实现。用户 2026-11-03 确认迁移为组件变量，保持空态外观不变。"
+    },
     "sidebar-width": {
       "$type": "dimension",
       "$value": "85px",

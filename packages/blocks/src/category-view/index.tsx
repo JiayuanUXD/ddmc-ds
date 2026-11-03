@@ -227,7 +227,7 @@ function CategoryViewBody({
                 // data-part="empty-state"：给逐页点击脚本识别「本来就是空态」用（整体评审修复波：空态下切分类，内容如实保持为空，不是假切换）
                 data-part="empty-state"
                 className="flex flex-col items-center justify-center type-standard-12 text-tertiary"
-                style={{ paddingTop: vars.space['30'], paddingBottom: vars.space['30'], gap: vars.space['4'] }}
+                style={{ paddingTop: vars.categoryView.emptyStatePaddingY, paddingBottom: vars.categoryView.emptyStatePaddingY, gap: vars.space['4'] }}
               >
                 <span>该分类下暂无商品</span>
                 <span>换个分类看看吧</span>

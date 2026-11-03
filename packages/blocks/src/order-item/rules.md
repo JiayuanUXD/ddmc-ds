@@ -53,7 +53,7 @@
 
 ## 结构与设计变量
 
-- 外包 div 负责页面边距：左右与上方 `space.page.gutter`（9）；卡片宽度随容器，不写死。
+- 外包 div 负责页面边距：左右与上方 `space.9`（9）；卡片宽度随容器，不写死。
 - 外框：白底、`radius.card`、裁切，下内边距 `order-item.fee-row-padding-y`（7.5，`25708:176021`）。
 - 商品卡片（`10204:25180`）：上下 `space.12`、左右 `space.15`、间距 `space.9`、子项靠右；下边线 0.5 `color.border.divider`（分割线；浅色与 `color.border.default` 同为 #E6E6E6，夜间 #515151，设计负责人 2026-10-14）。卡片之间没有间距。
   - 主行间距 `space.9`：商品图 `order-item.image-size`（75）、`radius.9`，叠加 `order-item.image-overlay`（#000000@0.03）；信息区间距 `space.12`：左列（间距 `space.6`）标题 `type-standard-14 text-primary` 两行省略，规格与单价 `type-standard-11 text-tertiary`，标签行间距 `space.3`；右列（间距 `space.6`，右对齐）实付 `type-standard-14 text-primary`、数量 `type-standard-11 text-tertiary`。没有划线价。
