@@ -89,7 +89,7 @@ describe('ProfileHeader：顶部通栏 + 会员栏（「我的」页，过期会
     expect(css(years).color).toBe('rgb(128, 128, 128)')
   })
 
-  it('设置与通知图标 22×22、不透明度 0.9，通知角标高 16、红底、1px 白描边', async () => {
+  it('设置与通知图标 22×22、不透明度 0.9，通知角标高 16、红底、0.5px 白色内描边', async () => {
     const { screen, root } = await renderVariant('ProfileHeader')
     for (const name of ['设置', '通知']) {
       const icon = screen.getByRole('button', { name }).element().querySelector('img')!
@@ -101,8 +101,8 @@ describe('ProfileHeader：顶部通栏 + 会员栏（「我的」页，过期会
     expect(badge).toBeTruthy()
     expect(css(badge).height).toBe('16px')
     expect(css(badge).backgroundColor).toBe('rgb(255, 49, 51)')
-    expect(css(badge).borderTopWidth).toBe('1px')
-    expect(css(badge).borderTopColor).toBe('rgb(255, 255, 255)')
+    expect(css(badge).borderTopWidth).toBe('0px')
+    expect(css(badge).boxShadow).toBe('rgb(255, 255, 255) 0px 0px 0px 0.5px inset')
     expect(root).toBeTruthy()
   })
 
@@ -199,14 +199,14 @@ describe('ProfileOrderBelt：订单栏（「我的」页）', () => {
     expect([css(label).fontSize, css(label).lineHeight, css(label).color]).toEqual(['12px', '16px', 'rgb(26, 26, 26)'])
   })
 
-  it('订单角标在图标容器 top 2 / right 2，高 16、红底、1px 白描边', async () => {
+  it('订单角标在图标容器 top 2 / right 2，高 16、红底、0.5px 白色内描边', async () => {
     const { screen } = await renderVariant('ProfileOrderBelt')
     const item = screen.getByRole('button', { name: /待发货/ }).element()
     const badge = item.querySelector<HTMLElement>('[data-ddmc-component="Badge"]')!
     expect(badge, '待发货没有角标').toBeTruthy()
     expect(css(badge).height).toBe('16px')
     expect(css(badge).backgroundColor).toBe('rgb(255, 49, 51)')
-    expect(css(badge).borderTopColor).toBe('rgb(255, 255, 255)')
+    expect(css(badge).boxShadow).toBe('rgb(255, 255, 255) 0px 0px 0px 0.5px inset')
     const box = item.querySelector('img')!.parentElement!.getBoundingClientRect()
     const b = badge.getBoundingClientRect()
     expect(b.top - box.top).toBe(2)

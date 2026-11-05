@@ -15,7 +15,7 @@ export const cartButtonContract = defineContract({
   status: 'stable',
   summary: '商品卡片右下角的加购入口，首次加购场景专用',
   source: 'packages/ui/src/cart-button',
-  figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '4553:38967' },
+  figma: { file: 'Uj1oD0tCaUB7X71nbJKpWw', node: '1:35' },
   props: z.object({
     size: z.enum(SIZES).optional().meta({
       label: '尺寸',

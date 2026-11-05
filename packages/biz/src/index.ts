@@ -1,4 +1,9 @@
 import type { Demo } from '@ddmc-ds/ui'
+import { priceTextTagDemos } from './price-text-tag/index.js'
+export * from './price-text-tag/index.js'
+import { locationBarDemos } from './location-bar/index.js'
+export * from './location-bar/index.js'
+import { frenzyPriceTagDemos } from './frenzy-price-tag/index.js'
 import { addToCartBarDemos } from './add-to-cart-bar/index.js'
 import { couponCardDemos } from './coupon-card/index.js'
 import { dividerTitleDemos } from './divider-title/index.js'
@@ -15,6 +20,7 @@ import { demos as dingdongFeaturesDemos } from './dingdong-features/index.js'
 import { demos as productInfoListDemos } from './product-info-list/index.js'
 
 export * from './price/index.js'
+export * from './frenzy-price-tag/index.js'
 export * from './mind-belt/index.js'
 export * from './coupon-card/index.js'
 export * from './add-to-cart-bar/index.js'
@@ -35,6 +41,9 @@ export { contracts } from './contracts.js'
 /** 组件英文名 → 该组件的示例列表 */
 export const demos: Record<string, Demo[]> = {
   Price: priceDemos,
+  PriceTextTag: priceTextTagDemos,
+  LocationBar: locationBarDemos,
+  FrenzyPriceTag: frenzyPriceTagDemos,
   MindBelt: mindBeltDemos,
   CouponCard: couponCardDemos,
   AddToCartBar: addToCartBarDemos,

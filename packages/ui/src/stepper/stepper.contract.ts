@@ -12,13 +12,14 @@ export const stepperContract = defineContract({
   label: '步进器',
   layer: 'ui',
   status: 'stable',
-  summary: '独立于购物车的通用数量输入，大/小两种类型',
+  summary: '通用、导购及购物车数量调整，支持边界状态与禁用',
   source: 'packages/ui/src/stepper',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '10:56427' },
   props: z.object({
+    variant: z.enum(['default', 'shopping']).optional().meta({ label: '样式', description: 'default=通用大/小两型；shopping=导购链路加购后数量控件，按钮 22px、绿色减号描边与实心加号，导购与购物车共用；业务上限由 max 显式传入' }),
     size: z.enum(SIZES).optional().meta({
       label: '类型',
-      description: 'Figma variant「类型」：large=大（自由浮动，间距充裕场景，默认），small=小（三格合一分段边框，紧凑列表/卡片内嵌）',
+      description: 'Figma variant「类型」：large=大（自由浮动，间距充裕场景，默认），small=小（三格合一分段边框，紧凑列表/卡片内嵌）；仅 default 变体生效',
     }),
     value: z.number().optional().meta({
       label: '数量（受控）',
@@ -59,6 +60,8 @@ export const stepperContract = defineContract({
     },
   ],
   variants: [
+    { name: 'shopping', label: '导购·加购后', props: { variant: 'shopping', value: 1, min: 0, max: 9 } },
+    { name: 'shopping-flow', label: '导购·加购入口与步进器切换', props: { variant: 'shopping', value: 1, min: 0, max: 5 } },
     { name: 'default', label: '大·默认', props: { size: 'large', value: 5 } },
     { name: 'min-reached', label: '大·无法减少', props: { size: 'large', value: 1, min: 1 } },
     { name: 'max-reached', label: '大·无法增加', props: { size: 'large', value: 10, max: 10 } },

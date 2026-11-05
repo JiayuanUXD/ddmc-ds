@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
-import { spaceToPx } from '../token-values.js'
+import './segmented-filter.css'
 import { segmentedFilterMeta } from './segmented-filter.meta.js'
 
 export type SortOrder = 'default' | 'ascending' | 'descending'
@@ -14,7 +14,7 @@ export interface SegmentedFilterItemData {
   key: string
   /** 文案 */
   label: string
-  /** true 时，这一项被选中后再次点击会在 default→ascending→descending→default 之间循环切换，
+  /** true 时，这一项被选中后再次点击会在 default→ascending→descending→ascending 之间循环切换，
    * 并显示方向箭头（可排序项才显示箭头）；
    * 不传或 false 时点击只切换选中项，不显示箭头 */
   sortable?: boolean
@@ -38,11 +38,11 @@ export interface SegmentedFilterProps {
 const markers = componentMarkers(segmentedFilterMeta)
 
 /** 排序循环：
- * `sortOrder === '默认' ? '升序' : sortOrder === '升序' ? '降序' : '默认'`。导出供单测直接验证。 */
+ * `sortOrder === '默认' ? '升序' : sortOrder === '升序' ? '降序' : '升序'`。导出供单测直接验证。 */
 export function nextSortOrder(order: SortOrder): SortOrder {
   if (order === 'default') return 'ascending'
   if (order === 'ascending') return 'descending'
-  return 'default'
+  return 'ascending'
 }
 
 const ORDER_LABEL: Record<'ascending' | 'descending', string> = { ascending: '升序', descending: '降序' }
@@ -50,25 +50,12 @@ const ORDER_LABEL: Record<'ascending' | 'descending', string> = { ascending: '�
 // 内容高度 42px（paddingTop 12 + 文字/箭头行高 16 + paddingBottom 14，设计取值）不足 44px，用 `hit-area-min-y` 工具类（Track B：CONVENTIONS.md §8）纵向扩展触控热区；横向
 // 不扩展（同 tabs/Tabs.tsx 的理由：等宽分段贴边排列，扩横向会跟相邻分段的热区重叠）。
 
-/** 方向箭头：两个可独立换色的三角形图标堆叠。
- * 图标库没有"可独立换色的上下箭头对"这个图形（唯一的候选 Sorter 图标在 12/16px 是描边空心三角、
- * 24/32px 才是实心三角，且始终整份一个 currentColor，没法让上下两个箭头分别显示绿色/灰色——见
- * rules.md「决策：方向箭头图标」），因此从原三角形路径几何派生出 TriangleUp/TriangleDown
- * 两个裸形图标族（P3-R10/P3-R12 先例），各自可以单独传 className 换色。
- *
- * 两个 12px 图标的可见墨迹在各自 12×12 画布内都是 y=[3,9]（居中留白，见图标 svg 源码），直接堆叠
- * `gap` 会让方向箭头这个整体（24px+）比 16×16 的外框高不少；这里让第二个图标的容器
- * `marginTop: -spaceToPx('5')`，把它的墨迹上移到 y=[10,16]（相对整体），与第一个图标的墨迹
- * y=[3,9] 之间留出 1px 间隙，两个图标各自的透明留白部分互相"借位"，
- * 整体仍然是标准的 12px Icon 尺寸，不是裁切或缩放。外层固定 16×16（`size['16']`），
- * 行高节奏（42px）因此不受影响。 */
+/** 两枚紧凑三角形只裁掉原生画布的透明留白，整体 12×12、间距 0.75px。 */
 function SortArrows({ upClassName, downClassName }: { upClassName: string; downClassName: string }) {
   return (
-    <span aria-hidden className="flex h-16 w-16 shrink-0 flex-col items-center justify-center">
-      <Icon name="TriangleUp" size={12} className={upClassName} />
-      <span style={{ marginTop: -spaceToPx('5') }}>
-        <Icon name="TriangleDown" size={12} className={downClassName} />
-      </span>
+    <span aria-hidden className="ddmc-sort-arrows flex h-12 w-12 shrink-0 flex-col items-center justify-center">
+      <span className="ddmc-sort-arrow"><Icon name="TriangleUp" size={12} className={upClassName} /></span>
+      <span className="ddmc-sort-arrow"><Icon name="TriangleDown" size={12} className={downClassName} /></span>
     </span>
   )
 }
@@ -80,8 +67,8 @@ function SortArrows({ upClassName, downClassName }: { upClassName: string; downC
  * 按钮，Enter/Space 由原生 `<button>` 自带行为触发，不需要额外的 `onKeyDown` 分支）。
  *
  * 排序循环：
- * - 点击一个不是当前选中项的项：切到它，排序状态复位为 `'default'`；
- * - 点击当前选中项且 `sortable`：在 `default→ascending→descending→default` 之间循环
+ * - 点击一个不是当前选中项的项：切到它，排序项立即进入升序，普通项复位为 `'default'`；
+ * - 点击当前选中项且 `sortable`：在 `default→ascending→descending→ascending` 之间循环
  *   （{@link nextSortOrder}）；
  * - 点击当前选中项但不 `sortable`：不触发 `onChange`（原地不动）。
  *
@@ -98,7 +85,7 @@ export function SegmentedFilter({ items, value, defaultValue, onChange, classNam
   function commit(item: SegmentedFilterItemData): void {
     let nextOrder: SortOrder
     if (item.key !== current?.key) {
-      nextOrder = 'default'
+      nextOrder = item.sortable ? 'ascending' : 'default'
     } else if (!item.sortable) {
       return
     } else {
@@ -120,11 +107,8 @@ export function SegmentedFilter({ items, value, defaultValue, onChange, classNam
         const order: SortOrder = selected ? (current?.order ?? 'default') : 'default'
         const sortable = item.sortable === true
         const showOrderSuffix = selected && sortable && order !== 'default'
-        // 选中且 sortable 且 order 为默认时，上下箭头都是绿色
-        // （不是灰色）；只有真正处于升序/降序时，才只有对应方向那一个箭头变绿，另一个回到灰色。
-        const bothGreen = selected && sortable && order === 'default'
-        const upClassName = bothGreen || order === 'ascending' ? 'icon-brand' : 'text-disabled'
-        const downClassName = bothGreen || order === 'descending' ? 'icon-brand' : 'text-disabled'
+        const upClassName = order === 'ascending' ? 'icon-brand' : 'text-disabled'
+        const downClassName = order === 'descending' ? 'icon-brand' : 'text-disabled'
 
         return (
           <button

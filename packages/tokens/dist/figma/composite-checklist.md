@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（98 个）
+## 文字样式（104 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -42,6 +42,12 @@
 | NoticeBar·文案 | 400 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | notice-bar/text | 是 |
 | 小哥面板·安心配送头部说明文字 | 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | order-rider-panel/safety-text-font | 是 |
 | 价格文字标签·文字风格文案 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | price-text-tag/label-text | 是 |
+| 价格·紧凑划线价文字 | 400 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | price/compact-origin-text | 是 |
+| 价格·紧凑预估参考价文字 | 500 10px/10px DdmcSans, 'PingFang SC', sans-serif | price/compact-reference-text | 是 |
+| 价格·紧凑次要价格文字 | 700 10px/10px DdmcSans, 'PingFang SC', sans-serif | price/compact-secondary-text | 是 |
+| 价格·商详前置标签款符号与小数 | 700 16px/20px DdmcSans, 'PingFang SC', sans-serif | price/detail-emphasis-part-text | 是 |
+| 价格·商详预估参考价文字 | 500 16px/18px DdmcSans, 'PingFang SC', sans-serif | price/detail-reference-text | 是 |
+| 价格·购物车预估文案文字 | 500 11px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | price/estimate-label-cart-text | 是 |
 | 商品卡片·图片缩略角标文字 | 600 6.5px/6.55px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-card/image-badge-mini-text | 是 |
 | 商品卡片·图片角标文字 | 700 13px/17.39px DdmcSans, 'PingFang SC', sans-serif，字间距 -0.13px | product-card/image-badge-text-style | 是 |
 | 商品卡片·榜单角标单字 | 500 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-card/rank-badge-char-text | 是 |

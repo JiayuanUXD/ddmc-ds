@@ -87,7 +87,7 @@ describe('商卡 ProductCard（Figma J8ggVhfJYKHceGctw21hOo 7256:27749「我的-
   it('7256:27767 价格 #FF3133、7256:27768 加购按钮品牌绿 #00B740（彩色、按钮填充色夜间不变）；商品图不压暗（色板对比「商品图片蒙层」夜间 0%）', async () => {
     const { root } = await card()
     expect(getComputedStyle(root.querySelector('.type-price-20')!).color).toBe(rgb('#FF3133'))
-    expect(getComputedStyle(root.querySelector('.bg-brand')!).backgroundColor).toBe(rgb('#00B740'))
+    expect(getComputedStyle(root.querySelector('[data-ddmc-component="CartButton"] [data-part="cart-button-fill"]')!).color).toBe(rgb('#00B740'))
     expect(root.querySelector('[data-part="image-dim"]')).toBeNull()
   })
 })

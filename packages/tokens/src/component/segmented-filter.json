@@ -1,0 +1,26 @@
+{
+  "segmented-filter": {
+    "sort-gap": {
+      "$type": "dimension",
+      "$value": "0.75px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分段筛选器·排序箭头间距",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-04 指定整体 12×12px，上下箭头间距 0.75px。"
+    },
+    "sort-arrow-height": {
+      "$type": "dimension",
+      "$value": "4.5px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分段筛选器·单个排序箭头高度",
+          "provisional": true
+        }
+      },
+      "$description": "为在 12×12px 内居中容纳两枚三角形与 0.75px 间距，紧凑三角形可见高度取 4.5px；原生 12px 画布只裁去透明留白，不缩放。"
+    }
+  }
+}

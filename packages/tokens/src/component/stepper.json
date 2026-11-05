@@ -54,6 +54,17 @@
         }
       },
       "$description": "小型边框色 #EBEBEB（Figma An7YbG0EWIpL2ha3r1Wd0B 10:56427），Figma 导出值，与现有 color.border.default（dark.black10，#E6E6E6）接近但不完全一致，登记为组件值"
+    },
+    "shopping-min-width": {
+      "$type": "dimension",
+      "$value": "69px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "步进器·导购与购物车·最小宽度",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-04 确认导购与购物车统一样式，沿用原数量控件的 69px 作为最小宽度（原取值来源 Figma An7YbG0EWIpL2ha3r1Wd0B 14475:13875）；多位数量允许按内容扩展。"
     }
   }
 }

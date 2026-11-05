@@ -5,8 +5,15 @@ import { Badge } from '../badge/Badge.js'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { OptionalPressable, Pressable } from '../pressable/Pressable.js'
-import { Squircle } from '../squircle/Squircle.js'
 import { cartButtonMeta } from './cart-button.meta.js'
+import { CART_ICON_INSETS } from './layers.js'
+import shapeLarge from './assets/shape-large.svg?raw'
+import shapeMedium from './assets/shape-medium.svg?raw'
+import shapeSmall from './assets/shape-small.svg?raw'
+import oosLarge from './assets/oos-large.svg?raw'
+import oosMedium from './assets/oos-medium.svg?raw'
+import oosSmall from './assets/oos-small.svg?raw'
+import './cart-button.css'
 
 export type CartButtonSize = 'large' | 'medium' | 'small'
 /** CONVENTIONS.md §6：禁用态改用独立的 disabled 布尔值，不再是这个枚举的第三个成员——见下方
@@ -31,16 +38,15 @@ export interface CartButtonProps {
 
 interface SizeSpec {
   sizeVar: string
-  iconSize: 12 | 16
+  iconSize: 11 | 14 | 16
+  shape: string
+  oosShape: string
 }
 
-// medium/small 两档按钮（22px/18px）的图标固定用 12px：Icon 组件的尺寸只有 12/16/24/32 四档枚举，
-// 设计稿这两档的图标分别是 14px/11px，都不在这个枚举里；改用最接近的可用尺寸 12px
-// 近似（残留偏差见 rules.md「决策：medium/small 两档的图标尺寸近似」与 task-5-report.md 对比表），不引入内联 SVG 或裁剪缩放
 const SIZE_SPEC: Record<CartButtonSize, SizeSpec> = {
-  large: { sizeVar: vars.cartButton.sizeLarge, iconSize: 16 },
-  medium: { sizeVar: vars.cartButton.sizeMedium, iconSize: 12 },
-  small: { sizeVar: vars.cartButton.sizeSmall, iconSize: 12 },
+  large: { sizeVar: vars.cartButton.sizeLarge, iconSize: 16, shape: shapeLarge, oosShape: oosLarge },
+  medium: { sizeVar: vars.cartButton.sizeMedium, iconSize: 14, shape: shapeMedium, oosShape: oosMedium },
+  small: { sizeVar: vars.cartButton.sizeSmall, iconSize: 11, shape: shapeSmall, oosShape: oosSmall },
 }
 
 const DEFAULT_ARIA_LABEL: Record<CartButtonState, string> = {
@@ -57,44 +63,20 @@ const ICON_COLOR_CLASS: Record<CartButtonState, string> = {
 
 const markers = componentMarkers(cartButtonMeta)
 
-/** 纯色叠层：铺满父容器（需要父级是 Squircle 或已被 Squircle 裁切的容器），用于 Squircle 自身不支持
- * `style` prop 时，把一个只有工具类里没有的颜色（组件值）画成裁切后的形状——`disabled` 的灰色填充、
- * `out-of-stock` 的描边色都靠它画出来。 */
-function ColorFill({ color }: { color: string }) {
-  return <span aria-hidden className="absolute inset-0" style={{ backgroundColor: color }} />
-}
-
-/** 背景形状层：`disabled` 时单层灰色填充，与 `state` 无关（CONVENTIONS.md §6，与旧枚举成员
- * `state="disabled"` 视觉一致）；否则默认态是单层 Squircle 实心填充，缺货加购是"外层描边色 + 内层
- * 白色"两层同心 Squircle（都退化为正圆，见 squircle/rules.md 的 radius="full"），模拟设计稿的 0.5px
- * 描边——Squircle 组件本身不暴露 border/stroke，用两层同色块叠出一个视觉上的圆环。 */
-function CartButtonBackground({ state, disabled }: { state: CartButtonState; disabled: boolean }) {
-  if (disabled) {
-    return (
-      <Squircle radius="full" className="absolute inset-0">
-        <ColorFill color={vars.cartButton.disabledFill} />
-      </Squircle>
-    )
-  }
-
-  if (state === 'out-of-stock') {
-    return (
-      <Squircle radius="full" className="absolute inset-0">
-        <ColorFill color={vars.cartButton.oosStroke} />
-        <div className="absolute" style={{ inset: vars.size['0-5'] }}>
-          <Squircle radius="full" className="h-full w-full bg-card" />
-        </div>
-      </Squircle>
-    )
-  }
-
-  return <Squircle radius="full" className="absolute inset-0 bg-brand" />
+/** 原始 SVG 的轮廓、原生尺寸不变；绘制颜色绑定已有浅深色变量。 */
+function CartButtonBackground({ state, disabled, spec }: { state: CartButtonState; disabled: boolean; spec: SizeSpec }) {
+  const oos = !disabled && state === 'out-of-stock'
+  const source = oos ? spec.oosShape : spec.shape
+  const svg = source
+    .replace(/fill="(?:#[0-9A-Fa-f]{3,8}|white)"/g, 'fill="currentColor"')
+    .replace(/stroke="#[0-9A-Fa-f]{3,8}"/g, 'stroke="var(--cart-button-oos-stroke)"')
+  return <span aria-hidden data-part="cart-button-fill" className="ddmc-cart-button-shape absolute inset-0" style={{ color: disabled ? vars.cartButton.disabledFill : oos ? vars.color.bg.card : vars.cartButton.fill }} dangerouslySetInnerHTML={{ __html: svg }} />
 }
 
 /**
  * 商品卡片右下角的加购入口，首次加购场景专用（见 rules.md）。内部用 `Pressable`（原生 `<button>`）
- * 承担交互；背景用 `Squircle` 实现连续圆角图形，图标与购物车数量角标都是它的兄弟层（不嵌套在
- * `Squircle` 的裁切范围里），角标可以"跳出"背景边界。
+ * 承担交互；背景使用 Figma 原始连续曲线 SVG，图标与购物车数量角标都是它的兄弟层（不嵌套在
+ * 背景的裁切范围里），角标可以"跳出"背景边界。
  */
 export function CartButton({
   size = 'large',
@@ -113,9 +95,11 @@ export function CartButton({
 
   const content = (
     <>
-      <CartButtonBackground state={state} disabled={disabled} />
-      <Icon name="Cart" size={spec.iconSize} className={['relative', iconColorClass].join(' ')} />
-      {badge != null && <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} className="absolute -top-3 -right-3" />}
+      <CartButtonBackground state={state} disabled={disabled} spec={spec} />
+      <span className="absolute flex" style={disabled && size === 'large' ? CART_ICON_INSETS.largeDisabled : CART_ICON_INSETS[size]}>
+        <Icon name="Cart" size={spec.iconSize} className={iconColorClass} />
+      </span>
+      {badge != null && <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} className={`absolute -top-3 pb-1 ${size === 'medium' && (disabled || state === 'out-of-stock') ? '-right-2' : '-right-3'}`} />}
     </>
   )
 

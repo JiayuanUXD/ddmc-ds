@@ -128,7 +128,7 @@ neighbour-constrained 案例。**用 `hit-area-min-e` 而不是对称扩展**：
 （`closeSlopRight = 2×closeSlop − closeSlopLeft`）也有类似的"右侧探出 8px"的特征，本质是同一个
 几何约束下的必然结果（16px 图标 + 8px 间距，装不下一个完全不探出任何一侧的 44px 热区），本轮
 换成更简单、更能推广到其它组件的规则（不止 NoticeBar，Sheet 的关闭按钮、SmallStepper/
-QuantityControl 的加减号都在用同一对 `hit-area-min-e`/`hit-area-min-s` 工具类，见各自 rules.md）。
+Stepper（导购与购物车统一款） 的加减号都在用同一对 `hit-area-min-e`/`hit-area-min-s` 工具类，见各自 rules.md）。
 
 ## 决策：文案溢出时停顿滚动（2026-10-28 liujiayuan）
 

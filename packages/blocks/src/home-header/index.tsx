@@ -1,6 +1,7 @@
 import { vars } from '@ddmc-ds/tokens'
-import { LocationBar, StatusBar } from '@ddmc-ds/ui'
-import { SearchBar } from '@ddmc-ds/biz'
+import { StatusBar } from '@ddmc-ds/ui'
+import { HomeHeaderActions } from './HomeHeaderActions.js'
+import { LocationBar, SearchBar } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import { homeHeaderDef } from './home-header.contract.js'
 
@@ -27,12 +28,10 @@ export const homeHeaderBlock = defineBlock({
             boxSizing: 'border-box',
           }}
         >
-          <LocationBar
-            address={props.address}
-            site={props.site}
-            onAddressPress={addressPress}
-            onMessagePress={messagePress}
-          />
+          <div className="relative flex w-full items-center justify-between px-9" style={{ height: vars.size['24'] }}>
+            <LocationBar address={props.address} site={props.site} onAddressPress={addressPress} />
+            <HomeHeaderActions onMessagePress={messagePress} />
+          </div>
           <SearchBar
             hotword={props.hotword}
             showAi={props.showAi}

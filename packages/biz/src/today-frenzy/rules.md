@@ -21,5 +21,5 @@
 | 倒计时样式 | `vars.todayFrenzy.countdownDigit*` 组件 tokens 与 `DdmcSans` 价格字体 | 消除硬编码 |
 | 翻牌卡 | 原生 button，使用 `vars.todayFrenzy.flip*` tokens | 规范化样式并消除硬编码 |
 | 商品项 | `ProductItem`: `data-part="疯抢商品"`，原生 button 包装支持键盘激活 | 满足 a11y 与可观测性标准 |
-| 价格标签 | 复用 `@ddmc-ds/ui` 的 `FrenzyPriceTag` / `PriceTextTag` | 遵循 tokens <- ui <- biz 单向依赖图 |
+| 价格标签 | 复用同包的 `FrenzyPriceTag` 与 `PriceTextTag` | 遵循 tokens <- ui <- biz 单向依赖图 |
 | 回调签名 | 单一对象规范入参：`onMoreClick?: (payload: Record<string, never>) => void` 等 | 遵循单一对象参数契约 |

@@ -1,4 +1,5 @@
 import React from 'react'
+import { LocationBar } from '@ddmc-ds/biz'
 import { vars } from '@ddmc-ds/tokens'
 import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
@@ -59,16 +60,7 @@ export const cartHeaderBlock = defineBlock({
       >
         {/* 站点与时效信息 */}
         <div className="flex items-center justify-between">
-          <OptionalPressable
-            onPress={onSitePress && (() => onSitePress({ siteName: props.siteName }))}
-            className="hit-area-min-y flex items-center text-left"
-            style={{ position: 'relative', gap: vars.space['4'] }}
-          >
-            <Icon name="Location" size={16} />
-            {/* 站点名与「配送至：…」同样式：12/14 DARK2 #4D4D4D */}
-            <span className="type-standard-12 text-secondary">{props.siteName}</span>
-            <Icon name="Right" size={12} />
-          </OptionalPressable>
+          <LocationBar variant="cart" address={props.siteName} onAddressPress={onSitePress && (() => onSitePress({ siteName: props.siteName }))} />
           <div className="flex items-center" style={{ gap: vars.space['3'] }}>
             <span className="type-standard-12 text-brand">{props.deliveryNotice}</span>
           </div>

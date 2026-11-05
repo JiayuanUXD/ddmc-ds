@@ -4,22 +4,17 @@ import { buttonDemos } from './button/index.js'
 import { cartButtonDemos } from './cart-button/index.js'
 import { cellDemos } from './cell/index.js'
 import { dialogDemos } from './dialog/index.js'
-import { frenzyPriceTagDemos } from './frenzy-price-tag/index.js'
 import { homeIndicatorDemos } from './home-indicator/index.js'
 import { iconDemos } from './icon/index.js'
 import { imageViewerDemos } from './image-viewer/index.js'
 import { infiniteScrollDemos } from './infinite-scroll/index.js'
 import { inputDemos } from './input/index.js'
 import { keyboardDemos } from './keyboard/index.js'
-import { locationBarDemos } from './location-bar/index.js'
 import { menuDemos } from './menu/index.js'
 import { navBarDemos } from './nav-bar/index.js'
 import { notificationDemos } from './notification/index.js'
 import { noticeBarDemos } from './notice-bar/index.js'
 import { pressableDemos } from './pressable/index.js'
-import { priceTextTagDemos } from './price-text-tag/index.js'
-import { productImageTagDemos } from './product-image-tag/index.js'
-import { quantityControlDemos } from './quantity-control/index.js'
 import { segmentedFilterDemos } from './segmented-filter/index.js'
 import { selectButtonDemos } from './select-button/index.js'
 import { sheetDemos } from './sheet/index.js'
@@ -46,15 +41,11 @@ export * from './layered-image.js'
 export * from './pressable/index.js'
 export * from './dialog/index.js'
 export * from './menu/index.js'
-export * from './quantity-control/index.js'
 export * from './stepper/index.js'
 export * from './select-button/index.js'
 export * from './switch/index.js'
 export * from './tag/index.js'
 export * from './title-tag/index.js'
-export * from './product-image-tag/index.js'
-export * from './frenzy-price-tag/index.js'
-export * from './price-text-tag/index.js'
 export * from './cell/index.js'
 export * from './nav-bar/index.js'
 export * from './notice-bar/index.js'
@@ -68,7 +59,6 @@ export * from './device/index.js'
 export * from './sheet/index.js'
 export * from './toast/index.js'
 export * from './tab-bar/index.js'
-export * from './location-bar/index.js'
 export * from './tabs/index.js'
 export * from './segmented-filter/index.js'
 export * from './swiper/index.js'
@@ -86,15 +76,11 @@ export const demos: Record<string, Demo[]> = {
   Button: buttonDemos,
   CartButton: cartButtonDemos,
   Pressable: pressableDemos,
-  QuantityControl: quantityControlDemos,
   Stepper: stepperDemos,
   SelectButton: selectButtonDemos,
   Switch: switchDemos,
   Tag: tagDemos,
   TitleTag: titleTagDemos,
-  ProductImageTag: productImageTagDemos,
-  FrenzyPriceTag: frenzyPriceTagDemos,
-  PriceTextTag: priceTextTagDemos,
   Cell: cellDemos,
   NavBar: navBarDemos,
   NoticeBar: noticeBarDemos,
@@ -106,7 +92,6 @@ export const demos: Record<string, Demo[]> = {
   Dialog: dialogDemos,
   Menu: menuDemos,
   TabBar: tabBarDemos,
-  LocationBar: locationBarDemos,
   Tabs: tabsDemos,
   SegmentedFilter: segmentedFilterDemos,
   Input: inputDemos,

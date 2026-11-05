@@ -35,7 +35,7 @@ ui→biz→blocks 的传递链）。这份约定会带入阶段 4，新组件在
 调用方式不一致）：`Tabs.onChange`、`TabBar.onChange`、`Menu.onSelect`、`Dialog.onAction`（现
 `onSelect`）、`Switch.onChange`、`Cell.onSwitchChange`、`Input.onChange`、`TextArea.onChange`、
 `Swiper.onIndexChange`、`ImageViewer.onIndexChange`（以上 10 个：契约完全没声明 payload，实现却传参）、
-`Stepper.onChange`、`QuantityControl.onChange`（这 2 个：契约声明了 `{ value }`，实现却调用
+`Stepper.onChange`、`Stepper（导购与购物车统一款）.onChange`（这 2 个：契约声明了 `{ value }`，实现却调用
 `onChange(value)` 位置参数）。全部已在本轮改为对象载荷，契约同步声明 `payload`。
 
 ## 2. 回调命名
@@ -78,7 +78,7 @@ ui→biz→blocks 的传递链）。这份约定会带入阶段 4，新组件在
 不应该被当成错误强制要求必传。
 
 本轮把 `Tabs`/`TabBar`/`SegmentedFilter`/`Input`/`TextArea` 的 `onChange` 从必填改成可选（原先这
-5 个是 35 个回调里仅有的"回调必填"的例外，没有一致的理由）。`Stepper`/`QuantityControl`/
+5 个是 35 个回调里仅有的"回调必填"的例外，没有一致的理由）。`Stepper`/
 `SelectButton`/`Switch` 的 `onChange` 本来就是可选的，作为参照标准保留不变。
 
 不可选的例外：`Dialog.onClose`、`Sheet.onClose`、`ImageViewer.onClose`——这三个浮层组件的
@@ -108,7 +108,7 @@ ui→biz→blocks 的传递链）。这份约定会带入阶段 4，新组件在
   "单选控件，聚焦是导航的一部分"与"纯展示图标按钮，没有存在意义的假按钮"两类场景的既有区分，
   沿用 `SelectButton`（组）自身一贯的 radiogroup 可聚焦但可能未接线的处理方式，不属于本轮改动范围）。
 
-**Stepper/QuantityControl 到达 min/max 边界时的减/加号**：改用 `aria-disabled`，不再用原生
+**Stepper 到达 min/max 边界时的减/加号**：改用 `aria-disabled`，不再用原生
 `disabled`（第 6 节展开）。
 
 ## 5. 无障碍名称：可覆盖的 prop + 有上下文的默认值，不写死字符串
@@ -120,7 +120,7 @@ ui→biz→blocks 的传递链）。这份约定会带入阶段 4，新组件在
   prop，默认 `"主导航"`（应用只有一个主 TabBar 时默认值就够用；多实例/自定义场景可覆盖）。
 - `Menu`：`role="menu"` 容器的 `aria-label` 原来硬编码 `"更多操作"`，现改为 `ariaLabel?: string`
   prop，默认 `"更多操作"`。
-- `Stepper`/`QuantityControl`：减/加号原来硬编码 `"减少"`/`"增加"`，没有说明是在减少/增加*什么*。
+- `Stepper`：减/加号原来硬编码 `"减少"`/`"增加"`，没有说明是在减少/增加*什么*。
   两者都新增 `itemLabel?: string`（可选的条目上下文，如"商品"、某个具体商品名）：不传时默认名称
   仍是 `"减少"`/`"增加"`；传入后默认名称变成 `"减少{itemLabel}数量"`/`"增加{itemLabel}数量"`
   （如 `itemLabel="有机鸡蛋"` → `"减少有机鸡蛋数量"`）。这不是一个独立的 `aria-label` 覆盖 prop，
@@ -132,7 +132,7 @@ ui→biz→blocks 的传递链）。这份约定会带入阶段 4，新组件在
 改动范围内的硬编码无障碍名称（如 `NoticeBar`/`Notification` 关闭图标固定"关闭通知"、`LocationBar`
 消息图标固定"消息"、`ImageViewer` 关闭按钮固定"关闭"、`Keyboard` 固定"键盘（示意）"）本轮不处理——
 这些只有一份、语义单一、没有"上下文"可加
-（不像 Stepper/QuantityControl 那样"减少/增加"背后还有个"减少什么"的问题），是否也要开放成 prop
+（不像 Stepper 那样"减少/增加"背后还有个"减少什么"的问题），是否也要开放成 prop
 留给后续按需处理，不在 `final-review.md` 点名的范围内。
 
 **Track B 收口（fix-wave.md Track B controller 补充范围）**：上一段点名的 5 处硬编码里，4 处已在
@@ -238,8 +238,8 @@ SecondaryTemplate 的改法原样透传给底部 `TabBar` 的购物车 Tab。四
 |------|------|------|
 | `hit-area-min` | 四周对称扩展 | 孤立、四周有富余空间的目标（`Notification`/`Input`/`TextArea` 的清除或关闭图标、`CartButton`、`Switch`、`SelectButtonOption`） |
 | `hit-area-min-y` | 只纵向扩展，横向保持宿主自身宽度不变 | 横向贴边排列、横向扩展会与相邻目标重叠的场景（`Tabs` 的等分列、`SegmentedFilter` 的等宽分段、`NoticeBar` 的 CTA、`LocationBar` 的地址区域） |
-| `hit-area-min-e` | 纵向对称扩展；横向只往右（末尾方向）扩，左缘钉死在宿主自身左缘、零扩展 | 宿主左边贴着另一个不能覆盖的边界（相邻可交互目标，或会裁切内容的祖先）——`NoticeBar` 关闭图标（左边是 CTA）、`Stepper`/`QuantityControl` 的加号（左边是不可交互的数字格） |
-| `hit-area-min-s` | 纵向对称扩展；横向只往左（起始方向）扩，右缘钉死 | 宿主右边贴着不能覆盖的边界——`Sheet` 关闭按钮（右边是会裁切的 `.ddmc-sheet-body` 边缘）、`Stepper`/`QuantityControl` 的减号（右边是数字格） |
+| `hit-area-min-e` | 纵向对称扩展；横向只往右（末尾方向）扩，左缘钉死在宿主自身左缘、零扩展 | 宿主左边贴着另一个不能覆盖的边界（相邻可交互目标，或会裁切内容的祖先）——`NoticeBar` 关闭图标（左边是 CTA）、`Stepper` 的加号（左边是不可交互的数字格） |
+| `hit-area-min-s` | 纵向对称扩展；横向只往左（起始方向）扩，右缘钉死 | 宿主右边贴着不能覆盖的边界——`Sheet` 关闭按钮（右边是会裁切的 `.ddmc-sheet-body` 边缘）、`Stepper` 的减号（右边是数字格） |
 
 命名用物理方向的助记（"e"=末尾/右，"s"=起始/左），不用 CSS 逻辑属性名词——本仓库其它地方
 （`paddingLeft`/`marginRight` 等）也一律用物理方向，保持一致（`global-constraints.md`
@@ -264,13 +264,13 @@ CSS 自定义属性，不在测试里重复写死 44。
 ### 8.3 相邻目标不重叠
 
 "不重叠"约束的对象是**相邻的可交互目标**，不是任意视觉元素——热区探入一个没有 `onPress`/回调的
-纯展示元素（如 `Stepper`/`QuantityControl` 中间的数字格）不构成问题。两种处理方式：
+纯展示元素（如 `Stepper` 中间的数字格）不构成问题。两种处理方式：
 
 - **有真实设计间距时**（如 `NoticeBar` CTA 与文案之间的 `space.8`、`Stepper`（`large`）减/加号与
   数字框之间的 `gap-3`）：如果对称扩展的量明显小于间距，或探入的是非交互元素且有安全余量，直接用
   `hit-area-min`/`hit-area-min-y`，不需要额外处理。
 - **贴边/零间距时**（"分段控件"视觉——`Tabs`、`SegmentedFilter` 的等分列，`Stepper`（`small`）/
-  `QuantityControl` 的三段式布局）：只在没有相邻目标的方向扩展。等分列贴边排列的场景用
+  `Stepper variant="shopping"` 的三段式布局）：只在没有相邻目标的方向扩展。等分列贴边排列的场景用
   `hit-area-min-y`（完全不横向扩展，因为任意一侧都可能贴着另一个 tab/分段）；"两个独立按钮中间夹一
   个非交互展示格"的场景用 `hit-area-min-e`/`hit-area-min-s`，让两个按钮各自只往外（远离对方）扩，
   永远不会在中间相遇——不依赖任何具体的像素间距数字，即使间距 token 以后调整也不会重新产生重叠，
@@ -280,7 +280,7 @@ CSS 自定义属性，不在测试里重复写死 44。
 图标扩展量本身就超过这个间距），同样用"钉死贴近的一侧、只往空旷的一侧扩"这条规则
 （`hit-area-min-e`），不需要用 JS 读间距 token 做"扩到间距为止、剩下补到另一侧"这种不对称数学——
 纯 CSS 的钉死规则完整覆盖了这个案例，全部 4 个"贴边/贴近"场景（`NoticeBar`、`Sheet`、
-`Stepper`(small)、`QuantityControl`）复用同一对 `hit-area-min-e`/`hit-area-min-s`。
+`Stepper`(small)、`Stepper variant="shopping"`）复用同一对 `hit-area-min-e`/`hit-area-min-s`。
 
 ### 8.4 裁切祖先（`overflow: hidden`）的处理
 

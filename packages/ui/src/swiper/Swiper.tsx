@@ -71,6 +71,10 @@ export const Swiper = forwardRef<SwiperRef, SwiperProps>(function Swiper(
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
+      onDragStartCapture={(event) => {
+        // 图片的原生拖拽会抢走鼠标序列，导致 antd 的轮播手势无法完成。
+        if (event.target instanceof HTMLImageElement) event.preventDefault()
+      }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

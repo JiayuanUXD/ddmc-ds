@@ -6,6 +6,7 @@ import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { OptionalPressable } from '../pressable/Pressable.js'
 import { navBarMeta } from './nav-bar.meta.js'
+import './nav-bar.css'
 
 export type NavBarLeftAction = 'back' | 'close' | 'none'
 export type NavBarAppearance = 'standard' | 'immersive'
@@ -108,7 +109,7 @@ export function NavBar({
               <OptionalPressable aria-label="购物车" onPress={onCartPress} className="relative flex hit-area-min-y">
                 <Icon name="Cart" size={24} className={iconClassName} />
                 {badge != null && (
-                  <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} bordered className="absolute -top-4 -right-4" />
+                  <Badge type={badge.type ?? 'count'} size="small" count={badge.count} max={badge.max} showZero={badge.showZero} text={badge.text} bordered className="ddmc-nav-bar-badge absolute -top-4 -right-4" />
                 )}
               </OptionalPressable>
             )}

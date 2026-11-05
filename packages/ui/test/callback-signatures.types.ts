@@ -3,7 +3,7 @@
 // 不含任何运行时代码、不会被 Vitest 收集（文件名不匹配 `test/**/*.test.{ts,tsx}`），只依赖
 // `pnpm -r run typecheck`（`tsc -p packages/ui/tsconfig.json`，`include` 覆盖整个 `test/` 目录）
 // 在编译期发现契约与实现"说的不是同一件事"——这正是 final-review.md I1 的核心问题：契约要么没声明
-// payload、实现却传参，要么声明的 payload 与实现实际调用方式不一致（Stepper/QuantityControl 曾经
+// payload、实现却传参，要么声明的 payload 与实现实际调用方式不一致（Stepper 曾经
 // 声明 `{value}` 对象、却用 `onChange(value)` 位置参数调用）。
 //
 // 用法：每个断言 `type _X = Expect<Equal<CallbackParams<XxxProps['onXxx']>, ExpectedTuple>>`——
@@ -22,15 +22,12 @@ import { imageViewerOnIndexChangePayload } from '../src/image-viewer/image-viewe
 import type { InfiniteScrollProps } from '../src/infinite-scroll/InfiniteScroll.js'
 import type { InputProps } from '../src/input/Input.js'
 import { inputOnChangePayload } from '../src/input/input.contract.js'
-import type { LocationBarProps } from '../src/location-bar/LocationBar.js'
 import type { MenuProps } from '../src/menu/Menu.js'
 import { menuOnSelectPayload } from '../src/menu/menu.contract.js'
 import type { NavBarProps } from '../src/nav-bar/NavBar.js'
 import type { NoticeBarProps } from '../src/notice-bar/NoticeBar.js'
 import type { NotificationProps } from '../src/notification/Notification.js'
 import type { OptionalPressableProps, PressableProps } from '../src/pressable/Pressable.js'
-import type { QuantityControlProps } from '../src/quantity-control/QuantityControl.js'
-import { quantityControlOnChangePayload } from '../src/quantity-control/quantity-control.contract.js'
 import { segmentedFilterValueSchema } from '../src/segmented-filter/segmented-filter.contract.js'
 import type { SegmentedFilterProps } from '../src/segmented-filter/SegmentedFilter.js'
 import { selectButtonOnChangePayload } from '../src/select-button/select-button.contract.js'
@@ -101,8 +98,6 @@ type _ImageViewerOnClose = Expect<Equal<CallbackParams<ImageViewerProps['onClose
 // ---- Stepper ----
 type _StepperOnChange = Expect<Equal<CallbackParams<StepperProps['onChange']>, [z.infer<typeof stepperOnChangePayload>]>>
 
-// ---- QuantityControl ----
-type _QuantityControlOnChange = Expect<Equal<CallbackParams<QuantityControlProps['onChange']>, [z.infer<typeof quantityControlOnChangePayload>]>>
 
 // ---- SelectButton ----
 type _SelectButtonOnChange = Expect<Equal<CallbackParams<SelectButtonProps['onChange']>, [z.infer<typeof selectButtonOnChangePayload>]>>
@@ -116,9 +111,6 @@ type _ButtonOnPress = Expect<Equal<CallbackParams<ButtonProps['onPress']>, []>>
 // ---- CartButton ----
 type _CartButtonOnPress = Expect<Equal<CallbackParams<CartButtonProps['onPress']>, []>>
 
-// ---- LocationBar ----
-type _LocationBarOnAddressPress = Expect<Equal<CallbackParams<LocationBarProps['onAddressPress']>, []>>
-type _LocationBarOnMessagePress = Expect<Equal<CallbackParams<LocationBarProps['onMessagePress']>, []>>
 
 // ---- NavBar ----
 type _NavBarOnBack = Expect<Equal<CallbackParams<NavBarProps['onBack']>, []>>

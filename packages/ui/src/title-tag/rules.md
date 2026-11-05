@@ -29,6 +29,8 @@
 | 商品卡片 | `small`（默认，10px） |
 | 商品详情页 | `large`（12px） |
 
+18px 商品标题的连用示例使用 `size="large"`，避免把默认 10px 小号标签与较大的标题混用。用户 2026-11-03 确认：该示例标题使用 type-header-18（18px/22px，字重 500），标签与标题通过 flex、items-center 垂直居中，以 gap-4 预留 4px。示例标签使用 !static 取消行内排版的 1px 基线微调，标题放入 min-w-0 的文字容器，允许自然换行。
+
 ## 决策：6 个业务色登记为组件设计变量，不用局部常量例外
 
 `frenzy`/`trend`/`momSelect`/`dingdongPick`/`meiQiLin` 的背景色与「新品」渐变的两个色标，在色板里都没有精确对应的色阶（标注为「Figma 专属值 — 与色板无精确对应」）。本仓库的架构方案 §3.5 明确「不设局部常量例外：确实需要的特殊值，登记为组件值」，局部常量例外不是本仓库的规则。这 6 个取值已登记为 `packages/tokens/src/component/title-tag.json` 里的 `title-tag.color.frenzy`/`.trend`/`.baby`/`.select`/`.brand-darkred`/`title-tag.gradient.new`，组件内统一通过 `vars.titleTag.color.*`/`vars.titleTag.gradient.new` 引用，不出现字面量颜色。`presale`（预售）的绿色与品牌色完全一致（`#00B740`），引用 `color.brand.default`；两种文字色（白/深色）也都精确对应 `color.text.inverse`/`color.text.primary`，同样引用语义值，没有单独登记组件值。

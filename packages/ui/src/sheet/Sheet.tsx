@@ -9,6 +9,8 @@ import { useDeviceContainer, useDeviceScrollLock } from '../device/index.js'
 import { useOverlayInPlace } from '../device/overlay-in-place-context.js'
 import { Pressable } from '../pressable/Pressable.js'
 import { sheetMeta } from './sheet.meta.js'
+import { useSheetScrollbar } from './use-sheet-scrollbar.js'
+import { useSheetMotion } from './use-sheet-motion.js'
 import './sheet.css'
 
 export type SheetHeight = 'auto' | 'max85'
@@ -27,11 +29,11 @@ export interface SheetProps extends SheetDataAttributes {
   visible: boolean
   /** 标题，居中展示在头部；不传则头部只保留右上角关闭图标 */
   title?: string
-  /** auto=按内容自适应，最高不超过设备容器高度的 85%（默认）；max85=固定为设备容器高度的 85%，内容区域内部滚动 */
+  /** auto=按内容自适应，最小为设备容器高度的 25%、最高 85%（默认）；max85=固定为设备容器高度的 85%，内容区域内部滚动 */
   height?: SheetHeight
   /** 关闭按钮的无障碍名称（CONVENTIONS.md 第 5 节：可覆盖、带默认值），默认「关闭」 */
   closeLabel?: string
-  /** 点遮罩或点关闭图标时触发，由调用方负责把 visible 置为 false */
+  /** 点遮罩、关闭图标、Escape 或下拉达到阈值时触发，由调用方把 visible 置为 false */
   onClose: () => void
   children?: ReactNode
 }
@@ -71,6 +73,10 @@ export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', 
   const panelRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const titleRef = useRef<HTMLSpanElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const thumbRef = useRef<HTMLDivElement>(null)
+  const present = useSheetMotion(visible, inPlace, panelRef, contentRef, container, onClose)
+  useSheetScrollbar(contentRef, trackRef, thumbRef, present, container, children)
   // markers 与 data-ddmc-sheet-height 通过展开一个本地变量传入：Popup 的 TS 类型（PopupBaseProps &
   // NativeProps<'--z-index'>）没有声明 data-* 索引签名，直接写成具名 JSX 属性会被 tsc 拒绝；
   // antd-mobile 的 withNativeProps 在运行时按前缀转发 data-*/aria-* 键到根节点，不检查 TS 类型，
@@ -78,7 +84,7 @@ export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', 
   // dataAttrs（调用方透传的额外 data-* 属性，如骨架的 data-ddmc-template）排在最前面展开，
   // markers/data-ddmc-sheet-height 排在后面——两者都可能出现同名键（如 data-ddmc-version）时，
   // Sheet 自己的组件观测标记必须保留，不能被调用方传入的同名键覆盖。
-  const nativeAttrs = { ...dataAttrs, ...markers, 'data-ddmc-sheet-height': height }
+  const nativeAttrs = { ...dataAttrs, ...markers, 'data-ddmc-sheet-height': height, 'data-ddmc-sheet-motion': inPlace ? 'static' : present ? 'active' : 'hidden' }
 
   // deps 里必须带 container，原因与 Dialog/Menu/ImageViewer 同一处注释一致：`useDeviceContainer()`
   // 挂载瞬间先回退到 document.body，`DeviceProvider` 的 useLayoutEffect 跑完才切到真实设备容器；
@@ -111,7 +117,7 @@ export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', 
 
   useEscape(floating, onClose)
   // 与 Dialog 一致：有遮罩的浮层打开时请求锁定设备框里模板自己的滚动容器（不只是 document.body）
-  useDeviceScrollLock(floating)
+  useDeviceScrollLock(present && !inPlace)
 
   // 就地展示只改这几项（见上面组件说明）；不在上下文里时不传，Popup 用自己的默认值（有遮罩、锁 body 的触摸滚动），与原来逐字一样
   const inPlaceProps = inPlace ? { mask: false, disableBodyScroll: false } : {}
@@ -120,10 +126,10 @@ export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', 
     <Popup
       {...nativeAttrs}
       {...inPlaceProps}
-      visible={visible}
+      visible={present}
       position="bottom"
       className={inPlace ? 'ddmc-sheet ddmc-sheet-in-place' : 'ddmc-sheet'}
-      bodyClassName="ddmc-sheet-body flex flex-col overflow-hidden rounded-t-card"
+      bodyClassName="ddmc-sheet-body flex flex-col overflow-hidden"
       getContainer={inPlace ? null : () => container}
       onMaskClick={onClose}
       showCloseButton={false}
@@ -135,12 +141,15 @@ export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', 
               {title}
             </span>
           )}
-          <Pressable aria-label={closeLabel} onPress={onClose} className="ddmc-sheet-close hit-area-min-s">
-            <Icon name="Close" size={16} className="icon-tertiary" />
+          <Pressable aria-label={closeLabel} onPress={onClose} className="ddmc-sheet-close">
+            <Icon name="Sheet Close" size={24} className="icon-tertiary" />
           </Pressable>
         </div>
-        <div ref={contentRef} className="ddmc-sheet-content">
-          {children}
+        <div className="ddmc-sheet-scroll-area">
+          <div ref={contentRef} className="ddmc-sheet-content">{children}</div>
+          <div ref={trackRef} className="ddmc-sheet-scrollbar" aria-hidden="true" hidden>
+            <div ref={thumbRef} className="ddmc-sheet-scrollbar-thumb" />
+          </div>
         </div>
       </div>
     </Popup>

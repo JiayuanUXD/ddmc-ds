@@ -9,11 +9,9 @@ import type { Demo } from '../../src/contract/index.js'
 import { contracts, demos } from '../../src/index.js'
 import { Input } from '../../src/input/Input.js'
 import { Keyboard } from '../../src/keyboard/Keyboard.js'
-import { LocationBar } from '../../src/location-bar/LocationBar.js'
 import { Notification } from '../../src/notification/Notification.js'
 import { NoticeBar } from '../../src/notice-bar/NoticeBar.js'
 import { Pressable } from '../../src/pressable/Pressable.js'
-import { QuantityControl } from '../../src/quantity-control/QuantityControl.js'
 import { SegmentedFilter } from '../../src/segmented-filter/SegmentedFilter.js'
 import { SelectButton } from '../../src/select-button/SelectButton.js'
 import { SelectButtonOption } from '../../src/select-button/SelectButtonOption.js'
@@ -87,6 +85,28 @@ describe('Pressable 交互', () => {
 })
 
 describe('CartButton 交互', () => {
+  it.each([
+    { size: 'large', disabled: false, icon: 16, left: 5, top: 5, badgeRight: -3 },
+    { size: 'large', disabled: true, icon: 16, left: 4.5, top: 5, badgeRight: -3 },
+    { size: 'medium', disabled: false, icon: 14, left: 4, top: 4, badgeRight: -3 },
+    { size: 'medium', disabled: true, icon: 14, left: 4, top: 4, badgeRight: -2 },
+    { size: 'small', disabled: false, icon: 11, left: 3, top: 3.5, badgeRight: -3 },
+  ] as const)('Figma 原生图标与角标位置：$size，disabled=$disabled', async ({ size, disabled, icon, left, top, badgeRight }) => {
+    const screen = await render(<CartButton size={size} disabled={disabled} badge={{ count: 1 }} onPress={() => {}} />)
+    const root = screen.getByRole('button', { name: '加入购物车' }).element()
+    const rect = root.getBoundingClientRect()
+    const svg = root.querySelector('[data-ddmc-component="Icon"] svg')!
+    const image = svg.getBoundingClientRect()
+    expect(svg.getAttribute('width')).toBe(String(icon))
+    expect(image.width).toBeCloseTo(icon, 2)
+    expect(image.height).toBeCloseTo(icon, 2)
+    expect(image.left - rect.left).toBeCloseTo(left, 2)
+    expect(image.top - rect.top).toBeCloseTo(top, 2)
+    const badge = root.querySelector('[data-ddmc-component="Badge"]')!.getBoundingClientRect()
+    expect(rect.right - badge.right).toBeCloseTo(badgeRight, 2)
+    expect(badge.top - rect.top).toBeCloseTo(-3, 2)
+  })
+
   it('点击触发 onPress（默认态：加入购物车）', async () => {
     const onPress = vi.fn()
     const screen = await render(<CartButton onPress={onPress} />)
@@ -144,10 +164,10 @@ describe('CartButton 交互', () => {
   })
 })
 
-describe('QuantityControl 交互', () => {
+describe('Stepper（导购与购物车统一款） 交互', () => {
   it('点击加号：非受控时展示值 +1，并以 { value } 对象调用 onChange', async () => {
     const onChange = vi.fn()
-    const screen = await render(<QuantityControl defaultValue={3} onChange={onChange} />)
+    const screen = await render(<Stepper variant="shopping" defaultValue={3} onChange={onChange} max={999} />)
     await screen.getByRole('button', { name: '增加' }).click()
     expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 4 })
     await expect.element(screen.getByText('4')).toBeInTheDocument()
@@ -155,7 +175,7 @@ describe('QuantityControl 交互', () => {
 
   it('点击减号：非受控时展示值 -1，并以 { value } 对象调用 onChange', async () => {
     const onChange = vi.fn()
-    const screen = await render(<QuantityControl defaultValue={3} onChange={onChange} />)
+    const screen = await render(<Stepper variant="shopping" defaultValue={3} onChange={onChange} max={999} />)
     await screen.getByRole('button', { name: '减少' }).click()
     expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 2 })
     await expect.element(screen.getByText('2')).toBeInTheDocument()
@@ -163,7 +183,7 @@ describe('QuantityControl 交互', () => {
 
   it('聚焦后按 Enter/Space 触发加号（原生 button 天生可聚焦、可键盘激活）', async () => {
     const onChange = vi.fn()
-    const screen = await render(<QuantityControl defaultValue={3} onChange={onChange} />)
+    const screen = await render(<Stepper variant="shopping" defaultValue={3} onChange={onChange} max={999} />)
     ;(screen.getByRole('button', { name: '增加' }).element() as HTMLElement).focus()
     await userEvent.keyboard('{Enter}')
     expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 4 })
@@ -175,7 +195,7 @@ describe('QuantityControl 交互', () => {
 
   it('到达 min 时减号 aria-disabled（不是原生 disabled），点击不触发 onChange 且不越界', async () => {
     const onChange = vi.fn()
-    const screen = await render(<QuantityControl value={1} min={1} onChange={onChange} />)
+    const screen = await render(<Stepper variant="shopping" value={1} min={1} onChange={onChange} max={999} />)
     const minus = screen.getByRole('button', { name: '减少' })
     await expect.element(minus).toHaveAttribute('aria-disabled', 'true')
     // Playwright 把 aria-disabled="true" 当成不可操作元素，默认拒绝 click（等待它变成"enabled"，
@@ -188,7 +208,7 @@ describe('QuantityControl 交互', () => {
 
   it('到达 max 时加号 aria-disabled（不是原生 disabled），点击不触发 onChange 且不越界', async () => {
     const onChange = vi.fn()
-    const screen = await render(<QuantityControl value={999} max={999} onChange={onChange} />)
+    const screen = await render(<Stepper variant="shopping" value={999} max={999} onChange={onChange} />)
     const plus = screen.getByRole('button', { name: '增加' })
     await expect.element(plus).toHaveAttribute('aria-disabled', 'true')
     await plus.click({ force: true })
@@ -197,7 +217,7 @@ describe('QuantityControl 交互', () => {
 
   it('CONVENTIONS.md §4：焦点停在减号上时数量到达 min，焦点仍留在减号上（不像原生 disabled 那样被甩到 body）', async () => {
     const onChange = vi.fn()
-    const screen = await render(<QuantityControl defaultValue={2} min={1} onChange={onChange} />)
+    const screen = await render(<Stepper variant="shopping" defaultValue={2} min={1} onChange={onChange} max={999} />)
     const minus = screen.getByRole('button', { name: '减少' }).element() as HTMLElement
     minus.focus()
     await userEvent.keyboard('{Enter}')
@@ -210,7 +230,7 @@ describe('QuantityControl 交互', () => {
 
   it('受控模式：点击后 onChange 被调用，但调用方不更新 value 时展示值保持不变（真正受控，不维护内部状态）', async () => {
     const onChange = vi.fn()
-    const screen = await render(<QuantityControl value={3} onChange={onChange} />)
+    const screen = await render(<Stepper variant="shopping" value={3} onChange={onChange} max={999} />)
     await screen.getByRole('button', { name: '增加' }).click()
     expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 4 })
     await expect.element(screen.getByText('3')).toBeInTheDocument()
@@ -218,13 +238,13 @@ describe('QuantityControl 交互', () => {
 
   it('step 越过边界时钳制到 max 才调用 onChange，不是原始越界值', async () => {
     const onChange = vi.fn()
-    const screen = await render(<QuantityControl defaultValue={8} step={5} max={10} onChange={onChange} />)
+    const screen = await render(<Stepper variant="shopping" defaultValue={8} step={5} max={10} onChange={onChange} />)
     await screen.getByRole('button', { name: '增加' }).click()
     expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 10 })
   })
 
   it('itemLabel 传入后无障碍名称带上下文', async () => {
-    const screen = await render(<QuantityControl defaultValue={3} itemLabel="有机鸡蛋" onChange={() => {}} />)
+    const screen = await render(<Stepper variant="shopping" defaultValue={3} itemLabel="有机鸡蛋" onChange={() => {}} max={999} />)
     await expect.element(screen.getByRole('button', { name: '减少有机鸡蛋数量' })).toBeInTheDocument()
     await expect.element(screen.getByRole('button', { name: '增加有机鸡蛋数量' })).toBeInTheDocument()
   })
@@ -232,7 +252,7 @@ describe('QuantityControl 交互', () => {
   it('触控热区：减号/加号各自至少 44×44 且不重叠（final-review.md I5 点名；减号 hit-area-min-s 只往左扩，加号 hit-area-min-e 只往右扩，中间贴边的数字区两侧都钉死为零扩展）', async () => {
     const screen = await render(
       <div style={PROBE_WRAPPER_STYLE}>
-        <QuantityControl defaultValue={3} onChange={() => {}} />
+        <Stepper variant="shopping" defaultValue={3} onChange={() => {}} max={999} />
       </div>,
     )
     const min = touchMinPx()
@@ -247,6 +267,26 @@ describe('QuantityControl 交互', () => {
 })
 
 describe('Stepper 交互', () => {
+  it('导购联动：数量减至 0 恢复加购入口，再加购恢复数量 1', async () => {
+    const demo = demos.Stepper!.find((entry) => entry.name === 'shopping-flow')!
+    const screen = await render(<>{demo.render()}</>)
+    await screen.getByRole('button', { name: '减少', exact: true }).click()
+    await expect.element(screen.getByRole('button', { name: '加入购物车' })).toBeInTheDocument()
+    await screen.getByRole('button', { name: '加入购物车' }).click()
+    await expect.element(screen.getByRole('button', { name: '增加', exact: true })).toBeInTheDocument()
+    await expect.element(screen.getByText('1', { exact: true })).toBeInTheDocument()
+  })
+
+  it('导购达到购买上限时加号不改变数量，减号仍可操作', async () => {
+    const onChange = vi.fn()
+    const screen = await render(<Stepper variant="shopping" defaultValue={1} min={0} max={1} onChange={onChange} />)
+    await expect.element(screen.getByRole('button', { name: '增加', exact: true })).toHaveAttribute('aria-disabled', 'true')
+    await screen.getByRole('button', { name: '增加', exact: true }).click({ force: true })
+    expect(onChange).not.toHaveBeenCalled()
+    await screen.getByRole('button', { name: '减少', exact: true }).click()
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ value: 0 })
+  })
+
   it('点击加号（大，默认 size）：展示值 +1，onChange 收到 { value } 对象', async () => {
     const onChange = vi.fn()
     const screen = await render(<Stepper defaultValue={3} onChange={onChange} />)
@@ -281,7 +321,7 @@ describe('Stepper 交互', () => {
     const minus = screen.getByRole('button', { name: '减少' })
     await expect.element(minus).toHaveAttribute('aria-disabled', 'true')
     // force：Playwright 把 aria-disabled="true" 当不可操作元素，默认拒绝 click；这里就是要验证
-    // "就算真的点了也不会有效果"（commit() 内部的钳制逻辑），见 QuantityControl 同名测试的注释。
+    // "就算真的点了也不会有效果"（commit() 内部的钳制逻辑），见 Stepper（导购与购物车统一款） 同名测试的注释。
     await minus.click({ force: true })
     expect(onChange).not.toHaveBeenCalled()
   })
@@ -1012,89 +1052,6 @@ describe('TabBar 交互', () => {
   })
 })
 
-describe('LocationBar 交互', () => {
-  // fix round 1（P3-R19）：地址按钮不再有覆盖用的静态 aria-label="查看收货地址"，无障碍名称改
-  // 从可见内容（视觉隐藏的"收货地址："前缀 + 地址文案 + 站点文案）算出——按正则匹配地址文案，
-  // 断言"名称包含地址"，不依赖具体拼接出的完整字符串（浏览器合并空白的方式不是这里要测的东西）。
-  const ADDRESS_NAME = /张建创业工坊/
-  // Track C（fix-wave.md）：address/site 改为必填 prop 后，测试不能再靠不传参数借用组件默认值——
-  // 这两个常量就是原来那对默认值，显式传给下面每一个 <LocationBar>，画面/断言与改之前完全一致。
-  const ADDRESS = '张建创业工坊'
-  const SITE = '唐镇站'
-
-  it('点击地址区域触发 onAddressPress', async () => {
-    const onAddressPress = vi.fn()
-    const screen = await render(<LocationBar address={ADDRESS} site={SITE} onAddressPress={onAddressPress} />)
-    await screen.getByRole('button', { name: ADDRESS_NAME }).click()
-    expect(onAddressPress).toHaveBeenCalledTimes(1)
-  })
-
-  it('聚焦地址区域后按 Enter 触发 onAddressPress（原生 button 天生可聚焦、可键盘激活）', async () => {
-    const onAddressPress = vi.fn()
-    const screen = await render(<LocationBar address={ADDRESS} site={SITE} onAddressPress={onAddressPress} />)
-    ;(screen.getByRole('button', { name: ADDRESS_NAME }).element() as HTMLElement).focus()
-    await userEvent.keyboard('{Enter}')
-    expect(onAddressPress).toHaveBeenCalledTimes(1)
-  })
-
-  it('无障碍名称包含可见地址文案（WCAG 2.5.3 label-in-name）', async () => {
-    const screen = await render(<LocationBar address={ADDRESS} site={SITE} onAddressPress={() => {}} />)
-    const name = screen.getByRole('button', { name: ADDRESS_NAME }).element().getAttribute('aria-label')
-    // 不应该再有单独的 aria-label 覆盖；这里再次确认属性本身缺席，名称完全来自内容
-    expect(name).toBeNull()
-  })
-
-  it('没有 onAddressPress 时地址区域不是按钮，也不能被聚焦', async () => {
-    const screen = await render(<LocationBar address={ADDRESS} site={SITE} />)
-    await expect.element(screen.getByRole('button', { name: ADDRESS_NAME })).not.toBeInTheDocument()
-    const icon = screen.container.querySelector('[data-ddmc-component="Icon"]') as HTMLElement
-    const holder = icon.parentElement as HTMLElement
-    holder.focus()
-    expect(document.activeElement).not.toBe(holder)
-  })
-
-  it('点击消息图标触发 onMessagePress', async () => {
-    const onMessagePress = vi.fn()
-    const screen = await render(<LocationBar address={ADDRESS} site={SITE} onMessagePress={onMessagePress} />)
-    await screen.getByRole('button', { name: '消息' }).click()
-    expect(onMessagePress).toHaveBeenCalledTimes(1)
-  })
-
-  it('没有 onMessagePress 时消息图标不是按钮', async () => {
-    const screen = await render(<LocationBar address={ADDRESS} site={SITE} />)
-    await expect.element(screen.getByRole('button', { name: '消息' })).not.toBeInTheDocument()
-  })
-
-  it('福利中心装饰图形不可交互：aria-hidden，显式 focus() 后不会成为 activeElement', async () => {
-    const screen = await render(<LocationBar address={ADDRESS} site={SITE} onAddressPress={() => {}} onMessagePress={() => {}} />)
-    const decoration = screen.container.querySelector('[aria-hidden]') as HTMLElement
-    expect(decoration).toBeTruthy()
-    decoration.focus()
-    expect(document.activeElement).not.toBe(decoration)
-  })
-
-  it('触控热区：地址区域（hit-area-min-y）与消息图标（hit-area-min）的真实可交互元素都至少 44×44', async () => {
-    const screen = await render(
-      <div style={PROBE_WRAPPER_STYLE}>
-        <LocationBar address={ADDRESS} site={SITE} onAddressPress={() => {}} onMessagePress={() => {}} />
-      </div>,
-    )
-    const min = touchMinPx()
-    const addressEl = screen.getByRole('button', { name: ADDRESS_NAME }).element()
-    expectHitBoxHits(addressEl, verticalOnlyHitBox(addressEl, min))
-    const messageEl = screen.getByRole('button', { name: '消息' }).element()
-    expectHitBoxHits(messageEl, symmetricHitBox(messageEl, min))
-  })
-
-  it('相邻可交互目标的触控热区没有重叠（地址区域 vs 消息图标）', async () => {
-    const screen = await render(<LocationBar address={ADDRESS} site={SITE} onAddressPress={() => {}} onMessagePress={() => {}} />)
-    const min = touchMinPx()
-    const addressBox = verticalOnlyHitBox(screen.getByRole('button', { name: ADDRESS_NAME }).element(), min)
-    const messageBox = symmetricHitBox(screen.getByRole('button', { name: '消息' }).element(), min)
-    expect(boxesOverlap(addressBox, messageBox), `地址热区 ${JSON.stringify(addressBox)} 与消息热区 ${JSON.stringify(messageBox)} 不应重叠`).toBe(false)
-  })
-})
-
 describe('Tabs 交互（自动激活：task-12-rulings.md 裁决 2，与 TabBar 的手动激活相反）', () => {
   const ITEMS = [
     { key: 'detail', label: '详情' },
@@ -1205,7 +1162,7 @@ describe('SegmentedFilter 交互（不是 tablist：task-12-rulings.md 裁决 3�
     const onChange = vi.fn()
     const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'default', order: 'default' }} onChange={onChange} />)
     await screen.getByRole('button', { name: '价格' }).click()
-    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'price', order: 'default' })
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'price', order: 'ascending' })
   })
 
   it('aria-pressed 反映选中状态', async () => {
@@ -1219,7 +1176,7 @@ describe('SegmentedFilter 交互（不是 tablist：task-12-rulings.md 裁决 3�
     const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'default', order: 'default' }} onChange={onChange} />)
     ;(screen.getByRole('button', { name: '价格' }).element() as HTMLElement).focus()
     await userEvent.keyboard('{Enter}')
-    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'price', order: 'default' })
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'price', order: 'ascending' })
   })
 
   it('聚焦后按 Space 也能触发', async () => {
@@ -1227,10 +1184,10 @@ describe('SegmentedFilter 交互（不是 tablist：task-12-rulings.md 裁决 3�
     const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'default', order: 'default' }} onChange={onChange} />)
     ;(screen.getByRole('button', { name: '价格' }).element() as HTMLElement).focus()
     await userEvent.keyboard(' ')
-    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'price', order: 'default' })
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'price', order: 'ascending' })
   })
 
-  it('排序循环：default→ascending→descending→default，可访问名称精确随之变化（无障碍名称是单一 sr-only 文本节点，不含浏览器在元素边界插入的多余空格）', async () => {
+  it('排序循环：default→ascending→descending→ascending，可访问名称精确随之变化（无障碍名称是单一 sr-only 文本节点，不含浏览器在元素边界插入的多余空格）', async () => {
     const onChange = vi.fn()
     const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'price', order: 'default' }} onChange={onChange} />)
 
@@ -1243,9 +1200,15 @@ describe('SegmentedFilter 交互（不是 tablist：task-12-rulings.md 裁决 3�
     await expect.element(screen.getByRole('button', { name: '价格，降序' })).toBeInTheDocument()
 
     await screen.getByRole('button', { name: '价格，降序' }).click()
-    expect(onChange).toHaveBeenLastCalledWith({ key: 'price', order: 'default' })
-    await expect.element(screen.getByRole('button', { name: '价格' })).toBeInTheDocument()
+    expect(onChange).toHaveBeenLastCalledWith({ key: 'price', order: 'ascending' })
+    await expect.element(screen.getByRole('button', { name: '价格，升序' })).toBeInTheDocument()
     expect(onChange).toHaveBeenCalledTimes(3)
+    const selected = screen.getByRole('button', { name: '价格，升序' }).element()
+    expect(selected.querySelectorAll('.icon-brand')).toHaveLength(1)
+    const arrows = selected.querySelector('.ddmc-sort-arrows')!
+    expect(arrows.getBoundingClientRect().width).toBe(12)
+    expect(arrows.getBoundingClientRect().height).toBe(12)
+    expect(getComputedStyle(arrows).gap).toBe('0.75px')
   })
 
   it('点击当前选中且不可排序的项：不触发 onChange（原地不动）', async () => {
@@ -1259,7 +1222,7 @@ describe('SegmentedFilter 交互（不是 tablist：task-12-rulings.md 裁决 3�
     const onChange = vi.fn()
     const screen = await render(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'price', order: 'ascending' }} onChange={onChange} />)
     await screen.getByRole('button', { name: '销量' }).click()
-    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'sales', order: 'default' })
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ key: 'sales', order: 'ascending' })
   })
 
   it('真实可交互元素纵向触控热区至少 44px（内容 42px，hit-area-min-y 扩展后达标）', async () => {

@@ -37,8 +37,8 @@ describe('nextSortOrder（纯函数：排序循环）', () => {
   it('升序 → 降序', () => {
     expect(nextSortOrder('ascending')).toBe('descending')
   })
-  it('降序 → 默认', () => {
-    expect(nextSortOrder('descending')).toBe('default')
+  it('降序 → 升序', () => {
+    expect(nextSortOrder('descending')).toBe('ascending')
   })
 })
 
@@ -113,11 +113,11 @@ describe('SegmentedFilter（SSR 渲染：不是 tablist，每项是真正的 but
     expect((priceButton.match(/text-disabled/g) ?? []).length).toBe(2)
   })
 
-  it('箭头配色：选中且 sortable 且 order 为 default 时，两个箭头都是 icon-brand（绿）——不是灰色', () => {
+  it('箭头配色：选中且 sortable 且 order 为 default 时，未指定方向时两个箭头均未激活', () => {
     const html = renderToStaticMarkup(<SegmentedFilter items={ITEMS} defaultValue={{ key: 'price', order: 'default' }} onChange={() => {}} />)
     const priceButton = sliceButtonFrom(html, buttonOpenTag(html, '价格'))
-    expect((priceButton.match(/icon-brand/g) ?? []).length).toBe(2)
-    expect(priceButton).not.toContain('text-disabled')
+    expect(priceButton).not.toContain('icon-brand')
+    expect((priceButton.match(/text-disabled/g) ?? []).length).toBe(2)
   })
 
   it('箭头配色：升序时只有上箭头 icon-brand，下箭头 text-disabled', () => {

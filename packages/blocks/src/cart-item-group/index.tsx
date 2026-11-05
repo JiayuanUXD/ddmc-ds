@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { OptionalPressable, QuantityControl, SelectButtonOption } from '@ddmc-ds/ui'
+import { OptionalPressable, Stepper, SelectButtonOption } from '@ddmc-ds/ui'
 import { Price } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import { cartItemGroupDef } from './cart-item-group.contract.js'
@@ -153,7 +153,9 @@ export const cartItemGroupBlock = defineBlock({
                       </div>
                       {/* 没有接 onChange 时改用 defaultValue（非受控）：CONVENTIONS §3 允许"不传 onChange
                           也能用"，但受控的 value + 缺席的 onChange 会让加减号变成点了没反应的控件 */}
-                      <QuantityControl
+                      <Stepper
+                        variant="shopping"
+                        max={999}
                         {...(changeQuantity
                           ? { value: quantityOf(item) }
                           : { defaultValue: quantityOf(item) })}

@@ -21,6 +21,160 @@
         }
       },
       "$description": "半屏面板标题行固定高度 54px（居中标题 + 右上角关闭图标，Figma AJikPirZmrpaP59L6Gqhnn 25708:144098），不在通用 space/size 阶梯里，登记为组件值"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{dimension.18}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·顶部圆角",
+          "provisional": true
+        }
+      },
+      "$description": "顶部左右圆角 18px，用户 2026-11-03 确认；Figma kBnCmJtYP9Z5XeuHcjljPt 3334:123558。复用 dimension.18，底部保持直角。"
+    },
+    "min-height": {
+      "$type": "number",
+      "$value": 0.25,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·自适应最小高度比例",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-03 确认：默认 auto 模式最小高度为设备屏幕高度的 25%，内容增加时向上撑高，最大仍为 85%。登记无单位比例，供 CSS 换算百分比。"
+    },
+    "enter-duration": {
+      "$type": "duration",
+      "$value": "500ms",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·面板滑入时长",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：面板滑入时长，原始值 500ms。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。"
+    },
+    "exit-duration": {
+      "$type": "duration",
+      "$value": "300ms",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·面板滑出时长",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：面板滑出时长，原始值 300ms。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。"
+    },
+    "mask-enter-duration": {
+      "$type": "duration",
+      "$value": "350ms",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·蒙层淡入时长",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：蒙层淡入时长，原始值 350ms。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。"
+    },
+    "mask-exit-duration": {
+      "$type": "duration",
+      "$value": "150ms",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·蒙层淡出时长",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：蒙层淡出时长，原始值 150ms。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。"
+    },
+    "return-duration": {
+      "$type": "duration",
+      "$value": "240ms",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·手势回位时长",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：手势回位时长，原始值 240ms。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。"
+    },
+    "enter-easing": {
+      "$type": "string",
+      "$value": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·面板滑入曲线",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：面板滑入曲线，原始值 cubic-bezier(0.32, 0.72, 0, 1)。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。"
+    },
+    "exit-easing": {
+      "$type": "string",
+      "$value": "ease-in",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·退出曲线",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：退出曲线，原始值 ease-in。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。"
+    },
+    "mask-enter-easing": {
+      "$type": "string",
+      "$value": "ease-out",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·蒙层淡入曲线",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：蒙层淡入曲线，原始值 ease-out。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。"
+    },
+    "dismiss-distance": {
+      "$type": "dimension",
+      "$value": "150px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·手势关闭距离",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：手势关闭距离，原始值 150px。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。"
+    },
+    "dismiss-velocity": {
+      "$type": "number",
+      "$value": 600,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·手势关闭速度",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：手势关闭速度，原始值 600px/s。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。"
+    },
+    "damping-ratio": {
+      "$type": "number",
+      "$value": 1,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·回位阻尼比",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：回位阻尼比，原始值 1。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。"
+    },
+    "scrollbar-color": {
+      "$type": "color",
+      "$value": "{color.neutral.300}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·滚动滑块颜色",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-03 指定滑块颜色 #B3B3B3，宽度沿用 3px；高度由可视区域与内容总高度的比例决定。"
     }
   }
 }

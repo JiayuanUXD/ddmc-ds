@@ -1,0 +1,1 @@
+价格会员标识原生素材：Figma Uj1oD0tCaUB7X71nbJKpWw。member-large.svg 来源 9:1235（内层 8:107）；member-small.svg 来源 9:1634；member-cart.svg 来源 9:1663；member-estimate.svg 来源 9:1859。素材按 get_design_context 提供的原始 SVG 下载，未改路径和原生宽高。大标识/预估标识以原图层百分比定位，紧凑/购物车标识保留原生尺寸。预估价格右箭头复用现有 Icon Right 2 12px，对应 9:1858 中的 1052:23600。

@@ -32,7 +32,7 @@ export interface BadgeProps {
   showZero?: boolean
   /** text 类型：显示的文字，如 "上新啦"。默认 "标签" */
   text?: string
-  /** 是否显示 1px 白色描边，叠加在深色/图片背景上时使用。默认 false */
+  /** 是否显示 0.5px 白色内描边。默认 true，可显式传 false 关闭 */
   bordered?: boolean
   /** 无障碍名称覆盖：dot 类型默认不朗读（装饰性），传入后改为朗读该文案；count 类型溢出时默认已有
    * "超过 <max>" 的中文朗读，一般不需要传 */
@@ -43,9 +43,8 @@ export interface BadgeProps {
 const markers = componentMarkers(badgeMeta)
 
 const BORDER_STYLE: CSSProperties = {
-  borderWidth: vars.size['1'],
-  borderStyle: 'solid',
-  borderColor: vars.color.text.inverse,
+  // inset 阴影保留半像素宽度，不占用文字空间或改变角标外尺寸。
+  boxShadow: `inset 0 0 0 ${vars.size['0-5']} ${vars.color.text.inverse}`,
 }
 
 const DOT_SIZE: Record<BadgeSize, string> = {
@@ -78,7 +77,7 @@ export function Badge({
   max = 99,
   showZero = false,
   text,
-  bordered = false,
+  bordered = true,
   'aria-label': ariaLabelProp,
   className,
 }: BadgeProps) {

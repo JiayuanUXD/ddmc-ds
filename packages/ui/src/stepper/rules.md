@@ -4,15 +4,25 @@
 
 ## 什么时候用
 
+- 导购链路点击加购入口后调整商品数量，使用 `variant="shopping"`。
+
 独立于购物车的通用数量输入（订单填写、菜谱份数、预约人数等）。
 
 ## 什么时候不用
 
-- 购物车内已加购商品数量调整 → 用 `QuantityControl`
+- 购物车内已加购商品数量调整 → 使用 `variant="shopping"`，显式传 `max={999}`
 
 ## 变体选择
 
-**`size`（类型）：**
+**`variant`（样式）：**
+
+| 场景 | variant |
+|---|---|
+| 通用数量选择 | `default`，再通过 size 选大／小 |
+| 导购链路加购后 | `shopping` |
+| 购物车内数量调整 | `shopping`，显式传 max={999} 保留原上限 |
+
+**`size`（类型，仅 default 生效）：**
 
 | 场景 | size |
 |------|------|
@@ -32,9 +42,9 @@
 
 ## 关键 Props
 
-- **`value`/`defaultValue`/`onChange?({ value })`**：受控/非受控数量（裁决 3），语义与 `QuantityControl` 一致；对象参数、可选（CONVENTIONS.md §1/§3）。
+- **`value`/`defaultValue`/`onChange?({ value })`**：受控/非受控数量（裁决 3），所有变体语义一致；对象参数、可选（CONVENTIONS.md §1/§3）。
 - **`itemLabel`**：可选的条目上下文（CONVENTIONS.md §5），让减/加号无障碍名称带上下文，如 `itemLabel="有机鸡蛋"` → "减少有机鸡蛋数量"/"增加有机鸡蛋数量"；不传时是"减少"/"增加"。
-- **`min`**：默认 `1`。这里补上真正的钳制语义，`min` 默认取跟 `QuantityControl` 一致的 `1`（大多数「数量」场景不允许到 0）。
+- **`min`**：默认 `1`。这里补上真正的钳制语义，`min` 默认取 `1`（大多数「数量」场景不允许到 0）。
 - **`max`**：默认无上限。fix round 1 之前给过一个 `99` 的兜底默认值，但那是凭空发明的数字（业务场景的库存、人数上限千差万别，`99` 既不保守也不宽松，纯属巧合）；改成不设上限。业务场景需要上限（库存、人数上限等）时必须显式传入 `max`，组件不再替调用方兜底。
 - **`step`**：默认 `1`。
 - **`disabled`**：对应 Figma「无法修改」，加减都禁用，用于只读展示（示例：`<Stepper disabled value={order.qty} />`）。
@@ -48,7 +58,7 @@
 
 ## 决策：键盘模型——按钮是唯一的可聚焦目标，数字只读
 
-裁决 1 给了两种模式：数字做成可编辑的 `role="spinbutton"`，或者数字只读、按钮是键盘焦点目标。无论大/小类型，数量都只做展示、不支持输入。选第二种模式，做法与 `QuantityControl` 完全一致：数字不可交互，加减号是 `Pressable`，无障碍名称默认「减少」「增加」（传 `itemLabel` 后变成"减少{itemLabel}数量"/"增加{itemLabel}数量"，CONVENTIONS.md §5），数字展示区 `aria-live="polite"` + `aria-atomic="true"`。
+裁决 1 给了两种模式：数字做成可编辑的 `role="spinbutton"`，或者数字只读、按钮是键盘焦点目标。无论大/小类型，数量都只做展示、不支持输入。选第二种模式，所有变体一致：数字不可交互，加减号是 `Pressable`，无障碍名称默认「减少」「增加」（传 `itemLabel` 后变成"减少{itemLabel}数量"/"增加{itemLabel}数量"，CONVENTIONS.md §5），数字展示区 `aria-live="polite"` + `aria-atomic="true"`。
 
 ## 决策：value/min/max 是本次新增的语义
 
@@ -64,7 +74,7 @@
 
 fix round 1（P3-R10）补齐了这个缺口：新增 `Minuses`（`src/icon/svg/Minuses/{12,16,24,32}.svg`），做法是取同尺寸 `Pluses` 路径里横杠的那一段——例如 12px 的 `Pluses` 路径是 `M6 10V6V2M10 6H2`（竖线 + 横线两段），`Minuses` 只保留横线段 `M10 6H2`；viewBox、`stroke-width`、`stroke-linecap`、颜色属性写法都与同尺寸 `Pluses` 逐字段对齐，四个尺寸都补齐（Icon 图库按族展示全部尺寸，即使 Stepper 本身只用到 12px 这一档）。Stepper 的减号现在改用 `Minuses`，与加号的裸十字粗细、风格完全一致，`large` 类型（本身透明无边框）不再有减号比加号"更重"的残留视觉不对称。
 
-`QuantityControl` 的减号继续用 `circle-Minus`，不受这次改动影响：它的圆环是有意保留的，对应设计稿减号本身就有的绿色描边（见 `quantity-control/rules.md`「决策」），不是这里说的"多余外框"问题。
+导购与购物车统一款使用原生 14px 的 `Minuses` 与 `Pluses`，按钮外形复用加购按钮轮廓。
 
 ## 决策：小类型中间数字格不设固定宽度
 
@@ -117,8 +127,8 @@ import { Stepper } from '@ddmc-ds/ui'
 
 ## 常见误用
 
-- 在购物车内使用步进器 → 购物车只用 `QuantityControl`（步进器没有购物车联动语义）
-- 大型步进器嵌进紧凑列表行 → 用 `small` 类型或换 `QuantityControl`
+- 在购物车内使用通用样式 → 使用 `variant="shopping"` 并按业务上限传入 `max`
+- 大型步进器嵌进紧凑列表行 → 用 `small` 类型；购物车使用 `variant="shopping"`
 - 不同页面混用大/小类型导致风格不统一
 - 需要上限（库存、人数等）却没有显式传 `max`——组件默认无上限，不会替调用方兜底
 
@@ -126,5 +136,27 @@ import { Stepper } from '@ddmc-ds/ui'
 
 | 场景 | 替代组件 |
 |------|---------|
-| 购物车内数量调整 | `QuantityControl` |
+| 购物车内数量调整 | `Stepper variant="shopping"` |
 | 首次加购 | `CartButton` |
+
+## 导购链路变体（用户截图，2026-11-04）
+
+`variant="shopping"` 用于点击加购 icon 后的商品数量调整。按用户截图复用已有的 69×22px 数量控件尺寸，减号为绿色圆角描边，中间数字 14px，加号为绿色实心白图标；达到 max 后加号灰色禁用。主题颜色复用导购加购入口与数量控件的现有变量。
+
+此变体为固定尺寸，size 仅影响 default 变体。数量、边界、回调和键盘行为复用 Stepper。导购入口与步进器的切换由业务层控制：传 min={0}，onChange 收到 0 后恢复 CartButton；再次加购后数量设为 1。购物车内禁止减至 0 的场景继续传 min={1}。
+
+页面示例分别展示正常与达到购买上限两态，以及减到 0 / 再加购的完整联动。
+
+导购变体的加减按钮共用 CartButton 中号的原始 22px 连续曲线 SVG 轮廓：加号为实心，减号通过同轮廓内缩 1px 得到描边；不再使用普通 radius.8 圆角。按钮触控区域保持独立，遮罩只用于背景层。
+
+## 导购与购物车统一（2026-11-04）
+
+用户确认删除购物车独立样式，统一为 `variant="shopping"`。导购加购后、购物车内数量调整均使用与中尺寸加购按钮一致的圆角轮廓和原生 14px 加减图标。购物车仍显式传 `min={1}`、`max={999}`，边界行为保持不变；导购是否在数量为 0 时恢复加购入口由业务层决定。
+
+```tsx
+import { Stepper } from '@ddmc-ds/ui'
+
+<Stepper variant="shopping" value={quantity} min={1} max={999} onChange={({ value }) => setQuantity(value)} />
+```
+
+最小宽度使用 `stepper.shopping-min-width`（69px）；按钮尺寸复用 `cart-button.size-medium`（22px），禁用填充复用 `cart-button.disabled-fill`。原 stepper.cart-* 均已替换并删除，浅深色取值保持不变。数量较长时允许扩展宽度；减号/加号分别使用 hit-area-min-s / hit-area-min-e，触控热区不重叠。

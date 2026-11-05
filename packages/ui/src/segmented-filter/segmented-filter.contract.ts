@@ -10,7 +10,7 @@ const segmentedFilterItemSchema = z.object({
   sortable: z.boolean().optional().meta({
     label: '可排序',
     description:
-      'true 时，这一项被选中后再次点击会在 default（默认）→ascending（升序）→descending（降序）→default 之间循环切换，并显示方向箭头；不传或 false 时点击只切换选中项，不显示箭头',
+      'true 时，这一项被选中后再次点击会在 default（默认）→ascending（升序）→descending（降序）→ascending（升序） 之间循环切换，并显示方向箭头；不传或 false 时点击只切换选中项，不显示箭头',
   }),
 })
 
@@ -28,7 +28,7 @@ export const segmentedFilterContract = defineContract({
   label: '分段筛选器',
   layer: 'ui',
   status: 'stable',
-  summary: '列表页顶部的多维度筛选/排序条，等宽分段；可排序项在默认/升序/降序间循环切换，显示方向箭头',
+  summary: '列表页顶部的多维度筛选/排序条，等宽分段；可排序项首次点击进入升序，之后升序/降序交替，显示方向箭头',
   source: 'packages/ui/src/segmented-filter',
   props: z.object({
     items: z.array(segmentedFilterItemSchema).meta({ label: '筛选项列表' }),
@@ -46,14 +46,12 @@ export const segmentedFilterContract = defineContract({
       name: 'onChange',
       label: '切换回调',
       description:
-        '点击某一项触发：不是当前选中项时，切到它并把排序状态复位为 default；是当前选中项且 sortable 时，在 default→ascending→descending→default 之间循环；是当前选中项但不 sortable 时不触发。可选，不传时仍可通过 defaultValue 切换（非受控）',
+        '点击某一项触发：不是当前选中项时，可排序项进入 ascending，普通项复位为 default；是当前选中项且 sortable 时，在 default→ascending→descending→ascending 之间循环；是当前选中项但不 sortable 时不触发。可选，不传时仍可通过 defaultValue 切换（非受控）',
       payload: segmentedFilterValueSchema,
     },
   ],
   // Track E（PARK-2，final-review.md）：3 个既有 variants 没有覆盖"可排序项被选中、但还没点第二次
-  // 进入升/降序"这个状态——SegmentedFilter.tsx 第 126-130 行 `bothGreen` 分支（选中且 sortable 且
-  // order 仍是 default 时，上下箭头都渲染成品牌绿，不是灰色）此前完全没有示例/截图覆盖到。
-  states: [{ name: 'selected-sortable-default', label: '选中且可排序·未排序（双箭头高亮）' }],
+  states: [{ name: 'selected-sortable-default', label: '选中且可排序·未排序（箭头未激活）' }],
   variants: [
     {
       name: 'default',

@@ -11,6 +11,8 @@
 // `packages/biz/src/index.ts`（主入口，给浏览器/Vite 环境用）的 `contracts` 直接从这里
 // `export { contracts } from './contracts.js'` 重新导出，不再手写第二份数组。
 import type { ZodRawShape } from 'zod'
+import { priceTextTagContract } from './price-text-tag/price-text-tag.contract.js'
+import { locationBarContract } from './location-bar/location-bar.contract.js'
 import type { Contract } from '@ddmc-ds/ui/contracts'
 import { addToCartBarContract } from './add-to-cart-bar/add-to-cart-bar.contract.js'
 import { couponCardContract } from './coupon-card/coupon-card.contract.js'
@@ -20,6 +22,7 @@ import { memberBadgeContract } from './member-badge/member-badge.contract.js'
 import { mindBeltContract } from './mind-belt/mind-belt.contract.js'
 import { moduleTitleContract } from './module-title/module-title.contract.js'
 import { priceContract } from './price/price.contract.js'
+import { frenzyPriceTagContract } from './frenzy-price-tag/frenzy-price-tag.contract.js'
 import { marketingTagSchema, productCardContract } from './product-card/product-card.contract.js'
 import { searchBarContract } from './search-bar/search-bar.contract.js'
 import { iconGridContract } from './icon-grid/icon-grid.contract.js'
@@ -39,6 +42,9 @@ export {
   moduleTitleContract,
   marketingTagSchema,
   priceContract,
+  priceTextTagContract,
+  locationBarContract,
+  frenzyPriceTagContract,
   productCardContract,
   productInfoListContract,
   searchBarContract,
@@ -48,6 +54,9 @@ export {
 /** 本包全部组件的契约，供 node 端工具消费（清单生成脚本、页面校验器等） */
 export const contracts: Contract<ZodRawShape>[] = [
   priceContract,
+  priceTextTagContract,
+  locationBarContract,
+  frenzyPriceTagContract,
   mindBeltContract,
   couponCardContract,
   addToCartBarContract,

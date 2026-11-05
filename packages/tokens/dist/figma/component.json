@@ -156,6 +156,22 @@
         }
       }
     },
+    "fill": {
+      "$type": "color",
+      "$value": "#01C435",
+      "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 1:35；2026-11-04 读取原始设计，默认按钮主体色 #01C435，与用户此前提供的截图一致。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车按钮·默认填充色",
+          "provisional": true,
+          "figmaPath": "cart-button/fill",
+          "modes": {
+            "light": "#01C435",
+            "dark": "#00B740"
+          }
+        }
+      }
+    },
     "oos-stroke": {
       "$type": "color",
       "$value": "#DCDCDC",
@@ -984,6 +1000,18 @@
         }
       }
     },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{dimension.18}",
+      "$description": "用户 2026-11-04 确认弹窗圆角为 18px；由 dimension.18 推导，四角一致。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "弹窗·圆角",
+          "provisional": true,
+          "figmaPath": "dialog/radius"
+        }
+      }
+    },
     "width": {
       "$type": "dimension",
       "$value": "320px",
@@ -1545,6 +1573,32 @@
           "label": "金刚位·标准图标尺寸",
           "provisional": true,
           "figmaPath": "icon-grid/standard-icon-size"
+        }
+      }
+    }
+  },
+  "icon": {
+    "size-11": {
+      "$type": "dimension",
+      "$value": "11px",
+      "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 1:72，用户 2026-11-04 指定加购 icon；完整原始 Cart SVG 的原生尺寸为 11px，仅用于购物车精确尺寸，不缩放其它图标。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "图标·购物车精确尺寸·11",
+          "provisional": true,
+          "figmaPath": "icon/size-11"
+        }
+      }
+    },
+    "size-14": {
+      "$type": "dimension",
+      "$value": "{dimension.14}",
+      "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 1:77 的 Cart 原生尺寸 14px，由 dimension.14 推导；2026-11-04 导购加减符号同样采用 14px 原生画布，避免缩放其它尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "图标·原生尺寸·14",
+          "provisional": true,
+          "figmaPath": "icon/size-14"
         }
       }
     }
@@ -2493,6 +2547,20 @@
             "light": "#FFF5F5",
             "dark": "#352020"
           }
+        }
+      }
+    }
+  },
+  "price": {
+    "label-opacity": {
+      "$type": "number",
+      "$value": 0.93,
+      "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 9:1522，红底标签白字 opacity 0.93。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格·红底标签文字透明度",
+          "provisional": true,
+          "figmaPath": "price/label-opacity"
         }
       }
     }
@@ -3873,44 +3941,6 @@
       }
     }
   },
-  "quantity-control": {
-    "button-size": {
-      "$type": "dimension",
-      "$value": "22px",
-      "$description": "减号/加号按钮宽高 22，同时复用为整体高度（与按钮高度相同，同一个 22，Figma An7YbG0EWIpL2ha3r1Wd0B 14475:13875）；不在通用 dimension 阶梯里",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "加减号·按钮宽高",
-          "provisional": true,
-          "figmaPath": "quantity-control/button-size"
-        }
-      }
-    },
-    "disabled-fill": {
-      "$type": "color",
-      "$value": "{color.neutral.200}",
-      "$description": "加号到达 max 时的灰色实心填充 dark.black20（可用时为 accentGreen.primary，Figma An7YbG0EWIpL2ha3r1Wd0B 14475:13875），与 color.neutral.200（色板 dark.black20，#CCCCCC）同值，也与 cart-button.disabled-fill 同值同语义（两个组件各自独立登记，见 component-standard.md 规则 4）；语义层没有把这个中性灰暴露成背景色工具类（TL_PRIMITIVE 禁止组件代码直接引用 color.neutral.*），登记为组件值",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "加减号·加号禁用填充色",
-          "provisional": true,
-          "figmaPath": "quantity-control/disabled-fill"
-        }
-      }
-    },
-    "width": {
-      "$type": "dimension",
-      "$value": "69px",
-      "$description": "整体固定尺寸 69×22 的宽 69（Figma An7YbG0EWIpL2ha3r1Wd0B 14475:13875），无变体；不在通用 dimension 阶梯里",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "加减号·整体宽度",
-          "provisional": true,
-          "figmaPath": "quantity-control/width"
-        }
-      }
-    }
-  },
   "review-area": {
     "green-tag-bg": {
       "$type": "color",
@@ -4085,6 +4115,32 @@
       }
     }
   },
+  "segmented-filter": {
+    "sort-arrow-height": {
+      "$type": "dimension",
+      "$value": "4.5px",
+      "$description": "为在 12×12px 内居中容纳两枚三角形与 0.75px 间距，紧凑三角形可见高度取 4.5px；原生 12px 画布只裁去透明留白，不缩放。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分段筛选器·单个排序箭头高度",
+          "provisional": true,
+          "figmaPath": "segmented-filter/sort-arrow-height"
+        }
+      }
+    },
+    "sort-gap": {
+      "$type": "dimension",
+      "$value": "0.75px",
+      "$description": "用户 2026-11-04 指定整体 12×12px，上下箭头间距 0.75px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分段筛选器·排序箭头间距",
+          "provisional": true,
+          "figmaPath": "segmented-filter/sort-gap"
+        }
+      }
+    }
+  },
   "select-button": {
     "disabled-fill": {
       "$type": "color",
@@ -4210,6 +4266,90 @@
     }
   },
   "sheet": {
+    "damping-ratio": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：回位阻尼比，原始值 1。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·回位阻尼比",
+          "provisional": true,
+          "figmaPath": "sheet/damping-ratio"
+        }
+      }
+    },
+    "dismiss-distance": {
+      "$type": "dimension",
+      "$value": "150px",
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：手势关闭距离，原始值 150px。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·手势关闭距离",
+          "provisional": true,
+          "figmaPath": "sheet/dismiss-distance"
+        }
+      }
+    },
+    "dismiss-velocity": {
+      "$type": "number",
+      "$value": 600,
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：手势关闭速度，原始值 600px/s。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·手势关闭速度",
+          "provisional": true,
+          "figmaPath": "sheet/dismiss-velocity"
+        }
+      }
+    },
+    "enter-duration": {
+      "$type": "number",
+      "$value": 500,
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：面板滑入时长，原始值 500ms。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·面板滑入时长",
+          "provisional": true,
+          "figmaPath": "sheet/enter-duration"
+        }
+      }
+    },
+    "enter-easing": {
+      "$type": "string",
+      "$value": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：面板滑入曲线，原始值 cubic-bezier(0.32, 0.72, 0, 1)。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·面板滑入曲线",
+          "provisional": true,
+          "figmaPath": "sheet/enter-easing"
+        }
+      }
+    },
+    "exit-duration": {
+      "$type": "number",
+      "$value": 300,
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：面板滑出时长，原始值 300ms。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·面板滑出时长",
+          "provisional": true,
+          "figmaPath": "sheet/exit-duration"
+        }
+      }
+    },
+    "exit-easing": {
+      "$type": "string",
+      "$value": "ease-in",
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：退出曲线，原始值 ease-in。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·退出曲线",
+          "provisional": true,
+          "figmaPath": "sheet/exit-easing"
+        }
+      }
+    },
     "header-height": {
       "$type": "dimension",
       "$value": "54px",
@@ -4222,6 +4362,42 @@
         }
       }
     },
+    "mask-enter-duration": {
+      "$type": "number",
+      "$value": 350,
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：蒙层淡入时长，原始值 350ms。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·蒙层淡入时长",
+          "provisional": true,
+          "figmaPath": "sheet/mask-enter-duration"
+        }
+      }
+    },
+    "mask-enter-easing": {
+      "$type": "string",
+      "$value": "ease-out",
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：蒙层淡入曲线，原始值 ease-out。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·蒙层淡入曲线",
+          "provisional": true,
+          "figmaPath": "sheet/mask-enter-easing"
+        }
+      }
+    },
+    "mask-exit-duration": {
+      "$type": "number",
+      "$value": 150,
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：蒙层淡出时长，原始值 150ms。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·蒙层淡出时长",
+          "provisional": true,
+          "figmaPath": "sheet/mask-exit-duration"
+        }
+      }
+    },
     "max-height": {
       "$type": "number",
       "$value": 0.85,
@@ -4231,6 +4407,54 @@
           "label": "半屏面板·最大高度比例",
           "provisional": true,
           "figmaPath": "sheet/max-height"
+        }
+      }
+    },
+    "min-height": {
+      "$type": "number",
+      "$value": 0.25,
+      "$description": "用户 2026-11-03 确认：默认 auto 模式最小高度为设备屏幕高度的 25%，内容增加时向上撑高，最大仍为 85%。登记无单位比例，供 CSS 换算百分比。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·自适应最小高度比例",
+          "provisional": true,
+          "figmaPath": "sheet/min-height"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{dimension.18}",
+      "$description": "顶部左右圆角 18px，用户 2026-11-03 确认；Figma kBnCmJtYP9Z5XeuHcjljPt 3334:123558。复用 dimension.18，底部保持直角。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·顶部圆角",
+          "provisional": true,
+          "figmaPath": "sheet/radius"
+        }
+      }
+    },
+    "return-duration": {
+      "$type": "number",
+      "$value": 240,
+      "$description": "用户 2026-11-03 提供的 Bottom Sheet 动效规范截图：手势回位时长，原始值 240ms。回位采用阻尼比为 1 的临界阻尼曲线；位移随面板实际高度计算，不固定为示例的 742px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·手势回位时长",
+          "provisional": true,
+          "figmaPath": "sheet/return-duration"
+        }
+      }
+    },
+    "scrollbar-color": {
+      "$type": "color",
+      "$value": "{color.neutral.300}",
+      "$description": "用户 2026-11-03 指定滑块颜色 #B3B3B3，宽度沿用 3px；高度由可视区域与内容总高度的比例决定。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·滚动滑块颜色",
+          "provisional": true,
+          "figmaPath": "sheet/scrollbar-color"
         }
       }
     }
@@ -4437,6 +4661,18 @@
           "label": "步进器·数字框宽度-大",
           "provisional": true,
           "figmaPath": "stepper/count-box-width-large"
+        }
+      }
+    },
+    "shopping-min-width": {
+      "$type": "dimension",
+      "$value": "69px",
+      "$description": "用户 2026-11-04 确认导购与购物车统一样式，沿用原数量控件的 69px 作为最小宽度（原取值来源 Figma An7YbG0EWIpL2ha3r1Wd0B 14475:13875）；多位数量允许按内容扩展。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "步进器·导购与购物车·最小宽度",
+          "provisional": true,
+          "figmaPath": "stepper/shopping-min-width"
         }
       }
     }

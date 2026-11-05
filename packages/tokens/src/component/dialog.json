@@ -80,6 +80,17 @@
         }
       },
       "$description": "阶段 3 任务 10：开启描述区可滚动时正文区最大高度 240，超出内部滚动（Figma An7YbG0EWIpL2ha3r1Wd0B 3873:17915；对应 rules.md「开启描述区可滚动（带说明文本最大高度 场景）」）；不在通用尺寸阶梯范围内，登记为组件值"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{dimension.18}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "弹窗·圆角",
+          "provisional": true
+        }
+      },
+      "$description": "用户 2026-11-04 确认弹窗圆角为 18px；由 dimension.18 推导，四角一致。"
     }
   }
 }

@@ -85,6 +85,14 @@ describe('docsIconSubsetPlugin：load() 从未命中目标文件时必须让构�
     expect(() => callBuildEnd(plugin)).not.toThrow()
   })
 
+  it('抽屉专用关闭图标只导入设计提供的 24px 素材', () => {
+    const result = callLoad(docsIconSubsetPlugin({ iconNames: ['Sheet Close'] }), '/repo/packages/ui/src/icon/raw-svgs.ts')
+    expect(result).toContain('./svg/Sheet Close/24.svg')
+    expect(result).not.toContain('./svg/Sheet Close/12.svg')
+    expect(result).not.toContain('./svg/Sheet Close/16.svg')
+    expect(result).not.toContain('./svg/Sheet Close/32.svg')
+  })
+
   it('构建因为其它原因失败时（buildEnd 收到 error），即使 load() 没命中过也不重复抛错', () => {
     const plugin = docsIconSubsetPlugin({ iconNames: ['Cart'] })
     expect(() => callBuildEnd(plugin, new Error('某处真正的构建错误'))).not.toThrow()

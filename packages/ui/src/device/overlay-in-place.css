@@ -19,6 +19,10 @@
   max-height: calc(var(--sheet-max-height) * var(--layout-screen-height));
 }
 
+.ddmc-sheet.ddmc-sheet-in-place[data-ddmc-sheet-height='auto'] .ddmc-sheet-body {
+  min-height: calc(var(--sheet-min-height) * var(--layout-screen-height));
+}
+
 .ddmc-sheet.ddmc-sheet-in-place[data-ddmc-sheet-height='max85'] .adm-popup-body,
 .ddmc-sheet.ddmc-sheet-in-place[data-ddmc-sheet-height='max85'] .ddmc-sheet-body {
   height: calc(var(--sheet-max-height) * var(--layout-screen-height));
