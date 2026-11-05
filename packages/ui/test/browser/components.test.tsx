@@ -1519,9 +1519,9 @@ describe('NavBar 标题字号（唯一一档 16/18/500）', () => {
   })
 })
 
-// 接手 T13（订单详情页按帧补齐）：NoticeBar 新类型 white-button 与 NavBar 右侧客服图标 showService 的计算样式。期望值取自
+// 接手 T13（订单详情页按帧补齐）：NoticeBar 新类型（现为 white-neutral + close-first，原 white-button）与 NavBar 右侧客服图标 showService 的计算样式。期望值取自
 // docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t10-figma/inventory.md §1.2（文件 AJikPirZmrpaP59L6Gqhnn，帧 25708:175995）。
-describe('NoticeBar type="white-button"（Figma 通知条 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，帧实例 25708:176002）', () => {
+describe('NoticeBar type="white-neutral" + layout="close-first"（Figma 通知条 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，帧实例 25708:176002）', () => {
   it('白底 r=12、内边距 6/9、高 36；关闭在左 #999999、与文字间距 3；文字 14/16/400 #333333；左组与按钮间距 9；按钮 24 高、渐变 gradient.brand、左右 9、12/14/400 白', async () => {
     await page.viewport(DEVICE.width, DEVICE.height)
     const screen = await render(
@@ -1671,7 +1671,7 @@ describe('NoticeBar type="important"：文字对比度（notice-bar.important-te
 
 // 2026-10-28（liujiayuan 的决定）：通知条文案溢出时停顿滚动（开头停 → 匀速滚到末尾 → 末尾停 → 瞬间复位，循环）；
 // 没溢出、或开了「减少动态效果」时与原来一样（省略号）。写在文件末尾，import 也放在这里，不挪动上面各行的行号（各 rules.md 按行号引用本文件）。
-import { NOTICE_BAR_MARQUEE_HOLD_MS, NOTICE_BAR_MARQUEE_SPEED_PX_PER_S } from '../../src/token-values.js'
+import { NOTICE_BAR_MARQUEE_HOLD_MS, NOTICE_BAR_MARQUEE_ROUNDS, NOTICE_BAR_MARQUEE_SPEED_PX_PER_S } from '../../src/token-values.js'
 
 describe('NoticeBar 文案溢出时停顿滚动（跑马灯）', () => {
   const LONG = '12:06前您可在「我的订单」中追加商品，满 99 元免运费，更多优惠活动请前往活动页查看'
@@ -1698,7 +1698,7 @@ describe('NoticeBar 文案溢出时停顿滚动（跑马灯）', () => {
     const timing = animations[0]!.effect!.getComputedTiming()
     const total = 2 * NOTICE_BAR_MARQUEE_HOLD_MS + (distance / NOTICE_BAR_MARQUEE_SPEED_PX_PER_S) * 1000
     expect(Number(timing.duration)).toBeCloseTo(total, -1)
-    expect(timing.iterations).toBe(Infinity)
+    expect(timing.iterations, '滚完设计变量规定的轮数就停，不无限循环').toBe(NOTICE_BAR_MARQUEE_ROUNDS)
     const frames = (animations[0]!.effect as KeyframeEffect).getKeyframes()
     expect(frames.map((f) => f.transform)).toEqual(['translateX(0px)', 'translateX(0px)', `translateX(-${distance}px)`, `translateX(-${distance}px)`])
     expect(frames.map((f) => Number(f.offset))[1]).toBeCloseTo(NOTICE_BAR_MARQUEE_HOLD_MS / total, 3)
@@ -1782,6 +1782,75 @@ describe('NoticeBar 文案溢出时停顿滚动（跑马灯）', () => {
   })
 })
 
+describe('NoticeBar 跑马灯：滚完停下、字体加载后重量', () => {
+  const LONG = '12:06前您可在「我的订单」中追加商品，满 99 元免运费，更多优惠活动请前往活动页查看'
+  const barOf = (container: HTMLElement) => container.querySelector('[data-ddmc-component="NoticeBar"]') as HTMLElement
+  const marqueeOf = (bar: HTMLElement) => bar.querySelector('[data-marquee]') as HTMLElement | null
+
+  it('完整滚完设置的轮数后停在开头：data-marquee 变 done，没有动画，退回省略号（内层不再是 inline-block），文字不变', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(
+      <div style={{ width: '240px' }}>
+        <NoticeBar text={LONG} onClose={() => {}} />
+      </div>,
+    )
+    const bar = barOf(screen.container)
+    await expect.poll(() => marqueeOf(bar)?.getAttribute('data-marquee')).toBe('true')
+    const text = marqueeOf(bar)!
+    const inner = text.querySelector('.notice-bar-text__inner') as HTMLElement
+    const [animation] = inner.getAnimations()
+    expect(animation).toBeDefined()
+    animation!.finish() // 直接跳到最后一轮的终点，等同于滚满了 NOTICE_BAR_MARQUEE_ROUNDS 轮
+    await expect.poll(() => text.getAttribute('data-marquee')).toBe('done')
+    expect(inner.getAnimations(), '滚完就没有在跑的动画了').toHaveLength(0)
+    expect(getComputedStyle(text).textOverflow, '滚完恢复省略号').toBe('ellipsis')
+    expect(getComputedStyle(inner).display, '内层退回行内元素，才能被省略号截断').toBe('inline')
+    expect(text.textContent).toBe(LONG)
+    expect(inner.getBoundingClientRect().left, '停在开头：左缘与可视区左缘对齐').toBeCloseTo(text.getBoundingClientRect().left, 0)
+  })
+
+  it('滚完之后换了文案：重新滚满轮数（data-marquee 回到 true，只有 1 个动画）', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(
+      <div style={{ width: '240px' }}>
+        <NoticeBar text={LONG} onClose={() => {}} />
+      </div>,
+    )
+    const bar = barOf(screen.container)
+    await expect.poll(() => marqueeOf(bar)?.getAttribute('data-marquee')).toBe('true')
+    marqueeOf(bar)!.querySelector('.notice-bar-text__inner')!.getAnimations()[0]!.finish()
+    await expect.poll(() => marqueeOf(bar)?.getAttribute('data-marquee')).toBe('done')
+    await screen.rerender(
+      <div style={{ width: '240px' }}>
+        <NoticeBar text={`${LONG}，请在今日 24 点前完成支付`} onClose={() => {}} />
+      </div>,
+    )
+    await expect.poll(() => marqueeOf(bar)?.getAttribute('data-marquee')).toBe('true')
+    const inner = marqueeOf(bar)!.querySelector('.notice-bar-text__inner') as HTMLElement
+    await expect.poll(() => inner.getAnimations()).toHaveLength(1)
+  })
+
+  it('字体加载完成（document.fonts 的 loadingdone）会重新量：文字被撑宽到溢出时开始滚动，缩回去又退回省略号', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(
+      <div data-wrap style={{ width: '300px' }}>
+        <NoticeBar text="您有一条新的系统消息，请及时查看" onClose={() => {}} />
+      </div>,
+    )
+    const bar = barOf(screen.container)
+    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+    expect(marqueeOf(bar), '一开始放得下，不滚动').toBeNull()
+    // 模拟「字体晚到、文字变宽」：容器宽度没变（ResizeObserver 不会触发），只有字体加载完成事件
+    const textSpan = bar.querySelector('.notice-bar-text') as HTMLElement
+    textSpan.style.fontSize = '40px'
+    document.fonts.dispatchEvent(new Event('loadingdone'))
+    await expect.poll(() => marqueeOf(bar)).not.toBeNull()
+    textSpan.style.fontSize = ''
+    document.fonts.dispatchEvent(new Event('loadingdone'))
+    await expect.poll(() => marqueeOf(bar)).toBeNull()
+  })
+})
+
 // marquee 示例会动，截图循环（上面两处）行内排除了它，这里用专用用例：等动画挂上，再暂停并停在第 0 帧（开头停顿的那一刻）截图，画面才稳定。
 describe('NoticeBar marquee 示例截图基准（动画停在第 0 帧）', () => {
   const marquee = demos.NoticeBar!.find((d) => d.name === 'marquee')!
@@ -1802,7 +1871,11 @@ describe('NoticeBar marquee 示例截图基准（动画停在第 0 帧）', () =
         a.pause()
         a.currentTime = 0
       }
-      await expect.element(screen.locator).toMatchScreenshot(dark ? 'notice-bar-marquee-dark' : 'notice-bar-marquee')
+      await expect.element(screen.locator).toMatchScreenshot(dark ? 'notice-bar-marquee-dark' : 'notice-bar-marquee', {
+        // 截图默认会把动画「关掉」：无限循环的动画回到初始状态，有限轮数的会直接跳到终点（= 滚完、恢复省略号）。
+        // 这里已经手动暂停在第 0 帧，要拍的就是这一帧，所以让截图别再动动画
+        screenshotOptions: { animations: 'allow' },
+      })
     })
   }
 })

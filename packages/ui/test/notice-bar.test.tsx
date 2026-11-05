@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { NoticeBar } from '../src/notice-bar/NoticeBar.js'
 import { noticeBarContract } from '../src/notice-bar/notice-bar.contract.js'
 
@@ -136,18 +136,18 @@ describe('NoticeBar type="white"（SSR）', () => {
 
 // 接手 T13：Figma 通知条 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」（订单详情帧实例 25708:176002，文件 AJikPirZmrpaP59L6Gqhnn）
 // 2026-10-28 起拆成配色与排版：旧 type="white-button" = type="white-neutral"（白底深灰字）+ layout="close-first"（关闭在左、按钮在右），断言一字不改
-describe('NoticeBar type="white-button"（SSR）', () => {
-  it('白底、文字 notice-bar.white-button-text（#333333）、关闭图标 notice-bar.close-icon-muted（#999999）、按钮 gradient.brand；关闭在文字前面', () => {
+describe('NoticeBar type="white-neutral" + layout="close-first"（SSR）', () => {
+  it('白底、文字 notice-bar.white-neutral-text（#333333）、关闭图标 notice-bar.close-icon-muted（#999999）、按钮 gradient.brand；关闭在文字前面', () => {
     const html = renderToStaticMarkup(<NoticeBar type="white-neutral" layout="close-first" text="文案" actionText="去开启" />)
     expect(html).toContain('role="status"')
     expect(html).toContain('background-color:var(--color-bg-card)')
-    expect(html).toContain('color:var(--notice-bar-white-button-text)')
+    expect(html).toContain('color:var(--notice-bar-white-neutral-text)')
     expect(html).toContain('color:var(--notice-bar-close-icon-muted)')
     expect(html).toContain('var(--gradient-brand)')
     expect(html.indexOf('关闭通知')).toBeLessThan(html.indexOf('文案'))
   })
 
-  it('契约：type 枚举不再含 white-button（不留别名）、含 white-neutral；layout 枚举恰好 default / close-first；变体 white-button 写成 white-neutral + close-first（G7：变体与示例同名）', () => {
+  it('契约：type 枚举不再含 white-button（不留别名）、含 white-neutral；layout 枚举恰好 default / close-first；变体 white-neutral-close-first 写成 white-neutral + close-first（G7：变体与示例同名）', () => {
     const typeSchema = noticeBarContract.props.shape.type
     expect(typeSchema.safeParse('white-button').success).toBe(false)
     expect(typeSchema.safeParse('white-neutral').success).toBe(true)
@@ -156,7 +156,7 @@ describe('NoticeBar type="white-button"（SSR）', () => {
     expect(layoutSchema.safeParse('close-first').success).toBe(true)
     expect(layoutSchema.safeParse('white-button').success).toBe(false)
     expect(layoutSchema.safeParse(undefined).success, 'layout 可选，缺省按 default').toBe(true)
-    expect(noticeBarContract.variants?.some((v) => v.name === 'white-button' && v.props.type === 'white-neutral' && v.props.layout === 'close-first')).toBe(true)
+    expect(noticeBarContract.variants?.some((v) => v.name === 'white-neutral-close-first' && v.props.type === 'white-neutral' && v.props.layout === 'close-first')).toBe(true)
   })
 
   it('close-first 不画左侧图标（iconName / imageSrc 不生效）；closable={false} 不画关闭', () => {
@@ -169,12 +169,22 @@ describe('NoticeBar type="white-button"（SSR）', () => {
     expect(noClose).not.toContain('data-ddmc-component="Icon"')
   })
 
-  it('close-first 可以搭其它配色（无设计稿，只验证不崩、颜色取该配色）：general + close-first 是深色底', () => {
-    const html = renderToStaticMarkup(<NoticeBar type="general" layout="close-first" text="文案" actionText="去开启" onClose={() => {}} />)
-    expect(html).toContain('background-color:var(--notice-bar-bg-dark)')
-    expect(html).toContain('color:var(--color-text-inverse)')
-    expect(html.indexOf('关闭通知')).toBeGreaterThan(-1)
-    expect(html.indexOf('关闭通知')).toBeLessThan(html.indexOf('文案'))
+  it('close-first 只有 white-neutral 有设计稿：搭其它配色时退回 default 排版（关闭在右、有左侧图标），配色仍取该配色，并在开发环境提示一次', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      const html = renderToStaticMarkup(<NoticeBar type="important" layout="close-first" text="文案" iconName="Notice" onClose={() => {}} />)
+      const plain = renderToStaticMarkup(<NoticeBar type="important" text="文案" iconName="Notice" onClose={() => {}} />)
+      expect(html, '与不传 layout 的渲染逐字一致').toBe(plain)
+      expect(html.indexOf('关闭通知'), '关闭在文字后面（default 排版）').toBeGreaterThan(html.indexOf('文案'))
+      expect(html).toContain('background-color:var(--color-status-warning-subtle)')
+      // 同一种组合只提示一次，不刷屏
+      renderToStaticMarkup(<NoticeBar type="important" layout="close-first" text="文案" />)
+      const messages = warn.mock.calls.map((c) => String(c[0])).filter((m) => m.includes('[NoticeBar]'))
+      expect(messages.length).toBeLessThanOrEqual(1)
+      if (import.meta.env?.DEV) expect(messages[0]).toContain('type="important"')
+    } finally {
+      warn.mockRestore()
+    }
   })
 
   it('不写 layout = default：type="white" 仍是白色卡片版式（关闭在右）', () => {

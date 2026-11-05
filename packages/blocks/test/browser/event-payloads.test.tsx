@@ -281,7 +281,7 @@ function t12Cases(): PayloadCase[] {
 // - OrderStatusHeader 变体 default＝状态行 25708:175997（「配送中」「详细信息」）
 // - OrderRiderPanel 变体 default＝小哥面板帧实例 25708:176004（丁小咚，在线联系带角标 2）
 // - OrderRewardEntry 变体 default＝鱼塘 25708:176008；AdSlot 变体 default＝广告位 25708:176020（整卡一个按钮，按无障碍名称找）
-// - PageNotice 变体 white-button＝通知条 25708:176002（关闭在左、按钮「去开启」在右）
+// - PageNotice 变体 white-neutral-close-first＝通知条 25708:176002（关闭在左、按钮「去开启」在右）
 function t13Cases(): PayloadCase[] {
   return [
     { block: 'OrderStatusHeader', target: { role: 'button', name: /详细信息/ }, event: 'detailPress' },
@@ -289,8 +289,8 @@ function t13Cases(): PayloadCase[] {
     { block: 'OrderRiderPanel', target: { role: 'button', name: /拨打电话/ }, event: 'callPress' },
     { block: 'OrderRewardEntry', target: { role: 'button', name: /叮咚鱼塘奖励/ }, event: 'press' },
     { block: 'AdSlot', target: { role: 'button', name: '广告' }, event: 'press' },
-    { block: 'PageNotice', variant: 'white-button', target: { role: 'button', name: '去开启' }, event: 'actionPress' },
-    { block: 'PageNotice', variant: 'white-button', target: { role: 'button', name: '关闭通知' }, event: 'closePress' },
+    { block: 'PageNotice', variant: 'white-neutral-close-first', target: { role: 'button', name: '去开启' }, event: 'actionPress' },
+    { block: 'PageNotice', variant: 'white-neutral-close-first', target: { role: 'button', name: '关闭通知' }, event: 'closePress' },
   ]
 }
 

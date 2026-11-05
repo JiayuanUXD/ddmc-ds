@@ -504,10 +504,11 @@ export const vars = {
     "closeIconMuted": "var(--notice-bar-close-icon-muted)",
     "importantText": "var(--notice-bar-important-text)",
     "marqueeHold": "var(--notice-bar-marquee-hold)",
+    "marqueeRounds": "var(--notice-bar-marquee-rounds)",
     "marqueeSpeed": "var(--notice-bar-marquee-speed)",
     "minHeight": "var(--notice-bar-min-height)",
     "text": "var(--notice-bar-text)",
-    "whiteButtonText": "var(--notice-bar-white-button-text)"
+    "whiteNeutralText": "var(--notice-bar-white-neutral-text)"
   },
   "notification": {
     "bgDefault": "var(--notification-bg-default)",
@@ -2249,6 +2250,7 @@ export const values = {
     "closeIconMuted": "#999999",
     "importantText": "#8A650F",
     "marqueeHold": "1500ms",
+    "marqueeRounds": 3,
     "marqueeSpeed": 40,
     "minHeight": "40px",
     "text": {
@@ -2257,7 +2259,7 @@ export const values = {
       "lineHeight": "18px",
       "fontWeight": 400
     },
-    "whiteButtonText": "#333333"
+    "whiteNeutralText": "#333333"
   },
   "notification": {
     "bgDefault": "rgba(255,255,255,0.8)",
@@ -4781,6 +4783,7 @@ export const values = {
       "closeIconMuted": "#999999",
       "importantText": "#8A650F",
       "marqueeHold": "1500ms",
+      "marqueeRounds": 3,
       "marqueeSpeed": 40,
       "minHeight": "40px",
       "text": {
@@ -4789,7 +4792,7 @@ export const values = {
         "lineHeight": "18px",
         "fontWeight": 400
       },
-      "whiteButtonText": "#333333"
+      "whiteNeutralText": "#333333"
     },
     "notification": {
       "bgDefault": "rgba(255,255,255,0.8)",

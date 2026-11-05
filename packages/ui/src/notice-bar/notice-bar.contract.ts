@@ -28,9 +28,9 @@ export const noticeBarContract = defineContract({
       description:
         'default=图标·文字·按钮·关闭（默认，现状）；close-first=关闭在最左、不画左侧图标（iconName / imageSrc 不生效）、文字 14、右侧渐变按钮（actionText）高 24、内边距上下 6 左右 9、高 36' +
         '（接手 T13：Figma 通知条组件 10079:54927「左边=关闭+文字信息, 右边=按钮, 颜色=白色」，订单详情帧实例 25708:176002；2026-10-28 从原 type=white-button 拆出）。' +
-        '只有 type=white-neutral + layout=close-first 有设计稿；其它配色搭 close-first 没有设计稿，不保证视觉',
+        '只有 type=white-neutral 有 close-first 的设计稿；其它配色搭 close-first 时退回 default 排版（开发环境控制台提示一次），不会画出没有设计稿的组合',
     }),
-    text: z.string().meta({ label: '文案', description: '单行展示，不换行；超出宽度时停顿滚动（开头停住、匀速滚到末尾、末尾停住、回到开头，循环；速度与停顿是暂定值）。没超出宽度、或用户开了「减少动态效果」时，超出部分用省略号截断' }),
+    text: z.string().meta({ label: '文案', description: '单行展示，不换行；超出宽度时停顿滚动（开头停住、匀速滚到末尾、末尾停住、回到开头；完整滚 notice-bar.marquee-rounds 轮（暂定 3）后停在开头，恢复省略号；速度、停顿、轮数都是暂定值）。没超出宽度、或用户开了「减少动态效果」时，超出部分用省略号截断' }),
     iconName: z
       .enum(ICON_NAMES as unknown as [string, ...string[]])
       .optional()
@@ -58,7 +58,7 @@ export const noticeBarContract = defineContract({
     { name: 'green-card', label: '绿卡续费（CTA + 可关闭）', props: { type: 'green-card', text: '剩28天到期，续费平均省1728元/年', actionText: '去续费' } },
     { name: 'white', label: '白色（提单页，Figma 10139:52293）', props: { type: 'white', iconName: 'Notice', text: '开启消息通知，及时获取订单配送信息' } },
     {
-      name: 'white-button',
+      name: 'white-neutral-close-first',
       label: '白色·左关闭右按钮（订单详情，Figma 10079:54927）',
       props: { type: 'white-neutral', layout: 'close-first', text: '开启消息通知，及时获取订单配送信息', actionText: '去开启' },
     },
