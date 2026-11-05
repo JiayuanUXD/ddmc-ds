@@ -1,8 +1,32 @@
+import { useState } from 'react'
+import { Button } from '../button/Button.js'
+import { OverlayInPlaceContext } from '../device/overlay-in-place-context.js'
 import type { Demo } from '../contract/index.js'
 import { DeviceProvider } from '../device/index.js'
 import { Sheet } from './Sheet.js'
 
+function MotionDemo() {
+  const [visible, setVisible] = useState(true)
+  return (
+    <OverlayInPlaceContext.Provider value={false}>
+      <DeviceProvider>
+        <div className="flex flex-col gap-12 p-12">
+          <Button onPress={() => setVisible(true)}>打开面板体验动效</Button>
+          <p className="type-standard-14 text-secondary">从标题栏向下拖动，或将内容滚到顶部后下拉。拖动不足时松开会回位。</p>
+        </div>
+        <Sheet visible={visible} title="动效体验" height="max85" onClose={() => setVisible(false)}>
+          <div className="flex flex-col gap-12 p-12">
+            <p className="type-standard-14 text-secondary">下拉达到 150px 或速度达到 600px/s 时关闭，也可点击关闭图标或蒙层。</p>
+            {Array.from({ length: 30 }, (_, index) => <p key={index} className="type-standard-14 text-primary">优惠说明 · 第 {index + 1} 项</p>)}
+          </div>
+        </Sheet>
+      </DeviceProvider>
+    </OverlayInPlaceContext.Provider>
+  )
+}
+
 export const demos: Demo[] = [
+
   {
     name: 'auto',
     label: '自适应高度（默认，优惠面板）',
@@ -17,6 +41,7 @@ export const demos: Demo[] = [
       </DeviceProvider>
     ),
   },
+  { name: 'motion', label: '动效与手势体验（可关闭并重新打开）', render: () => <MotionDemo /> },
   {
     name: 'max85',
     label: '固定 85%（内容可滚动，优惠券列表）',

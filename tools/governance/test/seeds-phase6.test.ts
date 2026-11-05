@@ -152,11 +152,12 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     const unresolved = linePaths(detail, '[推不出] ')
     expect(rule.filter(isSemantic).sort()).toEqual(RULE.slice().sort())
     expect(unresolved.filter(isSemantic).sort()).toEqual(UNRESOLVED.slice().sort())
-    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(60)
+    // 统一步进器后删除独立禁用色，复用 cart-button.disabled-fill，按规则推导与偏离对照表的组件值各减少一条。
+    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(61)
     expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(41)
     for (const line of detail.split('\n').filter((l) => l.startsWith('['))) expect(line.split('：').slice(2).join('：').length, line).toBeGreaterThan(20)
     expect(item('tokens.darkDerived').summary).toMatch(/语义颜色按规则推出 20 个、推不出 4 个/)
-    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 60 个、推不出 41 个/)
+    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 61 个、推不出 41 个/)
   })
 
   // 评审修复 I2：分割线按规则取 #2D2D2D，夜间稿的 #515151 是反向证据。设计负责人 2026-10-14 决定分割线取 5 号色 #515151（依据业务页走查标注），

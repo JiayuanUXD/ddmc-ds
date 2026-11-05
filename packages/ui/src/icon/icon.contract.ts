@@ -16,7 +16,7 @@ export const iconContract = defineContract({
       description: '对应 src/icon/svg/ 下的目录名，共 207 个',
     }),
     size: z
-      .union([z.literal(12), z.literal(16), z.literal(24), z.literal(32)])
-      .meta({ label: '尺寸', description: '默认 24' }),
+      .union([z.literal(11), z.literal(12), z.literal(14), z.literal(16), z.literal(24), z.literal(32)])
+      .meta({ label: '尺寸', description: '默认 24；11 为 Cart 原生尺寸，14 用于 Cart 及导购加减图标' }),
   }),
 })

@@ -70,13 +70,14 @@ describe('Badge', () => {
   describe('尺寸与描边', () => {
     it('bordered 为 true 时附加白色描边样式', () => {
       const html = renderToStaticMarkup(<Badge type="count" count={5} bordered />)
-      expect(html).toContain('border-width')
-      expect(html).toContain('border-color')
+      expect(html).toContain('box-shadow:inset 0 0 0 var(--size-0-5) var(--color-text-inverse)')
+      expect(html).not.toContain('border-width')
     })
 
-    it('bordered 默认 false 时不附加描边样式', () => {
+    it('默认显示内描边，可显式关闭', () => {
       const html = renderToStaticMarkup(<Badge type="count" count={5} />)
-      expect(html).not.toContain('border-width')
+      expect(html).toContain('box-shadow:inset')
+      expect(renderToStaticMarkup(<Badge type="count" count={5} bordered={false} />)).not.toContain('box-shadow')
     })
   })
 

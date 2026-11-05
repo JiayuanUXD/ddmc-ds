@@ -46,6 +46,18 @@ describe('Swiper 交互（task-13-rulings.md 13b 裁决 2）', () => {
     for (const g of groups) expect(g.getAttribute('aria-roledescription')).toBe('slide')
   })
 
+  it('图片原生拖拽被阻止，让鼠标手势继续交给轮播处理', async () => {
+    const screen = await render(
+      <Swiper aria-label="可拖动轮播">
+        <img alt="第一张" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'/%3E" />
+        <div>第二张</div>
+      </Swiper>,
+    )
+    const event = new DragEvent('dragstart', { bubbles: true, cancelable: true })
+    screen.getByRole('img', { name: '第一张' }).element().dispatchEvent(event)
+    expect(event.defaultPrevented).toBe(true)
+  })
+
   it('只有 1 张幻灯片时不显示指示点', async () => {
     const screen = await render(<Swiper aria-label="商品主图">{slides(1)}</Swiper>)
     expect(screen.container.querySelectorAll('.adm-page-indicator-dot').length).toBe(0)

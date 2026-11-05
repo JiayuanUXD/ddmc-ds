@@ -1,0 +1,14 @@
+.ddmc-stepper-shopping-shape {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask-image: url('../cart-button/assets/shape-medium.svg');
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+.ddmc-stepper-shopping-outline {
+  mask-image: url('../cart-button/assets/shape-medium.svg'), url('../cart-button/assets/shape-medium.svg');
+  mask-size: 100% 100%, calc(100% - var(--size-1) - var(--size-1)) calc(100% - var(--size-1) - var(--size-1));
+  mask-composite: exclude;
+}

@@ -1,0 +1,15 @@
+.ddmc-sort-arrows {
+  gap: var(--segmented-filter-sort-gap);
+}
+.ddmc-sort-arrow {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--size-icon-12);
+  height: var(--segmented-filter-sort-arrow-height);
+  overflow: hidden;
+}
+.ddmc-sort-arrow > span {
+  position: absolute;
+  left: 0;
+  top: calc((var(--segmented-filter-sort-arrow-height) - var(--size-icon-12)) / 2);
+}

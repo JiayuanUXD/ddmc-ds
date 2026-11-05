@@ -17,7 +17,7 @@ import { Sheet } from '../../src/sheet/Sheet.js'
 import { sheetContract, sheetDemos } from '../../src/sheet/index.js'
 import { Toast } from '../../src/toast/Toast.js'
 import { clearToast, showToast, toastDemos } from '../../src/toast/index.js'
-import { expectHitBoxHits, pinnedHitBox, touchMinPx } from '../touch-target.js'
+import { expectHitBoxHits, touchMinPx } from '../touch-target.js'
 
 // 参考机型（layout.screen；设计负责人 2026-09-30 决定 D-7 起为 390×844）：视口一律从设计变量取，不写死数字（守卫：tools/structure/test/device-viewport.test.ts）
 const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
@@ -258,7 +258,7 @@ describe('Sheet（半屏面板）', () => {
     await expect.element(screen.getByRole('button', { name: '关闭优惠券面板' })).toBeInTheDocument()
   })
 
-  it('关闭按钮触控热区至少 44×44（Track B：hit-area-min-s——纵向对称、横向只往左扩，右缘钉死在 .ddmc-sheet-body 裁切边界内侧，不改变截图）', async () => {
+  it('关闭按钮为 54×54，图标 24px，可见区域可点击且标题避让', async () => {
     const onClose = vi.fn()
     const screen = await render(
       <DeviceProvider>
@@ -269,8 +269,26 @@ describe('Sheet（半屏面板）', () => {
     )
 
     const closeEl = screen.getByRole('button', { name: '关闭' }).element()
-    const box = pinnedHitBox(closeEl, touchMinPx(), 'start')
-    expectHitBoxHits(closeEl, box)
+    const box = closeEl.getBoundingClientRect()
+    expect(box.width).toBe(54)
+    expect(box.height).toBe(54)
+    // 顶角遵循面板 18px 圆角裁切；在圆角以下验证横向完整点击区域。
+    expectHitBoxHits(closeEl, { left: box.left, right: box.right, top: box.top + 18, bottom: box.bottom })
+    expect(closeEl.querySelector('svg')!.getBoundingClientRect().width).toBe(24)
+    expect(screen.getByText('优惠明细').element().getBoundingClientRect().right).toBeLessThanOrEqual(box.left)
+    await screen.getByRole('button', { name: '关闭' }).click()
+    expect(onClose).toHaveBeenCalledOnce()
+  })
+
+  it('默认自适应模式内容少时保持屏幕高度的 25%', async () => {
+    await render(
+      <DeviceProvider>
+        <Sheet visible title="优惠明细" onClose={() => {}}><div>优惠内容</div></Sheet>
+      </DeviceProvider>,
+    )
+    const panel = document.querySelector('.ddmc-sheet-body')!
+    const expected = Number.parseFloat(values.layout.screen.height) * values.sheet.minHeight
+    await expect.poll(() => panel.getBoundingClientRect().height).toBeCloseTo(expected, 0)
   })
 
   it('height="max85" 时面板高度约为设备容器高度的 85%', async () => {

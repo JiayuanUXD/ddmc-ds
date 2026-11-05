@@ -3,7 +3,8 @@
   "files": {
     "AJikPirZmrpaP59L6Gqhnn": "DDMC APP UI Kits",
     "An7YbG0EWIpL2ha3r1Wd0B": "组件库",
-    "J8ggVhfJYKHceGctw21hOo": "暗黑模式"
+    "J8ggVhfJYKHceGctw21hOo": "暗黑模式",
+    "Uj1oD0tCaUB7X71nbJKpWw": "加购icon"
   },
   "nodes": [
     {
@@ -822,7 +823,7 @@
       "file": "J8ggVhfJYKHceGctw21hOo",
       "name": "Button/购物车",
       "basis": "figma-api",
-      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「购物车」页的 INSTANCE；用在 cart-button.disabled-fill、quantity-control.disabled-fill 的夜间取值说明里"
+      "note": "2026-10-09 组件暗黑模式 D2 用 Figma API 核对：「购物车」页的 INSTANCE；用在 cart-button.disabled-fill、stepper.cart-disabled-fill 的夜间取值说明里"
     },
     {
       "node": "6009:20795",
@@ -1901,6 +1902,412 @@
       "name": "送货上门",
       "basis": "figma-api",
       "note": "2026-10-13 主会话用 Figma API 核对（GET /v1/files/J8ggVhfJYKHceGctw21hOo/nodes），节点存在；此前在 D3–D5 报告里标为「未经 API 核对」"
+    },
+    {
+      "node": "1:35",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "name": "加购按钮组件集",
+      "basis": "figma-api",
+      "note": "2026-11-04 通过 Figma MCP 实际读取并导出原始 SVG。"
+    },
+    {
+      "node": "1:72",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "name": "Cart 11px",
+      "basis": "figma-api",
+      "note": "2026-11-04 通过 Figma MCP 实际读取并导出原始 SVG。"
+    },
+    {
+      "node": "1:77",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "name": "Cart 14px",
+      "basis": "figma-api",
+      "note": "2026-11-04 通过 Figma MCP 实际读取并导出原始 SVG。"
+    },
+    {
+      "node": "1:82",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "name": "Cart 16px",
+      "basis": "figma-api",
+      "note": "2026-11-04 通过 Figma MCP 实际读取并导出原始 SVG。"
+    },
+    {
+      "node": "1:37",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "name": "26px 底形",
+      "basis": "figma-api",
+      "note": "2026-11-04 通过 Figma MCP 实际读取并导出原始 SVG。"
+    },
+    {
+      "node": "1:41",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "name": "22px 底形",
+      "basis": "figma-api",
+      "note": "2026-11-04 通过 Figma MCP 实际读取并导出原始 SVG。"
+    },
+    {
+      "node": "1:45",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "name": "18px 底形",
+      "basis": "figma-api",
+      "note": "2026-11-04 通过 Figma MCP 实际读取并导出原始 SVG。"
+    },
+    {
+      "node": "1:56",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "name": "26px 缺货底形",
+      "basis": "figma-api",
+      "note": "2026-11-04 通过 Figma MCP 实际读取并导出原始 SVG。"
+    },
+    {
+      "node": "1:61",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "name": "22px 缺货底形",
+      "basis": "figma-api",
+      "note": "2026-11-04 通过 Figma MCP 实际读取并导出原始 SVG。"
+    },
+    {
+      "node": "1:66",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "name": "18px 缺货底形",
+      "basis": "figma-api",
+      "note": "2026-11-04 通过 Figma MCP 实际读取并导出原始 SVG。"
+    },
+    {
+      "node": "9:1195",
+      "name": "新版-商卡价格",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1196",
+      "name": "双列/单列 · 活动价+原价（划线）",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1212",
+      "name": "单列 · 原价 · 折算单价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1219",
+      "name": "双列/单列 · 原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1235",
+      "name": "双列 · 原价+绿卡价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1246",
+      "name": "单列 · 原价+绿卡价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1257",
+      "name": "单列 · 原价+绿卡价 · 折算单价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1268",
+      "name": "双列 · 绿卡价+原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1281",
+      "name": "单列 · 绿卡价+原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1294",
+      "name": "单列 · 绿卡价+原价 · 折算单价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1307",
+      "name": "双列/单列 · 绿卡价+活动价+原价（划线）",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1321",
+      "name": "双列/单列 · 绿卡价+原价（划线） · 折算单价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1333",
+      "name": "单列 · 绿卡价 · 折算单价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1344",
+      "name": "单列 · 绿卡价+活动价+原价（划线） · 折算单价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1358",
+      "name": "双列/单列 · 活动价+原价（划线价）+绿卡价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1370",
+      "name": "双列/单列 · 原价 · 纯文字",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1378",
+      "name": "单列 · 活动价+原价（划线） · 纯文字",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1388",
+      "name": "双列（单列放不下时） · 活动价+原价（划线） · 纯文字",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1429",
+      "name": "双列/单列 · 预估价+原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1440",
+      "name": "双列/单列 · 预估价+原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1453",
+      "name": "单列 · 活动价+原价（划线） · 折算单价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1462",
+      "name": "双列/单列 · 绿卡预估价+原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1478",
+      "name": "双列/单列 · 绿卡预估价+原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1628",
+      "name": "三列/多列 · 原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1634",
+      "name": "三列/多列 · 绿卡价+划线价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1636",
+      "name": "三列/多列 · 活动价+原价（划线）",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1642",
+      "name": "三列/多列 · 原价+绿卡价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1650",
+      "name": "三列/多列 · 预估价+原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1652",
+      "name": "购物车列表 · 活动价+原价（划线）+预估到手",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1658",
+      "name": "购物车列表 · 活动价+原价（划线）+单价价格 · 折算单价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1663",
+      "name": "购物车列表 · 绿卡价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1670",
+      "name": "价格 · 绿卡价+划线价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1679",
+      "name": "购物车列表 · 原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1684",
+      "name": "购物车列表 · 活动价+原价（划线）",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1691",
+      "name": "新版-商详、迷你商卡价格 · 原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1698",
+      "name": "新版-商详、迷你商卡价格 · 活动价+原价（划线）",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1700",
+      "name": "新版-商详、迷你商卡价格 · 绿卡价+原价（划线）",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1713",
+      "name": "新版-商详、迷你商卡价格 · 原价+绿卡价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1724",
+      "name": "新版-商详、迷你商卡价格 · 原价 · 折算单价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1726",
+      "name": "新版-商详、迷你商卡价格 · 绿卡价 · 折算单价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1738",
+      "name": "新版-商详、迷你商卡价格 · 原价 · 纯文字",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1766",
+      "name": "新版-商详、迷你商卡价格 · 活动价+原价（划线） · 纯文字",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1805",
+      "name": "新版-商详、迷你商卡价格 · 标签+原价+单位价格 · 纯文字 · 折算单价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1837",
+      "name": "新版-商详、迷你商卡价格 · 预估价+原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1859",
+      "name": "新版-商详、迷你商卡价格 · 绿卡预估价+原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1886",
+      "name": "三列/多列 · 绿卡预估价+原价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1897",
+      "name": "双列 · 绿卡价 · 折算单价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "9:1909",
+      "name": "双列 · 原价 · 折算单价",
+      "file": "Uj1oD0tCaUB7X71nbJKpWw",
+      "basis": "figma-api",
+      "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
     }
   ]
 }

@@ -1,21 +1,22 @@
-import type { ReactElement } from 'react'
+import { vars } from '@ddmc-ds/tokens'
+import type { CSSProperties, ReactElement } from 'react'
 import { componentMarkers } from '../contract/index.js'
 import { iconMeta } from './icon.meta.js'
 import type { IconName } from './names.js'
 import { RAW_SVGS } from './raw-svgs.js'
 
-export type IconSize = 12 | 16 | 24 | 32
+export type IconSize = 11 | 12 | 14 | 16 | 24 | 32
 
 export interface IconProps {
   /** 图标名，对应 src/icon/svg/ 下的目录名 */
   name: IconName
-  /** 尺寸，默认 24 */
+  /** 尺寸，默认 24；Cart 另有 11/14px；导购加减符号另有 14px 原生尺寸 */
   size?: IconSize
   /** 设计变量颜色工具类，如 "icon-primary"；不传则继承父元素 currentColor */
   className?: string
 }
 
-const SVG_KEY_PATTERN = /^\.\/svg\/(.+)\/(12|16|24|32)\.svg$/
+const SVG_KEY_PATTERN = /^\.\/svg\/(.+)\/(11|12|14|16|24|32)\.svg$/
 
 /** SVG 内的具体 hex 颜色（fill/stroke）统一替换为 currentColor，交给外部通过 CSS color 控制 */
 function toCurrentColor(raw: string): string {
@@ -34,7 +35,7 @@ function registerRawSvgs(rawSvgs: Record<string, string>): void {
     const matched = SVG_KEY_PATTERN.exec(path)
     if (!matched) continue
     const [, name, size] = matched
-    ICON_SVGS.set(`${name}/${size}`, toCurrentColor(raw))
+    ICON_SVGS.set(`${name}/${size}`, toCurrentColor(name === 'Cart' ? raw.replace(/(fill|stroke)="white"/g, '$1="currentColor"') : raw))
   }
 }
 registerRawSvgs(RAW_SVGS)
@@ -59,6 +60,8 @@ export function registerIconSvgs(rawSvgs: Record<string, string>): void {
 }
 
 const SIZE_CLASS: Record<IconSize, string> = {
+  11: '',
+  14: '',
   12: 'w-icon-12 h-icon-12',
   16: 'w-icon-16 h-icon-16',
   24: 'w-icon-24 h-icon-24',
@@ -74,6 +77,8 @@ const markers = componentMarkers(iconMeta)
  */
 export function Icon({ name, size = 24, className }: IconProps): ReactElement {
   const svg = ICON_SVGS.get(`${name}/${size}`)
+  const nativeSize = size === 11 ? vars.icon.size11 : size === 14 ? vars.icon.size14 : undefined
+  const nativeStyle: CSSProperties | undefined = nativeSize ? { width: nativeSize, height: nativeSize } : undefined
   const rootClassName = ['inline-flex items-center justify-center shrink-0', SIZE_CLASS[size], className]
     .filter(Boolean)
     .join(' ')
@@ -91,8 +96,8 @@ export function Icon({ name, size = 24, className }: IconProps): ReactElement {
     // （fix round 1 #2）：apps/export 的导出期图标子集插件按页算出的子集如果漏算了某个图标，
     // 导出产物里会出现这个标记而不是无声无息地少一个图标；导出测试对默认态/每个声明的状态/
     // 打开浮层后分别断言这个标记出现次数为 0。
-    return <span {...markers} data-ddmc-icon-missing={`${name}/${size}`} className={rootClassName} />
+    return <span {...markers} data-ddmc-icon-missing={`${name}/${size}`} className={rootClassName} style={nativeStyle} />
   }
 
-  return <span {...markers} className={rootClassName} dangerouslySetInnerHTML={{ __html: svg }} />
+  return <span {...markers} className={rootClassName} style={nativeStyle} dangerouslySetInnerHTML={{ __html: svg }} />
 }

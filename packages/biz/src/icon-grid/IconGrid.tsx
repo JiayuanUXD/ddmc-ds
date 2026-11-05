@@ -156,7 +156,7 @@ export function IconGrid({
                   alignItems: 'center',
                   gap,
                   cursor: 'pointer',
-                  padding: vars.space['0'],
+                  padding: 0,
                   border: 'none',
                   background: 'transparent',
                 }}

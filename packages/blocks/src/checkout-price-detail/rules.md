@@ -47,7 +47,7 @@
 
 ## 结构与设计变量
 
-- 外包 div：左右与上方 `space.page.gutter`（9）。卡片白底、`radius.card`、上内边距 `space.9`。
+- 外包 div：左右与上方 `space.9`（9）。卡片白底、`radius.card`、上内边距 `space.9`。
 - 金额行：左右 `space.9`，上下 `space.9`（`loose` 时 `space.12`，帧里只有配送费 `25720:188951`），两行之间 `space.3`。
   - 左侧间距 `space.3`：标题 `type-standard-14 text-primary`；副标题 `type-standard-12`、`checkout-price-detail.subtitle-text`（#999999）；标签 ui Tag 14，描边 `checkout-price-detail.tag-border`（由 color.neutral.200 推导）、文字 `color.text.tertiary`；问号 Question circle 16 `text-disabled`。
   - 右侧间距 `space.6`：灰字 `type-standard-11 text-tertiary`；划线原价 `type-standard-14 text-tertiary` 删除线（Figma 配送费的「¥5」是 SF UI Text 14/16.71，按 G5 归并成 16，所以配送费行 40、帧里 41）；金额 `type-header-14`，`default` `text-primary`、`discount` `text-status-error`、`dark` `checkout-price-detail.value-dark`（#333333）；右箭头切图（与 CheckoutAddressDelivery 同一张，`25720:188928`）宽 `checkout-price-detail.arrow-width`、高 `size.16`。

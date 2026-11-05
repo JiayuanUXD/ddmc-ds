@@ -17,6 +17,7 @@
   --button-label-md: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --button-neutral-border: #CCCCCC;
   --cart-button-disabled-fill: #CCCCCC;
+  --cart-button-fill: #01C435;
   --cart-button-oos-stroke: #DCDCDC;
   --cart-button-size-large: 26px;
   --cart-button-size-medium: 22px;
@@ -41,6 +42,7 @@
   --category-header-list-padding-left: 7px;
   --category-header-list-padding-right: 44px;
   --category-header-list-padding-top: 3px;
+  --category-view-empty-state-padding-y: 30px;
   --category-view-sidebar-active-shadow: -1px 5px 14px -14px rgba(0,0,0,0.38);
   --category-view-sidebar-active-text: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --category-view-sidebar-row-height: 48px;
@@ -162,6 +164,7 @@
   --dialog-button-text-strong: 600 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --dialog-description-max-height: 240px;
   --dialog-description-strong: 500 16px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --dialog-radius: 18px;
   --dialog-width: 320px;
   --dingdong-features-activity-button-gradient: linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%);
   --dingdong-features-activity-button-height: 18px;
@@ -224,6 +227,7 @@
   --docs-color-surface-muted: #E6E6E6;
   --docs-component-preview-min-height: 96px;
   --docs-container-max-width: 1400px;
+  --docs-container-padding-x: 20px;
   --docs-content-max-width: 912px;
   --docs-example-preview-padding: 40px;
   --docs-font-cjk-local-medium: PingFangSC-Medium,PingFang SC Medium,MicrosoftYaHei,Microsoft YaHei,NotoSansCJKsc-Medium,Noto Sans CJK SC Medium,SourceHanSansSC-Medium,Source Han Sans SC Medium;
@@ -245,6 +249,7 @@
   --docs-font-cjk-size-toc: 11px;
   --docs-font-cjk-unicode-range: U+2E80-2FDF, U+2FF0-2FFF, U+3000-303F, U+3100-312F, U+31A0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFEF, U+20000-3FFFF;
   --docs-header-row-height: 60px;
+  --docs-list-indent: 20px;
   --docs-overview-card-min-width: 200px;
   --docs-overview-grid-row-gap: 40px;
   --docs-overview-thumbnail-density: 3;
@@ -271,6 +276,7 @@
   --docs-text-table: 400 14px/24px ddmc-docs-cjk-table, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --docs-text-table-head: 600 14px/24px ddmc-docs-cjk-table-head, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --docs-text-toc: 400 13px/19px ddmc-docs-cjk-toc, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --docs-toc-level-4-indent: 36px;
   --docs-toc-width: 240px;
   --docs-top-nav-height: 100px;
   --docs-viewport-height: 100dvh;
@@ -309,6 +315,8 @@
   --icon-grid-label-color-standard: #4D4D4D;
   --icon-grid-small-icon-size: 38px;
   --icon-grid-standard-icon-size: 48px;
+  --icon-size-11: 11px;
+  --icon-size-14: 14px;
   --ingredient-badge-bg-height: 15px;
   --ingredient-badge-bg-offset-left: 9.24px;
   --ingredient-badge-content-padding-left: 19px;
@@ -400,6 +408,7 @@
   --order-item-corridor-more-shadow: rgba(204, 204, 204, 0.6);
   --order-item-corridor-more-shadow-blur: 7px;
   --order-item-corridor-temperature-tag-gradient: linear-gradient(109.22deg, #3F72F2 0%, #265BE1 100%);
+  --order-item-corridor-temperature-tag-padding-y: 1.5px;
   --order-item-fee-row-padding-y: 7.5px;
   --order-item-image-overlay: rgba(0, 0, 0, 0.03);
   --order-item-image-size: 75px;
@@ -407,6 +416,7 @@
   --order-reward-entry-icon-size: 27px;
   --order-rider-panel-avatar-size: 40px;
   --order-rider-panel-check-dot: #00BF30;
+  --order-rider-panel-check-tag-padding-y: 1.5px;
   --order-rider-panel-check-text: #2FB157;
   --order-rider-panel-safety-badge-height: 22px;
   --order-rider-panel-safety-bg: #F2FFF4;
@@ -416,6 +426,13 @@
   --price-estimate-border: #FFD6D6;
   --price-estimate-header-bg: #FFF5F5;
   --price-text-tag-label-text: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --price-compact-origin-text: 400 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --price-compact-reference-text: 500 10px/10px DdmcSans, 'PingFang SC', sans-serif;
+  --price-compact-secondary-text: 700 10px/10px DdmcSans, 'PingFang SC', sans-serif;
+  --price-detail-emphasis-part-text: 700 16px/20px DdmcSans, 'PingFang SC', sans-serif;
+  --price-detail-reference-text: 500 16px/18px DdmcSans, 'PingFang SC', sans-serif;
+  --price-estimate-label-cart-text: 500 11px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --price-label-opacity: 0.93;
   --primary-template-hero-height: 290px;
   --primary-template-hero-mask: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%);
   --product-card-discount-tag-char-width: 11px;
@@ -550,32 +567,21 @@
   --quality-traceability-title-gradient-overlay: rgba(0,0,0,0.6);
   --quality-traceability-title-text: 700 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --quality-traceability-title-text-letter-spacing: 0.6px;
-  --quantity-control-button-size: 22px;
-  --quantity-control-disabled-fill: #CCCCCC;
-  --quantity-control-width: 69px;
   --radius-0: 0px;
   --radius-1: 1px;
   --radius-1-5: 1.5px;
   --radius-10: 10px;
   --radius-12: 12px;
   --radius-14: 14px;
-  --radius-15: 15px;
   --radius-16: 16px;
-  --radius-18: 18px;
   --radius-2: 2px;
-  --radius-20: 20px;
-  --radius-24: 24px;
-  --radius-28: 28px;
   --radius-3: 3px;
   --radius-30: 30px;
   --radius-32: 32px;
-  --radius-36: 36px;
   --radius-4: 4px;
-  --radius-42: 42px;
   --radius-44: 44px;
   --radius-5: 5px;
   --radius-6: 6px;
-  --radius-72: 72px;
   --radius-8: 8px;
   --radius-9: 9px;
   --radius-card: 12px;
@@ -599,6 +605,8 @@
   --secondary-template-header-backdrop: linear-gradient(180deg, #00B740 62%, #F5F5F5 98%);
   --secondary-template-header-backdrop-height: 196px;
   --secondary-template-header-scrim: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
+  --segmented-filter-sort-arrow-height: 4.5px;
+  --segmented-filter-sort-gap: 0.75px;
   --select-button-disabled-fill: #F4F4F5;
   --select-button-disabled-stroke: #EAEAEB;
   --select-button-gold-fill: #EFD573;
@@ -611,8 +619,22 @@
   --shadow-level-2: 0px 6px 24px 0px rgba(0,0,0,0.10);
   --shadow-level-3: 0px 10px 40px 0px rgba(0,0,0,0.12);
   --shadow-level-4: 0px 24px 128px 0px rgba(0,0,0,0.14);
+  --sheet-damping-ratio: 1;
+  --sheet-dismiss-distance: 150px;
+  --sheet-dismiss-velocity: 600;
+  --sheet-enter-duration: 500ms;
+  --sheet-enter-easing: cubic-bezier(0.32, 0.72, 0, 1);
+  --sheet-exit-duration: 300ms;
+  --sheet-exit-easing: ease-in;
   --sheet-header-height: 54px;
+  --sheet-mask-enter-duration: 350ms;
+  --sheet-mask-enter-easing: ease-out;
+  --sheet-mask-exit-duration: 150ms;
   --sheet-max-height: 0.85;
+  --sheet-min-height: 0.25;
+  --sheet-radius: 18px;
+  --sheet-return-duration: 240ms;
+  --sheet-scrollbar-color: #B3B3B3;
   --size-0: 0px;
   --size-0-5: 0.5px;
   --size-0-6: 0.6px;
@@ -661,10 +683,7 @@
   --soul-recipe-ingredient-bar-gradient: linear-gradient(80.56deg, rgba(0,0,0,0.58) 0.24%, rgba(0,0,0,0.05) 99.6%);
   --soul-recipe-play-icon-size: 28.5px;
   --soul-recipe-quote-text-shadow: 0px 0px 4px 0px rgba(0,0,0,0.3);
-  --space-0: 0px;
-  --space-0-5: 0.5px;
   --space-1: 1px;
-  --space-1-5: 1.5px;
   --space-10: 10px;
   --space-12: 12px;
   --space-14: 14px;
@@ -672,32 +691,15 @@
   --space-16: 16px;
   --space-18: 18px;
   --space-2: 2px;
-  --space-20: 20px;
   --space-24: 24px;
-  --space-28: 28px;
   --space-3: 3px;
   --space-30: 30px;
   --space-32: 32px;
-  --space-34: 34px;
-  --space-36: 36px;
   --space-4: 4px;
-  --space-42: 42px;
-  --space-44: 44px;
   --space-5: 5px;
   --space-6: 6px;
-  --space-72: 72px;
   --space-8: 8px;
   --space-9: 9px;
-  --space-card-padding: 9px;
-  --space-inline-lg: 12px;
-  --space-inline-md: 9px;
-  --space-inline-sm: 6px;
-  --space-inline-xs: 3px;
-  --space-page-gutter: 9px;
-  --space-stack-lg: 12px;
-  --space-stack-md: 9px;
-  --space-stack-sm: 6px;
-  --space-stack-xs: 3px;
   --status-bar-height: 59px;
   --status-bar-island-gap: 125px;
   --status-bar-time-text: 600 17px/22px SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -707,6 +709,7 @@
   --stepper-cell-height-small: 23px;
   --stepper-count-box-height-large: 26px;
   --stepper-count-box-width-large: 46px;
+  --stepper-shopping-min-width: 69px;
   --swiper-indicator-active-dot-color: #FFFFFF;
   --swiper-indicator-dot-color: rgba(255,255,255,0.35);
   --swiper-indicator-dot-radius: 9999px;
@@ -775,6 +778,7 @@
   --title-tag-color-select: #C9A856;
   --title-tag-color-trend: #FF8A00;
   --title-tag-gradient-new: linear-gradient(90deg, #9DFF4C 0%, #CBF529 100%);
+  --title-tag-small-padding-y: 1.5px;
   --title-tag-text-lg: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --title-tag-text-sm: 500 10px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --toast-bg: rgba(0, 0, 0, 0.8);
@@ -849,6 +853,7 @@
 /* 组件与语义的深色：页面根节点写 data-theme="dark" */
 [data-theme="dark"] {
   --button-neutral-border: #515151;
+  --cart-button-fill: #00B740;
   --cart-button-oos-stroke: #2D2D2D;
   --checkout-address-delivery-remark-border: #515151;
   --checkout-address-delivery-tip-tag-bg: #352020;
@@ -985,6 +990,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --button-neutral-border: #515151;
+    --cart-button-fill: #00B740;
     --cart-button-oos-stroke: #2D2D2D;
     --checkout-address-delivery-remark-border: #515151;
     --checkout-address-delivery-tip-tag-bg: #352020;
@@ -1121,6 +1127,7 @@
 /* 显式浅色：嵌套元素上写 data-theme="light" 时用回浅色取值，压住外层的深色与系统深色 */
 [data-theme="light"] {
   --button-neutral-border: #CCCCCC;
+  --cart-button-fill: #01C435;
   --cart-button-oos-stroke: #DCDCDC;
   --checkout-address-delivery-remark-border: #EBEBEB;
   --checkout-address-delivery-tip-tag-bg: #FFE9EA;

@@ -132,17 +132,6 @@
       },
       "$description": "圆角阶梯，别名 dimension.14；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
     },
-    "15": {
-      "$type": "dimension",
-      "$value": "{dimension.15}",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·15",
-          "provisional": true
-        }
-      },
-      "$description": "圆角阶梯，别名 dimension.15；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
-    },
     "16": {
       "$type": "dimension",
       "$value": "{dimension.16}",
@@ -154,50 +143,6 @@
       },
       "$description": "圆角阶梯，别名 dimension.16；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
     },
-    "18": {
-      "$type": "dimension",
-      "$value": "{dimension.18}",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·18",
-          "provisional": true
-        }
-      },
-      "$description": "圆角阶梯，别名 dimension.18；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
-    },
-    "20": {
-      "$type": "dimension",
-      "$value": "{dimension.20}",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·20",
-          "provisional": true
-        }
-      },
-      "$description": "圆角阶梯，别名 dimension.20；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
-    },
-    "24": {
-      "$type": "dimension",
-      "$value": "{dimension.24}",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·24",
-          "provisional": true
-        }
-      },
-      "$description": "圆角阶梯，别名 dimension.24；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
-    },
-    "28": {
-      "$type": "dimension",
-      "$value": "{dimension.28}",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·28",
-          "provisional": true
-        }
-      },
-      "$description": "圆角阶梯，别名 dimension.28；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
-    },
     "30": {
       "$type": "dimension",
       "$value": "{dimension.30}",
@@ -207,7 +152,7 @@
           "provisional": true
         }
       },
-      "$description": "圆角阶梯，别名 dimension.30；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
+      "$description": "30px 圆角暂作历史兼容保留；当前代理普查中有 1 次 30px 圆角由本变量覆盖（governance/census/2026-09-26-proxy-5/coverage.json）。用户 2026-11-03 确认保留以维持覆盖率，不作为新组件默认选项；待历史用途核对后再决定是否删除。"
     },
     "32": {
       "$type": "dimension",
@@ -218,29 +163,7 @@
           "provisional": true
         }
       },
-      "$description": "圆角阶梯，别名 dimension.32；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
-    },
-    "36": {
-      "$type": "dimension",
-      "$value": "{dimension.36}",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·36",
-          "provisional": true
-        }
-      },
-      "$description": "圆角阶梯，别名 dimension.36；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
-    },
-    "42": {
-      "$type": "dimension",
-      "$value": "{dimension.42}",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·42",
-          "provisional": true
-        }
-      },
-      "$description": "圆角阶梯，别名 dimension.42；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
+      "$description": "32px 圆角暂作历史兼容保留；当前代理普查中有 1 次 31.2px 圆角按既有吸附规则由本变量覆盖，差值 0.8px（governance/census/2026-09-26-proxy-5/coverage.json）。用户 2026-11-03 确认保留以维持覆盖率，不作为新组件默认选项；待历史用途核对后再决定是否删除。"
     },
     "44": {
       "$type": "dimension",
@@ -252,17 +175,6 @@
         }
       },
       "$description": "圆角阶梯，别名 dimension.44；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
-    },
-    "72": {
-      "$type": "dimension",
-      "$value": "{dimension.72}",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "圆角·72",
-          "provisional": true
-        }
-      },
-      "$description": "圆角阶梯，别名 dimension.72；组件可以直接引用这个数字阶梯，也可以改用 radius.card 这类带用途的语义名（docs/conventions/naming.md §2.2.1）。"
     },
     "1-5": {
       "$type": "dimension",

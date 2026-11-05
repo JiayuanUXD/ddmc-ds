@@ -14,7 +14,7 @@ export const profileOrderBeltBlock = defineBlock({
 
     return (
       // 卡片：外边距 9 9 0、白底、圆角 12、裁切
-      <div className="overflow-hidden rounded-card bg-card" style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+      <div className="overflow-hidden rounded-card bg-card" style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         {/* 5 个入口等分一行，上 9、下 3 */}
         <div className="flex" style={{ paddingTop: vars.space['9'], paddingBottom: vars.space['3'] }}>
           {props.items.map((item) => (

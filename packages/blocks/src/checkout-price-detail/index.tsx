@@ -50,7 +50,7 @@ export const checkoutPriceDetailBlock = defineBlock({
     const onBalanceChange = ctx.handler('balanceChange')
 
     return (
-      <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+      <div style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         <div className="bg-card flex flex-col" style={{ borderRadius: vars.radius.card, paddingTop: vars.space['9'] }}>
           {props.rows.map((row, index) => (
             <div

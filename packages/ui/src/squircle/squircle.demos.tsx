@@ -14,7 +14,7 @@ export const demos: Demo[] = [
       <div className="flex items-center gap-16">
         <Squircle radius="8" className="h-44 w-44 bg-brand-subtle" />
         <Squircle radius="16" className="h-44 w-44 bg-brand-subtle" />
-        <Squircle radius="24" className="h-44 w-44 bg-brand-subtle" />
+        <Squircle radius="full" className="h-44 w-44 bg-brand-subtle" />
       </div>
     ),
   },

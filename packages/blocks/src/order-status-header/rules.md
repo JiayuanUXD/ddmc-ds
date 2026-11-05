@@ -40,7 +40,7 @@
 
 ## 结构与设计变量
 
-- 外包 div：左右与上方 `space.page.gutter`（「信息」`25708:175996` pad 9 / gap 9）。
+- 外包 div：左右与上方 `space.9`（「信息」`25708:175996` pad 9 / gap 9）。
 - 行：底 `color.bg.page`（帧里 #F5F5F5，与页面同色）、左内边距 `space.6`、间距 `space.15`、纵向居中；高由 20/24 的状态文字撑出 24。
 - 状态 `type-header-20` `text-primary`（`25708:175998`）；入口 `type-standard-14` `text-primary`（`25708:176000`）+ Icon「Right 2」16（`25708:176001` 是组件 `12431:52144`「Left 2」旋转 180°），间距 `space.3`（`25708:175999`）。
 

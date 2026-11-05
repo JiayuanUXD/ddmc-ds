@@ -264,8 +264,8 @@ export function Dialog({ visible, title, description, actions = [], stackActions
       aria-labelledby={hasTitle ? titleId : undefined}
       aria-describedby={description != null ? descriptionId : undefined}
       tabIndex={-1}
-      className={['flex flex-col items-center overflow-hidden rounded-12 bg-card', className].filter(Boolean).join(' ')}
-      style={{ width: vars.dialog.width }}
+      className={['flex flex-col items-center overflow-hidden bg-card', className].filter(Boolean).join(' ')}
+      style={{ width: vars.dialog.width, borderRadius: vars.dialog.radius }}
       onClick={stopPropagation}
     >
       <div ref={contentRef} className={['flex w-full flex-col items-center py-32 px-24', hasCustomContent ? 'gap-16' : 'gap-8'].join(' ')}>

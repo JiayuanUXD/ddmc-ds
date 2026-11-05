@@ -119,6 +119,8 @@ export function App() {
           </ShellRoute>
         }
       />
+      <Route path="/components/ProductImageTag" element={<Navigate replace to="/components" />} />
+      <Route path="/components/QuantityControl" element={<Navigate replace to="/components/Stepper#example-shopping" />} />
       <Route
         path="/components/:name"
         element={

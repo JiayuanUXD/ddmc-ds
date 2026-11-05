@@ -67,7 +67,7 @@ describe('findColor / findLength', () => {
   })
   it('长度：跳过 0，百分比按配置', () => {
     expect(findLength('0px 12px', true)).toBe('12px')
-    expect(findLength('calc(100% - var(--space-page-gutter))', true)).toBeNull()
+    expect(findLength('calc(100% - var(--space-9))', true)).toBeNull()
     expect(findLength('50%', false)).toBe('50%')
     expect(findLength('translateY(-2px)', true)).toBe('-2px')
     expect(isWholeLength('375px')).toBe(true)

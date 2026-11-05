@@ -41,7 +41,7 @@
 
 ## 结构与设计变量
 
-- 外包 div：左右与上方 `space.page.gutter`；整卡 `color.bg.card`、`radius.card` 裁切、内边距 `space.9`/`space.15`、两端对齐、间距 `space.15`；以 `<button>` 渲染时写左对齐与铺满（交接 §5.5）。
+- 外包 div：左右与上方 `space.9`；整卡 `color.bg.card`、`radius.card` 裁切、内边距 `space.9`/`space.15`、两端对齐、间距 `space.15`；以 `<button>` 渲染时写左对齐与铺满（交接 §5.5）。
 - 左组（`25708:176009`）间距 `space.6`：图标 `order-reward-entry.icon-size`（27）+ 标题 `type-standard-14`。
 - 右组（`25708:176017`）间距 `space.3`：`type-standard-14` 文字（`highlight` 用 `text-price`，`25708:176018` 的分段色 #FF3133）+ Icon「Right 2」16（`25708:176019` 是组件 `12431:52144`「Left 2」旋转 180°）。
 

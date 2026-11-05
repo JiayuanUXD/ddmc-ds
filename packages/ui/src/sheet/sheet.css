@@ -56,6 +56,8 @@
 .ddmc-sheet .ddmc-sheet-body {
   position: absolute;
   max-height: calc(var(--sheet-max-height) * 100%);
+  border-top-left-radius: var(--sheet-radius);
+  border-top-right-radius: var(--sheet-radius);
 }
 
 /* height="max85"：固定为设备容器高度的 85%（内容区域内部滚动）；height="auto"（默认，无此属性）时
@@ -73,17 +75,71 @@
   align-items: center;
   justify-content: center;
   height: var(--sheet-header-height);
+  padding-inline: var(--sheet-header-height);
 }
 
 .ddmc-sheet-close {
   position: absolute;
-  top: var(--space-18);
-  right: var(--space-12);
+  top: 0;
+  right: 0;
+  width: var(--sheet-header-height);
+  height: var(--sheet-header-height);
   display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 
 .ddmc-sheet-content {
   flex: 1;
   overflow-y: auto;
+}
+
+/* 按内容比例计算高度的指示滑块；滚动与触摸仍由原生内容区处理。 */
+.ddmc-sheet-scroll-area {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.ddmc-sheet-content {
+  scrollbar-width: none;
+}
+.ddmc-sheet-content::-webkit-scrollbar {
+  display: none;
+}
+.ddmc-sheet-scrollbar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: var(--size-3);
+  pointer-events: none;
+}
+.ddmc-sheet-scrollbar-thumb {
+  width: 100%;
+  max-height: 100%;
+  background: var(--sheet-scrollbar-color);
+  border-radius: var(--radius-full);
+}
+
+/* 自适应模式：内容少时至少占设备屏幕的 25%，内容增加时撑高至既有的 85% 上限。 */
+.ddmc-sheet[data-ddmc-sheet-height='auto'] .ddmc-sheet-body {
+  min-height: calc(var(--sheet-min-height) * 100%);
+}
+
+/* 替换 Popup 内置 transform 弹簧，位移动效由 useSheetMotion 的 translate 控制。 */
+.adm-popup.ddmc-sheet {
+  touch-action: pan-y !important;
+}
+.ddmc-sheet .ddmc-sheet-body {
+  transform: none !important;
+  pointer-events: auto !important;
+}
+.ddmc-sheet[data-ddmc-sheet-motion='hidden'] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.ddmc-sheet-header {
+  touch-action: none;
 }

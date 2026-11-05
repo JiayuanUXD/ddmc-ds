@@ -35,7 +35,7 @@ export function RadiusShadow({ category }: RadiusShadowProps) {
 
   return (
     <div className="flex flex-col gap-16">
-      <p className="type-standard-12 docs-fg-subtle">圆角阶梯引用底层像素原始值（`dimension.*`），业务代码使用对应的语义变量。</p>
+      <p className="type-standard-12 docs-fg-subtle">新组件优先使用小圆角 3px、中圆角 6px、卡片圆角 12px；胶囊和圆形使用全圆角。其他保留档位按实际设计使用。</p>
       <div className="flex flex-col">
         {shapeTokens.map((t) => (
           <TokenRow
@@ -44,6 +44,8 @@ export function RadiusShadow({ category }: RadiusShadowProps) {
             preview={<div className="h-44 w-44 border docs-border docs-bg-stage" style={{ borderRadius: `var(${t.cssVar})` }} />}
             note={t.path === 'radius.12'
               ? '卡片圆角 radius.card 当前引用此档位（12px）。'
+              : ['radius.30', 'radius.32'].includes(t.path)
+                ? '历史兼容档位：用于保持已有普查覆盖，不作为新组件默认选项。'
               : t.path === 'radius.full'
                 ? '用于胶囊、圆形及固定尺寸的全圆角控件，包括价格标签、搜索框、优惠券按钮、会员操作按钮与指示条。非对称圆角及普通圆角矩形保留各自档位。'
                 : undefined}

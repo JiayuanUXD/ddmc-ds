@@ -10,7 +10,7 @@
 - 转为 stable 的条件：对照表已逐行重做（接手 T14，见 (b)），表里「偏差」行由设计负责人认可或修复（复验收 §3 C4 的「真实页面里数量、合计随操作变化」与多选语义已由接手 T7 完成）。
 
 ## 1. 结构与排版
-- 分组卡片包裹在售商品列表，支持多选勾选框（`SelectButtonOption selectionMode="multiple"`，`role="checkbox"`）、商品图片、标题规格及 `QuantityControl` 步进器。
+- 分组卡片包裹在售商品列表，支持多选勾选框（`SelectButtonOption selectionMode="multiple"`，`role="checkbox"`）、商品图片、标题规格及 `Stepper variant="shopping"` 步进器。
 - 支持可选的失效商品区，支持一键清空失效商品。
 
 ## 2. 状态与交互

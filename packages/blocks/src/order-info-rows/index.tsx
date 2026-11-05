@@ -9,14 +9,14 @@ import { orderInfoRowsDef } from './order-info-rows.contract.js'
 //   右内容 14/16/400 #333333 右对齐（I25708:176006;3981:58511 → order-info-rows.value-text），地址两行用 \n 分隔（I25708:176007;3981:58511）。
 //   第一行下边线 0.5 #EEEEEE 内侧（25708:176006 sw=0/0/0.5/0 → order-info-rows.divider），用 inset box-shadow 画，不改变行高。
 // 帧里两行实例宽 357（FIXED），没有拉满 372，右边空 15，是帧里的瑕疵（inventory §1.2、§7 第 8 条）——这里按铺满实现。
-// 页面边距在外包 div 上（P3-R15）：左右与上方 space.page.gutter（「信息」25708:175996 pad 9 / gap 9）。
+// 页面边距在外包 div 上（P3-R15）：左右与上方 space.9（「信息」25708:175996 pad 9 / gap 9）。
 
 export const orderInfoRowsBlock = defineBlock({
   ...orderInfoRowsDef,
   render: (props) => {
     const lastRow = props.rows.at(-1)
     return (
-      <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+      <div style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         <div className="flex flex-col bg-card" style={{ borderRadius: vars.radius.card }}>
           {props.rows.map((row, index) => (
             <div

@@ -10,14 +10,14 @@ import { orderRewardEntryDef } from './order-reward-entry.contract.js'
 // 「叮咚鱼塘奖励」14/16/400 #1A1A1A（25708:176016）；右组 25708:176017 gap 3：「20g饲料待领取」14/16/400（25708:176018 runs：「20g」#FF3133
 // → text-price，「饲料待领取」#1A1A1A）+ 箭头 16（25708:176019：组件 12431:52144「Left 2」，实例旋转 180°，即向右——用 ui Icon「Right 2」16）。
 // 整卡是一个入口（以 <button> 渲染时显式写左对齐与铺满，交接 §5.5）；没有绑定时渲染成不可交互的元素。
-// 页面边距在外包 div 上（P3-R15）：左右与上方 space.page.gutter（「信息」25708:175996 pad 9 / gap 9）。
+// 页面边距在外包 div 上（P3-R15）：左右与上方 space.9（「信息」25708:175996 pad 9 / gap 9）。
 
 export const orderRewardEntryBlock = defineBlock({
   ...orderRewardEntryDef,
   render: (props, ctx) => {
     const onPress = ctx.handler('press')
     return (
-      <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+      <div style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         <OptionalPressable
           onPress={onPress && (() => onPress())}
           className="flex w-full items-center justify-between overflow-hidden bg-card cursor-pointer text-left"

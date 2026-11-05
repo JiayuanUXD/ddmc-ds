@@ -54,12 +54,12 @@ interface SizeSpec {
   textClass: string
   paddingXKey: SpaceStep
   paddingYKey: SpaceStep
-  pillExtraXKey: SpaceStep
+  pillExtraXKey?: SpaceStep
   radiusKey: RadiusToken
 }
 
 const SIZE_SPEC: Record<TagSize, SizeSpec> = {
-  '28': { textClass: 'type-standard-14', paddingXKey: '12', paddingYKey: '6', pillExtraXKey: '0', radiusKey: '6' },
+  '28': { textClass: 'type-standard-14', paddingXKey: '12', paddingYKey: '6', radiusKey: '6' },
   '24': { textClass: 'type-standard-12', paddingXKey: '9', paddingYKey: '5', pillExtraXKey: '2', radiusKey: '3' },
   '18': { textClass: 'type-standard-11', paddingXKey: '6', paddingYKey: '2', pillExtraXKey: '2', radiusKey: '3' },
   '14': { textClass: 'type-standard-10', paddingXKey: '3', paddingYKey: '1', pillExtraXKey: '2', radiusKey: '3' },
@@ -100,7 +100,7 @@ const markers = componentMarkers(tagMeta)
 /** 行内文字标签：标注商品/菜谱的属性、状态、来源等信息（见 rules.md 的类型/颜色/尺寸选择规则）。 */
 export function Tag({ variant = 'basic', color = 'green', size = '24', pill = false, tone, gradient, children, className }: TagProps) {
   const spec = SIZE_SPEC[size]
-  const paddingX = spaceToPx(spec.paddingXKey) + (pill ? spaceToPx(spec.pillExtraXKey) : 0)
+  const paddingX = spaceToPx(spec.paddingXKey) + (pill && spec.pillExtraXKey ? spaceToPx(spec.pillExtraXKey) : 0)
 
   // tone/gradient 缺席时走原有逻辑，产出与裁决 2 之前完全相同的 style 对象——保证既有 Tag 基准图
   // （tag-*.png）不受这次扩展影响。

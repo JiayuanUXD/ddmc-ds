@@ -37,4 +37,17 @@ export const demos: Demo[] = [
     label: '不可选中',
     render: () => <CartButton disabled onPress={() => {}} />,
   },
+  {
+    name: 'overview',
+    label: '三种尺寸与状态（带数量角标）',
+    render: () => (
+      <div className="grid grid-cols-3 items-center justify-items-center gap-x-44 gap-y-24 p-12 bg-page">
+        {(['default', 'out-of-stock', 'disabled'] as const).flatMap((state) =>
+          (['large', 'medium', 'small'] as const).map((size) => (
+            <CartButton key={`${state}-${size}`} size={size} state={state === 'out-of-stock' ? state : 'default'} disabled={state === 'disabled'} badge={{ count: 1 }} onPress={() => {}} />
+          )),
+        )}
+      </div>
+    ),
+  },
 ]

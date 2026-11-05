@@ -31,7 +31,7 @@
   },
   "CartHeader": {
     "width": 390,
-    "height": 66,
+    "height": 64,
     "fillsScreen": false
   },
   "CartItemGroup": {
@@ -299,11 +299,6 @@
     "height": 390,
     "fillsScreen": false
   },
-  "ProductImageTag": {
-    "width": 242,
-    "height": 16,
-    "fillsScreen": false
-  },
   "ProductInfoList": {
     "width": 390,
     "height": 250,
@@ -359,11 +354,6 @@
     "height": 84,
     "fillsScreen": false
   },
-  "QuantityControl": {
-    "width": 69,
-    "height": 22,
-    "fillsScreen": false
-  },
   "ReviewArea": {
     "width": 372,
     "height": 344,
@@ -401,7 +391,7 @@
   },
   "Sheet": {
     "width": 390,
-    "height": 108,
+    "height": 211,
     "fillsScreen": false
   },
   "SheetTemplate": {

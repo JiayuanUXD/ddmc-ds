@@ -1,0 +1,17 @@
+{
+  "sheet": {
+    "scrollbar-color": {
+      "$type": "color",
+      "$value": "{color.neutral.300}",
+      "$description": "用户 2026-11-03 指定滑块颜色 #B3B3B3；按用户指定颜色的规则，夜间不变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·滚动滑块颜色",
+          "provisional": true,
+          "darkBasis": "rule",
+          "darkSpecOverride": "#B3B3B3 → #5C5C5C"
+        }
+      }
+    }
+  }
+}

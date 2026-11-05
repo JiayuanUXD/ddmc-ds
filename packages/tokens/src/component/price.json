@@ -1,0 +1,111 @@
+{
+  "price": {
+    "compact-origin-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "10px",
+        "lineHeight": "10px",
+        "fontWeight": 400
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格·紧凑划线价文字",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 9:1636，PingFang SC 10/10 Regular。"
+    },
+    "compact-secondary-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "10px",
+        "lineHeight": "10px",
+        "fontWeight": 700
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格·紧凑次要价格文字",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 9:1642，DdmcSans 10/10 Bold。"
+    },
+    "compact-reference-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "10px",
+        "lineHeight": "10px",
+        "fontWeight": 500
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格·紧凑预估参考价文字",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 9:1650，DdmcSans 10/10 Medium。"
+    },
+    "detail-reference-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "16px",
+        "lineHeight": "18px",
+        "fontWeight": 500
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格·商详预估参考价文字",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 9:1837，DdmcSans 16/18 Medium。"
+    },
+    "estimate-label-cart-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "11px",
+        "lineHeight": "18px",
+        "fontWeight": 500
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格·购物车预估文案文字",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 9:1652，PingFang SC 11/18 Medium。"
+    },
+    "label-opacity": {
+      "$type": "number",
+      "$value": 0.93,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格·红底标签文字透明度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 9:1522，红底标签白字 opacity 0.93。"
+    },
+    "detail-emphasis-part-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "16px",
+        "lineHeight": "20px",
+        "fontWeight": 700
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "价格·商详前置标签款符号与小数",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 9:1766、9:1837，带前置标签/预估文案时 ¥ 与小数为 DdmcSans 16/20 Bold。"
+    }
+  }
+}

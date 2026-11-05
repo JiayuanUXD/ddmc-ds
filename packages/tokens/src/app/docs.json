@@ -1,5 +1,38 @@
 {
   "docs": {
+    "toc-level-4-indent": {
+      "$type": "dimension",
+      "$value": "{dimension.36}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "文档站·第三级目录缩进",
+          "provisional": true
+        }
+      },
+      "$description": "文档站使用规则的三级标题目录项（data-level=\"4\"）左侧缩进，沿用 shell.css 现有值 36px；原规则为第二级 24px 再缩进 12px。用户 2026-11-03 确认移为文档站变量，引用 dimension.36，布局不变。"
+    },
+    "list-indent": {
+      "$type": "dimension",
+      "$value": "{dimension.20}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "文档站·正文列表缩进",
+          "provisional": true
+        }
+      },
+      "$description": "文档站正文中无序、有序列表的左侧缩进。由 prose.css 的现有 20px 取值迁移，列表排版保持不变（用户 2026-11-03 确认），引用 dimension.20。"
+    },
+    "container-padding-x": {
+      "$type": "dimension",
+      "$value": "{dimension.20}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "文档站·容器左右内边距",
+          "provisional": true
+        }
+      },
+      "$description": "文档站头部、主内容容器及页脚的左右内边距。由 shell.css 的现有 20px 版式迁移，原取值与容器宽度计算保持不变（用户 2026-11-03 确认），引用 dimension.20。"
+    },
     "sidebar-width": {
       "$type": "dimension",
       "$value": "220px",

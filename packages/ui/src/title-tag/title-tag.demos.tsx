@@ -18,16 +18,37 @@ export const demos: Demo[] = [
     ),
   },
   {
+    name: 'with-title-small',
+    label: '与商品标题连用（14px 标题搭配小号标签）',
+    render: () => (
+      <p className="flex items-center gap-3 type-header-14 text-primary">
+        <TitleTag type="frenzy" size="small" className="!static" />
+        <span className="min-w-0">阳山水蜜桃 精选一级果 5 斤装</span>
+      </p>
+    ),
+  },
+  {
     name: 'large',
-    label: '大尺寸（商详页）',
-    render: () => <TitleTag type="dingdongPick" size="large" />,
+    label: '大尺寸（商详页，全部 7 种业务类型）',
+    render: () => (
+      <div className="flex flex-wrap items-center gap-6">
+        <TitleTag type="frenzy" size="large" />
+        <TitleTag type="presale" size="large" />
+        <TitleTag type="new" size="large" />
+        <TitleTag type="trend" size="large" />
+        <TitleTag type="momSelect" size="large" />
+        <TitleTag type="dingdongPick" size="large" />
+        <TitleTag type="meiQiLin" size="large" />
+      </div>
+    ),
   },
   {
     name: 'with-title',
-    label: '与商品标题连用',
+    label: '与商品标题连用（18px 标题搭配大号标签）',
     render: () => (
-      <p className="type-standard-16 text-primary">
-        <TitleTag type="frenzy" /> 阳山水蜜桃 精选一级果 5 斤装
+      <p className="flex items-center gap-4 type-header-18 text-primary">
+        <TitleTag type="frenzy" size="large" className="!static" />
+        <span className="min-w-0">阳山水蜜桃 精选一级果 5 斤装</span>
       </p>
     ),
   },

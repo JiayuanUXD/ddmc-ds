@@ -22,7 +22,7 @@
 | `text` | 文字样式（字号、行高、字重、字族的组合） | — | `text.body.md` |
 | `font` | 文字样式的组成部分 | `font.size.14`、`font.weight.medium`、`font.line-height.20`、`font.family.base` | — |
 | `dimension` | 间距/尺寸/圆角共用的像素阶梯（阶段 1 修订，见 §2.2.1） | `dimension.3`、`dimension.0-5` | — |
-| `space` | 间距 | — | `space.3`（别名 `dimension.3`）、`space.page.gutter` |
+| `space` | 间距 | — | `space.3`（别名 `dimension.3`）、`space.9` |
 | `size` | 尺寸 | — | `size.24`（别名 `dimension.24`）、`size.icon.md`、`size.touch.min` |
 | `radius` | 圆角 | — | `radius.8`（别名 `dimension.8`）、`radius.card`、`radius.full`、`radius.smoothing` |
 | `shadow` | 阴影 | `shadow.1` | `shadow.card` |
@@ -39,7 +39,7 @@
 总体方案 §4.1 与本文件 v1 最初把 `space.3` 这类数值阶梯列为原始值。阶段 1 发现：若严格执行「组件只能用语义值」，每一处内边距都要先单独定义一个语义名，成本过高且名字会失控。**修订为**：
 
 - 原始值层新增 `dimension.<n>`（像素阶梯，如 `dimension.3` = 3px），作为间距、尺寸、圆角的共同来源；
-- `space.<n>`、`size.<n>`、`radius.<n>` 改为**语义层的阶梯**，别名引用 `dimension.<n>`；组件可以直接用这些数字阶梯，也可以用 `space.page.gutter`、`radius.card` 这类带用途的语义名；
+- `space.<n>`、`size.<n>`、`radius.<n>` 改为**语义层的阶梯**，别名引用 `dimension.<n>`；组件可直接使用数字间距阶梯；圆角还可以用 `radius.card` 这类带用途的语义名；
 - 颜色、字号、行高、字重、字族的原始值仍然不可直接使用：组件必须用 `color.text.primary`、`text.body.md` 这类语义值，本条不受影响。
 
 代价：与总体方案 §4.1 的示例不一致，已在阶段方案 `docs/superpowers/specs/2026-09-25-phase1-pdp-slice-design.md` §3.2 记录并在阶段 0 待确认项 `conventions.naming` 中注明。

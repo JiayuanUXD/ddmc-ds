@@ -3,7 +3,7 @@
 // packages/ui/test/card-buttons.ts 里（接手 T4 修复轮 1，评审 M-6：原来两份守卫各写一份）。
 //
 // 对象：biz 全部契约的全部变体，契约 callbacks 里的回调全部传上（OptionalPressable 因此都渲染成 <button>）。组件渲染进一个参考机型宽度减左右
-// 页边距的容器（与 biz 截图示例的容器同一算法：layout.screen.width − 2 × space.page.gutter）。(ii) 只按示例自带的内容量宽度（修复轮 1，评审 M-1）；
+// 页边距的容器（与 biz 截图示例的容器同一算法：layout.screen.width − 2 × space.9）。(ii) 只按示例自带的内容量宽度（修复轮 1，评审 M-1）；
 // 反证：去掉 AddToCartBar 主按钮的 fullWidth，铺满一臂报「按内容收缩了」（证据 t04-guards/fix1/counterproof/）。
 import type { ComponentType } from 'react'
 import { values, vars } from '@ddmc-ds/tokens'
@@ -17,7 +17,7 @@ import { contracts } from '../../src/index.js'
 
 // 参考机型（layout.screen；设计负责人 2026-09-30 决定 D-7 起为 390×844）：视口一律从设计变量取，不写死数字（守卫：tools/structure/test/device-viewport.test.ts）
 const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
-const CONTENT_WIDTH = `calc(${vars.layout.screen.width} - 2 * ${vars.space.page.gutter})`
+const CONTENT_WIDTH = `calc(${vars.layout.screen.width} - 2 * ${vars.space['9']})`
 
 describe('交接 §5.5：业务组件里以 <button> 渲染的卡片显式写对齐与宽度（全部契约、全部变体、回调全部传上）', () => {
   for (const contract of contracts) {

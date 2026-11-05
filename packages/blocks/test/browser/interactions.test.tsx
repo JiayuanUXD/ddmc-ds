@@ -147,6 +147,9 @@ describe('CategoryView：点二级分类真的切换选中并过滤右侧列表'
     })
     const screen = await render(<>{blocks.CategoryView!.render(props, noHandlerCtx('category-view-5'))}</>)
     expect(screen.container.textContent).toContain('该分类下暂无商品')
+    const empty = screen.container.querySelector<HTMLElement>('[data-part="empty-state"]')!
+    expect(getComputedStyle(empty).paddingTop).toBe('30px')
+    expect(getComputedStyle(empty).paddingBottom).toBe('30px')
   })
 
   it('空态容器带 data-part="empty-state"（逐页点击脚本据此识别「空态内切换」），有商品时没有它', async () => {

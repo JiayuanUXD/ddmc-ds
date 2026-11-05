@@ -13,7 +13,7 @@ import { ICON_SVG_DIR, scanIconNames } from '../scripts/gen-icon-names.js'
 // 目录缺一个尺寸"而变红的测试。
 const REQUIRED_SIZE_FILES = ['12.svg', '16.svg', '24.svg', '32.svg']
 
-describe('每个图标目录都有 12/16/24/32 四个尺寸的 svg（final-review.md minor）', () => {
+describe('图标目录具备规定的尺寸文件（通用四档、抽屉专用 24px）', () => {
   const names = scanIconNames(ICON_SVG_DIR)
 
   it('ICON_SVG_DIR 下能扫到图标目录（不是这条测试自己配置错了路径）', () => {
@@ -21,12 +21,14 @@ describe('每个图标目录都有 12/16/24/32 四个尺寸的 svg（final-revie
   })
 
   for (const name of names) {
-    it(`"${name}" 目录恰好包含 ${REQUIRED_SIZE_FILES.join('/')}`, () => {
+    // 新版抽屉专属素材仅提供 24px，不推导未经设计的尺寸。
+    const requiredFiles = name === 'Sheet Close' ? ['24.svg'] : name === 'Cart' ? ['11.svg', '12.svg', '14.svg', '16.svg', '24.svg', '32.svg'] : ['Pluses', 'Minuses'].includes(name) ? ['12.svg', '14.svg', '16.svg', '24.svg', '32.svg'] : REQUIRED_SIZE_FILES
+    it(`"${name}" 目录恰好包含 ${requiredFiles.join('/')}`, () => {
       const dir = join(ICON_SVG_DIR, name)
       const entries = readdirSync(dir)
         .filter((entry) => statSync(join(dir, entry)).isFile())
         .sort()
-      expect(entries, `"${name}" 目录下实际的文件：${entries.join('、') || '（无）'}`).toEqual(REQUIRED_SIZE_FILES)
+      expect(entries, `"${name}" 目录下实际的文件：${entries.join('、') || '（无）'}`).toEqual(requiredFiles)
     })
   }
 })

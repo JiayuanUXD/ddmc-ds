@@ -11,7 +11,7 @@ export const demos: Demo[] = [
       <DeviceProvider>
         {sheetTemplate.render(
           { title: '优惠明细' },
-          { content: <div className="type-standard-14 p-card-padding text-primary">预估价明细 / 优惠活动 / 优惠券列表</div> },
+          { content: <div className="type-standard-14 p-9 text-primary">预估价明细 / 优惠活动 / 优惠券列表</div> },
           {},
         )}
       </DeviceProvider>
@@ -26,7 +26,7 @@ export const demos: Demo[] = [
       <DeviceProvider>
         {sheetTemplate.render(
           { title: '优惠明细' },
-          { content: <div className="type-standard-14 p-card-padding text-primary">预估价明细 / 优惠活动 / 优惠券列表</div> },
+          { content: <div className="type-standard-14 p-9 text-primary">预估价明细 / 优惠活动 / 优惠券列表</div> },
           {},
         )}
       </DeviceProvider>
@@ -39,7 +39,7 @@ export const demos: Demo[] = [
       <DeviceProvider>
         {sheetTemplate.render(
           { title: '优惠券', height: 'max85' },
-          { content: <div className="type-standard-14 p-card-padding text-primary">预估价明细 / 优惠活动 / 优惠券列表</div> },
+          { content: <div className="type-standard-14 p-9 text-primary">预估价明细 / 优惠活动 / 优惠券列表</div> },
           {},
         )}
       </DeviceProvider>

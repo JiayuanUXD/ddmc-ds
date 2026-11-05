@@ -1,5 +1,16 @@
 {
   "order-item-corridor": {
+    "temperature-tag-padding-y": {
+      "$type": "dimension",
+      "$value": "{dimension.1-5}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "订单商品泳道·温层标签上下内边距",
+          "provisional": true
+        }
+      },
+      "$description": "由 dimension.1-5 推导（直接别名，差值 0px）；从订单商品泳道温层标签的现有实现迁移，原始上下内边距 1.5px（代码与同目录 rules.md）；用户 2026-11-03 要求移为组件变量、保持外观不变，引用既有 dimension.1-5（差值 0px），不新增取值。"
+    },
     "item-size": {
       "$type": "size",
       "$value": "54px",

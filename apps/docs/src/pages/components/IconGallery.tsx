@@ -55,6 +55,8 @@ const DEFAULT_SIZE: IconSize = 24
 export function IconGallery() {
   const ready = useFullIconSetRegistered()
   const [size, setSize] = useState<IconSize>(DEFAULT_SIZE)
+  // 抽屉专用关闭素材仅有设计提供的 24px 版本。
+  const availableNames = ICON_NAMES.filter((name) => name !== 'Sheet Close' || size === 24)
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
 
   // WAI-ARIA radiogroup：Tab 只停在选中项，方向键移动并立即生效（与顶栏的深浅色切换一致）。
@@ -99,11 +101,11 @@ export function IconGallery() {
             </button>
           ))}
         </div>
-        <span className="type-standard-12 docs-fg-subtle">共 {ICON_NAMES.length} 个图标</span>
+        <span className="type-standard-12 docs-fg-subtle">共 {availableNames.length} 个图标</span>
       </div>
 
       <ul className="docs-icon-grid">
-        {ICON_NAMES.map((name) => (
+        {availableNames.map((name) => (
           <li key={name} className="docs-icon-cell" tabIndex={0} aria-label={name}>
             <Icon name={name} size={size} />
             <span className="docs-icon-cell-name type-standard-11" aria-hidden="true">

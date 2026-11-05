@@ -268,3 +268,7 @@ import { Dialog, DeviceProvider, Input } from '@ddmc-ds/ui'
 | 轻量自动消失反馈 | `Toast` |
 | 不需要打断到必须先做选择才能继续的半屏内容 | `Sheet` |
 | 标题栏右上角弹出的操作列表 | `Menu` |
+
+## 圆角（2026-11-04）
+
+用户确认四角圆角为 18px，通过 dialog.radius 引用 dimension.18，浅深色一致。

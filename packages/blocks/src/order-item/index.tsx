@@ -37,7 +37,7 @@ export const orderItemBlock = defineBlock({
     const onMorePress = ctx.handler('morePress')
 
     return (
-      <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+      <div style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         <div
           className="bg-card flex flex-col overflow-hidden"
           style={{ borderRadius: vars.radius.card, paddingBottom: vars.orderItem.feeRowPaddingY }}

@@ -39,7 +39,7 @@ export const checkoutMemberCardBlock = defineBlock({
     const muted = { color: vars.checkoutMemberCard.mutedText }
 
     return (
-      <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+      <div style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         <div
           className="flex flex-col"
           style={{

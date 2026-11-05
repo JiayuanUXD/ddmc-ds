@@ -1,6 +1,6 @@
 // 由 `pnpm --filter @ddmc-ds/ui gen:icons`（packages/ui/scripts/gen-icon-names.ts）扫描 src/icon/svg/ 生成，请勿手改。
 
-/** 图标名：与 src/icon/svg/<IconName>/ 目录一一对应，共 207 个 */
+/** 图标名：与 src/icon/svg/<IconName>/ 目录一一对应，共 208 个 */
 export type IconName =
   | "Alarm clock"
   | "Backspace"
@@ -155,6 +155,7 @@ export type IconName =
   | "Settings"
   | "Share"
   | "Share2"
+  | "Sheet Close"
   | "Shield"
   | "Shield 1"
   | "Shield 2"
@@ -364,6 +365,7 @@ export const ICON_NAMES: readonly IconName[] = [
   "Settings",
   "Share",
   "Share2",
+  "Sheet Close",
   "Shield",
   "Shield 1",
   "Shield 2",

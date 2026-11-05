@@ -17,10 +17,10 @@ export const reviewAreaBlock = defineBlock({
     return (
       <div
         style={{
-          margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0`,
+          margin: `${vars.space['9']} ${vars.space['9']} 0`,
           background: vars.color.bg.card,
           borderRadius: vars.radius.card,
-          padding: `${vars.space['18']} ${vars.space.card.padding} ${vars.space['12']}`,
+          padding: `${vars.space['18']} ${vars.space['9']} ${vars.space['12']}`,
           display: 'flex',
           flexDirection: 'column',
           gap: vars.space['12'],

@@ -89,9 +89,9 @@
  *   global-constraints.md「命名：代码标识英文」的既有风格），另一侧钉死在宿主自身边缘、
  *   零扩展——用于宿主贴着一个不能覆盖的边界（相邻可交互目标，或会裁切内容的祖先）的场景：
  *   `hit-area-min-e`（只往右扩）给左边贴着别的目标/裁切边界的宿主用（如 NoticeBar 关闭图标，
- *   左边紧挨 CTA 胶囊；SmallStepper/QuantityControl 的加号，左边紧贴不可交互的数字格）；
+ *   左边紧挨 CTA 胶囊；SmallStepper 的加号，左边紧贴不可交互的数字格）；
  *   `hit-area-min-s`（只往左扩）给右边贴着别的目标/裁切边界的宿主用（如 Sheet 关闭按钮，右边
- *   12px 就是会裁切的 `.ddmc-sheet-body` 边缘；SmallStepper/QuantityControl 的减号，右边紧贴
+ *   12px 就是会裁切的 `.ddmc-sheet-body` 边缘；SmallStepper 的减号，右边紧贴
  *   数字格）。 */
 @utility hit-area-min {
   &::before {

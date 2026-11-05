@@ -11,6 +11,8 @@ export const ROUTE_PATHS = {
   tokenCategory: '/tokens/:category',
   components: '/components',
   component: '/components/:name',
+  productImageTagRedirect: '/components/ProductImageTag',
+  quantityControlRedirect: '/components/QuantityControl',
   pages: '/pages',
   page: '/pages/:id',
   guides: '/guides',

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-28T07:29:04.584Z",
+  "generatedAt": "2026-11-05T02:39:44.237Z",
   "census": "2026-09-26-proxy-5",
   "total": {
     "occurrences": 1819,
@@ -54,8 +54,8 @@
     }
   },
   "byTier": {
-    "semantic": 1623,
-    "componentPhase1": 20,
+    "semantic": 1618,
+    "componentPhase1": 25,
     "componentPhase2": 125,
     "exception": 41
   },
@@ -68,11 +68,7 @@
       "status": "exact",
       "token": "space.9",
       "tokens": [
-        "space.9",
-        "space.card.padding",
-        "space.inline.md",
-        "space.page.gutter",
-        "space.stack.md"
+        "space.9"
       ],
       "distance": 0,
       "samples": [
@@ -105,9 +101,7 @@
       "status": "exact",
       "token": "space.3",
       "tokens": [
-        "space.3",
-        "space.inline.xs",
-        "space.stack.xs"
+        "space.3"
       ],
       "distance": 0,
       "samples": [
@@ -140,9 +134,7 @@
       "status": "exact",
       "token": "space.6",
       "tokens": [
-        "space.6",
-        "space.inline.sm",
-        "space.stack.sm"
+        "space.6"
       ],
       "distance": 0,
       "samples": [
@@ -208,9 +200,7 @@
       "status": "exact",
       "token": "space.12",
       "tokens": [
-        "space.12",
-        "space.inline.lg",
-        "space.stack.lg"
+        "space.12"
       ],
       "distance": 0,
       "samples": [
@@ -1699,9 +1689,9 @@
       "key": "1.5",
       "count": 5,
       "status": "exact",
-      "token": "space.1-5",
+      "token": "title-tag.small-padding-y",
       "tokens": [
-        "space.1-5"
+        "title-tag.small-padding-y"
       ],
       "distance": 0,
       "samples": [
@@ -4227,9 +4217,7 @@
       "token": "space.6",
       "tokens": [
         "space.6",
-        "space.8",
-        "space.inline.sm",
-        "space.stack.sm"
+        "space.8"
       ],
       "distance": 1,
       "samples": [

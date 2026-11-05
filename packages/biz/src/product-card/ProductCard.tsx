@@ -751,7 +751,7 @@ export function ProductCard({
           className="absolute inset-0 z-base"
           style={{
             cursor: 'pointer',
-            padding: vars.space['0'],
+            padding: 0,
             border: 'none',
             background: 'transparent',
           }}
@@ -846,7 +846,7 @@ export function ProductCard({
           className="absolute inset-0 z-base"
           style={{
             cursor: 'pointer',
-            padding: vars.space['0'],
+            padding: 0,
             border: 'none',
             background: 'transparent',
           }}
@@ -910,7 +910,7 @@ export function ProductCard({
           className="absolute inset-0 z-base"
           style={{
             cursor: 'pointer',
-            padding: vars.space['0'],
+            padding: 0,
             border: 'none',
             background: 'transparent',
           }}
@@ -984,7 +984,7 @@ export function ProductCard({
           className="absolute inset-0 z-base"
           style={{
             cursor: 'pointer',
-            padding: vars.space['0'],
+            padding: 0,
             border: 'none',
             background: 'transparent',
           }}
@@ -1049,7 +1049,7 @@ export function ProductCard({
         className="absolute inset-0 z-base"
         style={{
           cursor: 'pointer',
-          padding: vars.space['0'],
+          padding: 0,
           border: 'none',
           background: 'transparent',
         }}

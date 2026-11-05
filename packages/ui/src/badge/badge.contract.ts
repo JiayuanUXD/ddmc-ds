@@ -53,7 +53,7 @@ export const badgeContract = defineContract({
     }),
     bordered: z.boolean().optional().meta({
       label: '描边',
-      description: '是否显示 1px 白色描边，叠加在深色/图片背景上时使用；默认 false',
+      description: '是否显示 0.5px 白色内描边；默认 true，可显式传 false 关闭',
     }),
     'aria-label': z.string().optional().meta({
       label: '无障碍名称',

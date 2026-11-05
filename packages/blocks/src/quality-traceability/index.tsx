@@ -47,7 +47,7 @@ export const qualityTraceabilityBlock = defineBlock({
     // 外边距 9 9 0）。外层纯布局 <div> 负责页面边距，OptionalPressable 自己 w-full 撑满；
     // text-left：<button> 默认文字居中；标题要紧跟盾牌靠左。
     return (
-      <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+      <div style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         <OptionalPressable
           onPress={press}
           className="flex w-full flex-col cursor-pointer overflow-hidden box-border text-left"
@@ -55,7 +55,7 @@ export const qualityTraceabilityBlock = defineBlock({
             boxShadow: `inset 0 0 0 ${vars.size['0-5']} ${vars.qualityTraceability.cardBorderColor}`,
             borderRadius: vars.radius.card,
             background: cardBg,
-            padding: `${vars.space['14']} ${vars.space.card.padding} ${vars.space['12']}`,
+            padding: `${vars.space['14']} ${vars.space['9']} ${vars.space['12']}`,
             gap: vars.space['10'],
           }}
         >

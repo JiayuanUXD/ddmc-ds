@@ -43,8 +43,8 @@ export const serviceBarBlock = defineBlock({
     // fix round 1 #1（ruling P3-R15）：同 PromoBar，页面边距挪到外层纯布局 <div>，OptionalPressable
     // 自己只管 `w-full` 撑满，避免有 press 绑定时渲染成的 <button> shrink-wrap 到内容最宽的一行。
     return (
-      <div className="mx-page-gutter mt-page-gutter">
-        <OptionalPressable onPress={press && (() => press())} className="flex w-full flex-col rounded-card bg-card p-card-padding text-left">
+      <div className="mx-9 mt-9">
+        <OptionalPressable onPress={press && (() => press())} className="flex w-full flex-col rounded-card bg-card p-9 text-left">
           <Row title="配送" showArrow={false}>
             <span
               className="type-standard-11 flex shrink-0 items-center rounded-2 px-3 whitespace-nowrap"

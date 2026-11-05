@@ -1,0 +1,26 @@
+{
+  "icon": {
+    "size-11": {
+      "$type": "dimension",
+      "$value": "11px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "图标·购物车精确尺寸·11",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 1:72，用户 2026-11-04 指定加购 icon；完整原始 Cart SVG 的原生尺寸为 11px，仅用于购物车精确尺寸，不缩放其它图标。"
+    },
+    "size-14": {
+      "$type": "dimension",
+      "$value": "{dimension.14}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "图标·原生尺寸·14",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 1:77 的 Cart 原生尺寸 14px，由 dimension.14 推导；2026-11-04 导购加减符号同样采用 14px 原生画布，避免缩放其它尺寸。"
+    }
+  }
+}

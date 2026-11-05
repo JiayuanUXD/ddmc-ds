@@ -45,7 +45,7 @@
 
 ## 结构与设计变量
 
-- 外包 div：左右与上方 `space.page.gutter`。外框 `radius.card` 裁切，纵向排列。
+- 外包 div：左右与上方 `space.9`。外框 `radius.card` 裁切，纵向排列。
 - 白色内容（`I25708:176004;10204:53722`）：`color.bg.card`、`radius.6`、内边距 `space.9`/`space.15`、间距 `space.12`；有防疫头部时上移 `space.6` 叠在头部上（帧里 gap −6）。
 - 主行（`10204:53723`）两端对齐：头像 `order-rider-panel.avatar-size`（40）+ 间距 `space.9` + 名字 `type-standard-14`；右侧两列各 `size.44` 宽、间距 `space.18`：图标 24（「其他icon」`2922:18933`/`2922:18949`，图标库没有这两个，用 T10 导出的切图）+ 间距 `space.3` + `type-standard-11` 文字。
 - 角标：ui `Badge`（count、large、bordered），叠在「在线联系」图标右上。帧里是 15×15 `#FF4D4D` 外描边 1（`10204:53731`），ui Badge 是 16×16 `color.status.error`（#FF3133）——按计划用 ui Badge，尺寸与色值有这点差异。
@@ -55,3 +55,7 @@
 ## 触控热区
 
 两个联系入口 44×41，挂 `hit-area-min-y`（纵向扩到 44，横向本来就是 44）；两列间距 18，热区不重叠。触控热区探针遍历全部变体，本楼层没有例外。
+
+## 组件内边距（2026-11-03）
+
+骑手面板检测标签的上下内边距使用 `order-rider-panel.check-tag-padding-y`（1.5px，引用 `dimension.1-5`），由现有公共间距迁移为组件变量；取值与浅色、深色外观均保持不变。

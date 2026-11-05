@@ -1,7 +1,9 @@
 import type { CSSProperties, ReactElement } from 'react'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { vars } from '@ddmc-ds/tokens'
-import { FrenzyPriceTag, Icon, OptionalPressable, PriceTextTag } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { PriceTextTag } from '../price-text-tag/PriceTextTag.js'
+import { FrenzyPriceTag } from '../frenzy-price-tag/FrenzyPriceTag.js'
 import { ModuleTitle } from '../module-title/ModuleTitle.js'
 import { todayFrenzyMeta } from './today-frenzy.meta.js'
 import flipCardImg from './assets/flip-card.svg'
@@ -113,7 +115,7 @@ function FlipCard({
           width: vars.todayFrenzy.flipBtnWidth,
           height: vars.todayFrenzy.flipBtnHeight,
           border: 'none',
-          padding: vars.space['0'],
+          padding: 0,
           cursor: 'pointer',
           background: 'none',
           display: 'flex',
@@ -189,7 +191,7 @@ function ProductItem({
         cursor: 'pointer',
         border: 'none',
         background: 'transparent',
-        padding: vars.space['0'],
+        padding: 0,
       }}
     >
       {hasBrand && (
@@ -356,7 +358,7 @@ export function TodayFrenzy({
             position: 'relative',
             background: 'none',
             border: 'none',
-            padding: vars.space['0'],
+            padding: 0,
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',

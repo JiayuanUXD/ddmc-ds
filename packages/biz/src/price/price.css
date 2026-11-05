@@ -1,0 +1,9 @@
+.ddmc-price-member { position: relative; display: inline-flex; flex-shrink: 0; }
+.ddmc-price-member img { position: absolute; max-width: none; }
+.ddmc-price-member-large { width: var(--size-16); height: var(--size-16); }
+.ddmc-price-member-small { width: var(--size-10); height: var(--size-8); }
+.ddmc-price-member-small img { left: 0; top: 0; }
+.ddmc-price-member-cart { width: var(--size-12); height: var(--size-10); margin-bottom: var(--space-3); }
+.ddmc-price-member-cart img { left: 0; top: 0; }
+.ddmc-price-member-estimate { width: var(--size-14); height: var(--size-16); }
+.ddmc-price-label-badge { border-radius: var(--radius-3); padding: var(--space-1) var(--space-3); background: var(--color-price-default); color: var(--color-text-inverse); margin-bottom: var(--space-2); }

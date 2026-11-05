@@ -57,13 +57,13 @@ export const promoBarBlock = defineBlock({
     // final-fix D4：page.json 里 promo.press 已绑定 openOverlay（打开优惠面板），但楼层本身不应该
     // 假设"press 一定会被绑定"——换成 OptionalPressable + ctx.handler，没绑定时整卡不可交互（P1-R11）。
     const press = ctx.handler('press')
-    // fix round 1 #1（ruling P3-R15）：`mx-page-gutter mt-page-gutter` 不能写在 OptionalPressable 自己
+    // fix round 1 #1（ruling P3-R15）：`mx-9 mt-9` 不能写在 OptionalPressable 自己
     // 的 className 上——有 press 绑定时它渲染成原生 <button>，shrink-wrap 到内容最宽的一行，不会撑满
     // 容器减去左右页面边距（`packages/ui/src/cell/Cell.tsx:123` 同样的坑）。改成外层套一个纯布局用的
     // <div> 负责页面边距，OptionalPressable 自己只管 `w-full` 撑满这个 <div>。
     return (
-      <div className="mx-page-gutter mt-page-gutter">
-        <OptionalPressable onPress={press && (() => press())} className="flex w-full flex-col rounded-card bg-card p-card-padding text-left">
+      <div className="mx-9 mt-9">
+        <OptionalPressable onPress={press && (() => press())} className="flex w-full flex-col rounded-card bg-card p-9 text-left">
           {props.rows.map((row, i) => (
             <div key={`${row.title}-${i}`} className="flex h-36 items-center gap-24">
               <span className="type-standard-14 w-28 shrink-0 whitespace-nowrap text-secondary">{row.title}</span>

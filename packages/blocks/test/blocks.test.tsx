@@ -888,7 +888,7 @@ describe('楼层：事件全部未绑定时不渲染任何可交互控件（C4�
         // 三类已被 CONVENTIONS 明文接受的例外，不算"假按钮"，从判定里排除：
         // - `role="tab"`：tablist 的等分列，"聚焦本身是导航的一部分"（Tabs，§4）；
         // - `role="radio"`：单选控件（SelectButtonOption，§4）；
-        // - 值控件（QuantityControl/Stepper）的加减号：§3 明确允许"不传 onChange 也能用"，此时组件
+        // - 值控件（Stepper）的加减号：§3 明确允许"不传 onChange 也能用"，此时组件
         //   走非受控分支（CartItemGroup 在没有接 onChange 时传 defaultValue），点击真的会改变数值，
         //   不是空操作。它们必然带 §5 约定的"减少/增加<itemLabel>数量"无障碍名称。
         // - 带原生 `disabled`：表达"这个操作暂时不可用"，原生 disabled 不可聚焦、点了也不响应。

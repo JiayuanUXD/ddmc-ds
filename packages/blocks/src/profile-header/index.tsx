@@ -236,7 +236,7 @@ export const profileHeaderBlock = defineBlock({
         </div>
 
         {/* 会员栏：外边距 9 9 0；卡片 180 高、圆角 12，底图拉伸铺满（圆角的做法见下） */}
-        <div className="relative" style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+        <div className="relative" style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
           {/* 圆角裁切做在底图上，不在卡片上用 overflow-hidden：「立即开通」的 44px 纵向热区上沿要伸出卡片 2px（按钮上沿离卡片上沿 8px），
               卡片裁切会把它裁掉（CONVENTIONS §8.4）。卡片内容都在卡片范围内，视觉与卡片裁切圆角相同 */}
           <div className="relative rounded-card" style={{ height: vars.profileHeader.memberCardHeight }}>

@@ -9,7 +9,7 @@
 ## 什么时候不用
 
 - 开关类设置项（通知、免打扰）→ 用 `Switch`
-- 数量选择 → 用 `Stepper`/`QuantityControl`
+- 数量选择 → 用 `Stepper`
 - 多选场景 → 组件层面没有多选组；单个多选勾选框用 `SelectButtonOption selectionMode="multiple"`（`role="checkbox"`，见下面「`SelectButtonOption` 的多选语义」，接手 T7）
 
 ## 组 API 决策（裁决 1）
@@ -50,12 +50,12 @@
    
    **命名与裁决 1 举例不同**：裁决 1 举例把原子叫 `SelectButton`、容器叫 `SelectButtonGroup`；
    这里反过来——容器叫 `SelectButton`，原子叫 `SelectButtonOption`。原因：
-   - `component-standard.md` 规则 6 把「SelectButton」和 `Switch`/`Stepper`/`QuantityControl`
+   - `component-standard.md` 规则 6 把「SelectButton」和 `Switch`/`Stepper`
      并列成一组"自身完整、直接支持受控 `value`+`onChange`"的组件——这些组件没有一个是"原子+组"
      拆开的，都是单个自足组件；把"支持 `options`/`value`/`onChange` 的那个"叫 `SelectButton`
      与这条约定一致。
    - 本仓库目前每一个组件契约的 `name` 都严格等于目录名的 PascalCase（如 `stepper/` → `Stepper`，
-     `quantity-control/` → `QuantityControl`）。目录只能叫 `select-button`（这是任务标题、
+     `quantity-control/` → `Stepper variant="shopping"`）。目录只能叫 `select-button`（这是任务标题、
      CLAUDE.md 索引统一使用的名字），若契约名反而叫 `SelectButtonGroup`，会破坏这条零例外的
      约定，也会让"页面 JSON 里写 `type: 'SelectButtonGroup'`，却要去 `select-button/` 目录找"
      这种目录名/契约名不一致的情况第一次出现在本仓库。
@@ -102,7 +102,7 @@
 - `value`/`defaultValue`/`onChange`：受控/非受控选中值，遵循 `component-standard.md` §6——受控
   `value`+`onChange`，非受控 `defaultValue`；重复选中已选中项、点击某个选项自己的 `disabled`、
   整组 `disabled` 时都不触发 `onChange`。**`onChange` 的载荷是 `{ value }` 对象，不是位置参数**
-  （裁决 1 明确要求的形状，也是 CONVENTIONS.md §1 的库级约定：`Stepper`/`QuantityControl` 现在同样
+  （裁决 1 明确要求的形状，也是 CONVENTIONS.md §1 的库级约定：`Stepper` 现在同样
   是对象参数）
 - `aria-label`：**必填**，整组的无障碍名称（如"选择收货地址"），供屏幕阅读器朗读这是一个什么
   单选组——无名称的 `radiogroup` 是可访问性缺陷
@@ -215,6 +215,6 @@ const [addressId, setAddressId] = useState<string>()
 | 场景 | 替代组件 |
 |------|---------|
 | 开/关二态设置 | `Switch` |
-| 数量输入 | `Stepper`/`QuantityControl` |
+| 数量输入 | `Stepper` |
 | 多选场景（单个勾选框） | `SelectButtonOption selectionMode="multiple"`（接手 T7） |
 | 只需要一个不带文字、可复用的裸圆点（如 `Cell` 的「单选按钮」附件类型） | `SelectButtonOption` |

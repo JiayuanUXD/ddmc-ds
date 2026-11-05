@@ -114,8 +114,7 @@ const SIZES = [12, 16, 24, 32] as const
 /**
  * 只在文档站构建生效的 Vite 插件：把 `@ddmc-ds/ui` 的 `packages/ui/src/icon/raw-svgs.ts`
  * （`Icon.tsx` 全量 glob 的唯一来源）整体替换成只含 `iconNames` 的窄导入——按文件路径匹配而不是
- * 正则改写 `Icon.tsx` 的源码，与 apps/export 那份同构。每个图标名固定导入全部 4 个尺寸，理由同
- * apps/export 的实现（本包每个图标目录下 4 个尺寸的 SVG 一定都存在）。
+ * 正则改写 `Icon.tsx` 的源码，与 apps/export 那份同构。通用图标导入全部 4 个尺寸；抽屉专用 Sheet Close 只导入设计提供的 24px。
  */
 export function docsIconSubsetPlugin(opts: { iconNames: string[] }): Plugin {
   let matchedTargetFile = false
@@ -129,7 +128,8 @@ export function docsIconSubsetPlugin(opts: { iconNames: string[] }): Plugin {
       const entries: string[] = []
       let i = 0
       for (const name of opts.iconNames) {
-        for (const size of SIZES) {
+        // Sheet Close 是设计只提供 24px 的抽屉专用素材。
+        for (const size of (name === 'Sheet Close' ? [24] : name === 'Cart' ? [11, 12, 14, 16, 24, 32] : ['Pluses', 'Minuses'].includes(name) ? [12, 14, 16, 24, 32] : SIZES)) {
           const varName = `__icon_${i++}`
           const path = `./svg/${name}/${size}.svg`
           importLines.push(`import ${varName} from ${JSON.stringify(`${path}?raw`)}`)

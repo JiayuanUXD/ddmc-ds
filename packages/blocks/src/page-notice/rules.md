@@ -50,7 +50,7 @@
 
 ## 结构与设计变量
 
-- 外包 div：左右与上方 `space.page.gutter`（9，内容列 Frame 59 `25720:188897` pad 0/9/0/9、gap 9）。通知条宽度随容器。
+- 外包 div：左右与上方 `space.9`（9，内容列 Frame 59 `25720:188897` pad 0/9/0/9、gap 9）。通知条宽度随容器。
 - 通知条：ui `NoticeBar`，视觉见 `packages/ui/src/notice-bar/rules.md`。`white` 类型：`color.bg.card` 底、`radius.card`、内边距 `space.9`、高 34；图标与文字间距 `space.3`、文字与关闭间距 `space.9`；文字 `type-standard-12` `color.text.brand`；关闭图标 `color.text.tertiary`。
 
 ## 示例

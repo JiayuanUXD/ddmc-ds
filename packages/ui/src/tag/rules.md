@@ -8,7 +8,7 @@
 
 - 叠加在图标/头像上的角标 → 用 `Badge`
 - 商品标题前的彩色业务标签（疯抢/预售等）→ 用 `TitleTag`
-- 商品图片角落标签 → 用 `ProductImageTag`
+- 商品图片角标 → 采用已经核对过的商品卡片业务实现；不使用已删除的六色商品图标签
 
 ## 变体选择
 
@@ -120,7 +120,7 @@ import { Tag } from '@ddmc-ds/ui'
 ## 常见误用
 
 - 把 `Tag` 用在标题前替代 `TitleTag`（视觉样式完全不同，且 `TitleTag` 的颜色与文案是业务锁定的）
-- 把标签叠加在商品图片上（应用 `ProductImageTag`）
+- 未核对业务设计就把通用标签叠加到商品图片上
 - 颜色写死 hex 而不用 `color`/`tone` 参数
 - 用 `tone`/`gradient` 传入任意字符串或字面量颜色——TSX 里必须是已登记、`$type` 匹配的设计变量路径
   字面量，`ColorTokenPath`/`GradientTokenPath` 会在编译期拒绝；非 TSX 场景由契约的语法校验 + node 端
@@ -132,5 +132,21 @@ import { Tag } from '@ddmc-ds/ui'
 | 场景 | 替代组件 |
 |------|---------|
 | 商品标题前业务标签 | `TitleTag` |
-| 商品图片上角标 | `ProductImageTag` |
+| 商品图片上角标 | 已核对设计的商品卡片业务实现 |
 | 数字/红点角标 | `Badge` |
+
+## 已登记、尚未使用的设计变量
+
+ProductImageTag 的六色标签组件已于 2026-11-05 删除：未核实其六种样式与实际设计稿逐一对应，也没有实际商品页面调用。以下变量仅为保留历史代理普查的取值覆盖而暂存，不表示已经验证的业务规范，不作为新设计或 AI 生成的推荐。后续核实来源及替代关系后再清理。
+
+| 变量 | 取值 | 保留原因 |
+|---|---|---|
+| `product-image-tag.bg-green` | `#52C41A` | 历史普查覆盖，来源待核实 |
+| `product-image-tag.bg-orange` | `#FF6B35` | 历史普查覆盖，来源待核实 |
+| `product-image-tag.bg-pink` | `#FF4D7E` | 历史普查覆盖，来源待核实 |
+| `product-image-tag.bg-yellow` | `#FFBB33` | 历史普查覆盖，来源待核实 |
+| `product-image-tag.border-gray` | `#D9D9D9` | 历史普查覆盖，来源待核实 |
+| `product-image-tag.border-red` | `#FF4D4F` | 历史普查覆盖，来源待核实 |
+| `product-image-tag.text` | `10px/10px · 字重 500` | 历史普查覆盖，来源待核实 |
+| `product-image-tag.text-gray` | `#8C8C8C` | 历史普查覆盖，来源待核实 |
+| `product-image-tag.text-red` | `#FF4D4F` | 历史普查覆盖，来源待核实 |

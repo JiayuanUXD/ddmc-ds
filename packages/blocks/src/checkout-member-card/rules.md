@@ -45,7 +45,7 @@
 
 ## 结构与设计变量
 
-- 外包 div：左右与上方 `space.page.gutter`（9）。
+- 外包 div：左右与上方 `space.9`（9）。
 - 卡片：`radius.card`；底 `checkout-member-card.bg`（Figma #FFFFFF 18% → #EFFFF1，按把手换算成 103.31°、#F9FFFA 0% → #EFFFF1 50.21%，近似）；两层 1px 内侧描边用两层 inset box-shadow 画，上层 `checkout-member-card.stroke-top`（#158237@0.75）、下层 `stroke-bottom`（#3CB963@0.1）；内边距上、左 `space.1`，右 `space.9`，下 `space.12`，纵向间距 `space.6`。
 - 左上角条（`25720:188932`）：高 `size.20`，左上与右下 `radius.card`，底 `checkout-member-card.badge-bg`（#FFF2DB），右内边距 `space.6`；绿卡 logo 切图（`assets/green-card-logo.png`，`25720:188933`）宽 `checkout-member-card.logo-width`（38）高 `size.20`；文字 `checkout-member-card.badge-label`（12/14/500）、颜色 `badge-text`（#018751）。
 - 下半（`25720:188937`）：左 `space.8`、间距 `space.3`。第一行两端对齐、最小间距 `space.24`（「顶」`25720:188938` gap 24）：主文案 `type-paragraph-14 text-primary`；右侧间距 `space.3`：价格 `type-header-14 text-primary` + 划线价 `type-standard-12`、`checkout-member-card.muted-text`（#889A8E）删除线 + 勾选（ui `SelectButtonOption` 多选，24×24，在 18 高的行里上下各伸出 3，用 `-my-3`）。第二行：说明 `type-standard-11`、`muted-text`，`noteHighlight` 用 `text-status-error` + Question circle 16（`muted-text`）。

@@ -456,7 +456,7 @@ describe('桌面宽度下的版面', () => {
   // 接手 T4（主会话裁定第 5 条，楼层改动带来的断言调整）：PrimaryTemplate 的 cartBadge（number | string）按 CONVENTIONS §7 改名 badge、
   // 改成 Badge 数据形状（object），真实契约里不再有 type 为数组的联合类型参数。联合类型的展示改用 Icon 的 size（anyOf 固定值）来查；
   // type 数组（number | string）的拼法仍由 test/component-markdown.test.ts 的夹具用例覆盖。
-  it('楼层与骨架页的参数表不再是空的：ReviewArea 列出 totalCount，PrimaryTemplate 列出 badge；联合类型写成 12 | 16 | 24 | 32（Icon 的 size）', async () => {
+  it('楼层与骨架页的参数表不再是空的：ReviewArea 列出 totalCount，PrimaryTemplate 列出 badge；联合类型写成 11 | 12 | 14 | 16 | 24 | 32（Icon 的 size）', async () => {
     const reviewArea = await renderWithoutDemos('/components/ReviewArea')
     await expect.element(reviewArea.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     const names = () => [...document.querySelectorAll<HTMLElement>('#api-props + .docs-table-wrap tbody td:first-child code')].map((c) => c.textContent)
@@ -476,7 +476,7 @@ describe('桌面宽度下的版面', () => {
     const icon = await renderWithoutDemos('/components/Icon')
     await expect.element(icon.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
     expect(rowOf('size'), '前提：Icon 的参数表里有 size').toBeDefined()
-    expect(rowOf('size')!.children[1]!.textContent, '联合类型不能连成 12162432').toBe('12 | 16 | 24 | 32')
+    expect(rowOf('size')!.children[1]!.textContent, '联合类型不能连成 111214162432').toBe('11 | 12 | 14 | 16 | 24 | 32')
   })
 
   // 评审 M5：必填用屏幕阅读器读得到的文字表达，不只是一个 * 号加 aria-label

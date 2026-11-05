@@ -295,16 +295,16 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
   }, 30000)
 
   // 接手 T5（D-6）：骨架实现新增了占位说明（index.tsx 的 <p className="type-standard-14 text-tertiary" style={{ padding: vars.space['15'] }}>），
-  // text.standard.14 从此是实现自己用到的变量，不再是「只在 demos 里出现」的例子；space.card.padding 仍然只在 sheet.demos.tsx 的示例内容里出现。
-  // 所以这里改为：示例专用的 space.card.padding 必须被排除，实现里真用到的三个变量必须列出（列表恰好是这三个）。
-  it('SheetTemplate 的设计变量列表排除只在 demos 里出现的变量（space.card.padding 只在 sheet.demos.tsx 的示例内容里出现），只列实现用到的（占位说明的 text.standard.14、color.text.tertiary、space.15）', () => {
+  // text.standard.14 从此是实现自己用到的变量，不再是「只在 demos 里出现」的例子；space.9 仍然只在 sheet.demos.tsx 的示例内容里出现。
+  // 所以这里改为：示例专用的 space.9 必须被排除，实现里真用到的三个变量必须列出（列表恰好是这三个）。
+  it('SheetTemplate 的设计变量列表排除只在 demos 里出现的变量（space.9 只在 sheet.demos.tsx 的示例内容里出现），只列实现用到的（占位说明的 text.standard.14、color.text.tertiary、space.15）', () => {
     const outDir = mkTmp('ddmc-manifest-')
     runManifest(outDir)
     const blocksManifest = JSON.parse(readFileSync(join(outDir, 'blocks.json'), 'utf8')) as BlockEntry[]
     const sheet = blocksManifest.find((b) => b.name === 'SheetTemplate')
     expect(sheet).toBeDefined()
     const paths = sheet!.tokens.map((t) => t.path)
-    expect(paths).not.toContain('space.card.padding')
+    expect(paths).not.toContain('space.9')
     expect([...paths].sort()).toEqual(['color.text.tertiary', 'space.15', 'text.standard.14'])
   }, 30000)
 
@@ -383,9 +383,9 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
     const pd = pages.find((p) => p.id === 'product-detail')
     expect(pd).toBeDefined()
     expect(pd!.tokens.length).toBeGreaterThan(0)
-    // space.page.gutter 只有 space.* 一档没有 size.* 同名歧义（不依赖"size 优先于 space"这条内部
-    // 消歧规则），product-detail 好几个楼层都用了 px-page-gutter，稳定会出现在并集里。
-    expect(pd!.tokens.map((t) => t.path)).toContain('space.page.gutter')
+    // 页边距与卡片内边距统一为 space.9；product-detail 的楼层直接引用 vars.space['9']，
+    // 因此并集应包含 space.9，不依赖数值工具类的 space/size 消歧规则。
+    expect(pd!.tokens.map((t) => t.path)).toContain('space.9')
   }, 30000)
 })
 
@@ -462,7 +462,7 @@ describe('manifest：「用到的设计变量」补上 css 文件、带数字段
 
 describe('manifest：space/size 归属按类名前缀族区分（final-fix D2 需求 1）', () => {
   // 最小夹具，不依赖真实 tokens.json：9 有 space/size 两个别名（模拟真实清单里大多数数值阶梯的情况），
-  // 18 只登记了 space 别名、42 只登记了 size 别名（模拟 space.page.gutter/size.icon.24 这类"只有
+  // 18 只登记了 space 别名、42 只登记了 size 别名（模拟仅有 space 或 size 一个族的条目，如 size.icon.24 这类"只有
   // 一个族"的真实条目），专门用来验证两个方向的 fallback。
   function spacingToken(path: string, key: string): TokenEntry {
     return {

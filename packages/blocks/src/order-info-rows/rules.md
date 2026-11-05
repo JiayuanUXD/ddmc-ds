@@ -32,7 +32,7 @@
 
 ## 结构与设计变量
 
-- 外包 div：左右与上方 `space.page.gutter`；卡片 `color.bg.card`、`radius.card`。
+- 外包 div：左右与上方 `space.9`；卡片 `color.bg.card`、`radius.card`。
 - 每行：内边距 `space.15`、间距 `space.9`、纵向居中；标题不收缩；内容 `order-info-rows.value-text`（#333333）、`white-space: pre-line`、右对齐。
 - 除最后一行外，行底 0.5 内侧分隔线 `order-info-rows.divider`（#EEEEEE，`25708:176006` sw=0/0/0.5/0），用 inset box-shadow 画，不改变行高。
 - 帧里两行实例宽 357（FIXED），没有拉满 372，是帧里的瑕疵（inventory §7 第 8 条），这里按铺满实现。

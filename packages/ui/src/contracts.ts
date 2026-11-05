@@ -19,22 +19,17 @@ import { buttonContract } from './button/button.contract.js'
 import { cartButtonContract } from './cart-button/cart-button.contract.js'
 import { cellContract } from './cell/cell.contract.js'
 import { dialogContract } from './dialog/dialog.contract.js'
-import { frenzyPriceTagContract } from './frenzy-price-tag/frenzy-price-tag.contract.js'
 import { homeIndicatorContract } from './home-indicator/home-indicator.contract.js'
 import { iconContract } from './icon/icon.contract.js'
 import { imageViewerContract } from './image-viewer/image-viewer.contract.js'
 import { infiniteScrollContract } from './infinite-scroll/infinite-scroll.contract.js'
 import { inputContract } from './input/input.contract.js'
 import { keyboardContract } from './keyboard/keyboard.contract.js'
-import { locationBarContract } from './location-bar/location-bar.contract.js'
 import { menuContract } from './menu/menu.contract.js'
 import { navBarContract } from './nav-bar/nav-bar.contract.js'
 import { notificationContract } from './notification/notification.contract.js'
 import { noticeBarContract } from './notice-bar/notice-bar.contract.js'
 import { pressableContract } from './pressable/pressable.contract.js'
-import { priceTextTagContract } from './price-text-tag/price-text-tag.contract.js'
-import { productImageTagContract } from './product-image-tag/product-image-tag.contract.js'
-import { quantityControlContract } from './quantity-control/quantity-control.contract.js'
 import { segmentedFilterContract } from './segmented-filter/segmented-filter.contract.js'
 import { selectButtonContract } from './select-button/select-button.contract.js'
 import { sheetContract } from './sheet/sheet.contract.js'
@@ -59,22 +54,17 @@ export {
   cartButtonContract,
   cellContract,
   dialogContract,
-  frenzyPriceTagContract,
   homeIndicatorContract,
   iconContract,
   imageViewerContract,
   infiniteScrollContract,
   inputContract,
   keyboardContract,
-  locationBarContract,
   menuContract,
   navBarContract,
   notificationContract,
   noticeBarContract,
   pressableContract,
-  priceTextTagContract,
-  productImageTagContract,
-  quantityControlContract,
   segmentedFilterContract,
   selectButtonContract,
   sheetContract,
@@ -103,9 +93,6 @@ export const contracts: Contract<ZodRawShape>[] = [
   menuContract,
   tagContract,
   titleTagContract,
-  productImageTagContract,
-  frenzyPriceTagContract,
-  priceTextTagContract,
   cellContract,
   navBarContract,
   noticeBarContract,
@@ -114,12 +101,10 @@ export const contracts: Contract<ZodRawShape>[] = [
   homeIndicatorContract,
   sheetContract,
   toastContract,
-  quantityControlContract,
   stepperContract,
   selectButtonContract,
   switchContract,
   tabBarContract,
-  locationBarContract,
   tabsContract,
   segmentedFilterContract,
   inputContract,

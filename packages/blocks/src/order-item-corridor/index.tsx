@@ -27,7 +27,7 @@ export const orderItemCorridorBlock = defineBlock({
     const onMorePress = ctx.handler('morePress')
 
     return (
-      <div style={{ margin: `${vars.space.page.gutter} ${vars.space.page.gutter} 0` }}>
+      <div style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         <div className="bg-card flex flex-col" style={{ borderRadius: vars.radius.card, paddingBottom: vars.space['12'] }}>
           <div className="flex justify-between" style={{ paddingLeft: vars.space['9'] }}>
             <div className="flex items-center self-end" style={{ gap: vars.space['3'] }}>
@@ -71,8 +71,8 @@ export const orderItemCorridorBlock = defineBlock({
                         style={{
                           top: vars.space['2'],
                           right: vars.space['2'],
-                          paddingTop: vars.space['1-5'],
-                          paddingBottom: vars.space['1-5'],
+                          paddingTop: vars.orderItemCorridor.temperatureTagPaddingY,
+                          paddingBottom: vars.orderItemCorridor.temperatureTagPaddingY,
                           paddingLeft: vars.space['2'],
                           paddingRight: vars.space['2'],
                           borderRadius: vars.radius['9'],

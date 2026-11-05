@@ -5,11 +5,15 @@ import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { Pressable } from '../pressable/Pressable.js'
 import { stepperMeta } from './stepper.meta.js'
+import './stepper.css'
 
 export type StepperSize = 'large' | 'small'
+export type StepperVariant = 'default' | 'shopping'
 
 export interface StepperProps {
-  /** 类型：large=大（自由浮动，间距充裕场景，默认），small=小（三格合一分段边框，紧凑列表/卡片内嵌） */
+  /** default=通用数量输入；shopping=导购加购后及购物车内的统一数量调整 */
+  variant?: StepperVariant
+  /** 类型：large=大（自由浮动，间距充裕场景，默认），small=小（三格合一分段边框，紧凑列表/卡片内嵌）；仅 default 变体生效 */
   size?: StepperSize
   /** 数量（受控）：传入后组件不再维护内部状态 */
   value?: number
@@ -33,8 +37,7 @@ export interface StepperProps {
 
 const markers = componentMarkers(stepperMeta)
 
-/** 把值钳制到 [min, max] 区间；导出供单测直接验证边界数学。与 quantity-control 的 clampQuantity
- * 逻辑相同但分别导出——两个组件目录相互独立，不为这一行数学建一个新的跨组件共享模块（见 rules.md）。 */
+/** 把值钳制到 [min, max] 区间，所有样式共用同一数量逻辑。 */
 export function clampStepperValue(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value))
 }
@@ -173,12 +176,31 @@ function SmallStepper({
   )
 }
 
+/** 导购链路：导购与购物车共用，按钮造型与中尺寸加购按钮保持一致。 */
+function ShoppingStepper({ current, disabled, atMin, atMax, decreaseLabel, increaseLabel, onDecrement, onIncrement, className }: Parameters<typeof LargeStepper>[0]) {
+  const buttonStyle: CSSProperties = { width: vars.cartButton.sizeMedium, height: vars.cartButton.sizeMedium }
+  const minusColor = disabled || atMin ? vars.cartButton.disabledFill : vars.cartButton.fill
+  return (
+    <div {...markers} data-ddmc-stepper-variant="shopping" className={['inline-flex w-max items-center', className].filter(Boolean).join(' ')} style={{ minWidth: vars.stepper.shoppingMinWidth, height: vars.cartButton.sizeMedium }}>
+      <Pressable disabled={disabled} aria-disabled={boundaryAriaDisabled(disabled, atMin)} onPress={onDecrement} aria-label={decreaseLabel} className="hit-area-min-s relative inline-flex shrink-0 items-center justify-center text-center" style={{ ...buttonStyle, color: minusColor }}>
+        <span aria-hidden className="ddmc-stepper-shopping-shape ddmc-stepper-shopping-outline" />
+        <Icon name="Minuses" size={14} className="relative" />
+      </Pressable>
+      <span aria-live="polite" aria-atomic="true" className="flex-1 text-center type-header-14 text-primary whitespace-nowrap select-none" style={{ minWidth: `calc(${vars.stepper.shoppingMinWidth} - ${vars.cartButton.sizeMedium} - ${vars.cartButton.sizeMedium})` }}>{current}</span>
+      <Pressable disabled={disabled} aria-disabled={boundaryAriaDisabled(disabled, atMax)} onPress={onIncrement} aria-label={increaseLabel} className="hit-area-min-e relative inline-flex shrink-0 items-center justify-center text-center" style={{ ...buttonStyle, color: disabled || atMax ? vars.cartButton.disabledFill : vars.cartButton.fill }}>
+        <span aria-hidden className="ddmc-stepper-shopping-shape" />
+        <Icon name="Pluses" size={14} className="relative icon-inverse" />
+      </Pressable>
+    </div>
+  )
+}
+
 /**
- * 独立于购物车的通用数量输入：大（自由浮动）/小（分段边框）两型，四态（默认/无法减少/无法增加/
+ * 通用、导购与购物车共用的数量步进器：大（自由浮动）/小（分段边框）两型，四态（默认/无法减少/无法增加/
  * 禁用，见 rules.md），
  * 这里补齐 value/min/max 的受控/非受控与钳制语义（裁决 3）。
  */
-export function Stepper({ size = 'large', value, defaultValue, min = 1, max = Infinity, step = 1, disabled = false, onChange, itemLabel, className }: StepperProps) {
+export function Stepper({ variant = 'default', size = 'large', value, defaultValue, min = 1, max = Infinity, step = 1, disabled = false, onChange, itemLabel, className }: StepperProps) {
   const [internal, setInternal] = useState(() => clampStepperValue(defaultValue ?? min, min, max))
   const isControlled = value !== undefined
   const current = clampStepperValue(isControlled ? value : internal, min, max)
@@ -204,5 +226,6 @@ export function Stepper({ size = 'large', value, defaultValue, min = 1, max = In
     className,
   }
 
+  if (variant === 'shopping') return <ShoppingStepper {...shared} />
   return size === 'small' ? <SmallStepper {...shared} /> : <LargeStepper {...shared} />
 }

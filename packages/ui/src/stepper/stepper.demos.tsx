@@ -1,5 +1,14 @@
+import { useState } from 'react'
+import { CartButton } from '../cart-button/CartButton.js'
 import type { Demo } from '../contract/index.js'
 import { Stepper } from './Stepper.js'
+
+function ShoppingFlowDemo() {
+  const [quantity, setQuantity] = useState(1)
+  return quantity === 0
+    ? <CartButton size="medium" onPress={() => setQuantity(1)} />
+    : <Stepper variant="shopping" value={quantity} min={0} max={5} onChange={({ value }) => setQuantity(value)} />
+}
 
 export const demos: Demo[] = [
   {
@@ -41,5 +50,20 @@ export const demos: Demo[] = [
     name: 'small-disabled',
     label: '小·禁用',
     render: () => <Stepper size="small" defaultValue={3} disabled onChange={() => {}} />,
+  },
+  {
+    name: 'shopping',
+    label: '导购·加购后（正常 / 达到购买上限）',
+    render: () => (
+      <div className="flex flex-col gap-24 p-12 bg-page">
+        <Stepper variant="shopping" defaultValue={1} min={0} max={9} />
+        <Stepper variant="shopping" defaultValue={1} min={0} max={1} />
+      </div>
+    ),
+  },
+  {
+    name: 'shopping-flow',
+    label: '导购·加购入口与步进器切换（减至 0 后恢复加购入口）',
+    render: () => <ShoppingFlowDemo />,
   },
 ]

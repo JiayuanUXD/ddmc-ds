@@ -22,6 +22,18 @@
         }
       },
       "$description": "推不出：夜间稿里没有「缺货加购」状态（Figma J8ggVhfJYKHceGctw21hOo 514:32389「Button/购物车」 只有浅色）。按描边取对照表最接近的一行 #E6E6E6 → #2D2D2D（色差 2.22，超过 2，不能直接归到这一行），暂取 #2D2D2D（与描边·默认的夜间值相同）"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{color.brand.default}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车按钮·默认填充色",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按既有暗色品牌操作按钮规则，夜间继续使用 color.brand.default；用户截图仅提供浅色按钮，夜间保留既有绿色表现。"
     }
   }
 }

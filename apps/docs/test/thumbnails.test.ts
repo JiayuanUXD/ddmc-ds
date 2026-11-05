@@ -263,7 +263,7 @@ describe.each(THUMBNAIL_THEMES)('缩略图产物（%s）：透明背景、裁到
 
   // 设计负责人 2026-10-14「弹窗组件画布内的设备和透明遮罩去掉，仅保留弹窗本身即可」，同日「其他浮层组件也一起改」：「全部组件」页浮层的缩略图只剩组件自己画的东西
   // （取景页套上「浮层就地展示」）——Dialog 是弹窗卡片（宽 dialog.width），Sheet 是半屏面板（宽仍是设备宽，矮于一屏），Toast 是气泡、Menu 是三角箭头 + 菜单卡片（都只占设备宽度的一小段）
-  it('浮层只剩组件本身：Dialog 宽 dialog.width、高按设计变量算，Sheet 宽 = 设备宽且矮于一屏、Toast 与 Menu 窄于半个设备宽；像素尺寸 = CSS 尺寸 × 密度', async () => {
+  it('浮层只剩组件本身：Dialog 宽 dialog.width、高按设计变量算，Sheet 宽 = 设备宽且矮于一屏、Toast 与 Menu 窄于半个设备宽；像素尺寸遵循密度与高度上限', async () => {
     const manifest = readJson<Record<string, ThumbnailEntry>>(join(dirOf(theme), THUMBNAIL_MANIFEST_FILE))
     const sources = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
     const { settings } = sources
@@ -282,7 +282,10 @@ describe.each(THUMBNAIL_THEMES)('缩略图产物（%s）：透明背景、裁到
     for (const name of ['Toast', 'Menu']) expect(manifest[name]!.width, `${name} 只剩组件本身`).toBeLessThan(settings.screen.width / 2)
     for (const name of ['Dialog', 'Sheet', 'Toast', 'Menu']) {
       const meta = await sharp(join(dirOf(theme), `${name}.webp`)).metadata()
-      expect({ width: meta.width, height: meta.height }, `${name} 的像素尺寸 = CSS 尺寸 × 密度`).toEqual({ width: manifest[name]!.width * settings.density, height: manifest[name]!.height * settings.density })
+      const entry = manifest[name]!
+      const height = Math.min(entry.height, settings.maxHeight) * settings.density
+      const width = Math.round(entry.width * height / entry.height)
+      expect({ width: meta.width, height: meta.height }, `${name} 的像素尺寸遵循密度与缩略图高度上限`).toEqual({ width, height })
     }
   })
 })

@@ -32,10 +32,10 @@ export const productSummaryBlock = defineBlock({
     const beltPress = ctx.handler('beltPress')
     const specPress = ctx.handler('specPress')
     return (
-      <div className="pt-6 px-page-gutter">
+      <div className="pt-6 px-9">
         <MindBelt label={props.beltLabel} onPress={beltPress && (() => beltPress())} />
         {/* 白色信息卡从腰封往上叠 radius.card 的高度，盖住腰封底部圆角（腰封已经是 rounded-t-card） */}
-        <div className="relative -mt-12 flex flex-col gap-9 rounded-card bg-card p-card-padding">
+        <div className="relative -mt-12 flex flex-col gap-9 rounded-card bg-card p-9">
           {props.relatedSpecs.length > 0 && (
             <div className="flex gap-9 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
               {props.relatedSpecs.map((spec, i) => (

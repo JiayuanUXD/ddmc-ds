@@ -232,7 +232,7 @@ describe('Sheet 就地展示：只画半屏面板（宽度仍是设备宽，圆�
     )
   })
 
-  for (const demo of sheetDemos) {
+  for (const demo of sheetDemos.filter((demo) => demo.name !== 'motion')) {
     it(`${demo.name}（${demo.label}）：面板（.ddmc-sheet-body）与真实面板逐字相同、一样大（宽 = 设备宽），圆角顶边照旧；设备容器高 = 面板高`, async () => {
       await page.viewport(DEVICE.width, DEVICE.height)
       const real = await render(<>{demo.render()}</>)

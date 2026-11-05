@@ -1359,7 +1359,7 @@
     "0": {
       "$type": "dimension",
       "$value": "0px",
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 0px；供 space.0/size.0/radius.0 三个语义别名引用（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 0px；供 size.0/radius.0 两个语义别名引用；零间距直接使用 0（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "像素·0",
@@ -1503,7 +1503,7 @@
     "15": {
       "$type": "dimension",
       "$value": "15px",
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 15px；供 space.15/size.15/radius.15 三个语义别名引用（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 15px；供 space.15/size.15 两个语义别名引用（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "像素·15",
@@ -1527,7 +1527,7 @@
     "18": {
       "$type": "dimension",
       "$value": "18px",
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 18px；供 space.18/size.18/radius.18 三个语义别名引用（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 18px；供 space.18/size.18 两个语义别名引用（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "像素·18",
@@ -1539,7 +1539,7 @@
     "20": {
       "$type": "dimension",
       "$value": "20px",
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 20px；供 space.20/size.20/radius.20 三个语义别名引用（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 20px；供 size.20 及文档站容器内边距、列表缩进引用（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "像素·20",
@@ -1551,7 +1551,7 @@
     "24": {
       "$type": "dimension",
       "$value": "24px",
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 24px；供 space.24/size.24/radius.24 三个语义别名引用（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 24px；供 space.24/size.24 两个语义别名引用（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "像素·24",
@@ -1563,7 +1563,7 @@
     "28": {
       "$type": "dimension",
       "$value": "28px",
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 28px；供 space.28/size.28/radius.28 三个语义别名引用（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 28px；供 size.28 作为尺寸变量引用（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "像素·28",
@@ -1575,7 +1575,7 @@
     "30": {
       "$type": "dimension",
       "$value": "30px",
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 30px；供 space.30/size.30/radius.30 三个语义别名引用（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 30px；供 space.30/size.30/radius.30 三个语义别名引用，分类页空态通过组件变量引用本档位（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "像素·30",
@@ -1611,7 +1611,7 @@
     "36": {
       "$type": "dimension",
       "$value": "36px",
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 36px；供 space.36/size.36/radius.36 三个语义别名引用（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 36px；供 size.36 作为尺寸变量引用，文档站目录缩进通过应用变量引用本档位（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "像素·36",
@@ -1623,7 +1623,7 @@
     "42": {
       "$type": "dimension",
       "$value": "42px",
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 42px；供 space.42/size.42/radius.42 三个语义别名引用（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 42px；供 size.42 作为尺寸变量引用（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "像素·42",
@@ -1635,7 +1635,7 @@
     "44": {
       "$type": "dimension",
       "$value": "44px",
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 44px；供 space.44/size.44/radius.44 三个语义别名引用（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 44px；供 size.44/radius.44 两个语义别名引用（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "像素·44",
@@ -1647,7 +1647,7 @@
     "72": {
       "$type": "dimension",
       "$value": "72px",
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 72px；供 space.72/size.72/radius.72 三个语义别名引用（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 72px；供 size.72 作为尺寸变量引用（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "像素·72",
@@ -1659,7 +1659,7 @@
     "0-5": {
       "$type": "dimension",
       "$value": "0.5px",
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 0.5px；供 space.0-5/size.0-5 两个语义别名引用（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 0.5px；供 size.0-5 作为细描边等尺寸用途引用（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "像素·0-5",
@@ -1683,7 +1683,7 @@
     "1-5": {
       "$type": "dimension",
       "$value": "1.5px",
-      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 1.5px；供 space.1-5/size.1-5/radius.1-5 三个语义别名引用（docs/conventions/naming.md §2.2.1）。",
+      "$description": "间距/尺寸/圆角共用的像素阶梯，取值 1.5px；供 size.1-5/radius.1-5 及标题前标签、温层标签、骑手检测标签的组件内边距引用（docs/conventions/naming.md §2.2.1）。",
       "$extensions": {
         "com.ddmc": {
           "label": "像素·1-5",
