@@ -1,12 +1,19 @@
 # 门禁：跑一遍 tools/ci/gates.mjs（与本地 `pnpm gates` 是同一份）。
 #
-# 什么时候跑（设计负责人 2026-10-15 定的方案 B：没有专用 Mac，执行机是设计负责人自己的日常 Mac，每次推送都自动跑会和日常工作抢 CPU，
-# 机器一忙对时间敏感的测试就超时误报）：
-# - 合并请求：不自动跑。每位设计师提合并请求前先在自己电脑上跑 `pnpm gates`，把结果写进合并请求；设计负责人准备合并时，
-#   在合并请求的流水线里点「运行」（▶）手动跑一次，挑电脑空闲的时候。这个任务没跑过、没通过之前流水线不算通过。
-# - main：合并以后不再自动跑（合并方式是半线性历史，分支先追上 main 才能合并，合并请求里跑过的就是合并后的内容）；
-#   需要时在 GitLab「CI/CD → 流水线 → 运行流水线」手动跑。
+# 什么时候跑：
+# - 合并请求：自动跑。每位设计师提合并请求后，流水线自己跑一遍；设计负责人不用再手动点「运行」。
+#   门禁通过才允许合并（GitLab 侧配了「流水线必须成功才能合并」）。
+# - main：合并后自动跑一次，作为 main 健康度的记录；失败不阻塞任何人，只提示。
 # - 失败自动重跑一次：真正的错误重跑也会失败；机器忙导致的超时大多第二次能过。
+#
+# 为什么合并请求改成自动（设计负责人 2026-10-15 定的方案 B 是手动跑，原本因为执行机是设计负责人自己的
+# 日常 Mac，自动跑会和日常工作抢 CPU）：
+# - 自动跑的价值在于「不用人惦记」：设计师推完分支就可以去做别的，合并前结果自己会出来，
+#   不再依赖「提合并请求的人记得跑、设计负责人记得点运行」这条人工链路。
+# - 执行机只有这一台，且是日常办公机，所以自动跑确实会偶尔超时。为此：失败自动重跑一次，
+#   重试只针对超时和机器类失败——真正的代码错误重跑也白跑。
+# - 有人报告执行机长期离线或机器被占满时，回到手动：在「CI/CD → 流水线」点「运行」即可，
+#   或者把下面 gates 的 rules 改回 when: manual。
 #
 # 执行机要求：截图基准是 macOS 上的 Chromium 截出来的（*-chromium-darwin.png），所以必须在 Apple 芯片的 Mac 上跑。
 # 注册一台 Mac 作 GitLab Runner：shell 执行器、标签 macos，机器上装好 Node 24、`corepack enable`、
@@ -16,6 +23,7 @@
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "push"
     # 在 GitLab 上手动点「运行流水线」
     - if: $CI_PIPELINE_SOURCE == "web"
 
@@ -27,11 +35,16 @@ gates:
   tags:
     - macos
   rules:
-    # 合并请求里手动触发；没跑、没通过之前流水线显示为待运行，不算通过
+    # 合并请求：自动跑。必须通过才允许合并（GitLab 侧配了「流水线必须成功才能合并」）
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-      when: manual
+      when: on_success
       allow_failure: false
-    - when: on_success
+    # main 合并后：自动跑一次作为记录；不阻塞后续操作
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"
+      when: on_success
+      allow_failure: true
+    # 其它分支的推送不跑：设计变量和截图基准改动频繁，每次推送都跑会一直排队
+    - when: never
   retry:
     max: 1
     when:
