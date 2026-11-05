@@ -38,6 +38,9 @@ const docsIconNames = collectDocsIconNames(REPO_ROOT)
 
 export default defineConfig({
   server: {
+    // 端口固定为 5173，被占用时直接报错，不悄悄换成 5174、5175……
+    port: 5173,
+    strictPort: true,
     fs: { allow: [REPO_ROOT] },
   },
   // 语法高亮的 Shiki 只在按需 chunk 里引入，开发服务器的依赖扫描看不到，预先声明（见 scripts/optimize-deps.ts；只作用于开发服务器，不影响构建）
