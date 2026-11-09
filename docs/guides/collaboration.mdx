@@ -1,0 +1,135 @@
+# 多人协作怎么保持代码最新
+
+几个人同时改一个仓库，代码最容易出的问题是「你改的和我改的撞上了，但撞上的时候才知道」。
+这篇讲这套仓库里已经装好的机制，以及你日常该做的几个动作。
+
+## 已经装好的三道闸门
+
+| 闸门 | 在哪 | 做什么 |
+|---|---|---|
+| 本地钩子 | `.githooks/` | 推送前检查分支是否落后 `main`；合并后自动同步远端 |
+| 流水线门禁 | `.gitlab-ci.yml` | 合并请求自动跑一遍全套检查，必须通过才允许合并 |
+| 分支保护 | GitLab 项目设置 | `main` 不允许直推、不允许强推，只能走合并请求 |
+
+前两道装完依赖就生效，不用配置；第三道由设计负责人一次性设好。
+
+## 新任务开始时自动检查
+
+用 WorkBuddy 的话，每次新建任务（会话）会自动查一次远端，配在 `.codebuddy/settings.json` 的 `SessionStart` 钩子里：
+
+- 先 `git fetch --prune origin`，只更新远端引用，**不碰你正在写的文件**。
+- 工作区干净、本地没有会造成分叉的提交时，自动快进到最新；否则只报告、不改动。
+- 结果出现在会话开头的「仓库同步」几行里：当前分支、工作区状态、远端 `main` 有没有更新、还差几个提交。
+- 连不上网也不卡住会话，最多等 15 秒就跳过，沿用本地缓存。
+
+功能分支**不会自动把 `main` 合进来**：合并可能冲突、会改分支历史，这一步留给任务里的你决定（见下面「开工前」）。会话开头如果提示「远端 main 比当前分支新 N 个提交」，就是提醒你该考虑合了。
+
+不用 WorkBuddy 也没关系，手动跑 `git fetch --prune origin` 一样能看到远端有没有新东西；钩子和项目规则都写在仓库里，换工具不丢。
+
+## 你的日常动作
+
+### 开工前
+
+```bash
+git fetch origin --prune
+```
+
+看远端有什么新东西。`--prune` 会清掉远端已删除的分支引用。
+
+**从最新的 `main` 开分支**，不要在旧分支上接着改：
+
+```bash
+git checkout main
+git merge origin/main
+git checkout -b feat/你的名字-做什么
+```
+
+### 提交前
+
+```bash
+pnpm gates
+```
+
+全套检查，约 3 分钟（Apple 芯片 Mac）。跑不过不要提合并请求，先修好。
+
+Windows 或 Intel Mac 跑不了截图测试，照样跑一遍，在合并请求里写明「本机跑不了截图测试」。
+
+### 推送时
+
+推送前会提示你分支落后 `main` 多少个提交：
+
+```
+⚠️  分支 feat/xxx 落后 origin/main 3 个提交（本地领先 2 个）。
+```
+
+按提示合进来再推：
+
+```bash
+git fetch origin
+git merge origin/main
+```
+
+合并后重跑 `pnpm gates`，确认截图基准和设计变量产物一致。
+
+确实需要先推，用 `SKIP_SYNC_CHECK=1 git push` 跳过这次提醒。
+
+### 提合并请求前
+
+- 分支必须包含最新的 `main`（流水线会检查）
+- 合并请求里写清改了什么、文档站哪一页能看到、截图变化逐张说明
+- 「自查」一节粘贴 `pnpm gates` 的最后一行和当时的提交号
+
+## 冲突了怎么办
+
+**先合并 `main`，再解决冲突**，顺序反了会解两遍：
+
+```bash
+git fetch origin
+git merge origin/main
+```
+
+### 设计变量和截图基准的冲突
+
+这两类是生成物，冲突时**不要手动挑一边**，按仓库根目录 `AGENTS.md` 的「合并冲突」一节做：
+
+- `packages/tokens/dist/`：取 `main` 的版本，重新 `pnpm tokens:build` 生成，再提交
+- `governance/pending/phase-*.json`：取 `main` 的版本，重新 `pnpm governance seed --phase <阶段>`
+- `governance/census/*/coverage.*`：取 `main` 的版本，重新 `pnpm tokens:coverage`
+- 截图基准 `__screenshots__/*.png`：重新跑对应测试生成，不要手工合并二进制
+
+### 同一个冲突第二次遇到
+
+仓库开了 `rerere`，同一个冲突解过一次就会记住解法，下次自动复用。不用再解一遍。
+
+## 不想被自动钩子打断
+
+| 想做的事 | 怎么办 |
+|---|---|
+| 跳过落后检查 | `SKIP_SYNC_CHECK=1 git push` |
+| 关掉某个钩子 | `git config --unset core.hooksPath` |
+| 重新装上 | `pnpm install`（或 `pnpm rebuild`） |
+| 看钩子装好没有 | `git config --get core.hooksPath`，应该是 `.githooks` |
+
+钩子的说明在 `.githooks/README.md`。
+
+## 谁审我
+
+按目录认领，认领表在 `.gitlab/CODEOWNERS`。改了不归你的目录，合并请求里 @ 对应负责人。
+
+GitLab Premium 及以上会自动按这份文件指派审阅人；免费版要手动 @。
+
+## 常见问题
+
+**推的时候报「The upstream branch of your current branch does not match」**
+
+分支的上游配错了。用 `git push -u origin <分支名>` 重新设一次。
+
+**合并请求里流水线一直不跑**
+
+执行机只有设计负责人那台 Mac（标签 `macos`）。它离线或正忙时，流水线会排队。
+在「CI/CD → 流水线 → 运行流水线」手动跑一次即可。
+
+**我改了设计变量，合并时和别人的冲突了**
+
+生成物按上面的规则重新生成，不要手动合并。冲突的根源通常是两个人改了同一个组件的取值，
+合并后重跑 `pnpm gates` 会告诉你产物和源文件是否还对得上。

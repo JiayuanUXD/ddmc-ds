@@ -1,0 +1,51 @@
+#!/bin/sh
+# 推送前检查：分支落后 main 时先提醒，避免合并请求基于过期的代码。
+#
+# 为什么放在 pre-push：合并请求要求分支先追上 main（半线性历史），但「什么时候追」
+# 靠人记容易忘，拦在推送这一步最省心——远端分支还没建，代价最小。
+#
+# 不拦死，只提示：落后多少由人决定。设计变量和截图基准的改动经常需要先跟对方确认，
+# 硬拦会挡住正当的工作。
+#
+# 跳过的情形：
+# - 推 main 本身（设计负责人合并用）
+# - 分支还没有远端 counterpart（第一次推送，此时还没有落后问题）
+# - 设了环境变量 SKIP_SYNC_CHECK=1（临时有事要先推）
+
+set -e
+
+branch=$(git rev-parse --abbrev-ref HEAD)
+
+# 推 main 或 detached HEAD：不管
+[ "$branch" = "main" ] && exit 0
+[ "$branch" = "HEAD" ] && exit 0
+
+# 临时跳过
+[ -n "$SKIP_SYNC_CHECK" ] && exit 0
+
+# 取远端 main 的最新状态。没有就退出——刚 clone 还没 fetch 时不该拦人。
+remote_main=$(git rev-parse --verify --quiet origin/main) || exit 0
+
+# 本地没有远端 main 时也算不清楚，交给人处理
+[ -z "$remote_main" ] && exit 0
+
+# 算落后多少个提交：HEAD..origin/main 是「远端有、本地没有」的提交
+behind=$(git rev-list --count HEAD.."$remote_main" 2>/dev/null) || behind=0
+ahead=$(git rev-list --count "$remote_main"..HEAD 2>/dev/null) || ahead=0
+
+# 已经包含远端 main 的全部内容，不用提醒
+[ "$behind" = "0" ] && exit 0
+
+echo ""
+echo "⚠️  分支 $branch 落后 origin/main $behind 个提交（本地领先 $ahead 个）。"
+echo ""
+echo "   合并请求要求分支先追上 main。合并前把 main 合进来："
+echo ""
+echo "     git fetch origin"
+echo "     git merge origin/main"
+echo ""
+echo "   合并后重跑门禁（pnpm gates），确认截图基准与设计变量产物一致。"
+echo "   确实要先推，用 SKIP_SYNC_CHECK=1 git push 跳过这次提醒。"
+echo ""
+
+exit 0
