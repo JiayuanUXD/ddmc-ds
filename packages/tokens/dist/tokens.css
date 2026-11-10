@@ -284,9 +284,22 @@
   --faq-answer-tag-padding-y: 3.5px;
   --faq-card-bg: #FAFAFC;
   --faq-question-tag-bg: #FFB51C;
+  --frenzy-countdown-digit-bg: #FFA1A1;
+  --frenzy-countdown-digit-text: 510 10px/12px SF Pro, -apple-system, BlinkMacSystemFont, sans-serif;
   --frenzy-price-tag-badge-gradient: linear-gradient(90deg, #FF8080 0%, #FF3133 100%);
   --frenzy-price-tag-badge-text: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --frenzy-price-tag-badge-width: 31px;
+  --frenzy-product-card-channel-text: 400 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --frenzy-product-card-compact-buy-size: 26px;
+  --frenzy-product-card-compact-info-gradient: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, #FFFFFF 28.736%);
+  --frenzy-product-card-compact-width: 107px;
+  --frenzy-product-card-image-overlap: -28px;
+  --frenzy-product-card-list-buy-width: 52px;
+  --frenzy-product-card-list-image-size: 118px;
+  --frenzy-product-card-list-secondary-opacity: 0.93;
+  --frenzy-product-card-list-width: 357px;
+  --frenzy-product-card-original-opacity: 0.7;
+  --frenzy-product-card-price-overlap: -2px;
   --gradient-brand: linear-gradient(90deg, #24D64E 0%, #2DBA59 100%);
   --gradient-member-gold: linear-gradient(90deg, #FFE4A1 0%, #E9BF5D 100%);
   --gradient-member-green: linear-gradient(90deg, #128840 0%, #128840 100%);
@@ -906,6 +919,7 @@
   --dingdong-features-card-gradient: linear-gradient(180deg, #0C0C0C 0%, #1F1F1F 100%);
   --dingdong-features-tile-text-color: #F9F9F9;
   --faq-card-bg: #272727;
+  --frenzy-product-card-compact-info-gradient: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, #1F1F1F 28.736%);
   --home-indicator-bar-color: #FFFFFF;
   --icon-grid-block-bg-gradient: linear-gradient(180deg, #1F1F1F 0%, #0C0C0C 100%);
   --icon-grid-card-bg: #1F1F1F;
@@ -1043,6 +1057,7 @@
     --dingdong-features-card-gradient: linear-gradient(180deg, #0C0C0C 0%, #1F1F1F 100%);
     --dingdong-features-tile-text-color: #F9F9F9;
     --faq-card-bg: #272727;
+    --frenzy-product-card-compact-info-gradient: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, #1F1F1F 28.736%);
     --home-indicator-bar-color: #FFFFFF;
     --icon-grid-block-bg-gradient: linear-gradient(180deg, #1F1F1F 0%, #0C0C0C 100%);
     --icon-grid-card-bg: #1F1F1F;
@@ -1180,6 +1195,7 @@
   --dingdong-features-card-gradient: linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%);
   --dingdong-features-tile-text-color: #1A1A1A;
   --faq-card-bg: #FAFAFC;
+  --frenzy-product-card-compact-info-gradient: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, #FFFFFF 28.736%);
   --home-indicator-bar-color: #000000;
   --icon-grid-block-bg-gradient: linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%);
   --icon-grid-card-bg: rgba(255,255,255,0.97);

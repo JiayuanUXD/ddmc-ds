@@ -1,0 +1,31 @@
+{
+  "frenzy-countdown": {
+    "digit-bg": {
+      "$type": "color",
+      "$value": "#FFA1A1",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新版疯抢倒计时·数字块底色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32349：原稿数字块 #FFA1A1、数字 10px/12px SF Pro Medium 字重510；新增组件专属取值，未改公共语义。"
+    },
+    "digit-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "SF Pro, -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": 510
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新版疯抢倒计时·数字文字",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32349：原稿数字块 #FFA1A1、数字 10px/12px SF Pro Medium 字重510；新增组件专属取值，未改公共语义。"
+    }
+  }
+}

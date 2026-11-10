@@ -1,0 +1,140 @@
+{
+  "frenzy-product-card": {
+    "compact-width": {
+      "$type": "dimension",
+      "$value": "107px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀卡宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 107px；保持专属商卡尺寸。"
+    },
+    "compact-buy-size": {
+      "$type": "dimension",
+      "$value": "26px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀抢按钮尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 26px；保持专属商卡尺寸。"
+    },
+    "list-image-size": {
+      "$type": "dimension",
+      "$value": "118px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表商品图尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 118px；保持专属商卡尺寸。"
+    },
+    "list-width": {
+      "$type": "dimension",
+      "$value": "357px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表卡参考宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 357px；保持专属商卡尺寸。"
+    },
+    "list-buy-width": {
+      "$type": "dimension",
+      "$value": "52px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表抢按钮宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 52px；保持专属商卡尺寸。"
+    },
+    "image-overlap": {
+      "$type": "dimension",
+      "$value": "-28px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀信息上移量",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿商品信息覆盖商品图底部 28px。"
+    },
+    "price-overlap": {
+      "$type": "dimension",
+      "$value": "-2px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀主副价格重叠量",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿主副价格垂直间隔 -2px。"
+    },
+    "compact-info-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(255,255,255,0.5)",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 0.28736
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀信息底色渐变",
+          "provisional": true,
+          "angle": 180
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿从白色 50% 至白色 100%，末色标 28.736%，渐变方向向下。"
+    },
+    "original-opacity": {
+      "$type": "number",
+      "$value": 0.7,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀原价透明度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿白色原价不透明度 70%。"
+    },
+    "list-secondary-opacity": {
+      "$type": "number",
+      "$value": 0.93,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表副价格透明度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿单位及划线价白色不透明度 93%。"
+    },
+    "channel-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.10}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·频道角标文字",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366：频道专享价文字为 10px/10px Regular；现有 text.standard.10 为 10px/12px，超过 1px 容差，登记专属组件文字样式。"
+    }
+  }
+}

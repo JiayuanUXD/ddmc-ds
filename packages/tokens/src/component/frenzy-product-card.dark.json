@@ -1,0 +1,25 @@
+{
+  "frenzy-product-card": {
+    "compact-info-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(255,255,255,0.5)",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 0.28736
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "angle": 180,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：尚未核对疯抢秒杀信息渐变的夜间对应节点，暂保留浅色取值；末色标引用卡片语义色随主题变化，起点透明白存在偏差，转稳定前必须验收。"
+    }
+  }
+}

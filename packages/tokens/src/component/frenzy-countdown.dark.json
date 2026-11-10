@@ -1,0 +1,15 @@
+{
+  "frenzy-countdown": {
+    "digit-bg": {
+      "$type": "color",
+      "$value": "#FFA1A1",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：尚未核对疯抢倒计时的夜间对应设计节点，暂保留浅色取值；不将这一草稿取值冒充夜间验收结果，转稳定前确认。"
+    }
+  }
+}

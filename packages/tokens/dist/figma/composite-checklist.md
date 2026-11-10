@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（104 个）
+## 文字样式（106 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -25,7 +25,9 @@
 | 叮咚特色·活动入口按钮文字 | 400 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dingdong-features/activity-button-text | 是 |
 | 叮咚特色·功能磁贴文案 | 700 12px/14px "Source Han Serif CN", "Noto Serif CJK SC", serif | dingdong-features/tile-label-text | 是 |
 | 分隔标题·标题文字 | 400 16px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | divider-title/title-text | 是 |
+| 新版疯抢倒计时·数字文字 | 510 10px/12px SF Pro, -apple-system, BlinkMacSystemFont, sans-serif | frenzy-countdown/digit-text | 是 |
 | 疯抢价标签·抢角标文字 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | frenzy-price-tag/badge-text | 是 |
+| 疯抢商卡·频道角标文字 | 400 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | frenzy-product-card/channel-text | 是 |
 | 首屏信息区·关联规格胶囊文字 | 400 13px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | home-hero-info/spec-chip-text | 是 |
 | 配料标识·认证文字 | 600 12px/13px Roboto, sans-serif | ingredient-badge/text | 是 |
 | 营养成分·标题文字 | 600 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | ingredient-nutrition/title-text | 是 |
@@ -128,7 +130,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（44 个）
+## 渐变（45 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -143,6 +145,7 @@
 | 叮咚特色·活动入口按钮底色渐变 | linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%) | dingdong-features/activity-button-gradient | 是 |
 | 叮咚特色·卡片浅灰渐变底 | linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%) | dingdong-features/card-gradient | 是 |
 | 疯抢价标签·抢角标底色渐变 | linear-gradient(90deg, #FF8080 0%, #FF3133 100%) | frenzy-price-tag/badge-gradient | 是 |
+| 疯抢商卡·秒杀信息底色渐变 | linear-gradient(180deg, rgba(255,255,255,0.5) 0%, #FFFFFF 28.736%) | frenzy-product-card/compact-info-gradient | 是 |
 | 渐变·品牌 | linear-gradient(90deg, #24D64E 0%, #2DBA59 100%) | gradient/brand | 是 |
 | 渐变·会员金 | linear-gradient(90deg, #FFE4A1 0%, #E9BF5D 100%) | gradient/member-gold | 是 |
 | 渐变·会员绿 | linear-gradient(90deg, #128840 0%, #128840 100%) | gradient/member-green | 是 |

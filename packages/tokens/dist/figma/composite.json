@@ -691,6 +691,25 @@
       }
     }
   },
+  "frenzy-countdown": {
+    "digit-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "SF Pro, -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": 510
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32349：原稿数字块 #FFA1A1、数字 10px/12px SF Pro Medium 字重510；新增组件专属取值，未改公共语义。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新版疯抢倒计时·数字文字",
+          "provisional": true,
+          "figmaPath": "frenzy-countdown/digit-text"
+        }
+      }
+    }
+  },
   "frenzy-price-tag": {
     "badge-gradient": {
       "$type": "gradient",
@@ -728,6 +747,69 @@
           "label": "疯抢价标签·抢角标文字",
           "provisional": true,
           "figmaPath": "frenzy-price-tag/badge-text"
+        }
+      }
+    }
+  },
+  "frenzy-product-card": {
+    "channel-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.10}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366：频道专享价文字为 10px/10px Regular；现有 text.standard.10 为 10px/12px，超过 1px 容差，登记专属组件文字样式。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·频道角标文字",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/channel-text"
+        }
+      }
+    },
+    "compact-info-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(255,255,255,0.5)",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 0.28736
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿从白色 50% 至白色 100%，末色标 28.736%，渐变方向向下。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀信息底色渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/compact-info-gradient",
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "rgba(255,255,255,0.5)",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 0.28736
+              }
+            ],
+            "dark": [
+              {
+                "color": "rgba(255,255,255,0.5)",
+                "position": 0
+              },
+              {
+                "color": "#1F1F1F",
+                "position": 0.28736
+              }
+            ]
+          }
         }
       }
     }

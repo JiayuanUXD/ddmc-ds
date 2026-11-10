@@ -109,9 +109,19 @@
     "height": 169,
     "fillsScreen": false
   },
+  "FrenzyCountdown": {
+    "width": 74,
+    "height": 14,
+    "fillsScreen": false
+  },
   "FrenzyPriceTag": {
     "width": 241,
     "height": 16,
+    "fillsScreen": false
+  },
+  "FrenzyProductCard": {
+    "width": 107,
+    "height": 168,
     "fillsScreen": false
   },
   "HomeBanner": {

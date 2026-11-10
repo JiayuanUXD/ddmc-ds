@@ -4,7 +4,8 @@
     "AJikPirZmrpaP59L6Gqhnn": "DDMC APP UI Kits",
     "An7YbG0EWIpL2ha3r1Wd0B": "组件库",
     "J8ggVhfJYKHceGctw21hOo": "暗黑模式",
-    "Uj1oD0tCaUB7X71nbJKpWw": "加购icon"
+    "Uj1oD0tCaUB7X71nbJKpWw": "加购icon",
+    "qnVwwUMzep6qH9JTRcfC4m": "疯抢-全文档"
   },
   "nodes": [
     {
@@ -2308,6 +2309,27 @@
       "file": "Uj1oD0tCaUB7X71nbJKpWw",
       "basis": "figma-api",
       "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
+    },
+    {
+      "node": "3373:32366",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "秒杀商卡",
+      "basis": "figma-api",
+      "note": "2026-11-10 通过 Figma get_design_context 核对；列表独立截图透明，结构与样式已返回，整页截图辅助核对。"
+    },
+    {
+      "node": "3891:35581",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "疯抢商卡",
+      "basis": "figma-api",
+      "note": "2026-11-10 通过 Figma get_design_context 核对；列表独立截图透明，结构与样式已返回，整页截图辅助核对。"
+    },
+    {
+      "node": "3373:32349",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "秒杀倒计时",
+      "basis": "figma-api",
+      "note": "2026-11-10 通过 get_design_context 核对。"
     }
   ]
 }

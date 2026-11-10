@@ -357,10 +357,27 @@ export const vars = {
     "cardBg": "var(--faq-card-bg)",
     "questionTagBg": "var(--faq-question-tag-bg)"
   },
+  "frenzyCountdown": {
+    "digitBg": "var(--frenzy-countdown-digit-bg)",
+    "digitText": "var(--frenzy-countdown-digit-text)"
+  },
   "frenzyPriceTag": {
     "badgeGradient": "var(--frenzy-price-tag-badge-gradient)",
     "badgeText": "var(--frenzy-price-tag-badge-text)",
     "badgeWidth": "var(--frenzy-price-tag-badge-width)"
+  },
+  "frenzyProductCard": {
+    "channelText": "var(--frenzy-product-card-channel-text)",
+    "compactBuySize": "var(--frenzy-product-card-compact-buy-size)",
+    "compactInfoGradient": "var(--frenzy-product-card-compact-info-gradient)",
+    "compactWidth": "var(--frenzy-product-card-compact-width)",
+    "imageOverlap": "var(--frenzy-product-card-image-overlap)",
+    "listBuyWidth": "var(--frenzy-product-card-list-buy-width)",
+    "listImageSize": "var(--frenzy-product-card-list-image-size)",
+    "listSecondaryOpacity": "var(--frenzy-product-card-list-secondary-opacity)",
+    "listWidth": "var(--frenzy-product-card-list-width)",
+    "originalOpacity": "var(--frenzy-product-card-original-opacity)",
+    "priceOverlap": "var(--frenzy-product-card-price-overlap)"
   },
   "gradient": {
     "brand": "var(--gradient-brand)",
@@ -1934,6 +1951,15 @@ export const values = {
       "semibold": 600
     }
   },
+  "frenzyCountdown": {
+    "digitBg": "#FFA1A1",
+    "digitText": {
+      "fontFamily": "SF Pro, -apple-system, BlinkMacSystemFont, sans-serif",
+      "fontSize": "10px",
+      "lineHeight": "12px",
+      "fontWeight": 510
+    }
+  },
   "frenzyPriceTag": {
     "badgeGradient": [
       {
@@ -1952,6 +1978,33 @@ export const values = {
       "fontWeight": 500
     },
     "badgeWidth": "31px"
+  },
+  "frenzyProductCard": {
+    "channelText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "10px",
+      "lineHeight": "10px",
+      "fontWeight": 400
+    },
+    "compactBuySize": "26px",
+    "compactInfoGradient": [
+      {
+        "color": "rgba(255,255,255,0.5)",
+        "position": 0
+      },
+      {
+        "color": "#FFFFFF",
+        "position": 0.28736
+      }
+    ],
+    "compactWidth": "107px",
+    "imageOverlap": "-28px",
+    "listBuyWidth": "52px",
+    "listImageSize": "118px",
+    "listSecondaryOpacity": 0.93,
+    "listWidth": "357px",
+    "originalOpacity": 0.7,
+    "priceOverlap": "-2px"
   },
   "gradient": {
     "brand": [
@@ -4571,6 +4624,15 @@ export const values = {
       "cardBg": "#FAFAFC",
       "questionTagBg": "#FFB51C"
     },
+    "frenzyCountdown": {
+      "digitBg": "#FFA1A1",
+      "digitText": {
+        "fontFamily": "SF Pro, -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "12px",
+        "fontWeight": 510
+      }
+    },
     "frenzyPriceTag": {
       "badgeGradient": [
         {
@@ -4589,6 +4651,33 @@ export const values = {
         "fontWeight": 500
       },
       "badgeWidth": "31px"
+    },
+    "frenzyProductCard": {
+      "channelText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "10px",
+        "fontWeight": 400
+      },
+      "compactBuySize": "26px",
+      "compactInfoGradient": [
+        {
+          "color": "rgba(255,255,255,0.5)",
+          "position": 0
+        },
+        {
+          "color": "#FFFFFF",
+          "position": 0.28736
+        }
+      ],
+      "compactWidth": "107px",
+      "imageOverlap": "-28px",
+      "listBuyWidth": "52px",
+      "listImageSize": "118px",
+      "listSecondaryOpacity": 0.93,
+      "listWidth": "357px",
+      "originalOpacity": 0.7,
+      "priceOverlap": "-2px"
     },
     "homeHeroInfo": {
       "specChipText": {

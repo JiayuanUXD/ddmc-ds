@@ -1,0 +1,74 @@
+# 新版疯抢商卡（FrenzyProductCard）使用规则
+
+## 组件状态：draft
+
+负责人：姚映映（疯抢页面整理）；公共业务组件由 CODEOWNERS 指定的刘家园审核。
+
+已实现秒杀小卡、疯抢列表卡、动态商品数据与购买回调。转 stable 前还需要确认：夜间颜色与营销 SVG 的深色方案；列表优惠飘带与商品图底部覆盖标签；未开始、已提醒、售罄和结束态。当前不将这些未核对状态伪装成可用变体。不包含库存判断、订单或提醒接口。
+
+## 什么时候用
+
+- 疯抢频道秒杀楼层中的上图下文商品：`layout="compact"`。
+- 疯抢频道左图右文的商品列表：`layout="list"`。
+- 商品图片、标题、售价、原价、标签由业务传入，不在组件里写死真实商品。
+
+## 什么时候不用
+
+- 普通商城卡片继续使用 `ProductCard`。
+- 首页今日疯抢继续使用 `TodayFrenzy` / `HomeTodayFrenzy`。
+- 只需要旧版浅红底价格标签时使用 `FrenzyPriceTag`，不要用新版商卡冒充标签。
+
+## 设计来源与拆分决策
+
+来源：Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366（秒杀商卡）、Figma qnVwwUMzep6qH9JTRcfC4m 3891:35581（疯抢商卡）。2026-11-10 通过设计上下文核对，限定在用户指定的 13.11 页面范围。
+
+既有 ProductCard 不具备这两种红底购买区、图片信息重叠与频道角标的组合；旧 FrenzyPriceTag 是 16px 标签，与这里的商卡购买区不同。因此新增频道业务卡片，保留公共组件 API 和原展示。
+
+复用基础规范：`OptionalPressable`、`Tag`、商品卡已有低价装饰资产、语义文字样式、价格字体、卡片底色与间距圆角。没有复制整套基础组件；没有新增 primitive 或 semantic 变量。
+
+## 参数
+
+| 参数 | 作用 |
+| --- | --- |
+| layout | compact 秒杀小卡 / list 列表卡，默认 compact |
+| image / title / price | 商品主图、标题、售价，必填 |
+| originalPrice | 可选划线原价 |
+| unit | 列表价格单位，如 /盒 |
+| channelLabel | 秒杀图上的频道角标，不传不占位 |
+| benefit | 业务传入的优惠说明，不自动推算低价或折扣 |
+| tags | 列表营销标签，最多三个，复用现有 Tag；分段赠品标签精确样式尚待补齐 |
+| onPress | 可选查看商品回调，返回 `{ title, price }` |
+| onBuyPress | 可选抢购回调，返回 `{ title, price }` |
+
+无回调时入口为不可聚焦的展示元素。图片及标题导航与抢购目标分离，不嵌套按钮。抢购保留原生键盘操作与焦点样式，通过公共 hit-area-min-y 扩展纵向触区；紧凑卡横向不扩展以免覆盖相邻商品。
+
+## 示例
+
+```tsx
+import { FrenzyProductCard } from '@ddmc-ds/biz'
+
+<FrenzyProductCard
+  image={product.image}
+  title={product.title}
+  price="15.8"
+  originalPrice="18.8"
+  channelLabel="频道专享价"
+  benefit="近14天低价"
+  onBuyPress={handleBuy}
+/>
+```
+
+文档站提供秒杀、列表、默认、长内容和回调示例。回调示例只计数点击，明确不代表下单成功。
+
+## 实现取值
+
+- 秒杀卡宽 107px，商品信息向上覆盖 28px；列表参考宽 357px、主图 118px，作为专属组件变量登记。
+- 秒杀价格区设计 33px，按仓库 ≤1px 归并规则复用 `size.32`，差值 -1px。列表价格区直接复用 `size.36`。
+- 标题小卡复用 `text.standard.12`（12/14）；列表复用 `text.header.14`（14/16 Medium）；优惠说明复用 `text.standard.11`。
+- 频道角标使用专属 10/10 Regular 文字样式；现有语义 10/12 差 2px 超过容差，未硬套。
+- 红价、浅红背景、反白文字、卡片底色使用现有语义变量。价格原价透明度等专属取值在 `frenzy-product-card.json` 登记为 provisional。
+- 夜间信息渐变无法完整推导，登记为 unresolved；暂保留浅色起点，末色标随卡片语义色变化，未宣称已从夜间设计验收；保持 draft。
+
+## 素材
+
+商品图片只在示例中引用。运行时商品数据由 props 提供；抢字和列表价格区使用设计上下文原始矢量素材，详见 assets/README.md。没有用整页截图替代组件。

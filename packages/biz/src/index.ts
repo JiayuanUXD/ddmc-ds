@@ -1,3 +1,7 @@
+import { frenzyCountdownDemos } from './frenzy-countdown/index.js'
+export * from './frenzy-countdown/index.js'
+import { frenzyProductCardDemos } from './frenzy-product-card/index.js'
+export * from './frenzy-product-card/index.js'
 import type { Demo } from '@ddmc-ds/ui'
 import { priceTextTagDemos } from './price-text-tag/index.js'
 export * from './price-text-tag/index.js'
@@ -40,6 +44,8 @@ export { contracts } from './contracts.js'
 
 /** 组件英文名 → 该组件的示例列表 */
 export const demos: Record<string, Demo[]> = {
+  FrenzyCountdown: frenzyCountdownDemos,
+  FrenzyProductCard: frenzyProductCardDemos,
   Price: priceDemos,
   PriceTextTag: priceTextTagDemos,
   LocationBar: locationBarDemos,

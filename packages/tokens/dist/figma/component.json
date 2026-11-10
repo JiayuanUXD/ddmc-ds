@@ -1327,6 +1327,20 @@
       }
     }
   },
+  "frenzy-countdown": {
+    "digit-bg": {
+      "$type": "color",
+      "$value": "#FFA1A1",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32349：原稿数字块 #FFA1A1、数字 10px/12px SF Pro Medium 字重510；新增组件专属取值，未改公共语义。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新版疯抢倒计时·数字块底色",
+          "provisional": true,
+          "figmaPath": "frenzy-countdown/digit-bg"
+        }
+      }
+    }
+  },
   "frenzy-price-tag": {
     "badge-width": {
       "$type": "dimension",
@@ -1337,6 +1351,116 @@
           "label": "疯抢价标签·抢角标宽度",
           "provisional": true,
           "figmaPath": "frenzy-price-tag/badge-width"
+        }
+      }
+    }
+  },
+  "frenzy-product-card": {
+    "compact-buy-size": {
+      "$type": "dimension",
+      "$value": "26px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 26px；保持专属商卡尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀抢按钮尺寸",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/compact-buy-size"
+        }
+      }
+    },
+    "compact-width": {
+      "$type": "dimension",
+      "$value": "107px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 107px；保持专属商卡尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀卡宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/compact-width"
+        }
+      }
+    },
+    "image-overlap": {
+      "$type": "dimension",
+      "$value": "-28px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿商品信息覆盖商品图底部 28px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀信息上移量",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/image-overlap"
+        }
+      }
+    },
+    "list-buy-width": {
+      "$type": "dimension",
+      "$value": "52px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 52px；保持专属商卡尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表抢按钮宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-buy-width"
+        }
+      }
+    },
+    "list-image-size": {
+      "$type": "dimension",
+      "$value": "118px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 118px；保持专属商卡尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表商品图尺寸",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-image-size"
+        }
+      }
+    },
+    "list-secondary-opacity": {
+      "$type": "number",
+      "$value": 0.93,
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿单位及划线价白色不透明度 93%。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表副价格透明度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-secondary-opacity"
+        }
+      }
+    },
+    "list-width": {
+      "$type": "dimension",
+      "$value": "357px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 357px；保持专属商卡尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表卡参考宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-width"
+        }
+      }
+    },
+    "original-opacity": {
+      "$type": "number",
+      "$value": 0.7,
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿白色原价不透明度 70%。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀原价透明度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/original-opacity"
+        }
+      }
+    },
+    "price-overlap": {
+      "$type": "dimension",
+      "$value": "-2px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿主副价格垂直间隔 -2px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀主副价格重叠量",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/price-overlap"
         }
       }
     }
