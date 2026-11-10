@@ -19,8 +19,8 @@
 import type { Contract } from '@ddmc-ds/ui/contracts'
 import type { Demo } from '@ddmc-ds/ui/contracts'
 import type { BlockUsage } from 'virtual:ddmc-block-usage'
-import { toJSONSchema } from 'zod'
 import type { ZodRawShape } from 'zod'
+import { withJsonSchema } from './with-json-schema.js'
 
 const contractLoaders = import.meta.glob('../../../../packages/*/src/**/*.contract.ts') as Record<string, () => Promise<Record<string, Contract<ZodRawShape>>>>
 const demoLoaders = import.meta.glob('../../../../packages/*/src/**/*.demos.tsx') as Record<string, () => Promise<{ demos: Demo[] }>>
@@ -51,26 +51,7 @@ function rulesFileKey(source: string): string {
   return `../../../../${source}/rules.md`
 }
 
-/** 楼层、骨架的 `<kebab>.contract.ts` 导出的是定义（`xxxDef`，没有 jsonSchema）；完整契约（`defineBlockContract` /
- * `defineTemplateContract`）是 packages/blocks/src/contracts.ts 里再包一层才有的，按 source 只加载一份定义时拿不到。没有补的话，
- * 34 个楼层与骨架页的参数表永远是「该组件没有参数」，「复制为 Markdown」也写成「没有参数。」。这里按 `defineContract` 里同一行
- * （`z.toJSONSchema(def.props, { unrepresentable: 'any' })`）懒计算并缓存 jsonSchema；ui、biz 的契约已经有，原样返回。 */
-function withJsonSchema(contract: Omit<Contract<ZodRawShape>, 'jsonSchema'> & { jsonSchema?: unknown }): Contract<ZodRawShape> {
-  // 只看有没有这个属性，不读它的值：ui、biz 契约的 jsonSchema 是懒计算的访问器，读了就当场算一遍
-  if ('jsonSchema' in contract) return contract as Contract<ZodRawShape>
-  let cached: unknown
-  let computed = false
-  return {
-    ...contract,
-    get jsonSchema(): unknown {
-      if (!computed) {
-        cached = toJSONSchema(contract.props, { unrepresentable: 'any' })
-        computed = true
-      }
-      return cached
-    },
-  }
-}
+// 楼层、骨架契约补 jsonSchema 的 withJsonSchema 在 ./with-json-schema.ts（与生成 llms.txt 的 Node 端共用，两边参数表一致）。
 
 /** 懒加载某个组件/楼层/骨架的完整契约（含 variants/states/callbacks/events、懒计算的
  * jsonSchema）。找不到对应 loader（source 拼写错误或目录结构不符约定）返回 undefined，调用方按

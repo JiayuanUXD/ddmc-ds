@@ -8,6 +8,7 @@ import { blockUsagePlugin } from './block-usage-plugin.js'
 import { demoSourcePlugin } from './demo-source.js'
 import { governanceDecisionsPlugin } from './governance-decisions-plugin.js'
 import { guidesPlugin } from './guides-plugin.js'
+import { llmsPlugin } from './llms-plugin.js'
 import { manifestFieldsPlugin } from './manifest-fields-plugin.js'
 import { navIndexPlugin } from './nav-index-plugin.js'
 import { searchIndexPlugin } from './search-index-plugin.js'
@@ -101,6 +102,8 @@ export function docsDataPlugins(): PluginOption[] {
     searchIndexPlugin(),
     guidesPlugin(),
     startPlugin(),
+    // llms.txt：开发服务器按请求提供，生产构建放进产物根目录（设计说明 2026-11-10 §5）
+    llmsPlugin(),
     manifestFieldsPlugin(),
     // 治理决定只带结构化字段进模块（解耦修复轮 1，评审 I-4），见 governance-decisions-plugin.ts
     governanceDecisionsPlugin(),
