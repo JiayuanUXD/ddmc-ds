@@ -31,6 +31,7 @@ Claude Code 通过 `CLAUDE.md` 读到本文件，其它工具直接读本文件�
 | `content/pages/<id>/page.json` | 7 个页面配置 |
 | `apps/docs/` | 文档站；`apps/export/` 单文件 HTML 导出 |
 | `docs/guides/` | 指南（文档站「指南」栏目） |
+| `docs/quick-start/` | 快速入门文章（文档站「快速入门」栏目，纯 Markdown）；顺序与分组登记在 `apps/docs/src/data/start-order.ts` |
 | `governance/` | 治理：普查、待确认项、决定；JSON 只能由治理命令行写 |
 | `tools/` | 普查、治理、结构守卫、写死数值检查、门禁脚本 |
 | `docs/superpowers/` | 过程记录（方案、计划、验收记录、证据）：除 `README.md` 外都被忽略，不入库；以前的记录在哪里见那份 `README.md` |

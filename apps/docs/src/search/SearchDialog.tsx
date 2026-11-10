@@ -121,7 +121,7 @@ export function SearchDialog({ onClose }: SearchDialogProps) {
             aria-controls="docs-search-results"
             aria-autocomplete="list"
             aria-activedescendant={flat[activeIndex] ? `docs-search-option-${activeIndex}` : undefined}
-            placeholder="搜索组件、设计变量、页面、指南"
+            placeholder="搜索组件、设计变量、页面、指南、快速入门"
             value={query}
             autoFocus
             onChange={(event) => {

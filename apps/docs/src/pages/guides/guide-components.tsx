@@ -22,7 +22,7 @@ const BASE_ORIGIN = 'https://docs.invalid'
 export function internalTarget(href: string | undefined, pathname: string): To | undefined {
   if (!href || /^[a-z][a-z\d+.-]*:/i.test(href) || href.startsWith('//')) return undefined
   const url = new URL(href, BASE_ORIGIN + pathname)
-  const path = url.pathname.startsWith('/guides/') ? url.pathname.replace(/\.mdx?$/, '') : url.pathname
+  const path = /^\/(?:guides|start)\//.test(url.pathname) ? url.pathname.replace(/\.mdx?$/, '') : url.pathname
   if (!isAppRoute(safeDecode(path))) return undefined
   // URL 会把中文编成百分号形式；路由里的地址与本页目录写入的一样用原文（锚点 #状态标记）
   return { pathname: safeDecode(path), search: url.search, hash: safeDecode(url.hash) }
