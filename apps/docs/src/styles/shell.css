@@ -312,13 +312,12 @@
   padding: 0 0 var(--space-16) var(--space-12);
 }
 
-/* 首页与总览页共用：标题下的导语（HeroUI 实测标题与导语间距 16）、链接小标签 */
+/* 总览页共用：标题下的导语（HeroUI 实测标题与导语间距 16）、链接小标签 */
 .docs-page-lead {
   margin-top: var(--space-16);
 }
 
-.docs-link-chips,
-.docs-home-links {
+.docs-link-chips {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-8);
