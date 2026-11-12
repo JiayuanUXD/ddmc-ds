@@ -340,7 +340,7 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
 
     const sheet = components.find((c) => c.name === 'Sheet')
     expect(sheet!.callbacks).toEqual([
-      { name: 'onClose', label: '关闭回调', description: '点遮罩或点关闭图标，由调用方负责把 visible 置为 false', payloadSchema: null },
+      { name: 'onClose', label: '关闭回调', description: '点遮罩、关闭图标、Escape 或下拉达到距离/速度阈值时触发，由调用方把 visible 置为 false', payloadSchema: null },
     ])
   }, 30000)
 
