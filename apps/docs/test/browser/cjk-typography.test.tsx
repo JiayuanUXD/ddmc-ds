@@ -240,9 +240,10 @@ describe.skipIf(NOT_MACOS)('真实页面上的元素', () => {
     await page.viewport(1280, 960)
   })
 
-  it('首页：一级标题的汉字 25、导语 14；顶部栏的站名 14、栏目标签 12、搜索框文字 12', async () => {
-    const screen = await renderAt('/')
-    await expect.element(screen.getByRole('heading', { level: 1, name: '叮咚设计系统' })).toBeInTheDocument()
+  // 原来量首页（一页写着栏目名的页面）；首页 2026-11-10 起跳到「简介」，改量总览页：同样有 h1.docs-text-h1 与 .docs-page-lead
+  it('总览页：一级标题的汉字 25、导语 14；顶部栏的站名 14、栏目标签 12、搜索框文字 12', async () => {
+    const screen = await renderAt('/pages')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
     await document.fonts.ready
     const expectations: [string, number][] = [
       ['h1.docs-text-h1', 25],

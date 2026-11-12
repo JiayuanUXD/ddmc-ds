@@ -63,7 +63,7 @@ export function Shell({ children }: ShellProps) {
   const openDrawer = useCallback(() => setDrawerOpen(true), [])
   const closeDrawer = useCallback(() => setDrawerOpen(false), [])
   const search = useSearchLauncher()
-  // 首页、未找到页不属于任何栏目；单页栏目（覆盖率，sidebar: false）也没有左侧目录
+  // 未找到页不属于任何栏目（首页 `/` 已改成跳到「简介」）；单页栏目（覆盖率，sidebar: false）也没有左侧目录
   const section = sectionOf(pathname)
   const hasSidebar = section !== undefined && section.sidebar !== false
   useHashScroll()

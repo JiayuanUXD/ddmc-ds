@@ -77,9 +77,9 @@ describe('本页目录点击写入地址（裁定 1）', () => {
   it('Button 页点目录里的「API 参考」：地址变成 #api（replace，后退回到上一页而不是 #api 之前的 Button），外壳是同一个，滚到顶部栏下沿', async () => {
     // 执行机忙时（2026-10-15 本机负载均值约 70～120 实测）这条要的时间大头在三处：组件页真实的示例加载 6～9 秒、一次 userEvent.click
     // 5 到 11 秒以上、后退到按需加载的组件总览要 3～7 秒，加起来超过 15 秒的用例时限（等 #api、等后退、点击超时、整条超时，几种报错都是它）。
-    // 后两处与要验证的事无关，所以点目录项不经过 Playwright（见下面 clickTocLink），上一页用首页：它在首屏包里，不用按需下载
+    // 后两处与要验证的事无关，所以点目录项不经过 Playwright（见下面 clickTocLink），上一页用未找到页（/no-such-page；原来用首页，首页已改成跳到「简介」）：它在首屏包里，不用按需下载
     // （路由切换是过渡更新，要去的页面下载完之前地址不会变）。
-    const screen = await renderAt(['/', '/components/Button'])
+    const screen = await renderAt(['/no-such-page', '/components/Button'])
     const toc = screen.getByRole('navigation', { name: '本页目录' })
     await expect.poll(() => toc.element().querySelector('a[href="#api"]'), LAZY_WAIT).not.toBeNull()
     const header = document.querySelector('.docs-header')
@@ -97,7 +97,7 @@ describe('本页目录点击写入地址（裁定 1）', () => {
     clickTocLink('#tokens')
     await expect.element(screen.getByTestId('location')).toHaveTextContent('/components/Button#tokens')
     navigateHandle!(-1)
-    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/$/)
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/no-such-page$/)
   })
 
   it('刷新后停在原处：重新打开点目录得到的地址（/guides/getting-started#状态标记），内容到齐后滚到那个标题', async () => {

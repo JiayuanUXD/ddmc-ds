@@ -10,6 +10,7 @@ import type { SearchDoc } from '../src/search/search-core.js'
 import { loadNodeContracts } from './contracts-node.js'
 import { collectGuides } from './guides-source.js'
 import { collectPageNav } from './nav-index-plugin.js'
+import { collectStart } from './start-source.js'
 import { createDepTracker } from './virtual-module-deps.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
@@ -67,6 +68,11 @@ export async function buildSearchDocs(repoRoot: string, onRead?: (file: string) 
   // 指南（方案 §6）：按标题与各小节标题搜，不搜正文；每个指南文件都登记（collectGuides 逐篇报告）
   for (const guide of collectGuides(repoRoot, undefined, onRead)) {
     docs.push({ group: 'guide', title: guide.title, subtitle: '指南', href: `/guides/${guide.slug}`, keywords: guide.headings })
+  }
+
+  // 快速入门：同指南，按标题与小节标题搜；左侧目录里的外链「Figma」不是文章，不收
+  for (const article of collectStart(repoRoot, undefined, onRead)) {
+    docs.push({ group: 'start', title: article.title, subtitle: '快速入门', href: `/start/${article.slug}`, keywords: article.headings })
   }
   return docs
 }
