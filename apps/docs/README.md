@@ -161,6 +161,16 @@
 3. 用 `vite preview`（对未知路径回退到 `index.html`，并按原样转发查询字符串）验证；换成别的静态服务器时，按上面两条核对它的
    回退与重写规则。
 
+### 用 Docker 部署（Dokploy 等）
+
+仓库根目录有 `Dockerfile`：在 Node 24 里 `pnpm install` 并 `pnpm docs:build`，再把 `dist/` 交给 nginx，配置在本目录的 `nginx.conf`
+（深链接回退、`.md` 文件的类型、构建产物长缓存，对应上面的注意事项）。容器对外端口是 80。
+
+- Dokploy：代码来源选 GitLab 仓库，构建方式选 Dockerfile，Dockerfile 路径填 `Dockerfile`，构建路径填 `/`，域名的容器端口填 80。
+  不要选 Nixpacks：它会装死版本的 corepack（0.24.1），带不起仓库锁定的 pnpm，装依赖一步就报错。
+- 本机验证：`docker build -t ddmc-ds-docs .`，再 `docker run --rm -p 8080:80 ddmc-ds-docs`，打开 `http://localhost:8080`。
+- 构建在容器里装全部依赖并构建整个文档站，要访问 npm 仓库，机器需要联网，内存别太小。
+
 ## 文档站的 20px 布局变量（2026-11-03）
 
 头部、主内容容器和页脚的左右内边距使用 `docs.container-padding-x`；正文无序、有序列表的左侧缩进使用 `docs.list-indent`。两者都引用 `dimension.20`，由现有 20px 取值迁移，保持布局不变；公共间距阶梯不再登记 20px。
