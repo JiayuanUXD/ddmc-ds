@@ -1,0 +1,79 @@
+{
+  "frenzy-section": {
+    "chip-bg": {
+      "$type": "color",
+      "$value": "#FFE872",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：本次用户只提供浅色稿，暂保留浅色取值，等待设计负责人核对夜间节点与对比度。"
+    },
+    "chip-text": {
+      "$type": "color",
+      "$value": "#CC3637",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：本次用户只提供浅色稿，暂保留浅色取值，等待设计负责人核对夜间节点与对比度。"
+    },
+    "title-badge-bg": {
+      "$type": "color",
+      "$value": "#FFE4E4",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：本次用户只提供浅色稿，暂保留浅色取值，等待设计负责人核对夜间节点与对比度。"
+    },
+    "wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFEFEC",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved",
+          "angle": 180
+        }
+      },
+      "$description": "推不出：本次用户只提供浅色稿，暂保留浅色取值，等待设计负责人核对夜间节点与对比度。"
+    },
+    "warm-wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF8EF",
+          "position": 0.050576
+        },
+        {
+          "color": "rgba(255,255,255,0)",
+          "position": 0.68323
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved",
+          "angle": 219.129493
+        }
+      },
+      "$description": "推不出：本次用户只提供浅色稿，暂保留浅色取值，等待设计负责人核对夜间节点与对比度。"
+    }
+  }
+}

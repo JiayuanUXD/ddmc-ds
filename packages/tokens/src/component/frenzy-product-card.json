@@ -46,14 +46,14 @@
     },
     "list-buy-width": {
       "$type": "dimension",
-      "$value": "52px",
+      "$value": "55px",
       "$extensions": {
         "com.ddmc": {
           "label": "疯抢商卡·列表抢按钮宽度",
           "provisional": true
         }
       },
-      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 52px；保持专属商卡尺寸。"
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163 新版抢按钮宽 55px。"
     },
     "image-overlap": {
       "$type": "dimension",
@@ -135,6 +135,72 @@
         }
       },
       "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366：频道专享价文字为 10px/10px Regular；现有 text.standard.10 为 10px/12px，超过 1px 容差，登记专属组件文字样式。"
+    },
+    "regular-image-size": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·regular-image-size",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。"
+    },
+    "price-area-height": {
+      "$type": "dimension",
+      "$value": "45px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·price-area-height",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。"
+    },
+    "progress-width": {
+      "$type": "dimension",
+      "$value": "82px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·progress-width",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。"
+    },
+    "reminder-width": {
+      "$type": "dimension",
+      "$value": "73px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·reminder-width",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。"
+    },
+    "reminder-height": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·reminder-height",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。"
+    },
+    "image-muted-opacity": {
+      "$type": "number",
+      "$value": 0.5,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·售罄商品图透明度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133225、4119:134216，商品图叠白 50%，以图透明度实现。"
     }
   }
 }

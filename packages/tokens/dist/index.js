@@ -371,13 +371,34 @@ export const vars = {
     "compactBuySize": "var(--frenzy-product-card-compact-buy-size)",
     "compactInfoGradient": "var(--frenzy-product-card-compact-info-gradient)",
     "compactWidth": "var(--frenzy-product-card-compact-width)",
+    "imageMutedOpacity": "var(--frenzy-product-card-image-muted-opacity)",
     "imageOverlap": "var(--frenzy-product-card-image-overlap)",
     "listBuyWidth": "var(--frenzy-product-card-list-buy-width)",
     "listImageSize": "var(--frenzy-product-card-list-image-size)",
     "listSecondaryOpacity": "var(--frenzy-product-card-list-secondary-opacity)",
     "listWidth": "var(--frenzy-product-card-list-width)",
     "originalOpacity": "var(--frenzy-product-card-original-opacity)",
-    "priceOverlap": "var(--frenzy-product-card-price-overlap)"
+    "priceAreaHeight": "var(--frenzy-product-card-price-area-height)",
+    "priceOverlap": "var(--frenzy-product-card-price-overlap)",
+    "progressWidth": "var(--frenzy-product-card-progress-width)",
+    "regularImageSize": "var(--frenzy-product-card-regular-image-size)",
+    "reminderHeight": "var(--frenzy-product-card-reminder-height)",
+    "reminderWidth": "var(--frenzy-product-card-reminder-width)"
+  },
+  "frenzySection": {
+    "bannerHeight": "var(--frenzy-section-banner-height)",
+    "bannerWidth": "var(--frenzy-section-banner-width)",
+    "chipBg": "var(--frenzy-section-chip-bg)",
+    "chipText": "var(--frenzy-section-chip-text)",
+    "expandWidth": "var(--frenzy-section-expand-width)",
+    "headerHeight": "var(--frenzy-section-header-height)",
+    "panelRadius": "var(--frenzy-section-panel-radius)",
+    "tabHeight": "var(--frenzy-section-tab-height)",
+    "tabWidth": "var(--frenzy-section-tab-width)",
+    "titleBadgeBg": "var(--frenzy-section-title-badge-bg)",
+    "warmWash": "var(--frenzy-section-warm-wash)",
+    "wash": "var(--frenzy-section-wash)",
+    "width": "var(--frenzy-section-width)"
   },
   "gradient": {
     "brand": "var(--gradient-brand)",
@@ -1998,13 +2019,52 @@ export const values = {
       }
     ],
     "compactWidth": "107px",
+    "imageMutedOpacity": 0.5,
     "imageOverlap": "-28px",
-    "listBuyWidth": "52px",
+    "listBuyWidth": "55px",
     "listImageSize": "118px",
     "listSecondaryOpacity": 0.93,
     "listWidth": "357px",
     "originalOpacity": 0.7,
-    "priceOverlap": "-2px"
+    "priceAreaHeight": "45px",
+    "priceOverlap": "-2px",
+    "progressWidth": "82px",
+    "regularImageSize": "120px",
+    "reminderHeight": "22px",
+    "reminderWidth": "73px"
+  },
+  "frenzySection": {
+    "bannerHeight": "40px",
+    "bannerWidth": "253px",
+    "chipBg": "#FFE872",
+    "chipText": "#CC3637",
+    "expandWidth": "36px",
+    "headerHeight": "46px",
+    "panelRadius": "18px",
+    "tabHeight": "48px",
+    "tabWidth": "375px",
+    "titleBadgeBg": "#FFE4E4",
+    "warmWash": [
+      {
+        "color": "#FFF8EF",
+        "position": 0.050576
+      },
+      {
+        "color": "rgba(255,255,255,0)",
+        "position": 0.68323
+      }
+    ],
+    "wash": [
+      {
+        "color": "#FFEFEC",
+        "position": 0
+      },
+      {
+        "color": "#FFFFFF",
+        "position": 1
+      }
+    ],
+    "width": "357px"
   },
   "gradient": {
     "brand": [
@@ -4671,13 +4731,52 @@ export const values = {
         }
       ],
       "compactWidth": "107px",
+      "imageMutedOpacity": 0.5,
       "imageOverlap": "-28px",
-      "listBuyWidth": "52px",
+      "listBuyWidth": "55px",
       "listImageSize": "118px",
       "listSecondaryOpacity": 0.93,
       "listWidth": "357px",
       "originalOpacity": 0.7,
-      "priceOverlap": "-2px"
+      "priceAreaHeight": "45px",
+      "priceOverlap": "-2px",
+      "progressWidth": "82px",
+      "regularImageSize": "120px",
+      "reminderHeight": "22px",
+      "reminderWidth": "73px"
+    },
+    "frenzySection": {
+      "bannerHeight": "40px",
+      "bannerWidth": "253px",
+      "chipBg": "#FFE872",
+      "chipText": "#CC3637",
+      "expandWidth": "36px",
+      "headerHeight": "46px",
+      "panelRadius": "18px",
+      "tabHeight": "48px",
+      "tabWidth": "375px",
+      "titleBadgeBg": "#FFE4E4",
+      "warmWash": [
+        {
+          "color": "#FFF8EF",
+          "position": 0.050576
+        },
+        {
+          "color": "rgba(255,255,255,0)",
+          "position": 0.68323
+        }
+      ],
+      "wash": [
+        {
+          "color": "#FFEFEC",
+          "position": 0
+        },
+        {
+          "color": "#FFFFFF",
+          "position": 1
+        }
+      ],
+      "width": "357px"
     },
     "homeHeroInfo": {
       "specChipText": {

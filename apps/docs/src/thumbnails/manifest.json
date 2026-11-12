@@ -109,9 +109,24 @@
     "height": 169,
     "fillsScreen": false
   },
+  "FrenzyCategoryTabs": {
+    "width": 375,
+    "height": 73,
+    "fillsScreen": false
+  },
   "FrenzyCountdown": {
     "width": 74,
     "height": 14,
+    "fillsScreen": false
+  },
+  "FrenzyFlashSale": {
+    "width": 357,
+    "height": 214,
+    "fillsScreen": false
+  },
+  "FrenzyMindPrice": {
+    "width": 357,
+    "height": 171,
     "fillsScreen": false
   },
   "FrenzyPriceTag": {
@@ -120,8 +135,13 @@
     "fillsScreen": false
   },
   "FrenzyProductCard": {
-    "width": 107,
-    "height": 168,
+    "width": 357,
+    "height": 118,
+    "fillsScreen": false
+  },
+  "FrenzySectionTitle": {
+    "width": 377,
+    "height": 30,
     "fillsScreen": false
   },
   "HomeBanner": {

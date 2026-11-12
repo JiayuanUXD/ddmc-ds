@@ -1380,6 +1380,18 @@
         }
       }
     },
+    "image-muted-opacity": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133225、4119:134216，商品图叠白 50%，以图透明度实现。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·售罄商品图透明度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/image-muted-opacity"
+        }
+      }
+    },
     "image-overlap": {
       "$type": "dimension",
       "$value": "-28px",
@@ -1394,8 +1406,8 @@
     },
     "list-buy-width": {
       "$type": "dimension",
-      "$value": "52px",
-      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 52px；保持专属商卡尺寸。",
+      "$value": "55px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163 新版抢按钮宽 55px。",
       "$extensions": {
         "com.ddmc": {
           "label": "疯抢商卡·列表抢按钮宽度",
@@ -1452,6 +1464,18 @@
         }
       }
     },
+    "price-area-height": {
+      "$type": "dimension",
+      "$value": "45px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·price-area-height",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/price-area-height"
+        }
+      }
+    },
     "price-overlap": {
       "$type": "dimension",
       "$value": "-2px",
@@ -1461,6 +1485,188 @@
           "label": "疯抢商卡·秒杀主副价格重叠量",
           "provisional": true,
           "figmaPath": "frenzy-product-card/price-overlap"
+        }
+      }
+    },
+    "progress-width": {
+      "$type": "dimension",
+      "$value": "82px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·progress-width",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/progress-width"
+        }
+      }
+    },
+    "regular-image-size": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·regular-image-size",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/regular-image-size"
+        }
+      }
+    },
+    "reminder-height": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·reminder-height",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/reminder-height"
+        }
+      }
+    },
+    "reminder-width": {
+      "$type": "dimension",
+      "$value": "73px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·reminder-width",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/reminder-width"
+        }
+      }
+    }
+  },
+  "frenzy-section": {
+    "banner-height": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·banner-height",
+          "provisional": true,
+          "figmaPath": "frenzy-section/banner-height"
+        }
+      }
+    },
+    "banner-width": {
+      "$type": "dimension",
+      "$value": "253px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·banner-width",
+          "provisional": true,
+          "figmaPath": "frenzy-section/banner-width"
+        }
+      }
+    },
+    "chip-bg": {
+      "$type": "color",
+      "$value": "#FFE872",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:31335 原值；无现有语义值可直接复用，暂定组件值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·chip-bg",
+          "provisional": true,
+          "figmaPath": "frenzy-section/chip-bg"
+        }
+      }
+    },
+    "chip-text": {
+      "$type": "color",
+      "$value": "#CC3637",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:31335 原值；无现有语义值可直接复用，暂定组件值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·chip-text",
+          "provisional": true,
+          "figmaPath": "frenzy-section/chip-text"
+        }
+      }
+    },
+    "expand-width": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·expand-width",
+          "provisional": true,
+          "figmaPath": "frenzy-section/expand-width"
+        }
+      }
+    },
+    "header-height": {
+      "$type": "dimension",
+      "$value": "46px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·header-height",
+          "provisional": true,
+          "figmaPath": "frenzy-section/header-height"
+        }
+      }
+    },
+    "panel-radius": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:132536，原稿圆角18px，阶梯无相近值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢分类·展开面板圆角",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-radius"
+        }
+      }
+    },
+    "tab-height": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·tab-height",
+          "provisional": true,
+          "figmaPath": "frenzy-section/tab-height"
+        }
+      }
+    },
+    "tab-width": {
+      "$type": "dimension",
+      "$value": "375px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·tab-width",
+          "provisional": true,
+          "figmaPath": "frenzy-section/tab-width"
+        }
+      }
+    },
+    "title-badge-bg": {
+      "$type": "color",
+      "$value": "#FFE4E4",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:31335 原值；无现有语义值可直接复用，暂定组件值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·title-badge-bg",
+          "provisional": true,
+          "figmaPath": "frenzy-section/title-badge-bg"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "357px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·width",
+          "provisional": true,
+          "figmaPath": "frenzy-section/width"
         }
       }
     }

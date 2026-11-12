@@ -1,3 +1,7 @@
+import { frenzyMindPriceBlock } from './frenzy-mind-price/index.js'
+import { demos as frenzyMindPriceDemos } from './frenzy-mind-price/frenzy-mind-price.demos.js'
+import { frenzyFlashSaleBlock } from './frenzy-flash-sale/index.js'
+import { demos as frenzyFlashSaleDemos } from './frenzy-flash-sale/frenzy-flash-sale.demos.js'
 import type { Demo } from '@ddmc-ds/ui'
 import { bottomActionBarBlock } from './bottom-action-bar/index.js'
 import { demos as bottomActionBarDemos } from './bottom-action-bar/bottom-action-bar.demos.js'
@@ -96,6 +100,8 @@ import { demos as orderItemCorridorDemos } from './order-item-corridor/order-ite
 export * from './contracts.js'
 
 export {
+  frenzyMindPriceBlock,
+  frenzyFlashSaleBlock,
   productGalleryBlock,
   productSummaryBlock,
   promoBarBlock,
@@ -170,6 +176,8 @@ export const blocks: Record<string, Block<any>> = {
   HomeHeader: homeHeaderBlock,
   HomeBanner: homeBannerBlock,
   HomeIconGrid: homeIconGridBlock,
+  FrenzyFlashSale: frenzyFlashSaleBlock,
+  FrenzyMindPrice: frenzyMindPriceBlock,
   HomeTodayFrenzy: homeTodayFrenzyBlock,
   HomeFeatures: homeFeaturesBlock,
   ProductWaterfall: productWaterfallBlock,
@@ -224,6 +232,8 @@ export const demos: Record<string, Demo[]> = {
   HomeHeader: homeHeaderDemos,
   HomeBanner: homeBannerDemos,
   HomeIconGrid: homeIconGridDemos,
+  FrenzyFlashSale: frenzyFlashSaleDemos,
+  FrenzyMindPrice: frenzyMindPriceDemos,
   HomeTodayFrenzy: homeTodayFrenzyDemos,
   HomeFeatures: homeFeaturesDemos,
   ProductWaterfall: productWaterfallDemos,

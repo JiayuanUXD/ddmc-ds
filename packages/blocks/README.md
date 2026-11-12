@@ -70,3 +70,12 @@ const claim = ctx.handler('claim')
 （用 `OptionalPressable`，不传对应回调），而不是自己在骨架里造一个写死的副作用（比如直接调
 `window.history.back()`）冒充"这是一个真的接了线的按钮"。规则 (a) 的写法与判断依据见
 `packages/ui/src/pressable/rules.md`。
+
+### 疯抢频道（2026-11-12，draft）
+
+| 楼层 | 组合 |
+| --- | --- |
+| FrenzyFlashSale | 限时抢特价标题、受控倒计时、可选活动横幅、横滑秒杀卡 |
+| FrenzyMindPrice | 省心价标题、营销标签、横滑普通价/会员价商品卡 |
+
+复用业务组件 FrenzySectionTitle、FrenzyCategoryTabs、FrenzyProductCard。新版频道楼层不替换首页 HomeTodayFrenzy。

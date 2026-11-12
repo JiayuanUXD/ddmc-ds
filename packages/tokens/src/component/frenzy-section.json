@@ -1,0 +1,167 @@
+{
+  "frenzy-section": {
+    "width": {
+      "$type": "dimension",
+      "$value": "357px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·width",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。"
+    },
+    "tab-width": {
+      "$type": "dimension",
+      "$value": "375px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·tab-width",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。"
+    },
+    "tab-height": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·tab-height",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。"
+    },
+    "expand-width": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·expand-width",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。"
+    },
+    "header-height": {
+      "$type": "dimension",
+      "$value": "46px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·header-height",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。"
+    },
+    "banner-width": {
+      "$type": "dimension",
+      "$value": "253px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·banner-width",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。"
+    },
+    "banner-height": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·banner-height",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。"
+    },
+    "chip-bg": {
+      "$type": "color",
+      "$value": "#FFE872",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·chip-bg",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:31335 原值；无现有语义值可直接复用，暂定组件值。"
+    },
+    "chip-text": {
+      "$type": "color",
+      "$value": "#CC3637",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·chip-text",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:31335 原值；无现有语义值可直接复用，暂定组件值。"
+    },
+    "title-badge-bg": {
+      "$type": "color",
+      "$value": "#FFE4E4",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·title-badge-bg",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:31335 原值；无现有语义值可直接复用，暂定组件值。"
+    },
+    "wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFEFEC",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·省心价渐变",
+          "provisional": true,
+          "angle": 180
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31139 下层渐变 180deg #FFEFEC 至白色。"
+    },
+    "warm-wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF8EF",
+          "position": 0.050576
+        },
+        {
+          "color": "rgba(255,255,255,0)",
+          "position": 0.68323
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·省心价暖色叠层",
+          "provisional": true,
+          "angle": 219.129493
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31139 上层渐变 219.129493deg，叠在 wash 上。"
+    },
+    "panel-radius": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢分类·展开面板圆角",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:132536，原稿圆角18px，阶梯无相近值。"
+    }
+  }
+}

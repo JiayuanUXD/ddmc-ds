@@ -1,3 +1,5 @@
+import { frenzyMindPriceDef } from './frenzy-mind-price/frenzy-mind-price.contract.js'
+import { frenzyFlashSaleDef } from './frenzy-flash-sale/frenzy-flash-sale.contract.js'
 // node 安全入口（`@ddmc-ds/blocks/contracts`）：只导出楼层/骨架契约，供纯 node/tsx 脚本消费（清单
 // 生成脚本 `pnpm manifest`、页面校验器 `pnpm check:pages` 等，阶段方案 §6）。这些脚本跑在 tsx/node
 // 里，没有 Vite 的转换管线，帮不上 CSS/antd-mobile 的忙。
@@ -114,6 +116,10 @@ export const secondaryContract = defineTemplateContract(secondaryDef)
 export const sheetContract = defineTemplateContract(sheetDef)
 
 /** 楼层类型（契约名，与楼层注册表键一致）→ 该楼层的契约 */
+export const frenzyFlashSaleContract = defineBlockContract(frenzyFlashSaleDef)
+
+export const frenzyMindPriceContract = defineBlockContract(frenzyMindPriceDef)
+
 export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   ProductGallery: productGalleryContract,
   ProductSummary: productSummaryContract,
@@ -132,6 +138,8 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   HomeHeader: homeHeaderContract,
   HomeBanner: homeBannerContract,
   HomeIconGrid: homeIconGridContract,
+  FrenzyFlashSale: frenzyFlashSaleContract,
+  FrenzyMindPrice: frenzyMindPriceContract,
   HomeTodayFrenzy: homeTodayFrenzyContract,
   HomeFeatures: homeFeaturesContract,
   ProductWaterfall: productWaterfallContract,

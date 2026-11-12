@@ -9,3 +9,12 @@
 - list-price-bg.svg：3891:35598 列表价格底图，仅背景，不含动态价格。
 
 低价装饰复用相邻 ProductCard 的 tag-low-price-icon.svg。SVG 作为营销图形由 img 使用，不向公共图标库新增不匹配的近似图标。深色资产方案尚待审核，组件为 draft。
+
+
+2026-11-12 补充（均由本次 get_design_context 返回；SVG 保持原文件）：
+- vegetable.png、grapes.png、plums.png、toast.png：4110:133005、4110:133063、4110:133163、4110:133225 示例主图。
+- bread.jpg、milk.png：4110:31139 省心价楼层的示例主图；面包经 images:optimize 转 JPEG。
+- list-buy.svg、list-price-bg.svg、exclusive-price-bg.svg：4110:133163、4110:133063 的价格背景和抢按钮，动态价格用文本渲染。
+- channel-footer.svg、channel-footer-wide.svg：4110:133063、4119:134216 图片底部专享价标签。
+- mind-footer.svg、mind-footer-corner.svg、mind-price-glyph.svg：4110:133005 图片底部省心价标签分层；坐标见 ../layers.ts。
+- member-leaf.svg：4110:31139 的会员价叶片字形。

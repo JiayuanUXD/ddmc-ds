@@ -2330,6 +2330,104 @@
       "name": "秒杀倒计时",
       "basis": "figma-api",
       "note": "2026-11-10 通过 get_design_context 核对。"
+    },
+    {
+      "node": "4110:30594",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "横滑疯抢商卡",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；get_design_context 返回结构、样式及参考图。"
+    },
+    {
+      "node": "4110:31139",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "省心价模块",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；get_design_context 返回结构、样式及参考图。"
+    },
+    {
+      "node": "4110:31335",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "省心价标题",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；get_design_context 返回结构、样式及参考图。"
+    },
+    {
+      "node": "4110:31385",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "疯抢分类",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；get_design_context 返回结构、样式及参考图。"
+    },
+    {
+      "node": "4110:132536",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "全部分类展开",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；get_design_context 返回结构、样式及参考图。"
+    },
+    {
+      "node": "4110:133005",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "省心价列表商卡",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；get_design_context 返回结构、样式及参考图。"
+    },
+    {
+      "node": "4110:133063",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "频道专享价列表商卡",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；get_design_context 返回结构、样式及参考图。"
+    },
+    {
+      "node": "4110:133163",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "普通价格列表商卡",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；get_design_context 返回结构、样式及参考图。"
+    },
+    {
+      "node": "4110:133225",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "售罄未加购",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；get_design_context 返回结构、样式及参考图。"
+    },
+    {
+      "node": "4110:133862",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "售罄已加购",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；get_design_context 返回结构、样式及参考图。"
+    },
+    {
+      "node": "4110:133944",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "专享价已加购",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；get_design_context 返回结构、样式及参考图。"
+    },
+    {
+      "node": "4110:134122",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "活动库存售罄",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；get_design_context 返回结构、样式及参考图。"
+    },
+    {
+      "node": "4119:134216",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "专享价商品售罄",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；get_design_context 返回结构、样式及参考图。"
+    },
+    {
+      "node": "4110:30628",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "限时抢特价模块",
+      "basis": "figma-api",
+      "note": "2026-11-12 使用 Figma MCP 核对；仅结构元数据与整板截图，子节点资源读取暂不可用。"
     }
   ]
 }

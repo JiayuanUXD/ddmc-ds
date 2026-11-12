@@ -375,6 +375,22 @@
         "webpHash": "bb33a13117106c8a52a11cd7a15b495876b14d03e14228ac2c02d06daa286fed"
       }
     },
+    "FrenzyCategoryTabs": {
+      "demo": "default",
+      "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-category-tabs-default-chromium-darwin.png",
+      "demoHash": "8635e5cf78413c7cf938e6cab5eb17e047c673379b4f3d894a22132d4dcecce6",
+      "baselineHash": "64e625cd343144cb836ed320d5063b96d7c1dd45f95cf860dea542aa7826771a",
+      "pixelWidth": 1125,
+      "pixelHeight": 219,
+      "webpHash": "5052084f29911ecc14f62d5260ef457d7ce18fded05ef3ebc1ccf79a085938f1",
+      "dark": {
+        "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-category-tabs-default-dark-chromium-darwin.png",
+        "baselineHash": "55ab5e96243b4e13a780536ab6a74197e3f5c7c5bc7ee02ebef4f8f58c02f859",
+        "pixelWidth": 1125,
+        "pixelHeight": 219,
+        "webpHash": "55439d8849d1dcd968655cb8b79ee0b72af5b0bfebf8119dea13d4b4d548780b"
+      }
+    },
     "FrenzyCountdown": {
       "demo": "default",
       "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-countdown-default-chromium-darwin.png",
@@ -389,6 +405,38 @@
         "pixelWidth": 222,
         "pixelHeight": 42,
         "webpHash": "2447b3a8aed9f1bb2338cea0b2cb7ba718056cd5477d1cf79d379d2a90a1cac7"
+      }
+    },
+    "FrenzyFlashSale": {
+      "demo": "default",
+      "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-flash-sale-default-chromium-darwin.png",
+      "demoHash": "22664532927f30acd2d82b316af19fba9d2da00fd58ba440de7bc5ebb4381b2f",
+      "baselineHash": "e04d86e5291f70fe566d5fab97a44781dd6ff2ca1d408b253aee6b784606709e",
+      "pixelWidth": 991,
+      "pixelHeight": 594,
+      "webpHash": "1faaae30400790b742849a31ae253b98ecc1d99b3c1dba0579e1ba19216a909e",
+      "dark": {
+        "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-flash-sale-default-dark-chromium-darwin.png",
+        "baselineHash": "69c8a418e32dcc4125716aff536b37a08dd94ad8a623ab39275a964926b21786",
+        "pixelWidth": 991,
+        "pixelHeight": 594,
+        "webpHash": "5e0e46b38b42d5799c1e40707fbf1c2ec61518742bbe0adfb852f861aef4ac5e"
+      }
+    },
+    "FrenzyMindPrice": {
+      "demo": "default",
+      "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-mind-price-default-chromium-darwin.png",
+      "demoHash": "44f6b86ab256d6ba8c959cdf1c172ae2f8de844f2dbb56be9fd0e11e996809b7",
+      "baselineHash": "a33bcb0e2b7eba39bd654a8a7fe4f055a484c7cc28edd786bdad491ed3fd35f7",
+      "pixelWidth": 1071,
+      "pixelHeight": 513,
+      "webpHash": "25e87b28ba9f3fd872b9425710d0bc22a44011e22b138dd7ef90790f4350c6b3",
+      "dark": {
+        "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-mind-price-default-dark-chromium-darwin.png",
+        "baselineHash": "63af43d20f5c67d0a67e4d7b31d6e12232a040aac6bf2a1e827015131d06516a",
+        "pixelWidth": 1071,
+        "pixelHeight": 513,
+        "webpHash": "d4e5468989171e674826049aef1c947cb5c5e475b21e77dfc6983742bea2f4af"
       }
     },
     "FrenzyPriceTag": {
@@ -408,19 +456,35 @@
       }
     },
     "FrenzyProductCard": {
-      "demo": "compact",
-      "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-product-card-compact-chromium-darwin.png",
-      "demoHash": "9795bd6d3ccfe67275bbc9aaa4667075a849f968bcf2c1caccab7f1956056e81",
-      "baselineHash": "7bc9eb525fd3eaa8e9f417474b22ed4952db17028f6300849b72fdc6c9299de4",
-      "pixelWidth": 321,
-      "pixelHeight": 504,
-      "webpHash": "0689cf23a5217e2510b92b7f0fe05fc7b0d4c2528ea25b85c98c02e8e3353b50",
+      "demo": "mind",
+      "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-product-card-mind-chromium-darwin.png",
+      "demoHash": "e63d655ab75f2f1bac5294a460ac25c7f66af0fe0e48ac80cb48437479679c40",
+      "baselineHash": "a0d277f3e8baa30b0d86d3bb3a0963d5182bde7781ab25b05b639aec3e20fd2a",
+      "pixelWidth": 1071,
+      "pixelHeight": 354,
+      "webpHash": "fcaba616f9c184bfc522fbb3a712e3d80c3fdd1e5d42b65a33eb09afe0c15d05",
       "dark": {
-        "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-product-card-compact-dark-chromium-darwin.png",
-        "baselineHash": "6cd6cc92f853b4a48bb1f86e1348b321d9f875a02ba1fe201bc3dbeb05c4cc7c",
-        "pixelWidth": 321,
-        "pixelHeight": 504,
-        "webpHash": "d696c047dc2b7d3fde2216ef73c6e952241d424489f3c3ec706a44d9ffc7bad7"
+        "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-product-card-mind-dark-chromium-darwin.png",
+        "baselineHash": "1c547a3a38573b8a25f6bf58f948093633c25232d1ef0c78ba8b44b4c72ba8e5",
+        "pixelWidth": 1071,
+        "pixelHeight": 354,
+        "webpHash": "d9f350bb2ff8c04880134040bd9ed4a2f84960cba80c505e88716b1b40e3ba40"
+      }
+    },
+    "FrenzySectionTitle": {
+      "demo": "default",
+      "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-section-title-default-chromium-darwin.png",
+      "demoHash": "5821e7608477f9b774bc720115aea875999c45021b9b2feadde8a0d80da18c88",
+      "baselineHash": "513e96b8c0b26b379cfed85ebc146ac7fd48944d309185dbff6081101ed40826",
+      "pixelWidth": 1131,
+      "pixelHeight": 90,
+      "webpHash": "1135d8b316d60a496839e54e314bb9a1d55d6cdd659bc6299443e29a14533b58",
+      "dark": {
+        "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-section-title-default-dark-chromium-darwin.png",
+        "baselineHash": "6c049ccf84785781515c8df12699c6aa44f62f79746a674f54bd3b2ee4a6b029",
+        "pixelWidth": 1131,
+        "pixelHeight": 90,
+        "webpHash": "0178938559eeeec27d082662b71881d4a5a22d6d8a8be553d912685ea1af7931"
       }
     },
     "HomeBanner": {

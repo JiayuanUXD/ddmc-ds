@@ -814,6 +814,74 @@
       }
     }
   },
+  "frenzy-section": {
+    "warm-wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF8EF",
+          "position": 0.050576
+        },
+        {
+          "color": "rgba(255,255,255,0)",
+          "position": 0.68323
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31139 上层渐变 219.129493deg，叠在 wash 上。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·省心价暖色叠层",
+          "provisional": true,
+          "figmaPath": "frenzy-section/warm-wash",
+          "angle": 219.129493
+        }
+      }
+    },
+    "wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFEFEC",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 1
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31139 下层渐变 180deg #FFEFEC 至白色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·省心价渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-section/wash",
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFEFEC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#FFEFEC",
+                "position": 0
+              },
+              {
+                "color": "#1F1F1F",
+                "position": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "gradient": {
     "brand": {
       "$type": "gradient",
