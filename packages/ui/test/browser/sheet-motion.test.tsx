@@ -8,10 +8,21 @@ function Harness({ onClose = () => {} }: { onClose?: () => void }) {
   return <DeviceProvider><Sheet visible={visible} title="动效测试" height="max85" onClose={() => { onClose(); setVisible(false) }}><div>内容</div></Sheet></DeviceProvider>
 }
 
+/**
+ * 等面板进入动画结束，并保证 useSheetMotion 已把「可接手手势」置位。
+ *
+ * 不能轮询 `playState === 'finished'`：playState 随时间轴实时计算，一过终点就是 finished；
+ * 而 useSheetMotion 是在该动画的 `finished` Promise 回调里置位的，这个 Promise 要等到终点之后的
+ * 下一次动画帧才 resolve。中间这一帧左右（机器越忙越长）发手势会被丢弃：onClose 不触发、
+ * getAnimations().at(-1) 还是 500ms 的进入动画。Promise 回调按注册顺序执行，hook 先注册，
+ * 所以这里 await 同一个 `finished`，返回时它的回调一定已经跑完。
+ * 动画由 effect 创建，所以先等它出现：空列表上的 every() 恒为 true。
+ */
 async function settledPanel() {
   await expect.poll(() => document.querySelector('.ddmc-sheet-body')).not.toBeNull()
   const body = document.querySelector<HTMLElement>('.ddmc-sheet-body')!
-  await expect.poll(() => body.getAnimations().every((a) => a.playState === 'finished')).toBe(true)
+  await expect.poll(() => body.getAnimations().length).toBeGreaterThan(0)
+  await Promise.all(body.getAnimations().map((animation) => animation.finished))
   return body
 }
 
