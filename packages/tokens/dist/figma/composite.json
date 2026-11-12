@@ -812,6 +812,28 @@
           }
         }
       }
+    },
+    "list-price-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.price.default}",
+          "position": 0
+        },
+        {
+          "color": "#FF6030",
+          "position": 1
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133088、4110:133172 价格底原始导出：#FF3133 至 #FF6030，渐变向右略向下。按用户要求由代码绘制红色底，抢字与闪电仍用原始切图。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表价格底渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-price-gradient",
+          "angle": 91.545
+        }
+      }
     }
   },
   "frenzy-section": {

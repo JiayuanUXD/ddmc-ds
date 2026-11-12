@@ -62,6 +62,24 @@ describe('疯抢库存与售后入口', () => {
 
 
 describe('疯抢加购反馈与固定布局', () => {
+ it('数量角标不置灰，业务确认完单后才置灰', async () => {
+  const s = await render(<div><FrenzyProductCard {...product} layout="list" priceType="channel" badge={{ count: 1 }} onBuyPress={() => {}} /><FrenzyProductCard {...product} layout="list" priceType="channel" badge={{ count: 1 }} orderCompleted onBuyPress={() => {}} /></div>)
+  const buttons = [...s.container.querySelectorAll('button[aria-label^="抢购"]')]
+  expect(getComputedStyle(buttons[0]!).opacity).toBe('1')
+  expect(Number(getComputedStyle(buttons[1]!).opacity)).toBeLessThan(1)
+ })
+ it('列表长标题展示两行，灰色标签描边完整留在容器内', async () => {
+  const title = '【日日鲜】黄天鹅溏心蛋鸡肉亲子丼三明治135g'
+  const s = await render(<FrenzyProductCard {...product} layout="list" title={title} tags={['满3件8折', '销量飙升30%']} onPress={() => {}} />)
+  const titleNode = [...s.container.querySelectorAll('button')].find(x => x.textContent === title)!
+  expect(titleNode.getBoundingClientRect().height).toBe(32)
+  const tag = s.getByText('销量飙升30%').element().parentElement!
+  expect(getComputedStyle(tag).borderTopStyle).toBe('solid')
+  const row = tag.parentElement!.parentElement!
+  expect(tag.getBoundingClientRect().top).toBeGreaterThanOrEqual(row.getBoundingClientRect().top)
+  expect(tag.getBoundingClientRect().bottom).toBeLessThanOrEqual(row.getBoundingClientRect().bottom)
+  await expect.element(s.getByText('折', { exact: true })).toBeVisible()
+ })
  it('无标签和长标题仍与有标签商卡保持相同购买位置', async () => {
   const s = await render(<div><FrenzyProductCard {...product} onBuyPress={() => {}} tags={['低至4折']} /><FrenzyProductCard {...product} onBuyPress={() => {}} title="长标题商品名称超过两行时应当截断并保持位置" /></div>)
   const cards = [...s.container.querySelectorAll('article')]

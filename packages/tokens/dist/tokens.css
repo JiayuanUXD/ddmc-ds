@@ -297,6 +297,7 @@
   --frenzy-product-card-image-overlap: -28px;
   --frenzy-product-card-list-buy-width: 55px;
   --frenzy-product-card-list-image-size: 118px;
+  --frenzy-product-card-list-price-gradient: linear-gradient(91.545deg, #FF3133 0%, #FF6030 100%);
   --frenzy-product-card-list-secondary-opacity: 0.93;
   --frenzy-product-card-list-width: 357px;
   --frenzy-product-card-original-opacity: 0.7;

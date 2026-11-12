@@ -155,11 +155,11 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     // 统一步进器后删除独立禁用色，复用 cart-button.disabled-fill，按规则推导与偏离对照表的组件值各减少一条。
     expect(rule.filter((p) => !isSemantic(p))).toHaveLength(61)
     // 疯抢补充稿增加 5 个营销颜色/渐变，尚无夜间稿；逐项列为待负责人决定。
-    expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(47)
+    expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(48)
     expect(unresolved).toEqual(expect.arrayContaining(['frenzy-product-card.compact-info-gradient', 'frenzy-section.chip-bg', 'frenzy-section.chip-text', 'frenzy-section.title-badge-bg', 'frenzy-section.wash', 'frenzy-section.warm-wash']))
     for (const line of detail.split('\n').filter((l) => l.startsWith('['))) expect(line.split('：').slice(2).join('：').length, line).toBeGreaterThan(20)
     expect(item('tokens.darkDerived').summary).toMatch(/语义颜色按规则推出 20 个、推不出 4 个/)
-    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 61 个、推不出 47 个/)
+    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 61 个、推不出 48 个/)
   })
 
   // 评审修复 I2：分割线按规则取 #2D2D2D，夜间稿的 #515151 是反向证据。设计负责人 2026-10-14 决定分割线取 5 号色 #515151（依据业务页走查标注），

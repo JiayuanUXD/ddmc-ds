@@ -12,6 +12,7 @@ export const frenzyProductCardContract = defineContract({
     priceType: z.enum(['regular', 'mind', 'channel']).default('regular').meta({ label: '列表价格类型' }),
     compactPriceStyle: z.enum(['frenzy', 'standard', 'member']).default('frenzy').meta({ label: '小卡价格样式' }),
     subtitle: z.string().optional().meta({ label: '商品副标题' }),
+    orderCompleted: z.boolean().default(false).meta({ label: '已完成订单', description: '专享资格已使用，价格区置灰；仅加入购物车不会置灰' }),
     outOfStock: z.boolean().default(false).meta({ label: '全部库存售罄' }),
     campaignStock: z.enum(['available', 'sold-out']).default('available').meta({ label: '活动库存状态' }),
     badge: badgeDataSchema.optional().meta({ label: '已加购数量角标' }),
@@ -35,9 +36,9 @@ export const frenzyProductCardContract = defineContract({
   ],
   variants: [
     { name: 'mind', label: '省心价列表卡', props: { layout: 'list', priceType: 'mind', image: '', title: '智利西梅 约250g', price: '11.8', benefit: '低至6.3折' } },
-    { name: 'channel', label: '频道专享价列表卡', props: { layout: 'list', priceType: 'channel', image: '', title: '智利西梅 约250g', price: '11.8', progress: { value: 0.4, text: '仅剩10件' }, limitLabel: '仅剩10件' } },
+    { name: 'channel', label: '频道专享价列表卡', props: { layout: 'list', priceType: 'channel', image: '', title: '智利西梅 约250g', price: '11.8', progress: { value: 0.4, text: '仅剩10件' } } },
     { name: 'compact', label: '秒杀小卡', props: { layout: 'compact', image: '', title: '叮咚定制混合莓', price: '15.8', originalPrice: '18.8', channelLabel: '频道专享价', benefit: '近14天低价' } },
     { name: 'list', label: '疯抢列表卡', props: { layout: 'list', image: '', title: '【日日鲜】黄天鹅溏心蛋鸡肉亲子丼三明治135g', price: '11.8', originalPrice: '13.8', unit: '/盒', tags: ['近21天低价', '买1赠1'] } },
   ],
-  states: [{ name: 'default', label: '可售展示态' }, { name: 'sold-out', label: '售罄未加购' }, { name: 'sold-out-added', label: '售罄已加购' }, { name: 'channel-added', label: '专享价已加购' }, { name: 'campaign-sold-out', label: '活动库存售罄' }, { name: 'channel-sold-out', label: '专享价全部售罄' }],
+  states: [{ name: 'default', label: '可售展示态' }, { name: 'sold-out', label: '售罄未加购' }, { name: 'sold-out-added', label: '售罄已加购' }, { name: 'channel-added', label: '专享价已加购' }, { name: 'order-completed', label: '专享价已完单' }, { name: 'campaign-sold-out', label: '活动库存售罄' }, { name: 'channel-sold-out', label: '专享价全部售罄' }],
 })

@@ -12,6 +12,7 @@ export interface FrenzyProductCardProps {
   priceType?: 'regular' | 'mind' | 'channel'
   compactPriceStyle?: 'frenzy' | 'standard' | 'member'
   subtitle?: string
+  orderCompleted?: boolean
   outOfStock?: boolean
   campaignStock?: 'available' | 'sold-out'
   badge?: BadgeData

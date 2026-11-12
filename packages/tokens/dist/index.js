@@ -375,6 +375,7 @@ export const vars = {
     "imageOverlap": "var(--frenzy-product-card-image-overlap)",
     "listBuyWidth": "var(--frenzy-product-card-list-buy-width)",
     "listImageSize": "var(--frenzy-product-card-list-image-size)",
+    "listPriceGradient": "var(--frenzy-product-card-list-price-gradient)",
     "listSecondaryOpacity": "var(--frenzy-product-card-list-secondary-opacity)",
     "listWidth": "var(--frenzy-product-card-list-width)",
     "originalOpacity": "var(--frenzy-product-card-original-opacity)",
@@ -2023,6 +2024,16 @@ export const values = {
     "imageOverlap": "-28px",
     "listBuyWidth": "55px",
     "listImageSize": "118px",
+    "listPriceGradient": [
+      {
+        "color": "#FF3133",
+        "position": 0
+      },
+      {
+        "color": "#FF6030",
+        "position": 1
+      }
+    ],
     "listSecondaryOpacity": 0.93,
     "listWidth": "357px",
     "originalOpacity": 0.7,
@@ -4735,6 +4746,16 @@ export const values = {
       "imageOverlap": "-28px",
       "listBuyWidth": "55px",
       "listImageSize": "118px",
+      "listPriceGradient": [
+        {
+          "color": "#FF3133",
+          "position": 0
+        },
+        {
+          "color": "#FF6030",
+          "position": 1
+        }
+      ],
       "listSecondaryOpacity": 0.93,
       "listWidth": "357px",
       "originalOpacity": 0.7,

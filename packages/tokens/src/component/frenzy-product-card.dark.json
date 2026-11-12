@@ -20,6 +20,27 @@
         }
       },
       "$description": "推不出：尚未核对疯抢秒杀信息渐变的夜间对应节点，暂保留浅色取值；末色标引用卡片语义色随主题变化，起点透明白存在偏差，转稳定前必须验收。"
+    },
+    "list-price-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.price.default}",
+          "position": 0
+        },
+        {
+          "color": "#FF6030",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "angle": 91.545,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：尚未核对疯抢列表价格红橙渐变的夜间设计稿，暂保留浅色取值；起点引用价格红语义，终点营销橙等待设计负责人确认。"
     }
   }
 }

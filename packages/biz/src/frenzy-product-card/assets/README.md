@@ -18,3 +18,5 @@
 - channel-footer.svg、channel-footer-wide.svg：4110:133063、4119:134216 图片底部专享价标签。
 - mind-footer.svg、mind-footer-corner.svg、mind-price-glyph.svg：4110:133005 图片底部省心价标签分层；坐标见 ../layers.ts。
 - member-leaf.svg：4110:31139 的会员价叶片字形。
+
+2026-11-12 按用户反馈：list-price-bg.svg、exclusive-price-bg.svg 不再用于渲染，红色价格底改由 frenzy-product-card.list-price-gradient 绘制；list-buy.svg 继续作为原始抢字、闪电与浅黄底装饰切图，不另叠加边框。
