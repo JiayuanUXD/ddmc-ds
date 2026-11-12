@@ -35,17 +35,17 @@ export function FrenzyListCard({ image, title, price, originalPrice, unit, benef
         <OptionalPressable onPress={onPress && (() => onPress(payload))} aria-label={`查看${title}`} style={{ textAlign: 'left', font: vars.text.header['14'], color: vars.color.text.primary, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</OptionalPressable>
         {subtitle && <div style={{ font: vars.text.standard['11'], color: vars.color.text.tertiary, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>{subtitle}</div>}
         <div style={{ display: 'flex', gap: vars.space['3'], alignItems: 'center', height: vars.size['16'], overflow: 'hidden', whiteSpace: 'nowrap' }}>
-          {priceType === 'channel' && !outOfStock && progress && <div role="progressbar" aria-label="抢购进度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progressPercent)} aria-valuetext={campaignStock === 'sold-out' ? '已抢光' : progress.text} style={{ position: 'relative', flexShrink: 0, overflow: 'hidden', width: vars.frenzyProductCard.progressWidth, height: vars.size['14'], borderRadius: vars.radius.full, background: vars.color.status.errorSubtle, color: vars.color.text.inverse, font: vars.text.standard['11'] }}>
+          {priceType === 'channel' && !outOfStock && progress && <div role="progressbar" aria-label="抢购进度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progressPercent)} aria-valuetext={campaignStock === 'sold-out' ? '已抢光' : progress.text} style={{ position: 'relative', flexShrink: 0, overflow: 'hidden', width: vars.frenzyProductCard.progressWidth, height: vars.size['14'], borderRadius: vars.radius.full, background: vars.color.status.errorBorder, color: vars.color.text.inverse, font: vars.text.standard['11'] }}>
             <span style={{ position: 'absolute', inset: 0, background: vars.color.price.default, opacity: muted ? vars.opacity.disabled : undefined, width: `${progressPercent}%` }} />
             <span style={{ position: 'relative', paddingLeft: vars.space['9'] }}>{campaignStock === 'sold-out' ? '已抢光' : progress.text}</span>
           </div>}
           {limitLabel && <Tag color="red" size="14">{limitLabel}</Tag>}
-          {tags.map((tag, i) => <Tag key={`${tag}-${i}`} color={i === 0 ? 'red' : 'neutral'} size="14">{tag}</Tag>)}
+          {tags.map((tag, i) => <Tag key={`${tag}-${i}`} color={i === 0 ? 'red' : 'neutral'} size="14" tone={i === 0 ? undefined : { bg: 'color.bg.card', border: 'product-image-tag.border-gray', text: 'color.text.tertiary' }}><span style={{ font: vars.text.standard['11'] }}>{tag}</span></Tag>)}
         </div>
       </div>
       <div style={{ position: 'relative', height: vars.frenzyProductCard.priceAreaHeight, flexShrink: 0 }}>
         <div style={{ position: 'absolute', inset: 0, opacity: muted ? vars.opacity.disabled : undefined }}>
-          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: vars.size['36'], display: 'flex', alignItems: 'center', backgroundImage: `url(${JSON.stringify(exclusive && !outOfStock ? exclusiveBg : regularBg)})`, backgroundSize: '100% 100%', borderRadius: vars.radius['6'], color: vars.color.text.inverse }}>
+          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: vars.size['36'], display: 'flex', alignItems: 'center', backgroundImage: `url(${JSON.stringify(exclusive && !outOfStock ? exclusiveBg : regularBg)})`, backgroundSize: '100% 100%', borderRadius: vars.radius['6'], outline: `${vars.size['0-5']} solid ${vars.color.price.default}`, outlineOffset: `calc(0px - ${vars.size['0-5']})`, color: vars.color.text.inverse }}>
             <div style={{ paddingLeft: vars.space['6'], paddingRight: vars.frenzyProductCard.listBuyWidth, minWidth: 0, display: 'flex', alignItems: 'baseline', overflow: 'hidden', whiteSpace: 'nowrap' }}>
               {label && <span style={{ font: vars.text.standard['10'] }}>{label}</span>}
               <span aria-label={`疯抢价 ${price} 元${unit ?? ''}`} style={{ font: vars.text.price['24'] }}><span style={{ font: vars.text.price['12'] }}>¥</span>{integer}{fraction && <span style={{ font: vars.text.price['14'] }}>.{fraction}</span>}</span>
@@ -56,7 +56,7 @@ export function FrenzyListCard({ image, title, price, originalPrice, unit, benef
           {benefit && <span style={{ position: 'absolute', top: 0, left: vars.space['6'], paddingInline: vars.space['3'], background: vars.frenzySection.chipBg, color: vars.frenzySection.chipText, borderRadius: vars.radius['3'], font: vars.text.standard['11'], whiteSpace: 'nowrap' }}>{benefit}</span>}
         </div>
         <OptionalPressable onPress={!unavailable && onBuyPress ? () => onBuyPress(payload) : undefined} aria-label={`抢购${title}`} aria-disabled={unavailable || undefined} className="hit-area-min-y" style={{ position: 'absolute', right: 0, bottom: 0, width: vars.frenzyProductCard.listBuyWidth, height: vars.size['36'], opacity: (badge?.count ?? 0) > 0 || (priceType === 'channel' && unavailable) ? vars.opacity.disabled : undefined }}>
-          <img src={buy} alt="抢" style={{ display: 'block' }} />
+          <img src={buy} alt="抢" style={{ display: 'block', width: '100%', height: '100%' }} /><span aria-hidden style={{ position: 'absolute', inset: 0, borderTopRightRadius: vars.radius['6'], borderBottomRightRadius: vars.radius['6'], border: `${vars.size['0-5']} solid ${vars.color.price.default}`, borderLeft: 0, pointerEvents: 'none' }} />
         </OptionalPressable>
         {badge && <span style={{ position: 'absolute', right: 0, top: 0, pointerEvents: 'none' }}><Badge {...badge} /></span>}
       </div>

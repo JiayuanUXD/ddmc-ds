@@ -1,8 +1,12 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
-import { userEvent } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import { FrenzyProductCard } from '../../src/frenzy-product-card/FrenzyProductCard.js'
 import image from '../../src/frenzy-product-card/assets/berries.jpg'
+
+import { clearToast } from '@ddmc-ds/ui'
+import { PurchaseCard } from '../../src/frenzy-product-card/frenzy-product-card.demos.js'
+afterEach(() => clearToast())
 
 const product = { image, title: '叮咚定制混合莓', price: '15.8' }
 
@@ -53,5 +57,31 @@ describe('疯抢库存与售后入口', () => {
   const s = await render(<FrenzyProductCard {...product} layout="list" priceType="channel" badge={{ count: 1 }} onBuyPress={onBuyPress} />)
   await s.getByRole('button', { name: `抢购${product.title}` }).click()
   expect(onBuyPress).toHaveBeenCalledExactlyOnceWith({ title: product.title, price: product.price })
+ })
+})
+
+
+describe('疯抢加购反馈与固定布局', () => {
+ it('无标签和长标题仍与有标签商卡保持相同购买位置', async () => {
+  const s = await render(<div><FrenzyProductCard {...product} onBuyPress={() => {}} tags={['低至4折']} /><FrenzyProductCard {...product} onBuyPress={() => {}} title="长标题商品名称超过两行时应当截断并保持位置" /></div>)
+  const cards = [...s.container.querySelectorAll('article')]
+  expect(cards[0]!.getBoundingClientRect().height).toBe(cards[1]!.getBoundingClientRect().height)
+  const buyOffsets = cards.map(card => { const buy = card.querySelector('[aria-label^="抢购"]')!; return buy.getBoundingClientRect().top - card.getBoundingClientRect().top })
+  expect(buyOffsets[0]).toBe(buyOffsets[1])
+ })
+ it('普通加购先更新示例购物车，再显示成功提示', async () => {
+  const s = await render(<PurchaseCard {...product} />)
+  await s.getByRole('button', { name: `抢购${product.title}` }).click()
+  await expect.element(s.getByText('示例购物车：1件 · 频道价（本地演示）')).toBeVisible()
+  await expect.element(page.getByText('加购成功', { exact: true })).toBeVisible()
+ })
+ it('限购首次提示限量，超过优惠件数仍入车并标为非专享价', async () => {
+  const s = await render(<PurchaseCard {...product} limit={1} />)
+  const buy = s.getByRole('button', { name: `抢购${product.title}` })
+  await buy.click()
+  await expect.element(page.getByText('加购成功，频道价限购1件哟', { exact: true })).toBeVisible()
+  await buy.click()
+  await expect.element(s.getByText('示例购物车：2件 · 非专享价（本地演示）')).toBeVisible()
+  await expect.element(page.getByText('已超优惠件数，将以「非专享价」加购', { exact: true })).toBeVisible()
  })
 })

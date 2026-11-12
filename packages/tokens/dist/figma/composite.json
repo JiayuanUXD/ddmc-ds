@@ -700,7 +700,7 @@
         "lineHeight": "{font.line-height.12}",
         "fontWeight": 510
       },
-      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32349：原稿数字块 #FFA1A1、数字 10px/12px SF Pro Medium 字重510；新增组件专属取值，未改公共语义。",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:30702：新版数字块为 #FF3133，精确复用 color.price.default；数字样式维持 10px/12px SF Pro Medium。",
       "$extensions": {
         "com.ddmc": {
           "label": "新版疯抢倒计时·数字文字",

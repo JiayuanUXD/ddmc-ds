@@ -41,11 +41,12 @@ const SPEC: Record<string, string> = {
   '#FFF8F2': '#392A1C', '#FFD7B3': '#975415', '#F2FAFF': '#1A2B36', '#B3E1FF': '#146498', '#E3CA9E': '#735520',
 }
 
-/** 浅色改成引用语义颜色的 20 个组件值（白天取值与这个语义颜色相同，或就是这个语义角色；解析值不变） */
+/** 浅色改成引用语义颜色的 21 个组件值（白天取值与这个语义颜色相同，或就是这个语义角色；解析值不变） */
 const SEMANTIC_REPOINT: Record<string, string | string[]> = {
   'button.neutral-border': '{color.border.button}',
   'dingdong-features.tile-text-color': '{color.text.primary}',
   'faq.question-tag-bg': '{color.status.warning}',
+  'frenzy-countdown.digit-bg': '{color.price.default}',
   'icon-grid.badge-bg': '{color.status.error}',
   'icon-grid.block-bg-gradient': ['{color.bg.card}', '{color.bg.page}'],
   'icon-grid.label-color-standard': '{color.text.secondary}',
@@ -135,9 +136,9 @@ const NOTICE_IMPORTANT_ADDED: Record<string, unknown> = {
   'notice-bar.important-text': '#8A650F',
 }
 
-/** 2026-11-12 疯抢补充稿：浅色值逐项钉住，夜间未核对的七项保留 unresolved。 */
+/** 2026-11-12 疯抢补充稿：浅色值逐项钉住，夜间未核对的六项保留 unresolved；倒计时直接复用价格红语义。 */
 const FRENZY_ADDED: Record<string, unknown> = {
-  'frenzy-countdown.digit-bg': '#FFA1A1',
+  'frenzy-countdown.digit-bg': '#FF3133',
   'frenzy-section.chip-bg': '#FFE872',
   'frenzy-section.chip-text': '#CC3637',
   'frenzy-section.title-badge-bg': '#FFE4E4',
@@ -331,7 +332,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     expect(offenders).toEqual([])
   })
 
-  it('改引用语义颜色的恰好是这 20 个，浅色写法与预期一致；夜间解析值就是所引用语义颜色的夜间值', () => {
+  it('改引用语义颜色的恰好是这 21 个，浅色写法与预期一致；夜间解析值就是所引用语义颜色的夜间值', () => {
     const repointed = colorLike.filter((p) => !darkLeaves.has(p))
     expect(repointed).toEqual(Object.keys(SEMANTIC_REPOINT).sort())
     for (const [p, want] of Object.entries(SEMANTIC_REPOINT)) {
@@ -391,7 +392,7 @@ describe('组件值的暗色取值：依据（darkBasis）', () => {
       expect(ext?.provisional, p).toBe(true)
       count[ext!.darkBasis!] = (count[ext!.darkBasis!] ?? 0) + 1
     }
-    expect(count).toEqual({ spec: 9, design: 76, rule: 61, unresolved: 48 })
+    expect(count).toEqual({ spec: 9, design: 76, rule: 61, unresolved: 47 })
   })
 
   it('对照表（spec）：浅色解析值的每个颜色都在对照表里，夜间解析值就是对照表的夜间值，说明写对照表出处与这一行', () => {
@@ -506,7 +507,7 @@ describe('组件值的暗色取值：底与字的夜间对比度（评审 I1）'
 })
 
 describe('组件值的暗色取值：处理方式计数与产物', () => {
-  it('处理方式：改引用语义 20、新增夜间取值 60（2026-10-28 通知条重要类型文字夜间保持警示黄，新增 1 个；其余明细：D2 52 个，D3 跟随页面主题的横条 1 个，D4 底部导航底、会员券面额文字与按钮文字、规格占位图标、灰色标签浅底 5 个，2026-10-14 底部导航上边线 1 个）、夜间不变 85（D4 品控溯源标题字两个改为推不出；2026-10-27 沉浸式页头压暗渐变夜间不变；2026-10-28 去掉状态栏灵动岛背景减 1）、待确认（推不出）41', () => {
+  it('处理方式：改引用语义 21、新增夜间取值 61、夜间不变 85、待确认 47；疯抢倒计时改为价格红语义，其余六项营销颜色保留待确认', () => {
     const kinds = { 改引用语义: 0, 新增夜间取值: 0, 夜间不变: 0, 待确认: 0 }
     for (const p of colorLike) {
       if (!darkLeaves.has(p)) kinds.改引用语义++
@@ -514,7 +515,7 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       else if (JSON.stringify(darkOf(byPath.get(p)!)) === JSON.stringify(lightOf(byPath.get(p)!))) kinds.夜间不变++
       else kinds.新增夜间取值++
     }
-    expect(kinds).toEqual({ 改引用语义: 20, 新增夜间取值: 61, 夜间不变: 85, 待确认: 48 })
+    expect(kinds).toEqual({ 改引用语义: 21, 新增夜间取值: 61, 夜间不变: 85, 待确认: 47 })
   })
 
   it('夜间取值变了的组件值（103 个，含 2026-10-28 通知条重要类型文字 1 个，含新增灰色按钮描边：D2 89 个，D3 横条 1 个，2026-10-14 底部导航上边线 1 个，D4 10 个——新增的底部导航底、会员券按钮文字、规格占位图标、灰色标签浅底，改了夜间取值的会员券面额文字、绿卡单选未选中底、「我的」页子卡光晕、品控溯源提亮层与标题字渐变、叠加层）都进了 tokens.css 的组件与语义深色块（夜间值）与显式浅色块（浅色值）；没变的不进', () => {

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { CartButton, OptionalPressable, type BadgeData } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
@@ -44,12 +45,13 @@ export function FrenzyProductCard({
         width: compact ? vars.frenzyProductCard.compactWidth : vars.frenzyProductCard.listWidth,
         maxWidth: '100%', gap: compact ? 0 : vars.space['9'],
         padding: 0, boxSizing: 'border-box',
-        background: compact ? 'transparent' : vars.color.bg.card,
-        borderRadius: compact ? vars.radius['6'] : vars.radius['12'] }}>
+        background: vars.color.bg.card,
+        '--cart-button-fill': vars.color.price.default,
+        borderRadius: compact ? vars.radius['6'] : vars.radius['12'] } as CSSProperties}>
       {!compact ? <FrenzyListCard {...listProps} image={image} title={title} price={price} originalPrice={originalPrice} unit={unit} benefit={benefit} tags={tags} onPress={onPress} onBuyPress={onBuyPress} /> : <>
       <OptionalPressable aria-label={`查看${title}`} onPress={onPress && (() => onPress(payload))}
         style={{ display: 'block', position: 'relative', flexShrink: 0, textAlign: 'left',
-          width: '100%', height: vars.frenzyProductCard.compactWidth }}>
+          width: '100%', height: vars.frenzyProductCard.compactWidth, background: vars.color.bg.card, borderRadius: vars.radius['6'] }}>
         <img src={image} alt={onPress ? '' : title} style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', borderRadius: vars.radius['6'] }} />
         {channelLabel && <span style={{ position: 'absolute', top: 0, left: 0,
           borderTopLeftRadius: vars.radius['6'], borderBottomRightRadius: vars.radius['6'],
@@ -67,15 +69,15 @@ export function FrenzyProductCard({
         <OptionalPressable aria-label={`查看${title}`} onPress={onPress && (() => onPress(payload))}
           style={{ pointerEvents: 'auto', display: '-webkit-box', WebkitLineClamp: 2,
             WebkitBoxOrient: 'vertical', overflow: 'hidden', textAlign: 'left',
-            minHeight: vars.size['28'],
+            height: vars.size['28'], minHeight: vars.size['28'], flexShrink: 0,
             font: vars.text.standard['12'],
             color: vars.color.text.secondary }}>
           {title}
         </OptionalPressable>
-        {(benefit || tags.length > 0) && <span style={{ display: 'flex', alignItems: 'center', gap: vars.space['3'], font: vars.text.standard['11'], color: vars.color.price.default, whiteSpace: 'nowrap' }}>
+        {(compactPriceStyle === 'frenzy' || benefit || tags.length > 0) && <span style={{ display: 'flex', height: vars.size['14'], flexShrink: 0, overflow: 'hidden', alignItems: 'center', gap: vars.space['3'], font: vars.text.standard['11'], color: vars.color.price.default, whiteSpace: 'nowrap' }}>
           {[benefit, ...tags].filter(Boolean).join(' ')}
         </span>}
-        {compactPriceStyle !== 'frenzy' ? <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: compactPriceStyle === 'member' ? vars.color.brand.pressed : vars.color.price.default }}><span style={{ display: 'flex', alignItems: 'baseline', font: vars.text.price['14'] }}>¥{price}{compactPriceStyle === 'member' && <img src={memberLeaf} alt="会员价" />}<span style={{ font: vars.text.standard['10'], color: vars.color.text.tertiary }}>{unit}</span></span><CartButton className="pointer-events-auto" aria-label={`加购${title}`} size="medium" onPress={onBuyPress && (() => onBuyPress(payload))} /></div> : <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        {compactPriceStyle !== 'frenzy' ? <div style={{ height: vars.size['32'], display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: compactPriceStyle === 'member' ? vars.color.brand.pressed : vars.color.price.default }}><span style={{ display: 'flex', alignItems: 'baseline', font: vars.text.price['14'] }}>¥{price}{compactPriceStyle === 'member' && <img src={memberLeaf} alt="会员价" />}<span style={{ font: vars.text.standard['10'], color: vars.color.text.tertiary }}>{unit}</span></span><CartButton className="pointer-events-auto" aria-label={`加购${title}`} size="medium" onPress={onBuyPress && (() => onBuyPress(payload))} /></div> : <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           position: 'relative', marginTop: 0,
           height: vars.size['32'],
           borderRadius: vars.radius.full, background: vars.color.price.default,

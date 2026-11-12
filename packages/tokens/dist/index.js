@@ -1973,7 +1973,7 @@ export const values = {
     }
   },
   "frenzyCountdown": {
-    "digitBg": "#FFA1A1",
+    "digitBg": "#FF3133",
     "digitText": {
       "fontFamily": "SF Pro, -apple-system, BlinkMacSystemFont, sans-serif",
       "fontSize": "10px",
@@ -4685,7 +4685,7 @@ export const values = {
       "questionTagBg": "#FFB51C"
     },
     "frenzyCountdown": {
-      "digitBg": "#FFA1A1",
+      "digitBg": "#FF3133",
       "digitText": {
         "fontFamily": "SF Pro, -apple-system, BlinkMacSystemFont, sans-serif",
         "fontSize": "10px",
