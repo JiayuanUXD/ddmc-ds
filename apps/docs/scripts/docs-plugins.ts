@@ -8,9 +8,11 @@ import { blockUsagePlugin } from './block-usage-plugin.js'
 import { demoSourcePlugin } from './demo-source.js'
 import { governanceDecisionsPlugin } from './governance-decisions-plugin.js'
 import { guidesPlugin } from './guides-plugin.js'
+import { llmsPlugin } from './llms-plugin.js'
 import { manifestFieldsPlugin } from './manifest-fields-plugin.js'
 import { navIndexPlugin } from './nav-index-plugin.js'
 import { searchIndexPlugin } from './search-index-plugin.js'
+import { startPlugin } from './start-plugin.js'
 
 /** hast（MDX 编译中间的 HTML 语法树）节点的最小形状：只用到这几个字段，不为它另装 @types/hast */
 interface HastNode {
@@ -78,7 +80,8 @@ export function guidesMdxPlugins(): PluginOption[] {
     // 一个 HTML 标签也没有，接入要新增依赖并另做消毒（指南正文会进产物），得不偿失。apps/docs/README.md「写指南」一节同样写明；
     // test/guides.test.ts 钉住这个行为，并检查现有 .md 指南里没有会被丢掉的标签。
     // rehypeHeadingIds：二、三级标题按标题文字写 id（锚点，跟进计划 F4）；rehypeScrollableTables：表格套一层横向滚动容器，见上面的说明。
-    { enforce: 'pre', ...mdx({ include: ['**/docs/guides/*.md', '**/docs/guides/*.mdx'], remarkPlugins: [[remarkGfm, { singleTilde: false }]], rehypePlugins: [rehypeHeadingIds, rehypeScrollableTables] }) },
+    // 快速入门（docs/quick-start）的文章同样按这套编译，只收 .md：它们的原文要原样进 llms.txt（设计说明 §5），所以不用 JSX。
+    { enforce: 'pre', ...mdx({ include: ['**/docs/guides/*.md', '**/docs/guides/*.mdx', '**/docs/quick-start/*.md'], remarkPlugins: [[remarkGfm, { singleTilde: false }]], rehypePlugins: [rehypeHeadingIds, rehypeScrollableTables] }) },
     // MDX 编译出来的指南会 `import 'react/jsx-runtime'`，而 docs/guides 在仓库根，往上找不到 react（只有 apps/docs 装了它）：
     // 生产构建里 Rolldown 报「failed to resolve import "react/jsx-runtime"」；开发服务器与测试靠预打包的依赖按名字命中，
     // 所以一直没暴露。dedupe 让 react 一律从文档站自己的项目根解析。
@@ -98,6 +101,9 @@ export function docsDataPlugins(): PluginOption[] {
     blockUsagePlugin(),
     searchIndexPlugin(),
     guidesPlugin(),
+    startPlugin(),
+    // llms.txt：开发服务器按请求提供，生产构建放进产物根目录（设计说明 2026-11-10 §5）
+    llmsPlugin(),
     manifestFieldsPlugin(),
     // 治理决定只带结构化字段进模块（解耦修复轮 1，评审 I-4），见 governance-decisions-plugin.ts
     governanceDecisionsPlugin(),

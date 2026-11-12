@@ -9,6 +9,8 @@ import indexHtml from '../../index.html?raw'
 import { App } from '../../src/App.js'
 import { allContracts, findContract } from '../../src/data/contracts.js'
 import { allGuides } from '../../src/data/guides.js'
+import { allStart } from '../../src/data/start.js'
+import { FIGMA_UI_KITS_URL } from '../../src/data/start-order.js'
 import { TOKEN_CATEGORY_LABELS } from '../../src/data/token-categories.js'
 import { lockPageScroll } from '../../src/layout/Drawer.js'
 import { Sidebar } from '../../src/layout/Sidebar.js'
@@ -142,9 +144,19 @@ describe('左侧目录随栏目变化', () => {
     }
   })
 
-  it('首页没有左侧目录', async () => {
+  // 设计负责人 2026-11-10：首页默认显示「简介」。原来 `/` 是一页写着栏目名的首页，现在直接跳到快速入门的第一篇
+  it('首页 / 默认显示「简介」：跳到 /start/introduction，「快速入门」是当前栏目，目录里「简介」是当前项', async () => {
     const screen = await renderAt('/')
-    await expect.element(screen.getByRole('heading', { level: 1, name: '叮咚设计系统' })).toBeInTheDocument()
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/start\/introduction$/)
+    await expect.element(screen.getByRole('heading', { level: 1, name: '简介' }), LAZY_WAIT).toBeInTheDocument()
+    await expect.element(screen.getByRole('navigation', { name: '栏目' }).getByRole('link', { name: '快速入门' })).toHaveAttribute('aria-current', 'true')
+    await expect.element(screen.getByRole('navigation', { name: '快速入门目录' }).getByRole('link', { name: '简介' })).toHaveAttribute('aria-current', 'page')
+    await expect.poll(() => document.title).toBe('简介 · 快速入门 · 叮咚设计系统')
+  })
+
+  it('未找到页不属于任何栏目，没有左侧目录', async () => {
+    const screen = await renderAt('/no-such-page')
+    await expect.element(screen.getByText('没有找到这个页面。')).toBeInTheDocument()
     expect(document.querySelector('.docs-sidebar')).toBeNull()
   })
 })
@@ -179,10 +191,11 @@ describe('单页栏目：覆盖率', () => {
 })
 
 // 裁决 P8：所有路由（含首页与未找到页）都用同一个 ShellRoute 包正文，路由切换时外壳不重新挂载——
-// 顶部栏的搜索、深浅色切换与本页目录的监听不会因为从首页点到别的页面就中断。
+// 顶部栏的搜索、深浅色切换与本页目录的监听不会因为从一页点到别的页面就中断。
 describe('路由切换时外壳保持同一个实例', () => {
-  it('从首页点「设计变量」，顶部栏还是原来那个 DOM 节点', async () => {
-    const screen = await renderAt('/')
+  // 首页 / 现在是跳到「简介」的入口（2026-11-10），所以这一条从「简介」出发
+  it('从快速入门的「简介」点「设计变量」，顶部栏还是原来那个 DOM 节点', async () => {
+    const screen = await renderAt('/start/introduction')
     const header = document.querySelector('.docs-header')
     expect(header).not.toBeNull()
     await screen.getByRole('navigation', { name: '栏目' }).getByRole('link', { name: '设计变量', exact: true }).click()
@@ -767,7 +780,7 @@ describe('窄屏抽屉是原生模态对话框', () => {
 })
 
 // 最终评审 M5：原来每个页面的标题都是 index.html 里那一个，浏览器标签、历史记录、书签里分不清。
-// 格式：「页面 · 栏目 · 叮咚设计系统」；首页（以及不属于任何栏目的地址）用 index.html 的默认标题。
+// 格式：「页面 · 栏目 · 叮咚设计系统」；不属于任何栏目的地址（如未找到页）用 index.html 的默认标题。
 describe('页面标题', () => {
   it('组件页、设计变量类别页、指南页各有自己的标题，换页跟着变', async () => {
     const button = findContract('Button')!
@@ -780,13 +793,13 @@ describe('页面标题', () => {
     await expect.poll(() => document.title).toBe(`${guide.title} · 指南 · 叮咚设计系统`)
   })
 
-  it('首页是 index.html 里的默认标题；外壳卸载后标题复原', async () => {
+  it('不属于任何栏目的地址是 index.html 里的默认标题；外壳卸载后标题复原', async () => {
     const before = document.title
     const defaultTitle = /<title>([^<]+)<\/title>/.exec(indexHtml)?.[1]
     expect(defaultTitle, '前提：index.html 有 <title>').toBeTruthy()
     const screen = await renderAt('/pages')
     await expect.poll(() => document.title).toBe('全部页面 · 页面 · 叮咚设计系统')
-    navigateHandle!('/')
+    navigateHandle!('/no-such-page')
     await expect.poll(() => document.title).toBe(defaultTitle)
     await screen.unmount()
     expect(document.title, '卸载后还原成外壳挂载之前的标题').toBe(before)
@@ -797,7 +810,7 @@ describe('页面标题', () => {
 describe('栏目入口地址', () => {
   it('/tokens 跳到第一个类别 /tokens/color；是替换，后退回到来的页面，不会又被跳回来', async () => {
     const screen = await render(
-      <MemoryRouter initialEntries={['/', '/tokens']} initialIndex={1}>
+      <MemoryRouter initialEntries={['/no-such-page', '/tokens']} initialIndex={1}>
         <App />
         <LocationProbe />
         <NavigateProbe />
@@ -806,14 +819,14 @@ describe('栏目入口地址', () => {
     await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/tokens\/color$/)
     await expect.element(screen.getByRole('heading', { level: 1, name: /设计变量 · 颜色/ })).toBeInTheDocument()
     navigateHandle!(-1)
-    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/$/)
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/no-such-page$/)
   })
 
   // 2026-10-09 设计负责人同意舍弃「设计变量 · 组件值」页（与各组件页的「设计变量」一节重复）：旧地址可能还留在书签、聊天记录里，
   // 跳到组件总览（组件值都在各组件页上），不显示「未知类别」；是替换，后退回到来的页面
   it('旧地址 /tokens/component（已舍弃的「组件值」页）跳到组件总览 /components；是替换，后退回到来的页面', async () => {
     const screen = await render(
-      <MemoryRouter initialEntries={['/', '/tokens/component']} initialIndex={1}>
+      <MemoryRouter initialEntries={['/no-such-page', '/tokens/component']} initialIndex={1}>
         <App />
         <LocationProbe />
         <NavigateProbe />
@@ -823,7 +836,7 @@ describe('栏目入口地址', () => {
     await expect.element(screen.getByRole('navigation', { name: '组件目录' }).getByRole('link', { name: '全部组件' })).toHaveAttribute('aria-current', 'page')
     expect(document.body.textContent).not.toContain('未知类别')
     navigateHandle!(-1)
-    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/$/)
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/no-such-page$/)
   })
 
   it('设计变量目录里没有「组件值」，也没有任何指向 /tokens/component 的链接', async () => {
@@ -840,6 +853,68 @@ describe('栏目入口地址', () => {
     await expect.element(screen.getByTestId('location')).toHaveTextContent(new RegExp(`^/guides/${first.slug}$`))
     await expect.element(screen.getByRole('heading', { level: 1, name: first.title })).toBeInTheDocument()
     await expect.element(screen.getByRole('navigation', { name: '栏目' }).getByRole('link', { name: '指南' })).toHaveAttribute('href', `/guides/${first.slug}`)
+  })
+
+  it('首页 / 也跳到第一篇文章（简介）；是替换，后退回到来的页面，不会又被跳回来', async () => {
+    const screen = await render(
+      <MemoryRouter initialEntries={['/no-such-page', '/']} initialIndex={1}>
+        <App />
+        <LocationProbe />
+        <NavigateProbe />
+      </MemoryRouter>,
+    )
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(new RegExp(`^/start/${allStart[0]!.slug}$`))
+    navigateHandle!(-1)
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(/^\/no-such-page$/)
+  })
+
+  it('/start 跳到第一篇文章；「快速入门」栏目标签也指向第一篇（取自登记，不写死）', async () => {
+    const first = allStart[0]!
+    const screen = await renderAt('/start')
+    await expect.element(screen.getByTestId('location')).toHaveTextContent(new RegExp(`^/start/${first.slug}$`))
+    await expect.element(screen.getByRole('heading', { level: 1, name: first.title })).toBeInTheDocument()
+    await expect.element(screen.getByRole('navigation', { name: '栏目' }).getByRole('link', { name: '快速入门' })).toHaveAttribute('href', `/start/${first.slug}`)
+  })
+})
+
+// 快速入门栏目（设计说明 2026-11-10）：左侧目录分两组，组里夹着一条外链「Figma」。
+describe('快速入门栏目', () => {
+  it('「快速入门」是最左边的栏目标签；在它的文章上它是当前栏目', async () => {
+    const screen = await renderAt('/start/quick-start')
+    const tabs = screen.getByRole('navigation', { name: '栏目' })
+    expect(tabs.element().querySelector('a')!.textContent).toBe('快速入门')
+    await expect.element(tabs.getByRole('link', { name: '快速入门' })).toHaveAttribute('aria-current', 'true')
+    await expect.element(tabs.getByRole('link', { name: '组件' })).not.toHaveAttribute('aria-current')
+  })
+
+  it('左侧目录分「概览」「面向智能体的 UI」两组，按登记的顺序列出；当前篇带 aria-current', async () => {
+    const screen = await renderAt('/start/quick-start')
+    const nav = screen.getByRole('navigation', { name: '快速入门目录' })
+    const text = nav.element().textContent!
+    for (const title of ['概览', '面向智能体的 UI']) expect(text).toContain(title)
+    expect([...nav.element().querySelectorAll('a')].map((a) => a.textContent)).toEqual(['简介', '快速开始', '设计原则', '命令行', 'Figma', 'MCP Server', 'Agent Skills', 'LLM 文档'])
+    await expect.element(nav.getByRole('link', { name: '快速开始' })).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('「Figma」是外链：在新标签页打开设计稿，读屏读出「在新标签页打开」，不会被当成当前页', async () => {
+    const screen = await renderAt('/start/introduction')
+    const link = screen.getByRole('navigation', { name: '快速入门目录' }).getByRole('link', { name: /Figma/ })
+    await expect.element(link).toHaveAttribute('href', FIGMA_UI_KITS_URL)
+    await expect.element(link).toHaveAttribute('target', '_blank')
+    await expect.element(link).toHaveAccessibleName('Figma（在新标签页打开）')
+    await expect.element(link).not.toHaveAttribute('aria-current')
+    expect(link.element().getAttribute('rel')).toContain('noreferrer')
+  })
+
+  it('文章按需加载后显示正文；页面标题是「文章 · 快速入门 · 叮咚设计系统」', async () => {
+    const screen = await renderAt('/start/cli')
+    await expect.element(screen.getByRole('heading', { level: 1, name: '命令行' }), LAZY_WAIT).toBeInTheDocument()
+    await expect.poll(() => document.title).toBe('命令行 · 快速入门 · 叮咚设计系统')
+  })
+
+  it('地址里的文章没有登记时显示「未找到文章」', async () => {
+    const screen = await renderAt('/start/not-exist')
+    await expect.element(screen.getByText('未找到文章「not-exist」。')).toBeInTheDocument()
   })
 })
 

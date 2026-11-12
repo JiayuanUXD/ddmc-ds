@@ -41,12 +41,17 @@ declare module 'virtual:ddmc-block-usage' {
 
 declare module 'virtual:ddmc-search-index' {
   export const searchDocs: {
-    group: 'component' | 'block' | 'token' | 'page' | 'guide'
+    group: 'component' | 'block' | 'token' | 'page' | 'guide' | 'start'
     title: string
     subtitle: string
     href: string
     keywords: string[]
   }[]
+}
+
+declare module 'virtual:ddmc-start' {
+  /** 快速入门的文章列表，按 START_GROUPS 的顺序（外链不算）。与指南列表一样只有 slug 与标题：这个模块在外壳常驻的首屏里 */
+  export const start: { slug: string; title: string }[]
 }
 
 declare module 'virtual:ddmc-guides' {

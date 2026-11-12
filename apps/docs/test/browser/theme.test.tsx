@@ -266,11 +266,11 @@ describe('深浅色选择在本地存储不可用时也不丢（切换控件重�
     await expect.element(second.getByRole('radio', { name: '深色' })).toHaveAttribute('aria-checked', 'true')
   })
 
-  it('读、写都抛异常：在首页选「深色」，点顶栏「设计变量」换页，仍是深色（外壳换页时不重新挂载，选择留在同一个切换控件里）', async () => {
+  it('读、写都抛异常：在不属于任何栏目的页面（未找到页）上选「深色」，点顶栏「设计变量」换页，仍是深色（外壳换页时不重新挂载，选择留在同一个切换控件里）', async () => {
     stubSystemScheme(false)
     breakLocalStorage()
     const screen = await render(
-      <MemoryRouter initialEntries={['/']}>
+      <MemoryRouter initialEntries={['/no-such-page']}>
         <App />
       </MemoryRouter>,
     )

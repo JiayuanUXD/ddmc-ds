@@ -1,13 +1,14 @@
 // 页面标题（最终评审 M5）：原来每一页的标题都是 index.html 里那一个，浏览器标签、历史记录、书签里分不清。
 // 格式「页面 · 栏目 · 叮咚设计系统」，如「按钮 Button · 组件 · 叮咚设计系统」「颜色 · 设计变量 · 叮咚设计系统」；总览页用它自己的
 // 标题（「全部组件 · 组件 · 叮咚设计系统」）；单页栏目（覆盖率）是「覆盖率 · 叮咚设计系统」；找不到的组件、页面、指南、类别只剩
-// 「栏目 · 叮咚设计系统」；首页与不属于任何栏目的地址用 index.html 里的默认标题。
+// 「栏目 · 叮咚设计系统」；不属于任何栏目的地址（未找到页；首页 `/` 已改成跳到「简介」，2026-11-10）用 index.html 里的默认标题。
 // 名称都取自外壳常驻的轻量索引（导航索引、页面索引、指南列表、设计变量类别），不等正文加载；本文件是常驻文件，
 // 同样不能引入 @ddmc-ds/tokens 的运行时值、页面内容或指南正文（test/shell-imports.test.ts）。
 import { useEffect } from 'react'
 import { findContract } from '../data/contracts.js'
 import { allGuides } from '../data/guides.js'
 import { findPageNav } from '../data/pages.js'
+import { findStart } from '../data/start.js'
 import { TOKEN_CATEGORIES } from '../data/token-categories.js'
 import { sectionOf } from './sections.js'
 import type { SectionKey } from './sections.js'
@@ -31,6 +32,8 @@ function subpageTitle(key: SectionKey, rest: string): string | undefined {
       return TOKEN_CATEGORIES.find((c) => c.category === rest)?.label
     case 'guides':
       return allGuides.find((g) => g.slug === rest)?.title
+    case 'start':
+      return findStart(rest)?.title
     default:
       return undefined
   }

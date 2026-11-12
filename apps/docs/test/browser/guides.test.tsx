@@ -72,13 +72,14 @@ describe('指南', () => {
 })
 
 describe('栏目标签与左侧目录', () => {
-  // 裁决 P20：方案 §3.1 的标签顺序是 设计变量 / 组件 / 页面 / 指南 / 覆盖率，指南不在最后
+  // 裁决 P20：方案 §3.1 的标签顺序是 设计变量 / 组件 / 页面 / 指南 / 覆盖率，指南不在最后；
+  // 设计说明 2026-11-10 在最前面加了「快速入门」作入口，其余顺序不变
   it('顶部栏的标签顺序：指南在页面之后、覆盖率之前；指南标签指向第一篇指南', async () => {
     const screen = await renderAt('/guides/tokens')
     await expect.element(screen.getByRole('heading', { level: 1, name: '设计变量怎么用' })).toBeInTheDocument()
     const tabs = [...document.querySelectorAll('header nav[aria-label="栏目"] a')]
-    expect(tabs.map((a) => a.textContent)).toEqual(['设计变量', '组件', '页面', '指南', '覆盖率'])
-    expect(tabs[3]!.getAttribute('href')).toBe('/guides/getting-started')
+    expect(tabs.map((a) => a.textContent)).toEqual(['快速入门', '设计变量', '组件', '页面', '指南', '覆盖率'])
+    expect(tabs[4]!.getAttribute('href')).toBe('/guides/getting-started')
     expect(tabs.filter((a) => a.getAttribute('aria-current') === 'true').map((a) => a.textContent)).toEqual(['指南'])
   })
 

@@ -3,7 +3,7 @@
 // 切分命中这一档里，每个词除了按 . _ - 拆开的各段，还补两种写法（评审修复，主会话裁定 2026-10-14：设计变量页的页内搜索去掉以后，
 // 原来靠「包含就算命中」找得到的写法全站搜索也要认）：带点的词补上各级后缀（color.border.divider 补 border.divider、divider），
 // #xxxxxx 补上去掉 # 的写法（#515151 补 515151）。这些写法只在这一档里用，不加进索引的关键词：加进去会落到完全匹配、前缀匹配两档，分组排序可能与「组件」组对调。
-export type SearchGroup = 'component' | 'block' | 'token' | 'page' | 'guide'
+export type SearchGroup = 'component' | 'block' | 'token' | 'page' | 'guide' | 'start'
 
 export interface SearchDoc {
   group: SearchGroup
@@ -32,13 +32,14 @@ export interface HitGroup {
   hits: SearchHit[]
 }
 
-export const SEARCH_GROUP_ORDER: SearchGroup[] = ['component', 'block', 'token', 'page', 'guide']
+export const SEARCH_GROUP_ORDER: SearchGroup[] = ['component', 'block', 'token', 'page', 'guide', 'start']
 export const SEARCH_GROUP_LABELS: Record<SearchGroup, string> = {
   component: '组件',
   block: '楼层与骨架',
   token: '设计变量',
   page: '页面',
   guide: '指南',
+  start: '快速入门',
 }
 export const SEARCH_LIMIT = 40
 export const SCORE_EXACT = 1000

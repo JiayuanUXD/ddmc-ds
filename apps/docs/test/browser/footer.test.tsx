@@ -35,7 +35,7 @@ describe('页脚：第三方许可声明', () => {
   })
 
   it('页脚在正文与本页目录的下面（页面最底部），不压在它们上面；不撑出横向滚动', async () => {
-    const screen = await renderAt('/')
+    const screen = await renderAt('/no-such-page')
     const footer = screen.getByRole('contentinfo').element()
     const layout = document.querySelector('.docs-layout')!
     expect(footer.getBoundingClientRect().top, '页脚在版面下面').toBeGreaterThanOrEqual(layout.getBoundingClientRect().bottom)
@@ -45,7 +45,7 @@ describe('页脚：第三方许可声明', () => {
   // F2 遗留 3（复审 Minor 3）：原来标题这么写，断言却只有静止时的颜色与程序里的 focus()——悬停样式删掉、链接被移出 Tab 顺序都抓不到。
   // 现在用真实的指针悬停（userEvent.hover）与真实的 Tab 键（userEvent.tab）
   it('文字是次级色、悬停变正文色（与顶部栏、目录的悬停反馈一致），键盘可以 Tab 到', async () => {
-    const screen = await renderAt('/')
+    const screen = await renderAt('/no-such-page')
     const link = screen.getByRole('link', { name: '第三方许可声明' }).element() as HTMLAnchorElement
     const probe = (name: string) => {
       const measure = document.createElement('div')

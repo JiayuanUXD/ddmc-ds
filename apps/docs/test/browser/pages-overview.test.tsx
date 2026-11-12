@@ -216,18 +216,13 @@ describe('页面总览：左侧目录与栏目标签', () => {
     expect(links.filter((link) => link.getAttribute('aria-current') === 'page').map((link) => link.getAttribute('href')), '只有「全部页面」是当前项').toEqual(['/pages'])
   })
 
-  it('页面栏目标签指向 /pages，在总览页上是当前栏目；首页的「页面」小标签也指向总览', async () => {
+  // 首页 / 原来有一排栏目小标签（其中「页面」也指向总览），2026-11-10 起首页直接跳到「简介」，小标签随首页一起删了
+  it('页面栏目标签指向 /pages，在总览页上是当前栏目', async () => {
     const overview = await renderAt('/pages')
     await expect.element(overview.getByRole('heading', { level: 1, name: '全部页面' })).toBeInTheDocument()
     const tab = overview.getByRole('navigation', { name: '栏目' }).getByRole('link', { name: '页面' })
     await expect.element(tab).toHaveAttribute('href', '/pages')
     await expect.element(tab).toHaveAttribute('aria-current', 'true')
-    await overview.unmount()
-
-    const home = await renderAt('/')
-    await expect.element(home.getByRole('heading', { level: 1, name: '叮咚设计系统' })).toBeInTheDocument()
-    const chip = [...document.querySelectorAll<HTMLAnchorElement>('.docs-home-links a')].find((a) => a.textContent === '页面')
-    expect(chip?.getAttribute('href')).toBe('/pages')
   })
 
   it('窄屏：抽屉里的「全部页面」点了以后进到总览并关闭抽屉', async () => {

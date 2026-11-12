@@ -17,6 +17,8 @@ const SHELL_FILES = [
   'data/contracts.ts',
   'data/guides.ts',
   'data/pages.ts',
+  'data/start-order.ts',
+  'data/start.ts',
   'data/status.ts',
   'data/token-categories.ts',
   'search/useSearchLauncher.tsx',

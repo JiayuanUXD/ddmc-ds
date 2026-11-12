@@ -7,6 +7,8 @@ import { matchPath } from 'react-router'
 
 export const ROUTE_PATHS = {
   home: '/',
+  start: '/start',
+  startArticle: '/start/:slug',
   tokens: '/tokens',
   tokenCategory: '/tokens/:category',
   components: '/components',
