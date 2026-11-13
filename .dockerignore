@@ -1,0 +1,19 @@
+# 构建镜像时不需要、或不该进镜像的东西。
+# 注意：packages/tokens/dist 是提交进仓库的设计变量产物，构建要用，不能排除。
+.git
+**/node_modules
+apps/*/dist
+dist-html
+dist-manifest
+# 本机密钥与个人设置
+.env
+.env.*
+!.env.example
+.claude
+.codebuddy
+.workbuddy
+.superpowers
+docs/superpowers
+# 截图基准和测试附件，构建用不到
+**/__screenshots__
+**/.vitest-attachments
