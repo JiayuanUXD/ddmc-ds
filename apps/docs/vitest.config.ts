@@ -22,6 +22,22 @@
 //   `test/browser/**/*.test.tsx`，放在别处才不会被它捡到。任务 9b 起 "browser" 接的是与安全网相同的真实子集，
 //   安全网被它捡到只是重复跑一遍；反证那条被它捡到则会失败——"browser" 的子集里有反证特意去掉的 Cart。
 //   （这两个 project 可以并进 "browser"，评审决定暂不合并，配置保持四个 project。）
+// 并发与顺序（浏览器测试偶发超时的排查，见合并请求）：「第一个整页加载 /components/Button 的用例」（surface-layers、preview-theme、theme、
+// pages-overview 各文件的第一条）在 CI 上机器忙时偶发 `Test timed out in 15000ms` / `Matcher did not succeed in time`。同一页面单独、冷启动
+// 加载只要约 0.65 秒；整套并行时这一条要 5～9 秒，CPU 一抢就到 15 秒以上。原因是 CPU 超订，不是页面变重（!18 前后：单独冷启动都是 0.6～1.6 秒，
+// 去掉 unit 以后第一个用例都是 5～6 秒）：
+// - Vitest 浏览器模式默认开「核数 − 1」个标签页（14 核机器上 13 个），13 个标签页同时冷加载整个应用（每个约 250 个模块），谁排在最前谁的第一个用例承担冷启动
+//   （vitest 把上次慢的文件排在最前，所以总是那几个文件）；
+// - node 的 "unit" project 同时也开 13 个 worker，里面好几条是真实 `vite build`（build-css、component-markdown、build-lazy 每条 22～35 秒），在同一时间窗吃满 CPU；
+//   CI 里 docs 还和 export 同时开始。
+// 处理：unit 排在浏览器类 project 之后（sequence.groupOrder），浏览器类 project 同时打开的标签页限制为 BROWSER_MAX_WORKERS。不改任何超时与断言。
+// （同一 groupOrder 的 project 的 maxWorkers 必须相同，所以四个浏览器类 project 都带同一个值，test/test-concurrency.test.ts 守着。）
+// 实测（14 核 Apple 芯片 Mac，docs 与 export 同时跑，4 个文件里最慢的第一个用例）：
+// - 不加压：现状 7.9～9.1 秒 → 4.3～4.9 秒；docs 整套 39～41 秒 → 48～49 秒（export 反而快约 4 秒）；
+// - 14 个空转进程加压（负载约 100）：现状 11.9～14.1 秒（逼近上限）→ 7.1～11.0 秒；
+// - 24 个空转进程加压：现状两轮都挂（16.5～17.9 秒，4～6 条超时）→ 4 个标签页 7.3～11.0 秒、没有第一个用例超时（5 轮）。
+// 「预热开发服务器」（server.warmup）试过，没有效果（瓶颈在 CPU 争抢，不在服务器转换），没有采用。复现办法：起 14～24 个空转进程
+// （`( while :; do :; done ) &`）后在本目录跑 `pnpm exec vitest run`，同时在 apps/export 里跑 `pnpm test`，对照改动前后。
 // `server.fs.allow` 必须包含仓库根目录——文档站的数据模块用 `import.meta.glob` 读取 apps/docs 之外的
 // content/、packages/*/src/**/rules.md，测试跑的开发服务器默认只放行项目自身目录。
 import { fileURLToPath } from 'node:url'
@@ -35,6 +51,8 @@ import { collectDocsIconNames, docsIconSubsetPlugin } from './scripts/icon-subse
 import { SHIKI_OPTIMIZE_DEPS } from './scripts/optimize-deps.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
+/** 浏览器类 project 同时打开的标签页数（Vitest 默认是核数 − 1）；说明与实测见上面「并发与顺序」，test/test-concurrency.test.ts 守着 */
+const BROWSER_MAX_WORKERS = 4
 /** 组件页的「设计变量」一节读 dist-manifest/（git 忽略的构建产物）：在这个 project 的用例开始前重新生成，见文件里的说明 */
 const MANIFEST_GLOBAL_SETUP = fileURLToPath(new URL('./test/global-setup.ts', import.meta.url))
 
@@ -58,7 +76,8 @@ const EXTRA_OPTIMIZE_DEPS = ['marked', 'react-router', 'lucide-react', '@gravity
  * instance 对象时，后两个 project 会读到第一个 project 已经写上去的名字，报重复定义（实测确认，
  * 不是查文档推断）。每次都新 new 一份 `uiBrowserProject()` 的返回值，从根上避免这个共享引用。 */
 function browserPreset() {
-  return uiBrowserProject({ setupFiles: ['./src/docs.css'] })
+  const preset = uiBrowserProject({ setupFiles: ['./src/docs.css'] })
+  return { ...preset, test: { ...preset.test, maxWorkers: BROWSER_MAX_WORKERS } }
 }
 
 /** 原有的 "browser" project：调用一次 browserPreset() 拿自己专属的一份预设（不与别的 project 共用同一个预设对象，
@@ -133,6 +152,8 @@ export default defineConfig({
           environment: 'node',
           include: ['test/**/*.test.ts'],
           exclude: ['test/browser/**'],
+          // 排在浏览器类 project（默认 groupOrder 0）之后：真实 `vite build` 的测试不与浏览器测试抢 CPU，见上面「并发与顺序」
+          sequence: { groupOrder: 1 },
           ...uiVitestPreset.test,
         },
       },
