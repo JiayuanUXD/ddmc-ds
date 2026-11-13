@@ -32,10 +32,10 @@ describe('FrenzyProductCard 独立交互目标', () => {
   })
 })
 
-describe('疯抢库存与售后入口', () => {
+describe.each(['card', 'flush'] as const)('疯抢库存与售后入口（%s）', (listStyle) => {
  it('全部库存售罄时购买不可用，到货提醒与找相似分别触发', async () => {
   const onBuyPress = vi.fn(), onRemindPress = vi.fn(), onSimilarPress = vi.fn(), onPress = vi.fn()
-  const s = await render(<FrenzyProductCard {...product} layout="list" outOfStock onPress={onPress} onBuyPress={onBuyPress} onRemindPress={onRemindPress} onSimilarPress={onSimilarPress} />)
+  const s = await render(<FrenzyProductCard {...product} layout="list" listStyle={listStyle} outOfStock onPress={onPress} onBuyPress={onBuyPress} onRemindPress={onRemindPress} onSimilarPress={onSimilarPress} />)
   expect(s.container.querySelector(`button[aria-label="抢购${product.title}"]`)).toBeNull()
   await s.getByRole('button', { name: `到货提醒：${product.title}` }).click()
   await s.getByRole('button', { name: `找相似：${product.title}` }).click()
@@ -46,7 +46,7 @@ describe('疯抢库存与售后入口', () => {
  })
  it('活动库存售罄单独保留进度，暂不触发购买', async () => {
   const onBuyPress = vi.fn()
-  const s = await render(<FrenzyProductCard {...product} layout="list" priceType="channel" campaignStock="sold-out" progress={{ value: 0.2, text: '仅剩2件' }} onBuyPress={onBuyPress} />)
+  const s = await render(<FrenzyProductCard {...product} layout="list" listStyle={listStyle} priceType="channel" campaignStock="sold-out" progress={{ value: 0.2, text: '仅剩2件' }} onBuyPress={onBuyPress} />)
   await expect.element(s.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '100')
   await expect.element(s.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '已抢光')
   expect(s.container.querySelector('button')).toBeNull()
@@ -54,7 +54,7 @@ describe('疯抢库存与售后入口', () => {
  })
  it('有库存的已加购卡仍允许再次购买', async () => {
   const onBuyPress = vi.fn()
-  const s = await render(<FrenzyProductCard {...product} layout="list" priceType="channel" badge={{ count: 1 }} onBuyPress={onBuyPress} />)
+  const s = await render(<FrenzyProductCard {...product} layout="list" listStyle={listStyle} priceType="channel" badge={{ count: 1 }} onBuyPress={onBuyPress} />)
   await s.getByRole('button', { name: `抢购${product.title}` }).click()
   expect(onBuyPress).toHaveBeenCalledExactlyOnceWith({ title: product.title, price: product.price })
  })
