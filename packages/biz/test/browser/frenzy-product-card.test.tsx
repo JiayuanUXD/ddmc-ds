@@ -65,8 +65,8 @@ describe('疯抢加购反馈与固定布局', () => {
  it('数量角标不置灰，业务确认完单后才置灰', async () => {
   const s = await render(<div><FrenzyProductCard {...product} layout="list" priceType="channel" badge={{ count: 1 }} onBuyPress={() => {}} /><FrenzyProductCard {...product} layout="list" priceType="channel" badge={{ count: 1 }} orderCompleted onBuyPress={() => {}} /></div>)
   const buttons = [...s.container.querySelectorAll('button[aria-label^="抢购"]')]
-  expect(getComputedStyle(buttons[0]!).opacity).toBe('1')
-  expect(Number(getComputedStyle(buttons[1]!).opacity)).toBeLessThan(1)
+  expect(getComputedStyle(buttons[0]!.parentElement!).opacity).toBe('1')
+  expect(Number(getComputedStyle(buttons[1]!.parentElement!).opacity)).toBeLessThan(1)
  })
  it('列表长标题展示两行，灰色标签描边完整留在容器内', async () => {
   const title = '【日日鲜】黄天鹅溏心蛋鸡肉亲子丼三明治135g'

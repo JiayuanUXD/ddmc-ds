@@ -58,10 +58,10 @@ export function FrenzyListCard({ image, title, price, originalPrice, unit, benef
             </div>
           </div>
           {benefit && <span style={{ position: 'absolute', top: 0, left: vars.space['6'], paddingInline: vars.space['3'], background: vars.frenzySection.chipBg, color: vars.frenzySection.chipText, borderRadius: vars.radius['3'], font: vars.text.standard['11'], whiteSpace: 'nowrap' }}>{benefit}</span>}
+          <OptionalPressable onPress={!unavailable && onBuyPress ? () => onBuyPress(payload) : undefined} aria-label={`抢购${title}`} aria-disabled={unavailable || undefined} className="hit-area-min-y" style={{ position: 'absolute', right: 0, bottom: 0, width: vars.frenzyProductCard.listBuyWidth, height: vars.size['36'] }}>
+            <img src={buy} alt="抢" style={{ display: 'block' }} />
+          </OptionalPressable>
         </div>
-        <OptionalPressable onPress={!unavailable && onBuyPress ? () => onBuyPress(payload) : undefined} aria-label={`抢购${title}`} aria-disabled={unavailable || undefined} className="hit-area-min-y" style={{ position: 'absolute', right: 0, bottom: 0, width: vars.frenzyProductCard.listBuyWidth, height: vars.size['36'], opacity: muted ? vars.opacity.disabled : undefined }}>
-          <img src={buy} alt="抢" style={{ display: 'block' }} />
-        </OptionalPressable>
         {badge && <span style={{ position: 'absolute', right: 0, top: 0, pointerEvents: 'none' }}><Badge {...badge} /></span>}
       </div>
     </div>
