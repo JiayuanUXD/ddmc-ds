@@ -12,6 +12,8 @@ Claude Code 通过 `CLAUDE.md` 读到本文件，其它工具直接读本文件�
 
 ## 开工前
 
+新任务开始时先看会话开头的「仓库同步」：WorkBuddy 的 `SessionStart` 钩子已经自动 `git fetch --prune origin`，并在安全时快进到最新，结果会写进上下文（分支、工作区状态、远端 `main` 有没有更新）。工作区有改动或本地有未推送提交时它只报告、不拉取，别擅自丢弃这些改动。用别的工具时先手动跑 `git fetch --prune origin`，落后就 `git merge --ff-only origin/main`。
+
 1. `git status` 看清工作区；不在 `main` 上直接改。从最新的 `main` 拉分支，命名 `<类型>/<名字>-<主题>`，类型取 `feat`、`fix`、`docs`、`chore`，例如 `fix/zhangsan-dialog-dark`。
 2. 查 [`.gitlab/CODEOWNERS`](.gitlab/CODEOWNERS)：要改的路径不归当前用户时，先告诉用户，合并请求里 @ 对应负责人。
 3. 读要改的东西旁边的说明：组件目录的 `rules.md`、包的 `README.md`、[packages/ui/CONVENTIONS.md](packages/ui/CONVENTIONS.md)（跨组件 API 约定）、[docs/conventions/naming.md](docs/conventions/naming.md)（命名）。
@@ -27,8 +29,10 @@ Claude Code 通过 `CLAUDE.md` 读到本文件，其它工具直接读本文件�
 | `packages/blocks/src/<kebab>/` | 楼层与骨架（页面模板） |
 | `packages/page/` | 页面配置的结构定义、校验、渲染与 AI 生成 |
 | `content/pages/<id>/page.json` | 7 个页面配置 |
+| `.claude/skills/ddmc-prototype/` | 技能包：做高保真页面原型的流程。用户要做、改页面原型时，先读 `.claude/skills/ddmc-prototype/SKILL.md`，照它的步骤做 |
 | `apps/docs/` | 文档站；`apps/export/` 单文件 HTML 导出 |
 | `docs/guides/` | 指南（文档站「指南」栏目） |
+| `docs/quick-start/` | 快速入门文章（文档站「快速入门」栏目，纯 Markdown）；顺序与分组登记在 `apps/docs/src/data/start-order.ts` |
 | `governance/` | 治理：普查、待确认项、决定；JSON 只能由治理命令行写 |
 | `tools/` | 普查、治理、结构守卫、写死数值检查、门禁脚本 |
 | `docs/superpowers/` | 过程记录（方案、计划、验收记录、证据）：除 `README.md` 外都被忽略，不入库；以前的记录在哪里见那份 `README.md` |

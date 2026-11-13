@@ -5,6 +5,7 @@
   "packageManager": "pnpm@11.7.0",
   "engines": { "node": ">=24" },
   "scripts": {
+    "prepare": "node tools/git/install-hooks.mjs",
     "gates": "node tools/ci/gates.mjs",
     "test": "pnpm -r run test",
     "typecheck": "pnpm -r run typecheck",

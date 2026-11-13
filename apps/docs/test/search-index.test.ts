@@ -6,6 +6,7 @@ import { buildSearchDocs } from '../scripts/search-index-plugin.js'
 import { formatTokenValue, hasDarkValue } from '../src/data/tokens.js'
 import type { TokenEntry } from '../src/data/tokens.js'
 import { GUIDE_ORDER } from '../src/data/guides-order.js'
+import { START_ORDER } from '../src/data/start-order.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 
@@ -67,5 +68,16 @@ describe('buildSearchDocs', () => {
     expect(guides.map((d) => d.href)).toEqual(GUIDE_ORDER.map((slug) => `/guides/${slug}`))
     expect(guides.every((d) => d.subtitle === '指南')).toBe(true)
     expect(guides.find((d) => d.href === '/guides/page-config')?.keywords).toContain('四种引用')
+  })
+
+  // 快速入门（设计说明 2026-11-10）：同指南，按标题和小节标题搜；左侧目录里的外链「Figma」不是文章，不进搜索
+  it('快速入门：每篇一条，与 START_ORDER 同序；小节标题作为关键词；外链不收', async () => {
+    const docs = await buildSearchDocs(REPO_ROOT)
+    const start = docs.filter((d) => d.group === 'start')
+    expect(start.map((d) => d.href)).toEqual(START_ORDER.map((slug) => `/start/${slug}`))
+    expect(start.every((d) => d.subtitle === '快速入门')).toBe(true)
+    expect(start.find((d) => d.href === '/start/quick-start')).toMatchObject({ title: '快速开始' })
+    expect(start.find((d) => d.href === '/start/quick-start')?.keywords).toContain('做出第一个原型')
+    expect(docs.some((d) => d.href.startsWith('http')), '外链不进搜索').toBe(false)
   })
 })

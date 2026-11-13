@@ -2,13 +2,18 @@
 // 组件栏目最上面是「总览 > 全部组件」（只在总览页本身高亮，所以带 end），下面按 基础组件 / 业务组件 / 楼层 / 骨架
 // 分组（分组定义在 data/contracts.ts 的 COMPONENT_GROUPS，组件总览页共用），组内按中文名排序；草稿组件带「草稿」小标记。
 // 页面栏目同样以「总览 > 全部页面」开头，下面是每个页面。指南栏目按指南顺序列出每一篇。
+// 快速入门栏目按 data/start-order.ts 分组列出文章，组里可以夹外链（「Figma」，新标签页打开设计稿）。
+import { ArrowUpRightFromSquare } from '@gravity-ui/icons'
 import type { ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { COMPONENT_GROUPS } from '../data/contracts.js'
 import { allGuides } from '../data/guides.js'
 import { allPageNav } from '../data/pages.js'
+import { findStart } from '../data/start.js'
+import { START_GROUPS } from '../data/start-order.js'
 import { statusLabel } from '../data/status.js'
 import { TOKEN_CATEGORIES } from '../data/token-categories.js'
+import { DocsIcon } from '../icons/DocsIcon.js'
 import { sectionOf } from './sections.js'
 
 export interface SidebarProps {
@@ -36,7 +41,7 @@ function Item({ to, end, onNavigate, children }: { to: string; end?: boolean; on
 export function Sidebar({ onNavigate }: SidebarProps) {
   const { pathname } = useLocation()
   const section = sectionOf(pathname)
-  // 首页、未找到页不属于任何栏目；单页栏目（覆盖率）没有目录——不能只靠外壳拦着，挂到 /coverage 上也不出空导航
+  // 未找到页不属于任何栏目（首页 `/` 已改成跳到「简介」）；单页栏目（覆盖率）没有目录——不能只靠外壳拦着，挂到 /coverage 上也不出空导航
   if (!section || section.sidebar === false) return null
 
   return (
@@ -99,6 +104,32 @@ export function Sidebar({ onNavigate }: SidebarProps) {
           ))}
         </Group>
       )}
+      {section.key === 'start' &&
+        START_GROUPS.map((group) => (
+          <Group key={group.title} title={group.title}>
+            {group.items.map((item) =>
+              'slug' in item ? (
+                <Item key={item.slug} to={`/start/${item.slug}`} onNavigate={onNavigate}>
+                  {findStart(item.slug)?.title ?? item.slug}
+                </Item>
+              ) : (
+                // 外链（设计稿的 UI Kits 文件）：新标签页打开，图标提示它会离开本站；读屏读出「在新标签页打开」
+                <a
+                  key={item.external}
+                  className="docs-nav-link docs-text-nav"
+                  href={item.external}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${item.label}（在新标签页打开）`}
+                  onClick={onNavigate}
+                >
+                  <span>{item.label}</span>
+                  <DocsIcon icon={ArrowUpRightFromSquare} size={16} />
+                </a>
+              ),
+            )}
+          </Group>
+        ))}
     </nav>
   )
 }
