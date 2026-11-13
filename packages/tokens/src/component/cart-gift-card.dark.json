@@ -1,0 +1,48 @@
+{
+  "cart-gift-card": {
+    "selected-bg": {
+      "$type": "color",
+      "$value": "{color.member.subtle}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "暂无该赠品行夜间设计，暂用已有会员语义值保证可读，待设计负责人确认。"
+    },
+    "tag-bg": {
+      "$type": "color",
+      "$value": "{color.member.subtle}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "暂无该赠品行夜间设计，暂用已有会员语义值保证可读，待设计负责人确认。"
+    },
+    "tag-border": {
+      "$type": "color",
+      "$value": "{color.border.button}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "暂无该赠品行夜间设计，暂用已有会员语义值保证可读，待设计负责人确认。"
+    },
+    "tag-text": {
+      "$type": "color",
+      "$value": "{color.member.text}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "暂无夜间稿，暂用会员语义文字保证可读，待确认"
+    }
+  }
+}

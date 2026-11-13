@@ -32,6 +32,7 @@ export interface TagProps {
   size?: TagSize
   /** 圆角：true=胶囊形。默认 false */
   pill?: boolean
+  shape?:'default'|'speech'
   /** 自定义色调：Figma 未覆盖的一次性颜色组合（如促销栏的标签/券）。传入后覆盖 `variant`/`color` 预设 */
   tone?: TagTone
   /** 自定义渐变背景：渐变类设计变量路径。传入后背景改为该渐变，忽略 `tone.bg`/`color` 预设的纯色背景。
@@ -98,7 +99,7 @@ function customToneStyle(tone: TagTone | undefined, gradient: GradientTokenPath 
 const markers = componentMarkers(tagMeta)
 
 /** 行内文字标签：标注商品/菜谱的属性、状态、来源等信息（见 rules.md 的类型/颜色/尺寸选择规则）。 */
-export function Tag({ variant = 'basic', color = 'green', size = '24', pill = false, tone, gradient, children, className }: TagProps) {
+export function Tag({ variant = 'basic', color = 'green', size = '24', pill = false, shape='default', tone, gradient, children, className }: TagProps) {
   const spec = SIZE_SPEC[size]
   const paddingX = spaceToPx(spec.paddingXKey) + (pill && spec.pillExtraXKey ? spaceToPx(spec.pillExtraXKey) : 0)
 
@@ -111,7 +112,12 @@ export function Tag({ variant = 'basic', color = 'green', size = '24', pill = fa
 
   const style: CSSProperties = {
     ...colorStyle,
-    borderRadius: pill ? vars.radius.full : vars.radius[spec.radiusKey],
+    // Figma 8259:99454 的右侧 12px 圆角按短边一半呈现；直接写 12 会触发 CSS 全角等比缩小，连带压小左上角。
+    // 左上 7px 按项目吸附规则复用 radius.6（差 1px），左下保持直角。
+    borderRadius: shape === 'speech'
+      ? `${vars.radius['6']} calc(${vars.size[size]} / 2) calc(${vars.size[size]} / 2) ${vars.size['0']}`
+      : pill ? vars.radius.full : vars.radius[spec.radiusKey],
+    ...(shape==='speech'?{borderColor:vars.tag.speechBorder,borderWidth:vars.size['0-5'],borderStyle:'solid' as const}:{}),
     paddingLeft: paddingX,
     paddingRight: paddingX,
     paddingTop: vars.space[spec.paddingYKey],

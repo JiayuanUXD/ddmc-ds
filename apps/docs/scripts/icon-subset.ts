@@ -129,7 +129,7 @@ export function docsIconSubsetPlugin(opts: { iconNames: string[] }): Plugin {
       let i = 0
       for (const name of opts.iconNames) {
         // Sheet Close 是设计只提供 24px 的抽屉专用素材。
-        for (const size of (name === 'Sheet Close' ? [24] : name === 'Cart' ? [11, 12, 14, 16, 24, 32] : ['Pluses', 'Minuses'].includes(name) ? [12, 14, 16, 24, 32] : SIZES)) {
+        for (const size of (name === 'Close filled' ? [16] : name === 'Sheet Close' ? [24] : name === 'Cart' ? [11, 12, 14, 16, 24, 32] : ['Pluses', 'Minuses'].includes(name) ? [12, 14, 16, 24, 32] : SIZES)) {
           const varName = `__icon_${i++}`
           const path = `./svg/${name}/${size}.svg`
           importLines.push(`import ${varName} from ${JSON.stringify(`${path}?raw`)}`)

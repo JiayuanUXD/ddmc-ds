@@ -1,0 +1,15 @@
+{
+  "floating-action": {
+    "close-fill": {
+      "$type": "color",
+      "$value": "{color.text.tertiary}",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8451:89352，灰底白叉，原色CCCCCC；夜间复用辅助色，待验收。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "悬浮关闭图标·底色",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

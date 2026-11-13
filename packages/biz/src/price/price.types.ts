@@ -8,13 +8,13 @@ export interface LegacyPriceProps {
   className?: string
 }
 
-export type PriceSize = 'detail' | 'card' | 'compact' | 'cart'
+export type PriceSize = 'detail' | 'card' | 'compact' | 'cart' | 'settle'
 export interface PriceProps extends LegacyPriceProps {
   /** 商详、单/双列商卡、三列紧凑商卡、购物车 */
   size?: PriceSize
   /** inline 单行；stacked 次要价格放第二行 */
   layout?: 'inline' | 'stacked'
-  tone?: 'default' | 'member'
+  tone?: 'default' | 'member' | 'secondary' | 'unavailable'
   originalPrice?: string
   regularPrice?: string
   memberPrice?: string

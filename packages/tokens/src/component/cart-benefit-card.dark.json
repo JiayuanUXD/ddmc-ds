@@ -1,0 +1,135 @@
+{
+  "cart-benefit-card": {
+    "benefit-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.bg.card}",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "无对应夜间稿，暂跟随语义变量，待核实。"
+    },
+    "benefit-light-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.bg.card}",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "无对应夜间稿，暂跟随语义变量，待核实。"
+    },
+    "newcomer-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.bg.card}",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "无对应夜间稿，暂跟随语义变量，待核实。"
+    },
+    "benefit-action": {
+      "$type": "color",
+      "$value": "{color.text.brand}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "无对应夜间稿，暂跟随语义变量，待核实。"
+    },
+    "gift-gold-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.bg.page}",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.page}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "无夜间稿，暂跟随语义背景，待核实。"
+    },
+    "gift-hot-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.bg.page}",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.page}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "无夜间稿，暂跟随语义背景，待核实。"
+    },
+    "gift-label-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.bg.page}",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.page}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "无夜间稿，暂跟随语义背景，待核实。"
+    }
+  }
+}

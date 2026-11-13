@@ -1,0 +1,59 @@
+{
+  "cart-product-card": {
+    "delivery-blue": {
+      "$type": "color",
+      "$value": "{color.status.info}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "该配送标签无夜间稿，暂跟随状态信息色，待设计负责人核实。"
+    },
+    "subscription-bg": {
+      "$type": "color",
+      "$value": "{color.bg.card}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "该随心订节点无夜间稿，暂取对应语义值，待核实。"
+    },
+    "subscription-price": {
+      "$type": "color",
+      "$value": "{color.price.default}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "该随心订节点无夜间稿，暂取对应语义值，待核实。"
+    },
+    "subscription-tag": {
+      "$type": "color",
+      "$value": "{color.price.default}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "该随心订节点无夜间稿，暂取对应语义值，待核实。"
+    },
+    "subscription-text": {
+      "$type": "color",
+      "$value": "{color.text.secondary}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "该随心订节点无夜间稿，暂取对应语义值，待核实。"
+    }
+  }
+}

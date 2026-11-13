@@ -150,3 +150,7 @@ ProductImageTag 的六色标签组件已于 2026-11-05 删除：未核实其六�
 | `product-image-tag.text` | `10px/10px · 字重 500` | 历史普查覆盖，来源待核实 |
 | `product-image-tag.text-gray` | `#8C8C8C` | 历史普查覆盖，来源待核实 |
 | `product-image-tag.text-red` | `#FF4D4F` | 历史普查覆盖，来源待核实 |
+
+## speech 非对称促销角标
+
+Figma fucM4mOhsEJgHxHLEqcnhd 8259:99454：左上7px按吸附规则复用radius.6（差1px），左下直角；右侧12px圆角以标签尺寸的一半实现半圆，避免14px高的标签因上下圆角总和超出高度而触发CSS全角等比缩小。普通与pill轮廓不变。

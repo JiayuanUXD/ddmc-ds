@@ -70,3 +70,13 @@ const claim = ctx.handler('claim')
 （用 `OptionalPressable`，不传对应回调），而不是自己在骨架里造一个写死的副作用（比如直接调
 `window.history.back()`）冒充"这是一个真的接了线的按钮"。规则 (a) 的写法与判断依据见
 `packages/ui/src/pressable/rules.md`。
+
+CartExchange：购物车全场换购业务楼层，候选横滑、未达加购、达标勾选及数量上限；draft，来源与限制见同目录rules.md。
+
+CartItemGroup 的 activity 配置现覆盖满减、满折、返券、满赠、M元N件、组合随心配与第N件活动，沿用业务楼层分类；换购继续使用CartExchange。预设状态及源稿差异见cart-item-group/rules.md。
+
+## 购物车2026新版同步
+
+CartHeader复用导航公开属性，CartItemGroup接入基础空态和通用推荐，CartExchange补新版泳道示例，CartSettleBar包含新源十九种费用状态与五种提示条。页面保留穷举/空态，并补充我常买样式1/样式2切换。
+
+CartFrequentPurchase：购物车我常买楼层，list筛选列表/grouped分组推荐，复用通用商卡与推荐，draft；触发条件由外部算法提供，当前在购物车状态区手动切换。

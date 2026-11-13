@@ -7,7 +7,7 @@ import { Pressable } from '../pressable/Pressable.js'
 import { stepperMeta } from './stepper.meta.js'
 import './stepper.css'
 
-export type StepperSize = 'large' | 'small'
+export type StepperSize = 'large' | 'small' | 'compact'
 export type StepperVariant = 'default' | 'shopping'
 
 export interface StepperProps {
@@ -114,7 +114,15 @@ function LargeStepper({
 
 /** 小：三格合一分段边框，每格 0.5px 描边，相邻格用 -0.5px 负边距叠合边框避免出现双线
  * （`marginRight: -0.5` 技巧）；左右两格各自只圆一侧的角，中间格不圆角。 */
+/** 浏览器原生选择态；不画假的光标和选择手柄。失焦或回车后提交有效整数。 */
+function QuantityInput({current,onEdit,label}:{current:number;onEdit:(value:number)=>void;label:string}){
+ const [draft,setDraft]=useState(String(current))
+ return <input key={current} aria-label={label} inputMode="numeric" type="text" defaultValue={current} onFocus={event=>{setDraft(event.currentTarget.value);event.currentTarget.select()}} onChange={event=>setDraft(event.currentTarget.value)} onBlur={event=>{const value=event.currentTarget.value;if(/^\d+$/.test(value)&&Number.isSafeInteger(Number(value)))onEdit(Number(value));event.currentTarget.value=String(current)}} onKeyDown={event=>{if(event.key==='Enter')event.currentTarget.blur();if(event.key==='Escape'){event.currentTarget.value=String(current);event.currentTarget.blur()}}} data-draft={draft} className="relative text-center type-header-12 text-primary bg-transparent border-none p-0 min-w-0" style={{width:vars.size['32'],height:vars.stepper.cellHeightSmall}}/>
+}
+
 function SmallStepper({
+  compact = false,
+  onEdit,
   current,
   disabled,
   atMin,
@@ -125,6 +133,8 @@ function SmallStepper({
   onIncrement,
   className,
 }: {
+  compact?: boolean
+  onEdit?: (value:number)=>void
   current: number
   disabled: boolean
   atMin: boolean
@@ -157,10 +167,8 @@ function SmallStepper({
       >
         <Icon name="Minuses" size={12} className={iconColorClass(disabled || atMin)} />
       </Pressable>
-      <div className="inline-flex shrink-0 items-center justify-center px-10 py-2" style={{ ...cellBase, ...overlap }}>
-        <span aria-live="polite" aria-atomic="true" className="type-header-14 text-primary whitespace-nowrap select-none">
-          {current}
-        </span>
+      <div className={`inline-flex shrink-0 items-center justify-center ${compact?'':'px-10 py-2'}`} style={{ ...cellBase, ...overlap,width:compact?vars.size['32']:undefined }}>
+        {compact&&onEdit&&!disabled?<QuantityInput key={current} current={current} onEdit={onEdit} label={increaseLabel.replace('增加','修改')}/>:<span aria-live="polite" aria-atomic="true" className={`${compact?'type-header-12':'type-header-14'} text-primary whitespace-nowrap select-none`}>{current}</span>}
       </div>
       <Pressable
         disabled={disabled}
@@ -227,5 +235,5 @@ export function Stepper({ variant = 'default', size = 'large', value, defaultVal
   }
 
   if (variant === 'shopping') return <ShoppingStepper {...shared} />
-  return size === 'small' ? <SmallStepper {...shared} /> : <LargeStepper {...shared} />
+  return size === 'small'||size==='compact' ? <SmallStepper {...shared} compact={size==='compact'} onEdit={onChange?commit:undefined}/> : <LargeStepper {...shared} />
 }

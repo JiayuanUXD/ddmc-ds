@@ -1,0 +1,15 @@
+{
+  "cart-gift-bar": {
+    "border": {
+      "$type": "color",
+      "$value": "{color.status.success-border}",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8443:46679；浅色原值B8E6C6，夜间沿用成功态描边，待负责人验收。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "葱蒜提示条顶部分隔线",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

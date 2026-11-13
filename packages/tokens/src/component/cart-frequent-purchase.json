@@ -1,0 +1,14 @@
+{
+  "cart-frequent-purchase": {
+    "section-gap": {
+      "$type": "dimension", "$value": "20px",
+      "$extensions": { "com.ddmc": { "label": "我常买分组间距", "provisional": true } },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8497:97400：样式2分组间距20px，公共间距无相差1px内档位。"
+    },
+    "expand-height": {
+      "$type": "dimension", "$value": "34px",
+      "$extensions": { "com.ddmc": { "label": "我常买列表展开栏高度", "provisional": true } },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8497:98775：其他常买展开控件高度34px，公共尺寸无相差1px内档位。"
+    }
+  }
+}

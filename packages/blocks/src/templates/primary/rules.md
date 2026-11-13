@@ -34,3 +34,13 @@
 - 底部 TabBar 图标采用 `TabBar` 内置的 `iconAsset`（`home`, `category`, `cart`, `mine`），渲染原始多层切图与选中渐变底色效果。
 - 零硬编码样式，所有尺寸与间距均来自 `@ddmc-ds/tokens`（`vars.layout.screen`、`vars.component['tab-bar']`）。
 - 首页头图（hero-bg.jpg，高 290、cover、靠上居中）→ `heroImage` + `primary-template.hero-height`；遮罩（`linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)`）→ `primary-template.hero-mask`。头图在所有内容之下：用「头图层在前、内容用 `relative` 包住」的绘制顺序，不需要负 z-index（接手 T8）。
+
+可选pageBackgroundImage承载一级页顶部装饰背景，图片按原始宽高比铺满屏幕宽度，位于状态栏与所有内容之下，不接收点击，区别于首页heroImage的黑色遮罩。设置时标准状态栏容器透明；夜间复用ImageDim规则。未传该属性时保持原页面底色。购物车原图来源fucM4mOhsEJgHxHLEqcnhd 8259:99818，375×274，直接导出SVG保留渐变矩阵，未用设计稿截图充当素材。
+
+## 最新购物车页面顺序与悬浮操作
+
+按Figma fucM4mOhsEJgHxHLEqcnhd 8436:26705接入新页面。CartSettleBar可开启floatingActions并声明feedbackPress/feedbackClose；默认不影响其他页面。Primary内容区增加primary-scroll-content标识供同设备回顶定位，不改变已有滚动锁定。CartItemGroup支持rowGifts多件附属赠品；flush为无额外四周内层留白。没有实际反馈去向时入口纯展示，不绑定空toast或伪造提交成功。
+
+## 购物车共享会话
+
+interactiveCart=true时，在既有一级页骨架内提供CartSessionProvider，作用域限于当前页面实例；其他页面和单组件示例不启用。商品勾选、数量、已加购行及TabBar角标读取同一份会话数据；进入我常买再回购物车保留这些数据。外部状态选择器重挂载页面时仍按演示状态重新开始。

@@ -1003,6 +1003,11 @@
         "additionalProperties": false
       }
     },
+    "defaultState": {
+      "description": "默认展示的命名状态；省略时使用页面初始变量和楼层配置",
+      "type": "string",
+      "minLength": 1
+    },
     "states": {
       "description": "页面可以切换到的命名状态，键是状态名（setState 据此引用）",
       "type": "object",

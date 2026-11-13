@@ -1,3 +1,7 @@
+import { cartFrequentPurchaseBlock } from './cart-frequent-purchase/index.js'
+import { demos as cartFrequentPurchaseDemos } from './cart-frequent-purchase/cart-frequent-purchase.demos.js'
+import {cartExchangeBlock} from './cart-exchange/index.js'
+import {demos as cartExchangeDemos} from './cart-exchange/cart-exchange.demos.js'
 import type { Demo } from '@ddmc-ds/ui'
 import { bottomActionBarBlock } from './bottom-action-bar/index.js'
 import { demos as bottomActionBarDemos } from './bottom-action-bar/bottom-action-bar.demos.js'
@@ -96,6 +100,7 @@ import { demos as orderItemCorridorDemos } from './order-item-corridor/order-ite
 export * from './contracts.js'
 
 export {
+  cartFrequentPurchaseBlock,
   productGalleryBlock,
   productSummaryBlock,
   promoBarBlock,
@@ -177,6 +182,8 @@ export const blocks: Record<string, Block<any>> = {
   CategoryView: categoryViewBlock,
   CartHeader: cartHeaderBlock,
   CartItemGroup: cartItemGroupBlock,
+  CartFrequentPurchase: cartFrequentPurchaseBlock,
+  CartExchange: cartExchangeBlock,
   CartSettleBar: cartSettleBarBlock,
   ProfileHeader: profileHeaderBlock,
   ProfileBenefitBar: profileBenefitBarBlock,
@@ -231,6 +238,8 @@ export const demos: Record<string, Demo[]> = {
   CategoryView: categoryViewDemos,
   CartHeader: cartHeaderDemos,
   CartItemGroup: cartItemGroupDemos,
+  CartFrequentPurchase: cartFrequentPurchaseDemos,
+  CartExchange: cartExchangeDemos,
   CartSettleBar: cartSettleBarDemos,
   ProfileHeader: profileHeaderDemos,
   ProfileBenefitBar: profileBenefitBarDemos,

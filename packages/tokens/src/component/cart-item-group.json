@@ -21,6 +21,17 @@
         }
       },
       "$description": "购物车商品图上叠的正片叠底色 #F8F8F8（mix-blend-mode: multiply，底下是白底）（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）"
+    },
+    "recommendation-image-size": {
+      "$type": "dimension",
+      "$value": "50px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "失效区相似商品图尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20445/20448/20451，原始50px。"
     }
   }
 }

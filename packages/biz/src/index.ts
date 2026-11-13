@@ -1,3 +1,17 @@
+import {cartFloatingActionsDemos} from './cart-floating-actions/index.js'
+export * from './cart-floating-actions/index.js'
+import {cartGiftBarDemos} from './cart-gift-bar/index.js'
+export * from './cart-gift-bar/index.js'
+import {cartRecommendationsDemos} from './cart-recommendations/index.js'
+export * from './cart-recommendations/index.js'
+import {cartGiftCardDemos} from './cart-gift-card/index.js'
+export * from './cart-gift-card/index.js'
+import {cartProductCardDemos} from './cart-product-card/index.js'
+export * from './cart-product-card/index.js'
+import {cartBenefitCardDemos} from './cart-benefit-card/index.js'
+export * from './cart-benefit-card/index.js'
+import {cartNavigationDemos} from './cart-navigation/index.js'
+export * from './cart-navigation/index.js'
 import type { Demo } from '@ddmc-ds/ui'
 import { priceTextTagDemos } from './price-text-tag/index.js'
 export * from './price-text-tag/index.js'
@@ -40,6 +54,13 @@ export { contracts } from './contracts.js'
 
 /** 组件英文名 → 该组件的示例列表 */
 export const demos: Record<string, Demo[]> = {
+ CartFloatingActions:cartFloatingActionsDemos,
+  CartGiftBar:cartGiftBarDemos,
+  CartRecommendations:cartRecommendationsDemos,
+ CartGiftCard:cartGiftCardDemos,
+ CartProductCard:cartProductCardDemos,
+ CartBenefitCard:cartBenefitCardDemos,
+  CartNavigation: cartNavigationDemos,
   Price: priceDemos,
   PriceTextTag: priceTextTagDemos,
   LocationBar: locationBarDemos,

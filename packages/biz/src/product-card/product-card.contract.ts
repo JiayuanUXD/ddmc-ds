@@ -24,6 +24,8 @@ export const productCardContract = defineContract({
   summary: '电商最核心资产；支持单列、双列瀑布流、三列、泳道、新人专区多种布局，内置价格拆分、营销标签、榜单横幅与缺货遮罩',
   source: 'packages/biz/src/product-card',
   props: z.object({
+    imageBadges:z.object({topImage:z.string().optional().meta({label:'右上角标底图'}),topText:z.string().optional().meta({label:'右上角标文案'}),bottomImage:z.string().optional().meta({label:'左下角标底图'}),bottomValue:z.string().optional().meta({label:'左下角标数值'}),bottomUnit:z.string().optional().meta({label:'左下角标单位'})}).optional().meta({label:'商品图角标'}),
+
     layout: z
       .enum(['single-col', 'double-col', 'three-col', 'swimlane', 'new-user'])
       .default('double-col')
@@ -40,7 +42,8 @@ export const productCardContract = defineContract({
     mktTags: z.array(marketingTagSchema).default([]).meta({ label: '营销标签', description: '营销标签数组，最多展示 3 个' }),
     orderCount: z.string().optional().meta({ label: '下单热度', description: '下单人数文案，如 "2.1万人已下单"' }),
     rankBanner: z.string().optional().meta({ label: '榜单横幅', description: '榜单横幅文案，如 "新鲜水果榜第1名"' }),
-    rankTag: z.string().optional().meta({ label: '榜单标签', description: '金色纯文字榜单标签，如 "水产海鲜榜 第1名"（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）' }),
+    titleLines:z.number().int().min(1).max(3).optional().meta({label:'标题最大行数'}),
+  rankTag: z.string().optional().meta({ label: '榜单标签', description: '金色纯文字榜单标签，如 "水产海鲜榜 第1名"（Figma An7YbG0EWIpL2ha3r1Wd0B 4079:54295）' }),
     recommendReason: z.string().optional().meta({ label: '推荐理由', description: '推荐理由文案，如 "免费宰杀｜高蛋白｜干净无沙"' }),
     titleTags: z
       .array(z.enum(['frenzy', 'presale', 'new', 'trend', 'momSelect', 'dingdongPick', 'meiQiLin']))

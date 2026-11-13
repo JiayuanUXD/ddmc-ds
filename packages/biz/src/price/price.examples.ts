@@ -602,3 +602,8 @@ export const priceExamples: Array<{ name: string; label: string; node: string; p
     }
   }
 ]
+
+// 购物车2026组件集的结算金额使用18/20，独立于商品售价尺寸。
+priceExamples.push({name:'cart-settle-2026',label:'购物车结算金额·2026',node:'8318:86358',props:{size:'settle',value:'35'}})
+
+priceExamples.push({name:'cart-unavailable-2026',label:'失效商品·浅红价格',node:'8510:115087',props:{size:'cart',tone:'unavailable',value:'28.9',unit:'/盒'}})

@@ -48,8 +48,8 @@ function statusCases(contracts: readonly StatusContract[]): void {
 
 describe('状态核对（task-14-rulings.md 裁决 5）：ui 契约的 status 与 rules.md 的说明一致', () => {
   it('sanity：确实发现了 ui 契约（防止 import 路径写错、把这组测试测成"永远通过"）', () => {
-    // 2026-11-05 业务标签与地址栏迁至 biz、删除未核实的商品图标签后，ui 剩余 30 个契约。
-    expect(uiContracts).toHaveLength(30)
+    // 已注册ProductImage、EmptyState、GuideBubble和FloatingAction四个基础组件；逐组件状态校验保持不变。
+    expect(uiContracts).toHaveLength(34)
   })
 
   statusCases(uiContracts)

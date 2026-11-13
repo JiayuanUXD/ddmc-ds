@@ -1,0 +1,26 @@
+{
+  "cart-exchange": {
+    "caption-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.bg.card}",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "换购·夜间标题底渐变",
+          "provisional": true,
+          "angle": 180,
+          "darkBasis": "unknown"
+        }
+      },
+      "$description": "推不出：该换购节点无夜间稿，暂跟随卡片背景，待负责人核实。"
+    }
+  }
+}

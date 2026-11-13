@@ -17,7 +17,12 @@
         "price": "8.90",
         "originPrice": "12.80",
         "quantity": 2,
-        "checked": true
+        "checked": true,
+        "unit": "/份",
+        "deliveryPromise": {
+          "type": "next-day",
+          "selectedText": "最快明日06:00–06:30送达"
+        }
       },
       {
         "id": "c2",
@@ -28,7 +33,11 @@
         "price": "19.90",
         "originPrice": "20.89",
         "quantity": 1,
-        "checked": true
+        "checked": true,
+        "delivery": {
+          "type": "cross-warehouse-half-day",
+          "selectedText": "跨仓·最快23:00–24:00送达"
+        }
       }
     ]
   },
@@ -63,5 +72,1005 @@
     "items": [],
     "expiredItems": [],
     "title": "购物车"
+  },
+  "allStates": {
+    "items": [
+      {
+        "title": "元气森林气泡水乳酸菌味 1瓶",
+        "image": {
+          "$asset": "cart/product-yuanqi.png"
+        },
+        "price": "8.9",
+        "originPrice": "12.8",
+        "unit": "/份",
+        "quantity": 1,
+        "checked": true,
+        "id": "n20369",
+        "marketingTags": [
+          {
+            "text": "7.68折",
+            "detail": "限1份"
+          },
+          {
+            "text": "库存紧张"
+          },
+          {
+            "text": "买过N次",
+            "tone": "history"
+          }
+        ]
+      },
+      {
+        "title": "元气森林气泡水乳酸菌味 1瓶",
+        "image": {
+          "$asset": "cart/product-yuanqi.png"
+        },
+        "price": "8.9",
+        "originPrice": "12.8",
+        "unit": "/份",
+        "quantity": 1,
+        "checked": true,
+        "id": "n20370",
+        "marketingTags": [
+          {
+            "text": "7.68折"
+          },
+          {
+            "text": "买过N次",
+            "tone": "history"
+          }
+        ]
+      },
+      {
+        "title": "雪碧可乐套装 共15瓶",
+        "image": {
+          "$asset": "cart/new-soda-bundle.png"
+        },
+        "price": "8.9",
+        "originPrice": "12.8",
+        "unit": "/份",
+        "quantity": 1,
+        "checked": false,
+        "id": "n20371",
+        "marketingTags": [
+          {
+            "text": "组合装",
+            "detail": "共省3元"
+          }
+        ],
+        "bundleSummary": {
+          "images": [
+            {
+              "$asset": "cart/new-bundle-0.png"
+            },
+            {
+              "$asset": "cart/new-bundle-1.png"
+            },
+            {
+              "$asset": "cart/new-bundle-2.png"
+            },
+            {
+              "$asset": "cart/new-bundle-3.png"
+            },
+            {
+              "$asset": "cart/new-bundle-4.png"
+            },
+            {
+              "$asset": "cart/new-bundle-5.png"
+            }
+          ],
+          "label": "含6件商品"
+        }
+      },
+      {
+        "id": "new-hotpot",
+        "title": "重庆香辣牛肉九宫格三人套餐",
+        "image": {
+          "$asset": "cart/new-hotpot.png"
+        },
+        "imageFit": "cover",
+        "price": "99.8",
+        "originPrice": "109.8",
+        "unit": "/份",
+        "quantity": 1,
+        "quantityMode": "fixed",
+        "checked": true,
+        "estimatedPrice": "8.9",
+        "estimateLabel": "预估到手价",
+        "bundleSummary": {
+          "images": [
+            {
+              "$asset": "cart/new-bundle-0.png"
+            },
+            {
+              "$asset": "cart/new-bundle-1.png"
+            },
+            {
+              "$asset": "cart/new-bundle-2.png"
+            },
+            {
+              "$asset": "cart/new-bundle-3.png"
+            },
+            {
+              "$asset": "cart/new-bundle-4.png"
+            },
+            {
+              "$asset": "cart/new-bundle-5.png"
+            }
+          ],
+          "label": "含6件商品"
+        },
+        "mutedPrice": true
+      },
+      {
+        "title": "元气森林气泡水乳酸菌味 1瓶",
+        "image": {
+          "$asset": "cart/product-yuanqi.png"
+        },
+        "price": "8.9",
+        "originPrice": "12.8",
+        "unit": "/份",
+        "quantity": 1,
+        "checked": true,
+        "id": "n20414",
+        "marketingTags": [
+          {
+            "text": "买一赠一"
+          },
+          {
+            "text": "买过N次",
+            "tone": "history"
+          }
+        ],
+        "rowGift": {
+          "title": "【捶走班味】艾草精美小锤1个",
+          "image": {
+            "$asset": "cart/gift-hammer.jpg"
+          },
+          "variant": "activity",
+          "imageFit": "cover",
+          "originPrice": "12.8",
+          "quantity": 1,
+          "checked": false
+        }
+      },
+      {
+        "title": "元气森林气泡水乳酸菌味 1瓶",
+        "image": {
+          "$asset": "cart/product-yuanqi.png"
+        },
+        "price": "8.9",
+        "originPrice": "12.8",
+        "unit": "/份",
+        "quantity": 1,
+        "checked": true,
+        "id": "n20428",
+        "titleBadge": "meiQiLin",
+        "processingText": "辅料/处理方式",
+        "accessoryText": "赠品配件 x1",
+        "marketingTags": [
+          {
+            "text": "7.68折",
+            "detail": "限1份"
+          },
+          {
+            "text": "库存紧张"
+          },
+          {
+            "text": "买过N次",
+            "tone": "history"
+          }
+        ],
+        "priceChangeText": "比加入时降¥2.6",
+        "clearance": {
+          "rule": "M件享¥xx清仓价，超出不享受此价格",
+          "stock": "库存仅剩3份",
+          "recovered": "清仓库存抢完啦，价格已恢复",
+          "background": {
+            "$asset": "cart/clearance-background.png"
+          }
+        },
+        "subscription": {
+          "price": "3.9",
+          "description": "购买随心订商品卡，每件立省5元"
+        },
+        "deliveryText": "含2份跨仓配送",
+        "deliveryPromise": {
+          "type": "today-only"
+        }
+      }
+    ],
+    "gifts": [
+      {
+        "id": "gift-unselected",
+        "title": "小葱20g(送葱规则请查看详情)",
+        "image": {
+          "$asset": "cart/product-xiaocong.webp"
+        },
+        "checked": false,
+        "available": true,
+        "eligible": true
+      },
+      {
+        "id": "gift-selected",
+        "title": "小葱20g(送葱规则请查看详情)",
+        "image": {
+          "$asset": "cart/product-xiaocong.webp"
+        },
+        "checked": false,
+        "available": false,
+        "eligible": true
+      },
+      {
+        "id": "gift-restocking",
+        "title": "小葱20g(送葱规则请查看详情)",
+        "image": {
+          "$asset": "cart/product-xiaocong.webp"
+        },
+        "available": true,
+        "checked": true,
+        "eligible": true
+      }
+    ],
+    "expiredItems": [
+      {
+        "id": "e20438",
+        "title": "元气森林气泡水乳酸菌味 1瓶",
+        "image": {
+          "$asset": "cart/expired-onion.jpg"
+        },
+        "price": "8.9",
+        "reason": "补货中",
+        "recommendations": [
+          {
+            "image": {
+              "$asset": "cart/product-yuanqi.png"
+            },
+            "price": "88"
+          },
+          {
+            "image": {
+              "$asset": "cart/product-yuanqi.png"
+            },
+            "price": "8.9"
+          },
+          {
+            "image": {
+              "$asset": "cart/product-yuanqi.png"
+            },
+            "price": "8.99"
+          }
+        ]
+      },
+      {
+        "id": "e20458",
+        "title": "元气森林气泡水乳酸菌味 1瓶",
+        "image": {
+          "$asset": "cart/expired-onion.jpg"
+        },
+        "price": "8.9",
+        "reason": "补货中",
+        "recommendations": [
+          {
+            "image": {
+              "$asset": "cart/product-yuanqi.png"
+            },
+            "price": "88"
+          },
+          {
+            "image": {
+              "$asset": "cart/product-yuanqi.png"
+            },
+            "price": "8.9"
+          },
+          {
+            "image": {
+              "$asset": "cart/product-yuanqi.png"
+            },
+            "price": "8.99"
+          }
+        ]
+      },
+      {
+        "id": "e20478",
+        "title": "元气森林气泡水乳酸菌味 1瓶",
+        "image": {
+          "$asset": "cart/expired-onion.jpg"
+        },
+        "price": "8.9",
+        "reason": "补货中",
+        "imageBadge": {
+          "$asset": "cart/image-badge-ice.svg"
+        }
+      }
+    ]
+  },
+  "exchange": {
+    "items": [
+      {
+        "id": "exchange-sauce",
+        "title": "海鲜捞汁升级版的海鲜酱油500ml",
+        "image": {
+          "$asset": "cart/exchange-sauce.png"
+        },
+        "price": "19.9",
+        "originPrice": "20.89",
+        "discount": "7折",
+        "maxQuantity": 1
+      },
+      {
+        "id": "exchange-soda",
+        "title": "元气森林气泡水1瓶",
+        "image": {
+          "$asset": "cart/exchange-soda.png"
+        },
+        "price": "6.9",
+        "originPrice": "8.89",
+        "discount": "7.5折",
+        "maxQuantity": 1
+      },
+      {
+        "id": "exchange-eggs",
+        "title": "土鸡蛋 500g",
+        "image": {
+          "$asset": "cart/exchange-eggs.png"
+        },
+        "price": "20.99",
+        "originPrice": "128.89",
+        "discount": "8折",
+        "maxQuantity": 1
+      },
+      {
+        "id": "exchange-yogurt",
+        "title": "卡士酸奶1瓶",
+        "image": {
+          "$asset": "cart/exchange-yogurt.png"
+        },
+        "price": "6.9",
+        "originPrice": "8.89",
+        "discount": "8.5折",
+        "maxQuantity": 1
+      }
+    ]
+  },
+  "activities": {
+    "reduction-unqualified": {
+      "activity": {
+        "kind": "reduction",
+        "qualification": "unqualified",
+        "description": "每满60元立减20元，还差6.6元",
+        "actionText": "去凑单",
+        "repeatable": true
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 6,
+          "checked": true,
+          "unit": "/份"
+        }
+      ],
+      "gifts": []
+    },
+    "reduction-qualified": {
+      "activity": {
+        "kind": "reduction",
+        "qualification": "qualified",
+        "description": "每满60元立减20元，已减40元",
+        "actionText": "查看活动",
+        "repeatable": true
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 14,
+          "checked": true,
+          "unit": "/份"
+        }
+      ],
+      "gifts": []
+    },
+    "discount-unqualified": {
+      "activity": {
+        "kind": "discount",
+        "qualification": "unqualified",
+        "description": "满3件立享8.8折，还差1件",
+        "actionText": "去凑单"
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 2,
+          "checked": true,
+          "unit": "/份"
+        }
+      ],
+      "gifts": []
+    },
+    "discount-qualified": {
+      "activity": {
+        "kind": "discount",
+        "qualification": "qualified",
+        "description": "满2件立享8.8折，已享8.8折",
+        "actionText": "查看活动"
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 2,
+          "checked": true,
+          "unit": "/份"
+        }
+      ],
+      "gifts": []
+    },
+    "coupon-unqualified": {
+      "activity": {
+        "kind": "coupon",
+        "qualification": "unqualified",
+        "description": "满2件获5元优惠券，还差2件",
+        "actionText": "去凑单"
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 1,
+          "checked": false,
+          "unit": "/份"
+        }
+      ],
+      "gifts": []
+    },
+    "coupon-qualified": {
+      "activity": {
+        "kind": "coupon",
+        "qualification": "qualified",
+        "description": "满2件获5元优惠券，已获5元优惠券",
+        "actionText": "查看活动"
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 2,
+          "checked": true,
+          "unit": "/份"
+        }
+      ],
+      "gifts": []
+    },
+    "gift-unqualified": {
+      "activity": {
+        "kind": "gift",
+        "qualification": "unqualified",
+        "description": "满2件，赠以下商品（赠完即止）还差2件",
+        "actionText": "去凑单"
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 1,
+          "checked": false,
+          "unit": "/份"
+        }
+      ],
+      "gifts": [
+        {
+          "id": "promo-gift",
+          "title": "【捶走班味】艾草精美小锤1个",
+          "image": {
+            "$asset": "cart/gift-hammer.jpg"
+          },
+          "imageFit": "cover",
+          "originPrice": "12.8",
+          "quantity": 1,
+          "available": true,
+          "eligible": false
+        }
+      ]
+    },
+    "gift-qualified": {
+      "activity": {
+        "kind": "gift",
+        "qualification": "qualified",
+        "description": "满2件，赠以下商品（赠完即止）",
+        "actionText": "查看活动"
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 2,
+          "checked": true,
+          "unit": "/份"
+        }
+      ],
+      "gifts": [
+        {
+          "id": "promo-gift",
+          "title": "【捶走班味】艾草精美小锤1个",
+          "image": {
+            "$asset": "cart/gift-hammer.jpg"
+          },
+          "imageFit": "cover",
+          "originPrice": "12.8",
+          "quantity": 1,
+          "available": true,
+          "eligible": true
+        }
+      ]
+    },
+    "gift-multiple": {
+      "activity": {
+        "kind": "gift",
+        "qualification": "qualified",
+        "description": "满2件，赠以下商品（赠完即止）",
+        "actionText": "查看活动"
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 2,
+          "checked": true,
+          "unit": "/份"
+        }
+      ],
+      "gifts": [
+        {
+          "id": "promo-gift",
+          "title": "【捶走班味】艾草精美小锤1个",
+          "image": {
+            "$asset": "cart/gift-hammer.jpg"
+          },
+          "imageFit": "cover",
+          "originPrice": "12.8",
+          "quantity": 1,
+          "available": true,
+          "eligible": true
+        },
+        {
+          "id": "promo-gift-2",
+          "title": "【捶走班味】艾草精美小锤1个",
+          "image": {
+            "$asset": "cart/gift-hammer.jpg"
+          },
+          "imageFit": "cover",
+          "originPrice": "12.8",
+          "quantity": 1,
+          "available": true,
+          "eligible": true
+        }
+      ]
+    },
+    "gift-sold-out": {
+      "activity": {
+        "kind": "gift",
+        "qualification": "qualified",
+        "description": "满2件，赠以下商品（赠完即止）",
+        "actionText": "查看活动"
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 2,
+          "checked": true,
+          "unit": "/份"
+        }
+      ],
+      "gifts": [
+        {
+          "id": "promo-gift",
+          "title": "【捶走班味】艾草精美小锤1个",
+          "image": {
+            "$asset": "cart/gift-hammer.jpg"
+          },
+          "imageFit": "cover",
+          "originPrice": "12.8",
+          "quantity": 1,
+          "available": false,
+          "eligible": true
+        }
+      ]
+    },
+    "fixed-bundle-unqualified": {
+      "activity": {
+        "kind": "fixed-bundle",
+        "qualification": "unqualified",
+        "description": "仅需16元，可任选2件，还差2件",
+        "actionText": "去凑单",
+        "label": "2件16元"
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 1,
+          "checked": false,
+          "unit": "/份"
+        }
+      ],
+      "gifts": []
+    },
+    "fixed-bundle-qualified": {
+      "activity": {
+        "kind": "fixed-bundle",
+        "qualification": "qualified",
+        "description": "已选3件，已减11.2元，再选1件可再次享受优惠",
+        "actionText": "查看活动",
+        "label": "M元N件"
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 3,
+          "checked": true,
+          "unit": "/份"
+        }
+      ],
+      "gifts": []
+    },
+    "mix-match-unqualified": {
+      "activity": {
+        "kind": "mix-match",
+        "qualification": "unqualified",
+        "description": "16.9元搭配购2件，尚未凑成优惠，再选1件牛奶果汁可凑优惠",
+        "actionText": "去凑单"
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 2,
+          "checked": true,
+          "unit": "/份"
+        }
+      ],
+      "gifts": []
+    },
+    "mix-match-qualified": {
+      "activity": {
+        "kind": "mix-match",
+        "qualification": "qualified",
+        "description": "16.9元搭配购2件，已优惠2.9元",
+        "actionText": "查看活动"
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 2,
+          "checked": true,
+          "unit": "/份"
+        }
+      ],
+      "gifts": []
+    },
+    "nth-item-unqualified": {
+      "activity": {
+        "kind": "nth-item",
+        "qualification": "unqualified",
+        "description": "每第2件1元，还差2件",
+        "actionText": "去凑单"
+      },
+      "items": [
+        {
+          "id": "promo-soda",
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "quantity": 1,
+          "checked": false,
+          "unit": "/份"
+        }
+      ],
+      "gifts": []
+    }
+  },
+  "enumeration": {
+    "exchange": {
+      "leadingActivities": [
+        {
+          "kind": "gift",
+          "label": "赠品券",
+          "qualification": "qualified",
+          "description": "已满29元，可获得赠品",
+          "actionText": "选择赠品"
+        },
+        {
+          "kind": "coupon",
+          "label": "全场返券",
+          "qualification": "unqualified",
+          "description": "满40元获8折折扣券，还差30.88元",
+          "actionText": "去凑单"
+        }
+      ],
+      "items": [
+        {
+          "id": "candidate0",
+          "title": "海鲜捞汁（升级版本）500ml",
+          "image": {
+            "$asset": "cart/exchange-sauce.png"
+          },
+          "price": "19.9",
+          "originPrice": "20.89",
+          "discount": "7折",
+          "maxQuantity": 1
+        },
+        {
+          "id": "candidate1",
+          "title": "海鲜捞汁（升级版本）500ml",
+          "image": {
+            "$asset": "cart/exchange-sauce.png"
+          },
+          "price": "19.9",
+          "originPrice": "20.89",
+          "discount": "7折",
+          "maxQuantity": 1
+        },
+        {
+          "id": "candidate2",
+          "title": "海鲜捞汁（升级版本）500ml",
+          "image": {
+            "$asset": "cart/exchange-sauce.png"
+          },
+          "price": "19.9",
+          "originPrice": "20.89",
+          "discount": "7折",
+          "maxQuantity": 1
+        },
+        {
+          "id": "candidate3",
+          "title": "海鲜捞汁（升级版本）500ml",
+          "image": {
+            "$asset": "cart/exchange-sauce.png"
+          },
+          "price": "19.9",
+          "originPrice": "20.89",
+          "discount": "7折",
+          "maxQuantity": 1
+        }
+      ],
+      "attachedItems": [
+        {
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "unit": "/份",
+          "quantity": 1,
+          "checked": false,
+          "id": "n20316",
+          "variant": "attached",
+          "imageBadge": {
+            "$asset": "cart/image-badge-ice.svg"
+          },
+          "promiseText": "仅今日可配送"
+        }
+      ],
+      "giftActivity": {
+        "kind": "gift",
+        "label": "全场满赠",
+        "qualification": "qualified",
+        "description": "满40元，赠以下商品（赠完即止）",
+        "actionText": "查看活动"
+      },
+      "gifts": [
+        {
+          "title": "【捶走班味】艾草精美小锤1个",
+          "image": {
+            "$asset": "cart/gift-hammer.jpg"
+          },
+          "variant": "activity",
+          "imageFit": "cover",
+          "originPrice": "12.8",
+          "quantity": 1,
+          "checked": false
+        }
+      ]
+    },
+    "discount": {
+      "activity": {
+        "kind": "discount",
+        "label": "满折",
+        "qualification": "qualified",
+        "description": "满3件立享8折，已享8折",
+        "actionText": "查看活动"
+      },
+      "items": [
+        {
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "unit": "/份",
+          "quantity": 1,
+          "checked": true,
+          "id": "n20333",
+          "estimatedPrice": "6.6",
+          "estimateLabel": "预估到手价",
+          "mutedPrice": true
+        },
+        {
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "unit": "/份",
+          "quantity": 2,
+          "checked": true,
+          "id": "n20336",
+          "estimatedPrice": "6.6",
+          "estimateLabel": "每件到手价",
+          "mutedPrice": true
+        }
+      ],
+      "gifts": []
+    },
+    "gift": {
+      "activity": {
+        "kind": "gift",
+        "label": "满赠",
+        "qualification": "qualified",
+        "description": "满2件，赠以下商品（赠完即止）",
+        "actionText": "查看活动"
+      },
+      "items": [
+        {
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "unit": "/份",
+          "quantity": 2,
+          "checked": true,
+          "id": "n20354"
+        }
+      ],
+      "gifts": [
+        {
+          "title": "【捶走班味】艾草精美小锤1个",
+          "image": {
+            "$asset": "cart/gift-hammer.jpg"
+          },
+          "variant": "activity",
+          "imageFit": "cover",
+          "originPrice": "12.8",
+          "quantity": 1,
+          "checked": false,
+          "id": "g20341"
+        }
+      ]
+    },
+    "exchangeGroup": {
+      "activity": {
+        "kind": "exchange",
+        "label": "换购",
+        "qualification": "qualified",
+        "description": "满1件，享超值换购，已选择1/5件",
+        "actionText": "查看活动"
+      },
+      "items": [
+        {
+          "title": "【捶走班味】艾草精美小锤1个",
+          "image": {
+            "$asset": "cart/gift-hammer.jpg"
+          },
+          "price": "8.8",
+          "originPrice": "12.8",
+          "unit": "/份",
+          "quantity": 1,
+          "checked": false,
+          "id": "n20357",
+          "variant": "attached",
+          "imageBadge": {
+            "$asset": "cart/image-badge-ice.svg"
+          },
+          "imageFit": "cover"
+        },
+        {
+          "title": "元气森林气泡水乳酸菌味 1瓶",
+          "image": {
+            "$asset": "cart/product-yuanqi.png"
+          },
+          "price": "8.9",
+          "originPrice": "12.8",
+          "unit": "/份",
+          "quantity": 2,
+          "checked": true,
+          "id": "n20367"
+        }
+      ],
+      "gifts": []
+    }
   }
 }

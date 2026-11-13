@@ -36,8 +36,9 @@ export function Price(props: PriceProps) {
   const detail = size === 'detail'
   const compact = size === 'compact'
   const cart = size === 'cart'
+  const settle = size === 'settle'
   const [integer, decimal] = splitPrice(value)
-  const color = tone === 'member' ? vars.color.price.member : vars.color.price.default
+  const color = tone === 'unavailable' ? vars.price.unavailableText : tone === 'member' ? vars.color.price.member : tone === 'secondary' ? vars.color.text.tertiary : vars.color.price.default
   const stacked = layout === 'stacked'
   const cardPriceBaseline = size === 'card' && tone === 'default' && Boolean(originalPrice) && !regularPrice && !prefix && !estimate && ((layout === 'inline' && !memberPrice) || (stacked && Boolean(memberPrice)))
   const cardInlineExtra = size === 'card' && layout === 'inline' && tone === 'default' && extraPlacement === 'inline' && !unit && !originalPrice && !regularPrice && !memberPrice && !prefix && !estimate
@@ -56,12 +57,12 @@ export function Price(props: PriceProps) {
   const contentGap = prefix ? (cardTextPrefix ? vars.space['1'] : detail || prefixStyle === 'badge' ? vars.space['3'] : undefined) : !detail && !compact && !cart && estimate ? vars.space['3'] : undefined
   const amount = <span data-part="amount" className="inline-flex shrink-0 items-baseline" style={{ color }}>
     {tone === 'member' && <span className="sr-only">绿卡价</span>}
-    <span className={detail ? 'type-price-16' : compact ? 'type-price-10' : cart ? 'type-price-16' : 'type-price-14 text-center'} style={{ width: size === 'card' ? vars.size['8'] : undefined, font: partFont }}>¥</span>
-    <span className={detail ? 'type-price-28' : compact ? (estimate ? 'type-price-12' : tone === 'member' ? undefined : 'type-price-14-tight') : cart ? 'type-price-16' : 'type-price-20'} style={compact && tone === 'member' && !estimate ? { font: vars.text.price['14Tight'] } : undefined}>{compact || cart ? value : integer}</span>
-    {!compact && !cart && <span className="inline-flex items-center"><span className="type-price-16" style={{ font: partFont }}>{decimal}</span>{tone === 'member' && <MemberMark size={size} estimated={Boolean(estimate)} />}</span>}
+    <span className={detail ? 'type-price-16' : compact ? 'type-price-10' : cart ? 'type-price-16' : 'type-price-14 text-center'} style={{ width: size === 'card' ? vars.size['8'] : undefined, font: settle?vars.price.settleSymbolText:partFont }}>¥</span>
+    <span className={detail ? 'type-price-28' : compact ? (estimate ? 'type-price-12' : tone === 'member' ? undefined : 'type-price-14-tight') : cart ? 'type-price-16' : 'type-price-20'} style={compact && tone === 'member' && !estimate ? { font: vars.text.price['14Tight'] } : settle?{font:vars.price.settleText}:undefined}>{compact || cart || settle ? value : integer}</span>
+    {!compact && !cart && !settle && <span className="inline-flex items-center"><span className="type-price-16" style={{ font: partFont }}>{decimal}</span>{tone === 'member' && <MemberMark size={size} estimated={Boolean(estimate)} />}</span>}
     {(compact || cart) && tone === 'member' && <MemberMark size={size} />}
   </span>
-  const origin = originalPrice && <s data-part="original" className={`shrink-0 text-tertiary ${detail ? 'type-standard-16' : compact ? '' : 'type-strike-12'}`} style={{ font: compact ? vars.price.compactOriginText : undefined, paddingBottom: detail ? vars.space['5'] : cart ? vars.space['2'] : undefined }}>{cart ? '￥' : '¥'}{originalPrice}</s>
+  const origin = originalPrice && <s data-part="original" className={`shrink-0 ${tone==='unavailable'?'text-disabled':'text-tertiary'} ${detail ? 'type-standard-16' : compact ? '' : 'type-strike-12'}`} style={{ font: compact ? vars.price.compactOriginText : undefined, paddingBottom: detail ? vars.space['5'] : cart ? vars.space['2'] : undefined }}>{cart ? '￥' : '¥'}{originalPrice}</s>
   const regular = regularPrice && <span data-part="regular" className="inline-flex items-center" style={{ font: estimate ? (detail ? vars.price.detailReferenceText : compact ? vars.price.compactReferenceText : vars.text.price['12Medium']) : secondaryFont, color: estimate ? vars.color.text.secondary : vars.color.price.default, ...auxStyle }}>¥{regularPrice}{estimate && detail && <OptionalPressable onPress={onEstimatePress} aria-label="查看预估价格说明" className="hit-area-min relative inline-flex items-center justify-center text-center"><Icon name="Right 2" size={12} className="text-secondary" /></OptionalPressable>}</span>
   const member = memberPrice && <span data-part="member" className="inline-flex items-center" style={{ font: secondaryFont, color: vars.color.price.member, ...auxStyle }}><span className="sr-only">绿卡价</span>¥{memberPrice}<MemberMark size={size} /></span>
   const reference = <>{regular}{stacked && memberPrice ? null : origin}{member}</>
@@ -71,7 +72,7 @@ export function Price(props: PriceProps) {
     : <span data-part="extra" className={`${minorClass} text-tertiary`} style={cardInlineExtra ? { paddingBottom: vars.space['1'] } : auxStyle}>{extra}</span>)
   return <div {...markers} data-price-size={size} className={['inline-flex flex-col items-start whitespace-nowrap', className].filter(Boolean).join(' ')} style={{ gap: stacked && !compact && !memberPrice ? (prefix ? vars.space['2'] : vars.space['1']) : undefined }}>
     <div className={mainRowClass} style={{ gap: detail ? vars.space['6'] : vars.space['2'] }}>
-      <span className={contentClass} style={{ gap: contentGap }}>{prefixNode}{detail && estimateNode}<span className={mainRowClass} style={{ gap: compact ? undefined : vars.space['1'] }}>{amount}{unit && (!estimate || cart) && <span data-part="unit" className={`${minorClass} text-tertiary`} style={cardPriceBaseline ? undefined : detail ? auxStyle : cart ? { paddingBottom: vars.space['2'] } : { paddingBottom: vars.space['1'] }}>{unit}</span>}</span>{!detail && !cart && estimateNode}</span>
+      <span className={contentClass} style={{ gap: contentGap }}>{prefixNode}{detail && estimateNode}<span className={mainRowClass} style={{ gap: compact ? undefined : vars.space['1'] }}>{amount}{unit && (!estimate || cart) && <span data-part="unit" className={`${minorClass} ${tone==='unavailable'?'text-disabled':'text-tertiary'}`} style={cardPriceBaseline ? undefined : detail ? auxStyle : cart ? { paddingBottom: vars.space['2'] } : { paddingBottom: vars.space['1'] }}>{unit}</span>}</span>{!detail && !cart && estimateNode}</span>
       {stacked && memberPrice && origin}{!stacked && reference}
       {extraPlacement === 'inline' && extraNode}
     </div>
