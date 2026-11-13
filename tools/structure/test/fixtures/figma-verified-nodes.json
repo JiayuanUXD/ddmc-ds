@@ -2428,6 +2428,27 @@
       "name": "限时抢特价模块",
       "basis": "figma-api",
       "note": "2026-11-12 使用 Figma MCP 核对；仅结构元数据与整板截图，子节点资源读取暂不可用。"
+    },
+    {
+      "node": "4172:273619",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "卡片商卡",
+      "basis": "figma-api",
+      "note": "2026-11-13 Figma MCP 设计上下文及截图核对。"
+    },
+    {
+      "node": "4172:273678",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "通栏商卡",
+      "basis": "figma-api",
+      "note": "2026-11-13 Figma MCP 设计上下文及截图核对。"
+    },
+    {
+      "node": "4110:30734",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "低价优惠信息",
+      "basis": "figma-api",
+      "note": "2026-11-13 Figma MCP 设计上下文及截图核对。"
     }
   ]
 }

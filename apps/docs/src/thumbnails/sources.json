@@ -411,16 +411,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-flash-sale-default-chromium-darwin.png",
       "demoHash": "2e3807f5b5f54ec02f3b44dd72bd73853692be11af733cbaa0a5b8a8fdd4eb79",
-      "baselineHash": "a7d8361239b92923864f5d3094b8735b5e41defc1de51b45f6a59c7f78fadcef",
+      "baselineHash": "b1cb5a6b25a9a0de41747a113b9361956997a1912ab7b27719341974c5afe58d",
       "pixelWidth": 991,
       "pixelHeight": 594,
-      "webpHash": "46c1d3f0c6ba97e0bc12dfc25fb580473c1468c4753d22c429c97d89e396bb2b",
+      "webpHash": "0f1cfe06e422b6721cc1603ecfb228a682fd4d0cefc9c3a36887904484659b91",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-flash-sale-default-dark-chromium-darwin.png",
-        "baselineHash": "959e271352d821fce68492860f9c58bf45b56ab188d1931c79444cc686565e92",
+        "baselineHash": "6fa089c7c47d444fcc01aa297aa020b01852dcd872758da4ddb09f85a983ce63",
         "pixelWidth": 991,
         "pixelHeight": 594,
-        "webpHash": "4c168399556f16bc9677bdbfeacbb0a957718f026833038f08bc361bc41b361a"
+        "webpHash": "fb1b2b20c59627f5c31d1c59103e29983e28fc35867676d7e548cc1286e8fd9d"
       }
     },
     "FrenzyMindPrice": {

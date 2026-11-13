@@ -1,6 +1,7 @@
 import { vars } from '@ddmc-ds/tokens'
 import { Badge, Icon, LayeredImage, OptionalPressable, Tag } from '@ddmc-ds/ui'
 import type { FrenzyProductCardProps } from './FrenzyProductCard.js'
+import lowPriceIcon from '../product-card/assets/tag-low-price-icon.svg'
 import buy from './assets/list-buy.svg'
 import channelFooter from './assets/channel-footer.svg'
 import channelFooterWide from './assets/channel-footer-wide.svg'
@@ -8,13 +9,13 @@ import { mindFooterLayers } from './layers.js'
 
 /** 列表布局的内部渲染；对外契约仍归 FrenzyProductCard。 */
 export function FrenzyListCard({ image, title, price, originalPrice, unit, benefit, tags = [], subtitle,
-  priceType = 'regular', outOfStock = false, campaignStock = 'available', badge,
+  listStyle = 'flush', priceType = 'regular', outOfStock = false, campaignStock = 'available', badge,
   progress, limitLabel, orderCompleted = false, onPress, onBuyPress, onRemindPress, onSimilarPress }: FrenzyProductCardProps) {
   const payload = { title, price }
   const exclusive = priceType !== 'regular'
   const unavailable = outOfStock || (priceType === 'channel' && campaignStock === 'sold-out')
   const muted = unavailable || orderCompleted
-  const imageSize = exclusive && !outOfStock ? vars.frenzyProductCard.listImageSize : vars.frenzyProductCard.regularImageSize
+  const imageSize = listStyle !== 'card' && exclusive && !outOfStock ? vars.frenzyProductCard.listImageSize : vars.frenzyProductCard.regularImageSize
   const [integer, fraction] = price.split('.')
   const progressPercent = campaignStock === 'sold-out' ? 100 : Math.max(0, Math.min(1, progress?.value ?? 0)) * 100
   const label = priceType === 'mind' ? '省心价' : priceType === 'channel' ? '频道专享价' : ''
@@ -28,7 +29,7 @@ export function FrenzyListCard({ image, title, price, originalPrice, unit, benef
         {([['到货提醒', 'Notice', onRemindPress], ['找相似', 'Search', onSimilarPress]] as const).map(([text, icon, callback]) => <OptionalPressable key={text} onPress={callback && (() => callback(payload))} aria-label={`${text}：${title}`} style={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: vars.space['3'], width: vars.frenzyProductCard.reminderWidth, height: vars.frenzyProductCard.reminderHeight, background: vars.color.bg.card, color: vars.color.text.secondary, borderRadius: vars.radius.full, font: vars.text.standard['10'] }}><Icon name={icon} size={12} />{text}</OptionalPressable>)}
       </div>}
     </div>
-    <div style={{ position: 'relative', flex: 1, minWidth: 0, height: imageSize, paddingTop: vars.space['3'], boxSizing: 'border-box', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+    <div style={{ position: 'relative', flex: 1, minWidth: 0, height: imageSize, paddingTop: listStyle === 'card' ? vars.space['6'] : vars.space['3'], paddingBottom: listStyle === 'card' ? vars.space['6'] : 0, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: vars.space['3'], minWidth: 0 }}>
         <OptionalPressable onPress={onPress && (() => onPress(payload))} aria-label={`查看${title}`} style={{ textAlign: 'left', font: vars.text.header['14'], color: vars.color.text.primary, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', whiteSpace: 'normal', overflowWrap: 'anywhere' }}>{title}</OptionalPressable>
         {subtitle && <div style={{ font: vars.text.standard['11'], color: vars.color.text.tertiary, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>{subtitle}</div>}
@@ -39,7 +40,7 @@ export function FrenzyListCard({ image, title, price, originalPrice, unit, benef
           </div>}
           {limitLabel && <Tag color="red" size="14" variant="outline" className="shrink-0 !py-0"><span style={{ font: vars.text.standard['11'] }}>{limitLabel}</span></Tag>}
           {tags.map((tag, i) => <span key={`${tag}-${i}`} style={{ display: 'inline-flex', flexShrink: 0, height: vars.size['16'], alignItems: 'center' }}>
-            {i === 0 && tag.includes('折') ? <>
+            {/^近\s*\d+\s*天低价$/.test(tag) ? <Tag color="red" size="14" className="shrink-0 !py-0"><span style={{ display: 'inline-flex', alignItems: 'center', gap: vars.space['1'], font: vars.text.standard['11'] }}><img src={lowPriceIcon} alt="" style={{ display: 'block', width: vars.size['8'], height: vars.size['12'], flexShrink: 0 }} />{tag}</span></Tag> : i === 0 && tag.includes('折') ? <>
               <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: vars.size['16'], height: '100%', borderRadius: `${vars.radius['3']} 0 0 ${vars.radius['3']}`, background: vars.color.price.default, color: vars.color.text.inverse, font: vars.text.header['11'] }}>折</span>
               <span style={{ display: 'inline-flex', alignItems: 'center', height: '100%', boxSizing: 'border-box', border: `${vars.size['0-5']} solid ${vars.productCard.promoTextBorder}`, borderLeft: 0, borderRadius: `0 ${vars.radius['3']} ${vars.radius['3']} 0`, paddingInline: vars.space['3'], color: vars.color.price.default, background: vars.color.bg.card, font: vars.text.standard['11'] }}>{tag}</span>
             </> : <Tag key={`${tag}-${i}`} color={i === 0 ? 'red' : 'neutral'} size="14" className="shrink-0 !py-0" tone={i === 0 ? undefined : { bg: 'color.bg.card', border: 'product-image-tag.border-gray', text: 'color.text.tertiary' }}><span style={{ font: vars.text.standard['11'] }}>{tag}</span></Tag>}

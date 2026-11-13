@@ -93,3 +93,9 @@ compactPriceStyle=standard/member 用于省心价楼层，购物车复用 CartBu
 列表标题最多两行，超过两行截断，购买区仍固定在卡片底部。标签不伸缩，灰色标签调整纵向内边距，避免 16px 容器裁掉上下描边；满折标签按 Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133063 复用现有营销描边与语义颜色。秒杀默认与长标题示例均补上营销标签。
 
 badge 只表示购物车数量，已有库存且已加购保持正常颜色；orderCompleted 单独表示业务确认完单，价格区再置灰，售罄独立判断。列表红色价格底改为代码绘制渐变，移除外框和叠加描边，抢字与闪电仍使用原始 list-buy.svg 切图，避免双重圆角边缘。上节所述补齐外框的实现已由此替代。
+
+## 2026-11-13 两种 1×1 列表商卡与低价图标
+
+Figma qnVwwUMzep6qH9JTRcfC4m 4172:273619、4172:273678 经设计上下文与截图核对：listStyle=card 为四周留白的卡片商卡，外侧上/下/左 3px、右 9px，商品图 120px，信息上下 6px；listStyle=flush 为通栏商卡，无外侧留白，保留专享图 118px 与图文间距 9px。默认 flush 兼容已有使用，只在 layout=list 时生效。
+
+Figma qnVwwUMzep6qH9JTRcfC4m 4110:30734 的近14天低价为 8×12px 低价图标、1px 图文间距、11/14 文字；复用 ProductCard 的同款原始素材。compact 优惠行与 list 标签均识别业务传入的「近 X 天低价」文案并展示图标，不自动计算天数。

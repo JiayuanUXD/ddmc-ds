@@ -103,3 +103,33 @@ describe('疯抢加购反馈与固定布局', () => {
   await expect.element(page.getByText('已超优惠件数，将以「非专享价」加购', { exact: true })).toBeVisible()
  })
 })
+
+
+describe('两种 1×1 商卡与低价图标', () => {
+ it('卡片商卡四周留白，通栏商卡贴边，图片保持正方形', async () => {
+  const s = await render(<div><FrenzyProductCard {...product} layout="list" listStyle="card" /><FrenzyProductCard {...product} layout="list" listStyle="flush" /></div>)
+  const cards = [...s.container.querySelectorAll('article')]
+  const card = cards[0]!.getBoundingClientRect(), flush = cards[1]!.getBoundingClientRect()
+  const cardImage = cards[0]!.querySelector('img')!.getBoundingClientRect()
+  const flushImage = cards[1]!.querySelector('img')!.getBoundingClientRect()
+  expect(cardImage.left - card.left).toBe(3)
+  expect(cardImage.top - card.top).toBe(3)
+  expect(card.bottom - cardImage.bottom).toBe(3)
+  expect(cardImage.width).toBe(cardImage.height)
+  expect(flushImage.left - flush.left).toBe(0)
+  expect(flushImage.top - flush.top).toBe(0)
+  expect(flushImage.width).toBe(flushImage.height)
+ })
+ it('列表与小卡的近 X 天低价均带图标且不重复朗读', async () => {
+  const s = await render(<div><FrenzyProductCard {...product} tags={['近14天低价']} /><FrenzyProductCard {...product} layout="list" tags={['近21天低价']} /></div>)
+  for (const text of ['近14天低价', '近21天低价']) {
+   const tag = s.getByText(text).element()
+   const icon = tag.querySelector('img')!
+   expect(icon).not.toBeNull()
+   expect(icon.alt).toBe('')
+   expect(icon.complete && icon.naturalWidth > 0).toBe(true)
+   expect(icon.getBoundingClientRect().width).toBe(8)
+   expect(icon.getBoundingClientRect().height).toBe(12)
+  }
+ })
+})
