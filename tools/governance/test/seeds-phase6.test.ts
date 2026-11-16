@@ -153,11 +153,11 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     expect(rule.filter(isSemantic).sort()).toEqual(RULE.slice().sort())
     expect(unresolved.filter(isSemantic).sort()).toEqual(UNRESOLVED.slice().sort())
     // 统一步进器后删除独立禁用色，复用 cart-button.disabled-fill，按规则推导与偏离对照表的组件值各减少一条。
-    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(61)
-    expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(41)
+    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(63)
+    expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(61)
     for (const line of detail.split('\n').filter((l) => l.startsWith('['))) expect(line.split('：').slice(2).join('：').length, line).toBeGreaterThan(20)
     expect(item('tokens.darkDerived').summary).toMatch(/语义颜色按规则推出 20 个、推不出 4 个/)
-    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 61 个、推不出 41 个/)
+    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 63 个、推不出 61 个/)
   })
 
   // 评审修复 I2：分割线按规则取 #2D2D2D，夜间稿的 #515151 是反向证据。设计负责人 2026-10-14 决定分割线取 5 号色 #515151（依据业务页走查标注），
@@ -193,13 +193,13 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
   // 评审修复后又有 3 条棕字（#955931）放在深金底上对比度不够，暂取浅字——共 13 条
   // D4 加字母键底 keyboard.key-bg（整套浅色键盘保持白色，没照 #FFFFFF → #1F1F1F 取）、勾选按钮未选中描边（按 checkbox 规则，没照 #CCCCCC → #515151 取）、灰色标签浅底（按标签填充规则，没照 #F5F5F5 → #0C0C0C 取），组件值 16 条
   // 设计负责人 2026-10-14：价格·会员为了夜间对比度不低于 4.5:1 没照「#218F47 → #218F47」取（语义颜色 4 条）；分割线改取 #515151 之后，白天 #CCCCCC 的
-  // coupon-card.divider、search-bar.divider-bg 正好就是对照表 #CCCCCC → #515151 那一行，不再是偏离（组件值 14 条）
+  // coupon-card.divider、search-bar.divider-bg 正好就是对照表 #CCCCCC → #515151 那一行，不再是偏离（组件值 17 条）
   // 主会话裁定（2026-10-14）：描边·分割线（白天 #E6E6E6）与底部导航上边线按决定取 #515151，没照 #E6E6E6 → #2D2D2D 取（语义 5 条、组件值 15 条）
 // 设计负责人 2026-10-28：状态栏去掉灵动岛（删除 status-bar.pill-bg）→ 组件值 15 → 14 条、共 21 → 20 行
-  it('tokens.darkDerived：摘要单独点出对照表里有、故意没照表取的语义颜色 6 条与组件值 14 条，detail 里这 20 行写出被偏离的那一行；写清色差小于 2 只用于找对照表的行', () => {
+  it('tokens.darkDerived：摘要单独点出对照表里有、故意没照表取的语义颜色 6 条与组件值 17 条，detail 里这 20 行写出被偏离的那一行；写清色差小于 2 只用于找对照表的行', () => {
     const i = item('tokens.darkDerived')
     expect(i.summary).toContain('语义颜色 6 条')
-    expect(i.summary).toContain('组件值 14 条')
+    expect(i.summary).toContain('组件值 17 条')
     for (const p of ['color.border.button', 'color.text.inverse', 'color.icon.inverse', 'color.border.subtle', 'color.border.divider', 'color.price.member', 'tab-bar.top-border']) expect(i.summary, p).toContain(p)
     const lines = i.detail!.split('\n')
     for (const [p, row] of [['color.border.button', '#CCCCCC → #515151'], ['color.text.inverse', '#FFFFFF → #1F1F1F'], ['color.icon.inverse', '#FFFFFF → #1F1F1F'], ['color.border.subtle', '#F5F5F5 → #0C0C0C'], ['color.border.divider', '#E6E6E6 → #2D2D2D'], ['color.price.member', '#218F47 → #218F47'], ['tab-bar.top-border', '#E6E6E6 → #2D2D2D']]) {
@@ -207,7 +207,7 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
       expect(line, p).toBeDefined()
       expect(line, p).toContain(`对照表有 ${row}，没照它取`)
     }
-    expect(lines.filter((l) => /（对照表有 [^）]*，没照它取）/.test(l))).toHaveLength(6 + 14)
+    expect(lines.filter((l) => /（对照表有 [^）]*，没照它取）/.test(l))).toHaveLength(6 + 17)
     for (const p of ['home-indicator.bar-color-light', 'notification.tag-bg']) expect(i.summary, p).toContain(p)
     expect(i.summary).not.toContain('search-bar.divider-bg')
     expect(i.summary).toMatch(/色差小于 2[^。]*归到对照表[^。]*原值/)
@@ -226,13 +226,13 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
   it('tokens.darkDerived：列出 Icon 里换成 currentColor 后仍写死颜色的图标（like-filled、Dislike-filled 的白色描边），写尺寸、颜色与处理理由；摘要点名', () => {
     const i = item('tokens.darkDerived')
     const lines = i.detail!.split('\n').filter((l) => l.startsWith('[写死颜色的图标] '))
-    expect(lines.map((l) => /^\[写死颜色的图标\] Icon (\S+?)（/.exec(l)?.[1])).toEqual(['Dislike-filled', 'like-filled'])
+    expect(lines.map((l) => /^\[写死颜色的图标\] Icon (.+?)（/.exec(l)?.[1])).toEqual(['Close filled', 'Dislike-filled', 'like-filled'])
     for (const l of lines) {
-      expect(l).toContain('（12、16、24、32）')
+      expect(l).toContain(l.includes('Close filled')?'（16）':'（12、16、24、32）')
       expect(l).toContain('white（描边）')
       expect(l).toContain('理由：')
     }
-    expect(i.summary).toMatch(/写死颜色的图标 2 个[^。]*Dislike-filled、like-filled/)
+    expect(i.summary).toMatch(/写死颜色的图标 3 个[^。]*Close filled、Dislike-filled、like-filled/)
   })
 
   // 组件暗黑模式 D4（主会话补充说明必做 4，D3 评审 Minor 3）：原始色的来源计数按「对照表与规则」算，D3 按规则登记的两个遮罩黑不再算成「D1 按对照表」

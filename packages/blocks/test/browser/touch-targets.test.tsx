@@ -44,6 +44,7 @@ interface Exception {
 }
 
 const TOUCH_EXCEPTIONS: Record<string, Exception[]> = {
+  CartItemGroup: [{match:'修改',axis:'width',reason:'compact 数字输入格宽32，两侧紧邻24px加减按钮，横向不能扩大而侵占相邻操作；纵向输入已扩到44px（CONVENTIONS §8.3）'}],
   ProductGallery: [{ match: '视频', axis: 'width', reason: '同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）' }],
   ProductSummary: [
     {

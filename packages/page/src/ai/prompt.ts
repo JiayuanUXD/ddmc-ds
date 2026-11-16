@@ -1,3 +1,4 @@
+import { poolSchemas, encodeSchemaKeys, SCHEMA_KEY_CODES, SCHEMA_TYPE_CODES, SCHEMA_BOUND_CODES } from './schema-pool.js'
 import { assetDir } from './assets.js'
 import type { AIContext } from './context.js'
 
@@ -98,13 +99,15 @@ export function buildSystemPrompt(context: AIContext): string {
     )
     .join('\n')
 
+  const pooled = poolSchemas(Object.fromEntries(Object.values(context.blocks).filter(b => b.propsSchema).map(b => [b.name, compactSchema(b.propsSchema)])))
   const blockList = Object.values(context.blocks)
     .map((b) => {
       const eventsStr = b.events.length > 0 ? b.events.map((e) => `${e.name}（${e.label}）`).join(', ') : '无'
-      const lines = [`- **${b.name}**（${b.label}）：${b.summary}`, `  支持插槽: [${b.slots.join(', ')}]`, `  支持事件: ${eventsStr}`, `  示例入参: ${stringifySampleProps(b.sampleProps)}`]
+      const lines = [`- **${b.name}**（${b.label}）：${b.summary}`, `  支持插槽: [${b.slots.join(', ')}]`, `  支持事件: ${eventsStr}`]
       // 参数定义（阶段 4–5 修复波 Track 6，评审 C1 第 2 条）：来自 dist-manifest/blocks.json 的
       // JSON Schema，让模型知道每个字段的类型/枚举/必填，而不是靠猜。清单缺失时退化为只给示例入参。
-      if (b.propsSchema) lines.push(`  参数结构（JSON Schema）: ${JSON.stringify(compactSchema(b.propsSchema))}`)
+      if (b.propsSchema) lines.push(`  参数结构（JSON Schema）: ${JSON.stringify(encodeSchemaKeys(pooled.schemas[b.name]))}`)
+      else lines.push(`  示例入参: ${stringifySampleProps(b.sampleProps)}`)
       // 使用规则（接手 T6，评审 C1 第 2 条）：rules.md 的「什么时候用」「常见误用」摘要
       if (b.rulesExcerpt) lines.push(`  使用规则摘要: ${indent(b.rulesExcerpt, '    ')}`)
       return lines.join('\n')
@@ -158,6 +161,10 @@ export function buildSystemPrompt(context: AIContext): string {
 
 ### 可用页面骨架（Templates）
 ${templateList}
+
+### 共享参数定义（JSON Schema $defs）
+为避免重复，参数结构使用无损编码：短键按 ${JSON.stringify(SCHEMA_KEY_CODES)} 还原，边界键按 ${JSON.stringify(SCHEMA_BOUND_CODES)} 还原；边界值 +safe/-safe 分别表示 ±9007199254740991；type 的短值按 ${JSON.stringify(SCHEMA_TYPE_CODES)} 还原；以 ~~ 开头的键去掉一个 ~。所有 #/$defs/ 引用按下表递归展开（包括 properties 映射中的引用）后才是完整 JSON Schema。只压缩传输写法，字段、必填、枚举、默认值与说明全部保留：
+${JSON.stringify(encodeSchemaKeys(pooled.definitions))}
 
 ### 可用业务楼层（Blocks）
 ${blockList}

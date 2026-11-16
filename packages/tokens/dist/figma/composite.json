@@ -168,7 +168,7 @@
             "dark": [
               {
                 "color": "#1F1F1F",
-                "position": 0
+                "position": 0.48869
               },
               {
                 "color": "#1F1F1F",
@@ -212,11 +212,11 @@
             "dark": [
               {
                 "color": "#0C0C0C",
-                "position": 0
+                "position": 0.15338
               },
               {
                 "color": "#0C0C0C",
-                "position": 1
+                "position": 0.70043
               }
             ]
           }

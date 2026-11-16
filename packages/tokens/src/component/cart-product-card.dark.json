@@ -9,7 +9,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "该配送标签无夜间稿，暂跟随状态信息色，待设计负责人核实。"
+      "$description": "推不出：该配送标签无夜间稿，暂跟随状态信息色，待设计负责人核实。"
     },
     "subscription-bg": {
       "$type": "color",
@@ -20,7 +20,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "该随心订节点无夜间稿，暂取对应语义值，待核实。"
+      "$description": "推不出：该随心订节点无夜间稿，暂取对应语义值，待核实。"
     },
     "subscription-price": {
       "$type": "color",
@@ -31,7 +31,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "该随心订节点无夜间稿，暂取对应语义值，待核实。"
+      "$description": "推不出：该随心订节点无夜间稿，暂取对应语义值，待核实。"
     },
     "subscription-tag": {
       "$type": "color",
@@ -42,7 +42,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "该随心订节点无夜间稿，暂取对应语义值，待核实。"
+      "$description": "推不出：该随心订节点无夜间稿，暂取对应语义值，待核实。"
     },
     "subscription-text": {
       "$type": "color",
@@ -53,7 +53,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "该随心订节点无夜间稿，暂取对应语义值，待核实。"
+      "$description": "推不出：该随心订节点无夜间稿，暂取对应语义值，待核实。"
     }
   }
 }

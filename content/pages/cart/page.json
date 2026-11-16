@@ -286,7 +286,7 @@
               "variant": "activity",
               "title": "【捶走班味】艾草精美小锤1个",
               "image": {
-                "$asset": "cart/page-global-gift.png"
+                "$asset": "cart/gift-hammer.jpg"
               },
               "quantity": 1,
               "selectable": false,
@@ -453,7 +453,7 @@
               "variant": "activity",
               "title": "神秘盲盒礼物",
               "image": {
-                "$asset": "cart/page-blind.png"
+                "$asset": "cart/gift-hammer.jpg"
               },
               "quantity": 1,
               "selectable": true,
@@ -682,7 +682,7 @@
               "variant": "activity",
               "title": "【捶走班味】艾草精美小锤1个",
               "image": {
-                "$asset": "cart/page-total-gift.png"
+                "$asset": "cart/gift-hammer.jpg"
               },
               "quantity": 1,
               "selectable": false,
@@ -864,7 +864,7 @@
                   "variant": "activity",
                   "title": "【捶走班味】艾草精美小锤1个",
                   "image": {
-                    "$asset": "cart/page-buy-gift.png"
+                    "$asset": "cart/gift-hammer.jpg"
                   },
                   "quantity": 1,
                   "selectable": true,
@@ -885,7 +885,7 @@
                   "variant": "activity",
                   "title": "【捶走班味】艾草精美小锤1个",
                   "image": {
-                    "$asset": "cart/page-buy-gift.png"
+                    "$asset": "cart/gift-hammer.jpg"
                   },
                   "quantity": 1,
                   "selectable": true,

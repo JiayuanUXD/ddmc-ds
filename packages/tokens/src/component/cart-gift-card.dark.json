@@ -9,7 +9,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "暂无该赠品行夜间设计，暂用已有会员语义值保证可读，待设计负责人确认。"
+      "$description": "推不出：暂无该赠品行夜间设计，暂用已有会员语义值保证可读，待设计负责人确认。"
     },
     "tag-bg": {
       "$type": "color",
@@ -20,7 +20,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "暂无该赠品行夜间设计，暂用已有会员语义值保证可读，待设计负责人确认。"
+      "$description": "推不出：暂无该赠品行夜间设计，暂用已有会员语义值保证可读，待设计负责人确认。"
     },
     "tag-border": {
       "$type": "color",
@@ -31,7 +31,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "暂无该赠品行夜间设计，暂用已有会员语义值保证可读，待设计负责人确认。"
+      "$description": "推不出：暂无该赠品行夜间设计，暂用已有会员语义值保证可读，待设计负责人确认。"
     },
     "tag-text": {
       "$type": "color",
@@ -39,10 +39,11 @@
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "unresolved"
+          "darkBasis": "unresolved",
+          "darkSpecOverride": "#955931 → #955931"
         }
       },
-      "$description": "暂无夜间稿，暂用会员语义文字保证可读，待确认"
+      "$description": "推不出：暂无夜间稿，暂用会员语义文字保证可读，待确认"
     }
   }
 }

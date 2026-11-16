@@ -126,7 +126,7 @@ function CartGroupContent({props:input,ctx}:{props:z.infer<typeof cartItemGroupP
                   （修复轮 1，评审 M-3），与 ProductCard 加购按钮的做法（z-sticky + 根节点 isolate）相同。 */}
               <OptionalPressable
                 onPress={onClearExpired && (() => onClearExpired({ count: props.expiredCount??props.expiredItems!.length }))}
-                className="hit-area-min-y z-sticky cursor-pointer bg-transparent p-0 type-standard-14"
+                className="hit-area-min-y z-sticky cursor-pointer bg-transparent p-0 type-standard-14 text-left"
                 // 「清空失效商品」14/16 RED #FF3133（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）；红字表示破坏性操作，取 color.status.error
                 style={{ position: 'relative', color: vars.color.status.error }}
               >
@@ -175,7 +175,7 @@ function CartGroupContent({props:input,ctx}:{props:z.infer<typeof cartItemGroupP
                 )
               })}
             </div>
-            {props.hasMoreExpired&&<OptionalPressable onPress={ctx.handler('expiredExpand')&&(()=>ctx.handler('expiredExpand')!({expanded:!props.expiredExpanded}))} aria-expanded={props.expiredExpanded} className="relative hit-area-min-y w-full bg-transparent type-standard-12 text-secondary flex items-center justify-center" style={{padding:vars.space['9'],gap:vars.space['6']}}>{props.expiredExpanded?'收起':'查看全部'}<Icon name={props.expiredExpanded?'Up 2':'Down 2'} size={12}/></OptionalPressable>}
+            {props.hasMoreExpired&&<OptionalPressable onPress={ctx.handler('expiredExpand')&&(()=>ctx.handler('expiredExpand')!({expanded:!props.expiredExpanded}))} aria-expanded={props.expiredExpanded} className="relative hit-area-min-y w-full bg-transparent type-standard-12 text-secondary flex items-center justify-center text-left" style={{padding:vars.space['9'],gap:vars.space['6']}}>{props.expiredExpanded?'收起':'查看全部'}<Icon name={props.expiredExpanded?'Up 2':'Down 2'} size={12}/></OptionalPressable>}
           </div>
         )}
       </div>

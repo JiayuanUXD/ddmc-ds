@@ -399,179 +399,96 @@
     "renderedAt": null,
     "subject": null
   },
-  "cart/exchange-sauce.png": {
-    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141455",
-    "renderedAt": null,
-    "subject": "换购候选商品 sauce"
-  },
-  "cart/exchange-soda.png": {
-    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141469",
-    "renderedAt": null,
-    "subject": "换购候选商品 soda"
-  },
-  "cart/exchange-eggs.png": {
-    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141483",
-    "renderedAt": null,
-    "subject": "换购候选商品 eggs"
-  },
-  "cart/exchange-yogurt.png": {
-    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141505",
-    "renderedAt": null,
-    "subject": "换购候选商品 yogurt"
-  },
-  "cart/gift-hammer.jpg": {
-    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:236337",
-    "renderedAt": null,
-    "subject": "艾草精美小锤赠品，原图按object-cover居中裁切"
-  },
-  "cart/flowers.png": {
-    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20374",
-    "renderedAt": null,
-    "subject": "flowers.png"
-  },
-  "cart/bundle-flower-1.png": {
-    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20388",
-    "renderedAt": null,
-    "subject": "bundle-flower-1.png"
-  },
-  "cart/bundle-flower-2.png": {
-    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20394",
-    "renderedAt": null,
-    "subject": "bundle-flower-2.png"
-  },
-  "cart/bundle-flower-3.png": {
-    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20400",
-    "renderedAt": null,
-    "subject": "bundle-flower-3.png"
-  },
-  "cart/bundle-flower-4.png": {
-    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20406",
-    "renderedAt": null,
-    "subject": "bundle-flower-4.png"
-  },
-  "cart/expired-onion.jpg": {
-    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20434",
-    "renderedAt": null,
-    "subject": "expired-onion.jpg"
-  },
   "cart/image-badge-ice.svg": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd I8428:29752;8318:73770",
     "renderedAt": null,
-    "subject": "新版冰鲜完整角标，27×15原始SVG导出；不叠加重复文字"
-  },
-  "cart/clearance-background.png": {
-    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20428",
-    "renderedAt": null,
-    "subject": "clearance-background.png"
+    "subject": null
   },
   "cart/background.svg": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99818",
     "renderedAt": null,
-    "subject": "购物车顶部背景375×274，原节点只读SVG导出，保留原渐变矩阵与渐隐"
+    "subject": null
   },
   "cart/empty-state.png": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89383",
     "renderedAt": null,
-    "subject": "购物车为空插画"
+    "subject": null
   },
   "cart/new-hotpot.png": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
     "renderedAt": null,
-    "subject": "hotpot"
+    "subject": "套餐"
   },
   "cart/new-soda-bundle.png": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:74136",
     "renderedAt": null,
-    "subject": "soda-bundle"
+    "subject": "套装"
   },
   "cart/new-bundle-0.png": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
     "renderedAt": null,
-    "subject": "bundle-0"
+    "subject": "白萝卜"
   },
   "cart/new-bundle-1.png": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
     "renderedAt": null,
-    "subject": "bundle-1"
+    "subject": "火锅"
   },
   "cart/new-bundle-2.png": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
     "renderedAt": null,
-    "subject": "bundle-2"
+    "subject": "汤"
   },
   "cart/new-bundle-3.png": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
     "renderedAt": null,
-    "subject": "bundle-3"
+    "subject": "牛肉"
   },
   "cart/new-bundle-4.png": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
     "renderedAt": null,
-    "subject": "bundle-4"
+    "subject": "牛肉"
   },
   "cart/new-bundle-5.png": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
     "renderedAt": null,
-    "subject": "bundle-5"
+    "subject": "果汁"
   },
   "cart/recommendation-product.png": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89559",
     "renderedAt": null,
-    "subject": "推荐商品"
-  },
-  "cart/new-activity-gift.png": {
-    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8384:143755",
-    "note": "2026-11-12组件更新：直接下载原素材，仅尺寸与体积优化"
-  },
-  "cart/new-coupon-gift.png": {
-    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8420:34873",
-    "note": "2026-11-12组件更新：直接下载原素材，仅尺寸与体积优化"
-  },
-  "cart/new-blind-box.png": {
-    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8428:29749",
-    "note": "2026-11-12组件更新：直接下载原素材，仅尺寸与体积优化"
+    "subject": "元气森林"
   },
   "cart/new-sold-out-product.webp": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8372:143681",
-    "note": "2026-11-12组件更新：直接下载原素材，仅尺寸与体积优化"
+    "note": "2026-11-12组件更新：直接下载原素材，仅尺寸与体积优化",
+    "subject": "花",
+    "renderedAt": null
   },
   "cart/recommendation-calories.svg": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89559",
-    "note": "2026-11-12组件更新：直接下载原素材，仅尺寸与体积优化"
+    "note": "2026-11-12组件更新：直接下载原素材，仅尺寸与体积优化",
+    "subject": null,
+    "renderedAt": null
   },
   "cart/page-scallion.png": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8394:162558",
     "renderedAt": null,
-    "subject": "新版购物车小葱赠品原图，仅缩小至三倍显示尺寸"
-  },
-  "cart/page-blind.png": {
-    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8435:33743",
-    "renderedAt": null,
-    "subject": "本轮新页面实例的实际素材，仅尺寸优化"
+    "subject": "小葱"
   },
   "cart/page-coupon.png": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8435:33897",
     "renderedAt": null,
-    "subject": "本轮新页面实例的实际素材，仅尺寸优化"
-  },
-  "cart/page-global-gift.png": {
-    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8394:161717",
-    "renderedAt": null,
-    "subject": "本轮新页面实例的实际素材，仅尺寸优化"
-  },
-  "cart/page-total-gift.png": {
-    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8394:162375",
-    "renderedAt": null,
-    "subject": "本轮新页面实例的实际素材，仅尺寸优化"
-  },
-  "cart/page-buy-gift.png": {
-    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8404:162782",
-    "renderedAt": null,
-    "subject": "本轮新页面实例的实际素材，仅尺寸优化"
+    "subject": "菇"
   },
   "cart/page-candidate.png": {
     "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8394:161717",
     "renderedAt": null,
-    "subject": "本轮新页面实例的实际素材，仅尺寸优化"
+    "subject": "元气森林"
+  },
+  "cart/gift-hammer.jpg": {
+    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:236337",
+    "renderedAt": null,
+    "subject": "艾草精美小锤"
   }
 }

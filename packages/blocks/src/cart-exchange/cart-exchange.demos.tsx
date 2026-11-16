@@ -8,10 +8,10 @@ import {vars} from '@ddmc-ds/tokens'
 import type {Demo} from '@ddmc-ds/ui'
 import {cartExchangeBlock} from './index.js'
 import {cartExchangeDef} from './cart-exchange.contract.js'
-import sauce from '../../../../content/assets/cart/exchange-sauce.png'
-import soda from '../../../../content/assets/cart/exchange-soda.png'
-import eggs from '../../../../content/assets/cart/exchange-eggs.png'
-import yogurt from '../../../../content/assets/cart/exchange-yogurt.png'
+import sauce from './assets/sauce.png'
+import soda from './assets/soda.png'
+import eggs from './assets/eggs.png'
+import yogurt from './assets/yogurt.png'
 const items=[{id:'exchange-sauce',title:'海鲜捞汁升级版的海鲜酱油500ml',image:sauce,price:'19.9',originPrice:'20.89',discount:'7折',maxQuantity:1},{id:'exchange-soda',title:'元气森林气泡水1瓶',image:soda,price:'6.9',originPrice:'8.89',discount:'7.5折',maxQuantity:1},{id:'exchange-eggs',title:'土鸡蛋 500g',image:eggs,price:'20.99',originPrice:'128.89',discount:'8折',maxQuantity:1},{id:'exchange-yogurt',title:'卡士酸奶1瓶',image:yogurt,price:'6.9',originPrice:'8.89',discount:'8.5折',maxQuantity:1}]
 function Example({variant}:{variant:string}){
  const initial=cartExchangeBlock.props.parse(cartExchangeDef.variants!.find(v=>v.name===variant)!.props)

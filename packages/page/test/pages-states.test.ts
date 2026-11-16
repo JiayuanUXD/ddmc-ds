@@ -9,6 +9,8 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { resolveRefs } from '../src/refs.js'
+import { loadContent } from '../src/content-node.js'
 import { applyPatch, applyState } from '../src/state.js'
 import type { BlockEntry, PageConfig } from '../src/schema.js'
 
@@ -35,12 +37,15 @@ describe('页面状态：阶段 5 的页面（提单页除外，见上）都有�
       for (const [name, state] of states) {
         expect(state.label, `${id} 的状态 ${name} 没有中文名`).toBeTruthy()
         const applied = applyState(page, name)
+        const content = loadContent(join(PAGES_DIR, '..'))
+        const base = applyState(page)
         const changed = entriesOf(page).some((entry) => {
           const patch = applied.patch[entry.id]
-          if (!patch) return false
-          const merged = applyPatch(entry.props, patch)
-          return JSON.stringify(merged) !== JSON.stringify(entry.props ?? {})
+          const before = resolveRefs(applyPatch(entry.props, base.patch[entry.id]), { content, vars: base.vars })
+          const after = resolveRefs(applyPatch(entry.props, patch), { content, vars: applied.vars })
+          return JSON.stringify(before) !== JSON.stringify(after)
         })
+        if (name === page.defaultState) continue
         expect(changed, `${id} 的状态「${state.label}」没有改到任何楼层的 props，切了也没有效果`).toBe(true)
       }
     })

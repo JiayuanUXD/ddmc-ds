@@ -18,14 +18,14 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "无对应夜间稿，暂跟随语义变量，待核实。"
+      "$description": "推不出：无对应夜间稿，暂跟随语义变量，待核实。"
     },
     "benefit-light-gradient": {
       "$type": "gradient",
       "$value": [
         {
           "color": "{color.bg.card}",
-          "position": 0
+          "position": 0.48869
         },
         {
           "color": "{color.bg.card}",
@@ -38,7 +38,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "无对应夜间稿，暂跟随语义变量，待核实。"
+      "$description": "推不出：无对应夜间稿，暂跟随语义变量，待核实。"
     },
     "newcomer-gradient": {
       "$type": "gradient",
@@ -58,7 +58,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "无对应夜间稿，暂跟随语义变量，待核实。"
+      "$description": "推不出：无对应夜间稿，暂跟随语义变量，待核实。"
     },
     "benefit-action": {
       "$type": "color",
@@ -66,21 +66,22 @@
       "$extensions": {
         "com.ddmc": {
           "provisional": true,
-          "darkBasis": "unresolved"
+          "darkBasis": "unresolved",
+          "darkSpecOverride": "#218F47 → #218F47"
         }
       },
-      "$description": "无对应夜间稿，暂跟随语义变量，待核实。"
+      "$description": "推不出：无对应夜间稿，暂跟随语义变量，待核实。"
     },
     "gift-gold-gradient": {
       "$type": "gradient",
       "$value": [
         {
           "color": "{color.bg.page}",
-          "position": 0
+          "position": 0.15338
         },
         {
           "color": "{color.bg.page}",
-          "position": 1
+          "position": 0.70043
         }
       ],
       "$extensions": {
@@ -89,7 +90,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "无夜间稿，暂跟随语义背景，待核实。"
+      "$description": "推不出：无夜间稿，暂跟随语义背景，待核实。"
     },
     "gift-hot-gradient": {
       "$type": "gradient",
@@ -109,7 +110,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "无夜间稿，暂跟随语义背景，待核实。"
+      "$description": "推不出：无夜间稿，暂跟随语义背景，待核实。"
     },
     "gift-label-gradient": {
       "$type": "gradient",
@@ -129,7 +130,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "无夜间稿，暂跟随语义背景，待核实。"
+      "$description": "推不出：无夜间稿，暂跟随语义背景，待核实。"
     }
   }
 }

@@ -117,7 +117,7 @@ function LargeStepper({
 /** 浏览器原生选择态；不画假的光标和选择手柄。失焦或回车后提交有效整数。 */
 function QuantityInput({current,onEdit,label}:{current:number;onEdit:(value:number)=>void;label:string}){
  const [draft,setDraft]=useState(String(current))
- return <input key={current} aria-label={label} inputMode="numeric" type="text" defaultValue={current} onFocus={event=>{setDraft(event.currentTarget.value);event.currentTarget.select()}} onChange={event=>setDraft(event.currentTarget.value)} onBlur={event=>{const value=event.currentTarget.value;if(/^\d+$/.test(value)&&Number.isSafeInteger(Number(value)))onEdit(Number(value));event.currentTarget.value=String(current)}} onKeyDown={event=>{if(event.key==='Enter')event.currentTarget.blur();if(event.key==='Escape'){event.currentTarget.value=String(current);event.currentTarget.blur()}}} data-draft={draft} className="relative text-center type-header-12 text-primary bg-transparent border-none p-0 min-w-0" style={{width:vars.size['32'],height:vars.stepper.cellHeightSmall}}/>
+ return <input key={current} aria-label={label} inputMode="numeric" type="text" defaultValue={current} onFocus={event=>{setDraft(event.currentTarget.value);event.currentTarget.select()}} onChange={event=>setDraft(event.currentTarget.value)} onBlur={event=>{const value=event.currentTarget.value;if(/^\d+$/.test(value)&&Number.isSafeInteger(Number(value)))onEdit(Number(value));event.currentTarget.value=String(current)}} onKeyDown={event=>{if(event.key==='Enter')event.currentTarget.blur();if(event.key==='Escape'){event.currentTarget.value=String(current);event.currentTarget.blur()}}} data-draft={draft} className="absolute left-0 top-1/2 -translate-y-1/2 text-center type-header-12 text-primary bg-transparent border-none p-0 min-w-0" style={{width:vars.size['32'],height:vars.size['44']}}/>
 }
 
 function SmallStepper({
@@ -145,7 +145,7 @@ function SmallStepper({
   onIncrement: () => void
   className?: string
 }) {
-  const overlap: CSSProperties = { marginRight: `calc(${vars.size['0-5']} * -1)` }
+  const overlap: CSSProperties = { marginRight: compact ? 0 : `calc(${vars.size['0-5']} * -1)` }
   // 每格 0.5px 描边用内侧阴影画，不用 CSS border（接手整修 A）：Chromium 在 1 倍屏上把 0.5px 的 border 取整成 1px，而减号/加号的
   // hit-area-min-s/-e 的 ::before 容纳块是 padding box，钉死的那一侧会缩进 1px，上下探出去的热区在格子外沿缺 1px
   //（packages/ui/test/browser/outline-hit-area.test.tsx 量到）。相邻格仍用 -0.5px 负边距叠合，两格的阴影落在同一条 0.5px 上
@@ -162,12 +162,12 @@ function SmallStepper({
         aria-disabled={boundaryAriaDisabled(disabled, atMin)}
         onPress={onDecrement}
         aria-label={decreaseLabel}
-        className="hit-area-min-s relative inline-flex w-24 shrink-0 items-center justify-center rounded-l-12"
+        className="hit-area-min-s relative inline-flex text-center w-24 shrink-0 items-center justify-center rounded-l-12"
         style={{ ...cellBase, ...overlap }}
       >
         <Icon name="Minuses" size={12} className={iconColorClass(disabled || atMin)} />
       </Pressable>
-      <div className={`inline-flex shrink-0 items-center justify-center ${compact?'':'px-10 py-2'}`} style={{ ...cellBase, ...overlap,width:compact?vars.size['32']:undefined }}>
+      <div className={`relative inline-flex shrink-0 items-center justify-center ${compact?'':'px-10 py-2'}`} style={{ ...cellBase, ...overlap,width:compact?vars.size['32']:undefined }}>
         {compact&&onEdit&&!disabled?<QuantityInput key={current} current={current} onEdit={onEdit} label={increaseLabel.replace('增加','修改')}/>:<span aria-live="polite" aria-atomic="true" className={`${compact?'type-header-12':'type-header-14'} text-primary whitespace-nowrap select-none`}>{current}</span>}
       </div>
       <Pressable
@@ -175,7 +175,7 @@ function SmallStepper({
         aria-disabled={boundaryAriaDisabled(disabled, atMax)}
         onPress={onIncrement}
         aria-label={increaseLabel}
-        className="hit-area-min-e relative inline-flex w-24 shrink-0 items-center justify-center rounded-r-12"
+        className="hit-area-min-e relative inline-flex text-center w-24 shrink-0 items-center justify-center rounded-r-12"
         style={cellBase}
       >
         <Icon name="Pluses" size={12} className={iconColorClass(disabled || atMax)} />
@@ -190,12 +190,12 @@ function ShoppingStepper({ current, disabled, atMin, atMax, decreaseLabel, incre
   const minusColor = disabled || atMin ? vars.cartButton.disabledFill : vars.cartButton.fill
   return (
     <div {...markers} data-ddmc-stepper-variant="shopping" className={['inline-flex w-max items-center', className].filter(Boolean).join(' ')} style={{ minWidth: vars.stepper.shoppingMinWidth, height: vars.cartButton.sizeMedium }}>
-      <Pressable disabled={disabled} aria-disabled={boundaryAriaDisabled(disabled, atMin)} onPress={onDecrement} aria-label={decreaseLabel} className="hit-area-min-s relative inline-flex shrink-0 items-center justify-center text-center" style={{ ...buttonStyle, color: minusColor }}>
+      <Pressable disabled={disabled} aria-disabled={boundaryAriaDisabled(disabled, atMin)} onPress={onDecrement} aria-label={decreaseLabel} className="hit-area-min-s relative inline-flex text-center shrink-0 items-center justify-center text-center" style={{ ...buttonStyle, color: minusColor }}>
         <span aria-hidden className="ddmc-stepper-shopping-shape ddmc-stepper-shopping-outline" />
         <Icon name="Minuses" size={14} className="relative" />
       </Pressable>
       <span aria-live="polite" aria-atomic="true" className="flex-1 text-center type-header-14 text-primary whitespace-nowrap select-none" style={{ minWidth: `calc(${vars.stepper.shoppingMinWidth} - ${vars.cartButton.sizeMedium} - ${vars.cartButton.sizeMedium})` }}>{current}</span>
-      <Pressable disabled={disabled} aria-disabled={boundaryAriaDisabled(disabled, atMax)} onPress={onIncrement} aria-label={increaseLabel} className="hit-area-min-e relative inline-flex shrink-0 items-center justify-center text-center" style={{ ...buttonStyle, color: disabled || atMax ? vars.cartButton.disabledFill : vars.cartButton.fill }}>
+      <Pressable disabled={disabled} aria-disabled={boundaryAriaDisabled(disabled, atMax)} onPress={onIncrement} aria-label={increaseLabel} className="hit-area-min-e relative inline-flex text-center shrink-0 items-center justify-center text-center" style={{ ...buttonStyle, color: disabled || atMax ? vars.cartButton.disabledFill : vars.cartButton.fill }}>
         <span aria-hidden className="ddmc-stepper-shopping-shape" />
         <Icon name="Pluses" size={14} className="relative icon-inverse" />
       </Pressable>

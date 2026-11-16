@@ -543,6 +543,7 @@ describe('设计负责人 2026-10-14 的决定：分割线、金色标签描边�
    * 加上同时画普通券左右分区虚线的普通券描边
    */
   const DIVIDERS = [
+    'cart-gift-bar.border',
     'checkout-address-delivery.remark-border', 'checkout-price-detail.subtotal-border', 'coupon-card.divider', 'coupon-card.member-divider',
     'coupon-card.regular-border', 'menu.divider', 'order-info-rows.divider', 'order-rider-panel.safety-divider', 'search-bar.divider-bg',
     'tab-bar.top-border',

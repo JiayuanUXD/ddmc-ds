@@ -1,0 +1,87 @@
+{
+  "cart-benefit-card.benefit-action": "#218F47",
+  "cart-benefit-card.benefit-gradient": [
+    {
+      "color": "#D9F6E7",
+      "position": 0
+    },
+    {
+      "color": "#C7F8DB",
+      "position": 1
+    }
+  ],
+  "cart-benefit-card.benefit-light-gradient": [
+    {
+      "color": "#FFFFFF",
+      "position": 0.48869
+    },
+    {
+      "color": "#F4FFF8",
+      "position": 1
+    }
+  ],
+  "cart-benefit-card.gift-gold-gradient": [
+    {
+      "color": "#FFF1D8",
+      "position": 0.15338
+    },
+    {
+      "color": "#F6DEB3",
+      "position": 0.70043
+    }
+  ],
+  "cart-benefit-card.gift-hot-gradient": [
+    {
+      "color": "#FF5D3E",
+      "position": 0
+    },
+    {
+      "color": "#F92800",
+      "position": 1
+    }
+  ],
+  "cart-benefit-card.gift-label-gradient": [
+    {
+      "color": "rgba(255,238,198,0.85)",
+      "position": 0
+    },
+    {
+      "color": "rgba(254,247,231,0.85)",
+      "position": 1
+    }
+  ],
+  "cart-benefit-card.newcomer-gradient": [
+    {
+      "color": "#FFF6EE",
+      "position": 0
+    },
+    {
+      "color": "#FFF0ED",
+      "position": 1
+    }
+  ],
+  "cart-exchange.caption-gradient": [
+    {
+      "color": "rgba(248, 248, 248, 0.45)",
+      "position": 0
+    },
+    {
+      "color": "#FFFFFF",
+      "position": 1
+    }
+  ],
+  "cart-gift-bar.border": "#B8E6C6",
+  "cart-gift-card.selected-bg": "#FEF8E4",
+  "cart-gift-card.tag-bg": "#FFF4CB",
+  "cart-gift-card.tag-border": "#FFE796",
+  "cart-gift-card.tag-text": "#955931",
+  "cart-product-card.delivery-blue": "#2FAEE6",
+  "cart-product-card.subscription-bg": "rgba(255,77,46,0.04)",
+  "cart-product-card.subscription-price": "#FF4E15",
+  "cart-product-card.subscription-tag": "#FF602E",
+  "cart-product-card.subscription-text": "#BF4E2A",
+  "floating-action.close-fill": "#CCCCCC",
+  "guide-bubble.background": "rgba(0,0,0,0.5)",
+  "price.unavailable-text": "#FF9899",
+  "tag.speech-border": "rgba(255,255,255,0.93)"
+}

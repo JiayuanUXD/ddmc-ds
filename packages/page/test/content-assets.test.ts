@@ -20,7 +20,7 @@ const ASSETS_DIR = join(CONTENT_ROOT, 'assets')
 const PAGES_DIR = join(CONTENT_ROOT, 'pages')
 const PROVENANCE_FILE = join(ASSETS_DIR, 'PROVENANCE.json')
 const IMAGE = /\.(png|jpe?g|svg|webp)$/i
-const FIGMA_NODE = /^Figma (?:AJikPirZmrpaP59L6Gqhnn|An7YbG0EWIpL2ha3r1Wd0B) I?\d+:\d+/
+const FIGMA_NODE = /^Figma (?:AJikPirZmrpaP59L6Gqhnn|An7YbG0EWIpL2ha3r1Wd0B|Bn9R2vKLyTWAeYNxGyODhq|fucM4mOhsEJgHxHLEqcnhd) I?\d+:\d+/
 
 interface Provenance {
   source: string | null

@@ -32,15 +32,15 @@ export function CartNavigation({address,frequentLabel='我常买',promotion,coup
   <div className="flex flex-wrap items-center" style={{gap:vars.space['9']}}>
    <div className="flex min-w-0 flex-1 items-center" style={{gap:vars.space['18']}}>
     <OptionalPressable onPress={onCartPress} className={`relative hit-area-min-y bg-transparent p-0 whitespace-nowrap ${activeTab==='cart'?'type-header-18 text-primary':'type-standard-14 text-secondary'}`}>购物车</OptionalPressable>
-    <OptionalPressable onPress={onFrequentPress} className="relative hit-area-min-y flex items-center bg-transparent p-0 text-secondary" style={{gap:vars.space['3']}}>
+    <OptionalPressable onPress={onFrequentPress} className="relative hit-area-min-y flex items-center bg-transparent p-0 text-secondary text-left" style={{gap:vars.space['3']}}>
      <span className={`whitespace-nowrap ${activeTab==='frequent'?'type-header-18 text-primary':'type-standard-14'}`}>{frequentLabel}</span>
      {/* 复用基础Tag的speech轮廓；左上角7吸附已有6，差1，按项目吸附规则。 */}
      {activeTab==='cart' && promotion && <Tag variant="solid" color="red" size="14" shape="speech" className="h-14">{promotion}</Tag>}
     </OptionalPressable>
    </div>
    {activeTab==='cart'&&<div className="flex shrink-0 items-center" style={{gap:vars.space['18']}}>
-    <OptionalPressable onPress={onCouponPress} className="relative hit-area-min-y bg-transparent p-0 type-standard-14 text-secondary whitespace-nowrap">优惠券({couponCount})</OptionalPressable>
-    <OptionalPressable onPress={onManagePress} className="relative hit-area-min-y bg-transparent p-0 type-standard-14 text-secondary whitespace-nowrap">{managing?'完成':'管理'}</OptionalPressable>
+    <OptionalPressable onPress={onCouponPress} className="relative hit-area-min-y bg-transparent p-0 type-standard-14 text-secondary whitespace-nowrap text-left">优惠券({couponCount})</OptionalPressable>
+    <OptionalPressable onPress={onManagePress} className="relative hit-area-min-y bg-transparent p-0 type-standard-14 text-secondary whitespace-nowrap text-left">{managing?'完成':'管理'}</OptionalPressable>
    </div>}
   </div>
   {guideText&&<div className="flex justify-end"><GuideBubble text={guideText} onPress={onGuidePress}/></div>}

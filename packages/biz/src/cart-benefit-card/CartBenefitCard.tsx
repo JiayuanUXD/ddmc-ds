@@ -29,7 +29,7 @@ export function CartBenefitCard({variant='guest',benefitKind,membership='guest',
  return <div {...componentMarkers(cartBenefitCardMeta)} className="relative flex items-center rounded-card overflow-hidden" style={{height:`calc(${vars.size['24']} + ${vars.space['9']})`,padding:vars.space['9'],gap:vars.space['6'],backgroundImage:variant==='newcomer'?vars.cartBenefitCard.newcomerGradient:gift||kind==='savings'?vars.cartBenefitCard.benefitGradient:vars.cartBenefitCard.benefitLightGradient}}>
   {variant!=='newcomer'&&<img src={backgroundOverlay} alt="" className="absolute inset-0 w-full h-full object-cover pointer-events-none"/>}
   {variant!=='newcomer'&&<img src={watermark} alt="" className="absolute top-0 pointer-events-none" style={{right:vars.space['32']}}/>}
-  {variant==='guest'&&!isMember&&kind!=='coupons'&&<OptionalPressable onPress={onClose} aria-label="关闭开卡提示" className="relative shrink-0 bg-transparent p-0 text-secondary"><Icon name="Close" size={12}/></OptionalPressable>}
+  {variant==='guest'&&!isMember&&kind!=='coupons'&&<OptionalPressable onPress={onClose} aria-label="关闭开卡提示" className="relative shrink-0 bg-transparent p-0 text-secondary text-left"><Icon name="Close" size={12}/></OptionalPressable>}
   {variant!=='newcomer'&&<img src={member} alt="绿卡" className="relative shrink-0" style={{width:vars.size['20']}}/>}
   <div className="relative flex min-w-0 flex-1 items-center overflow-hidden whitespace-nowrap" style={{gap:vars.space['3']}}>
    {variant==='newcomer'?<><span className="relative rounded-3 overflow-hidden px-3 type-header-10 text-inverse"><img src={newcomerBackground} alt="" className="absolute inset-0 w-full h-full object-cover"/><span className="relative">新人专享</span></span><span className="type-standard-12 text-primary">{benefitText??'首单免基础配送费'}</span></>:<>
@@ -39,6 +39,6 @@ export function CartBenefitCard({variant='guest',benefitKind,membership='guest',
    {images.map((src,i)=><img key={i} src={src} alt="权益商品" className="shrink-0 rounded-9 object-contain" style={{width:vars.size['24'],height:vars.size['24']}}/>)}
    </>}
   </div>
-  {variant!=='newcomer'&&<OptionalPressable onPress={onPress} aria-label={action||'查看开卡礼'} className="relative flex shrink-0 items-center bg-transparent p-0 type-standard-12" style={{gap:vars.space['3'],color:vars.cartBenefitCard.benefitAction}}>{action}<Icon name="Right 2" size={12}/></OptionalPressable>}
+  {variant!=='newcomer'&&<OptionalPressable onPress={onPress} aria-label={action||'查看开卡礼'} className="relative flex shrink-0 items-center bg-transparent p-0 type-standard-12 text-left" style={{gap:vars.space['3'],color:vars.cartBenefitCard.benefitAction}}>{action}<Icon name="Right 2" size={12}/></OptionalPressable>}
  </div>
 }
