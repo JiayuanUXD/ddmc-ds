@@ -24,9 +24,39 @@
     "height": 30,
     "fillsScreen": false
   },
+  "CartBenefitCard": {
+    "width": 372,
+    "height": 33,
+    "fillsScreen": false
+  },
   "CartButton": {
     "width": 26,
     "height": 26,
+    "fillsScreen": false
+  },
+  "CartExchange": {
+    "width": 372,
+    "height": 166,
+    "fillsScreen": false
+  },
+  "CartFloatingActions": {
+    "width": 390,
+    "height": 844,
+    "fillsScreen": true
+  },
+  "CartFrequentPurchase": {
+    "width": 390,
+    "height": 152,
+    "fillsScreen": false
+  },
+  "CartGiftBar": {
+    "width": 390,
+    "height": 37,
+    "fillsScreen": false
+  },
+  "CartGiftCard": {
+    "width": 317,
+    "height": 40,
     "fillsScreen": false
   },
   "CartHeader": {
@@ -36,7 +66,22 @@
   },
   "CartItemGroup": {
     "width": 372,
-    "height": 233,
+    "height": 239,
+    "fillsScreen": false
+  },
+  "CartNavigation": {
+    "width": 372,
+    "height": 42,
+    "fillsScreen": false
+  },
+  "CartProductCard": {
+    "width": 390,
+    "height": 93,
+    "fillsScreen": false
+  },
+  "CartRecommendations": {
+    "width": 372,
+    "height": 721,
     "fillsScreen": false
   },
   "CartSettleBar": {
@@ -104,14 +149,29 @@
     "height": 16,
     "fillsScreen": false
   },
+  "EmptyState": {
+    "width": 390,
+    "height": 238,
+    "fillsScreen": false
+  },
   "Faq": {
     "width": 372,
     "height": 169,
     "fillsScreen": false
   },
+  "FloatingAction": {
+    "width": 44,
+    "height": 44,
+    "fillsScreen": false
+  },
   "FrenzyPriceTag": {
     "width": 241,
     "height": 16,
+    "fillsScreen": false
+  },
+  "GuideBubble": {
+    "width": 93,
+    "height": 23,
     "fillsScreen": false
   },
   "HomeBanner": {
@@ -270,8 +330,8 @@
     "fillsScreen": false
   },
   "Price": {
-    "width": 85,
-    "height": 23,
+    "width": 60,
+    "height": 13,
     "fillsScreen": false
   },
   "PriceEstimate": {
@@ -297,6 +357,11 @@
   "ProductGallery": {
     "width": 390,
     "height": 390,
+    "fillsScreen": false
+  },
+  "ProductImage": {
+    "width": 75,
+    "height": 75,
     "fillsScreen": false
   },
   "ProductInfoList": {
@@ -415,8 +480,8 @@
     "fillsScreen": false
   },
   "Stepper": {
-    "width": 82,
-    "height": 26,
+    "width": 80,
+    "height": 23,
     "fillsScreen": false
   },
   "Swiper": {

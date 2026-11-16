@@ -977,6 +977,8 @@ describe('悬停与光标', () => {
     const screen = await renderAt('/components/Button')
     const toc = screen.getByRole('navigation', { name: '本页目录' })
     await expect.poll(() => toc.element().querySelectorAll('a').length, LAZY_WAIT).toBeGreaterThan(2)
+    // 等滚动定位 effect 标出当前项，再选未激活项；否则刚取到的「用法」可能在断言前成为当前项。
+    await expect.poll(() => toc.element().querySelector('a[aria-current="location"]'), LAZY_WAIT).not.toBeNull()
     // 未选中的导航文字用 docs.color.fg-nav（原始灰 #737373，设计负责人 2026-09-30 决定 D2），不再是次级文字色。预期值由设计变量说：
     // 用一个临时元素带上 var(--docs-color-fg-nav) 量出来（不再为它专门留一个没人用的 .docs-fg-nav 类）
     const fg = colorOfClass('docs-fg')

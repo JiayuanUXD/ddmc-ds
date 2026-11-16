@@ -10,6 +10,17 @@
           "provisional": true
         }
       }
+    },
+    "arrow-color": {
+      "$type": "color",
+      "$value": "{color.neutral.900}",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8436:26705，回顶箭头位于固定白色SVG底图上，保持深色确保可读，待所有者确认。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "回顶箭头·固定浅色底图前景",
+          "provisional": true
+        }
+      }
     }
   }
 }

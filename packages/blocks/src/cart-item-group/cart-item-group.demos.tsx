@@ -14,14 +14,14 @@ import { cartItemGroupBlock } from './index.js'
 function ActivityExample({name}:{name:string}){
  const variant=cartItemGroupBlock.variants!.find(v=>v.name===name)!
  const props=cartItemGroupBlock.props.parse(variant.props)
- return cartItemGroupBlock.render({...props,items:props.items.map(item=>({...item,image:sodaImage})),gifts:props.gifts?.map(gift=>({...gift,image:giftImage}))},{id:name,emit:()=>{},handler:()=>undefined})
+ return cartItemGroupBlock.render({...props,items:props.items.map(item=>({...item,image:sodaImage})),gifts:props.gifts?.map(gift=>({...gift,image:giftImage,imageFit:'cover'}))},{id:name,emit:()=>{},handler:()=>undefined})
 }
 function SourceFloor({name}:{name:string}){
  const v=cartItemGroupBlock.variants!.find(v=>v.name===name)!
  const props=cartItemGroupBlock.props.parse(v.props)
  const imageOf=(kind?:string)=>kind==='blind-box'?blindBox:kind==='coupon'?couponGift:kind==='free-vegetable'?sodaImage:sourceGift
- const giftOf=(gift:NonNullable<typeof props.gifts>[number])=>({...gift,image:imageOf(gift.kind),imageBadge:gift.imageBadge?cold:undefined,imageBadgeLabel:undefined,soldOutSummary:gift.soldOutSummary?{...gift.soldOutSummary,images:[soldOut,soldOut]}:undefined})
- return <div style={{width:vars.layout.screen.width}}>{cartItemGroupBlock.render({...props,gifts:props.gifts?.map(giftOf),items:props.items.map(item=>({...item,image:sodaImage,rowGift:item.rowGift?{...item.rowGift,image:sourceGift,imageBadge:cold,imageBadgeLabel:undefined}:undefined}))},{id:name,emit:()=>{},handler:()=>undefined})}</div>
+ const giftOf=(gift:NonNullable<typeof props.gifts>[number])=>({...gift,image:gift.title.includes('小锤')?giftImage:imageOf(gift.kind),imageFit:gift.title.includes('小锤')?'cover' as const:gift.imageFit,imageBadge:gift.imageBadge?cold:undefined,imageBadgeLabel:undefined,soldOutSummary:gift.soldOutSummary?{...gift.soldOutSummary,images:[soldOut,soldOut]}:undefined})
+ return <div style={{width:vars.layout.screen.width}}>{cartItemGroupBlock.render({...props,gifts:props.gifts?.map(giftOf),items:props.items.map(item=>({...item,image:sodaImage,rowGift:item.rowGift?{...item.rowGift,image:item.rowGift.title.includes('小锤')?giftImage:sourceGift,imageFit:item.rowGift.title.includes('小锤')?'cover' as const:item.rowGift.imageFit,imageBadge:cold,imageBadgeLabel:undefined}:undefined}))},{id:name,emit:()=>{},handler:()=>undefined})}</div>
 }
 export const demos: Demo[] = [
   {

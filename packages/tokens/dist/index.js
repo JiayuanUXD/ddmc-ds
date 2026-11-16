@@ -405,6 +405,7 @@ export const vars = {
     "questionTagBg": "var(--faq-question-tag-bg)"
   },
   "floatingAction": {
+    "arrowColor": "var(--floating-action-arrow-color)",
     "closeFill": "var(--floating-action-close-fill)"
   },
   "frenzyPriceTag": {
@@ -2056,6 +2057,7 @@ export const values = {
     "questionTagBg": "#FFB51C"
   },
   "floatingAction": {
+    "arrowColor": "#1A1A1A",
     "closeFill": "#CCCCCC"
   },
   "font": {
@@ -4879,6 +4881,7 @@ export const values = {
       "questionTagBg": "#FFB51C"
     },
     "floatingAction": {
+      "arrowColor": "#1A1A1A",
       "closeFill": "#CCCCCC"
     },
     "frenzyPriceTag": {

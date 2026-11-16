@@ -317,6 +317,7 @@
   --faq-answer-tag-padding-y: 3.5px;
   --faq-card-bg: #FAFAFC;
   --faq-question-tag-bg: #FFB51C;
+  --floating-action-arrow-color: #1A1A1A;
   --floating-action-close-fill: #CCCCCC;
   --frenzy-price-tag-badge-gradient: linear-gradient(90deg, #FF8080 0%, #FF3133 100%);
   --frenzy-price-tag-badge-text: 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;

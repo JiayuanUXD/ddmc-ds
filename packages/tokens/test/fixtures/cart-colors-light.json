@@ -83,5 +83,6 @@
   "floating-action.close-fill": "#CCCCCC",
   "guide-bubble.background": "rgba(0,0,0,0.5)",
   "price.unavailable-text": "#FF9899",
-  "tag.speech-border": "rgba(255,255,255,0.93)"
+  "tag.speech-border": "rgba(255,255,255,0.93)",
+  "floating-action.arrow-color": "#1A1A1A"
 }

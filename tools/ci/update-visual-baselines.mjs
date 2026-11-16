@@ -8,10 +8,14 @@ const run = (command, args) => {
 }
 run('pnpm', ['install', '--frozen-lockfile'])
 run('pnpm', ['tokens:build'])
-for (const [pkg, file] of [
-  ['ui', 'components.test.tsx'], ['biz', 'components.test.tsx'], ['blocks', 'blocks.test.tsx'],
-]) run('pnpm', ['--filter', `@ddmc-ds/${pkg}`, 'exec', 'vitest', 'run', '--project', 'browser', '-u', `test/browser/${file}`, '-t', '截图基准'])
-run('pnpm', ['--filter', '@ddmc-ds/page', 'exec', 'vitest', 'run', '--project', 'browser', '-u', 'test/browser/page-dark.test.tsx', '-t', '整页暗色截图基准'])
+const scope=process.env.VISUAL_BASELINE_SCOPE??'all'
+if(!['all','cart-review'].includes(scope)) throw new Error('未知截图范围')
+for (const [pkg, file, pattern] of [
+  ['ui', 'components.test.tsx', scope==='all'?'截图基准':'截图基准.*floating-action'],
+  ['biz', 'components.test.tsx', scope==='all'?'截图基准':'截图基准.*cart-(gift-card|floating-actions)'],
+  ['blocks', 'blocks.test.tsx', scope==='all'?'截图基准':'截图基准.*cart-(item-group|exchange)'],
+]) run('pnpm', ['--filter', `@ddmc-ds/${pkg}`, 'exec', 'vitest', 'run', `test/browser/${file}`, '--project', 'browser', '--update=true', '-t', pattern])
+run('pnpm', ['--filter', '@ddmc-ds/page', 'exec', 'vitest', 'run', 'test/browser/page-dark.test.tsx', '--project', 'browser', '--update=true', '-t', '整页暗色截图基准'])
 run('pnpm', ['docs:thumbnails'])
 const tracked = spawnSync('git', ['diff', '--name-only'], { encoding: 'utf8' }).stdout.trim().split('\n')
 const added = spawnSync('git', ['ls-files', '--others', '--exclude-standard'], { encoding: 'utf8' }).stdout.trim().split('\n')

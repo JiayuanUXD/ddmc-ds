@@ -10,12 +10,14 @@ function line(screen:RenderResult,id:string){const el=screen.container.querySele
 function checkbox(screen:RenderResult,id:string){return page.elementLocator(line(screen,id).querySelector('[role="checkbox"]')!)}
 function plus(screen:RenderResult,id:string){return page.elementLocator(line(screen,id).querySelector('button[aria-label^="增加"]')!)}
 function all(screen:RenderResult){return screen.getByRole('checkbox',{name:'全选购物车所有商品'})}
+function badge(screen:RenderResult){return screen.getByRole('tab',{name:/购物车/}).element().querySelector('[data-ddmc-component="Badge"]')?.textContent}
 function exchange(screen:RenderResult){return screen.container.querySelector('[data-ddmc-block="CartExchange"]')?.textContent??''}
 
 describe('新版购物车：跨楼层选择、数量、结算与换购资格',()=>{
  it('默认是穷举页：普通商品和换购报价合计153.20，赠品不计费，失效区位于最后',async()=>{
   const screen=await renderRealPage('cart')
   await expect.poll(()=>total(screen)).toBe('¥153.20')
+  expect(badge(screen)).toBe('8')
   expect(bar(screen).textContent).toContain('去结算(7)')
   expect(screen.container.querySelectorAll('[role="radio"]')).toHaveLength(0)
   expect(screen.container.querySelector('[data-ddmc-block="CartExchange"]')).not.toBeNull()
@@ -23,9 +25,9 @@ describe('新版购物车：跨楼层选择、数量、结算与换购资格',()
  })
  it('组合装数量2→3：合计增加8.90，勾选取消后扣除该行三件的26.70',async()=>{
   const screen=await renderRealPage('cart');await expect.poll(()=>total(screen)).toBe('¥153.20')
-  await plus(screen,'order-gift-parent').click();await expect.poll(()=>total(screen)).toBe('¥162.10')
+  await plus(screen,'order-gift-parent').click();await expect.poll(()=>total(screen)).toBe('¥162.10');expect(badge(screen)).toBe('9')
   await checkbox(screen,'order-gift-parent').click();await expect.poll(()=>total(screen)).toBe('¥135.40')
-  await expect.element(checkbox(screen,'order-gift-parent')).toHaveAttribute('aria-checked','false')
+  await expect.element(checkbox(screen,'order-gift-parent')).toHaveAttribute('aria-checked','false');expect(badge(screen)).toBe('9')
  })
  it('全选、取消全选：所有可结算行同步，零元时结算禁用；无效品保持不可选',async()=>{
   const screen=await renderRealPage('cart');await all(screen).click();await expect.element(all(screen)).toHaveAttribute('aria-checked','true')
