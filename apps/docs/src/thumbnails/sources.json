@@ -147,16 +147,16 @@
       "demo": "default",
       "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/cart-floating-actions-default-chromium-darwin.png",
       "demoHash": "d9cecc0ebee27403ddfa800b2ba128ec6bd0c17792b278fccaf3347689e72c5b",
-      "baselineHash": "71ac5da494c47966fa4e425554bf383da21070d39e3cf99700f4efbb5db87dcc",
-      "pixelWidth": 274,
+      "baselineHash": "6ce20d35eb9c4920eb4ae7067674a7473c9b4ed053c2599d766e6d0d5fa099b1",
+      "pixelWidth": 1053,
       "pixelHeight": 594,
-      "webpHash": "c383e39a3e1596fd0eb116ebbaa85ea9954057991b8a9849846227495e6878d6",
+      "webpHash": "3ce0c593b8470127ef56827068737096505ee53587f328add2fb6028b124ea1f",
       "dark": {
         "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/cart-floating-actions-default-dark-chromium-darwin.png",
-        "baselineHash": "5432a78ef8607a29568ba1c838e3ccebc4f548985b7ac4f454d10e6396ba9c80",
-        "pixelWidth": 274,
+        "baselineHash": "58dc0a057c94632af7de52a30df7a9a1fd180a341a7d3e19590fa1bbd874da8b",
+        "pixelWidth": 1053,
         "pixelHeight": 594,
-        "webpHash": "af475d15a687cdc7df749ecda799a44d73b90f706cb3e60bb39cc70dbdddb300"
+        "webpHash": "c18fb308adbec4b6faec372cec25844b4ff873b2ba703a797e71f00955a12cc8"
       }
     },
     "CartFrequentPurchase": {

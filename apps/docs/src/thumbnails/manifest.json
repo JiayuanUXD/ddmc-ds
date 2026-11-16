@@ -41,8 +41,8 @@
   },
   "CartFloatingActions": {
     "width": 390,
-    "height": 844,
-    "fillsScreen": true
+    "height": 220,
+    "fillsScreen": false
   },
   "CartFrequentPurchase": {
     "width": 390,
