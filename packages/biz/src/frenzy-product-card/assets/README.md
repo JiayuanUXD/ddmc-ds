@@ -20,3 +20,8 @@
 - member-leaf.svg：4110:31139 的会员价叶片字形。
 
 2026-11-12 按用户反馈：list-price-bg.svg、exclusive-price-bg.svg 不再用于渲染，红色价格底改由 frenzy-product-card.list-price-gradient 绘制；list-buy.svg 继续作为原始抢字、闪电与浅黄底装饰切图，不另叠加边框。
+
+
+2026-11-17 补充（Figma qnVwwUMzep6qH9JTRcfC4m，get_design_context 原始 SVG，未改写）：
+- progress-track.svg：4030:151950 有货进度底；填充按原稿用代码绘制，以保持动态比例下的圆角半径。
+- compact-sold-out.svg：4164:272370 泳道商卡全部售罄图片蒙层；「抢光了」仍用代码文字展示。

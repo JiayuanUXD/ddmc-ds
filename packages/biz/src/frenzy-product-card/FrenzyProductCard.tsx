@@ -7,6 +7,7 @@ import { FrenzyListCard } from './FrenzyListCard.js'
 import compactBuy from './assets/compact-buy.svg'
 import lowPriceIcon from '../product-card/assets/tag-low-price-icon.svg'
 import memberLeaf from './assets/member-leaf.svg'
+import compactSoldOut from './assets/compact-sold-out.svg'
 
 export interface FrenzyProductCardProps {
   layout?: 'compact' | 'list'
@@ -32,6 +33,7 @@ export interface FrenzyProductCardProps {
   tags?: string[]
   onPress?: (payload: { title: string; price: string }) => void
   onBuyPress?: (payload: { title: string; price: string }) => void
+  onBuyReject?: (payload: { title: string; price: string; reason: 'sold-out' | 'order-completed' }) => void
 }
 
 /** 新版疯抢商卡；保留商品导航和购买两个独立目标，避免嵌套按钮。 */
@@ -41,6 +43,11 @@ export function FrenzyProductCard({
 }: FrenzyProductCardProps) {
   const compact = layout === 'compact'
   const payload = { title, price }
+  const compactUnavailable = Boolean(listProps.outOfStock || listProps.campaignStock === 'sold-out')
+  const compactMuted = compactUnavailable || listProps.orderCompleted
+  const compactBuyPress = compactUnavailable || listProps.orderCompleted
+    ? listProps.onBuyReject && (() => listProps.onBuyReject!({ ...payload, reason: compactUnavailable ? 'sold-out' : 'order-completed' }))
+    : onBuyPress && (() => onBuyPress(payload))
   const [integer, fraction] = price.split('.')
   return (
     <article {...componentMarkers(frenzyProductCardMeta)} data-layout={layout} data-list-style={compact ? undefined : listStyle}
@@ -56,6 +63,10 @@ export function FrenzyProductCard({
         style={{ display: 'block', position: 'relative', flexShrink: 0, textAlign: 'left',
           width: '100%', height: vars.frenzyProductCard.compactWidth, background: vars.color.bg.card, borderRadius: vars.radius['6'] }}>
         <img src={image} alt={onPress ? '' : title} style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', borderRadius: vars.radius['6'] }} />
+        {listProps.outOfStock && <span style={{ position: 'absolute', inset: 0, pointerEvents: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <img src={compactSoldOut} alt="" style={{ position: 'absolute', inset: 0, display: 'block' }} />
+          <span style={{ position: 'relative', borderRadius: vars.radius.full, padding: `${vars.space['5']} ${vars.space['12']}`, background: vars.productCard.outOfStockOverlayBg, color: vars.color.text.inverse, font: vars.text.standard['12'] }}>抢光了</span>
+        </span>}
         {channelLabel && <span style={{ position: 'absolute', top: 0, left: 0,
           borderTopLeftRadius: vars.radius['6'], borderBottomRightRadius: vars.radius['6'],
           padding: vars.space['3'], font: vars.frenzyProductCard.channelText,
@@ -85,7 +96,7 @@ export function FrenzyProductCard({
           height: vars.size['32'],
           borderRadius: vars.radius.full, background: vars.color.price.default,
           paddingLeft: vars.space['6'], paddingRight: vars.space['3'],
-          boxSizing: 'border-box', color: vars.color.text.inverse }}>
+          boxSizing: 'border-box', color: vars.color.text.inverse, opacity: compactMuted ? vars.opacity.disabled : undefined }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', minWidth: 0, overflow: 'hidden' }}>
             <span aria-label={`疯抢价 ${price} 元${unit ?? ''}`} style={{ whiteSpace: 'nowrap', font: vars.text.price['14'] }}>
               <span style={{ font: vars.text.price['12'] }}>¥</span>{integer}
@@ -97,7 +108,7 @@ export function FrenzyProductCard({
               font: vars.text.standard['10'],
               opacity: vars.frenzyProductCard.originalOpacity }}>¥{originalPrice}</del>}
           </div>
-          <OptionalPressable aria-label={`抢购${title}`} onPress={onBuyPress && (() => onBuyPress(payload))}
+          <OptionalPressable aria-label={`抢购${title}`} onPress={compactBuyPress}
             className="hit-area-min-y" style={{ pointerEvents: 'auto', position: 'relative', display: 'block', flexShrink: 0,
               width: vars.frenzyProductCard.compactBuySize,
               height: vars.frenzyProductCard.compactBuySize }}>

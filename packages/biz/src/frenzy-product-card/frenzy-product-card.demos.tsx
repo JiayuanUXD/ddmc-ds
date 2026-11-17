@@ -12,7 +12,7 @@ import toast from './assets/toast.png'
 
 
 /** 预览购物车独立于真实业务；先记录数量和计价方式，再显示返回提示。 */
-export function PurchaseCard({ limit, initialCount = 0, onBuyPress, ...props }: FrenzyProductCardProps & { limit?: number; initialCount?: number }) {
+export function PurchaseCard({ limit, initialCount = 0, onBuyPress, onBuyReject, ...props }: FrenzyProductCardProps & { limit?: number; initialCount?: number }) {
   const [cart, setCart] = useState({ count: initialCount, priceBasis: '频道价' })
   function add(payload: { title: string; price: string }) {
     const overLimit = limit !== undefined && cart.count >= limit
@@ -20,7 +20,7 @@ export function PurchaseCard({ limit, initialCount = 0, onBuyPress, ...props }: 
     onBuyPress?.(payload)
     showToast(overLimit ? '已超优惠件数，将以「非专享价」加购' : limit !== undefined ? `加购成功，频道价限购${limit}件哟` : '加购成功')
   }
-  return <div><FrenzyProductCard {...props} onBuyPress={add} />{cart.count > initialCount && <output aria-live="polite" style={{ display: 'block', font: vars.text.standard['10'], color: vars.color.text.tertiary }}>示例购物车：{cart.count}件 · {cart.priceBasis}（本地演示）</output>}</div>
+  return <div><FrenzyProductCard {...props} onBuyPress={add} onBuyReject={(payload) => { onBuyReject?.(payload); showToast(payload.reason === 'sold-out' ? '商品已抢光，看看别的吧' : '该商品频道价限购1件，更多购买可至频道外加购') }} />{cart.count > initialCount && <output aria-live="polite" style={{ display: 'block', font: vars.text.standard['10'], color: vars.color.text.tertiary }}>示例购物车：{cart.count}件 · {cart.priceBasis}（本地演示）</output>}</div>
 }
 
 function InteractiveCard({ listStyle = 'flush', onPress, onBuyPress }: { listStyle?: FrenzyProductCardProps['listStyle']; onPress: () => void; onBuyPress: () => void }) {
@@ -42,6 +42,9 @@ export const demos: Demo[] = [
   { name: 'campaign-sold-out', label: '通栏商卡 · 活动库存售罄', render: () => <PurchaseCard {...listProduct} image={berries} title="泰国山竹 500g" priceType="channel" campaignStock="sold-out" progress={{ value: 1, text: '已抢光' }} tags={['近21天低价']} /> },
   { name: 'channel-sold-out', label: '通栏商卡 · 专享价，全部库存售罄', render: () => <PurchaseCard {...listProduct} image={berries} title="泰国山竹 500g" priceType="channel" outOfStock tags={['近21天低价']} /> },
 
+  { name: 'compact-order-completed', label: '泳道商卡 · 活动有库存，已完单', render: () => <PurchaseCard image={berries} title="18mm+啵啵脆蓝莓100g" price="15.8" originalPrice="18.8" channelLabel="频道专享价" benefit="低至4折" orderCompleted /> },
+  { name: 'compact-campaign-sold-out', label: '泳道商卡 · 活动库存已售罄', render: () => <PurchaseCard image={berries} title="18mm+啵啵脆蓝莓100g" price="15.8" originalPrice="18.8" channelLabel="频道专享价" benefit="低至4折" campaignStock="sold-out" /> },
+  { name: 'compact-sold-out', label: '泳道商卡 · 所有库存售罄', render: () => <PurchaseCard image={berries} title="18mm+啵啵脆蓝莓100g" price="15.8" originalPrice="18.8" channelLabel="频道专享价" benefit="低至4折" outOfStock /> },
   { name: 'compact', label: '秒杀小卡', render: () => <PurchaseCard image={berries} title="泰国山竹 山竹" price="15.8" originalPrice="18.8" tags={['近14天低价']} channelLabel="频道专享价" /> },
   { name: 'list', label: '通栏商卡（四周无间距）', render: () => <PurchaseCard {...listProduct} /> },
   { name: 'default', label: '默认可售态', render: () => <PurchaseCard image={berries} title="泰国山竹 500g" price="15.8" tags={['低至6.5折', '仅剩10件']} /> },

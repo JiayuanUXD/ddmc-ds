@@ -33,6 +33,17 @@ describe('FrenzyProductCard 独立交互目标', () => {
 })
 
 describe.each(['card', 'flush'] as const)('疯抢库存与售后入口（%s）', (listStyle) => {
+ it.each(['available', 'sold-out'] as const)('完单不改变 %s 库存进度条的颜色、比例和文案', async (campaignStock) => {
+  const s = await render(<div>{[false, true].map(orderCompleted => <FrenzyProductCard key={String(orderCompleted)} {...product} layout="list" listStyle={listStyle} priceType="channel" campaignStock={campaignStock} orderCompleted={orderCompleted} progress={{ value: 0.6, text: '仅剩10件' }} />)}</div>)
+  const bars = [...s.container.querySelectorAll('[role="progressbar"]')]
+  const appearance = bars.map(bar => {
+   const fill = bar.querySelector('[data-progress-fill]')!
+   return { background: getComputedStyle(bar).backgroundColor, color: getComputedStyle(bar).color, fill: getComputedStyle(fill).backgroundColor, opacity: getComputedStyle(fill).opacity, width: fill.getBoundingClientRect().width, text: bar.textContent, value: bar.getAttribute('aria-valuenow') }
+  })
+  expect(appearance[0]).toEqual(appearance[1])
+  expect(appearance[0]!.opacity).toBe('1')
+  expect(appearance[0]!.fill).toBe('rgb(255, 49, 51)')
+ })
  it('全部库存售罄时购买不可用，到货提醒与找相似分别触发', async () => {
   const onBuyPress = vi.fn(), onRemindPress = vi.fn(), onSimilarPress = vi.fn(), onPress = vi.fn()
   const s = await render(<FrenzyProductCard {...product} layout="list" listStyle={listStyle} outOfStock onPress={onPress} onBuyPress={onBuyPress} onRemindPress={onRemindPress} onSimilarPress={onSimilarPress} />)
@@ -62,6 +73,28 @@ describe.each(['card', 'flush'] as const)('疯抢库存与售后入口（%s）',
 
 
 describe('疯抢加购反馈与固定布局', () => {
+ it.each([
+  { orderCompleted: true, reason: 'order-completed' },
+  { campaignStock: 'sold-out' as const, reason: 'sold-out' },
+  { outOfStock: true, reason: 'sold-out' },
+ ])('泳道卡不可购买时只反馈 $reason，不修改示例购物车', async ({ reason, ...state }) => {
+  const onBuyPress = vi.fn(), onBuyReject = vi.fn()
+  const s = await render(<PurchaseCard {...product} {...state} channelLabel="频道专享价" benefit="低至4折" onBuyPress={onBuyPress} onBuyReject={onBuyReject} />)
+  await s.getByRole('button', { name: `抢购${product.title}` }).click()
+  expect(onBuyPress).not.toHaveBeenCalled()
+  expect(onBuyReject).toHaveBeenCalledExactlyOnceWith({ title: product.title, price: product.price, reason })
+  expect(s.container.querySelector('output')).toBeNull()
+  await expect.element(page.getByText(reason === 'sold-out' ? '商品已抢光，看看别的吧' : '该商品频道价限购1件，更多购买可至频道外加购', { exact: true })).toBeVisible()
+  if ('outOfStock' in state) await expect.element(s.getByText('抢光了', { exact: true })).toBeVisible()
+ })
+ it('低价标签保留红描边，买赠标签带独立赠字前缀', async () => {
+  const s = await render(<FrenzyProductCard {...product} layout="list" tags={['近21天低价', '买1赠1']} />)
+  const low = s.getByText('近21天低价').element().parentElement!
+  expect(getComputedStyle(low).borderTopStyle).toBe('solid')
+  expect(getComputedStyle(low).borderTopColor).not.toBe(getComputedStyle(low).color)
+  await expect.element(s.getByText('赠', { exact: true })).toBeVisible()
+  await expect.element(s.getByText('买1赠1', { exact: true })).toBeVisible()
+ })
  it('数量角标不置灰，业务确认完单后才置灰', async () => {
   const s = await render(<div><FrenzyProductCard {...product} layout="list" priceType="channel" badge={{ count: 1 }} onBuyPress={() => {}} /><FrenzyProductCard {...product} layout="list" priceType="channel" badge={{ count: 1 }} orderCompleted onBuyPress={() => {}} /></div>)
   const buttons = [...s.container.querySelectorAll('button[aria-label^="抢购"]')]

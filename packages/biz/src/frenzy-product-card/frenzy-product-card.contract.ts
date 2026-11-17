@@ -30,6 +30,7 @@ export const frenzyProductCardContract = defineContract({
     tags: z.array(z.string().meta({ label: '标签文案' })).default([]).meta({ label: '营销标签', description: '近 X 天低价带低价图标；列表复用 Tag，单行裁切不换行' }),
   }),
   callbacks: [
+    { name: 'onBuyReject', label: '泳道卡不可购买反馈', payload: z.object({ title: z.string().meta({ label: '商品名称' }), price: z.string().meta({ label: '售价' }), reason: z.enum(['sold-out', 'order-completed']).meta({ label: '不可购买原因' }) }) },
     { name: 'onRemindPress', label: '到货提醒', payload: z.object({ title: z.string().meta({ label: '商品名称' }), price: z.string().meta({ label: '售价' }) }) },
     { name: 'onSimilarPress', label: '找相似', payload: z.object({ title: z.string().meta({ label: '商品名称' }), price: z.string().meta({ label: '售价' }) }) },
     { name: 'onPress', label: '查看商品', payload: z.object({ title: z.string().meta({ label: '商品名称' }), price: z.string().meta({ label: '疯抢售价' }) }) },
@@ -44,7 +45,10 @@ export const frenzyProductCardContract = defineContract({
     { name: 'card', label: '卡片商卡（四周留白）', props: { layout: 'list', listStyle: 'card', image: '', title: '智利西梅 约250g', price: '11.8', tags: ['近21天低价', '买1赠1'] } },
     { name: 'list', label: '通栏商卡（四周无间距）', props: { layout: 'list', image: '', title: '【日日鲜】黄天鹅溏心蛋鸡肉亲子丼三明治135g', price: '11.8', originalPrice: '13.8', unit: '/盒', tags: ['近21天低价', '买1赠1'] } },
   ],
-  states: [{ name: 'default', label: '可售展示态' }, { name: 'sold-out', label: '售罄未加购' }, { name: 'sold-out-added', label: '售罄已加购' }, { name: 'channel-added', label: '专享价已加购' }, { name: 'order-completed', label: '专享价已完单' }, { name: 'campaign-sold-out', label: '活动库存售罄' }, { name: 'channel-sold-out', label: '专享价全部售罄' },
+  states: [
+    { name: 'compact-order-completed', label: '泳道商卡 · 有库存已完单' },
+    { name: 'compact-campaign-sold-out', label: '泳道商卡 · 活动库存售罄' },
+    { name: 'compact-sold-out', label: '泳道商卡 · 全部库存售罄' },{ name: 'default', label: '可售展示态' }, { name: 'sold-out', label: '售罄未加购' }, { name: 'sold-out-added', label: '售罄已加购' }, { name: 'channel-added', label: '专享价已加购' }, { name: 'order-completed', label: '专享价已完单' }, { name: 'campaign-sold-out', label: '活动库存售罄' }, { name: 'channel-sold-out', label: '专享价全部售罄' },
     { name: 'card-sold-out', label: '卡片商卡 · 售罄未加购' },
     { name: 'card-sold-out-added', label: '卡片商卡 · 售罄已加购' },
     { name: 'card-channel-added', label: '卡片商卡 · 专享价有库存已加购' },
