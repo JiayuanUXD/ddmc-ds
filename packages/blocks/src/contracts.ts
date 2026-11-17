@@ -1,3 +1,5 @@
+import { cartFrequentPurchaseDef } from './cart-frequent-purchase/cart-frequent-purchase.contract.js'
+import {cartExchangeDef} from './cart-exchange/cart-exchange.contract.js'
 // node 安全入口（`@ddmc-ds/blocks/contracts`）：只导出楼层/骨架契约，供纯 node/tsx 脚本消费（清单
 // 生成脚本 `pnpm manifest`、页面校验器 `pnpm check:pages` 等，阶段方案 §6）。这些脚本跑在 tsx/node
 // 里，没有 Vite 的转换管线，帮不上 CSS/antd-mobile 的忙。
@@ -88,6 +90,8 @@ export const productWaterfallContract = defineBlockContract(productWaterfallDef)
 export const categoryHeaderContract = defineBlockContract(categoryHeaderDef)
 export const categoryViewContract = defineBlockContract(categoryViewDef)
 export const cartHeaderContract = defineBlockContract(cartHeaderDef)
+export const cartFrequentPurchaseContract = defineBlockContract(cartFrequentPurchaseDef)
+export const cartExchangeContract=defineBlockContract(cartExchangeDef)
 export const cartItemGroupContract = defineBlockContract(cartItemGroupDef)
 export const cartSettleBarContract = defineBlockContract(cartSettleBarDef)
 export const profileHeaderContract = defineBlockContract(profileHeaderDef)
@@ -139,6 +143,8 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   CategoryView: categoryViewContract,
   CartHeader: cartHeaderContract,
   CartItemGroup: cartItemGroupContract,
+  CartFrequentPurchase: cartFrequentPurchaseContract,
+  CartExchange: cartExchangeContract,
   CartSettleBar: cartSettleBarContract,
   ProfileHeader: profileHeaderContract,
   ProfileBenefitBar: profileBenefitBarContract,

@@ -143,6 +143,36 @@
       }
     }
   },
+  "cart-benefit-card": {
+    "benefit-action": {
+      "$type": "color",
+      "$value": "#218F47",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99829 / 8318:86913，2026年11月新组件集。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员栏操作颜色",
+          "provisional": true,
+          "figmaPath": "cart-benefit-card/benefit-action",
+          "modes": {
+            "light": "#218F47",
+            "dark": "#00B740"
+          }
+        }
+      }
+    },
+    "multi-gift-width": {
+      "$type": "dimension",
+      "$value": "94px",
+      "$description": "Figma 8259:99566原始94px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "多件开卡礼装饰宽",
+          "provisional": true,
+          "figmaPath": "cart-benefit-card/multi-gift-width"
+        }
+      }
+    }
+  },
   "cart-button": {
     "disabled-fill": {
       "$type": "color",
@@ -225,6 +255,214 @@
       }
     }
   },
+  "cart-exchange": {
+    "caption-blur": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141449、5554:144126；1px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "换购·标题背景模糊",
+          "provisional": true,
+          "figmaPath": "cart-exchange/caption-blur"
+        }
+      }
+    },
+    "card-height": {
+      "$type": "dimension",
+      "$value": "115px",
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141449、5554:144126；115px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "换购·候选卡高度",
+          "provisional": true,
+          "figmaPath": "cart-exchange/card-height"
+        }
+      }
+    },
+    "card-width": {
+      "$type": "dimension",
+      "$value": "86px",
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141449、5554:144126；86px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "换购·候选卡宽度",
+          "provisional": true,
+          "figmaPath": "cart-exchange/card-width"
+        }
+      }
+    },
+    "enumeration-card-height": {
+      "$type": "dimension",
+      "$value": "116px",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:100072，2026-11-12最新泳道商卡高度116。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "穷举换购候选卡高度",
+          "provisional": true,
+          "figmaPath": "cart-exchange/enumeration-card-height"
+        }
+      }
+    },
+    "enumeration-image-size": {
+      "$type": "dimension",
+      "$value": "85px",
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20259，独立390宽穷举排版，不影响旧375宽样例。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "穷举换购商品图",
+          "provisional": true,
+          "figmaPath": "cart-exchange/enumeration-image-size"
+        }
+      }
+    },
+    "image-size": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141449、5554:144126；80px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "换购·候选图尺寸",
+          "provisional": true,
+          "figmaPath": "cart-exchange/image-size"
+        }
+      }
+    },
+    "selected-image-size": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141449、5554:144126；60px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "换购·已加购商品图",
+          "provisional": true,
+          "figmaPath": "cart-exchange/selected-image-size"
+        }
+      }
+    }
+  },
+  "cart-frequent-purchase": {
+    "expand-height": {
+      "$type": "dimension",
+      "$value": "34px",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8497:98775：其他常买展开控件高度34px，公共尺寸无相差1px内档位。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "我常买列表展开栏高度",
+          "provisional": true,
+          "figmaPath": "cart-frequent-purchase/expand-height"
+        }
+      }
+    },
+    "section-gap": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8497:97400：样式2分组间距20px，公共间距无相差1px内档位。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "我常买分组间距",
+          "provisional": true,
+          "figmaPath": "cart-frequent-purchase/section-gap"
+        }
+      }
+    }
+  },
+  "cart-gift-bar": {
+    "border": {
+      "$type": "color",
+      "$value": "#B8E6C6",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8443:46679；浅色原值B8E6C6，夜间沿用成功态描边，待负责人验收。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "葱蒜提示条顶部分隔线",
+          "provisional": true,
+          "figmaPath": "cart-gift-bar/border",
+          "modes": {
+            "light": "#B8E6C6",
+            "dark": "#515151"
+          }
+        }
+      }
+    }
+  },
+  "cart-gift-card": {
+    "image-size": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "本次核对Bn9R2vKLyTWAeYNxGyODhq节点5562:20431、5562:20433，原值40px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车赠品·紧凑商品图尺寸",
+          "provisional": true,
+          "figmaPath": "cart-gift-card/image-size"
+        }
+      }
+    },
+    "selected-bg": {
+      "$type": "color",
+      "$value": "#FEF8E4",
+      "$description": "本次核对Bn9R2vKLyTWAeYNxGyODhq节点5562:20431、5562:20433，原值#FEF8E4",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车赠品·选中底色",
+          "provisional": true,
+          "figmaPath": "cart-gift-card/selected-bg",
+          "modes": {
+            "light": "#FEF8E4",
+            "dark": "#16301F"
+          }
+        }
+      }
+    },
+    "tag-bg": {
+      "$type": "color",
+      "$value": "#FFF4CB",
+      "$description": "本次核对Bn9R2vKLyTWAeYNxGyODhq节点5562:20431、5562:20433，原值#FFF4CB",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车赠品·限量标签底色",
+          "provisional": true,
+          "figmaPath": "cart-gift-card/tag-bg",
+          "modes": {
+            "light": "#FFF4CB",
+            "dark": "#16301F"
+          }
+        }
+      }
+    },
+    "tag-border": {
+      "$type": "color",
+      "$value": "#FFE796",
+      "$description": "本次核对Bn9R2vKLyTWAeYNxGyODhq节点5562:20431、5562:20433，原值#FFE796",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车赠品·限量标签描边",
+          "provisional": true,
+          "figmaPath": "cart-gift-card/tag-border",
+          "modes": {
+            "light": "#FFE796",
+            "dark": "#515151"
+          }
+        }
+      }
+    },
+    "tag-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$description": "本次核对5562:20431标签文字#955931，复用相同金色阶",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车赠品·标签文字",
+          "provisional": true,
+          "figmaPath": "cart-gift-card/tag-text",
+          "modes": {
+            "light": "#955931",
+            "dark": "#5EBC79"
+          }
+        }
+      }
+    }
+  },
   "cart-item-group": {
     "image-overlay": {
       "$type": "color",
@@ -247,6 +485,100 @@
           "label": "购物车商品组·商品图边长",
           "provisional": true,
           "figmaPath": "cart-item-group/image-size"
+        }
+      }
+    },
+    "recommendation-image-size": {
+      "$type": "dimension",
+      "$value": "50px",
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20445/20448/20451，原始50px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "失效区相似商品图尺寸",
+          "provisional": true,
+          "figmaPath": "cart-item-group/recommendation-image-size"
+        }
+      }
+    }
+  },
+  "cart-product-card": {
+    "delivery-blue": {
+      "$type": "color",
+      "$value": "#2FAEE6",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8296:38381原始色#2FAEE6，替换旧截图采样#5DACE1。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车配送标签·蓝色",
+          "provisional": true,
+          "figmaPath": "cart-product-card/delivery-blue",
+          "modes": {
+            "light": "#2FAEE6",
+            "dark": "#009BFF"
+          }
+        }
+      }
+    },
+    "subscription-bg": {
+      "$type": "color",
+      "$value": "rgba(255,77,46,0.04)",
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20428；原始随心订颜色，暂定组件值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "随心订浅底",
+          "provisional": true,
+          "figmaPath": "cart-product-card/subscription-bg",
+          "modes": {
+            "light": "rgba(255,77,46,0.04)",
+            "dark": "#1F1F1F"
+          }
+        }
+      }
+    },
+    "subscription-price": {
+      "$type": "color",
+      "$value": "{product-card.image-badge-text}",
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20428；原始随心订颜色，暂定组件值。按自动吸附规则复用FF4E15，与原FC531D的ΔE2000=0.775。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "随心订价格",
+          "provisional": true,
+          "figmaPath": "cart-product-card/subscription-price",
+          "modes": {
+            "light": "#FF4E15",
+            "dark": "#FF3133"
+          }
+        }
+      }
+    },
+    "subscription-tag": {
+      "$type": "color",
+      "$value": "#FF602E",
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20428；原始随心订颜色，暂定组件值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "随心订标签",
+          "provisional": true,
+          "figmaPath": "cart-product-card/subscription-tag",
+          "modes": {
+            "light": "#FF602E",
+            "dark": "#FF3133"
+          }
+        }
+      }
+    },
+    "subscription-text": {
+      "$type": "color",
+      "$value": "#BF4E2A",
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20428；原始随心订颜色，暂定组件值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "随心订说明",
+          "provisional": true,
+          "figmaPath": "cart-product-card/subscription-text",
+          "modes": {
+            "light": "#BF4E2A",
+            "dark": "#999999"
+          }
         }
       }
     }
@@ -1273,6 +1605,44 @@
       }
     }
   },
+  "empty-state": {
+    "action-width": {
+      "$type": "dimension",
+      "$value": "180px",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89379/89391；按原组件登记，待设计负责人验收。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "空态按钮宽",
+          "provisional": true,
+          "figmaPath": "empty-state/action-width"
+        }
+      }
+    },
+    "image-size": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89379/89391；按原组件登记，待设计负责人验收。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "空态插画边长",
+          "provisional": true,
+          "figmaPath": "empty-state/image-size"
+        }
+      }
+    },
+    "section-gap": {
+      "$type": "dimension",
+      "$value": "30px",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89379/89391；按原组件登记，待设计负责人验收。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "空态按钮上方间距",
+          "provisional": true,
+          "figmaPath": "empty-state/section-gap"
+        }
+      }
+    }
+  },
   "faq": {
     "answer-tag-bg": {
       "$type": "color",
@@ -1327,6 +1697,36 @@
       }
     }
   },
+  "floating-action": {
+    "arrow-color": {
+      "$type": "color",
+      "$value": "{color.neutral.900}",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8436:26705，回顶箭头位于固定白色SVG底图上，保持深色确保可读，待所有者确认。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "回顶箭头·固定浅色底图前景",
+          "provisional": true,
+          "figmaPath": "floating-action/arrow-color"
+        }
+      }
+    },
+    "close-fill": {
+      "$type": "color",
+      "$value": "{color.neutral.200}",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8451:89352，灰底白叉，原色CCCCCC；夜间复用辅助色，待验收。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "悬浮关闭图标·底色",
+          "provisional": true,
+          "figmaPath": "floating-action/close-fill",
+          "modes": {
+            "light": "#CCCCCC",
+            "dark": "#999999"
+          }
+        }
+      }
+    }
+  },
   "frenzy-price-tag": {
     "badge-width": {
       "$type": "dimension",
@@ -1337,6 +1737,20 @@
           "label": "疯抢价标签·抢角标宽度",
           "provisional": true,
           "figmaPath": "frenzy-price-tag/badge-width"
+        }
+      }
+    }
+  },
+  "guide-bubble": {
+    "background": {
+      "$type": "color",
+      "$value": "rgba(0,0,0,0.5)",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89379/89391；按原组件登记，待设计负责人验收。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "引导气泡底色",
+          "provisional": true,
+          "figmaPath": "guide-bubble/background"
         }
       }
     }
@@ -1997,6 +2411,18 @@
           "figmaPath": "menu/max-width"
         }
       }
+    },
+    "min-width": {
+      "$type": "dimension",
+      "$value": "94px",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89380：内容最小70+左右12=94；原有长文案菜单不受影响。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "菜单最小宽度",
+          "provisional": true,
+          "figmaPath": "menu/min-width"
+        }
+      }
     }
   },
   "mind-belt": {
@@ -2573,6 +2999,18 @@
           "label": "价格·红底标签文字透明度",
           "provisional": true,
           "figmaPath": "price/label-opacity"
+        }
+      }
+    },
+    "unavailable-text": {
+      "$type": "color",
+      "$value": "{color.red.300}",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8510:115150、8510:115782，失效品浅红价格#FF9899；与灰色参考售价不同。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "失效商品价格",
+          "provisional": true,
+          "figmaPath": "price/unavailable-text"
         }
       }
     }
@@ -3201,6 +3639,32 @@
           "label": "商品图标签·白底红字",
           "provisional": true,
           "figmaPath": "product-image-tag/text-red"
+        }
+      }
+    }
+  },
+  "product-image": {
+    "small-size": {
+      "$type": "dimension",
+      "$value": "54px",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8296:1792，原始54px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图容器·小号尺寸",
+          "provisional": true,
+          "figmaPath": "product-image/small-size"
+        }
+      }
+    },
+    "unavailable-overlay-opacity": {
+      "$type": "number",
+      "$value": 0.75,
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:75343，失效商品图白色蒙层75%；不复用按钮禁用40%。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图失效白蒙层透明度",
+          "provisional": true,
+          "figmaPath": "product-image/unavailable-overlay-opacity"
         }
       }
     }
@@ -4975,6 +5439,18 @@
             "light": "#FFF5F5",
             "dark": "#352020"
           }
+        }
+      }
+    },
+    "speech-border": {
+      "$type": "color",
+      "$value": "{color.white.1000-a93}",
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99454，白色93%描边。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销气泡角标描边",
+          "provisional": true,
+          "figmaPath": "tag/speech-border"
         }
       }
     }

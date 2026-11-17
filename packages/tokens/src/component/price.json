@@ -106,6 +106,49 @@
         }
       },
       "$description": "Figma Uj1oD0tCaUB7X71nbJKpWw 9:1766、9:1837，带前置标签/预估文案时 ¥ 与小数为 DdmcSans 16/20 Bold。"
+    },
+    "settle-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "18px",
+        "lineHeight": "20px",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车结算金额数字",
+          "provisional": true
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:86173，结算金额18/20、符号11/14；与商品售价区分。"
+    },
+    "settle-symbol-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "11px",
+        "lineHeight": "14px",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车结算金额符号",
+          "provisional": true
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:86173，结算金额18/20、符号11/14；与商品售价区分。"
+    },
+    "unavailable-text": {
+      "$type": "color",
+      "$value": "{color.red.300}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "失效商品价格",
+          "provisional": true
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8510:115150、8510:115782，失效品浅红价格#FF9899；与灰色参考售价不同。"
     }
   }
 }

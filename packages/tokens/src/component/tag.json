@@ -32,6 +32,17 @@
         }
       },
       "$description": "组件暗黑模式 D4：灰色（neutral）标签的浅底 #F5F5F5，即 color.neutral.50（原来直接用语义颜色 背景·页面，同值，像素不变）。夜间按配色说明「标签-填充色替换为6号色」取 #2D2D2D（见 tag.dark.json），与页面底的夜间值不同，所以登记为组件值"
+    },
+    "speech-border": {
+      "$type": "color",
+      "$value": "{color.white.1000-a93}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "促销气泡角标描边",
+          "provisional": true
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99454，白色93%描边。"
     }
   }
 }

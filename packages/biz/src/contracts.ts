@@ -1,3 +1,10 @@
+import {cartFloatingActionsContract} from './cart-floating-actions/cart-floating-actions.contract.js'
+import {cartGiftBarContract,cartGiftBarProps} from './cart-gift-bar/cart-gift-bar.contract.js'
+import {cartRecommendationsContract} from './cart-recommendations/cart-recommendations.contract.js'
+import {cartGiftCardContract,cartGiftCardProps} from './cart-gift-card/cart-gift-card.contract.js'
+import {cartProductCardContract,cartProductCardProps} from './cart-product-card/cart-product-card.contract.js'
+import {cartBenefitCardContract} from './cart-benefit-card/cart-benefit-card.contract.js'
+import {cartNavigationContract} from './cart-navigation/cart-navigation.contract.js'
 // node 安全入口（`@ddmc-ds/biz/contracts`）：只导出组件契约，供纯 node/tsx 脚本消费（清单生成脚本
 // `pnpm manifest`、页面校验器 `pnpm check:pages` 等，阶段方案 §6）。这些脚本跑在 tsx/node 里，
 // 没有 Vite 的转换管线，帮不上 CSS/antd-mobile 的忙。
@@ -31,6 +38,12 @@ import { dingdongFeaturesContract } from './dingdong-features/dingdong-features.
 import { productInfoListContract } from './product-info-list/product-info-list.contract.js'
 
 export {
+ cartGiftCardContract,
+ cartGiftCardProps,
+ cartProductCardContract,
+ cartProductCardProps,
+ cartBenefitCardContract,
+ cartNavigationContract,
   addToCartBarContract,
   couponCardContract,
   dingdongFeaturesContract,
@@ -53,6 +66,13 @@ export {
 
 /** 本包全部组件的契约，供 node 端工具消费（清单生成脚本、页面校验器等） */
 export const contracts: Contract<ZodRawShape>[] = [
+  cartFloatingActionsContract,
+  cartGiftBarContract,
+ cartRecommendationsContract,
+ cartGiftCardContract,
+ cartProductCardContract,
+ cartBenefitCardContract,
+ cartNavigationContract,
   priceContract,
   priceTextTagContract,
   locationBarContract,
@@ -71,3 +91,7 @@ export const contracts: Contract<ZodRawShape>[] = [
   dingdongFeaturesContract,
   productInfoListContract,
 ]
+
+export {cartRecommendationsContract,cartGiftBarContract,cartGiftBarProps}
+
+export {cartFloatingActionsContract}

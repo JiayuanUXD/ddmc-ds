@@ -694,7 +694,7 @@ describe.each([
     const page = await browser.newPage()
     try {
       await page.goto(fileUrl)
-      const el = page.locator(`[data-ddmc-block="${block}"]`)
+      const el = page.locator(`[data-ddmc-block="${block}"]`).filter({visible:true}).first()
       await el.waitFor({ state: 'visible' })
       expect(await el.isVisible()).toBe(true)
     } finally {
@@ -730,7 +730,7 @@ describe.each([
     const page = await browser.newPage()
     try {
       await page.goto(fileUrl)
-      await page.locator(`[data-ddmc-block="${block}"]`).waitFor({ state: 'visible' })
+      await page.locator(`[data-ddmc-block="${block}"]`).filter({visible:true}).first().waitFor({ state: 'visible' })
       const missing = await page.locator('[data-ddmc-icon-missing]').evaluateAll((els) =>
         els.map((e) => e.getAttribute('data-ddmc-icon-missing')),
       )

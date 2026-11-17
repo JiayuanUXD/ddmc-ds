@@ -1,0 +1,59 @@
+{
+  "cart-product-card": {
+    "delivery-blue": {
+      "$type": "color",
+      "$value": "#2FAEE6",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车配送标签·蓝色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8296:38381原始色#2FAEE6，替换旧截图采样#5DACE1。"
+    },
+    "subscription-bg": {
+      "$type": "color",
+      "$value": "rgba(255,77,46,0.04)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "随心订浅底",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20428；原始随心订颜色，暂定组件值。"
+    },
+    "subscription-price": {
+      "$type": "color",
+      "$value": "{product-card.image-badge-text}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "随心订价格",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20428；原始随心订颜色，暂定组件值。按自动吸附规则复用FF4E15，与原FC531D的ΔE2000=0.775。"
+    },
+    "subscription-tag": {
+      "$type": "color",
+      "$value": "#FF602E",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "随心订标签",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20428；原始随心订颜色，暂定组件值。"
+    },
+    "subscription-text": {
+      "$type": "color",
+      "$value": "#BF4E2A",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "随心订说明",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20428；原始随心订颜色，暂定组件值。"
+    }
+  }
+}

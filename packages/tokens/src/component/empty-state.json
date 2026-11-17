@@ -1,0 +1,37 @@
+{
+  "empty-state": {
+    "image-size": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "空态插画边长",
+          "provisional": true
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89379/89391；按原组件登记，待设计负责人验收。"
+    },
+    "action-width": {
+      "$type": "dimension",
+      "$value": "180px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "空态按钮宽",
+          "provisional": true
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89379/89391；按原组件登记，待设计负责人验收。"
+    },
+    "section-gap": {
+      "$type": "dimension",
+      "$value": "30px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "空态按钮上方间距",
+          "provisional": true
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89379/89391；按原组件登记，待设计负责人验收。"
+    }
+  }
+}

@@ -37,17 +37,18 @@ function visibleFixedColors(svg: string): string[] {
 }
 
 describe('Icon：换成 currentColor 之后仍写死颜色的图标（组件暗黑模式 D3）', () => {
-  it('208 个图标里，只有 like-filled、Dislike-filled 还写死了看得见的颜色（大拇指中间那道白色描边），四个尺寸都是', () => {
-    expect(ICON_NAMES).toHaveLength(208)
+  it('209 个图标里，只有 like-filled、Dislike-filled 还写死了看得见的颜色（大拇指中间那道白色描边），四个尺寸都是', () => {
+    expect(ICON_NAMES).toHaveLength(209)
     const fixed: Record<string, string[]> = {}
     for (const name of ICON_NAMES) {
-      for (const size of (name === 'Sheet Close' ? [24] as const : name === 'Cart' ? [11, 12, 14, 16, 24, 32] as const : ['Pluses', 'Minuses'].includes(name) ? [12, 14, 16, 24, 32] as const : SIZES)) {
+      for (const size of (name === 'Close filled' ? [16] as const : name === 'Sheet Close' ? [24] as const : name === 'Cart' ? [11, 12, 14, 16, 24, 32] as const : ['Pluses', 'Minuses'].includes(name) ? [12, 14, 16, 24, 32] as const : SIZES)) {
         const colors = visibleFixedColors(renderToStaticMarkup(<Icon name={name} size={size} />))
         if (colors.length > 0) fixed[`${name}/${size}`] = colors
       }
     }
     const want: Record<string, string[]> = {}
     for (const name of ['Dislike-filled', 'like-filled']) for (const size of SIZES) want[`${name}/${size}`] = ['white（描边）']
+    want['Close filled/16'] = ['white（描边）']
     expect(fixed).toEqual(want)
   })
 
@@ -61,7 +62,7 @@ describe('Icon：换成 currentColor 之后仍写死颜色的图标（组件暗�
 
   it('单色图标的十六进制颜色全部换成了 currentColor（暗黑模式下跟着 color.icon.* / color.text.* 变）', () => {
     for (const name of ICON_NAMES) {
-      for (const size of (name === 'Sheet Close' ? [24] as const : name === 'Cart' ? [11, 12, 14, 16, 24, 32] as const : ['Pluses', 'Minuses'].includes(name) ? [12, 14, 16, 24, 32] as const : SIZES)) {
+      for (const size of (name === 'Close filled' ? [16] as const : name === 'Sheet Close' ? [24] as const : name === 'Cart' ? [11, 12, 14, 16, 24, 32] as const : ['Pluses', 'Minuses'].includes(name) ? [12, 14, 16, 24, 32] as const : SIZES)) {
         const html = renderToStaticMarkup(<Icon name={name} size={size} />)
         expect(html, `${name}/${size}`).not.toMatch(/(?:fill|stroke)="#[0-9A-Fa-f]{3,8}"/)
       }

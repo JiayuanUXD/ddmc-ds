@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（104 个）
+## 文字样式（106 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -48,6 +48,8 @@
 | 价格·商详前置标签款符号与小数 | 700 16px/20px DdmcSans, 'PingFang SC', sans-serif | price/detail-emphasis-part-text | 是 |
 | 价格·商详预估参考价文字 | 500 16px/18px DdmcSans, 'PingFang SC', sans-serif | price/detail-reference-text | 是 |
 | 价格·购物车预估文案文字 | 500 11px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | price/estimate-label-cart-text | 是 |
+| 购物车结算金额符号 | 700 11px/14px DdmcSans, 'PingFang SC', sans-serif | price/settle-symbol-text | 是 |
+| 购物车结算金额数字 | 700 18px/20px DdmcSans, 'PingFang SC', sans-serif | price/settle-text | 是 |
 | 商品卡片·图片缩略角标文字 | 600 6.5px/6.55px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-card/image-badge-mini-text | 是 |
 | 商品卡片·图片角标文字 | 700 13px/17.39px DdmcSans, 'PingFang SC', sans-serif，字间距 -0.13px | product-card/image-badge-text-style | 是 |
 | 商品卡片·榜单角标单字 | 500 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | product-card/rank-badge-char-text | 是 |
@@ -128,11 +130,18 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（44 个）
+## 渐变（51 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
 | 按钮·危险色渐变底 | linear-gradient(90deg, #FF3133 0%, #EC1212 100%) | button/danger-gradient-bg | 是 |
+| 会员栏开卡礼渐变 | linear-gradient(96deg, #D9F6E7 0%, #C7F8DB 100%) | cart-benefit-card/benefit-gradient | 是 |
+| 会员栏浅色渐变 | linear-gradient(78.164deg, #FFFFFF 48.869%, #F4FFF8 100%) | cart-benefit-card/benefit-light-gradient | 是 |
+| 开卡礼装饰·gift-gold-gradient | linear-gradient(199.711deg, #FFF1D8 15.338%, #F6DEB3 70.043%) | cart-benefit-card/gift-gold-gradient | 是 |
+| 开卡礼装饰·gift-hot-gradient | linear-gradient(180deg, #FF5D3E 0%, #F92800 100%) | cart-benefit-card/gift-hot-gradient | 是 |
+| 开卡礼装饰·gift-label-gradient | linear-gradient(294.562deg, rgba(255,238,198,0.85) 0%, rgba(254,247,231,0.85) 100%) | cart-benefit-card/gift-label-gradient | 是 |
+| 新人免配渐变 | linear-gradient(96deg, #FFF6EE 0%, #FFF0ED 100%) | cart-benefit-card/newcomer-gradient | 是 |
+| 换购·图片标题底渐变 | linear-gradient(180deg, rgba(248, 248, 248, 0.45) 0%, #FFFFFF 100%) | cart-exchange/caption-gradient | 是 |
 | 分类页头部·背景渐变 | linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%) | category-header/bg-gradient | 是 |
 | 绿卡会员·卡片底色 | linear-gradient(103.31deg, #F9FFFA 0%, #EFFFF1 50.2%) | checkout-member-card/bg | 是 |
 | 优惠券卡片·去使用/立即领取按钮背景渐变 | linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%) | coupon-card/cta-bg | 是 |

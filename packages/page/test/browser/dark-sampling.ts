@@ -142,6 +142,11 @@ function sourceAt(clientX: number, clientY: number): { kind: 'image' | 'css' | '
         return { kind: 'image', element }
       }
       const computed = getComputedStyle(element)
+      // 正片叠底是商品图的乘色蒙层，不是不透明的界面底色；仍要向下找到实际加载的图片。
+      if (computed.mixBlendMode === 'multiply' && [...(element.parentElement?.querySelectorAll('img') ?? [])].some(img => {
+        const r = img.getBoundingClientRect()
+        return img.complete && img.naturalWidth > 0 && clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom
+      })) continue
       if (computed.maskImage !== 'none' || /url\(/.test(computed.backgroundImage)) return { kind: 'image', element }
       if (paintOf(computed) === 'opaque') return { kind: 'css', element }
     }

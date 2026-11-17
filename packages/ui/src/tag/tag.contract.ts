@@ -29,6 +29,7 @@ export const tagContract = defineContract({
   summary: '行内文字标签，标注商品/菜谱的属性、状态、来源等信息',
   source: 'packages/ui/src/tag',
   props: z.object({
+    shape:z.enum(['default','speech']).optional().meta({label:'标签轮廓',description:'speech为左下直角的促销角标'}),
     variant: z.enum(VARIANTS).optional().meta({
       label: '类型',
       description:

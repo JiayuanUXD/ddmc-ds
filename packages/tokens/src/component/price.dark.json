@@ -1,0 +1,15 @@
+{
+  "price": {
+    "unavailable-text": {
+      "$type": "color",
+      "$value": "{color.red.300}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "失效品价格仍用浅红，沿用暗黑模式彩色保留规则，未新增夜间设计取值。 夜间不变。"
+    }
+  }
+}

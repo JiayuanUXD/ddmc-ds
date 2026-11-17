@@ -90,6 +90,318 @@
       }
     }
   },
+  "cart-benefit-card": {
+    "benefit-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#D9F6E7",
+          "position": 0
+        },
+        {
+          "color": "#C7F8DB",
+          "position": 1
+        }
+      ],
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99829 / 8318:86913，2026年11月新组件集。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员栏开卡礼渐变",
+          "provisional": true,
+          "figmaPath": "cart-benefit-card/benefit-gradient",
+          "angle": 96,
+          "modes": {
+            "light": [
+              {
+                "color": "#D9F6E7",
+                "position": 0
+              },
+              {
+                "color": "#C7F8DB",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#1F1F1F",
+                "position": 0
+              },
+              {
+                "color": "#1F1F1F",
+                "position": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "benefit-light-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFFFFF",
+          "position": 0.48869
+        },
+        {
+          "color": "#F4FFF8",
+          "position": 1
+        }
+      ],
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99829 / 8318:86913，2026年11月新组件集。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员栏浅色渐变",
+          "provisional": true,
+          "figmaPath": "cart-benefit-card/benefit-light-gradient",
+          "angle": 78.164,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFFFFF",
+                "position": 0.48869
+              },
+              {
+                "color": "#F4FFF8",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#1F1F1F",
+                "position": 0.48869
+              },
+              {
+                "color": "#1F1F1F",
+                "position": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gift-gold-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF1D8",
+          "position": 0.15338
+        },
+        {
+          "color": "#F6DEB3",
+          "position": 0.70043
+        }
+      ],
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99566，保留原始图片与渐变，不将完整UI截图用作素材。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开卡礼装饰·gift-gold-gradient",
+          "provisional": true,
+          "figmaPath": "cart-benefit-card/gift-gold-gradient",
+          "angle": 199.711,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFF1D8",
+                "position": 0.15338
+              },
+              {
+                "color": "#F6DEB3",
+                "position": 0.70043
+              }
+            ],
+            "dark": [
+              {
+                "color": "#0C0C0C",
+                "position": 0.15338
+              },
+              {
+                "color": "#0C0C0C",
+                "position": 0.70043
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gift-hot-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF5D3E",
+          "position": 0
+        },
+        {
+          "color": "#F92800",
+          "position": 1
+        }
+      ],
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99566，保留原始图片与渐变，不将完整UI截图用作素材。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开卡礼装饰·gift-hot-gradient",
+          "provisional": true,
+          "figmaPath": "cart-benefit-card/gift-hot-gradient",
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "#FF5D3E",
+                "position": 0
+              },
+              {
+                "color": "#F92800",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#0C0C0C",
+                "position": 0
+              },
+              {
+                "color": "#0C0C0C",
+                "position": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gift-label-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(255,238,198,0.85)",
+          "position": 0
+        },
+        {
+          "color": "rgba(254,247,231,0.85)",
+          "position": 1
+        }
+      ],
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99566，保留原始图片与渐变，不将完整UI截图用作素材。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开卡礼装饰·gift-label-gradient",
+          "provisional": true,
+          "figmaPath": "cart-benefit-card/gift-label-gradient",
+          "angle": 294.562,
+          "modes": {
+            "light": [
+              {
+                "color": "rgba(255,238,198,0.85)",
+                "position": 0
+              },
+              {
+                "color": "rgba(254,247,231,0.85)",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#0C0C0C",
+                "position": 0
+              },
+              {
+                "color": "#0C0C0C",
+                "position": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "newcomer-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF6EE",
+          "position": 0
+        },
+        {
+          "color": "#FFF0ED",
+          "position": 1
+        }
+      ],
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99829 / 8318:86913，2026年11月新组件集。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新人免配渐变",
+          "provisional": true,
+          "figmaPath": "cart-benefit-card/newcomer-gradient",
+          "angle": 96,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFF6EE",
+                "position": 0
+              },
+              {
+                "color": "#FFF0ED",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#1F1F1F",
+                "position": 0
+              },
+              {
+                "color": "#1F1F1F",
+                "position": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cart-exchange": {
+    "caption-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(248, 248, 248, 0.45)",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 1
+        }
+      ],
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141449、5554:144126；图片底部20px，顶部F8F8F8/45%，底部白色；夜间待核实",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "换购·图片标题底渐变",
+          "provisional": true,
+          "figmaPath": "cart-exchange/caption-gradient",
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "rgba(248, 248, 248, 0.45)",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#1F1F1F",
+                "position": 0
+              },
+              {
+                "color": "#1F1F1F",
+                "position": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "category-header": {
     "all-text": {
       "$type": "typography",
@@ -1563,6 +1875,40 @@
           "label": "价格·购物车预估文案文字",
           "provisional": true,
           "figmaPath": "price/estimate-label-cart-text"
+        }
+      }
+    },
+    "settle-symbol-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "11px",
+        "lineHeight": "14px",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:86173，结算金额18/20、符号11/14；与商品售价区分。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车结算金额符号",
+          "provisional": true,
+          "figmaPath": "price/settle-symbol-text"
+        }
+      }
+    },
+    "settle-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "18px",
+        "lineHeight": "20px",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:86173，结算金额18/20、符号11/14；与商品售价区分。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车结算金额数字",
+          "provisional": true,
+          "figmaPath": "price/settle-text"
         }
       }
     }

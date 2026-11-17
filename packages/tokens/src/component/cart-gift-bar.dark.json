@@ -1,0 +1,16 @@
+{
+  "cart-gift-bar": {
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.divider}",
+      "$description": "按分割线规则：设计负责人 2026-10-14 决定，夜间统一引用 color.border.divider（#515151）；依据 Figma J8ggVhfJYKHceGctw21hOo 5834:21145 走查标注。 同一决定的弹窗走查标注为 Figma J8ggVhfJYKHceGctw21hOo 5834:23918。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "葱蒜提示条顶部分隔线",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    }
+  }
+}

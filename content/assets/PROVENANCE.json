@@ -398,5 +398,97 @@
     "source": "Figma AJikPirZmrpaP59L6Gqhnn 12321:43156",
     "renderedAt": null,
     "subject": null
+  },
+  "cart/image-badge-ice.svg": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd I8428:29752;8318:73770",
+    "renderedAt": null,
+    "subject": null
+  },
+  "cart/background.svg": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99818",
+    "renderedAt": null,
+    "subject": null
+  },
+  "cart/empty-state.png": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89383",
+    "renderedAt": null,
+    "subject": null
+  },
+  "cart/new-hotpot.png": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
+    "renderedAt": null,
+    "subject": "套餐"
+  },
+  "cart/new-soda-bundle.png": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:74136",
+    "renderedAt": null,
+    "subject": "套装"
+  },
+  "cart/new-bundle-0.png": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
+    "renderedAt": null,
+    "subject": "白萝卜"
+  },
+  "cart/new-bundle-1.png": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
+    "renderedAt": null,
+    "subject": "火锅"
+  },
+  "cart/new-bundle-2.png": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
+    "renderedAt": null,
+    "subject": "汤"
+  },
+  "cart/new-bundle-3.png": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
+    "renderedAt": null,
+    "subject": "牛肉"
+  },
+  "cart/new-bundle-4.png": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
+    "renderedAt": null,
+    "subject": "牛肉"
+  },
+  "cart/new-bundle-5.png": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:73898",
+    "renderedAt": null,
+    "subject": "果汁"
+  },
+  "cart/recommendation-product.png": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89559",
+    "renderedAt": null,
+    "subject": "元气森林"
+  },
+  "cart/new-sold-out-product.webp": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8372:143681",
+    "note": "2026-11-12组件更新：直接下载原素材，仅尺寸与体积优化",
+    "subject": "花",
+    "renderedAt": null
+  },
+  "cart/recommendation-calories.svg": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89559",
+    "note": "2026-11-12组件更新：直接下载原素材，仅尺寸与体积优化",
+    "subject": null,
+    "renderedAt": null
+  },
+  "cart/page-scallion.png": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8394:162558",
+    "renderedAt": null,
+    "subject": "小葱"
+  },
+  "cart/page-coupon.png": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8435:33897",
+    "renderedAt": null,
+    "subject": "菇"
+  },
+  "cart/page-candidate.png": {
+    "source": "Figma fucM4mOhsEJgHxHLEqcnhd 8394:161717",
+    "renderedAt": null,
+    "subject": "元气森林"
+  },
+  "cart/gift-hammer.jpg": {
+    "source": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:236337",
+    "renderedAt": null,
+    "subject": "艾草精美小锤"
   }
 }

@@ -56,3 +56,5 @@ Figma Uj1oD0tCaUB7X71nbJKpWw 9:1212：主价格20px高，折算单价文字11/14
 - Figma Uj1oD0tCaUB7X71nbJKpWw 9:1370、9:1378、9:1388：前置标签容器高18px，在20px首行中垂直居中，顶部留白4px；文字 y=5，与金额水平间隔1px。行内原价 y=6，换行原价 y=22。
 
 这些组合分别按各自设计节点处理，不统一添加整行位移，不改变商详、紧凑款或购物车款的排版。
+
+失效品新增tone=unavailable：来源Figma fucM4mOhsEJgHxHLEqcnhd 8510:115150、8510:115782，价格取price.unavailable-text（#FF9899），单位与划线价取text-disabled。secondary仍为灰色参考售价，其他价格场景不变。

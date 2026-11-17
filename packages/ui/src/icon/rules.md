@@ -1,6 +1,6 @@
 # Icon 使用规则
 
-> 图标库路径：`src/icon/svg/`，共 208 个图标；通用图标有 4 个尺寸（12/16/24/32）；Cart 另提供 Figma 原生 11/14px，Sheet Close 为抽屉专用 24px 原始素材
+> 图标库路径：`src/icon/svg/`，共 209 个图标；通用图标有 4 个尺寸（12/16/24/32）；Cart 另提供 Figma 原生 11/14px，Sheet Close 为抽屉专用 24px 原始素材
 
 ## 什么时候用
 
@@ -123,3 +123,5 @@ import { Icon } from '@ddmc-ds/ui'
 Cart 的 11/14/16px 文件来自 2026-11-04 指定的加购 icon 设计，保留原始 SVG 尺寸；仅 Cart 的 white 填充与描边在渲染时转换为 currentColor，以支持各按钮状态，其它图标内部 white 高光保持原规则。
 
 导购加减符号另提供 14px 原生尺寸（Pluses/Minuses），路径宽 10px、描边 2px、圆头；依据 2026-11-04 用户截图两倍像素测量。通过 Icon 渲染，不影响原有 12/16/24/32 文件。
+
+Close filled仅提供Figma fucM4mOhsEJgHxHLEqcnhd 8451:89352实际提供的16px源SVG，灰底跟随currentColor、叉保留白色；用于反馈关闭，不补造12/24/32px。调用时显式size={16}。

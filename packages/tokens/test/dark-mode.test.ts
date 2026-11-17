@@ -543,6 +543,7 @@ describe('设计负责人 2026-10-14 的决定：分割线、金色标签描边�
    * 加上同时画普通券左右分区虚线的普通券描边
    */
   const DIVIDERS = [
+    'cart-gift-bar.border',
     'checkout-address-delivery.remark-border', 'checkout-price-detail.subtotal-border', 'coupon-card.divider', 'coupon-card.member-divider',
     'coupon-card.regular-border', 'menu.divider', 'order-info-rows.divider', 'order-rider-panel.safety-divider', 'search-bar.divider-bg',
     'tab-bar.top-border',
@@ -559,7 +560,7 @@ describe('设计负责人 2026-10-14 的决定：分割线、金色标签描边�
     expect(leaf.$description).not.toMatch(/取 #2D2D2D/)
   })
 
-  it('分割线：组件值里的 10 条分割线夜间都是 #515151，引用语义颜色 描边·分割线；说明写决定与走查标注，不再写「按裁定先取规则，交设计负责人定」', () => {
+  it('分割线：组件值里的11条分割线（含葱蒜提示条）夜间都是 #515151，引用语义颜色 描边·分割线；说明写决定与走查标注，不再写「按裁定先取规则，交设计负责人定」', () => {
     for (const p of DIVIDERS) {
       const leaf = componentLeaf(p)
       expect(leaf.$value, p).toBe('{color.border.divider}')

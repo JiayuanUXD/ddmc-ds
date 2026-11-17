@@ -1,0 +1,152 @@
+{
+  "cart-benefit-card": {
+    "benefit-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#D9F6E7",
+          "position": 0
+        },
+        {
+          "color": "#C7F8DB",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员栏开卡礼渐变",
+          "provisional": true,
+          "angle": 96
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99829 / 8318:86913，2026年11月新组件集。"
+    },
+    "benefit-light-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFFFFF",
+          "position": 0.48869
+        },
+        {
+          "color": "#F4FFF8",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员栏浅色渐变",
+          "provisional": true,
+          "angle": 78.164
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99829 / 8318:86913，2026年11月新组件集。"
+    },
+    "newcomer-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF6EE",
+          "position": 0
+        },
+        {
+          "color": "#FFF0ED",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新人免配渐变",
+          "provisional": true,
+          "angle": 96
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99829 / 8318:86913，2026年11月新组件集。"
+    },
+    "benefit-action": {
+      "$type": "color",
+      "$value": "#218F47",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员栏操作颜色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99829 / 8318:86913，2026年11月新组件集。"
+    },
+    "gift-gold-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF1D8",
+          "position": 0.15338
+        },
+        {
+          "color": "#F6DEB3",
+          "position": 0.70043
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开卡礼装饰·gift-gold-gradient",
+          "provisional": true,
+          "angle": 199.711
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99566，保留原始图片与渐变，不将完整UI截图用作素材。"
+    },
+    "gift-hot-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF5D3E",
+          "position": 0
+        },
+        {
+          "color": "#F92800",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开卡礼装饰·gift-hot-gradient",
+          "provisional": true,
+          "angle": 180
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99566，保留原始图片与渐变，不将完整UI截图用作素材。"
+    },
+    "gift-label-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(255,238,198,0.85)",
+          "position": 0
+        },
+        {
+          "color": "rgba(254,247,231,0.85)",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开卡礼装饰·gift-label-gradient",
+          "provisional": true,
+          "angle": 294.562
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:99566，保留原始图片与渐变，不将完整UI截图用作素材。"
+    },
+    "multi-gift-width": {
+      "$type": "dimension",
+      "$value": "94px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "多件开卡礼装饰宽",
+          "provisional": true
+        }
+      },
+      "$description": "Figma 8259:99566原始94px。"
+    }
+  }
+}

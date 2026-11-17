@@ -1,6 +1,6 @@
 // 状态应用（需求 4）：切换到某个状态时，变量重置为「初始值 + 该状态的 vars」，patch 与 overlay
 // 整体替换（不是与当前运行时状态合并）——一个状态描述的是一份完整的页面快照，不是叠加在当前状态上的
-// 差量。`stateName` 省略时表示"默认态"：vars 用页面初始值，没有 patch，没有打开的浮层。
+// 差量。stateName省略时先使用config.defaultState；未配置默认命名状态时保持初始变量、无patch/浮层。
 import type { PageConfig } from './schema.js'
 
 export interface AppliedState {
@@ -12,6 +12,7 @@ export interface AppliedState {
 }
 
 export function applyState(config: PageConfig, stateName?: string): AppliedState {
+  stateName = stateName ?? config.defaultState
   const baseVars = { ...(config.vars ?? {}) }
   if (stateName === undefined) return { vars: baseVars, patch: {} }
   const state = config.states?.[stateName]

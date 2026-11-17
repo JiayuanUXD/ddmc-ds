@@ -1,5 +1,6 @@
+import {ScrollHeader} from './ScrollHeader.js'
 import React from 'react'
-import { LocationBar } from '@ddmc-ds/biz'
+import { CartBenefitCard, CartNavigation, LocationBar } from '@ddmc-ds/biz'
 import { vars } from '@ddmc-ds/tokens'
 import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
@@ -47,27 +48,32 @@ export const cartHeaderBlock = defineBlock({
     const needed = neededCents / CENTS_PER_YUAN
     const isFree = neededCents === 0
 
+    const renderNavigation=(compact=false)=><CartNavigation {...props.navigation!} compact={compact||props.navigation?.compact}
+      onAddressPress={onSitePress&&(()=>onSitePress({siteName:props.navigation!.address}))}
+      onCartPress={ctx.handler('cartTabPress')} onMenuClose={ctx.handler('menuClose')} onMenuSelect={ctx.handler('menuSelect')} onGuidePress={ctx.handler('guidePress')} onFrequentPress={ctx.handler('frequentPress')} onCouponPress={ctx.handler('couponPress')} onManagePress={ctx.handler('managePress')}/>
     return (
+      <ScrollHeader enabled={Boolean(props.stickyNavigation&&props.navigation)} compactNavigation={props.navigation?renderNavigation(true):null}>
       <div
-        className="flex flex-col bg-card"
+        className={`flex flex-col${props.transparentBackground?'':' bg-card'}`}
         style={{
           paddingLeft: vars.space['9'],
           paddingRight: vars.space['9'],
-          paddingTop: vars.space['8'],
-          paddingBottom: vars.space['8'],
-          gap: vars.space['8'],
+          paddingTop: props.navigation?vars.space['9']:vars.space['8'],
+          paddingBottom: props.navigation && props.showBenefit === false ? vars.space['9'] : props.navigation&&props.benefit&&props.showShippingNotice===false?0:vars.space['8'],
+          gap: props.navigation?vars.space['9']:vars.space['8'],
         }}
       >
         {/* 站点与时效信息 */}
-        <div className="flex items-center justify-between">
+        {props.navigation ? renderNavigation() : <div className="flex items-center justify-between">
           <LocationBar variant="cart" address={props.siteName} onAddressPress={onSitePress && (() => onSitePress({ siteName: props.siteName }))} />
           <div className="flex items-center" style={{ gap: vars.space['3'] }}>
             <span className="type-standard-12 text-brand">{props.deliveryNotice}</span>
           </div>
-        </div>
+        </div>}
 
+        {props.showBenefit !== false && props.benefit && <CartBenefitCard {...props.benefit} onPress={ctx.handler('benefitPress')} onClose={ctx.handler('benefitClose')}/>}
         {/* 满减/免运费提示横条 */}
-        <div
+        {props.showShippingNotice !== false && <div
           className="flex items-center justify-between rounded-card"
           style={{
             backgroundColor: vars.color.bg.brandSubtle,
@@ -95,8 +101,9 @@ export const cartHeaderBlock = defineBlock({
               <Icon name="Right" size={12} />
             </OptionalPressable>
           )}
-        </div>
+        </div>}
       </div>
+      </ScrollHeader>
     )
   },
 })
