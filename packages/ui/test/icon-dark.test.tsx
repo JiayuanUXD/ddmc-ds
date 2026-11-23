@@ -37,8 +37,8 @@ function visibleFixedColors(svg: string): string[] {
 }
 
 describe('Icon：换成 currentColor 之后仍写死颜色的图标（组件暗黑模式 D3）', () => {
-  it('209 个图标里，只有 like-filled、Dislike-filled 还写死了看得见的颜色（大拇指中间那道白色描边），四个尺寸都是', () => {
-    expect(ICON_NAMES).toHaveLength(209)
+  it('210 个图标里，只有 like-filled、Dislike-filled 还写死了看得见的颜色（大拇指中间那道白色描边），四个尺寸都是', () => {
+    expect(ICON_NAMES).toHaveLength(210)
     const fixed: Record<string, string[]> = {}
     for (const name of ICON_NAMES) {
       for (const size of (name === 'Close filled' ? [16] as const : name === 'Sheet Close' ? [24] as const : name === 'Cart' ? [11, 12, 14, 16, 24, 32] as const : ['Pluses', 'Minuses'].includes(name) ? [12, 14, 16, 24, 32] as const : SIZES)) {

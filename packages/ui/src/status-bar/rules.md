@@ -81,3 +81,7 @@
 | 右侧图标组 | 78.4×13，右侧 1/3 内水平居中、垂直居中 | 同左 |
 | 灵动岛 | 125×37 黑色胶囊 | 不画；保留 125 宽透明占位 `status-bar.island-gap` |
 | 深浅两色 | 深色背景白、浅色背景深（夜间稿同色） | `theme` 取 `color.text.inverse` / `color.text.primary` |
+
+## 搜索参考稿的紧凑状态栏
+
+density="compact"复用size.44，不改变默认59px。来源：Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:216935，已读取设计上下文，顶部状态栏44px。主题继续由语义变量控制。

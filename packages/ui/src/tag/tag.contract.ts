@@ -4,7 +4,7 @@ import { tagMeta } from './tag.meta.js'
 
 const VARIANTS = ['basic', 'solid', 'outline', 'dashed'] as const
 const COLORS = ['green', 'red', 'blue', 'neutral'] as const
-const SIZES = ['28', '24', '18', '14'] as const
+const SIZES = ['28', '24', '18', '14', '18-compact', '24-search', '28-search'] as const
 
 // 裁决 2：自定义色调——背景/描边/文字各取一个颜色类设计变量路径；bg 可省略（渐变场景背景改由
 // 顶层 gradient 提供）。三个字段都用 tokenPathSchema('color') 校验，不接受任意字符串或错误类型
@@ -29,7 +29,7 @@ export const tagContract = defineContract({
   summary: '行内文字标签，标注商品/菜谱的属性、状态、来源等信息',
   source: 'packages/ui/src/tag',
   props: z.object({
-    shape:z.enum(['default','speech']).optional().meta({label:'标签轮廓',description:'speech为左下直角的促销角标'}),
+    shape:z.enum(['default','speech','image-corner']).optional().meta({label:'标签轮廓',description:'speech为促销角标，image-corner为图片角标6/1/6/1圆角'}),
     variant: z.enum(VARIANTS).optional().meta({
       label: '类型',
       description:
@@ -59,6 +59,7 @@ export const tagContract = defineContract({
     children: z.custom<unknown>().meta({ label: '标签文字' }),
   }),
   variants: [
+{name:'search-history',label:'搜索历史28',props:{size:'28-search',color:'neutral',children:'牛肉'}},{name:'search-corner',label:'搜索原稿 · search-corner',props:{"children":"端午节", "size": "18-compact", "shape": "image-corner", "variant": "solid", "color": "red"}},{name:'search-term',label:'搜索原稿 · search-term',props:{"children":"酸奶", "size": "24-search", "pill": true, "tone": {"bg": "search-field.term-bg", "text": "color.text.inverse"}}},
     { name: 'basic-green', label: '基本·绿色（默认）', props: { variant: 'basic', color: 'green', children: '自营' } },
     { name: 'solid-red', label: '实心·红色（促销/限时）', props: { variant: 'solid', color: 'red', children: '秒杀' } },
     { name: 'outline-blue', label: '空心实线·蓝色（预售/冷冻/进口）', props: { variant: 'outline', color: 'blue', children: '预售' } },

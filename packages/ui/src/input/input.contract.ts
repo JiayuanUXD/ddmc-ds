@@ -3,7 +3,7 @@
 // 见 fig.xml）的矩形输入框样式（type="text"，默认）。两个来源都只是
 // "样式参考"，不是现成组件搬运——详细取舍见 rules.md。
 import { z } from 'zod'
-import { defineContract } from '../contract/index.js'
+import { defineContract, iconNameSchema } from '../contract/index.js'
 import { inputMeta } from './input.meta.js'
 
 const TYPES = ['text', 'search'] as const
@@ -32,6 +32,11 @@ export const inputContract = defineContract({
       description: '非受控用法：仅用于首次渲染的初始值；传入 value 后这个字段被忽略',
     }),
     placeholder: z.string().optional().meta({ label: '占位文字' }),
+    clearIcon: iconNameSchema().optional().meta({ label: '清除图标', description: '默认circle-Close；搜索业务可选circle-Close-filled面性图标，清空与焦点行为不变' }),
+    trailing:z.custom<unknown>().optional().meta({label:'输入后装饰插槽'}),
+    contentSized:z.boolean().optional().meta({label:'内容宽输入',description:'供搜索底纹词旁标签使用；仍保留原生输入'}),
+    embedded:z.boolean().optional().meta({label:'嵌入搜索容器',description:'去掉背景和左右内边距，尺寸与输入行为不变'}),
+    readOnly: z.boolean().optional().meta({ label: '只读', description: '允许聚焦复制，不编辑、不显示清除操作' }),
     disabled: z.boolean().optional().meta({
       label: '禁用',
       description: '原生 disabled 属性：不触发 onChange，不显示清除按钮，无法被 Tab 聚焦',

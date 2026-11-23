@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./contracts": "./src/contracts.ts"

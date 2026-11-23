@@ -3,6 +3,7 @@ import { Icon } from '../icon/Icon.js'
 import { Button } from './Button.js'
 
 export const demos: Demo[] = [
+{name:'search-compact',label:'搜索原稿 · search-compact',render:()=><Button size="search" onPress={()=>{}}>搜索</Button>},{name:'inline-large',label:'搜索原稿 · inline-large',render:()=><Button size="inline-large" variant="secondary" onPress={()=>{}}>去逛逛</Button>},{name:'ranking',label:'搜索原稿 · ranking',render:()=><Button size="ranking" gradient="search-ranking-card.action-bg" textColor="search-ranking-card.action-text" onPress={()=>{}}>查看榜单</Button>},
   { name: 'neutral-large', label: '灰色描边·大', render: () => <Button variant="neutral" onPress={() => {}}>取消</Button> },
   {
     name: 'primary-large',

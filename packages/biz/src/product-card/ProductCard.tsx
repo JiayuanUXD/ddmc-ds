@@ -37,6 +37,8 @@ export interface MarketingTag {
 export interface ProductCardProps {
   /** 布局类型，默认 double-col */
   layout?: ProductCardLayout
+  /** 搜索大字版仅标题由14/16提升到16/18，默认布局不变 */
+  textSize?: 'default' | 'large'
   /** 商品主图 URL */
   image: string
   /** 商品标题 */
@@ -85,9 +87,11 @@ function TitleRow({
   titleTags,
   maxLines,
   regularSize=false,
+  textSize = 'default',
 }: {
   title: string
   titleTags?: TitleTagType[]
+  textSize?: 'default' | 'large'
   maxLines?: number
   regularSize?: boolean
 }) {
@@ -104,7 +108,7 @@ function TitleRow({
   return (
     <p
       data-max-lines={maxLines}
-      className={maxLines&&!regularSize ? 'type-standard-12 text-primary m-0' : 'type-header-14 text-primary m-0'}
+      className={maxLines&&!regularSize ? 'type-standard-12 text-primary m-0' : textSize === 'large' ? 'type-header-16 text-primary m-0' : 'type-header-14 text-primary m-0'}
       style={{
         wordBreak: 'break-word',
         ...clampStyle,
@@ -634,6 +638,7 @@ function OutOfStockMask({ text, isDoubleCol = false }: { text: string; isDoubleC
 
 export function ProductCard({
   layout = 'double-col',
+  textSize = 'default',
   image,
   title,
   price,
@@ -703,7 +708,7 @@ export function ProductCard({
           }}
         >
           <div className="flex flex-col" style={{ gap: vars.space['6'] }}>
-            <TitleRow title={title} titleTags={titleTags} />
+            <TitleRow title={title} titleTags={titleTags} textSize={textSize} />
             {(star || benefitPoint) && (
               <div className="flex items-start" style={{ gap: vars.space['3'] }}>
                 {star && <StarBadge />}
@@ -800,7 +805,7 @@ export function ProductCard({
           }}
         >
           <div className="flex flex-col" style={{ gap: vars.space['6'] }}>
-            <TitleRow title={title} titleTags={titleTags} maxLines={titleLines} regularSize/>
+            <TitleRow title={title} titleTags={titleTags} maxLines={titleLines} regularSize textSize={textSize} />
             {(star || benefitPoint) && (
               <div className="flex items-start" style={{ gap: vars.space['3'] }}>
                 {star && <StarBadge />}

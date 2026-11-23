@@ -1,0 +1,91 @@
+{
+  "source": "Figma SqyZjJ4dOJ6cPnzsD5iDFP：已核对搜索组件与发现页背景；保留本轮已审核浅色取值。",
+  "values": {
+    "button.ranking-inset-shadow": {
+      "color": "#FDF4E4",
+      "offsetX": "0px",
+      "offsetY": "0px",
+      "blur": "1px",
+      "spread": "0px"
+    },
+    "search-field.term-bg": "#B3B3B3",
+    "search-field.input-bg": "#FFFFFF",
+    "search-ranking-card.subtitle-color": "#BD9C73",
+    "search-ranking-card.action-bg": [
+      {
+        "color": "#E6D7BE",
+        "position": 0
+      },
+      {
+        "color": "#BD9B70",
+        "position": 0.56075
+      },
+      {
+        "color": "#BC9F79",
+        "position": 1
+      }
+    ],
+    "search-ranking-card.title-underline": [
+      {
+        "color": "#FDD2BC",
+        "position": 0
+      },
+      {
+        "color": "#D3B692",
+        "position": 1
+      }
+    ],
+    "search-ranking-card.action-text": "#FFFFFF",
+    "search-promotion-card.exchange-bg": [
+      {
+        "color": "#FFEEF0",
+        "position": 0
+      },
+      {
+        "color": "#FFE6E7",
+        "position": 1
+      }
+    ],
+    "search-promotion-card.bundle-bg": [
+      {
+        "color": "#EBFAEF",
+        "position": 0
+      },
+      {
+        "color": "#DEFAE7",
+        "position": 1
+      }
+    ],
+    "search-content.ranking-background": [
+      {
+        "color": "#feeee1",
+        "position": 0
+      },
+      {
+        "color": "#fff4eb",
+        "position": 0.50521
+      },
+      {
+        "color": "#fce4d6",
+        "position": 1
+      }
+    ],
+    "search-content.ranking-inset-shadow": {
+      "color": "#eaefff",
+      "offsetX": "0px",
+      "offsetY": "0px",
+      "blur": "10px",
+      "spread": "0px"
+    },
+    "search-content.ranking-ribbon-background": [
+      {
+        "color": "rgba(153, 250, 185, 0.2)",
+        "position": 0.0085458
+      },
+      {
+        "color": "rgba(255, 255, 255, 0.2)",
+        "position": 1.039
+      }
+    ]
+  }
+}

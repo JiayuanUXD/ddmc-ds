@@ -12,6 +12,18 @@ import {cartBenefitCardDemos} from './cart-benefit-card/index.js'
 export * from './cart-benefit-card/index.js'
 import {cartNavigationDemos} from './cart-navigation/index.js'
 export * from './cart-navigation/index.js'
+import {searchFieldDemos} from './search-field/index.js'
+export * from './search-field/index.js'
+import {searchProductCardDemos} from './search-product-card/index.js'
+export * from './search-product-card/index.js'
+import { searchRankingCardDemos } from './search-ranking-card/index.js'
+export * from './search-ranking-card/index.js'
+import { searchPromotionCardDemos } from './search-promotion-card/index.js'
+export * from './search-promotion-card/index.js'
+import { searchQuickFilterDemos } from './search-quick-filter/index.js'
+export * from './search-quick-filter/index.js'
+import { searchSuggestionItemDemos } from './search-suggestion-item/index.js'
+export * from './search-suggestion-item/index.js'
 import type { Demo } from '@ddmc-ds/ui'
 import { priceTextTagDemos } from './price-text-tag/index.js'
 export * from './price-text-tag/index.js'
@@ -61,6 +73,12 @@ export const demos: Record<string, Demo[]> = {
  CartProductCard:cartProductCardDemos,
  CartBenefitCard:cartBenefitCardDemos,
   CartNavigation: cartNavigationDemos,
+  SearchField:searchFieldDemos,
+  SearchProductCard:searchProductCardDemos,
+  SearchRankingCard: searchRankingCardDemos,
+  SearchPromotionCard: searchPromotionCardDemos,
+  SearchQuickFilter: searchQuickFilterDemos,
+  SearchSuggestionItem: searchSuggestionItemDemos,
   Price: priceDemos,
   PriceTextTag: priceTextTagDemos,
   LocationBar: locationBarDemos,

@@ -1,8 +1,9 @@
-import type { ChangeEvent } from 'react'
+import type { ReactNode, ChangeEvent } from 'react'
 import { useRef, useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
+import type { IconName } from '../icon/names.js'
 import { Pressable } from '../pressable/Pressable.js'
 import { inputMeta } from './input.meta.js'
 
@@ -18,6 +19,13 @@ export interface InputProps {
   placeholder?: string
   /** 禁用：不触发 onChange、不显示清除按钮，且无法被 Tab 聚焦 */
   disabled?: boolean
+  /** 只读：可聚焦复制，不修改值、不显示清除按钮 */
+  readOnly?: boolean
+  embedded?:boolean
+  trailing?:ReactNode
+  contentSized?:boolean
+  /** 清除图标，默认沿用库内线性图标；业务可选择已有面性版本 */
+  clearIcon?: IconName
   /** 转发为原生 maxlength 属性 */
   maxLength?: number
   onChange?: (payload: { value: string }) => void
@@ -54,7 +62,7 @@ const CLEAR_ICON_SIZE = 16
  * 不随本组件的 `type` prop 切到 HTML `type="search"`，避免 WebKit 原生的搜索清除按钮与本组件自己的
  * 清除按钮重复出现。
  */
-export function Input({ type = 'text', value, defaultValue, placeholder, disabled = false, maxLength, onChange, 'aria-label': ariaLabel, id, className }: InputProps) {
+export function Input({ type = 'text', value, defaultValue, placeholder, disabled = false, readOnly = false, embedded = false, trailing, contentSized = false, clearIcon = 'circle-Close', maxLength, onChange, 'aria-label': ariaLabel, id, className }: InputProps) {
   const [internal, setInternal] = useState(defaultValue ?? '')
   const isControlled = value !== undefined
   const current = isControlled ? value : internal
@@ -72,31 +80,34 @@ export function Input({ type = 'text', value, defaultValue, placeholder, disable
     inputRef.current?.focus()
   }
 
-  const showClear = !disabled && current.length > 0
+  const showClear = !readOnly && !disabled && current.length > 0
 
   return (
     <div
       {...markers}
-      className={['flex w-full items-center gap-6', TYPE_CLASS[type], disabled ? 'opacity-disabled' : '', className]
+      className={['flex w-full items-center gap-6', embedded?'bg-transparent':TYPE_CLASS[type], disabled ? 'opacity-disabled' : '', className]
         .filter(Boolean)
         .join(' ')}
       style={type === 'search' ? { height: vars.size['32'] } : undefined}
     >
       <input
         ref={inputRef}
+        style={contentSized?{fieldSizing:'content',flex:'initial',minWidth:0}:undefined}
         type="text"
         value={current}
         onChange={handleChange}
         placeholder={placeholder}
         disabled={disabled}
+        readOnly={readOnly}
         maxLength={maxLength}
         id={id}
         aria-label={ariaLabel}
         className="type-standard-14 text-primary placeholder:text-tertiary min-w-0 flex-1 border-none bg-transparent p-0 outline-none disabled:cursor-not-allowed"
       />
+      {trailing}
       {showClear && (
         <Pressable aria-label="清除" onPress={handleClear} className="hit-area-min icon-tertiary relative inline-flex shrink-0 items-center justify-center">
-          <Icon name="circle-Close" size={CLEAR_ICON_SIZE} />
+          <Icon name={clearIcon} size={CLEAR_ICON_SIZE} />
         </Pressable>
       )}
     </div>

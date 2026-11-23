@@ -124,3 +124,7 @@ import { SegmentedFilter } from '@ddmc-ds/ui'
 | 场景 | 替代组件 |
 |------|---------|
 | 纯 Tab 页签切换 | `Tabs`（选项卡） |
+
+受控 `value` 没有 `onChange` 时只展示静态项，不留下无效按钮；非受控用法仍可通过内部状态交互。
+
+搜索页面使用search外观36px；排序箭头同样直接复用库12×12规格，禁止通过transform缩小。页面出处Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:220099；箭头尺寸遵守本库2026-11-04确认规则。

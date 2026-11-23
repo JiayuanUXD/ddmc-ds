@@ -3,7 +3,12 @@
     "neutral-border": {
       "$type": "color",
       "$value": "{color.border.button}",
-      "$extensions": { "com.ddmc": { "label": "按钮·灰色描边", "provisional": true } },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "按钮·灰色描边",
+          "provisional": true
+        }
+      },
       "$description": "用户 2026-10-15 指定新增灰色描边按钮变体，描边 #CCCCCC；与现有 color.neutral.200 同值（色差 0），按按钮用途登记组件值，保留原绿色次按钮。"
     },
     "label-md": {
@@ -25,8 +30,14 @@
     "danger-gradient-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "{color.red.500}", "position": 0 },
-        { "color": "{color.red.700}", "position": 1 }
+        {
+          "color": "{color.red.500}",
+          "position": 0
+        },
+        {
+          "color": "{color.red.700}",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -36,6 +47,34 @@
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（设计上下文「Button/_Button Medium」参考实例的红色渐变底 `linear-gradient(90deg, #FF3133 0%, #EC1212 100%)`，两个色标精确对应 color.red.500/color.red.700，与「疯抢价标签」角标渐变、「今日疯抢」价格渐变色值相同但角度/用途不同，各自登记）；用于按钮的强促销/危险语义变体，现有 color.status.error 只是纯色，没有对应的渐变底"
+    },
+    "compact-height": {
+      "$type": "dimension",
+      "$value": "26px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5143；原稿精确取值，现有组合无法等价表达，作为组件扩展，不改变库默认外观。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "按钮 · 搜索紧凑高度",
+          "provisional": true
+        }
+      }
+    },
+    "ranking-inset-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#FDF4E4",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "1px",
+        "spread": "0px"
+      },
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6064，已通过12694:8644设计上下文核对；查看榜单按钮的1px内高光，使用时加inset。金色业务按钮沿用已确认的配色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "按钮 · 搜索榜单内高光",
+          "provisional": true
+        }
+      }
     }
   }
 }

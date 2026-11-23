@@ -78,3 +78,7 @@
 | `product-card.image-badge-text-dark` | `#333333` | 「商品图-三」图片角标上两段文字（上面两行的 13px 粗体与 6.5px 半粗体）的颜色（节点 I23635:8967;2260:3734、I23635:8967;2260:3735） | 普查颜色 #333333（3 次）主归属是它；删了会归到语义无关的缺货胶囊底色 `product-card.out-of-stock-dark-bg`，主会话 2026-10-09 裁定保留 |
 | `product-card.light-green-badge-bg` | `#E6F8EC` | 「商品卡片」参考画布（23635:8992）里的浅绿角标底色（节点 23635:9001） | 普查颜色 #E6F8EC（1 次）只靠它覆盖 |
 | `product-card.image-tag-right-gap` | `69px` | 「商品图-三」右标签相关间距（节点 23635:8960） | 普查间距 69（1 次）精确命中它；删了会按 ≤1px 规则巧合地归到语义无关的 `product-card.new-user-content-height`（68px），主会话 2026-10-09 裁定保留 |
+
+## 搜索大字版
+
+textSize="large"仅提升单列/双列标题到16/18px Medium，复用text.header.16；其他价格、营销标签保持原稿。来源：Figma SqyZjJ4dOJ6cPnzsD5iDFP 11843:241511，已读取设计上下文。默认不变。

@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（106 个）
+## 文字样式（110 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -66,8 +66,12 @@
 | 品控溯源·标题文字 | 700 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.6px | quality-traceability/title-text | 是 |
 | 评价区·好评率标签 | 600 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | review-area/rate-label-text | 是 |
 | 评价区·好评率数值 | 500 13px/18px DdmcSans, 'PingFang SC', sans-serif | review-area/rate-value-text | 是 |
+| 榜单 · 说明 | 500 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | search-ranking-card/subtitle-text | 是 |
+| 榜单 · 标题 | 600 19px/19px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | search-ranking-card/title-text | 是 |
+| 榜单 · 类型 | 600 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | search-ranking-card/type-text | 是 |
 | 灵魂菜谱·封面艺术字 | 600 24px/28px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | soul-recipe/cover-text | 是 |
 | 状态栏·时间文字 | 600 17px/22px SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif，字间距 -0.41px | status-bar/time-text | 是 |
+| 选项卡 · 大字未选中 | 400 18px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | tabs/large-text | 是 |
 | 文字·header·10 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/10 | 是 |
 | 文字·header·11 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/11 | 是 |
 | 文字·header·12 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/12 | 是 |
@@ -115,14 +119,16 @@
 | 今日疯抢·倒计时冒号 | 700 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | today-frenzy/countdown-separator-text | 是 |
 | 今日疯抢·场次文字 | 500 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | today-frenzy/session-text | 是 |
 
-## 投影（10 个）
+## 投影（12 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
+| 按钮 · 搜索榜单内高光 | 0px 0px 1px 0px #FDF4E4 | button/ranking-inset-shadow | 是 |
 | 分类页主视图·二级分类选中行阴影 | -1px 5px 14px -14px rgba(0,0,0,0.38) | category-view/sidebar-active-shadow | 是 |
 | 提单地址·选中页签阴影 | 0px 0px 28px 0px rgba(0,0,0,0.06) | checkout-address-delivery/tab-shadow | 是 |
 | 叮咚特色·活动入口按钮投影 | 0px 1px 4px 0px rgba(0,0,0,0.3) | dingdong-features/activity-button-shadow | 是 |
 | 商品卡片·图片角标投影 | 0px 0px 0.5px 0px rgba(39,95,237,0.5) | product-card/image-badge-shadow | 是 |
+| 搜索发现 · 榜单原稿内阴影 | 0px 0px 10px 0px #eaefff | search-content/ranking-inset-shadow | 是 |
 | 阴影·1级 | 0px 2px 8px 0px rgba(0,0,0,0.08) | shadow/level-1 | 是 |
 | 阴影·2级 | 0px 6px 24px 0px rgba(0,0,0,0.10) | shadow/level-2 | 是 |
 | 阴影·3级 | 0px 10px 40px 0px rgba(0,0,0,0.12) | shadow/level-3 | 是 |
@@ -130,7 +136,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（51 个）
+## 渐变（57 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -178,6 +184,12 @@
 | 品控溯源·卡片浅绿底色 | linear-gradient(-88.62deg, #ECFEF3 31.842%, #D9F9E5 101.68%) | quality-traceability/card-bg-gradient-2 | 是 |
 | 品控溯源·标题深绿底色 | linear-gradient(90deg, #007B40 0%, #00924C 100%) | quality-traceability/title-gradient-base | 是 |
 | 评价区·评价卡渐隐底色 | linear-gradient(180deg, #FAFAFC 20%, rgba(250,250,252,0) 100%) | review-area/review-card-fade-gradient | 是 |
+| 搜索发现 · 榜单原稿背景渐变 | linear-gradient(90deg, #feeee1 0%, #fff4eb 50.521%, #fce4d6 100%) | search-content/ranking-background | 是 |
+| 搜索发现 · 榜单原稿装饰渐变 | linear-gradient(179.69844682848793deg, rgba(153, 250, 185, 0.2) 0.85458%, rgba(255, 255, 255, 0.2) 103.9%) | search-content/ranking-ribbon-background | 是 |
+| 搜索促销 · bundle-bg | linear-gradient(180deg, #EBFAEF 0%, #DEFAE7 100%) | search-promotion-card/bundle-bg | 是 |
+| 搜索促销 · exchange-bg | linear-gradient(180deg, #FFEEF0 0%, #FFE6E7 100%) | search-promotion-card/exchange-bg | 是 |
+| 榜单 · 列表操作渐变 | linear-gradient(161.2882621249deg, #E6D7BE 0%, #BD9B70 56.075%, #BC9F79 100%) | search-ranking-card/action-bg | 是 |
+| 榜单 · 标题衬底 | linear-gradient(90deg, #FDD2BC 0%, #D3B692 100%) | search-ranking-card/title-underline | 是 |
 | 二级页·渐变页头背景 | linear-gradient(180deg, #00B740 62%, #F5F5F5 98%) | secondary-template/header-backdrop | 是 |
 | 二级页·沉浸式页头压暗渐变 | linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%) | secondary-template/header-scrim | 是 |
 | 灵魂菜谱·封面底部压暗渐变 | linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%) | soul-recipe/cover-dim-gradient | 是 |
