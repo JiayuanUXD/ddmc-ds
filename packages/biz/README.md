@@ -29,3 +29,10 @@ CartNavigation、CartBenefitCard、CartProductCard、CartGiftCard与新增CartRe
 购物车新增CartGiftBar（葱蒜提示条，draft），复用Button、Icon，提供六个2026-11-12源稿状态。
 
 CartFloatingActions：复用FloatingAction，监听本设备购物车滚动、回顶与关闭反馈，draft。
+## 搜索2026新增草稿
+
+SearchSuggestionItem（query/category）、SearchQuickFilter、SearchField（idle/editing/results）、SearchProductCard（compact-row/search-tile）、SearchPromotionCard、SearchRankingCard。均为draft，可以先提交草稿供审阅，合并前完成外观审核、Apple芯片Mac截图与完整门禁。
+
+SearchField与SearchProductCard独立组合Input、Button、Tag、Price、CartButton，原有SearchBar保持原样；ProductCard可选textSize扩展不改变默认字号。Tabs/SegmentedFilter提供可选search外观，默认样式不变。
+
+SearchField夜间输入底#2D2D2D与结果词底#515151分别引用库已有color.neutral.800、color.neutral.675。

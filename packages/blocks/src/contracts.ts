@@ -1,5 +1,8 @@
 import { cartFrequentPurchaseDef } from './cart-frequent-purchase/cart-frequent-purchase.contract.js'
 import {cartExchangeDef} from './cart-exchange/cart-exchange.contract.js'
+import {searchHeaderDef} from './search-header/search-header.contract.js'
+import {searchContentDef} from './search-content/search-content.contract.js'
+import {searchTemplateDef} from './templates/search/search.contract.js'
 // node 安全入口（`@ddmc-ds/blocks/contracts`）：只导出楼层/骨架契约，供纯 node/tsx 脚本消费（清单
 // 生成脚本 `pnpm manifest`、页面校验器 `pnpm check:pages` 等，阶段方案 §6）。这些脚本跑在 tsx/node
 // 里，没有 Vite 的转换管线，帮不上 CSS/antd-mobile 的忙。
@@ -119,6 +122,8 @@ export const sheetContract = defineTemplateContract(sheetDef)
 
 /** 楼层类型（契约名，与楼层注册表键一致）→ 该楼层的契约 */
 export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
+  SearchHeader: defineBlockContract(searchHeaderDef),
+  SearchContent: defineBlockContract(searchContentDef),
   ProductGallery: productGalleryContract,
   ProductSummary: productSummaryContract,
   PromoBar: promoBarContract,
@@ -168,6 +173,7 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
 
 /** 骨架注册表键（primary、secondary、sheet）→ 该骨架的契约 */
 export const templateContracts: Record<string, TemplateContract<ZodRawShape>> = {
+  search: defineTemplateContract(searchTemplateDef),
   primary: primaryContract,
   secondary: secondaryContract,
   sheet: sheetContract,

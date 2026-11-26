@@ -12,4 +12,4 @@ export function findPageNav(id: string): PageNavEntry | undefined {
 }
 
 /** 骨架注册表键 → 中文名，页面总览卡片展示用 */
-export const TEMPLATE_TYPE_LABELS: Record<string, string> = { primary: '一级页', secondary: '二级页', sheet: '半屏浮层' }
+export const TEMPLATE_TYPE_LABELS: Record<string, string> = { primary: '一级页', secondary: '二级页', sheet: '半屏浮层', search: '搜索页' }

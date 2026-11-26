@@ -26,6 +26,7 @@ export const productCardContract = defineContract({
   props: z.object({
     imageBadges:z.object({topImage:z.string().optional().meta({label:'右上角标底图'}),topText:z.string().optional().meta({label:'右上角标文案'}),bottomImage:z.string().optional().meta({label:'左下角标底图'}),bottomValue:z.string().optional().meta({label:'左下角标数值'}),bottomUnit:z.string().optional().meta({label:'左下角标单位'})}).optional().meta({label:'商品图角标'}),
 
+    textSize: z.enum(['default','large']).optional().meta({label:'标题字号',description:'单/双列搜索大字版16/18；默认14/16不变'}),
     layout: z
       .enum(['single-col', 'double-col', 'three-col', 'swimlane', 'new-user'])
       .default('double-col')

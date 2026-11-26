@@ -10,7 +10,7 @@ import { hex, sampleScreen, scrollContainerOf } from './dark-sampling.js'
 import type { Sample } from './dark-sampling.js'
 import { realPageIds, renderRealPage } from './real-page.js'
 
-const PAGE_IDS = ['cart', 'category', 'checkout', 'home', 'order-detail', 'product-detail', 'profile']
+const PAGE_IDS = ['cart', 'category', 'checkout', 'home', 'order-detail', 'product-detail', 'profile', 'search']
 
 /** 价格字体与页面上的图片都加载完（与各包截图测试的 ensurePriceFontLoaded、ensureImagesLoaded 同样的做法） */
 async function settle(): Promise<void> {
@@ -40,8 +40,8 @@ async function renderDark(pageId: string) {
 const residueOf = (samples: Sample[]) =>
   samples.filter((s) => s.kind === 'residue').map((s) => `(${Math.round(s.x)}, ${Math.round(s.y)}) ${hex(s.rgb)} 亮度 ${s.luminance.toFixed(2)} ${s.source}`)
 
-describe('7 个真实页面的暗黑模式（组件暗黑模式 D5）', () => {
-  it('真实页面恰好是这 7 个（新增页面要在这里加上，并补暗色截图基准）', () => {
+describe('8 个真实页面的暗黑模式（组件暗黑模式 D5）', () => {
+  it('真实页面恰好是这 8 个（新增页面要在这里加上，并补暗色截图基准）', () => {
     expect(realPageIds()).toEqual(PAGE_IDS)
   })
 
@@ -69,7 +69,8 @@ describe('7 个真实页面的暗黑模式（组件暗黑模式 D5）', () => {
         const first = await sampleScreen(device)
         expect(first, '第一屏取满 40 个点').toHaveLength(40)
         expect(residueOf(first), '第一屏的浅色残留').toEqual([])
-        expect(first.filter((s) => s.kind === 'dark').length, '第一屏大多数点是暗的').toBeGreaterThan(first.length / 2)
+        const pageSamples = first.filter(s => s.kind !== 'business')
+        expect(pageSamples.filter(s => s.kind === 'dark').length, '除用户确认的浅色业务区域外，第一屏大多数点是暗的').toBeGreaterThan(pageSamples.length / 2)
         const scroller = scrollContainerOf(device)
         if (scroller) {
           scroller.scrollTop = scroller.scrollHeight

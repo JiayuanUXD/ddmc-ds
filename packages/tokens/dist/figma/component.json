@@ -126,6 +126,18 @@
     }
   },
   "button": {
+    "compact-height": {
+      "$type": "dimension",
+      "$value": "26px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5143；原稿精确取值，现有组合无法等价表达，作为组件扩展，不改变库默认外观。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "按钮 · 搜索紧凑高度",
+          "provisional": true,
+          "figmaPath": "button/compact-height"
+        }
+      }
+    },
     "neutral-border": {
       "$type": "color",
       "$value": "{color.border.button}",
@@ -4573,6 +4585,328 @@
           "label": "搜索栏·容器高度",
           "provisional": true,
           "figmaPath": "search-bar/input-height"
+        }
+      }
+    }
+  },
+  "search-content": {
+    "board-width": {
+      "$type": "dimension",
+      "$value": "272px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217027；搜索发现榜单宽272px，已有尺寸无≤1px档位。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单宽",
+          "provisional": true,
+          "figmaPath": "search-content/board-width"
+        }
+      }
+    },
+    "medal-width": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217042；已读取原稿上下文的精确尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · Top角标宽",
+          "provisional": true,
+          "figmaPath": "search-content/medal-width"
+        }
+      }
+    },
+    "ranking-ribbon-height": {
+      "$type": "dimension",
+      "$value": "130.35px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217051 / 11840:217053 已读取原稿；保持原装饰矩形几何和渐变，不拉伸带圆角的整组导出图。位置按≤1px复用已有15/18px阶梯。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单装饰原高",
+          "provisional": true,
+          "figmaPath": "search-content/ranking-ribbon-height"
+        }
+      }
+    },
+    "ranking-ribbon-transform": {
+      "$type": "string",
+      "$value": "rotate(-42deg) skewX(6deg)",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217051 / 11840:217053 已读取原稿；保持原装饰矩形几何和渐变，不拉伸带圆角的整组导出图。位置按≤1px复用已有15/18px阶梯。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单装饰变换",
+          "provisional": true,
+          "figmaPath": "search-content/ranking-ribbon-transform"
+        }
+      }
+    },
+    "ranking-ribbon-width": {
+      "$type": "dimension",
+      "$value": "74.2px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217051 / 11840:217053 已读取原稿；保持原装饰矩形几何和渐变，不拉伸带圆角的整组导出图。位置按≤1px复用已有15/18px阶梯。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单装饰原宽",
+          "provisional": true,
+          "figmaPath": "search-content/ranking-ribbon-width"
+        }
+      }
+    },
+    "topic-image-size": {
+      "$type": "dimension",
+      "$value": "62px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217042；已读取原稿上下文的精确尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单图",
+          "provisional": true,
+          "figmaPath": "search-content/topic-image-size"
+        }
+      }
+    },
+    "topic-row-height": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217042；已读取原稿上下文的精确尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单行高",
+          "provisional": true,
+          "figmaPath": "search-content/topic-row-height"
+        }
+      }
+    }
+  },
+  "search-field": {
+    "input-bg": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5334/5350：原稿搜索输入容器浅色白色、夜间#2D2D2D，现有单个语义背景不能同时等价表达两种取值。 2026-11-17用户确认06保留夜间额外对应色#2D2D2D（color.neutral.800）。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏 · 输入底色",
+          "provisional": true,
+          "figmaPath": "search-field/input-bg",
+          "modes": {
+            "light": "#FFFFFF",
+            "dark": "#2D2D2D"
+          }
+        }
+      }
+    },
+    "term-bg": {
+      "$type": "color",
+      "$value": "#B3B3B3",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5400；结果词胶囊浅色底#B3B3B3与白字约2.1:1，2026-11-17用户确认05保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏 · 结果词底色",
+          "provisional": true,
+          "figmaPath": "search-field/term-bg",
+          "modes": {
+            "light": "#B3B3B3",
+            "dark": "#515151"
+          }
+        }
+      }
+    }
+  },
+  "search-product-card": {
+    "image-size": {
+      "$type": "dimension",
+      "$value": "54px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5340；已读取节点实际尺寸54×54px，不使用48px近似。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡 · 紧凑行图片",
+          "provisional": true,
+          "figmaPath": "search-product-card/image-size"
+        }
+      }
+    },
+    "tile-image-size": {
+      "$type": "dimension",
+      "$value": "108px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993 搜索活动商卡原稿。保留原稿，不改既有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡 · 搜索活动图尺寸",
+          "provisional": true,
+          "figmaPath": "search-product-card/tile-image-size"
+        }
+      }
+    }
+  },
+  "search-promotion-card": {
+    "card-height": {
+      "$type": "dimension",
+      "$value": "304px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索促销 · 卡片高度",
+          "provisional": true,
+          "figmaPath": "search-promotion-card/card-height"
+        }
+      }
+    },
+    "list-height": {
+      "$type": "dimension",
+      "$value": "221px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索促销 · 列表高度",
+          "provisional": true,
+          "figmaPath": "search-promotion-card/list-height"
+        }
+      }
+    },
+    "static-height": {
+      "$type": "dimension",
+      "$value": "292px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索促销 · 静态高度",
+          "provisional": true,
+          "figmaPath": "search-promotion-card/static-height"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "182px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993；已核对原稿取值，现有语义阶梯无对应档位。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索促销卡 · 双列参考宽",
+          "provisional": true,
+          "figmaPath": "search-promotion-card/width"
+        }
+      }
+    }
+  },
+  "search-quick-filter": {
+    "image-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5558；已核对原稿取值，现有语义阶梯无对应档位。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "图片快筛 · 图片尺寸",
+          "provisional": true,
+          "figmaPath": "search-quick-filter/image-size"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5558；已核对原稿取值，现有语义阶梯无对应档位。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "图片快筛 · 宽度",
+          "provisional": true,
+          "figmaPath": "search-quick-filter/width"
+        }
+      }
+    }
+  },
+  "search-ranking-card": {
+    "action-text": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080；原稿金底白字最浅色标对比度1.42:1。2026-11-17用户明确确认04按业务色保留该具体组合，不调整通用对比度标准。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 操作文字",
+          "provisional": true,
+          "figmaPath": "search-ranking-card/action-text"
+        }
+      }
+    },
+    "list-title-width": {
+      "$type": "dimension",
+      "$value": "84px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 列表标题宽",
+          "provisional": true,
+          "figmaPath": "search-ranking-card/list-title-width"
+        }
+      }
+    },
+    "list-type-width": {
+      "$type": "dimension",
+      "$value": "47px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 列表类型背景",
+          "provisional": true,
+          "figmaPath": "search-ranking-card/list-type-width"
+        }
+      }
+    },
+    "subtitle-color": {
+      "$type": "color",
+      "$value": "#BD9C73",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。 2026-11-17用户确认03/04：金色作为业务色，保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 金色说明",
+          "provisional": true,
+          "figmaPath": "search-ranking-card/subtitle-color"
+        }
+      }
+    },
+    "thumbnail-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6079；榜单列表小图48px，大图为两行48px与6px间距的组合102px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 列表小图",
+          "provisional": true,
+          "figmaPath": "search-ranking-card/thumbnail-size"
+        }
+      }
+    },
+    "type-width": {
+      "$type": "dimension",
+      "$value": "77px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 类型背景宽",
+          "provisional": true,
+          "figmaPath": "search-ranking-card/type-width"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "182px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080；原稿181.5px按≤1px复用原则归并到182px，与搜索双列参考宽一致，差0.5px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索榜单卡 · 双列参考宽",
+          "provisional": true,
+          "figmaPath": "search-ranking-card/width"
+        }
+      }
+    }
+  },
+  "search-suggestion-item": {
+    "image-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5229；已核对原稿取值，现有语义阶梯无对应档位。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索联想 · 分类图片",
+          "provisional": true,
+          "figmaPath": "search-suggestion-item/image-size"
         }
       }
     }

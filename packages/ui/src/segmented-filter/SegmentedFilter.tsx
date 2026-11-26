@@ -27,6 +27,7 @@ export interface SegmentedFilterValue {
 
 export interface SegmentedFilterProps {
   items: SegmentedFilterItemData[]
+  appearance?: 'default' | 'search'
   /** 受控当前选中值+排序方向 */
   value?: SegmentedFilterValue
   /** 非受控默认选中值+排序方向，仅用于首次渲染 */
@@ -52,12 +53,20 @@ const ORDER_LABEL: Record<'ascending' | 'descending', string> = { ascending: '�
 
 /** 两枚紧凑三角形只裁掉原生画布的透明留白，整体 12×12、间距 0.75px。 */
 function SortArrows({ upClassName, downClassName }: { upClassName: string; downClassName: string }) {
-  return (
-    <span aria-hidden className="ddmc-sort-arrows flex h-12 w-12 shrink-0 flex-col items-center justify-center">
-      <span className="ddmc-sort-arrow"><Icon name="TriangleUp" size={12} className={upClassName} /></span>
-      <span className="ddmc-sort-arrow"><Icon name="TriangleDown" size={12} className={downClassName} /></span>
+  const content = (
+    <span
+      aria-hidden
+      className="ddmc-sort-arrows flex h-12 w-12 shrink-0 flex-col items-center justify-center"
+    >
+      <span className="ddmc-sort-arrow">
+        <Icon name="TriangleUp" size={12} className={upClassName} />
+      </span>
+      <span className="ddmc-sort-arrow">
+        <Icon name="TriangleDown" size={12} className={downClassName} />
+      </span>
     </span>
   )
+  return content
 }
 
 /**
@@ -77,7 +86,14 @@ function SortArrows({ upClassName, downClassName }: { upClassName: string; downC
  * 无障碍名称是可见文本与 `sr-only` 文本拼接的结果（WCAG 2.5.3 label-in-name，与
  * location-bar/LocationBar.tsx 的 `sr-only` 前缀同一手法），不用 `aria-label` 整体覆盖掉可见文案。
  */
-export function SegmentedFilter({ items, value, defaultValue, onChange, className }: SegmentedFilterProps) {
+export function SegmentedFilter({
+  items,
+  appearance = 'default',
+  value,
+  defaultValue,
+  onChange,
+  className,
+}: SegmentedFilterProps) {
   const [internal, setInternal] = useState(defaultValue)
   const isControlled = value !== undefined
   const current = isControlled ? value : internal
@@ -100,25 +116,44 @@ export function SegmentedFilter({ items, value, defaultValue, onChange, classNam
     <div
       {...markers}
       className={['flex w-full items-stretch bg-card', className].filter(Boolean).join(' ')}
-      style={{ borderBottomWidth: vars.size['0-5'], borderBottomStyle: 'solid', borderBottomColor: vars.color.border.divider }}
+      style={{
+        borderBottomWidth: appearance === 'search' ? 0 : vars.size['0-5'],
+        borderBottomStyle: 'solid',
+        borderBottomColor: vars.color.border.divider,
+      }}
     >
       {items.map((item) => {
         const selected = item.key === current?.key
         const order: SortOrder = selected ? (current?.order ?? 'default') : 'default'
         const sortable = item.sortable === true
         const showOrderSuffix = selected && sortable && order !== 'default'
-        const upClassName = order === 'ascending' ? 'icon-brand' : 'text-disabled'
-        const downClassName = order === 'descending' ? 'icon-brand' : 'text-disabled'
+        const upClassName =
+          order === 'ascending' ? 'icon-brand' : appearance === 'search' ? 'text-tertiary' : 'text-disabled'
+        const downClassName =
+          order === 'descending' ? 'icon-brand' : appearance === 'search' ? 'text-tertiary' : 'text-disabled'
 
+        const interactive = !isControlled || Boolean(onChange)
+        const Item = interactive ? 'button' : 'span'
         return (
-          <button
+          <Item
             key={item.key}
-            type="button"
-            aria-pressed={selected}
-            onClick={() => commit(item)}
-            className="hit-area-min-y relative flex min-w-0 flex-1 items-center justify-center gap-3 bg-transparent pt-12 pb-14"
+            type={interactive ? 'button' : undefined}
+            aria-pressed={interactive ? selected : undefined}
+            onClick={interactive ? () => commit(item) : undefined}
+            className={[
+              'hit-area-min-y relative flex min-w-0 flex-1 items-center justify-center gap-3 bg-transparent text-center',
+              appearance === 'search' ? 'h-36' : 'pt-12 pb-14',
+            ].join(' ')}
           >
-            <span className={selected ? 'type-header-14 text-brand whitespace-nowrap' : 'type-standard-14 text-primary whitespace-nowrap'}>
+            <span
+              className={
+                selected
+                  ? 'type-header-14 text-brand whitespace-nowrap'
+                  : appearance === 'search'
+                    ? 'type-header-14 text-primary whitespace-nowrap'
+                    : 'type-standard-14 text-primary whitespace-nowrap'
+              }
+            >
               {showOrderSuffix ? (
                 // 浏览器的"从内容计算无障碍名称"算法会在拼接兄弟节点/元素边界的文本时插入一个空格
                 // （即使源码里两段文本之间没有任何空白），实测 "{label}" + "<span class='sr-only'>，
@@ -136,10 +171,22 @@ export function SegmentedFilter({ items, value, defaultValue, onChange, classNam
                 item.label
               )}
             </span>
-            {sortable && <SortArrows upClassName={upClassName} downClassName={downClassName} />}
-          </button>
+            {sortable && (
+              <SortArrows upClassName={upClassName} downClassName={downClassName} />
+            )}
+          </Item>
         )
       })}
     </div>
+  )
+}
+
+/** 搜索排序器内部视觉参考，不作为独立库组件注册。 */
+export function SearchSortIndicatorVisual({ direction = 'none' }: { direction?: 'none' | 'asc' | 'desc' }) {
+  return (
+    <SortArrows
+      upClassName={direction === 'asc' ? 'icon-brand' : 'text-tertiary'}
+      downClassName={direction === 'desc' ? 'icon-brand' : 'text-tertiary'}
+    />
   )
 }

@@ -1,0 +1,502 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "search",
+  "title": "搜索",
+  "dsVersion": "0.1.0",
+  "source": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11783:174384；标准版11840:216894，夜间版11840:209459。已读取各子页面及可见模块上下文；本次仅标准字页面，大字版暂不纳入预览。",
+  "template": {
+    "type": "search",
+    "props": {}
+  },
+  "vars": {
+    "view": "mixed",
+    "keyword": "酸奶",
+    "layout": "grid",
+    "size": "default",
+    "sort": {
+      "key": "relevance",
+      "order": "default"
+    },
+    "selectedFilters": [],
+    "promotionOnly": false,
+    "history": [
+      "牛肉",
+      "西瓜",
+      "生菜",
+      "可口可乐",
+      "虾",
+      "芝麻酱",
+      "豌豆",
+      "冰糖葫芦",
+      "果干果仁",
+      "豌豆",
+      "优诺高钙奶",
+      "果干果仁",
+      "干脆面怎么吃最好吃",
+      "牛油果怎么开",
+      "牛奶巧克力"
+    ],
+    "discoveryOffset": 0,
+    "cartCount": 10,
+    "cartItems": [],
+    "quantities": {
+      "yogurt-1": 1,
+      "yogurt-2": 2,
+      "yogurt-3": 7
+    },
+    "detailTitle": "特仑苏风味酸奶",
+    "detailPrice": "38.76",
+    "detailImage": "",
+    "historyExpanded": false
+  },
+  "slots": {
+    "header": [
+      {
+        "id": "searchHeader",
+        "type": "SearchHeader",
+        "props": {
+          "view": {
+            "$var": "view"
+          },
+          "keyword": {
+            "$var": "keyword"
+          },
+          "layout": {
+            "$var": "layout"
+          },
+          "size": {
+            "$var": "size"
+          },
+          "sort": {
+            "$var": "sort"
+          },
+          "selectedFilters": {
+            "$var": "selectedFilters"
+          },
+          "promotionOnly": {
+            "$var": "promotionOnly"
+          },
+          "history": {
+            "$var": "history"
+          },
+          "cartItems": {
+            "$var": "cartItems"
+          },
+          "quantities": {
+            "$var": "quantities"
+          },
+          "initialCart": {
+            "$mock": "search.initialCart"
+          },
+          "filters": {
+            "$mock": "search.filters"
+          },
+          "cartCount": {
+            "$var": "cartCount"
+          }
+        },
+        "on": {
+          "search": [
+            {
+              "action": "set",
+              "var": "keyword",
+              "value": {
+                "$event": "keyword"
+              }
+            },
+            {
+              "action": "set",
+              "var": "history",
+              "value": {
+                "$event": "history"
+              }
+            },
+            {
+              "action": "set",
+              "var": "view",
+              "value": {
+                "$event": "view"
+              }
+            },
+            {
+              "action": "set",
+              "var": "selectedFilters",
+              "value": []
+            },
+            {
+              "action": "set",
+              "var": "promotionOnly",
+              "value": false
+            }
+          ],
+          "keywordChange": [
+            {
+              "action": "set",
+              "var": "keyword",
+              "value": {
+                "$event": "keyword"
+              }
+            },
+            {
+              "action": "set",
+              "var": "view",
+              "value": {
+                "$event": "view"
+              }
+            }
+          ],
+          "back": [
+            {
+              "action": "set",
+              "var": "view",
+              "value": "discovery"
+            },
+            {
+              "action": "set",
+              "var": "keyword",
+              "value": ""
+            },
+            {
+              "action": "set",
+              "var": "historyExpanded",
+              "value": false
+            }
+          ],
+          "layoutChange": [
+            {
+              "action": "set",
+              "var": "layout",
+              "value": {
+                "$event": "layout"
+              }
+            }
+          ],
+          "sortChange": [
+            {
+              "action": "set",
+              "var": "sort",
+              "value": {
+                "key": {
+                  "$event": "key"
+                },
+                "order": {
+                  "$event": "order"
+                }
+              }
+            }
+          ],
+          "filterChange": [
+            {
+              "action": "set",
+              "var": "selectedFilters",
+              "value": {
+                "$event": "selected"
+              }
+            }
+          ],
+          "promotionChange": [
+            {
+              "action": "set",
+              "var": "promotionOnly",
+              "value": {
+                "$event": "active"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "content": [
+      {
+        "id": "searchContent",
+        "type": "SearchContent",
+        "props": {
+          "view": {
+            "$var": "view"
+          },
+          "keyword": {
+            "$var": "keyword"
+          },
+          "layout": {
+            "$var": "layout"
+          },
+          "size": {
+            "$var": "size"
+          },
+          "sort": {
+            "$var": "sort"
+          },
+          "selectedFilters": {
+            "$var": "selectedFilters"
+          },
+          "promotionOnly": {
+            "$var": "promotionOnly"
+          },
+          "history": {
+            "$var": "history"
+          },
+          "cartItems": {
+            "$var": "cartItems"
+          },
+          "quantities": {
+            "$var": "quantities"
+          },
+          "initialCart": {
+            "$mock": "search.initialCart"
+          },
+          "products": {
+            "$mock": "search.products"
+          },
+          "promotionProducts": {
+            "$mock": "search.promotionProducts"
+          },
+          "rankProducts": {
+            "$mock": "search.rankProducts"
+          },
+          "boards": {
+            "$mock": "search.boards"
+          },
+          "discovery": {
+            "$mock": "search.discovery"
+          },
+          "discoveryOffset": {
+            "$var": "discoveryOffset"
+          },
+          "suggestions": {
+            "$mock": "search.suggestions"
+          },
+          "historyExpanded": {
+            "$var": "historyExpanded"
+          }
+        },
+        "on": {
+          "search": [
+            {
+              "action": "set",
+              "var": "keyword",
+              "value": {
+                "$event": "keyword"
+              }
+            },
+            {
+              "action": "set",
+              "var": "history",
+              "value": {
+                "$event": "history"
+              }
+            },
+            {
+              "action": "set",
+              "var": "view",
+              "value": {
+                "$event": "view"
+              }
+            },
+            {
+              "action": "set",
+              "var": "selectedFilters",
+              "value": []
+            },
+            {
+              "action": "set",
+              "var": "promotionOnly",
+              "value": false
+            }
+          ],
+          "clearHistory": [
+            {
+              "action": "set",
+              "var": "history",
+              "value": []
+            },
+            {
+              "action": "set",
+              "var": "historyExpanded",
+              "value": false
+            }
+          ],
+          "refreshDiscovery": [
+            {
+              "action": "increment",
+              "var": "discoveryOffset",
+              "by": 4
+            }
+          ],
+          "add": [
+            {
+              "action": "set",
+              "var": "cartItems",
+              "value": {
+                "$event": "items"
+              }
+            },
+            {
+              "action": "set",
+              "var": "quantities",
+              "value": {
+                "$event": "quantities"
+              }
+            },
+            {
+              "action": "set",
+              "var": "cartCount",
+              "value": {
+                "$event": "count"
+              }
+            }
+          ],
+          "productPress": [
+            {
+              "action": "set",
+              "var": "detailTitle",
+              "value": {
+                "$event": "title"
+              }
+            },
+            {
+              "action": "set",
+              "var": "detailPrice",
+              "value": {
+                "$event": "price"
+              }
+            },
+            {
+              "action": "set",
+              "var": "detailImage",
+              "value": {
+                "$event": "image"
+              }
+            },
+            {
+              "action": "openOverlay",
+              "overlay": "productDetail"
+            }
+          ],
+          "historyExpansionChange": [
+            {
+              "action": "set",
+              "var": "historyExpanded",
+              "value": {
+                "$event": "expanded"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "states": {
+    "discovery": {
+      "label": "搜索发现",
+      "vars": {
+        "view": "discovery",
+        "keyword": ""
+      }
+    },
+    "suggestions": {
+      "label": "搜索联想",
+      "vars": {
+        "view": "suggestions",
+        "keyword": "酸奶"
+      }
+    },
+    "grid": {
+      "label": "双列结果",
+      "vars": {
+        "view": "results",
+        "layout": "grid"
+      }
+    },
+    "list": {
+      "label": "单列结果",
+      "vars": {
+        "view": "results",
+        "layout": "list"
+      }
+    },
+    "mixed-grid": {
+      "label": "双列混排",
+      "vars": {
+        "view": "mixed",
+        "layout": "grid"
+      }
+    },
+    "mixed-list": {
+      "label": "单列混排",
+      "vars": {
+        "view": "mixed",
+        "layout": "list"
+      }
+    },
+    "few": {
+      "label": "少结果",
+      "vars": {
+        "view": "few",
+        "keyword": "枝枝 美…"
+      }
+    },
+    "empty": {
+      "label": "无结果",
+      "vars": {
+        "view": "empty",
+        "keyword": "丑土豆"
+      }
+    },
+    "empty-tags": {
+      "label": "无结果 · 胶囊词",
+      "vars": {
+        "view": "empty-tags",
+        "keyword": "丑土豆"
+      }
+    },
+    "corrected": {
+      "label": "拼音纠错",
+      "vars": {
+        "view": "corrected",
+        "keyword": "niurou"
+      }
+    }
+  },
+  "overlays": {
+    "productDetail": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "商品详情",
+          "height": "max85"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "searchDetailImage",
+            "type": "ProductGallery",
+            "props": {
+              "images": [
+                {
+                  "$var": "detailImage"
+                }
+              ],
+              "anchors": []
+            }
+          },
+          {
+            "id": "searchDetailSummary",
+            "type": "ProductSummary",
+            "props": {
+              "title": {
+                "$var": "detailTitle"
+              },
+              "price": {
+                "$var": "detailPrice"
+              },
+              "unit": "/份",
+              "beltLabel": "叮咚好物",
+              "sellingPoint": "严选品质，新鲜送到家"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "search-suggestion-item": {
+    "image-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5229；已核对原稿取值，现有语义阶梯无对应档位。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索联想 · 分类图片",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

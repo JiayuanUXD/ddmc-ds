@@ -119,6 +119,15 @@ describe('楼层示例截图基准（参考机型视口（layout.screen），每
 })
 
 describe('骨架示例截图基准（参考机型视口（layout.screen），每个契约的每个示例）', () => {
+  for (const demo of demos.SearchTemplate!) {
+    it(`search：${demo.name}`, async () => {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await renderWithImagesReady(() => render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>))
+      await ensurePriceFontLoaded()
+      await expect.element(screen.locator).toMatchScreenshot(`template-search-${demo.name}`)
+    })
+  }
+
   for (const demo of demos.PrimaryTemplate!) {
     it(`primary：${demo.name}`, async () => {
       await page.viewport(DEVICE.width, DEVICE.height)
@@ -172,6 +181,15 @@ describe('楼层示例暗色截图基准（data-theme="dark"，参考机型视�
 })
 
 describe('骨架示例暗色截图基准（data-theme="dark"，参考机型视口（layout.screen），每个契约的每个示例）', () => {
+  for (const demo of demos.SearchTemplate!) {
+    it(`search：${demo.name}（暗色）`, async () => {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await renderWithImagesReady(() => darkRender(demo.render()))
+      await ensurePriceFontLoaded()
+      await expect.element(screen.locator).toMatchScreenshot(`template-search-${demo.name}-dark`)
+    })
+  }
+
   for (const demo of demos.PrimaryTemplate!) {
     it(`primary：${demo.name}（暗色）`, async () => {
       await page.viewport(DEVICE.width, DEVICE.height)

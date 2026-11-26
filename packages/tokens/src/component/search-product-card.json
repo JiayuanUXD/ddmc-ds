@@ -1,0 +1,26 @@
+{
+  "search-product-card": {
+    "image-size": {
+      "$type": "dimension",
+      "$value": "54px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5340；已读取节点实际尺寸54×54px，不使用48px近似。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡 · 紧凑行图片",
+          "provisional": true
+        }
+      }
+    },
+    "tile-image-size": {
+      "$type": "dimension",
+      "$value": "108px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993 搜索活动商卡原稿。保留原稿，不改既有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品卡 · 搜索活动图尺寸",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

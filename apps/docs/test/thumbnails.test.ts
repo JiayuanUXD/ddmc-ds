@@ -248,13 +248,13 @@ describe.each(THUMBNAIL_THEMES)('缩略图产物（%s）：透明背景、裁到
   })
 
   // 原来在 shell-data.test.ts（按截图基准图量包围盒），截图基准图换成透明背景的缩略图后搬到这里，判断相同：
-  // 内容占满设备框的（ImageViewer、三个骨架）是整屏，别的不是；小组件只占设备宽度的一小段。
+  // 内容占满设备框的（ImageViewer、四个骨架）是整屏，别的不是；小组件只占设备宽度的一小段。
   // 带整屏遮罩的浮层（Dialog、Sheet）原来也是整屏；设计负责人 2026-10-14 起取景页给浮层套上「浮层就地展示」，只剩组件本身（见下一条）
-  it('整屏的恰好是 ImageViewer 与三个骨架，CSS 尺寸就是设备框；小组件只占设备宽度的一小段', () => {
+  it('整屏的恰好是 ImageViewer 与四个骨架，CSS 尺寸就是设备框；小组件只占设备宽度的一小段', () => {
     const manifest = readJson<Record<string, ThumbnailEntry>>(join(dirOf(theme), THUMBNAIL_MANIFEST_FILE))
     const { settings } = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
     const fills = Object.entries(manifest).filter(([, entry]) => entry.fillsScreen).map(([name]) => name).sort()
-    expect(fills).toEqual(['ImageViewer', 'PrimaryTemplate', 'SecondaryTemplate', 'SheetTemplate'])
+    expect(fills).toEqual(['ImageViewer', 'PrimaryTemplate', 'SearchTemplate', 'SecondaryTemplate', 'SheetTemplate'])
     for (const name of fills) expect({ width: manifest[name]!.width, height: manifest[name]!.height }, `${name} 是整个设备框`).toEqual(settings.screen)
     for (const name of ['Dialog', 'Sheet', 'Toast', 'Menu', 'Button', 'HomeHeader', 'RichTextDetail']) expect(manifest[name]!.fillsScreen, `${name} 不是整屏`).toBe(false)
     expect(manifest.Button!.width, 'Button 只占设备宽度的一小段').toBeLessThan(settings.screen.width / 2)

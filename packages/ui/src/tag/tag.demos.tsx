@@ -2,6 +2,7 @@ import type { Demo } from '../contract/index.js'
 import { Tag } from './Tag.js'
 
 export const demos: Demo[] = [
+{name:'search-history',label:'搜索历史28',render:()=><Tag size="28-search" color="neutral">牛肉</Tag>},{name:'search-corner',label:'搜索原稿 · search-corner',render:()=><Tag size="18-compact" shape="image-corner" variant="solid" color="red">端午节</Tag>},{name:'search-term',label:'搜索原稿 · search-term',render:()=><Tag size="24-search" pill tone={{bg:'search-field.term-bg',text:'color.text.inverse'}}>酸奶</Tag>},
   {
     name: 'basic',
     label: '基本·各颜色（默认，尺寸 24）',

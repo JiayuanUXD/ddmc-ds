@@ -80,3 +80,12 @@ CartItemGroup 的 activity 配置现覆盖满减、满折、返券、满赠、M�
 CartHeader复用导航公开属性，CartItemGroup接入基础空态和通用推荐，CartExchange补新版泳道示例，CartSettleBar包含新源十九种费用状态与五种提示条。页面保留穷举/空态，并补充我常买样式1/样式2切换。
 
 CartFrequentPurchase：购物车我常买楼层，list筛选列表/grouped分组推荐，复用通用商卡与推荐，draft；触发条件由外部算法提供，当前在购物车状态区手动切换。
+## 搜索2026新增草稿
+
+| 注册名 | 用途 | 状态 |
+|---|---|---|
+| `SearchHeader` | 搜索输入、类别、排序、快筛与活动入口 | draft |
+| `SearchContent` | 发现、联想、结果、混排和异常状态 | draft |
+| `search` / `SearchTemplate` | 44px状态栏、固定头部、独立内容滚动、系统横条 | draft |
+
+页面配置：`content/pages/search/page.json`。组合现有搜索、页签、商品、榜单和促销组件；支持搜索发现/联想、单双列、混排、少结果、无结果、胶囊词和拼音纠错。交互使用本地模拟数据。

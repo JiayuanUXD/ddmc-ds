@@ -1,0 +1,543 @@
+{
+  "products": [
+    {
+      "id": "yogurt-1",
+      "image": {
+        "$asset": "search/yogurt-gold.jpg"
+      },
+      "title": "特仑苏风味酸奶 原味 115g/瓶",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "frenzy"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 21000,
+      "brand": "terunsu",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "yogurt-2",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶单杯装 135g*1",
+      "price": "8.76",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 19300,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": false
+    },
+    {
+      "id": "yogurt-3",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 17600,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "yogurt-4",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "18.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 15900,
+      "brand": "yakult",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    },
+    {
+      "id": "yogurt-5",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶原味 6杯装",
+      "price": "32.90",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 14200,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": false
+    },
+    {
+      "id": "yogurt-6",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "29.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 12500,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    }
+  ],
+  "promotionProducts": [
+    {
+      "id": "mango",
+      "image": {
+        "$asset": "search/promo-mango.jpg"
+      },
+      "title": "贵妃芒 约800g",
+      "price": "38.76",
+      "unit": "/份",
+      "orderCount": "500+人一起买",
+      "originPrice": "40.76",
+      "sales": 500,
+      "brand": "fruit",
+      "promotion": true
+    },
+    {
+      "id": "lychee",
+      "image": {
+        "$asset": "search/promo-lychee.jpg"
+      },
+      "title": "【早期尝鲜】妃子笑荔枝 约450g",
+      "price": "36.76",
+      "unit": "/份",
+      "orderCount": "500+人一起买",
+      "originPrice": "40.76",
+      "sales": 500,
+      "brand": "fruit",
+      "promotion": true
+    },
+    {
+      "id": "bayberry",
+      "image": {
+        "$asset": "search/promo-bayberry.jpg"
+      },
+      "title": "高山小黑炭（荸荠）杨梅 250g",
+      "price": "38.76",
+      "unit": "/份",
+      "orderCount": "500+人一起买",
+      "originPrice": "40.76",
+      "sales": 500,
+      "brand": "fruit",
+      "promotion": true
+    }
+  ],
+  "rankProducts": [
+    {
+      "id": "rank-yogurt",
+      "title": "父爱配方原味酸奶",
+      "price": "18.90",
+      "image": {
+        "$asset": "search/rank-yogurt.jpg"
+      }
+    },
+    {
+      "id": "rank-soy",
+      "title": "元气豆乳",
+      "price": "18.90",
+      "image": {
+        "$asset": "search/rank-soy.jpg"
+      }
+    },
+    {
+      "id": "rank-bottle",
+      "title": "简爱低温酸奶",
+      "price": "18.90",
+      "image": {
+        "$asset": "search/rank-bottle.png"
+      }
+    },
+    {
+      "id": "rank-pack",
+      "title": "如实酸奶整箱",
+      "price": "18.90",
+      "image": {
+        "$asset": "search/rank-pack.jpg"
+      }
+    }
+  ],
+  "filters": [
+    {
+      "key": "all",
+      "label": "常温/箱装",
+      "image": {
+        "$asset": "search/filter-terunsu.png"
+      }
+    },
+    {
+      "key": "yoplait",
+      "label": "优诺",
+      "image": {
+        "$asset": "search/filter-jianai.jpg"
+      }
+    },
+    {
+      "key": "jianai",
+      "label": "简爱",
+      "image": {
+        "$asset": "search/filter-all.jpg"
+      },
+      "badgeText": "端午节"
+    },
+    {
+      "key": "guangming",
+      "label": "光明",
+      "image": {
+        "$asset": "search/filter-yakult.jpg"
+      }
+    },
+    {
+      "key": "beihai",
+      "label": "北海牧场",
+      "image": {
+        "$asset": "search/filter-guangming.jpg"
+      }
+    },
+    {
+      "key": "organic",
+      "label": "吾岛",
+      "image": {
+        "$asset": "search/filter-organic.jpg"
+      }
+    }
+  ],
+  "boards": [
+    {
+      "key": "topics",
+      "title": "叮咚热搜",
+      "background": {
+        "$asset": "search/discovery-bg-217028.png"
+      },
+      "items": [
+        {
+          "title": "敬盛夏！来杯鲜啤酒！夏夜怎么能少的了宵夜",
+          "keyword": "啤酒",
+          "heat": "15.18W",
+          "image": {
+            "$asset": "search/topic-1.jpg"
+          }
+        },
+        {
+          "title": "轻食主义🥗吃出轻盈力",
+          "keyword": "轻食",
+          "heat": "15.18W",
+          "image": {
+            "$asset": "search/topic-2.jpg"
+          }
+        },
+        {
+          "title": "春果寻甜记🫐🍓",
+          "keyword": "蓝莓",
+          "heat": "15.18W",
+          "image": {
+            "$asset": "search/topic-3.jpg"
+          }
+        },
+        {
+          "title": "元气开学🥛早餐提前备",
+          "keyword": "酸奶",
+          "heat": "9.28W",
+          "image": {
+            "$asset": "search/topic-4.jpg"
+          }
+        },
+        {
+          "title": "春菜正当时🍃一口品味各地鲜活生机！",
+          "keyword": "春菜",
+          "heat": "9.28W",
+          "image": {
+            "$asset": "search/topic-5.jpg"
+          }
+        },
+        {
+          "title": "买花是顺利🌷浪漫是日常",
+          "keyword": "鲜花",
+          "heat": "9.28W",
+          "image": {
+            "$asset": "search/topic-6.jpg"
+          }
+        }
+      ],
+      "showMore": false
+    },
+    {
+      "key": "new",
+      "title": "新品实时热度榜",
+      "background": {
+        "$asset": "search/discovery-ranking-decoration.svg"
+      },
+      "items": [
+        {
+          "title": "国产脐橙 新鲜多汁",
+          "keyword": "国产脐橙",
+          "price": "18.90",
+          "image": {
+            "$asset": "search/new-1.jpg"
+          }
+        },
+        {
+          "title": "绿心猕猴桃 约500g",
+          "keyword": "绿心猕猴桃",
+          "price": "19.90",
+          "image": {
+            "$asset": "search/new-2.jpg"
+          }
+        },
+        {
+          "title": "普罗旺斯番茄 约500g",
+          "keyword": "普罗旺斯番茄",
+          "price": "12.90",
+          "image": {
+            "$asset": "search/new-3.jpg"
+          }
+        },
+        {
+          "title": "贵妃芒 约800g",
+          "keyword": "贵妃芒",
+          "price": "38.76",
+          "image": {
+            "$asset": "search/new-4.jpg"
+          }
+        },
+        {
+          "title": "牛油果 2个装",
+          "keyword": "牛油果",
+          "price": "19.90",
+          "image": {
+            "$asset": "search/new-5.jpg"
+          }
+        },
+        {
+          "title": "特仑苏风味酸奶",
+          "keyword": "特仑苏风味酸奶",
+          "price": "38.76",
+          "image": {
+            "$asset": "search/new-6.jpg"
+          }
+        }
+      ],
+      "backgroundStyle": "ranking"
+    },
+    {
+      "key": "popular",
+      "title": "人气实时热度榜",
+      "background": {
+        "$asset": "search/discovery-ranking-decoration.svg"
+      },
+      "items": [
+        {
+          "title": "国产脐橙 新鲜多汁",
+          "keyword": "国产脐橙",
+          "price": "18.90",
+          "image": {
+            "$asset": "search/new-1.jpg"
+          }
+        },
+        {
+          "title": "绿心猕猴桃 约500g",
+          "keyword": "绿心猕猴桃",
+          "price": "19.90",
+          "image": {
+            "$asset": "search/new-2.jpg"
+          }
+        },
+        {
+          "title": "普罗旺斯番茄 约500g",
+          "keyword": "普罗旺斯番茄",
+          "price": "12.90",
+          "image": {
+            "$asset": "search/new-3.jpg"
+          }
+        },
+        {
+          "title": "贵妃芒 约800g",
+          "keyword": "贵妃芒",
+          "price": "38.76",
+          "image": {
+            "$asset": "search/new-4.jpg"
+          }
+        },
+        {
+          "title": "牛油果 2个装",
+          "keyword": "牛油果",
+          "price": "19.90",
+          "image": {
+            "$asset": "search/new-5.jpg"
+          }
+        },
+        {
+          "title": "特仑苏风味酸奶",
+          "keyword": "特仑苏风味酸奶",
+          "price": "38.76",
+          "image": {
+            "$asset": "search/new-6.jpg"
+          }
+        }
+      ],
+      "backgroundStyle": "ranking"
+    }
+  ],
+  "history": [
+    "牛肉",
+    "西瓜",
+    "生菜",
+    "可口可乐",
+    "虾",
+    "芝麻酱",
+    "豌豆",
+    "冰糖葫芦",
+    "果干果仁",
+    "豌豆",
+    "优诺高钙奶",
+    "果干果仁",
+    "干脆面怎么吃最好吃",
+    "牛油果怎么开",
+    "牛奶巧克力"
+  ],
+  "discovery": [
+    "轻食沙拉🥗",
+    "特仑苏",
+    "🧊冰镇宇宙",
+    "果干果仁",
+    "巧克力",
+    "冷冻鸭舌",
+    "升温吃西瓜",
+    "🦀海捕梭子蟹",
+    "🍇巨峰葡萄",
+    "酒酿小丸子",
+    "冷藏酸奶",
+    "有机纯酸奶",
+    "快手菜",
+    "蓝莓🫐"
+  ],
+  "initialCart": [
+    {
+      "id": "yogurt-1",
+      "title": "特仑苏风味酸奶 原味 115g/瓶",
+      "image": {
+        "$asset": "search/yogurt-gold.jpg"
+      },
+      "price": "38.76",
+      "quantity": 1,
+      "checked": true
+    },
+    {
+      "id": "yogurt-2",
+      "title": "光明如实酸奶单杯装 135g*1",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "price": "8.76",
+      "quantity": 2,
+      "checked": true
+    },
+    {
+      "id": "yogurt-3",
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "price": "38.76",
+      "quantity": 7,
+      "checked": true
+    }
+  ],
+  "suggestions": []
+}

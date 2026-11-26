@@ -30,7 +30,7 @@ export const LIGHT_LUMINANCE = 0.4
 /** 不低于它的算品牌色、状态色（HSV 饱和度，0–1） */
 export const BRAND_SATURATION = 0.35
 
-export type SampleKind = 'dark' | 'image' | 'brand' | 'residue'
+export type SampleKind = 'dark' | 'image' | 'brand' | 'business' | 'residue'
 
 export interface Sample {
   /** 格点在设备框里的坐标（CSS 像素） */
@@ -131,7 +131,7 @@ function paintOf(style: CSSStyleDeclaration): 'none' | 'translucent' | 'opaque' 
 }
 
 /** 这一点上从上往下：先碰到图片（或单色图层）就是图片，先碰到不透明的 CSS 底色就是 CSS 底色，半透明的叠层接着往下找 */
-function sourceAt(clientX: number, clientY: number): { kind: 'image' | 'css' | 'none'; element?: Element } {
+function sourceAt(clientX: number, clientY: number): { kind: 'image' | 'css' | 'business' | 'none'; element?: Element } {
   const style = document.createElement('style')
   style.textContent = '* { pointer-events: auto !important; }'
   document.head.append(style)
@@ -141,6 +141,10 @@ function sourceAt(clientX: number, clientY: number): { kind: 'image' | 'css' | '
       if (element instanceof HTMLImageElement || element instanceof HTMLCanvasElement || element instanceof HTMLVideoElement || element instanceof SVGElement) {
         return { kind: 'image', element }
       }
+      // 用户已确认只保留浅色的搜索促销卡、新品标签与榜单商品图补白；其余白色CSS仍判残留。
+      const fixedLight = element.closest('[data-ddmc-theme-support="light-only"][data-theme="light"]')
+      const component = fixedLight?.closest('[data-ddmc-component]')?.getAttribute('data-ddmc-component')
+      if (fixedLight && ['SearchPromotionCard','TitleTag','SearchRankingCard'].includes(component ?? '')) return {kind:'business',element}
       const computed = getComputedStyle(element)
       // 正片叠底是商品图的乘色蒙层，不是不透明的界面底色；仍要向下找到实际加载的图片。
       if (computed.mixBlendMode === 'multiply' && [...(element.parentElement?.querySelectorAll('img') ?? [])].some(img => {
@@ -193,7 +197,7 @@ export async function sampleScreen(device: HTMLElement): Promise<Sample[]> {
         continue
       }
       const source = sourceAt(rect.left + px / scaleX, rect.top + py / scaleY)
-      const kind: SampleKind = source.kind === 'image' ? 'image' : sat >= BRAND_SATURATION ? 'brand' : 'residue'
+      const kind: SampleKind = source.kind === 'image' ? 'image' : source.kind === 'business' ? 'business' : sat >= BRAND_SATURATION ? 'brand' : 'residue'
       samples.push({ x, y, rgb, luminance, saturation: sat, kind, source: source.element ? describeElement(source.element) : '（没有画东西的元素）' })
     }
   }
