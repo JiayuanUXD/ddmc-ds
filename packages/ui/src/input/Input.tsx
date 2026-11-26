@@ -102,11 +102,11 @@ export function Input({ type = 'text', value, defaultValue, placeholder, disable
         maxLength={maxLength}
         id={id}
         aria-label={ariaLabel}
-        className="type-standard-14 text-primary placeholder:text-tertiary min-w-0 flex-1 border-none bg-transparent p-0 outline-none disabled:cursor-not-allowed"
+        className={["type-standard-14 text-primary placeholder:text-tertiary min-w-0 flex-1 border-none bg-transparent p-0 outline-none disabled:cursor-not-allowed", embedded && type === 'search' ? "h-44" : undefined].filter(Boolean).join(" ")}
       />
       {trailing}
       {showClear && (
-        <Pressable aria-label="清除" onPress={handleClear} className="hit-area-min icon-tertiary relative inline-flex shrink-0 items-center justify-center">
+        <Pressable aria-label="清除" onPress={handleClear} className="hit-area-min icon-tertiary relative inline-flex shrink-0 items-center justify-center text-center">
           <Icon name={clearIcon} size={CLEAR_ICON_SIZE} />
         </Pressable>
       )}

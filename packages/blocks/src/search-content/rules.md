@@ -17,3 +17,5 @@ Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:216968 / 11840:220094 / 11840:219672，本次
 搜索历史默认两行，末尾预留28px、6px圆角的灰底展开按钮（11840:217002），箭头使用库Down 2/Up 2的16px规格。点击后最多三行，并可再次收起；不足两行不显示展开按钮。展开状态由historyExpanded及historyExpansionChange接页面配置，清空历史或返回发现页时复位。
 
 新品榜单背景三项：ranking-background为整卡桃色渐变，ranking-inset-shadow为四边内柔光，ranking-ribbon-background为左上斜向装饰。2026-11-23用户确认当前夜间显示无颜色错误，按业务配色规则保持现有显示；仍由ImageDim应用原有背景压暗。这三项仅作组件业务值，不纳入全局色板，不再列为配色待确认。
+
+查询联想保留42px连续行高；44px热区上下各1px与相邻查询冲突，按CONVENTIONS §8.3在触控守卫登记酸奶查询样例。短推荐标签最小宽度44px，复用既有尺寸，避免字宽差导致43px目标。

@@ -139,7 +139,7 @@ export function SearchPromotionCard({
           <OptionalPressable
             onPress={onPress}
             aria-label="查看更多活动商品"
-            className="hit-area-min-y relative inline-flex shrink-0 items-center type-standard-12"
+            className="hit-area-min-y relative inline-flex shrink-0 items-center type-standard-12 text-center"
             style={{ color: kind === 'bundle' ? vars.color.brand.default : vars.color.price.default }}
           >
             {card ? '更多' : '查看更多'}

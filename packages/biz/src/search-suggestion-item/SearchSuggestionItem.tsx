@@ -76,7 +76,7 @@ export function SearchSuggestionItem({
   }
   // 分类行含独立 CTA；查询行作为完整点击目标，避免嵌套交互。
   const classes = [
-    'relative flex w-full items-center gap-12 px-18 text-primary',
+    'relative flex w-full items-center gap-12 px-18 text-primary text-left',
     category ? 'py-9' : 'p-0 hit-area-min-y',
     size === 'large' ? 'type-standard-16' : 'type-standard-14',
     className,

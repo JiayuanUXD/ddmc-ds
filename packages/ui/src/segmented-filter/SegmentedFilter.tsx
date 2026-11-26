@@ -141,7 +141,7 @@ export function SegmentedFilter({
             aria-pressed={interactive ? selected : undefined}
             onClick={interactive ? () => commit(item) : undefined}
             className={[
-              'hit-area-min-y relative flex min-w-0 flex-1 items-center justify-center gap-3 bg-transparent',
+              'hit-area-min-y relative flex min-w-0 flex-1 items-center justify-center gap-3 bg-transparent text-center',
               appearance === 'search' ? 'h-36' : 'pt-12 pb-14',
             ].join(' ')}
           >

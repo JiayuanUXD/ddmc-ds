@@ -85,7 +85,7 @@ export const searchTemplate = defineTemplate({
     return (
       <div
         {...ctx.markers}
-        className="relative flex flex-col overflow-hidden bg-card"
+        className="relative flex flex-col overflow-hidden bg-page"
         style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
       >
         <div className="shrink-0 bg-card">

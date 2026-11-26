@@ -29,7 +29,7 @@ export const searchHeaderBlock = defineBlock({
                 <OptionalPressable
                   onPress={back && (() => back())}
                   aria-label="返回"
-                  className="hit-area-min-y relative inline-flex h-24 w-24 items-center justify-center text-primary"
+                  className="hit-area-min-y relative inline-flex h-24 w-24 items-center justify-center text-primary text-center"
                 >
                   <Icon name="Left 2" size={24} />
                 </OptionalPressable>
@@ -48,7 +48,7 @@ export const searchHeaderBlock = defineBlock({
                   onPress={cart && (() => cart({ items: p.cartItems?.length ? p.cartItems : p.initialCart }))}
                   data-part="cart"
                   aria-label="购物车"
-                  className="hit-area-min-s relative inline-flex h-24 w-24 items-center justify-center text-primary"
+                  className="hit-area-min-s relative inline-flex h-24 w-24 items-center justify-center text-primary text-center"
                 >
                   <Icon name="Cart2" size={24} />
                 </OptionalPressable>
@@ -118,7 +118,7 @@ export const searchHeaderBlock = defineBlock({
                 <OptionalPressable
                   onPress={promotion && (() => promotion({ active: !p.promotionOnly }))}
                   aria-pressed={p.promotionOnly}
-                  className="hit-area-min-y relative flex w-full justify-center rounded-full py-6 type-standard-12 text-secondary"
+                  className="hit-area-min-y relative flex w-full justify-center rounded-full py-6 type-standard-12 text-secondary text-center"
                   style={{ background: vars.color.status.errorSubtle }}
                 >
                   点击筛选&nbsp;<span className="text-price">促销活动</span>&nbsp;商品

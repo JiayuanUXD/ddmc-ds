@@ -59,7 +59,7 @@ export function SearchField({
         <OptionalPressable
           aria-label="返回"
           onPress={onBackPress}
-          className="hit-area-min-s relative inline-flex h-24 w-24 shrink-0 items-center justify-center text-primary"
+          className="hit-area-min-s relative inline-flex h-24 w-24 shrink-0 items-center justify-center text-primary text-center"
         >
           <Icon name="Left 2" size={24} />
         </OptionalPressable>
@@ -82,12 +82,12 @@ export function SearchField({
         <span className="inline-flex shrink-0 text-tertiary">
           <Icon name="Search" size={16} />
         </span>
-        <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 flex-1 items-center">
           {result && current ? (
             <OptionalPressable
               onPress={editable ? () => change({ value: '' }) : undefined}
               aria-label="清除搜索词"
-              className="hit-area-min-y relative inline-flex"
+              className="hit-area-min-y relative inline-flex text-center"
             >
               <Tag size="24-search" pill tone={{ bg: 'search-field.term-bg', text: 'color.text.inverse' }}>
                 <span className="inline-flex items-center">
@@ -121,7 +121,7 @@ export function SearchField({
           <OptionalPressable
             aria-label="语音搜索"
             onPress={onVoicePress}
-            className="hit-area-min-s relative inline-flex h-16 w-16 shrink-0 items-center justify-center text-primary"
+            className="hit-area-min-s relative inline-flex h-16 w-16 shrink-0 items-center justify-center text-primary text-center"
           >
             <Icon name="Microphone" size={16} />
           </OptionalPressable>
@@ -138,7 +138,7 @@ export function SearchField({
             aria-label="购物车"
             data-part="cart"
             onPress={onCartPress}
-            className="hit-area-min-s relative inline-flex h-24 w-24 shrink-0 items-center justify-center text-primary"
+            className="hit-area-min-s relative inline-flex h-24 w-24 shrink-0 items-center justify-center text-primary text-center"
           >
             <Icon name="Cart2" size={24} />
             {badge && <Badge {...badge} size="large" className="absolute bottom-12 left-14" />}
@@ -146,7 +146,7 @@ export function SearchField({
           <OptionalPressable
             aria-label="切换列表布局"
             onPress={onLayoutPress}
-            className="hit-area-min-e relative inline-flex h-24 w-24 shrink-0 items-center justify-center text-primary"
+            className="hit-area-min-e relative inline-flex h-24 w-24 shrink-0 items-center justify-center text-primary text-center"
           >
             <Icon name={resultLayout === 'grid' ? 'Category2' : 'Category'} size={24} />
           </OptionalPressable>

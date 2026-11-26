@@ -41,7 +41,7 @@ export const searchContentBlock = defineBlock({
         onPress={
           run && (() => (literal ? search?.({ ...nextSearch(word, p.history), view: 'results' }) : run(word)))
         }
-        className="hit-area-min-y relative inline-flex"
+        className="hit-area-min-y relative inline-flex min-w-44 justify-center text-center"
       >
         <Tag
           size={p.size === 'large' ? '28' : '28-search'}
@@ -61,7 +61,7 @@ export const searchContentBlock = defineBlock({
                 <OptionalPressable
                   onPress={clear && (() => clear())}
                   aria-label="清空搜索历史"
-                  className="hit-area-min-y relative inline-flex text-tertiary"
+                  className="hit-area-min-y relative inline-flex text-tertiary text-center"
                 >
                   <Icon name="Trash can" size={16} />
                 </OptionalPressable>
@@ -76,7 +76,7 @@ export const searchContentBlock = defineBlock({
               <h2 className="type-header-12 text-primary m-0">搜索发现</h2>
               <OptionalPressable
                 onPress={refresh && (() => refresh())}
-                className="hit-area-min-y relative inline-flex items-center gap-3 type-standard-11 text-tertiary"
+                className="hit-area-min-y relative inline-flex items-center gap-3 type-standard-11 text-tertiary text-center"
               >
                 <Icon name="Refresh" size={16} />
                 换一换
@@ -124,7 +124,7 @@ export const searchContentBlock = defineBlock({
                   <h3 className="type-header-16 text-primary m-0">{board.title}</h3>
                   {board.showMore && <OptionalPressable
                     onPress={run && (() => run(board.items[0]?.keyword ?? '酸奶'))}
-                    className="hit-area-min-y relative inline-flex items-center type-standard-12 text-secondary"
+                    className="hit-area-min-y relative inline-flex items-center type-standard-12 text-secondary text-center"
                   >
                     更多
                     <Icon name="Right 2" size={12} />

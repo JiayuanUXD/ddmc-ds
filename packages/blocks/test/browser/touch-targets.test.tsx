@@ -44,6 +44,16 @@ interface Exception {
 }
 
 const TOUCH_EXCEPTIONS: Record<string, Exception[]> = {
+  SearchHeader: [
+    {match:'返回',axis:'width',allowMisses:2,reason:'24px图标与相邻搜索页签/输入栏紧邻；38px导航行按已审核稿保留，纵向44px扩展被下方搜索/排序行裁去边角（§8.3/§8.4）'},
+    {match:'搜商品',allowMisses:2,reason:'32px视觉页签置于38px导航行，44px热区下沿与紧接的搜索行冲突（§8.3/§8.4）'},
+    {match:'购物车',allowMisses:2,reason:'24px图标置于38px搜索行，横向44px已扩展，纵向边角被相邻排序/输入行约束（§8.3）'},
+    {match:'切换列表布局',allowMisses:2,reason:'24px图标置于38px搜索行，纵向扩展边角受相邻排序行约束（§8.3）'},
+    {match:'清除搜索词',allowMisses:2,reason:'24px胶囊置于32px输入框，44px热区纵向下沿受紧接的排序行约束（§8.3）'},
+    {match:'搜索关键词',axis:'width',reason:'发现页输入按内容宽展示酸奶及0添加，29px词宽不能横向挤占紧邻标签；纵向输入已扩到44px（Inline/§8.3）'},
+    ...['综合','销量','价格'].map(match=>({match,allowMisses:4,reason:'原稿排序行36px，前后紧邻38px搜索行和图片快筛；44px热区上下边角会侵入相邻操作，视觉行保持已审核设计（§8.3）'})),
+  ],
+  SearchContent: [{match:'酸奶',allowMisses:2,reason:'查询联想按稿42px行高连续排布，44px热区上下各1px与相邻查询冲突；横向铺满，保留原稿行高（§8.3）'}],
   CartItemGroup: [{match:'修改',axis:'width',reason:'compact 数字输入格宽32，两侧紧邻24px加减按钮，横向不能扩大而侵占相邻操作；纵向输入已扩到44px（CONVENTIONS §8.3）'}],
   ProductGallery: [{ match: '视频', axis: 'width', reason: '同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）' }],
   ProductSummary: [
