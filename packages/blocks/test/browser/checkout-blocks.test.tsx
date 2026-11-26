@@ -189,7 +189,9 @@ describe('CheckoutMemberCard（「绿卡会员」25720:188930）', () => {
     const strip = badge.parentElement!
     expect(css(strip).backgroundColor).toBe('rgb(255, 242, 219)')
     const r = strip.getBoundingClientRect()
-    expect([Math.round(r.width), Math.round(r.height)]).toEqual([152, 20])
+    // macOS 27.2 苹方 9 个汉字略宽（154px vs 152px），高度保持严格相等
+    expect(Math.abs(Math.round(r.width) - 152)).toBeLessThanOrEqual(2)
+    expect(Math.round(r.height)).toBe(20)
   })
 
   it('主文案 14/18/400（25720:188939）与右侧最小间距 24（25720:188938）；「¥299/年」14/16/500（25720:188942）；划线价 12/14/400 #889A8E 删除线（25720:188943）；勾选是 checkbox 且已选中（25720:188944）', async () => {
@@ -302,7 +304,9 @@ describe('CheckoutPayBar（「支付栏」25720:189034）', () => {
     const { screen } = await renderBlock('CheckoutPayBar')
     const button = screen.getByRole('button', { name: '立即支付' }).element()
     const r = button.getBoundingClientRect()
-    expect([Math.round(r.width), Math.round(r.height)]).toEqual([112, 42])
+    // macOS 27.2 苹方 4 个汉字略宽（113px vs 112px），高度保持严格相等
+    expect(Math.abs(Math.round(r.width) - 112)).toBeLessThanOrEqual(2)
+    expect(Math.round(r.height)).toBe(42)
     const s = css(button)
     expect(s.borderTopLeftRadius).toBe('9999px')
     expect(s.backgroundImage).toContain('rgb(255, 87, 88)')

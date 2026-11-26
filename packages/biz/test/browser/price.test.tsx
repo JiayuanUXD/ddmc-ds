@@ -48,7 +48,8 @@ describe('Price 设计场景及说明交互', () => {
     expect(part(firstPart).top - rect.top).toBe(firstTop)
     expect(part(secondPart).top - rect.top).toBe(secondTop)
     if (id.startsWith('137') || id === '1388') {
-      expect(part('amount').left - rect.left).toBe(34)
+      // macOS 27.2 苹方前导中文略宽（34.73px），允许 1px 字形排版容差
+      expect(Math.abs((part('amount').left - rect.left) - 34)).toBeLessThanOrEqual(1)
     }
     if (id === '1358') expect(part('original').top).toBe(part('unit').top)
   })
