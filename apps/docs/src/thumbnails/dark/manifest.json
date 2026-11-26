@@ -20,7 +20,7 @@
     "fillsScreen": false
   },
   "Button": {
-    "width": 52,
+    "width": 53,
     "height": 30,
     "fillsScreen": false
   },
@@ -36,7 +36,7 @@
   },
   "CartExchange": {
     "width": 372,
-    "height": 166,
+    "height": 176,
     "fillsScreen": false
   },
   "CartFloatingActions": {
@@ -55,7 +55,7 @@
     "fillsScreen": false
   },
   "CartGiftCard": {
-    "width": 317,
+    "width": 322,
     "height": 40,
     "fillsScreen": false
   },
@@ -170,7 +170,7 @@
     "fillsScreen": false
   },
   "GuideBubble": {
-    "width": 93,
+    "width": 94,
     "height": 23,
     "fillsScreen": false
   },
@@ -220,12 +220,12 @@
     "fillsScreen": true
   },
   "InfiniteScroll": {
-    "width": 47,
-    "height": 13,
+    "width": 49,
+    "height": 12,
     "fillsScreen": false
   },
   "IngredientBadge": {
-    "width": 82,
+    "width": 83,
     "height": 18,
     "fillsScreen": false
   },
@@ -255,7 +255,7 @@
     "fillsScreen": false
   },
   "Menu": {
-    "width": 130,
+    "width": 132,
     "height": 128,
     "fillsScreen": false
   },
@@ -340,7 +340,7 @@
     "fillsScreen": false
   },
   "PriceTextTag": {
-    "width": 227,
+    "width": 232,
     "height": 16,
     "fillsScreen": false
   },
@@ -505,7 +505,7 @@
     "fillsScreen": false
   },
   "Tag": {
-    "width": 186,
+    "width": 188,
     "height": 24,
     "fillsScreen": false
   },
@@ -515,7 +515,7 @@
     "fillsScreen": false
   },
   "TitleTag": {
-    "width": 268,
+    "width": 272,
     "height": 13,
     "fillsScreen": false
   },
