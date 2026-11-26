@@ -1,0 +1,165 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "search",
+  "title": "搜索",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:91243（搜索-浮层页）、25708:91059（搜索-联想页）、25708:91092（搜索-结果页/双列商卡）、25708:91178（搜索-结果页/单列商卡）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "dark"
+    }
+  },
+  "vars": {
+    "activeTab": "goods",
+    "keyword": "",
+    "showDiscovery": true,
+    "showSuggest": false,
+    "showResult": false,
+    "headerMode": "entry",
+    "showVoice": true,
+    "resultLayout": "double-col",
+    "activeSort": "default",
+    "selectedBrandId": "simplylove",
+    "promoActive": false,
+    "cartCount": 10
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "searchHeader",
+        "type": "SearchHeader",
+        "props": {
+          "mode": { "$var": "headerMode" },
+          "activeTab": { "$var": "activeTab" },
+          "keyword": { "$var": "keyword" },
+          "placeholder": "酸奶",
+          "placeholderTag": "0添加",
+          "showVoice": { "$var": "showVoice" },
+          "cartBadge": { "count": { "$var": "cartCount" } },
+          "resultLayout": { "$var": "resultLayout" }
+        },
+        "on": {
+          "back": [{ "action": "navigate", "to": "home" }],
+          "tabChange": [{ "action": "set", "var": "activeTab", "value": { "$event": "tab" } }],
+          "cartPress": [{ "action": "navigate", "to": "cart" }],
+          "inputPress": [{ "action": "setState", "state": "suggest" }],
+          "clear": [{ "action": "setState", "state": "overlay" }],
+          "search": [
+            { "action": "setState", "state": "resultDouble" },
+            { "action": "set", "var": "keyword", "value": { "$event": "keyword" } }
+          ],
+          "layoutToggle": [{ "action": "set", "var": "resultLayout", "value": { "$event": "layout" } }]
+        }
+      },
+      {
+        "id": "searchDiscovery",
+        "type": "SearchDiscovery",
+        "visible": { "$var": "showDiscovery" },
+        "props": { "$mock": "search.discovery" },
+        "on": {
+          "tagPress": [
+            { "action": "setState", "state": "resultDouble" },
+            { "action": "set", "var": "keyword", "value": { "$event": "keyword" } }
+          ],
+          "rankItemPress": [{ "action": "navigate", "to": "product-detail" }],
+          "rankMorePress": [{ "action": "setState", "state": "resultDouble" }]
+        }
+      },
+      {
+        "id": "searchSuggestList",
+        "type": "SearchSuggestList",
+        "visible": { "$var": "showSuggest" },
+        "props": { "$mock": "search.suggest" },
+        "on": {
+          "quickTagPress": [
+            { "action": "setState", "state": "resultDouble" },
+            { "action": "set", "var": "keyword", "value": { "$event": "keyword" } }
+          ],
+          "suggestPress": [
+            { "action": "setState", "state": "resultDouble" },
+            { "action": "set", "var": "keyword", "value": { "$event": "keyword" } }
+          ]
+        }
+      },
+      {
+        "id": "searchResultList",
+        "type": "SearchResultList",
+        "visible": { "$var": "showResult" },
+        "props": {
+          "layout": { "$var": "resultLayout" },
+          "activeSort": { "$var": "activeSort" },
+          "selectedBrandId": { "$var": "selectedBrandId" },
+          "brands": { "$mock": "search.result.brands" },
+          "promoActive": { "$var": "promoActive" },
+          "products": { "$mock": "search.result.products" },
+          "rankCard": { "$mock": "search.result.rankCardDouble" }
+        },
+        "on": {
+          "sortChange": [{ "action": "set", "var": "activeSort", "value": { "$event": "sort" } }],
+          "brandSelect": [{ "action": "set", "var": "selectedBrandId", "value": { "$event": "id" } }],
+          "promoFilterPress": [{ "action": "toggle", "var": "promoActive" }],
+          "cardPress": [{ "action": "navigate", "to": "product-detail" }],
+          "add": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已加入购物车" }
+          ],
+          "rankPress": [{ "action": "navigate", "to": "product-detail" }]
+        }
+      }
+    ]
+  },
+  "states": {
+    "overlay": {
+      "label": "浮层页（历史与热搜榜）",
+      "vars": {
+        "headerMode": "entry",
+        "keyword": "",
+        "showVoice": true,
+        "showDiscovery": true,
+        "showSuggest": false,
+        "showResult": false
+      }
+    },
+    "suggest": {
+      "label": "联想页（输入酸奶）",
+      "vars": {
+        "headerMode": "entry",
+        "keyword": "酸奶",
+        "showVoice": false,
+        "showDiscovery": false,
+        "showSuggest": true,
+        "showResult": false
+      }
+    },
+    "resultDouble": {
+      "label": "结果页·双列商卡",
+      "vars": {
+        "headerMode": "result",
+        "keyword": "酸奶",
+        "resultLayout": "double-col",
+        "showDiscovery": false,
+        "showSuggest": false,
+        "showResult": true
+      }
+    },
+    "resultSingle": {
+      "label": "结果页·单列商卡",
+      "vars": {
+        "headerMode": "result",
+        "keyword": "酸奶",
+        "resultLayout": "single-col",
+        "showDiscovery": false,
+        "showSuggest": false,
+        "showResult": true
+      },
+      "patch": {
+        "searchResultList": {
+          "rankCard": { "$mock": "search.result.rankCardSingle" }
+        }
+      }
+    }
+  },
+  "defaultState": "overlay"
+}

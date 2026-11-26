@@ -1,0 +1,103 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "customer-service",
+  "title": "联系客服",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:163111（联系客服-普通用户）、25708:163275（联系客服-绿卡会员）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "dark"
+    }
+  },
+  "vars": {
+    "theme": "regular",
+    "activeFaqTab": "focus",
+    "chatText": "在线客服 7:00-22:00",
+    "unreadText": "3条未读"
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "serviceCenterHeader",
+        "type": "ServiceCenterHeader",
+        "props": {
+          "theme": { "$var": "theme" },
+          "greeting": "Hi, 油焖大侠炒青菜",
+          "subtitle": "叮咚客服为您服务",
+          "mascotImage": { "$mock": "customer-service.mascotRegular" },
+          "tools": { "$mock": "customer-service.tools" }
+        },
+        "on": {
+          "back": [{ "action": "navigate", "to": "profile" }],
+          "toolPress": [{ "action": "navigate", "to": "order-list" }]
+        }
+      },
+      {
+        "id": "serviceCenterBody",
+        "type": "ServiceCenterBody",
+        "props": {
+          "theme": { "$var": "theme" },
+          "ticketTitle": "问题处理",
+          "ticketStatus": "处理中",
+          "ticketCreatedAt": "2017-11-16 18:23:21",
+          "ticketNo": "8383849499994",
+          "orderImage": { "$mock": "customer-service.order.image" },
+          "orderTitle": { "$mock": "customer-service.order.title" },
+          "orderTime": { "$mock": "customer-service.order.time" },
+          "activeFaqTab": { "$var": "activeFaqTab" },
+          "faqTabs": { "$mock": "customer-service.faqTabs" },
+          "faqs": { "$mock": "customer-service.faqs" }
+        },
+        "on": {
+          "allTicketsPress": [{ "action": "navigate", "to": "order-list" }],
+          "ticketDetailPress": [{ "action": "navigate", "to": "order-detail" }],
+          "orderDetailPress": [{ "action": "navigate", "to": "order-detail" }],
+          "faqTabChange": [{ "action": "set", "var": "activeFaqTab", "value": { "$event": "key" } }],
+          "faqPress": [{ "action": "navigate", "to": "常见问题详情" }]
+        }
+      }
+    ],
+    "footer": [
+      {
+        "id": "serviceCenterFooter",
+        "type": "ServiceCenterFooter",
+        "props": {
+          "theme": { "$var": "theme" },
+          "hotlineText": "热线",
+          "chatText": { "$var": "chatText" },
+          "unreadText": { "$var": "unreadText" }
+        },
+        "on": {
+          "hotlinePress": [{ "action": "navigate", "to": "客服热线" }],
+          "chatPress": [{ "action": "navigate", "to": "在线客服会话" }]
+        }
+      }
+    ]
+  },
+  "states": {
+    "regular": {
+      "label": "普通用户",
+      "vars": {
+        "theme": "regular",
+        "chatText": "在线客服 7:00-22:00",
+        "unreadText": "3条未读"
+      }
+    },
+    "member": {
+      "label": "绿卡会员",
+      "vars": {
+        "theme": "member",
+        "chatText": "专属在线客服 7:00-23:00",
+        "unreadText": ""
+      },
+      "patch": {
+        "serviceCenterHeader": {
+          "mascotImage": { "$mock": "customer-service.mascotMember" }
+        }
+      }
+    }
+  },
+  "defaultState": "regular"
+}

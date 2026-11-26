@@ -125,7 +125,7 @@ export const secondaryTemplate = defineTemplate({
         )}
         {none && (
           <div className="absolute inset-x-0 top-0 z-sticky pointer-events-none">
-            <StatusBar theme="light" />
+            <StatusBar theme={props.statusBarTheme ?? 'light'} />
           </div>
         )}
         {slots.footer && <div className="shrink-0 bg-card">{slots.footer}</div>}

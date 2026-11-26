@@ -105,12 +105,12 @@ describe('楼层用法', () => {
     }
   })
 
-  // SheetTemplate 只在浮层里用到。main 的修复波（§4.5）给分类、提单、订单详情、「我的」4 页也加了半屏浮层，页面按 id 排序后
-  // 第一处是分类页的「全部分类」浮层（原来是商详页的优惠浮层 coupons）
-  it('SheetTemplate 只在浮层里用到：记的是第一处（分类页）的 overlays.allCategories.template，不是页面顶层；页面自己的骨架与楼层各记各的', async () => {
+  // SheetTemplate 只在浮层里用到。购物车页补充金额明细/凑单/优惠券/地址选择浮层后，页面按 id 排序
+  // 第一处是购物车页的「金额明细」浮层（overlays.amountDetail.template）
+  it('SheetTemplate 只在浮层里用到：记的是第一处（购物车页）的 overlays.amountDetail.template，不是页面顶层；页面自己的骨架与楼层各记各的', async () => {
     const usage = await collectBlockUsage(REPO_ROOT)
-    expect(usage.SheetTemplate!.file).toBe('content/pages/category/page.json')
-    expect(usage.SheetTemplate!.where).toEqual({ kind: 'overlay-template', overlay: 'allCategories' })
+    expect(usage.SheetTemplate!.file).toBe('content/pages/cart/page.json')
+    expect(usage.SheetTemplate!.where).toEqual({ kind: 'overlay-template', overlay: 'amountDetail' })
     expect(usage.PrimaryTemplate!.where).toEqual({ kind: 'page-template' })
     expect(usage.SecondaryTemplate!.where).toEqual({ kind: 'page-template' })
     expect(usage.ProductGallery!.where).toEqual({ kind: 'block' })

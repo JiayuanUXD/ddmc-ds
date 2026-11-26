@@ -41,7 +41,8 @@
   },
   "vars": {
     "activeTab": "home",
-    "cartCount": 3
+    "cartCount": 3,
+    "showHeroContent": true
   },
   "slots": {
     "content": [
@@ -84,12 +85,21 @@
               "action": "navigate",
               "to": "AI助手"
             }
+          ],
+          "promptPress": [
+            {
+              "action": "navigate",
+              "to": "full-discount"
+            }
           ]
         }
       },
       {
         "id": "features",
         "type": "HomeFeatures",
+        "visible": {
+          "$var": "showHeroContent"
+        },
         "props": {
           "$mock": "home.features"
         },
@@ -111,6 +121,9 @@
       {
         "id": "iconGrid",
         "type": "HomeIconGrid",
+        "visible": {
+          "$var": "showHeroContent"
+        },
         "props": {
           "$mock": "home.iconGrid"
         },
@@ -126,6 +139,9 @@
       {
         "id": "banner",
         "type": "HomeBanner",
+        "visible": {
+          "$var": "showHeroContent"
+        },
         "props": {
           "$mock": "home.banner"
         },
@@ -191,5 +207,87 @@
         }
       }
     ]
+  },
+  "overlays": {
+    "promoModal": {
+      "template": { "type": "dialog", "props": {} },
+      "slots": {
+        "content": [
+          {
+            "id": "pm",
+            "type": "HomeModalCard",
+            "props": { "$mock": "home.promoModal" },
+            "on": {
+              "ctaPress": [{ "action": "navigate", "to": "frenzy-landing" }],
+              "productPress": [{ "action": "navigate", "to": "product-detail" }]
+            }
+          }
+        ]
+      }
+    },
+    "springGridModal": {
+      "template": { "type": "dialog", "props": {} },
+      "slots": {
+        "content": [
+          {
+            "id": "sm",
+            "type": "HomeModalCard",
+            "props": { "$mock": "home.springGridModal" },
+            "on": {
+              "ctaPress": [{ "action": "navigate", "to": "new-arrivals" }],
+              "productPress": [{ "action": "navigate", "to": "product-detail" }]
+            }
+          }
+        ]
+      }
+    },
+    "noticeModal": {
+      "template": { "type": "dialog", "props": { "showCloseBelow": false } },
+      "slots": {
+        "content": [
+          {
+            "id": "nm",
+            "type": "HomeModalCard",
+            "props": { "$mock": "home.noticeModal" },
+            "on": { "ctaPress": [{ "action": "closeOverlay" }] }
+          }
+        ]
+      }
+    }
+  },
+  "states": {
+    "scrolled": {
+      "label": "首页上滑后",
+      "vars": { "showHeroContent": false },
+      "patch": {
+        "header": {
+          "scrolled": true,
+          "deliveryText": "可约09:30配送",
+          "hotword": "母亲节鲜花",
+          "promptText": "今日满减已就绪",
+          "promptAction": "去看看"
+        }
+      }
+    },
+    "iconGridSwiped": {
+      "label": "金刚位左滑后",
+      "patch": {
+        "iconGrid": {
+          "$mock": "home.iconGridSwiped"
+        }
+      }
+    },
+    "promoModal": {
+      "label": "活动弹窗·品牌周",
+      "overlay": "promoModal"
+    },
+    "springGridModal": {
+      "label": "活动弹窗·春游",
+      "overlay": "springGridModal"
+    },
+    "noticeModal": {
+      "label": "公告弹窗",
+      "overlay": "noticeModal"
+    }
   }
 }

@@ -477,7 +477,7 @@ describe('真实契约：每个组件、楼层、骨架都拼得出 Markdown', (
     }
     expect(copies.get('PrimaryTemplate')).toContain('在页面配置顶层的 `template` 字段里这样写：')
     expect(copies.get('SecondaryTemplate')).toContain('在页面配置顶层的 `template` 字段里这样写：')
-    expect(copies.get('SheetTemplate')).toContain('在页面配置的 `overlays.allCategories.template` 字段（浮层自己的骨架）里这样写：')
+    expect(copies.get('SheetTemplate')).toContain('在页面配置的 `overlays.amountDetail.template` 字段（浮层自己的骨架）里这样写：')
     expect(copies.get('SheetTemplate')).not.toContain('在页面配置顶层的 `template` 字段里这样写')
     const reviewArea = allContracts.find((nav) => nav.name === 'ReviewArea')!
     const usage = await loadBlockUsage('ReviewArea')

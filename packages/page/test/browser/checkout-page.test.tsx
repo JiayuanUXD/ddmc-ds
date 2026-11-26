@@ -38,16 +38,16 @@ describe('真实提单页（content/pages/checkout）按帧 25720:188895 补齐'
     expect(getComputedStyle(backdrop).backgroundImage).toContain('rgb(0, 183, 64)')
   })
 
-  it('点「尽快送达（预计18:30）」→ 打开配送时段占位浮层', async () => {
+  it('点「尽快送达（预计18:30）」→ 打开选择送达时间真实浮层（Figma 25720:191016）', async () => {
     const screen = await renderRealPage('checkout')
     await screen.getByRole('button', { name: '尽快送达（预计18:30）' }).click()
-    await expect.poll(() => bodyText(screen).includes('占位：选择配送时段')).toBe(true)
+    await expect.poll(() => bodyText(screen).includes('选择送达时间') && bodyText(screen).includes('尽快送达（大约15:23）')).toBe(true)
   })
 
-  it('点地址 → 打开选择收货地址占位浮层', async () => {
+  it('点地址 → 打开选择收货地址真实浮层（Figma 25720:189849）', async () => {
     const screen = await renderRealPage('checkout')
     await screen.getByRole('button', { name: '选择收货地址' }).click()
-    await expect.poll(() => bodyText(screen).includes('占位：选择收货地址')).toBe(true)
+    await expect.poll(() => bodyText(screen).includes('叮咚买菜总部外卖架上') && bodyText(screen).includes('添加新地址')).toBe(true)
   })
 
   it('绿卡会员的勾选是 checkbox，点击后 aria-checked 真的切换（页面变量 greenCardChecked）', async () => {
@@ -94,9 +94,9 @@ describe('真实提单页（content/pages/checkout）按帧 25720:188895 补齐'
     expect(pickup.closest('button')).toBeNull()
   })
 
-  it('页面没有命名状态（帧只有一个默认态，删除没有设计来源的「未选收货地址」，Q7 取 C）', async () => {
+  it('命名状态覆盖 4 个提单浮层画板（25720:191016 / 25720:189849 / 25720:189272 / 25720:191187）', async () => {
     const { pageConfigSchema } = await import('../../src/schema.js')
     const raw = (await import('../../../../content/pages/checkout/page.json')).default
-    expect(Object.keys(pageConfigSchema.parse(raw).states ?? {})).toEqual([])
+    expect(Object.keys(pageConfigSchema.parse(raw).states ?? {})).toEqual(['selectDeliveryTime', 'selectAddress', 'orderRemark', 'viewItems'])
   })
 })

@@ -140,5 +140,98 @@
   "payBar": {
     "amount": "88",
     "discountText": "已优惠￥10.01"
+  },
+  "addressSheet": {
+    "selectedId": "addr1",
+    "items": [
+      {
+        "id": "addr1",
+        "tags": ["默认", "常用", "公司"],
+        "address": "叮咚买菜总部外卖架上",
+        "contact": "王先生 18888888888",
+        "remarks": ["不允许打电话", "不允许敲门或按门铃", "无需联系放家门口"],
+        "inRange": true
+      },
+      {
+        "id": "addr2",
+        "tags": ["家"],
+        "address": "张江科学之门公寓88号楼808",
+        "contact": "王先生 18888888888",
+        "remarks": [],
+        "inRange": true
+      },
+      {
+        "id": "addr3",
+        "tags": ["默认", "常用", "公司", "暂未开通"],
+        "address": "上海迪士尼度假区88号楼808",
+        "contact": "王先生 18888888888",
+        "remarks": ["不允许打电话"],
+        "inRange": false
+      }
+    ]
+  },
+  "deliveryTimeSheet": {
+    "selectedDayId": "today",
+    "selectedSlotId": "asap",
+    "days": [
+      {
+        "id": "today",
+        "label": "今天",
+        "slots": [
+          { "id": "asap", "label": "尽快送达（大约15:23）" },
+          { "id": "t1", "label": "15:00-15:30" },
+          { "id": "t2", "label": "15:30-16:00" },
+          { "id": "t3", "label": "16:00-16:30" },
+          { "id": "t4", "label": "16:30-17:00", "disabled": true, "disabledNote": "已约满" },
+          { "id": "t5", "label": "17:00-17:30", "disabled": true, "disabledNote": "已约满" },
+          { "id": "t6", "label": "17:30-18:00", "disabled": true, "disabledNote": "已约满" }
+        ]
+      },
+      {
+        "id": "tomorrow",
+        "label": "明天 09月02日",
+        "slots": [
+          { "id": "tm1", "label": "08:00-08:30" },
+          { "id": "tm2", "label": "08:30-09:00" },
+          { "id": "tm3", "label": "09:00-09:30" }
+        ]
+      }
+    ]
+  },
+  "itemsSheet": {
+    "items": [
+      {
+        "id": "ci1",
+        "title": "元气森林气泡水 1瓶",
+        "image": { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        "badge": "冰鲜",
+        "processText": "处理方式：冰镇",
+        "weightText": "重量：0.4kg",
+        "unitPriceText": "单价：¥55.8/条",
+        "quantityText": "数量：1瓶",
+        "price": "29.70",
+        "originPrice": "39.70"
+      },
+      {
+        "id": "ci2",
+        "title": "元气森林气泡水 1瓶",
+        "image": { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        "weightText": "重量：0.4kg",
+        "unitPriceText": "单价：¥55.8/条",
+        "quantityText": "数量：1瓶",
+        "price": "29.70",
+        "originPrice": "39.70"
+      },
+      {
+        "id": "ci3",
+        "title": "元气森林气泡水 1瓶",
+        "image": { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        "weightText": "重量：0.4kg",
+        "unitPriceText": "单价：¥55.8/条",
+        "quantityText": "数量：1瓶",
+        "price": "29.70",
+        "originPrice": "39.70"
+      }
+    ]
   }
 }

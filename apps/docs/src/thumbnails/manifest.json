@@ -9,6 +9,31 @@
     "height": 55,
     "fillsScreen": false
   },
+  "AddressHeader": {
+    "width": 390,
+    "height": 151,
+    "fillsScreen": false
+  },
+  "AddressSectionList": {
+    "width": 390,
+    "height": 592,
+    "fillsScreen": false
+  },
+  "AddressSelectSheet": {
+    "width": 390,
+    "height": 412,
+    "fillsScreen": false
+  },
+  "AiButlerChat": {
+    "width": 390,
+    "height": 609,
+    "fillsScreen": false
+  },
+  "AiButlerInputBar": {
+    "width": 390,
+    "height": 107,
+    "fillsScreen": false
+  },
   "Badge": {
     "width": 16,
     "height": 16,
@@ -22,6 +47,11 @@
   "Button": {
     "width": 52,
     "height": 30,
+    "fillsScreen": false
+  },
+  "CartAmountDetail": {
+    "width": 390,
+    "height": 379,
     "fillsScreen": false
   },
   "CartBenefitCard": {
@@ -47,6 +77,11 @@
   "CartFrequentPurchase": {
     "width": 390,
     "height": 152,
+    "fillsScreen": false
+  },
+  "CartGatherPanel": {
+    "width": 390,
+    "height": 336,
     "fillsScreen": false
   },
   "CartGiftBar": {
@@ -89,9 +124,19 @@
     "height": 63,
     "fillsScreen": false
   },
+  "CategoryAllPanel": {
+    "width": 390,
+    "height": 364,
+    "fillsScreen": false
+  },
   "CategoryHeader": {
     "width": 390,
     "height": 180,
+    "fillsScreen": false
+  },
+  "CategoryL3Expanded": {
+    "width": 390,
+    "height": 316,
     "fillsScreen": false
   },
   "CategoryView": {
@@ -107,6 +152,11 @@
   "CheckoutAddressDelivery": {
     "width": 372,
     "height": 182,
+    "fillsScreen": false
+  },
+  "CheckoutItemsSheet": {
+    "width": 390,
+    "height": 280,
     "fillsScreen": false
   },
   "CheckoutMemberCard": {
@@ -129,15 +179,40 @@
     "height": 111,
     "fillsScreen": false
   },
+  "CouponCenterFooter": {
+    "width": 390,
+    "height": 60,
+    "fillsScreen": false
+  },
+  "CouponCenterHeader": {
+    "width": 390,
+    "height": 147,
+    "fillsScreen": false
+  },
+  "CouponCenterList": {
+    "width": 390,
+    "height": 401,
+    "fillsScreen": false
+  },
   "CouponList": {
     "width": 372,
     "height": 123,
+    "fillsScreen": false
+  },
+  "DeliveryTimeSheet": {
+    "width": 390,
+    "height": 336,
     "fillsScreen": false
   },
   "Dialog": {
     "width": 320,
     "height": 135,
     "fillsScreen": false
+  },
+  "DialogTemplate": {
+    "width": 390,
+    "height": 844,
+    "fillsScreen": true
   },
   "DingdongFeatures": {
     "width": 390,
@@ -164,9 +239,34 @@
     "height": 44,
     "fillsScreen": false
   },
+  "FrenzyDealList": {
+    "width": 390,
+    "height": 303,
+    "fillsScreen": false
+  },
+  "FrenzyHeroHeader": {
+    "width": 390,
+    "height": 412,
+    "fillsScreen": false
+  },
   "FrenzyPriceTag": {
     "width": 241,
     "height": 16,
+    "fillsScreen": false
+  },
+  "GreenCardBenefits": {
+    "width": 390,
+    "height": 709,
+    "fillsScreen": false
+  },
+  "GreenCardHeader": {
+    "width": 390,
+    "height": 337,
+    "fillsScreen": false
+  },
+  "GreenCardTabBar": {
+    "width": 390,
+    "height": 57,
     "fillsScreen": false
   },
   "GuideBubble": {
@@ -197,6 +297,11 @@
   "HomeIndicator": {
     "width": 390,
     "height": 34,
+    "fillsScreen": false
+  },
+  "HomeModalCard": {
+    "width": 390,
+    "height": 311,
     "fillsScreen": false
   },
   "HomeTodayFrenzy": {
@@ -259,9 +364,24 @@
     "height": 128,
     "fillsScreen": false
   },
+  "MessageCenterHeader": {
+    "width": 390,
+    "height": 306,
+    "fillsScreen": false
+  },
+  "MessageList": {
+    "width": 372,
+    "height": 413,
+    "fillsScreen": false
+  },
   "MindBelt": {
     "width": 372,
     "height": 52,
+    "fillsScreen": false
+  },
+  "MiniProductFeed": {
+    "width": 390,
+    "height": 699,
     "fillsScreen": false
   },
   "ModuleTitle": {
@@ -272,6 +392,11 @@
   "NavBar": {
     "width": 390,
     "height": 44,
+    "fillsScreen": false
+  },
+  "NewArrivalsHeader": {
+    "width": 390,
+    "height": 644,
     "fillsScreen": false
   },
   "NoticeBar": {
@@ -289,6 +414,16 @@
     "height": 177,
     "fillsScreen": false
   },
+  "OrderAppendCard": {
+    "width": 372,
+    "height": 64,
+    "fillsScreen": false
+  },
+  "OrderCardList": {
+    "width": 390,
+    "height": 538,
+    "fillsScreen": false
+  },
   "OrderInfoRows": {
     "width": 372,
     "height": 108,
@@ -302,6 +437,21 @@
   "OrderItemCorridor": {
     "width": 372,
     "height": 106,
+    "fillsScreen": false
+  },
+  "OrderListHeader": {
+    "width": 390,
+    "height": 214,
+    "fillsScreen": false
+  },
+  "OrderMapBanner": {
+    "width": 390,
+    "height": 240,
+    "fillsScreen": false
+  },
+  "OrderRemarkSheet": {
+    "width": 390,
+    "height": 596,
     "fillsScreen": false
   },
   "OrderRewardEntry": {
@@ -322,6 +472,16 @@
   "PageNotice": {
     "width": 372,
     "height": 34,
+    "fillsScreen": false
+  },
+  "PaySuccessBenefits": {
+    "width": 390,
+    "height": 295,
+    "fillsScreen": false
+  },
+  "PaySuccessHeader": {
+    "width": 390,
+    "height": 273,
     "fillsScreen": false
   },
   "Pressable": {
@@ -352,6 +512,11 @@
   "ProductCard": {
     "width": 182,
     "height": 285,
+    "fillsScreen": false
+  },
+  "ProductComboSection": {
+    "width": 390,
+    "height": 256,
     "fillsScreen": false
   },
   "ProductGallery": {
@@ -394,6 +559,11 @@
     "height": 316,
     "fillsScreen": false
   },
+  "ProfileMemberHeader": {
+    "width": 390,
+    "height": 281,
+    "fillsScreen": false
+  },
   "ProfileOrderBelt": {
     "width": 372,
     "height": 127,
@@ -414,14 +584,49 @@
     "height": 126,
     "fillsScreen": false
   },
+  "PromoGatherFooter": {
+    "width": 390,
+    "height": 61,
+    "fillsScreen": false
+  },
+  "PromoGatherHeader": {
+    "width": 390,
+    "height": 229,
+    "fillsScreen": false
+  },
+  "QualityChannelFeed": {
+    "width": 390,
+    "height": 554,
+    "fillsScreen": false
+  },
+  "QualityChannelHeader": {
+    "width": 390,
+    "height": 187,
+    "fillsScreen": false
+  },
   "QualityTraceability": {
     "width": 372,
     "height": 84,
     "fillsScreen": false
   },
+  "RecommendMatchGrid": {
+    "width": 390,
+    "height": 416,
+    "fillsScreen": false
+  },
   "ReviewArea": {
     "width": 372,
     "height": 344,
+    "fillsScreen": false
+  },
+  "ReviewFeedList": {
+    "width": 390,
+    "height": 528,
+    "fillsScreen": false
+  },
+  "ReviewFilterHeader": {
+    "width": 390,
+    "height": 193,
     "fillsScreen": false
   },
   "RichTextDetail": {
@@ -432,6 +637,26 @@
   "SearchBar": {
     "width": 390,
     "height": 48,
+    "fillsScreen": false
+  },
+  "SearchDiscovery": {
+    "width": 390,
+    "height": 566,
+    "fillsScreen": false
+  },
+  "SearchHeader": {
+    "width": 390,
+    "height": 149,
+    "fillsScreen": false
+  },
+  "SearchResultList": {
+    "width": 390,
+    "height": 797,
+    "fillsScreen": false
+  },
+  "SearchSuggestList": {
+    "width": 390,
+    "height": 310,
     "fillsScreen": false
   },
   "SecondaryTemplate": {
@@ -454,6 +679,21 @@
     "height": 126,
     "fillsScreen": false
   },
+  "ServiceCenterBody": {
+    "width": 390,
+    "height": 420,
+    "fillsScreen": false
+  },
+  "ServiceCenterFooter": {
+    "width": 390,
+    "height": 60,
+    "fillsScreen": false
+  },
+  "ServiceCenterHeader": {
+    "width": 390,
+    "height": 318,
+    "fillsScreen": false
+  },
   "Sheet": {
     "width": 390,
     "height": 211,
@@ -463,6 +703,11 @@
     "width": 390,
     "height": 844,
     "fillsScreen": true
+  },
+  "SkuSelectPanel": {
+    "width": 390,
+    "height": 761,
+    "fillsScreen": false
   },
   "SoulRecipe": {
     "width": 372,

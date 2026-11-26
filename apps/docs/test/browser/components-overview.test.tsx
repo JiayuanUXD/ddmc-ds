@@ -367,7 +367,7 @@ describe('组件总览：整屏类不加留白，组件不顶到缩略区内沿'
   })
 
   /** 内容占满设备框的：ImageViewer（整屏组件）、三个骨架 */
-  const FILLS_SCREEN = ['ImageViewer', 'PrimaryTemplate', 'SecondaryTemplate', 'SheetTemplate']
+  const FILLS_SCREEN = ['DialogTemplate', 'ImageViewer', 'PrimaryTemplate', 'SecondaryTemplate', 'SheetTemplate']
   /** 照旧有留白的：小组件、通栏组件、浮层、楼层——浮层的缩略图只剩组件本身（设计负责人 2026-10-14，取景页套上「浮层就地展示」），Dialog、Sheet 原来是整屏，现在也在这一类 */
   const PADDED = ['Button', 'NavBar', 'Menu', 'Toast', 'Dialog', 'Sheet', 'SoulRecipe', 'HomeHeader']
 

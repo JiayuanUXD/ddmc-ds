@@ -1,0 +1,37 @@
+{
+  "mascotRegular": { "$asset": "customer-service/mascot-regular.webp" },
+  "mascotMember": { "$asset": "customer-service/mascot-member.webp" },
+  "tools": [
+    { "id": "refund", "label": "售后/退款", "icon": "Refund" },
+    { "id": "urge", "label": "催单", "icon": "Bell" },
+    { "id": "modify", "label": "修改订单信息", "icon": "Edit 2", "badge": "改时间/备注" },
+    { "id": "invoice", "label": "发票服务", "icon": "Receipt" },
+    { "id": "proof", "label": "凭证提交", "icon": "Document 2 edit" },
+    { "id": "area", "label": "配送范围", "icon": "Location" },
+    { "id": "vip", "label": "绿卡会员", "icon": "Vip" },
+    { "id": "points", "label": "我的积分", "icon": "RPoint" }
+  ],
+  "order": {
+    "image": { "$asset": "customer-service/order-beef.jpg" },
+    "title": "澳洲谷饲和牛牛肉粒 200g",
+    "time": "送达时间 12:45"
+  },
+  "faqTabs": [
+    { "key": "focus", "label": "问题聚焦" },
+    { "key": "account", "label": "账户问题" },
+    { "key": "order", "label": "订单问题" },
+    { "key": "coupon", "label": "优惠券问题" }
+  ],
+  "faqs": [
+    { "id": "f1", "tab": "focus", "title": "榴莲售后服务说明" },
+    { "id": "f2", "tab": "focus", "title": "怎么判断榴莲生熟" },
+    { "id": "f3", "tab": "focus", "title": "怎么判断西瓜生熟" },
+    { "id": "f4", "tab": "focus", "title": "鲜花不开苞怎么办" },
+    { "id": "a1", "tab": "account", "title": "如何修改绑定手机号" },
+    { "id": "a2", "tab": "account", "title": "绿卡会员自动续费如何管理" },
+    { "id": "o1", "tab": "order", "title": "下单后如何修改配送时间与备注" },
+    { "id": "o2", "tab": "order", "title": "商品缺货或少件怎么申请极速退款" },
+    { "id": "c1", "tab": "coupon", "title": "优惠券为什么不能叠加使用" },
+    { "id": "c2", "tab": "coupon", "title": "膨胀券使用后退款会退回吗" }
+  ]
+}

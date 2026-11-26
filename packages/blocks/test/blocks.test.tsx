@@ -48,11 +48,59 @@ const BLOCK_NAMES = [
   'OrderActionBar',
   'OrderItem',
   'OrderItemCorridor',
+  'SearchHeader',
+  'SearchDiscovery',
+  'SearchSuggestList',
+  'SearchResultList',
+  'MessageCenterHeader',
+  'MessageList',
+  'AddressHeader',
+  'AddressSectionList',
+  'OrderListHeader',
+  'OrderCardList',
+  'PaySuccessHeader',
+  'PaySuccessBenefits',
+  'CouponCenterHeader',
+  'CouponCenterList',
+  'CouponCenterFooter',
+  'ReviewFilterHeader',
+  'ReviewFeedList',
+  'ServiceCenterHeader',
+  'ServiceCenterBody',
+  'ServiceCenterFooter',
+  'GreenCardHeader',
+  'GreenCardBenefits',
+  'GreenCardTabBar',
+  'QualityChannelHeader',
+  'QualityChannelFeed',
+  'AiButlerChat',
+  'AiButlerInputBar',
+  'FrenzyHeroHeader',
+  'FrenzyDealList',
+  'NewArrivalsHeader',
+  'PromoGatherHeader',
+  'PromoGatherFooter',
+  'HomeModalCard',
+  'CategoryAllPanel',
+  'CategoryL3Expanded',
+  'RecommendMatchGrid',
+  'OrderAppendCard',
+  'OrderMapBanner',
+  'ProfileMemberHeader',
+  'SkuSelectPanel',
+  'ProductComboSection',
+  'MiniProductFeed',
+  'CartAmountDetail',
+  'CartGatherPanel',
+  'AddressSelectSheet',
+  'DeliveryTimeSheet',
+  'OrderRemarkSheet',
+  'CheckoutItemsSheet',
 ] as const
 
-describe('契约：全部 45 个楼层 + 3 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 48 个契约', () => {
-    expect(contracts).toHaveLength(48)
+describe('契约：全部 94 个楼层 + 4 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 97 个契约', () => {
+    expect(contracts).toHaveLength(97)
   })
 
   it('每个契约都带 jsonSchema', () => {
@@ -67,9 +115,10 @@ describe('契约：全部 45 个楼层 + 3 个骨架都能生成 JSON Schema', (
     }
   })
 
-  it('骨架注册表键与 data-ddmc-template 短名一致（secondary、sheet），契约名带 Template 后缀', () => {
+  it('骨架注册表键与 data-ddmc-template 短名一致（secondary、sheet、dialog），契约名带 Template 后缀', () => {
     expect(templates.secondary?.name).toBe('SecondaryTemplate')
     expect(templates.sheet?.name).toBe('SheetTemplate')
+    expect(templates.dialog?.name).toBe('DialogTemplate')
   })
 
   it('SecondaryTemplate 声明 back、cart、share、service 骨架事件', () => { // 接手 T13 加 service（订单详情标题栏右侧客服图标 25708:176044）

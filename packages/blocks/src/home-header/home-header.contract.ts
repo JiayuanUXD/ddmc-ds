@@ -3,10 +3,14 @@ import { z } from 'zod'
 import { blockDef } from '../define.js'
 
 export const homeHeaderProps = z.object({
-  address: z.string().meta({ label: '收货地址' }),
-  site: z.string().meta({ label: '站点名称' }),
-  hotword: z.string().optional().default('有机鸡蛋').meta({ label: '搜索推荐词' }),
-  showAi: z.boolean().optional().default(true).meta({ label: '是否显示AI入口' }),
+  address: z.string().meta({ label: '地址' }),
+  site: z.string().meta({ label: '站点' }),
+  hotword: z.string().optional().default('有机鸡蛋').meta({ label: '热词' }),
+  showAi: z.boolean().optional().default(true).meta({ label: 'AI入口' }),
+  scrolled: z.boolean().optional().default(false).meta({ label: '吸顶态' }),
+  deliveryText: z.string().optional().meta({ label: '时效' }),
+  promptText: z.string().optional().meta({ label: '提示' }),
+  promptAction: z.string().optional().meta({ label: '按钮' }),
 })
 
 export const homeHeaderDef = blockDef({
@@ -14,7 +18,7 @@ export const homeHeaderDef = blockDef({
   label: '首页顶部定位与搜索',
   version: '1.0.0',
   status: 'draft',
-  summary: '首页顶部区域：包含地址站点选择、福利中心、消息中心，以及搜索热词输入框与扫码、AI助手快捷入口',
+  summary: '首页顶部定位与搜索（含上滑吸顶态）',
   source: 'packages/blocks/src/home-header',
   figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '19356:26329' },
   props: homeHeaderProps,
@@ -25,16 +29,32 @@ export const homeHeaderDef = blockDef({
     { name: 'search', label: '搜索热词', payload: z.object({ keyword: z.string() }) },
     { name: 'scan', label: '点击扫码' },
     { name: 'aiPress', label: '点击AI入口' },
+    { name: 'promptPress', label: '提示按钮' },
   ],
   variants: [
     {
       name: 'default',
-      label: '默认首页头部',
+      label: '默认',
       props: {
         address: '张建创业工坊',
         site: '唐镇站',
         hotword: '有机鸡蛋',
         showAi: true,
+        scrolled: false,
+      },
+    },
+    {
+      name: 'scrolled',
+      label: '上滑吸顶',
+      props: {
+        address: '张江',
+        site: '唐镇',
+        hotword: '母亲节鲜花',
+        showAi: false,
+        scrolled: true,
+        deliveryText: '可约09:30配送',
+        promptText: '满减已就绪',
+        promptAction: '去看看',
       },
     },
   ],

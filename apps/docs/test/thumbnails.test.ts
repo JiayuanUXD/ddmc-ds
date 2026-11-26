@@ -254,7 +254,7 @@ describe.each(THUMBNAIL_THEMES)('缩略图产物（%s）：透明背景、裁到
     const manifest = readJson<Record<string, ThumbnailEntry>>(join(dirOf(theme), THUMBNAIL_MANIFEST_FILE))
     const { settings } = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
     const fills = Object.entries(manifest).filter(([, entry]) => entry.fillsScreen).map(([name]) => name).sort()
-    expect(fills).toEqual(['ImageViewer', 'PrimaryTemplate', 'SecondaryTemplate', 'SheetTemplate'])
+    expect(fills).toEqual(['DialogTemplate', 'ImageViewer', 'PrimaryTemplate', 'SecondaryTemplate', 'SheetTemplate'])
     for (const name of fills) expect({ width: manifest[name]!.width, height: manifest[name]!.height }, `${name} 是整个设备框`).toEqual(settings.screen)
     for (const name of ['Dialog', 'Sheet', 'Toast', 'Menu', 'Button', 'HomeHeader', 'RichTextDetail']) expect(manifest[name]!.fillsScreen, `${name} 不是整屏`).toBe(false)
     expect(manifest.Button!.width, 'Button 只占设备宽度的一小段').toBeLessThan(settings.screen.width / 2)

@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "order-list",
+  "title": "订单列表",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:176170（待支付/待分拣/分拣中订单列表）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "dark"
+    }
+  },
+  "vars": {
+    "activeTab": "all"
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "orderListHeader",
+        "type": "OrderListHeader",
+        "props": {
+          "title": "我的订单",
+          "activeTab": { "$var": "activeTab" }
+        },
+        "on": {
+          "back": [{ "action": "navigate", "to": "profile" }],
+          "cartPress": [{ "action": "navigate", "to": "cart" }],
+          "searchPress": [{ "action": "navigate", "to": "search" }],
+          "tabChange": [{ "action": "set", "var": "activeTab", "value": { "$event": "key" } }],
+          "frequentPress": [{ "action": "navigate", "to": "cart" }]
+        }
+      },
+      {
+        "id": "orderCardList",
+        "type": "OrderCardList",
+        "props": {
+          "activeTab": { "$var": "activeTab" },
+          "orders": { "$mock": "order-list.orders" }
+        },
+        "on": {
+          "cardPress": [{ "action": "navigate", "to": "order-detail" }],
+          "morePress": [{ "action": "navigate", "to": "order-detail" }],
+          "actionPress": [{ "action": "navigate", "to": "order-detail" }]
+        }
+      }
+    ]
+  },
+  "states": {
+    "pendingPay": {
+      "label": "待支付",
+      "vars": {
+        "activeTab": "pending-pay"
+      }
+    },
+    "pendingReceive": {
+      "label": "待收货",
+      "vars": {
+        "activeTab": "pending-receive"
+      }
+    },
+    "pendingReview": {
+      "label": "待评价（空态）",
+      "vars": {
+        "activeTab": "pending-review"
+      }
+    }
+  }
+}

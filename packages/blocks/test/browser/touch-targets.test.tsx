@@ -73,6 +73,9 @@ const TOUCH_EXCEPTIONS: Record<string, Exception[]> = {
   ProductWaterfall: [
     { match: '加入购物车', allowMisses: 1, reason: '商品卡的 overflow-hidden 会裁掉热区伸到卡片外的那一个角（§8.4），有效命中盒 ≈ 44×44 缺一角' },
   ],
+  SearchResultList: [
+    { match: '加入购物车', allowMisses: 1, reason: '复用的双列商品卡 overflow-hidden 会裁掉热区伸到卡片外的那一个角（§8.4），与 ProductWaterfall 一致' },
+  ],
   CategoryHeader: [
     {
       match: '请输入商品名称',

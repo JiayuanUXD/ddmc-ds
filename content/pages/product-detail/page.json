@@ -17,12 +17,28 @@
       "cart": [{ "action": "navigate", "to": "cart" }]
     }
   },
-  "vars": { "cartCount": 2, "favorited": false, "claimedCouponIds": [] },
+  "vars": { "cartCount": 2, "favorited": false, "claimedCouponIds": [], "showMainDetail": true, "showCombo": false, "showMini": false },
   "slots": {
     "content": [
       {
+        "id": "miniDetailFeed",
+        "type": "MiniProductFeed",
+        "visible": { "$var": "showMini" },
+        "props": { "$mock": "product.miniDetail" },
+        "on": {
+          "back": [{ "action": "navigate", "to": "上一页" }],
+          "addCart": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已加入购物车" }
+          ],
+          "cartPress": [{ "action": "navigate", "to": "cart" }],
+          "favorite": [{ "action": "toggle", "var": "favorited" }]
+        }
+      },
+      {
         "id": "gallery",
         "type": "ProductGallery",
+        "visible": { "$var": "showMainDetail" },
         "props": {
           "images": [{ "$asset": "product/radish-main.jpg" }],
           "totalCount": { "$mock": "product.gallery.totalCount" },
@@ -34,8 +50,21 @@
         }
       },
       {
+        "id": "comboSection",
+        "type": "ProductComboSection",
+        "visible": { "$var": "showCombo" },
+        "props": { "$mock": "product.comboSingle" },
+        "on": {
+          "addCombo": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已加入购物车" }
+          ]
+        }
+      },
+      {
         "id": "summary",
         "type": "ProductSummary",
+        "visible": { "$var": "showMainDetail" },
         "props": { "$mock": "product.summary" },
         "on": {
           "beltPress": [{ "action": "navigate", "to": "品质之爱" }],
@@ -45,6 +74,7 @@
       {
         "id": "promo",
         "type": "PromoBar",
+        "visible": { "$var": "showMainDetail" },
         "props": { "rows": { "$mock": "promo.rows" } },
         "on": {
           "press": [{ "action": "openOverlay", "overlay": "coupons" }]
@@ -53,6 +83,7 @@
       {
         "id": "service",
         "type": "ServiceBar",
+        "visible": { "$var": "showMainDetail" },
         "props": { "$mock": "service" },
         "on": {
           "press": [{ "action": "navigate", "to": "服务说明" }]
@@ -61,6 +92,7 @@
       {
         "id": "reviewArea",
         "type": "ReviewArea",
+        "visible": { "$var": "showMainDetail" },
         "props": { "$mock": "product.review" },
         "on": {
           "headerPress": [{ "action": "navigate", "to": "全部评价" }],
@@ -71,6 +103,7 @@
       {
         "id": "faq",
         "type": "Faq",
+        "visible": { "$var": "showMainDetail" },
         "props": { "$mock": "product.faq" },
         "on": {
           "press": [{ "action": "navigate", "to": "常见问题" }]
@@ -79,6 +112,7 @@
       {
         "id": "qualityTraceability",
         "type": "QualityTraceability",
+        "visible": { "$var": "showMainDetail" },
         "props": { "$mock": "product.traceability" },
         "on": {
           "press": [{ "action": "navigate", "to": "品控溯源" }]
@@ -87,6 +121,7 @@
       {
         "id": "soulRecipe",
         "type": "SoulRecipe",
+        "visible": { "$var": "showMainDetail" },
         "props": { "$mock": "product.soulRecipe" },
         "on": {
           "recipePress": [{ "action": "navigate", "to": "菜谱详情" }]
@@ -95,6 +130,7 @@
       {
         "id": "ingredientNutrition",
         "type": "IngredientNutrition",
+        "visible": { "$var": "showMainDetail" },
         "props": { "$mock": "product.nutrition" },
         "on": {
           "cleanBadgePress": [{ "action": "navigate", "to": "配料说明" }],
@@ -104,6 +140,7 @@
       {
         "id": "richTextDetail",
         "type": "RichTextDetail",
+        "visible": { "$var": "showMainDetail" },
         "props": { "$mock": "product.detail" },
         "on": {
           "imagePress": [{ "action": "navigate", "to": "查看大图" }]
@@ -114,6 +151,7 @@
       {
         "id": "cta",
         "type": "BottomActionBar",
+        "visible": { "$var": "showMainDetail" },
         "props": { "badge": { "count": { "$var": "cartCount" } }, "favorited": { "$var": "favorited" } },
         "on": {
           "add": [
@@ -172,10 +210,65 @@
           }
         ]
       }
+    },
+    "skuSelect": {
+      "template": { "type": "sheet", "props": { "title": "选择规格", "height": "max85" } },
+      "slots": {
+        "content": [
+          {
+            "id": "skuSelectPanel",
+            "type": "SkuSelectPanel",
+            "props": { "$mock": "product.skuSelect" },
+            "on": {
+              "confirm": [
+                { "action": "increment", "var": "cartCount" },
+                { "action": "openOverlay", "overlay": "addSuccess" }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "addSuccess": {
+      "template": { "type": "sheet", "props": { "height": "max85" } },
+      "slots": {
+        "content": [
+          {
+            "id": "addSuccessGrid",
+            "type": "RecommendMatchGrid",
+            "props": { "$mock": "product.addSuccess" },
+            "on": {
+              "productAdd": [
+                { "action": "increment", "var": "cartCount" },
+                { "action": "toast", "text": "已加入购物车" }
+              ],
+              "backPress": [{ "action": "closeOverlay" }],
+              "checkoutPress": [{ "action": "navigate", "to": "cart" }]
+            }
+          }
+        ]
+      }
     }
   },
   "states": {
     "viewCoupons": { "label": "看优惠", "overlay": "coupons" },
+    "skuSelect": { "label": "加购/规格面板", "overlay": "skuSelect" },
+    "addSuccess": { "label": "加购成功弹窗", "overlay": "addSuccess" },
+    "comboSingle": {
+      "label": "单品/搭配购买·单品",
+      "vars": { "showCombo": true }
+    },
+    "comboBundle": {
+      "label": "单品/搭配购买·搭配",
+      "vars": { "showCombo": true },
+      "patch": {
+        "comboSection": { "$mock": "product.comboBundle" }
+      }
+    },
+    "miniDetail": {
+      "label": "mini商详",
+      "vars": { "showMainDetail": false, "showMini": true }
+    },
     "outOfStock": { "label": "缺货", "patch": { "cta": { "outOfStock": true } } },
     "otherSpec": {
       "label": "切换规格",

@@ -1,0 +1,85 @@
+{
+  "flashItems": [
+    {
+      "id": "fl-1",
+      "image": { "$asset": "search/rank-blueberry.jpg" },
+      "title": "春果秘鲁超大蓝莓 125g",
+      "hint": "近14天低价",
+      "price": "15.8",
+      "originPrice": "18.8"
+    },
+    {
+      "id": "fl-2",
+      "image": { "$asset": "search/product-jianai0.png" },
+      "title": "简爱0蔗糖发酵乳 4杯装",
+      "hint": "已省¥3",
+      "price": "15.8",
+      "originPrice": "18.8"
+    },
+    {
+      "id": "fl-3",
+      "image": { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+      "title": "元气森林气泡水 480ml",
+      "hint": "已省¥3",
+      "price": "15.8",
+      "originPrice": "18.8"
+    }
+  ],
+  "tabs": [
+    { "key": "rec", "label": "推荐" },
+    { "key": "fruit", "label": "水果鲜花" },
+    { "key": "veg", "label": "蔬菜豆制品" },
+    { "key": "meat", "label": "肉禽蛋" },
+    { "key": "seafood", "label": "水产海鲜" }
+  ],
+  "deals": [
+    {
+      "id": "fd-1",
+      "tab": "fruit",
+      "image": { "$asset": "search/rank-orange.jpg" },
+      "title": "四川耙耙柑 约500g",
+      "sellingPoint": "放软更甜 | 汁水充足 | 饱满圆润",
+      "tags": ["销量飙升30%", "29万人已买", "98%+好评率"],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8"
+    },
+    {
+      "id": "fd-2",
+      "tab": "veg",
+      "image": { "$asset": "search/rank-salad.jpg" },
+      "title": "有机脆嫩轻食沙拉菜 200g",
+      "sellingPoint": "当日鲜采 | 开袋即食 | 爽口清甜",
+      "tags": ["满3件8折", "销量飙升30%", "29万人已买"],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8"
+    },
+    {
+      "id": "fd-3",
+      "tab": "fruit",
+      "image": { "$asset": "search/rank-tomato.jpg" },
+      "title": "新疆普罗旺斯西红柿 400g",
+      "sellingPoint": "沙瓤爆汁 | 酸甜适口 | 现摘直达",
+      "tags": ["满3件8折", "98%+好评率"],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8"
+    },
+    {
+      "id": "fd-4",
+      "tab": "meat",
+      "image": { "$asset": "customer-service/order-beef.jpg" },
+      "title": "澳洲谷饲和牛牛肉粒 200g",
+      "sellingPoint": "原切雪花 | 鲜嫩多汁 | 空气炸锅快手",
+      "tags": ["近14天低价", "复购榜第1"],
+      "discountLabel": "低至7.2折",
+      "price": "28.9",
+      "unit": "/盒",
+      "originPrice": "39.9"
+    }
+  ]
+}

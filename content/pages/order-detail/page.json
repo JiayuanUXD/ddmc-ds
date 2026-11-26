@@ -24,13 +24,32 @@
   },
   "vars": {
     "noticeVisible": true,
-    "riderVisible": true
+    "riderVisible": true,
+    "statusHeaderVisible": true,
+    "mapExpandedVisible": false,
+    "appendVisible": false
   },
   "slots": {
     "content": [
       {
+        "id": "orderMapBanner",
+        "type": "OrderMapBanner",
+        "visible": {
+          "$var": "mapExpandedVisible"
+        },
+        "props": {
+          "distanceText": "距您1.9km",
+          "etaText": "约1小时30分钟送达",
+          "stationLabel": "唐镇前置仓",
+          "destinationLabel": "鑫智汇科技产业园"
+        }
+      },
+      {
         "id": "orderStatusHeader",
         "type": "OrderStatusHeader",
+        "visible": {
+          "$var": "statusHeaderVisible"
+        },
         "props": {
           "$mock": "order-detail.statusHeader"
         },
@@ -115,6 +134,26 @@
         }
       },
       {
+        "id": "orderAppendCard",
+        "type": "OrderAppendCard",
+        "visible": {
+          "$var": "appendVisible"
+        },
+        "props": {
+          "title": "追加商品可合并配送",
+          "subtitle": "订单还未分拣可免配送费追加商品",
+          "buttonText": "追加商品"
+        },
+        "on": {
+          "appendPress": [
+            {
+              "action": "navigate",
+              "to": "category"
+            }
+          ]
+        }
+      },
+      {
         "id": "orderRewardEntry",
         "type": "OrderRewardEntry",
         "props": {
@@ -161,6 +200,29 @@
         "orderActionBar": {
           "$mock": "order-detail.actionBarPendingPay"
         }
+      }
+    },
+    "pendingSorting": {
+      "label": "待分拣",
+      "vars": {
+        "riderVisible": false,
+        "appendVisible": true
+      },
+      "patch": {
+        "orderStatusHeader": {
+          "$mock": "order-detail.statusHeaderPendingSort"
+        },
+        "orderActionBar": {
+          "$mock": "order-detail.actionBarPendingSort"
+        }
+      }
+    },
+    "mapExpanded": {
+      "label": "配送中·地图展开",
+      "vars": {
+        "statusHeaderVisible": false,
+        "noticeVisible": false,
+        "mapExpandedVisible": true
       }
     }
   },

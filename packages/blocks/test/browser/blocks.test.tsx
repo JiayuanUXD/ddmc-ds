@@ -144,6 +144,14 @@ describe('骨架示例截图基准（参考机型视口（layout.screen），每
       await expect.element(screen.locator).toMatchScreenshot(`template-sheet-${demo.name}`)
     })
   }
+
+  for (const demo of demos.DialogTemplate!) {
+    it(`dialog：${demo.name}`, async () => {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
+      await expect.element(screen.locator).toMatchScreenshot(`template-dialog-${demo.name}`)
+    })
+  }
 })
 
 // 组件暗黑模式 D4（docs/superpowers/plans/2026-10-09-dark-mode.md D4）：同一个示例在暗黑模式下的截图基准，与浅色同一套结构——
@@ -195,6 +203,14 @@ describe('骨架示例暗色截图基准（data-theme="dark"，参考机型视�
       await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await darkRender(demo.render())
       await expect.element(screen.locator).toMatchScreenshot(`template-sheet-${demo.name}-dark`)
+    })
+  }
+
+  for (const demo of demos.DialogTemplate!) {
+    it(`dialog：${demo.name}（暗色）`, async () => {
+      await page.viewport(DEVICE.width, DEVICE.height)
+      const screen = await darkRender(demo.render())
+      await expect.element(screen.locator).toMatchScreenshot(`template-dialog-${demo.name}-dark`)
     })
   }
 })

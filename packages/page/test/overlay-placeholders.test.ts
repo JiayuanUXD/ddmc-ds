@@ -11,10 +11,9 @@ import type { BlockEntry, PageConfig } from '../src/schema.js'
 
 const PAGES_DIR = fileURLToPath(new URL('../../../content/pages', import.meta.url))
 
+// 2026-11-25 补齐 54 张全链路页面画板后：category/allCategories（25708:88231）、checkout/addressSelector（25720:189849）、
+// checkout/deliveryTime（25720:191016）均已按 Figma 设计稿实现为真实浮层，不再是 D-6 占位；剩余 5 个没有设计稿的浮层保留占位标注。
 const EXPECTED = [
-  'category/allCategories',
-  'checkout/addressSelector',
-  'checkout/deliveryTime',
   'order-detail/orderTracking',
   'order-detail/riderContact',
   'profile/memberBenefits',
@@ -24,11 +23,8 @@ const EXPECTED = [
 
 // 计划 T5 Step 3 给定的说明原文：不是选择器的浮层不许写「待选择器封装」之类的原因
 const TEXTS: Record<string, string> = {
-  'checkout/addressSelector': '占位：选择收货地址需要地址选择器，尚未封装（设计负责人 2026-09-30 决定 D-6：选择器封装推迟）',
-  'checkout/deliveryTime': '占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟）',
   'order-detail/riderContact': '占位：联系配送员没有设计来源，本原型不实现（D-6：浮层保留并标注）',
   'order-detail/orderTracking': '占位：履约轨迹需要地图组件，本原型不实现（D-6：浮层保留并标注）',
-  'category/allCategories': '占位：全部分类面板本原型不实现（D-6：浮层保留并标注）',
   'profile/memberBenefits': '占位：会员特权没有设计来源，本原型不实现（D-6：浮层保留并标注）',
   'profile/settingsPanel': '占位：设置没有设计来源，本原型不实现（D-6：浮层保留并标注）',
   'profile/memberUpgrade': '占位：会员升级没有设计来源，本原型不实现（D-6：浮层保留并标注）',

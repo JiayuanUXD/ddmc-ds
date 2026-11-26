@@ -333,5 +333,48 @@
     ],
     "subTags": [],
     "products": []
+  },
+  "allPanel": {
+    "selectedId": "seafood",
+    "groups": [
+      {
+        "title": "热门分类",
+        "items": [
+          { "id": "fruit", "name": "水果鲜花", "icon": { "$asset": "category/normal/水果鲜花.png" } },
+          { "id": "veg", "name": "蔬菜豆制品", "icon": { "$asset": "category/normal/蔬菜豆制品.png" } },
+          { "id": "meat", "name": "肉禽蛋", "icon": { "$asset": "category/normal/肉禽蛋.png" } },
+          { "id": "seafood", "name": "水产海鲜", "icon": { "$asset": "category/normal/水产海鲜.png" } },
+          { "id": "dairy", "name": "乳品烘焙", "icon": { "$asset": "category/normal/乳品烘焙.png" } },
+          { "id": "fast", "name": "快手菜", "icon": { "$asset": "category/normal/快手菜.png" } },
+          { "id": "frozen", "name": "速食冻品", "icon": { "$asset": "category/normal/速食冻品.png" } },
+          { "id": "grain", "name": "粮油调味", "icon": { "$asset": "category/normal/粮油调味.png" } },
+          { "id": "drinks", "name": "酒水饮料", "icon": { "$asset": "category/normal/酒水饮料.png" } },
+          { "id": "cooked", "name": "熟食卤味", "icon": { "$asset": "category/normal/熟食卤味.png" } }
+        ]
+      },
+      {
+        "title": "季节限定",
+        "items": [
+          { "id": "summer", "name": "清凉一夏", "icon": { "$asset": "category/normal/酒水饮料.png" } },
+          { "id": "deli", "name": "熟食卤味", "icon": { "$asset": "category/normal/熟食卤味.png" } },
+          { "id": "clean", "name": "个护清洁", "icon": { "$asset": "category/normal/个护清洁.png" } }
+        ]
+      }
+    ]
+  },
+  "l3Expanded": {
+    "selectedTag": "全部",
+    "tags": ["全部", "梨", "苹果", "火龙果", "花菜/球菜", "营养菌菇", "供港蔬菜", "豆类/芽类", "一顿吃光", "香辛葱蒜", "豆腐豆浆", "豆干/腐竹", "有机蔬菜", "其他豆制品", "净菜沙拉"]
+  },
+  "bestMatch": {
+    "variant": "match",
+    "items": [
+      { "id": "bm1", "title": "元气森林气泡水白桃味 480ml", "image": { "$asset": "checkout/product-yuanqi-qipaoshui.png" }, "subText": "500+人一起买", "price": "5.50", "unit": "/瓶" },
+      { "id": "bm2", "title": "崇明小葱 200g 现摘", "image": { "$asset": "cart/product-xiaocong.webp" }, "subText": "500+人一起买", "price": "3.90", "unit": "/把" },
+      { "id": "bm3", "title": "海鲜捞汁（升级版本）500ml", "image": { "$asset": "cart/product-haoxian.jpg" }, "subText": "500+人一起买", "price": "19.90", "unit": "/瓶" },
+      { "id": "bm4", "title": "叮咚自产 鲜嫩茼蒿 300g", "image": { "$asset": "goods/信息流商品图/1.png" }, "subText": "400+人一起买", "price": "5.90", "unit": "/把" },
+      { "id": "bm5", "title": "乳山 鲜活带壳生蚝 6只", "image": { "$asset": "goods/信息流商品图/4.png" }, "subText": "600+人一起买", "price": "29.90", "unit": "/盒" },
+      { "id": "bm6", "title": "智利进口 特大车厘子 500g", "image": { "$asset": "goods/紫/车厘子01.jpg" }, "subText": "300+人一起买", "price": "38.80", "unit": "/盒" }
+    ]
   }
 }

@@ -305,6 +305,7 @@ function reviewFixCases(): PayloadCase[] {
     { block: 'HomeHeader', target: { role: 'button', name: '扫码' }, event: 'scan' },
     { block: 'HomeHeader', target: { role: 'button', name: 'AI助手' }, event: 'aiPress' },
     { block: 'HomeHeader', target: { role: 'button', name: '搜索' }, event: 'search', payload: { keyword: '有机鸡蛋' } },
+    { block: 'HomeHeader', variant: 'scrolled', target: { role: 'button', name: '去看看' }, event: 'promptPress' },
     { block: 'SoulRecipe', target: { role: 'button', name: /白萝卜排骨养生汤/ }, event: 'recipePress', payload: { title: '白萝卜排骨养生汤', index: 0 } },
     { block: 'QualityTraceability', target: { role: 'button', name: /叮咚品控/ }, event: 'press' },
     { block: 'Faq', target: { role: 'button', name: /常见问题/ }, event: 'press' },
