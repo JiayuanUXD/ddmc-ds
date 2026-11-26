@@ -476,7 +476,7 @@
   },
   "PaySuccessBenefits": {
     "width": 390,
-    "height": 295,
+    "height": 309,
     "fillsScreen": false
   },
   "PaySuccessHeader": {
@@ -626,7 +626,7 @@
   },
   "ReviewFilterHeader": {
     "width": 390,
-    "height": 193,
+    "height": 237,
     "fillsScreen": false
   },
   "RichTextDetail": {
