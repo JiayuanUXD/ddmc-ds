@@ -1,0 +1,38 @@
+{
+  "frenzy-chrome": {
+    "entry-bg": {
+      "$type": "color",
+      "$value": "rgba(26,26,26,0.9)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·夜间背景",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "日间白色90%按卡片夜间底转换为黑色90%；尚无夜间设计，保留draft。"
+    },
+    "button-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF8B4A",
+          "position": 0.071429
+        },
+        {
+          "color": "#FF2E2E",
+          "position": 0.93862
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·夜间按钮渐变",
+          "provisional": true,
+          "angle": 211.187242,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "营销装饰沿用日间原稿，夜间待确认。"
+    }
+  }
+}

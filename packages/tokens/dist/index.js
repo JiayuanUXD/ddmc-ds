@@ -357,6 +357,10 @@ export const vars = {
     "cardBg": "var(--faq-card-bg)",
     "questionTagBg": "var(--faq-question-tag-bg)"
   },
+  "frenzyChrome": {
+    "buttonBg": "var(--frenzy-chrome-button-bg)",
+    "entryBg": "var(--frenzy-chrome-entry-bg)"
+  },
   "frenzyCountdown": {
     "digitBg": "var(--frenzy-countdown-digit-bg)",
     "digitText": "var(--frenzy-countdown-digit-text)"
@@ -1972,6 +1976,19 @@ export const values = {
       "regular": 400,
       "semibold": 600
     }
+  },
+  "frenzyChrome": {
+    "buttonBg": [
+      {
+        "color": "#FF8B4A",
+        "position": 0.071429
+      },
+      {
+        "color": "#FF2E2E",
+        "position": 0.93862
+      }
+    ],
+    "entryBg": "rgba(255,255,255,0.9)"
   },
   "frenzyCountdown": {
     "digitBg": "#FF3133",
@@ -4694,6 +4711,19 @@ export const values = {
       "answerTagPaddingY": "3.5px",
       "cardBg": "#FAFAFC",
       "questionTagBg": "#FFB51C"
+    },
+    "frenzyChrome": {
+      "buttonBg": [
+        {
+          "color": "#FF8B4A",
+          "position": 0.071429
+        },
+        {
+          "color": "#FF2E2E",
+          "position": 0.93862
+        }
+      ],
+      "entryBg": "rgba(255,255,255,0.9)"
     },
     "frenzyCountdown": {
       "digitBg": "#FF3133",

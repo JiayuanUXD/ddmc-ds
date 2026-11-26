@@ -284,6 +284,8 @@
   --faq-answer-tag-padding-y: 3.5px;
   --faq-card-bg: #FAFAFC;
   --faq-question-tag-bg: #FFB51C;
+  --frenzy-chrome-button-bg: linear-gradient(211.187242deg, #FF8B4A 7.1429%, #FF2E2E 93.862%);
+  --frenzy-chrome-entry-bg: rgba(255,255,255,0.9);
   --frenzy-countdown-digit-bg: #FF3133;
   --frenzy-countdown-digit-text: 510 10px/12px SF Pro, -apple-system, BlinkMacSystemFont, sans-serif;
   --frenzy-price-tag-badge-gradient: linear-gradient(90deg, #FF8080 0%, #FF3133 100%);
@@ -939,6 +941,7 @@
   --dingdong-features-card-gradient: linear-gradient(180deg, #0C0C0C 0%, #1F1F1F 100%);
   --dingdong-features-tile-text-color: #F9F9F9;
   --faq-card-bg: #272727;
+  --frenzy-chrome-entry-bg: rgba(26,26,26,0.9);
   --frenzy-product-card-compact-info-gradient: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, #1F1F1F 28.736%);
   --frenzy-section-wash: linear-gradient(180deg, #FFEFEC 0%, #1F1F1F 100%);
   --home-indicator-bar-color: #FFFFFF;
@@ -1078,6 +1081,7 @@
     --dingdong-features-card-gradient: linear-gradient(180deg, #0C0C0C 0%, #1F1F1F 100%);
     --dingdong-features-tile-text-color: #F9F9F9;
     --faq-card-bg: #272727;
+    --frenzy-chrome-entry-bg: rgba(26,26,26,0.9);
     --frenzy-product-card-compact-info-gradient: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, #1F1F1F 28.736%);
     --frenzy-section-wash: linear-gradient(180deg, #FFEFEC 0%, #1F1F1F 100%);
     --home-indicator-bar-color: #FFFFFF;
@@ -1217,6 +1221,7 @@
   --dingdong-features-card-gradient: linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%);
   --dingdong-features-tile-text-color: #1A1A1A;
   --faq-card-bg: #FAFAFC;
+  --frenzy-chrome-entry-bg: rgba(255,255,255,0.9);
   --frenzy-product-card-compact-info-gradient: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, #FFFFFF 28.736%);
   --frenzy-section-wash: linear-gradient(180deg, #FFEFEC 0%, #FFFFFF 100%);
   --home-indicator-bar-color: #000000;

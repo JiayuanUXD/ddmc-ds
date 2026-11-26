@@ -1327,6 +1327,24 @@
       }
     }
   },
+  "frenzy-chrome": {
+    "entry-bg": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.9)",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4371:33717 原值白色90%；无匹配现有组件色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·背景",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/entry-bg",
+          "modes": {
+            "light": "rgba(255,255,255,0.9)",
+            "dark": "rgba(26,26,26,0.9)"
+          }
+        }
+      }
+    }
+  },
   "frenzy-countdown": {
     "digit-bg": {
       "$type": "color",

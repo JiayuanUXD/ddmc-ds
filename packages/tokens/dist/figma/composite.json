@@ -691,6 +691,30 @@
       }
     }
   },
+  "frenzy-chrome": {
+    "button-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF8B4A",
+          "position": 0.071429
+        },
+        {
+          "color": "#FF2E2E",
+          "position": 0.93862
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4371:33730 211.187242deg橙红渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·按钮渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/button-bg",
+          "angle": 211.187242
+        }
+      }
+    }
+  },
   "frenzy-countdown": {
     "digit-text": {
       "$type": "typography",

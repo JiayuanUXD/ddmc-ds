@@ -1,0 +1,36 @@
+{
+  "frenzy-chrome": {
+    "entry-bg": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.9)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·背景",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4371:33717 原值白色90%；无匹配现有组件色。"
+    },
+    "button-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF8B4A",
+          "position": 0.071429
+        },
+        {
+          "color": "#FF2E2E",
+          "position": 0.93862
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·按钮渐变",
+          "provisional": true,
+          "angle": 211.187242
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4371:33730 211.187242deg橙红渐变。"
+    }
+  }
+}

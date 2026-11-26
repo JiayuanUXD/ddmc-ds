@@ -32,3 +32,5 @@ import { FrenzyCountdown } from '@ddmc-ds/biz'
 ## 无障碍
 
 整体 role=timer，完整中文剩余时间名称。逐十分之一秒更新时不进行读屏实时播报（aria-live=off），到期通知由页面统一处理，避免播报轰炸。
+
+2026-11-26 按 Figma qnVwwUMzep6qH9JTRcfC4m 4370:31884 修正当前秒杀楼层数字底色为价格红，冒号同色；复用color.price.default，不另增颜色。

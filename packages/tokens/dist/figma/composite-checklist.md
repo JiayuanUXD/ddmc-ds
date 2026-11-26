@@ -130,7 +130,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（48 个）
+## 渐变（49 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -144,6 +144,7 @@
 | 优惠券卡片·普通券左侧背景渐变 | linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%) | coupon-card/regular-bg | 是 |
 | 叮咚特色·活动入口按钮底色渐变 | linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%) | dingdong-features/activity-button-gradient | 是 |
 | 叮咚特色·卡片浅灰渐变底 | linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%) | dingdong-features/card-gradient | 是 |
+| 疯抢翻牌入口·按钮渐变 | linear-gradient(211.187242deg, #FF8B4A 7.1429%, #FF2E2E 93.862%) | frenzy-chrome/button-bg | 是 |
 | 疯抢价标签·抢角标底色渐变 | linear-gradient(90deg, #FF8080 0%, #FF3133 100%) | frenzy-price-tag/badge-gradient | 是 |
 | 疯抢商卡·秒杀信息底色渐变 | linear-gradient(180deg, rgba(255,255,255,0.5) 0%, #FFFFFF 28.736%) | frenzy-product-card/compact-info-gradient | 是 |
 | 疯抢商卡·列表价格底渐变 | linear-gradient(91.545deg, #FF3133 0%, #FF6030 100%) | frenzy-product-card/list-price-gradient | 是 |

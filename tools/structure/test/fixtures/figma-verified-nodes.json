@@ -2449,6 +2449,20 @@
       "name": "低价优惠信息",
       "basis": "figma-api",
       "note": "2026-11-13 Figma MCP 设计上下文及截图核对。"
+    },
+    {
+      "node": "4370:33654",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "疯抢标题栏",
+      "basis": "figma-api",
+      "note": "2026-11-26 通过Figma MCP设计上下文核对。"
+    },
+    {
+      "node": "4371:33717",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "疯抢翻牌入口",
+      "basis": "figma-api",
+      "note": "2026-11-26 通过Figma MCP设计上下文核对。"
     }
   ]
 }
