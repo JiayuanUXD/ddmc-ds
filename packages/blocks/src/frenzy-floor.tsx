@@ -1,4 +1,4 @@
-import flashTitle from './frenzy-flash-sale/assets/title.png'
+import flashTitle from './frenzy-flash-sale/assets/title.svg'
 import flashBanner from './frenzy-flash-sale/assets/banner.png'
 import flashBackground from './frenzy-flash-sale/assets/background.svg'
 import { vars } from '@ddmc-ds/tokens'

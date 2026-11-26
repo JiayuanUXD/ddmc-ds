@@ -1,4 +1,3 @@
-# 疯抢标题栏素材
+# 原始品牌素材
 
-2026-11-26 从 Figma qnVwwUMzep6qH9JTRcfC4m 原节点导出；授权沿用项目设计素材。
-logo.svg：4370:33662；tagline-bg.svg：4370:33676。品牌标语采用可读代码文字叠在原底图上，字体复用12/14 Medium；原稿特殊字体的夜间方案待验收。
+brand.svg：Figma qnVwwUMzep6qH9JTRcfC4m 4374:42803，修改画板的完整标题与标语，205×24。加载原稿 Alimama FangYuanTi 字体后导出轮廓，保留原字形、透明渐变及相对位置。

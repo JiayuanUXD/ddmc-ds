@@ -33,6 +33,53 @@
         }
       },
       "$description": "营销装饰沿用日间原稿，夜间待确认。"
+    },
+    "task-width": {
+      "$type": "dimension",
+      "$value": "154px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·任务进度宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；夜间按文字和边框规则映射，营销强调沿用日间，待确认。"
+    },
+    "task-text": {
+      "$type": "color",
+      "$value": "{color.text.primary}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·任务文案",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；夜间按文字和边框规则映射，营销强调沿用日间，待确认。"
+    },
+    "task-highlight": {
+      "$type": "color",
+      "$value": "#FF2318",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·任务秒数",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；夜间按文字和边框规则映射，营销强调沿用日间，待确认。"
+    },
+    "task-track": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·任务进度底色",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；夜间按文字和边框规则映射，营销强调沿用日间，待确认。"
     }
   }
 }

@@ -15,3 +15,7 @@
 ## 素材
 
 assets/ 下的 PNG 是本次 Figma 节点原始导出切图，不替代动态业务文字；标题栏反白素材用于红色频道背景。
+
+## 修改画板对齐
+
+按 Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 补充浏览任务。remainingSeconds 控制红色秒数；taskProgress 为0到1的受控进度；组件不计时。进度条154×3px。

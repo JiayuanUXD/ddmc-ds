@@ -359,7 +359,11 @@ export const vars = {
   },
   "frenzyChrome": {
     "buttonBg": "var(--frenzy-chrome-button-bg)",
-    "entryBg": "var(--frenzy-chrome-entry-bg)"
+    "entryBg": "var(--frenzy-chrome-entry-bg)",
+    "taskHighlight": "var(--frenzy-chrome-task-highlight)",
+    "taskText": "var(--frenzy-chrome-task-text)",
+    "taskTrack": "var(--frenzy-chrome-task-track)",
+    "taskWidth": "var(--frenzy-chrome-task-width)"
   },
   "frenzyCountdown": {
     "digitBg": "var(--frenzy-countdown-digit-bg)",
@@ -1988,7 +1992,11 @@ export const values = {
         "position": 0.93862
       }
     ],
-    "entryBg": "rgba(255,255,255,0.9)"
+    "entryBg": "rgba(255,255,255,0.9)",
+    "taskHighlight": "#FF2318",
+    "taskText": "#333333",
+    "taskTrack": "#EBEBEB",
+    "taskWidth": "154px"
   },
   "frenzyCountdown": {
     "digitBg": "#FF3133",
@@ -4723,7 +4731,11 @@ export const values = {
           "position": 0.93862
         }
       ],
-      "entryBg": "rgba(255,255,255,0.9)"
+      "entryBg": "rgba(255,255,255,0.9)",
+      "taskHighlight": "#FF2318",
+      "taskText": "#333333",
+      "taskTrack": "#EBEBEB",
+      "taskWidth": "154px"
     },
     "frenzyCountdown": {
       "digitBg": "#FF3133",

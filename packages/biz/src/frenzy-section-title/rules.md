@@ -11,3 +11,7 @@
 ## 2026-11-26 标题修正
 
 按 Figma qnVwwUMzep6qH9JTRcfC4m 4369:31775 核对，标题换为4369:31792原始切图；营销标签使用11/14 Medium、左右4px、圆角4px；左右内容间隔复用space.2。
+
+## 修改画板对齐
+
+按 Figma qnVwwUMzep6qH9JTRcfC4m 4374:42693 换用原始矢量字形，移除预览下方的演示计数。

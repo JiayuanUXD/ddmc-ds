@@ -1,5 +1,3 @@
-# 秒杀楼层背景
+# 楼层原始素材
 
-background.svg：Figma qnVwwUMzep6qH9JTRcfC4m 4110:30642 的原始导出，保留不规则轮廓及红黄两层渐变。2026-11-12 核对；只作为装饰底层，不包含商品或交互。夜间营销配色待设计负责人确认。
-
-2026-11-26：title.png来自 Figma qnVwwUMzep6qH9JTRcfC4m 4370:31885；banner.png来自4370:31833，原始标题与营销横幅导出，替换旧代码字体标题；未以整页截图代替楼层。
+title.svg：Figma qnVwwUMzep6qH9JTRcfC4m 4374:41544 原始矢量字形。banner.png：4374:41492 三倍导出（759×117），保留原始透明遮罩并通过 images:optimize 检查。按原稿253×40展示，保留左侧斜边，不拼入标题或倒计时。background.svg 为原稿楼层渐变底。

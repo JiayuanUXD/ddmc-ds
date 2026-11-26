@@ -2,7 +2,7 @@ import { vars } from '@ddmc-ds/tokens'
 import { Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { frenzySectionTitleMeta } from './frenzy-section-title.meta.js'
-import logo from './assets/mind-price-title.png'
+import logo from './assets/mind-price-title.svg'
 export interface FrenzySectionTitleProps { title?: string; badge?: string; moreText?: string; onMorePress?: () => void }
 export function FrenzySectionTitle({ title = '省心价', badge, moreText = '查看全部', onMorePress }: FrenzySectionTitleProps) {
  return <div {...componentMarkers(frenzySectionTitleMeta)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: vars.size['18'], paddingLeft: vars.space['6'], paddingRight: vars.space['9'], gap: vars.space['9'] }}>
