@@ -4,7 +4,7 @@
 // 头部只用导航索引，立刻可用。
 import type { Contract, Demo } from '@ddmc-ds/ui/contracts'
 import type { BlockUsage } from 'virtual:ddmc-block-usage'
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router'
 import type { ZodRawShape } from 'zod'
 import { loadBlockUsage, loadContractDetail, loadDemoSources, loadDemos, loadRulesMd } from '../../data/component-loaders.js'
@@ -19,6 +19,8 @@ import { renderRulesMarkdown } from './rules-markdown.js'
 import { RulesProse } from './RulesProse.js'
 import { TokensTable } from './TokensTable.js'
 import { UsageSection } from './UsageSection.js'
+
+const FrenzyStateMatrix = lazy(() => import('./FrenzyStateMatrix.js'))
 
 export interface ComponentDetail {
   contract: Contract<ZodRawShape> | undefined
@@ -110,7 +112,8 @@ export function ComponentPage({ load = loadComponentDetail }: { load?: Component
             <DocsHeading level={2} id="examples" className="docs-text-h2 docs-fg">
               示例
             </DocsHeading>
-            {detail.demos.length === 0 ? (
+            {nav.name === 'FrenzyProductCard' && <><DocsHeading level={3} id="state-matrix" className="docs-text-h3 docs-fg">商卡状态对照</DocsHeading><Suspense fallback={<p>加载状态对照…</p>}><FrenzyStateMatrix /></Suspense></>}
+            {nav.name === 'FrenzyProductCard' ? <details><summary className="docs-text-h3 docs-fg">详细用法与单项示例</summary>{detail.demos.map(demo => <div key={demo.name}><div id={`example-${demo.name}`} className="docs-text-h3 docs-fg">{demo.label}</div><ExampleCard contractName={nav.name} demo={demo} code={detail.demoSources[demo.name] ?? ''} isTemplate={isTemplate} /></div>)}</details> : detail.demos.length === 0 ? (
               <p className="docs-text-body docs-fg-muted">该组件暂无示例。</p>
             ) : (
               detail.demos.map((demo) => (
