@@ -42,7 +42,7 @@ describe.each(['card', 'flush'] as const)('疯抢库存与售后入口（%s）',
   })
   expect(appearance[0]).toEqual(appearance[1])
   expect(appearance[0]!.opacity).toBe('1')
-  expect(appearance[0]!.fill).toBe('rgb(255, 49, 51)')
+  expect(appearance[0]!.fill).toBe(campaignStock === 'sold-out' ? 'rgb(255, 193, 194)' : 'rgb(255, 49, 51)')
  })
  it('全部库存售罄时购买不可用，到货提醒与找相似分别触发', async () => {
   const onBuyPress = vi.fn(), onRemindPress = vi.fn(), onSimilarPress = vi.fn(), onPress = vi.fn()

@@ -37,7 +37,7 @@ export function FrenzyListCard({ image, title, price, originalPrice, unit, benef
         <div style={{ display: 'flex', gap: vars.space['3'], alignItems: 'center', height: vars.size['16'], overflow: 'hidden', whiteSpace: 'nowrap' }}>
           {priceType === 'channel' && !outOfStock && progress && <div role="progressbar" aria-label="抢购进度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progressPercent)} aria-valuetext={campaignStock === 'sold-out' ? '已抢光' : progress.text} style={{ position: 'relative', flexShrink: 0, overflow: 'hidden', width: vars.frenzyProductCard.progressWidth, height: vars.size['16'], display: 'flex', alignItems: 'center', borderRadius: vars.radius.full, color: vars.color.text.inverse, font: vars.text.standard['11'] }}>
             <span aria-hidden="true" style={{ position: 'absolute', inset: 0, backgroundImage: `url(${JSON.stringify(progressTrack)})`, backgroundSize: '100% 100%' }} />
-            <span data-progress-fill aria-hidden="true" style={{ position: 'absolute', inset: 0, background: vars.color.price.default, borderRadius: vars.radius.full, width: `${progressPercent}%` }} />
+            <span data-progress-fill aria-hidden="true" style={{ position: 'absolute', inset: 0, background: campaignStock === 'sold-out' ? vars.color.status.errorBorder : vars.color.price.default, borderRadius: vars.radius.full, width: `${progressPercent}%` }} />
             <span style={{ position: 'relative', paddingLeft: vars.space['8'] }}>{campaignStock === 'sold-out' ? '已抢光' : progress.text}</span>
           </div>}
           {limitLabel && <Tag color="red" size="14" variant="outline" className="shrink-0 !py-0"><span style={{ font: vars.text.standard['11'] }}>{limitLabel}</span></Tag>}
