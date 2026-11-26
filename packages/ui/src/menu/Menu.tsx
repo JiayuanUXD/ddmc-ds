@@ -208,7 +208,7 @@ export function Menu({ visible, items, arrowRight = MENU_ARROW_RIGHT_PX, onSelec
         aria-label={ariaLabel}
         tabIndex={-1}
         className="flex flex-col overflow-hidden rounded-12"
-        style={{ backgroundColor: vars.menu.bg, maxWidth: vars.menu.maxWidth }}
+        style={{ backgroundColor: vars.menu.bg, maxWidth: vars.menu.maxWidth, minWidth:vars.menu.minWidth }}
       >
         {items.map((item, index) => (
           <MenuItemRow

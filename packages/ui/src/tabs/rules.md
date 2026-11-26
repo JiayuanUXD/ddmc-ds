@@ -136,3 +136,11 @@ import { Tabs } from '@ddmc-ds/ui'
 | 带筛选/排序的条 | `SegmentedFilter` |
 | 一级页面底部导航 | `TabBar`（底部导航） |
 | 互斥单选 | `SelectButton`（选择按钮） |
+
+## 搜索页组合
+
+appearance="search"保留原稿32px视觉高度、16/18px字、14×3px短指示器；textSize="large"为18/22px regular，选中使用Medium。原有appearance默认布局、方向键和自动激活保持原样。
+
+条目可传 `disabled: true`：保持显示、不可点击或键盘激活；共享roving-focus跳过禁用项。搜索页面的“问AI”依用户2026-11-17指示禁用。
+
+搜索页签组间距20px，复用space.20，对应Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:216974。

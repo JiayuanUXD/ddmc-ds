@@ -1,0 +1,102 @@
+{
+  "cart-exchange": {
+    "image-size": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "换购·候选图尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141449、5554:144126；80px"
+    },
+    "card-width": {
+      "$type": "dimension",
+      "$value": "86px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "换购·候选卡宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141449、5554:144126；86px"
+    },
+    "card-height": {
+      "$type": "dimension",
+      "$value": "115px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "换购·候选卡高度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141449、5554:144126；115px"
+    },
+    "selected-image-size": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "换购·已加购商品图",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141449、5554:144126；60px"
+    },
+    "caption-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(248, 248, 248, 0.45)",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "换购·图片标题底渐变",
+          "provisional": true,
+          "angle": 180
+        }
+      },
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141449、5554:144126；图片底部20px，顶部F8F8F8/45%，底部白色；夜间待核实"
+    },
+    "caption-blur": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "换购·标题背景模糊",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5554:141449、5554:144126；1px"
+    },
+    "enumeration-image-size": {
+      "$type": "dimension",
+      "$value": "85px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "穷举换购商品图",
+          "provisional": true
+        }
+      },
+      "$description": "Figma Bn9R2vKLyTWAeYNxGyODhq 5562:20259，独立390宽穷举排版，不影响旧375宽样例。"
+    },
+    "enumeration-card-height": {
+      "$type": "dimension",
+      "$value": "116px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "穷举换购候选卡高度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8259:100072，2026-11-12最新泳道商卡高度116。"
+    }
+  }
+}

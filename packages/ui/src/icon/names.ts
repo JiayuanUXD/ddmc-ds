@@ -1,6 +1,6 @@
 // 由 `pnpm --filter @ddmc-ds/ui gen:icons`（packages/ui/scripts/gen-icon-names.ts）扫描 src/icon/svg/ 生成，请勿手改。
 
-/** 图标名：与 src/icon/svg/<IconName>/ 目录一一对应，共 208 个 */
+/** 图标名：与 src/icon/svg/<IconName>/ 目录一一对应，共 210 个 */
 export type IconName =
   | "Alarm clock"
   | "Backspace"
@@ -35,6 +35,7 @@ export type IconName =
   | "Close"
   | "Close 1"
   | "Close 2"
+  | "Close filled"
   | "Cloud"
   | "Cloud download"
   | "Cloud upload"
@@ -201,6 +202,7 @@ export type IconName =
   | "Zoom out"
   | "circle-Check"
   | "circle-Close"
+  | "circle-Close-filled"
   | "circle-Minus"
   | "circle-Plus"
   | "iPhone"
@@ -245,6 +247,7 @@ export const ICON_NAMES: readonly IconName[] = [
   "Close",
   "Close 1",
   "Close 2",
+  "Close filled",
   "Cloud",
   "Cloud download",
   "Cloud upload",
@@ -411,6 +414,7 @@ export const ICON_NAMES: readonly IconName[] = [
   "Zoom out",
   "circle-Check",
   "circle-Close",
+  "circle-Close-filled",
   "circle-Minus",
   "circle-Plus",
   "iPhone",

@@ -196,6 +196,7 @@ export function iconsWithFixedColors(root: string = REPO_ROOT): FixedColorIcon[]
 
 /** 写死颜色的图标的处理理由（按图标名）；扫出来却不在这里的，理由写「待核对」——以后新增图标时会在 detail 里显出来 */
 const FIXED_COLOR_ICON_REASONS: Record<string, string> = {
+  'Close filled': 'Figma fucM4mOhsEJgHxHLEqcnhd 8451:89352 的灰底白叉原图，灰底跟随 currentColor，白叉用于在灰底上辨识关闭操作，暂保留原图等待设计负责人确认夜间表现',
   'like-filled':
     `大拇指中间那道白色描边是图标自带的分隔线；Figma ${DARK_FILE_KEY} 里没有这个图标的夜间版（商详评价区点赞后的图标 3210:6822 是橙色渐变、中间一道镂空，不是白线），组件里也没有用到它，保留原样，等设计负责人定（放在深色底上白线很显眼）`,
   'Dislike-filled': '与 like-filled 同一个图形的倒置版本，同样保留原样，等设计负责人定',

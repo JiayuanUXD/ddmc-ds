@@ -38,8 +38,8 @@ export function PagePreview() {
       <label className="flex w-fit items-center gap-8">
         <span className="type-standard-12 docs-fg-muted">状态</span>
         <DocsSelect value={stateName} onChange={(e) => setStateName(e.target.value)}>
-          <option value="">默认</option>
-          {stateEntries.map(([name, state]) => (
+          <option value="">{config.defaultState?config.states?.[config.defaultState]?.label??'默认':'默认'}</option>
+          {stateEntries.filter(([name])=>name!==config.defaultState).map(([name, state]) => (
             <option key={name} value={name}>
               {state.label}
             </option>

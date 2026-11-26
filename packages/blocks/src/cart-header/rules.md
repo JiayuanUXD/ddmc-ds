@@ -18,3 +18,13 @@
 - 容器背景使用 `vars.color.bg.card` 与 `vars.color.bg.brandSubtle`。
 - 文本使用语义化排版类：站点名 `type-standard-12 text-secondary`、满减文案 `type-standard-12 text-primary`、「去凑单」`type-standard-12 text-brand`（接手整修 A）、补充说明 `type-standard-11 text-secondary`。
 - 尺寸与间距均使用 `vars.space` 系列变量，严格禁止硬编码。
+
+showShippingNotice可隐藏免配送费提示条，默认显示；购物车页面当前关闭以聚焦换购。
+
+transparentBackground=true时去掉头部白底，让页面骨架提供的原始购物车顶部背景透出；不传时保持白底。只改变头部背景，不改变导航、会员条、免配送费提示的显隐规则。
+
+stickyNavigation在页面启用时监听最近的实际滚动容器，通过ScrollHeader测量展开/单行导航高度，将楼层外壳吸附、仅保留一行CartNavigation compact。展开高度仍保留在原文档流中，避免折叠改高度导致商品跳动；回到顶部恢复地址与会员条；折叠时展开区域inert/aria-hidden，不产生重复可聚焦入口。监听和ResizeObserver卸载时清理。样例中不默认绑定全局window滚动。带新导航时采用9像素顶部/区域间隔，隐藏运费条时取消会员条下方额外底内边距，由下一楼层9像素上间隔承接。
+
+吸附白底：折叠状态同时将同设备骨架的primary-status-bar切为卡片底色，与单行导航连成一块白底；回顶/卸载恢复原背景，保留初始渐变。不改全局状态栏，也不把渐变背景永久移除。
+
+最新吸附间距：按用户指示取消单行导航的顶部9像素留白和44像素最小高度，导航内容紧接状态栏下沿，左右与底部留白保持原变量；折叠阈值仍按实际高度测量，不写死。

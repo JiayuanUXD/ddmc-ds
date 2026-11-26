@@ -10,6 +10,32 @@ import { frenzyCountdownDemos } from './frenzy-countdown/index.js'
 export * from './frenzy-countdown/index.js'
 import { frenzyProductCardDemos } from './frenzy-product-card/index.js'
 export * from './frenzy-product-card/index.js'
+import {cartFloatingActionsDemos} from './cart-floating-actions/index.js'
+export * from './cart-floating-actions/index.js'
+import {cartGiftBarDemos} from './cart-gift-bar/index.js'
+export * from './cart-gift-bar/index.js'
+import {cartRecommendationsDemos} from './cart-recommendations/index.js'
+export * from './cart-recommendations/index.js'
+import {cartGiftCardDemos} from './cart-gift-card/index.js'
+export * from './cart-gift-card/index.js'
+import {cartProductCardDemos} from './cart-product-card/index.js'
+export * from './cart-product-card/index.js'
+import {cartBenefitCardDemos} from './cart-benefit-card/index.js'
+export * from './cart-benefit-card/index.js'
+import {cartNavigationDemos} from './cart-navigation/index.js'
+export * from './cart-navigation/index.js'
+import {searchFieldDemos} from './search-field/index.js'
+export * from './search-field/index.js'
+import {searchProductCardDemos} from './search-product-card/index.js'
+export * from './search-product-card/index.js'
+import { searchRankingCardDemos } from './search-ranking-card/index.js'
+export * from './search-ranking-card/index.js'
+import { searchPromotionCardDemos } from './search-promotion-card/index.js'
+export * from './search-promotion-card/index.js'
+import { searchQuickFilterDemos } from './search-quick-filter/index.js'
+export * from './search-quick-filter/index.js'
+import { searchSuggestionItemDemos } from './search-suggestion-item/index.js'
+export * from './search-suggestion-item/index.js'
 import type { Demo } from '@ddmc-ds/ui'
 import { priceTextTagDemos } from './price-text-tag/index.js'
 export * from './price-text-tag/index.js'
@@ -58,6 +84,19 @@ export const demos: Record<string, Demo[]> = {
   FrenzySectionTitle: frenzySectionTitleDemos,
   FrenzyCountdown: frenzyCountdownDemos,
   FrenzyProductCard: frenzyProductCardDemos,
+ CartFloatingActions:cartFloatingActionsDemos,
+  CartGiftBar:cartGiftBarDemos,
+  CartRecommendations:cartRecommendationsDemos,
+ CartGiftCard:cartGiftCardDemos,
+ CartProductCard:cartProductCardDemos,
+ CartBenefitCard:cartBenefitCardDemos,
+  CartNavigation: cartNavigationDemos,
+  SearchField:searchFieldDemos,
+  SearchProductCard:searchProductCardDemos,
+  SearchRankingCard: searchRankingCardDemos,
+  SearchPromotionCard: searchPromotionCardDemos,
+  SearchQuickFilter: searchQuickFilterDemos,
+  SearchSuggestionItem: searchSuggestionItemDemos,
   Price: priceDemos,
   PriceTextTag: priceTextTagDemos,
   LocationBar: locationBarDemos,

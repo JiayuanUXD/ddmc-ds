@@ -173,13 +173,23 @@ describe('manifest：tokenKind 字段的 propsSchema 自动带上 enum（final-r
     expect(toneProps.text.enum).not.toEqual(expect.arrayContaining(gradientPaths))
   }, 30000)
 
-  it('没有 tokenKind 的字段不受影响：Button 的 propsSchema 里没有任何字段带 enum/tokenKind', () => {
+  it('Button 的渐变与文字颜色限制为相应类型变量，普通字段不受影响', () => {
     const outDir = mkTmp('ddmc-manifest-')
     runManifest(outDir)
     const components = JSON.parse(readFileSync(join(outDir, 'components.json'), 'utf8')) as ComponentEntry[]
     const button = components.find((c) => c.name === 'Button')
     expect(button).toBeDefined()
-    expect(JSON.stringify(button!.propsSchema)).not.toContain('tokenKind')
+    const schema = button!.propsSchema as { properties: Record<string, { type?: string; tokenKind?: string; enum?: string[] }> }
+    const tokens = (JSON.parse(readFileSync(join(outDir, 'tokens.json'), 'utf8')) as { tokens: Array<{ path: string; type: string; tier: string }> }).tokens
+    for (const [field, kind] of [['gradient', 'gradient'], ['textColor', 'color']] as const) {
+      expect(schema.properties[field]!.tokenKind).toBe(kind)
+      expect([...schema.properties[field]!.enum!].sort()).toEqual(tokens.filter(t => t.type === kind && t.tier !== 'app').map(t => t.path).sort())
+    }
+    for (const field of ['fullWidth', 'disabled']) {
+      expect(schema.properties[field]!.type).toBe('boolean')
+      expect(schema.properties[field]!.tokenKind).toBeUndefined()
+      expect(schema.properties[field]!.enum).toBeUndefined()
+    }
   }, 30000)
 })
 
@@ -259,26 +269,33 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
     // gap-6/px-24/py-12/gap-3/px-12/py-6/px-9/py-5/py-4 都是间距类前缀，去重后是 space.{3,4,5,6,9,
     // 12,24}）、text.header/standard.*（type-* 工具类精确匹配）。
     expect(button!.tokens.map((t) => t.path)).toEqual([
+      'button.compact-height',
       'button.label-md',
       'button.neutral-border',
+      'button.ranking-inset-shadow',
       'color.brand.default',
       'color.text.inverse',
       'color.text.primary',
       'gradient.brand',
       'opacity.disabled',
+      'radius.6',
       'radius.full',
       'size.0-5',
+      'size.1',
       'size.20',
       'size.24',
       'size.30',
       'size.42',
+      'size.44',
       'space.12',
+      'space.18',
       'space.24',
       'space.3',
       'space.4',
       'space.5',
       'space.6',
       'space.9',
+      'text.header.11',
       'text.header.14',
       'text.header.16',
       'text.standard.10',

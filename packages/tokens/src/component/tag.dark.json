@@ -11,6 +11,17 @@
         }
       },
       "$description": "按规则推出：对照表所在的「我的-收藏」页配色说明写明「标签-填充色替换为6号色#2D2D2D」（Figma J8ggVhfJYKHceGctw21hOo 7256:27809），同页夜间帧的灰色筛选标签 7256:27740 填充就是 #2D2D2D（白天 #F5F5F5）；取 color.neutral.800。标签填充的规则比对照表页面背景一行 #F5F5F5 → #0C0C0C 更具体，没照那一行取（原来跟着页面底变成 #0C0C0C，几乎看不出底）"
+    },
+    "speech-border": {
+      "$type": "color",
+      "$value": "{color.white.1000-a93}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：新角标无夜间稿，暂保留描边，待核实。 暂保留浅色取值，待设计负责人确认。"
     }
   }
 }

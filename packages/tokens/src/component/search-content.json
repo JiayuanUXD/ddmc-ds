@@ -1,0 +1,144 @@
+{
+  "search-content": {
+    "board-width": {
+      "$type": "dimension",
+      "$value": "272px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217027；搜索发现榜单宽272px，已有尺寸无≤1px档位。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单宽",
+          "provisional": true
+        }
+      }
+    },
+    "topic-image-size": {
+      "$type": "dimension",
+      "$value": "62px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217042；已读取原稿上下文的精确尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单图",
+          "provisional": true
+        }
+      }
+    },
+    "topic-row-height": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217042；已读取原稿上下文的精确尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单行高",
+          "provisional": true
+        }
+      }
+    },
+    "medal-width": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217042；已读取原稿上下文的精确尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · Top角标宽",
+          "provisional": true
+        }
+      }
+    },
+    "ranking-background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#feeee1",
+          "position": 0
+        },
+        {
+          "color": "#fff4eb",
+          "position": 0.50521
+        },
+        {
+          "color": "#fce4d6",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217050 原稿；沿用本会话已确认保留的业务背景，拆分底色和装饰，避免整张背景拉伸导致圆角变形。 2026-11-23用户确认保留现有显示，备注为组件业务配色，不登记为全局色板。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单原稿背景渐变",
+          "provisional": true,
+          "angle": 90
+        }
+      }
+    },
+    "ranking-inset-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#eaefff",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "10px",
+        "spread": "0px"
+      },
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217050 原稿；沿用本会话已确认保留的业务背景，拆分底色和装饰，避免整张背景拉伸导致圆角变形。 2026-11-23用户确认保留现有显示，备注为组件业务配色，不登记为全局色板。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单原稿内阴影",
+          "provisional": true
+        }
+      }
+    },
+    "ranking-ribbon-background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(153, 250, 185, 0.2)",
+          "position": 0.0085458
+        },
+        {
+          "color": "rgba(255, 255, 255, 0.2)",
+          "position": 1.039
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217051 / 11840:217053 已读取原稿；保持原装饰矩形几何和渐变，不拉伸带圆角的整组导出图。位置按≤1px复用已有15/18px阶梯。 2026-11-23用户确认保留现有显示，备注为组件业务配色，不登记为全局色板。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单原稿装饰渐变",
+          "provisional": true,
+          "angle": 179.69844682848793
+        }
+      }
+    },
+    "ranking-ribbon-width": {
+      "$type": "dimension",
+      "$value": "74.2px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217051 / 11840:217053 已读取原稿；保持原装饰矩形几何和渐变，不拉伸带圆角的整组导出图。位置按≤1px复用已有15/18px阶梯。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单装饰原宽",
+          "provisional": true
+        }
+      }
+    },
+    "ranking-ribbon-height": {
+      "$type": "dimension",
+      "$value": "130.35px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217051 / 11840:217053 已读取原稿；保持原装饰矩形几何和渐变，不拉伸带圆角的整组导出图。位置按≤1px复用已有15/18px阶梯。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单装饰原高",
+          "provisional": true
+        }
+      }
+    },
+    "ranking-ribbon-transform": {
+      "$type": "string",
+      "$value": "rotate(-42deg) skewX(6deg)",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217051 / 11840:217053 已读取原稿；保持原装饰矩形几何和渐变，不拉伸带圆角的整组导出图。位置按≤1px复用已有15/18px阶梯。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单装饰变换",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

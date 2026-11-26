@@ -2,6 +2,7 @@ import type { Demo } from '../contract/index.js'
 import { StatusBar } from './StatusBar.js'
 
 export const demos: Demo[] = [
+  {name:'compact',label:'搜索紧凑44px',render:()=> <StatusBar density="compact" theme="dark"/>},
   {
     name: 'light-on-dark-bg',
     label: 'light 主题（深色背景）',

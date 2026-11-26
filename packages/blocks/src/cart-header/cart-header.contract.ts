@@ -1,7 +1,14 @@
+import {cartNavigationContract,cartBenefitCardContract} from '@ddmc-ds/biz/contracts'
 import { z } from 'zod'
 import { blockDef } from '../define.js'
 
 export const cartHeaderProps = z.object({
+  stickyNavigation:z.boolean().optional().meta({label:'上滑吸附单行导航',description:'仅页面滚动时启用；展开地址与会员条随内容滚动'}),
+  transparentBackground:z.boolean().optional().meta({label:'透明头部背景',description:'使用页面顶部背景图时开启'}),
+  showShippingNotice:z.boolean().optional().meta({label:'显示免配送费提示条'}),
+  showBenefit:z.boolean().optional().meta({label:'显示会员权益卡'}),
+  benefit:cartBenefitCardContract.props.optional().meta({label:"权益卡数据"}),
+  navigation:cartNavigationContract.props.optional().meta({label:'顶部导航',description:'复用导航组件公开属性，包含购物车/我常买、吸顶和引导状态'}),
   siteName: z.string().meta({ label: '站点名称', description: '当前配送站点，如“长宁站”' }),
   deliveryNotice: z.string().meta({ label: '配送时效', description: '如“最快29分钟送达”' }),
   freeShippingThreshold: z.number().meta({ label: '免运费门槛', description: '元，如 39' }),
@@ -41,6 +48,13 @@ export const cartHeaderDef = blockDef({
   props: cartHeaderProps,
   slots: ['content'],
   events: [
+    {name:'cartTabPress',label:'返回购物车页签'},{name:'menuClose',label:'关闭管理菜单'},{name:'menuSelect',label:'选择管理菜单',payload:z.object({key:z.string().meta({label:'操作标识'})})},{name:'guidePress',label:'点击引导气泡'},
+
+    {name:'benefitPress',label:'查看购物车权益'},
+    {name:'benefitClose',label:'关闭开卡提示'},
+    {name:'frequentPress',label:'点击我常买'},
+    {name:'couponPress',label:'点击优惠券'},
+    {name:'managePress',label:'点击管理'},
     {
       name: 'sitePress',
       label: '点击配送站点',

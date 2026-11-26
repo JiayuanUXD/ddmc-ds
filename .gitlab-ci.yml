@@ -72,3 +72,27 @@ gates:
     # 把同一批失败截图重复收集几十份；排除 node_modules 后每张只收一份。exclude 不递归，要写到文件一级
     exclude:
       - "**/node_modules/**/*"
+
+# Intel Mac 的贡献者可手动在合规执行机生成基准；产物经查看后再提交。
+# 此任务不替代 gates、不自动接受截图、不自动合并。
+update_visual_baselines:
+  stage: gates
+  tags:
+    - macos
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: manual
+      allow_failure: true
+    - when: never
+  timeout: 40m
+  script:
+    - node tools/ci/update-visual-baselines.mjs
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - visual-baseline-changes.json
+      - "packages/*/test/browser/__screenshots__/**/*-chromium-darwin.png"
+      - "apps/docs/src/thumbnails/"
+    exclude:
+      - "**/node_modules/**/*"

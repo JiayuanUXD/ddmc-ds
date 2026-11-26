@@ -31,6 +31,7 @@ export const segmentedFilterContract = defineContract({
   summary: '列表页顶部的多维度筛选/排序条，等宽分段；可排序项首次点击进入升序，之后升序/降序交替，显示方向箭头',
   source: 'packages/ui/src/segmented-filter',
   props: z.object({
+    appearance:z.enum(['default','search']).optional().meta({label:'外观',description:'search使用原稿36px视觉高度，热区仍44px；状态与键盘沿用现有规则'}),
     items: z.array(segmentedFilterItemSchema).meta({ label: '筛选项列表' }),
     value: segmentedFilterValueSchema.optional().meta({
       label: '当前选中（受控）',
@@ -53,6 +54,7 @@ export const segmentedFilterContract = defineContract({
   // Track E（PARK-2，final-review.md）：3 个既有 variants 没有覆盖"可排序项被选中、但还没点第二次
   states: [{ name: 'selected-sortable-default', label: '选中且可排序·未排序（箭头未激活）' }],
   variants: [
+{name:'search',label:'搜索原稿 · search',props:{"appearance": "search", "items": [{"key": "relevance", "label": "综合"}, {"key": "sales", "label": "销量"}, {"key": "price", "label": "价格", "sortable": true}], "defaultValue": {"key": "relevance", "order": "default"}}},
     {
       name: 'default',
       label: '默认（综合排序，未排序）',

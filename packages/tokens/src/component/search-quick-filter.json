@@ -1,0 +1,26 @@
+{
+  "search-quick-filter": {
+    "image-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5558；已核对原稿取值，现有语义阶梯无对应档位。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "图片快筛 · 图片尺寸",
+          "provisional": true
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5558；已核对原稿取值，现有语义阶梯无对应档位。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "图片快筛 · 宽度",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

@@ -28,11 +28,11 @@ describe('Price 价格组合', () => {
     expect(html).toContain('aria-hidden="true"')
     expect(html).toContain('alt=""')
   })
-  it('47 个设计组合全部通过契约校验，节点与示例名不重复', () => {
-    expect(priceExamples).toHaveLength(47)
+  it('49 个设计组合全部通过契约校验，节点与示例名不重复', () => {
+    expect(priceExamples).toHaveLength(49)
     expect(priceExamples.some(x => x.label.includes('定高'))).toBe(false)
     expect(priceContract.props.safeParse({ value: '38.76', layout: 'fixed' }).success).toBe(false)
-    expect(new Set(priceExamples.map(x => x.node)).size).toBe(47)
+    expect(new Set(priceExamples.map(x => x.node)).size).toBe(49)
     for (const x of priceExamples) expect(priceContract.props.safeParse(x.props).success, x.name).toBe(true)
   })
 })

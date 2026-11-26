@@ -1,0 +1,28 @@
+{
+  "search-field": {
+    "term-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.675}",
+      "$description": "夜间设计稿 Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5413；2026-11-17用户确认07保留夜间额外对应色#515151，复用库已有color.neutral.675。组件值search-field.term-bg负责浅色#B3B3B3与夜间#515151映射；用途为填充底，不借用分割线语义。",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design",
+          "darkSpecOverride": "#B3B3B3 → #5C5C5C"
+        }
+      }
+    },
+    "input-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.800}",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5350；2026-11-17用户确认06保留夜间额外对应色#2D2D2D，复用库已有color.neutral.800。组件值search-field.input-bg负责浅色#FFFFFF与夜间#2D2D2D映射。",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design",
+          "darkSpecOverride": "#FFFFFF → #1F1F1F"
+        }
+      }
+    }
+  }
+}

@@ -28,14 +28,30 @@ interface TypeConfig {
 const CONFIG: Record<TitleTagType, TypeConfig> = {
   frenzy: { label: '疯抢', background: vars.titleTag.color.frenzy, textColor: vars.color.text.inverse },
   presale: { label: '预售', background: vars.color.brand.default, textColor: vars.color.text.inverse },
-  new: { label: '新品', background: vars.titleTag.gradient.new, isGradient: true, textColor: vars.color.text.primary },
+  new: {
+    label: '新品',
+    background: vars.titleTag.gradient.new,
+    isGradient: true,
+    textColor: vars.color.text.primary,
+  },
   trend: { label: '趋势', background: vars.titleTag.color.trend, textColor: vars.color.text.inverse },
   momSelect: { label: '宝妈严选', background: vars.titleTag.color.baby, textColor: vars.color.text.inverse },
-  dingdongPick: { label: '叮咚心选', background: vars.titleTag.color.select, textColor: vars.color.text.inverse },
-  meiQiLin: { label: '美麒麟', background: vars.titleTag.color.brandDarkred, textColor: vars.color.text.inverse },
+  dingdongPick: {
+    label: '叮咚心选',
+    background: vars.titleTag.color.select,
+    textColor: vars.color.text.inverse,
+  },
+  meiQiLin: {
+    label: '美麒麟',
+    background: vars.titleTag.color.brandDarkred,
+    textColor: vars.color.text.inverse,
+  },
 }
 
-const SIZE_SPEC: Record<TitleTagSize, { paddingX: number; paddingY: CSSProperties['paddingTop']; font: string }> = {
+const SIZE_SPEC: Record<
+  TitleTagSize,
+  { paddingX: number; paddingY: CSSProperties['paddingTop']; font: string }
+> = {
   small: { paddingX: spaceToPx('3'), paddingY: vars.titleTag.smallPaddingY, font: vars.titleTag.textSm },
   large: { paddingX: spaceToPx('4'), paddingY: spaceToPx('2'), font: vars.titleTag.textLg },
 }
@@ -65,7 +81,13 @@ export function TitleTag({ type, size = 'small', className }: TitleTagProps) {
   }
 
   return (
-    <span {...markers} className={className} style={style}>
+    <span
+      {...markers}
+      data-theme={type === 'new' ? 'light' : undefined}
+      data-ddmc-theme-support={type === 'new' ? 'light-only' : undefined}
+      className={className}
+      style={style}
+    >
       {label}
     </span>
   )

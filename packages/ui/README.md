@@ -67,3 +67,9 @@ color: ... }`（特指性高于 antd 裸 `body` 规则）显式声明 DS 自己�
 `components.test.tsx` 不在 Track E 范围内），`components.test.tsx` 的截图循环现在从
 `packages/ui/src/contracts.ts` 派生，仍然靠一份手工登记的"这几个契约的截图在别的文件里"清单
 （`test/screenshot-registry.ts`）排除这 3 个文件已经覆盖的契约，避免同一个契约截两次。
+
+## 购物车2026组件补充
+
+ProductImage、EmptyState、GuideBubble作为draft基础组件注册，分别承接商品图片状态、通用空态、引导气泡。Tag新增speech轮廓，Menu最小宽度94。对应Figma与适用边界见各目录rules.md。
+
+基础组件FloatingAction：原色反馈视觉与基础Icon回顶，draft。

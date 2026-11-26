@@ -1,0 +1,26 @@
+{
+  "product-image": {
+    "small-size": {
+      "$type": "dimension",
+      "$value": "54px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图容器·小号尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8296:1792，原始54px。"
+    },
+    "unavailable-overlay-opacity": {
+      "$type": "number",
+      "$value": 0.75,
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:75343，失效商品图白色蒙层75%；不复用按钮禁用40%。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商品图失效白蒙层透明度",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

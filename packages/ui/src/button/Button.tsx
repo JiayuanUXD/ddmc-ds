@@ -3,10 +3,12 @@ import { cloneElement, isValidElement } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { componentMarkers } from '../contract/index.js'
 import type { IconProps } from '../icon/Icon.js'
+import { resolveTokenVar } from '../contract/token-ref.js'
+import type { GradientTokenPath, ColorTokenPath } from '@ddmc-ds/tokens'
 import { buttonMeta } from './button.meta.js'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'neutral'
-export type ButtonSize = 'xlarge' | 'large' | 'medium' | 'small'
+export type ButtonSize = 'xlarge' | 'large' | 'medium' | 'small' | 'search' | 'inline-large' | 'ranking'
 
 export interface ButtonProps {
   /** 类型：primary=绿色渐变主操作，secondary=绿描边次操作，neutral=灰描边次操作。默认 primary */
@@ -15,6 +17,9 @@ export interface ButtonProps {
   size?: ButtonSize
   /** 撑满父容器宽度（底部固定操作栏用）。默认 false（内容宽度） */
   fullWidth?: boolean
+  /** 仅 primary 使用的已登记渐变；不传沿用品牌渐变 */
+  gradient?: GradientTokenPath
+  textColor?:ColorTokenPath
   /** 左侧图标，必须传 <Icon> 元素；渲染时会按 size 自动改写图标尺寸 */
   iconLeft?: ReactNode
   /** 右侧图标，必须传 <Icon> 元素；渲染时会按 size 自动改写图标尺寸 */
@@ -36,6 +41,9 @@ interface SizeSpec {
 }
 
 const SIZE_SPEC: Record<ButtonSize, SizeSpec> = {
+  ranking:{wrapClass:'px-5',textClass:'type-header-11',iconSize:12},
+  'inline-large':{wrapClass:'h-24 gap-3 px-9',textClass:'type-header-14',iconSize:16},
+  search: {wrapClass:'px-12',textClass:'type-header-14',iconSize:16},
   xlarge: { wrapClass: 'h-42 gap-6 px-24 py-12', textClass: 'type-header-16', iconSize: 16 },
   large: { wrapClass: 'h-30 gap-3 px-12 py-6', textClass: 'type-header-14', iconSize: 16 },
   // 12px/字重 medium 的组合没有现成的 type-* 工具类，登记为组件值 button.label-md（见 packages/tokens/src/component/button.json）
@@ -64,6 +72,8 @@ export function Button({
   variant = 'primary',
   size = 'large',
   fullWidth = false,
+  gradient,
+  textColor,
   iconLeft,
   iconRight,
   disabled = false,
@@ -74,7 +84,16 @@ export function Button({
 }: ButtonProps) {
   const spec = SIZE_SPEC[size]
   const style: CSSProperties = {}
-  if (variant === 'primary') style.backgroundImage = vars.gradient.brand
+  if(textColor)style.color=resolveTokenVar(textColor)
+  if(size==='ranking') {
+    style.borderRadius=vars.radius['6']
+    style.height=`calc(${vars.size['20']} + ${vars.size['1']})`
+    style.width=`calc(${vars.size['44']} + ${vars.space['18']})`
+    style.boxShadow=`inset ${vars.button.rankingInsetShadow}`
+  }
+  if(size==='search')style.height=vars.button.compactHeight
+  if(variant==='primary'&&size==='search'&&!gradient)style.backgroundColor=vars.color.brand.default
+  if (variant === 'primary') style.backgroundImage = gradient ? resolveTokenVar(gradient) : size==='search'?'none':vars.gradient.brand
   // secondary 的 0.5px 绿描边用内侧阴影画，不用 CSS border（接手整修 A，同订单楼层 order-button.tsx 的做法）：Chromium 在 1 倍屏上把
   // 0.5px 的 border 取整成 1px，而 hit-area-min 的 ::before 容纳块是 padding box，按钮宽于 44 时上下探出去的热区左右各缺 1px
   //（packages/ui/test/browser/outline-hit-area.test.tsx 量到）。内侧阴影不占盒子，描边位置与粗细在 2 倍屏上与原来相同

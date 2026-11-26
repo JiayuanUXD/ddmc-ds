@@ -1,7 +1,9 @@
+import { useCartSession } from '../cart-session.js'
+import type { BlockContext } from '../define.js'
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { OptionalPressable, Pressable, SelectButtonOption } from '@ddmc-ds/ui'
-import { Price } from '@ddmc-ds/biz'
+import { OptionalPressable, Pressable, SelectButtonOption, Icon, Tag } from '@ddmc-ds/ui'
+import { CartFloatingActions, CartGiftBar, Price } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import type { z } from 'zod'
 import { cartSettleBarDef, cartSettleBarProps } from './cart-settle-bar.contract.js'
@@ -39,7 +41,7 @@ interface SettleSummary {
  * 没传 items 时原样用 totalPrice/discountDesc/selectedCount/allChecked/disabled（旧示例不变）。
  */
 function summarize(props: SettleBarProps): SettleSummary {
-  const items = props.items
+  const items = props.displayMode==='reference'?undefined:props.items
   if (!items) {
     return {
       totalPrice: props.totalPrice,
@@ -67,26 +69,35 @@ function summarize(props: SettleBarProps): SettleSummary {
     discountDesc: discount > 0 ? `已减¥${formatCents(discount)}` : undefined,
     selectedCount: count,
     allChecked: items.length > 0 && items.every((item) => checked.has(item.id)),
-    disabled: count === 0,
+    disabled: props.disabled || count === 0,
     allIds: items.map((item) => item.id),
   }
 }
 
 export const cartSettleBarBlock = defineBlock({
   ...cartSettleBarDef,
-  render: (props, ctx) => {
-    const onCheckAll = ctx.handler('checkAll')
+  render:(props,ctx)=><CartSettleContent props={props} ctx={ctx}/>,
+})
+function CartSettleContent({props:input,ctx}:{props:SettleBarProps;ctx:BlockContext<NonNullable<typeof cartSettleBarDef.events>>}) {
+ const session=useCartSession()
+ const props:SettleBarProps=session?{...input,displayMode:'computed',items:Object.values(session.lines).filter(line=>!line.gift&&line.available!==false&&line.eligible!==false&&(session.quantities[line.id]??line.quantity)>0),quantities:session.quantities,checkedIds:session.checkedIds,disabled:false,feeSummary:undefined,assistant:undefined}:input
+
+    const onCheckAll = session ? ({checked}:{checked:boolean})=>session.checkAll(checked) : ctx.handler('checkAll')
     const onSettle = ctx.handler('settle')
     const summary = summarize(props)
     const isSettleDisabled = summary.disabled
 
     return (
+      <div className="relative w-full flex flex-col bg-card">
+      {props.floatingActions&&<div className="absolute bottom-full z-sticky" style={{right:vars.space['9'],marginBottom:vars.space['9']}}><CartFloatingActions onFeedbackPress={ctx.handler('feedbackPress')} onFeedbackClose={ctx.handler('feedbackClose')}/></div>}
+      {props.giftBar&&<CartGiftBar {...props.giftBar} onClose={ctx.handler('giftBarClose')} onSelect={ctx.handler('giftOptionSelect')}/>}
+      {props.assistant&&<div data-part="cart-settle-assistant" className="flex items-center justify-between type-standard-12" style={{padding:vars.space['9'],gap:vars.space['9'],background:vars.tag.bgRedSubtle}}><div className="flex min-w-0 items-center"><span className={`shrink-0 ${props.assistant.kind==='unselected'?'type-standard-11 text-primary':'type-header-12 text-price'}`}>{props.assistant.kind==='unselected'?'可用优惠券：':'凑单助手'}</span><span aria-hidden style={{color:vars.color.status.errorBorder}}>｜</span><span className="text-primary">{props.assistant.lead}<span className="text-price">{props.assistant.quantity}</span>{props.assistant.tail}<span className="text-price">{props.assistant.benefit}</span>{props.assistant.badge&&<Tag size="14" variant="solid" color={props.assistant.kind==='newcomer'?'red':'green'}>{props.assistant.badge}</Tag>}</span></div><OptionalPressable onPress={ctx.handler('assistantPress')} className="relative hit-area-min-s shrink-0 inline-flex items-center bg-transparent p-0 text-price text-left" style={{gap:vars.space['3']}}>{props.assistant.kind==='unselected'?'查看':'去凑单'}<Icon name="Right 2" size={12}/></OptionalPressable></div>}
       <div
         className="w-full bg-card border-t border-subtle flex items-center justify-between"
         style={{
           // 阶段 4–5 修复波 Track 5.3（评审 I4）：固定 44px 高度装不下"合计+已减"两行文字，
           // 小屏上「已减¥18.10」会被截断。改成最小高度 + 纵向内边距，内容多时自然撑高。
-          minHeight: vars.size['44'],
+          minHeight: `calc(${vars.size['42']} + ${vars.space['12']})`,
           // 内边距 6/9/6/18
           paddingTop: vars.space['6'],
           paddingBottom: vars.space['6'],
@@ -117,18 +128,21 @@ export const cartSettleBarBlock = defineBlock({
           <div className="flex flex-col items-end">
             <div className="flex items-baseline" style={{ gap: vars.space['3'] }}>
               <span className="type-standard-12 text-primary">合计:</span>
-              <Price value={summary.totalPrice} />
+              <Price value={summary.totalPrice} size={session||props.displayMode==='reference'?'settle':undefined}/>
+              {props.displayMode==='reference'&&summary.discountDesc&&<span className="type-standard-11 text-price">{summary.discountDesc}</span>}
             </div>
-            {summary.discountDesc && (
+            {props.displayMode!=='reference'&&summary.discountDesc && (
               <span className="type-standard-11 text-price">{summary.discountDesc}</span>
             )}
+            {props.feeSummary&&<span data-part="fee-summary" className="type-standard-11 text-primary text-right">{props.feeSummary}</span>}
+            {!props.feeSummary&&props.deliveryFee&&<div data-part="delivery-fee" className="flex items-center type-standard-11" style={{gap:vars.space['1']}}><span className="text-primary">配送费 ¥{props.deliveryFee.value}</span>{props.deliveryFee.originalValue&&<s className="text-tertiary">￥{props.deliveryFee.originalValue}</s>}</div>}
           </div>
 
           {/* 结算按钮（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）：宽 105、红色渐变 #ff5758→#ef3d3e 向右（gradient.promo-red）、全圆角、
               上下 12 左右 14、文字 16/18 白，高 42。ui Button 的 primary 固定是绿色 gradient.brand、没有红色类型（同 checkout-pay-bar 的「去支付」），
               所以在楼层里用 Pressable 画。没有已选商品时是原生 disabled 按钮并置灰（与原来 ui Button 的 disabled 一致）；没接 settle 时渲染成不可交互的 span（G8） */}
           {(() => {
-            const label = summary.selectedCount > 0 ? `去结算(${summary.selectedCount})` : '去结算'
+            const label = `去结算(${summary.selectedCount})`
             const className = `relative hit-area-min-y flex shrink-0 items-center justify-center rounded-full whitespace-nowrap text-center${isSettleDisabled ? ' cursor-not-allowed opacity-disabled' : ' cursor-pointer'}`
             const style = {
               width: vars.cartSettleBar.buttonWidth,
@@ -158,8 +172,8 @@ export const cartSettleBarBlock = defineBlock({
           })()}
         </div>
       </div>
+      </div>
     )
-  },
-})
+}
 
 export default cartSettleBarBlock

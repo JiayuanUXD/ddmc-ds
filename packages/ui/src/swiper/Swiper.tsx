@@ -3,7 +3,7 @@
 // "其余留待后续阶段实现轮播"，因此没有真正的多图轮播/指示点样式可比对（详见 rules.md
 // 「决策：指示点样式的证据来源」）。
 import type { CSSProperties, ReactNode } from 'react'
-import { Children, forwardRef, useImperativeHandle, useRef, useState } from 'react'
+import { Children, forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Swiper as AntdSwiper } from 'antd-mobile'
 import type { SwiperRef as AntdSwiperRef } from 'antd-mobile'
 import { componentMarkers } from '../contract/index.js'
@@ -19,6 +19,12 @@ export interface SwiperProps {
   defaultIndex?: number
   /** 是否循环，默认 false */
   loop?: boolean
+  /** 单张幻灯片占可视区域的百分比；默认100，较小取值可露出下一张 */
+  slideSize?: number
+  /** 是否展示内置指示点；默认true，业务可使用自己的指示器 */
+  showIndicator?: boolean
+  /** 每次有效横滑只按已确认索引前进/后退一页，不从动画中间位置重新推算页码 */
+  stepByGesture?: boolean
   /** 是否自动播放，默认 false；开启时鼠标悬停/键盘焦点进入会暂停 */
   autoplay?: boolean
   /** 自动播放间隔（毫秒） */
@@ -52,13 +58,59 @@ const markers = componentMarkers(swiperMeta)
  * 映射到设计变量，取值证据见 rules.md。
  */
 export const Swiper = forwardRef<SwiperRef, SwiperProps>(function Swiper(
-  { children, 'aria-label': ariaLabel, defaultIndex = 0, loop = false, autoplay = false, autoplayInterval, onIndexChange, className, style },
+  { children, 'aria-label': ariaLabel, defaultIndex = 0, loop = false, slideSize, showIndicator = true, stepByGesture = false, autoplay = false, autoplayInterval, onIndexChange, className, style },
   ref,
 ) {
   const antdRef = useRef<AntdSwiperRef>(null)
   const [paused, setPaused] = useState(false)
   const items = Children.toArray(children)
   const total = items.length
+  const currentIndex = useRef(defaultIndex)
+  const gesture = useRef<{ x: number; y: number; index: number; pointerId: number } | null>(null)
+  const expectedIndex = useRef<number | undefined>(undefined)
+  const correctionFrame = useRef<number | undefined>(undefined)
+
+  useEffect(() => () => {
+    if (correctionFrame.current !== undefined) cancelAnimationFrame(correctionFrame.current)
+  }, [])
+  useEffect(() => {
+    if (!stepByGesture) return
+    const onEnd = (event: PointerEvent) => finishGesture(event)
+    const onCancel = () => { gesture.current = null }
+    window.addEventListener('pointerup', onEnd, true)
+    window.addEventListener('pointercancel', onCancel, true)
+    return () => {
+      window.removeEventListener('pointerup', onEnd, true)
+      window.removeEventListener('pointercancel', onCancel, true)
+    }
+  }, [stepByGesture, loop, total, onIndexChange])
+
+  function commit(index: number) {
+    if (currentIndex.current === index) return
+    currentIndex.current = index
+    onIndexChange?.({ index })
+  }
+
+  function finishGesture(event: { clientX: number; clientY: number; pointerId: number }) {
+    const start = gesture.current
+    if (!start || start.pointerId !== event.pointerId || !total) return
+    gesture.current = null
+    const dx = start.x - event.clientX
+    const dy = start.y - event.clientY
+    const direction = Math.abs(dx) >= 8 && Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : 0
+    const next = start.index + direction
+    const target = loop ? (next + total) % total : Math.max(0, Math.min(total - 1, next))
+    expectedIndex.current = target
+    commit(target)
+    if (correctionFrame.current !== undefined) cancelAnimationFrame(correctionFrame.current)
+    // Native mouseup/touchend still completes the library drag. Reconcile after it using the
+    // gesture's starting index, rather than the spring's unfinished physical position.
+    correctionFrame.current = requestAnimationFrame(() => {
+      antdRef.current?.swipeTo(target)
+      expectedIndex.current = undefined
+      correctionFrame.current = undefined
+    })
+  }
 
   useImperativeHandle(ref, () => ({
     swipeTo: (index) => antdRef.current?.swipeTo(index),
@@ -71,6 +123,10 @@ export const Swiper = forwardRef<SwiperRef, SwiperProps>(function Swiper(
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
+      onPointerDownCapture={stepByGesture ? (event) => {
+        if (!event.isPrimary || event.button !== 0) return
+        gesture.current = { x: event.clientX, y: event.clientY, index: currentIndex.current, pointerId: event.pointerId }
+      } : undefined}
       onDragStartCapture={(event) => {
         // 图片的原生拖拽会抢走鼠标序列，导致 antd 的轮播手势无法完成。
         if (event.target instanceof HTMLImageElement) event.preventDefault()
@@ -94,10 +150,16 @@ export const Swiper = forwardRef<SwiperRef, SwiperProps>(function Swiper(
         style={style}
         defaultIndex={defaultIndex}
         loop={loop}
+        slideSize={slideSize}
         autoplay={autoplay && !paused}
         autoplayInterval={autoplayInterval}
-        indicator={total > 1 ? undefined : false}
-        onIndexChange={(index) => onIndexChange?.({ index })}
+        indicator={showIndicator && total > 1 ? undefined : false}
+        onIndexChange={(index) => {
+          if (!stepByGesture) {
+            currentIndex.current = index
+            onIndexChange?.({ index })
+          } else if (expectedIndex.current === undefined || expectedIndex.current === index) commit(index)
+        }}
       >
         {items.map((child, index) => (
           <AntdSwiper.Item key={index}>

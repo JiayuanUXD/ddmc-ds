@@ -10,13 +10,13 @@ export const titleTagContract = defineContract({
   label: '标题前标签',
   layer: 'ui',
   status: 'draft',
-  summary: '商品标题前的彩色业务标签（疯抢/预售等），颜色和文字业务锁定、不可分离',
+  summary: '商品标题前的彩色业务标签（疯抢/预售等），颜色和文字业务锁定、不可分离；新品在夜间仍使用浅色样式',
   source: 'packages/ui/src/title-tag',
   props: z.object({
     type: z.enum(TYPES).meta({
       label: '类型',
       description:
-        '业务类型，决定颜色和文字，两者锁定不可分离：frenzy=疯抢、presale=预售、new=新品、trend=趋势、momSelect=宝妈严选、dingdongPick=叮咚心选、meiQiLin=美麒麟',
+        '业务类型，决定颜色和文字，两者锁定不可分离：frenzy=疯抢、presale=预售、new=新品（固定浅色）、trend=趋势、momSelect=宝妈严选、dingdongPick=叮咚心选、meiQiLin=美麒麟',
     }),
     size: z.enum(SIZES).optional().meta({
       label: '尺寸',

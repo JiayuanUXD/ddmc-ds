@@ -1,0 +1,15 @@
+.ddmc-search-header-region {
+  overflow: hidden;
+  transition: height var(--motion-duration-normal) var(--motion-easing-standard);
+}
+
+.ddmc-search-header-region-inner {
+  transition: transform var(--motion-duration-normal) var(--motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ddmc-search-header-region,
+  .ddmc-search-header-region-inner {
+    transition: none;
+  }
+}

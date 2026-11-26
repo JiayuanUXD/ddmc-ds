@@ -2,6 +2,7 @@ import type { Demo } from '@ddmc-ds/ui'
 import { Price } from './Price.js'
 
 export const demos: Demo[] = [
+  {name:'cart-unavailable-2026',label:'失效商品·浅红价格',render:()=> <Price size="cart" tone="unavailable" value="28.9" unit="/盒"/>},
   {
     name: 'default',
     label: '默认（商详首屏售价）',
@@ -65,4 +66,4 @@ export const demos: Demo[] = [
   { name: "figma-1886", label: "三列/多列 · 绿卡预估价+原价", render: () => <Price size="compact" value="44.91" layout="stacked" tone="member" regularPrice="220.50" estimate="预估到手" /> },
   { name: "figma-1897", label: "双列 · 绿卡价 · 折算单价", render: () => <Price size="card" value="36.76" unit="/份" layout="stacked" tone="member" extra="约￥57.25/500g" extraPlacement="below" /> },
   { name: "figma-1909", label: "双列 · 原价 · 折算单价", render: () => <Price size="card" value="38.76" unit="/份" layout="stacked" extra="约￥57.25/500g" extraPlacement="below" /> },
-]
+{name:'cart-settle-2026',label:'购物车结算金额·2026',render:()=> <Price size="settle" value="35"/>}]

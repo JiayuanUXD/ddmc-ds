@@ -1,0 +1,175 @@
+{
+  "search-ranking-card": {
+    "width": {
+      "$type": "dimension",
+      "$value": "182px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080；原稿181.5px按≤1px复用原则归并到182px，与搜索双列参考宽一致，差0.5px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索榜单卡 · 双列参考宽",
+          "provisional": true
+        }
+      }
+    },
+    "title-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "19px",
+        "lineHeight": "19px",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 标题",
+          "provisional": true
+        }
+      }
+    },
+    "subtitle-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "12px",
+        "lineHeight": "12px",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 说明",
+          "provisional": true
+        }
+      }
+    },
+    "type-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "11px",
+        "lineHeight": "11px",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 类型",
+          "provisional": true
+        }
+      }
+    },
+    "type-width": {
+      "$type": "dimension",
+      "$value": "77px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 类型背景宽",
+          "provisional": true
+        }
+      }
+    },
+    "list-title-width": {
+      "$type": "dimension",
+      "$value": "84px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 列表标题宽",
+          "provisional": true
+        }
+      }
+    },
+    "subtitle-color": {
+      "$type": "color",
+      "$value": "#BD9C73",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。 2026-11-17用户确认03/04：金色作为业务色，保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 金色说明",
+          "provisional": true
+        }
+      }
+    },
+    "action-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#E6D7BE",
+          "position": 0
+        },
+        {
+          "color": "#BD9B70",
+          "position": 0.56075
+        },
+        {
+          "color": "#BC9F79",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。 2026-11-17用户确认03/04：金色作为业务色，保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 列表操作渐变",
+          "provisional": true,
+          "angle": 161.2882621249
+        }
+      }
+    },
+    "title-underline": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FDD2BC",
+          "position": 0
+        },
+        {
+          "color": "#D3B692",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。 2026-11-17用户确认03/04：金色作为业务色，保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 标题衬底",
+          "provisional": true,
+          "angle": 90
+        }
+      }
+    },
+    "list-type-width": {
+      "$type": "dimension",
+      "$value": "47px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 列表类型背景",
+          "provisional": true
+        }
+      }
+    },
+    "action-text": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080；原稿金底白字最浅色标对比度1.42:1。2026-11-17用户明确确认04按业务色保留该具体组合，不调整通用对比度标准。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 操作文字",
+          "provisional": true
+        }
+      }
+    },
+    "thumbnail-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6079；榜单列表小图48px，大图为两行48px与6px间距的组合102px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 列表小图",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

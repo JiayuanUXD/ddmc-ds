@@ -151,6 +151,7 @@ export const pageConfigSchema = z.strictObject({
     .record(z.string(), overlaySchema)
     .optional()
     .meta({ description: '页面可以打开的浮层，键是浮层名（openOverlay/setState.overlay 据此引用）' }),
+  defaultState:z.string().min(1).optional().meta({description:'默认展示的命名状态；省略时使用页面初始变量和楼层配置'}),
   states: z
     .record(z.string(), stateSchema)
     .optional()

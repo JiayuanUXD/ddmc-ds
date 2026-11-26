@@ -11,6 +11,9 @@ function ShoppingFlowDemo() {
 }
 
 export const demos: Demo[] = [
+ {name:'compact',label:'紧凑·新版购物车',render:()=> <Stepper size="compact" defaultValue={1} max={999} onChange={()=>{}}/>},
+ {name:'compact-long',label:'紧凑·长数量',render:()=> <Stepper size="compact" defaultValue={12222} onChange={()=>{}}/>},
+ {name:'compact-editing',label:'紧凑·点击数字输入',render:()=> <Stepper size="compact" defaultValue={122} max={999} onChange={()=>{}}/>},
   {
     name: 'default',
     label: '大·默认',

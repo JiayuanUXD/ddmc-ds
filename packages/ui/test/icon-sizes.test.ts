@@ -22,7 +22,7 @@ describe('图标目录具备规定的尺寸文件（通用四档、抽屉专用 
 
   for (const name of names) {
     // 新版抽屉专属素材仅提供 24px，不推导未经设计的尺寸。
-    const requiredFiles = name === 'Sheet Close' ? ['24.svg'] : name === 'Cart' ? ['11.svg', '12.svg', '14.svg', '16.svg', '24.svg', '32.svg'] : ['Pluses', 'Minuses'].includes(name) ? ['12.svg', '14.svg', '16.svg', '24.svg', '32.svg'] : REQUIRED_SIZE_FILES
+    const requiredFiles = name === 'Close filled' ? ['16.svg'] : name === 'Sheet Close' ? ['24.svg'] : name === 'Cart' ? ['11.svg', '12.svg', '14.svg', '16.svg', '24.svg', '32.svg'] : ['Pluses', 'Minuses'].includes(name) ? ['12.svg', '14.svg', '16.svg', '24.svg', '32.svg'] : REQUIRED_SIZE_FILES
     it(`"${name}" 目录恰好包含 ${requiredFiles.join('/')}`, () => {
       const dir = join(ICON_SVG_DIR, name)
       const entries = readdirSync(dir)

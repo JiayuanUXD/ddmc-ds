@@ -37,6 +37,8 @@ export interface MarketingTag {
 export interface ProductCardProps {
   /** 布局类型，默认 double-col */
   layout?: ProductCardLayout
+  /** 搜索大字版仅标题由14/16提升到16/18，默认布局不变 */
+  textSize?: 'default' | 'large'
   /** 商品主图 URL */
   image: string
   /** 商品标题 */
@@ -57,6 +59,8 @@ export interface ProductCardProps {
   rankBanner?: string
   /** 榜单标签文案，金色纯文字，如 "水产海鲜榜 第1名" */
   rankTag?: string
+  titleLines?: number
+  imageBadges?:{topImage?:string;topText?:string;bottomImage?:string;bottomValue?:string;bottomUnit?:string}
   /** 推荐理由，如 "免费宰杀｜高蛋白｜干净无沙" */
   recommendReason?: string
   /** 标题前业务标签，取值与 TitleTag 的 type 一致 */
@@ -82,10 +86,14 @@ function TitleRow({
   title,
   titleTags,
   maxLines,
+  regularSize=false,
+  textSize = 'default',
 }: {
   title: string
   titleTags?: TitleTagType[]
+  textSize?: 'default' | 'large'
   maxLines?: number
+  regularSize?: boolean
 }) {
   const clampStyle: React.CSSProperties = maxLines
     ? {
@@ -100,7 +108,7 @@ function TitleRow({
   return (
     <p
       data-max-lines={maxLines}
-      className={maxLines ? 'type-standard-12 text-primary m-0' : 'type-header-14 text-primary m-0'}
+      className={maxLines&&!regularSize ? 'type-standard-12 text-primary m-0' : textSize === 'large' ? 'type-header-16 text-primary m-0' : 'type-header-14 text-primary m-0'}
       style={{
         wordBreak: 'break-word',
         ...clampStyle,
@@ -630,6 +638,7 @@ function OutOfStockMask({ text, isDoubleCol = false }: { text: string; isDoubleC
 
 export function ProductCard({
   layout = 'double-col',
+  textSize = 'default',
   image,
   title,
   price,
@@ -640,6 +649,8 @@ export function ProductCard({
   orderCount,
   rankBanner,
   rankTag,
+  titleLines,
+  imageBadges,
   recommendReason,
   titleTags,
   star = false,
@@ -684,6 +695,7 @@ export function ProductCard({
           }}
         >
           <img src={image} alt={title} className="block h-full w-full object-cover" />
+          {imageBadges&&<><div className="absolute top-0 right-0" style={{margin:vars.space['6']}}>{imageBadges.topImage&&<img src={imageBadges.topImage} alt="" className="block"/>}{imageBadges.topText&&<span className="absolute inset-0 flex items-center justify-center type-standard-11 text-inverse">{imageBadges.topText}</span>}</div><div className="absolute bottom-0 left-0">{imageBadges.bottomImage&&<img src={imageBadges.bottomImage} alt="" className="block"/>}{imageBadges.bottomValue&&<span className="absolute inset-0 inline-flex items-center justify-center type-price-20 text-primary" style={{gap:vars.space['3']}}>{imageBadges.bottomValue}<span className="type-header-10">{imageBadges.bottomUnit}</span></span>}</div></>}
           {outOfStock && <OutOfStockMask text={outOfStockText} isDoubleCol={false} />}
         </div>
 
@@ -696,7 +708,7 @@ export function ProductCard({
           }}
         >
           <div className="flex flex-col" style={{ gap: vars.space['6'] }}>
-            <TitleRow title={title} titleTags={titleTags} />
+            <TitleRow title={title} titleTags={titleTags} textSize={textSize} />
             {(star || benefitPoint) && (
               <div className="flex items-start" style={{ gap: vars.space['3'] }}>
                 {star && <StarBadge />}
@@ -776,6 +788,7 @@ export function ProductCard({
         {/* 图片区域 */}
         <div className="relative w-full overflow-hidden" style={{ aspectRatio: '1 / 1' }}>
           <img src={image} alt={title} className="block h-full w-full object-cover" />
+          {imageBadges&&<><div className="absolute top-0 right-0" style={{margin:vars.space['6']}}>{imageBadges.topImage&&<img src={imageBadges.topImage} alt="" className="block"/>}{imageBadges.topText&&<span className="absolute inset-0 flex items-center justify-center type-standard-11 text-inverse">{imageBadges.topText}</span>}</div><div className="absolute bottom-0 left-0">{imageBadges.bottomImage&&<img src={imageBadges.bottomImage} alt="" className="block"/>}{imageBadges.bottomValue&&<span className="absolute inset-0 inline-flex items-center justify-center type-price-20 text-primary" style={{gap:vars.space['3']}}>{imageBadges.bottomValue}<span className="type-header-10">{imageBadges.bottomUnit}</span></span>}</div></>}
           {outOfStock && <OutOfStockMask text={outOfStockText} isDoubleCol={true} />}
         </div>
 
@@ -792,13 +805,13 @@ export function ProductCard({
           }}
         >
           <div className="flex flex-col" style={{ gap: vars.space['6'] }}>
-            <TitleRow title={title} titleTags={titleTags} />
+            <TitleRow title={title} titleTags={titleTags} maxLines={titleLines} regularSize textSize={textSize} />
             {(star || benefitPoint) && (
               <div className="flex items-start" style={{ gap: vars.space['3'] }}>
                 {star && <StarBadge />}
                 {benefitPoint && (
                   <p
-                    className="type-standard-11 text-tertiary m-0 flex-1"
+                    className="type-standard-11 text-tertiary m-0 flex-1 min-w-0 truncate"
                   >
                     {benefitPoint}
                   </p>
@@ -876,6 +889,7 @@ export function ProductCard({
           }}
         >
           <img src={image} alt={title} className="block h-full w-full object-cover" />
+          {imageBadges&&<><div className="absolute top-0 right-0" style={{margin:vars.space['6']}}>{imageBadges.topImage&&<img src={imageBadges.topImage} alt="" className="block"/>}{imageBadges.topText&&<span className="absolute inset-0 flex items-center justify-center type-standard-11 text-inverse">{imageBadges.topText}</span>}</div><div className="absolute bottom-0 left-0">{imageBadges.bottomImage&&<img src={imageBadges.bottomImage} alt="" className="block"/>}{imageBadges.bottomValue&&<span className="absolute inset-0 inline-flex items-center justify-center type-price-20 text-primary" style={{gap:vars.space['3']}}>{imageBadges.bottomValue}<span className="type-header-10">{imageBadges.bottomUnit}</span></span>}</div></>}
           {outOfStock && <OutOfStockMask text={outOfStockText} isDoubleCol={false} />}
         </div>
         <div
@@ -949,7 +963,8 @@ export function ProductCard({
             }}
           >
             <img src={image} alt={title} className="block h-full w-full object-cover" />
-            {outOfStock && <OutOfStockMask text={outOfStockText} isDoubleCol={false} />}
+            {imageBadges&&<><div className="absolute top-0 right-0" style={{margin:vars.space['6']}}>{imageBadges.topImage&&<img src={imageBadges.topImage} alt="" className="block"/>}{imageBadges.topText&&<span className="absolute inset-0 flex items-center justify-center type-standard-11 text-inverse">{imageBadges.topText}</span>}</div><div className="absolute bottom-0 left-0">{imageBadges.bottomImage&&<img src={imageBadges.bottomImage} alt="" className="block"/>}{imageBadges.bottomValue&&<span className="absolute inset-0 inline-flex items-center justify-center type-price-20 text-primary" style={{gap:vars.space['3']}}>{imageBadges.bottomValue}<span className="type-header-10">{imageBadges.bottomUnit}</span></span>}</div></>}
+          {outOfStock && <OutOfStockMask text={outOfStockText} isDoubleCol={false} />}
           </div>
         </div>
         <div
@@ -1015,7 +1030,8 @@ export function ProductCard({
         }}
       >
         <img src={image} alt={title} className="block h-full w-full object-cover" />
-        {outOfStock && <OutOfStockMask text={outOfStockText} isDoubleCol={false} />}
+        {imageBadges&&<><div className="absolute top-0 right-0" style={{margin:vars.space['6']}}>{imageBadges.topImage&&<img src={imageBadges.topImage} alt="" className="block"/>}{imageBadges.topText&&<span className="absolute inset-0 flex items-center justify-center type-standard-11 text-inverse">{imageBadges.topText}</span>}</div><div className="absolute bottom-0 left-0">{imageBadges.bottomImage&&<img src={imageBadges.bottomImage} alt="" className="block"/>}{imageBadges.bottomValue&&<span className="absolute inset-0 inline-flex items-center justify-center type-price-20 text-primary" style={{gap:vars.space['3']}}>{imageBadges.bottomValue}<span className="type-header-10">{imageBadges.bottomUnit}</span></span>}</div></>}
+          {outOfStock && <OutOfStockMask text={outOfStockText} isDoubleCol={false} />}
       </div>
 
       <div

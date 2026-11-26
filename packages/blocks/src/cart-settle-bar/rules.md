@@ -26,3 +26,23 @@
 - 文本使用 `type-standard-12 text-primary`（全选、合计）、`type-standard-11 text-price`（已减）、`type-standard-16 text-inverse`（结算按钮）；结算按钮底 `vars.gradient.promoRed`、宽 `vars.cartSettleBar.buttonWidth`（接手整修 A）。
 - 金额使用 `Price` 业务组件渲染。
 - 尺寸间距统一使用 `vars.space` 与 `vars.size`。
+
+## 穷举结算栏补齐（2026-11-10）
+
+按Bn9R2vKLyTWAeYNxGyODhq 5562:20484读取的完整上下文和截图，新增可选assistant提示区及deliveryFee说明，复用OptionalPressable、Icon与既有文字/颜色变量。助手按lead/quantity/tail/benefit展示业务传入的已减、差额件数、指定商品和折扣，不推算促销；无assistantPress回调时入口为静态文案。配送费原价只有传入时划线。reference模式采用紧凑卡片价格并将已减同行显示；computed默认排版保持。仅穷举页配置该组合，不恢复此前被隐藏的顶部免配送费提示条，不新增页面状态。参考报价仍禁用结算。
+
+## 2026年11月新源
+
+以fucM4mOhsEJgHxHLEqcnhd 8318:86173的19种状态和8318:76882的5种提示为准，source-examples提供原稿快照，feeSummary接收业务费用说明，不能据文案推算资格。结算金额复用扩展的Price settle；高度最小54。原computed模式和参考快照分离。所有组合在组件文档查看，不扩展页面状态下拉。
+
+## 2026-11-12同步
+
+以fucM4mOhsEJgHxHLEqcnhd 8259:98462最新组件集为准：两行配送、compact数量输入、赠品券/盲盒/免费菜、失效套餐内容区摘要以及新版活动条已同步。组件目录的figma-*示例对应真实源节点；去除已从源集合删除的普通品多行失效示例，火锅多行有效改为8420:34936。保留旧调用兼容，不另增购物车页面或促销状态菜单。结算底栏组合CartGiftBar；费用与权益仍由业务传入。
+
+## 最新购物车页面顺序与悬浮操作
+
+按Figma fucM4mOhsEJgHxHLEqcnhd 8436:26705接入新页面。CartSettleBar可开启floatingActions并声明feedbackPress/feedbackClose；默认不影响其他页面。Primary内容区增加primary-scroll-content标识供同设备回顶定位，不改变已有滚动锁定。CartItemGroup支持rowGifts多件附属赠品；flush为无额外四周内层留白。没有实际反馈去向时入口纯展示，不绑定空toast或伪造提交成功。
+
+## 2026-11-13 会话实时合计
+
+interactiveCart会话内，结算栏从会话有效、已加购商品读取items/quantities/checkedIds并使用computed，覆盖原静态reference报价。以整数分汇总已勾选现价×数量，件数为已勾选数量，已减仅为划线原价与现价的差额；零件禁用结算。全选同步会话内可选择商品。移除该交互页固定示例的凑单提示及费用摘要，避免商品变化后仍声称已达某个促销/配送条件；不在展示层猜测额外满减、券、运包费，需业务另给结构化规则/报价。独立组件reference示例保持原用途。

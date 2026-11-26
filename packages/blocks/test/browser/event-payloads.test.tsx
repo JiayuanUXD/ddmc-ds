@@ -17,10 +17,11 @@ import { blocks, contracts, demoBlockContext } from '../../src/index.js'
 const DEVICE = { width: Number.parseFloat(values.layout.screen.width), height: Number.parseFloat(values.layout.screen.height) }
 
 interface PayloadCase {
+  activationKey?: string
   block: string // 契约名
   variant?: string // 默认第一个变体
   props?: Record<string, unknown> // 需要时覆盖变体 props（先过楼层自己的 props schema）
-  target: { role: 'button' | 'checkbox' | 'tab' | 'radio' | 'switch'; name: string | RegExp } // 接手 T12 加 switch（CheckoutPriceDetail 的余额开关）
+  target: { role: 'button' | 'checkbox' | 'tab' | 'radio' | 'switch' | 'menuitem'; name: string | RegExp } // 接手 T12 加 switch（CheckoutPriceDetail 的余额开关）
   event: string
   payload?: Record<string, unknown> // 没有载荷的事件不写
 }
@@ -166,7 +167,7 @@ const LISTED_CASES: PayloadCase[] = [
   { block: 'IngredientNutrition', target: { role: 'button', name: '配料干净' }, event: 'cleanBadgePress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '营养特征说明' }, event: 'infoPress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '干酵母' }, event: 'ingredientPress', payload: { ingredient: '干酵母' } },
-]; const CASES: PayloadCase[] = [...LISTED_CASES, ...couponListCases(), ...t8FollowupCases(), ...t12Cases(), ...t13Cases(), ...reviewFixCases()] // 接手 T7/T8/T12/T13：追加的用例在文件末尾（函数声明会提升），写在这一行，不挪动下面各行的行号
+]; const CASES: PayloadCase[] = [...LISTED_CASES, ...couponListCases(), ...t8FollowupCases(), ...t12Cases(), ...t13Cases(), ...reviewFixCases(), ...cartUpdateCases()] // 接手 T7/T8/T12/T13：追加的用例在文件末尾（函数声明会提升），写在这一行，不挪动下面各行的行号
 
 function contractOf(name: string) {
   const contract = contracts.find((c) => c.name === name)
@@ -177,11 +178,12 @@ function contractOf(name: string) {
 async function renderCase(c: PayloadCase) {
   await page.viewport(DEVICE.width, DEVICE.height)
   const contract = contractOf(c.block)
-  const variant = c.variant ? contract.variants!.find((v) => v.name === c.variant)! : contract.variants![0]!
+  const name = c.variant ?? (['CartItemGroup','CartSettleBar','CartHeader'].includes(c.block) ? 'default' : undefined)
+  const variant = name ? contract.variants!.find((v) => v.name === name)! : contract.variants![0]!
   const props = blocks[c.block]!.props.parse({ ...(variant.props ?? {}), ...(c.props ?? {}) })
   const emit = vi.fn()
-  const screen = await render(<>{blocks[c.block]!.render(props, demoBlockContext(`${c.block}-payload`, emit))}</>)
-  return { contract, emit, target: screen.getByRole(c.target.role, { name: c.target.name }) }
+  const screen = await render(<div style={{paddingTop:c.block==='CartSettleBar'?`${DEVICE.height / 2}px`:undefined}}>{blocks[c.block]!.render(props, demoBlockContext(`${c.block}-payload`, emit))}</div>)
+  return { contract, emit, target: page.getByRole(c.target.role, { name: c.target.name, exact: c.target.name === '用户反馈' }) }
 }
 
 function expectEmitted(c: PayloadCase, contract: ReturnType<typeof contractOf>, emit: ReturnType<typeof vi.fn>) {
@@ -222,7 +224,7 @@ describe('真实点击 → 事件与载荷', () => {
   for (const c of CASES) {
     it(`点击 ${caseTitle(c)}`, async () => {
       const { contract, emit, target } = await renderCase(c)
-      await target.click()
+      if(c.activationKey){target.element().focus();await userEvent.keyboard(c.activationKey)}else await target.click()
       expectEmitted(c, contract, emit)
     })
   }
@@ -230,7 +232,7 @@ describe('真实点击 → 事件与载荷', () => {
 
 describe('键盘触发：聚焦目标后按 Enter（checkbox 按空格）→ 同样的事件与载荷', () => {
   for (const c of CASES) {
-    const key = c.target.role === 'checkbox' ? ' ' : '{Enter}'
+    const key = c.activationKey ?? (c.target.role === 'checkbox' ? ' ' : '{Enter}')
     it(`${c.target.role === 'checkbox' ? '空格' : 'Enter'} ${caseTitle(c)}`, async () => {
       const { contract, emit, target } = await renderCase(c)
       const el = target.element() as HTMLElement
@@ -307,4 +309,35 @@ function reviewFixCases(): PayloadCase[] {
     { block: 'QualityTraceability', target: { role: 'button', name: /叮咚品控/ }, event: 'press' },
     { block: 'Faq', target: { role: 'button', name: /常见问题/ }, event: 'press' },
   ]
+}
+
+/** 新购物车事件用独立、最小业务数据核对，避免与设计展示用的同名商品互相干扰。 */
+function cartUpdateCases(): PayloadCase[] {
+ const image='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="75" height="75"/>'
+ const navigation={address:'测试配送地址',couponCount:3}
+ const header=(event:string,name:string,extra:Record<string,unknown>={}):PayloadCase=>({block:'CartHeader',props:{navigation,showShippingNotice:false,...extra},target:{role:'button',name},event})
+ const gift={id:'test-gift',title:'小锤',image,quantity:1,available:true,eligible:true}
+ const expired={id:'test-expired',title:'失效商品',image,price:'8.9',reason:'已售罄'}
+ const replacement={id:'test-replace',title:'待替换商品',image,price:'8.9',quantity:1,checked:false,available:false,replacement:{image,title:'替换商品',price:'6.9'}}
+ return [
+  header('cartTabPress','购物车'),header('frequentPress','我常买'),header('couponPress','优惠券(3)'),header('managePress','管理'),
+  header('guidePress','操作提示',{navigation:{...navigation,guideText:'操作提示'}}),
+  header('benefitPress','去看看',{benefit:{variant:'guest',savings:'10.26'}}),
+  header('benefitClose','关闭开卡提示',{benefit:{variant:'guest',savings:'10.26'}}),
+  {block:'CartHeader',props:{navigation:{...navigation,menuVisible:true}},target:{role:'menuitem',name:'分享'},event:'menuSelect',payload:{key:'share'}},
+  {block:'CartHeader',props:{navigation:{...navigation,menuVisible:true}},target:{role:'menuitem',name:'分享'},activationKey:'{Escape}',event:'menuClose'},
+  {block:'CartItemGroup',props:{items:[],emptyState:{image,message:'空购物车',actionLabel:'去逛逛'}},target:{role:'button',name:'去逛逛'},event:'emptyActionPress'},
+  {block:'CartItemGroup',props:{items:[],activity:{kind:'reduction',qualification:'unqualified',description:'还差10元',actionText:'去凑单'}},target:{role:'button',name:'去凑单'},event:'activityPress',payload:{kind:'reduction'}},
+  {block:'CartItemGroup',props:{items:[],gifts:[gift]},target:{role:'checkbox',name:'选择赠品小锤'},event:'giftCheck',payload:{id:'test-gift',checked:true}},
+  {block:'CartItemGroup',props:{items:[],expiredItems:[expired],expiredDisplay:'recommendations',hasMoreExpired:true},target:{role:'button',name:'查看全部'},event:'expiredExpand',payload:{expanded:true}},
+  {block:'CartItemGroup',props:{items:[],expiredItems:[{...expired,recommendations:[{image,price:'1'}]}],expiredDisplay:'recommendations'},target:{role:'button',name:'关闭相似推荐'},event:'expiredRecommendationsClose',payload:{id:'test-expired'}},
+  {block:'CartItemGroup',props:{items:[],expiredItems:[{...expired,recommendations:[{image,price:'1'}]}],expiredDisplay:'recommendations'},target:{role:'button',name:'更多相似'},event:'expiredSimilarPress',payload:{id:'test-expired'}},
+  {block:'CartItemGroup',props:{items:[replacement]},target:{role:'button',name:'一键替换'},event:'replacementPress',payload:{id:'test-replace'}},
+  {block:'CartItemGroup',props:{items:[replacement]},target:{role:'button',name:'关闭相似替换商品'},event:'replacementClose',payload:{id:'test-replace'}},
+  {block:'CartSettleBar',props:{floatingActions:true},target:{role:'button',name:'用户反馈'},event:'feedbackPress'},
+  {block:'CartSettleBar',props:{floatingActions:true},target:{role:'button',name:'关闭用户反馈入口'},event:'feedbackClose'},
+  {block:'CartSettleBar',props:{giftBar:{mode:'paid',options:[]}},target:{role:'button',name:'关闭赠品购买提示'},event:'giftBarClose'},
+  {block:'CartSettleBar',props:{giftBar:{options:[{key:'scallion',label:'小葱'}]}},target:{role:'button',name:'小葱'},event:'giftOptionSelect',payload:{key:'scallion'}},
+  {block:'CartSettleBar',props:{assistant:{lead:'还差',quantity:'10',tail:'元',benefit:''}},target:{role:'button',name:'去凑单'},event:'assistantPress'},
+ ]
 }

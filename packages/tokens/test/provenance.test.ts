@@ -18,7 +18,7 @@ export const CHECKED_GROUPS = ['primary-template', 'profile-header', 'profile-or
 const LEGACY_LINE = /(?<![\w/.-])src\/[^\s，。；（）()]+\.(?:tsx|ts|md|json|css):\d+/
 /** 旧仓库名（按字符拼出，免得 tools/structure 的解耦守卫命中这份测试） */
 const LEGACY_NAME = new RegExp(['d', 'd', 'd', 's'].join(''), 'i')
-const FIGMA_NODE = /Figma[^。]*?(?:AJikPirZmrpaP59L6Gqhnn|An7YbG0EWIpL2ha3r1Wd0B)[^。]*?\b\d+:\d+\b/
+const FIGMA_NODE = /Figma[^。]*?(?:AJikPirZmrpaP59L6Gqhnn|An7YbG0EWIpL2ha3r1Wd0B|Bn9R2vKLyTWAeYNxGyODhq|fucM4mOhsEJgHxHLEqcnhd)[^。]*?\b\d+:\d+\b/
 const DERIVED = /由 [a-z][a-z0-9.-]+ 推导/
 const UNKNOWN = /^无出处（待设计负责人确认，治理项 [a-zA-Z.]+）/
 

@@ -4,6 +4,25 @@ import { frenzyCategoryTabsContract } from './frenzy-category-tabs/frenzy-catego
 import { frenzySectionTitleContract } from './frenzy-section-title/frenzy-section-title.contract.js'
 import { frenzyCountdownContract } from './frenzy-countdown/frenzy-countdown.contract.js'
 import { frenzyProductCardContract } from './frenzy-product-card/frenzy-product-card.contract.js'
+import {cartFloatingActionsContract} from './cart-floating-actions/cart-floating-actions.contract.js'
+import {cartGiftBarContract,cartGiftBarProps} from './cart-gift-bar/cart-gift-bar.contract.js'
+import {cartRecommendationsContract} from './cart-recommendations/cart-recommendations.contract.js'
+import {cartGiftCardContract,cartGiftCardProps} from './cart-gift-card/cart-gift-card.contract.js'
+import {cartProductCardContract,cartProductCardProps} from './cart-product-card/cart-product-card.contract.js'
+import {cartBenefitCardContract} from './cart-benefit-card/cart-benefit-card.contract.js'
+import {cartNavigationContract} from './cart-navigation/cart-navigation.contract.js'
+import {searchFieldContract} from './search-field/search-field.contract.js'
+export {searchFieldContract} from './search-field/search-field.contract.js'
+import {searchProductCardContract} from './search-product-card/search-product-card.contract.js'
+export {searchProductCardContract} from './search-product-card/search-product-card.contract.js'
+import { searchRankingCardContract } from './search-ranking-card/search-ranking-card.contract.js'
+export { searchRankingCardContract } from './search-ranking-card/search-ranking-card.contract.js'
+import { searchPromotionCardContract } from './search-promotion-card/search-promotion-card.contract.js'
+export { searchPromotionCardContract } from './search-promotion-card/search-promotion-card.contract.js'
+import { searchQuickFilterContract } from './search-quick-filter/search-quick-filter.contract.js'
+export { searchQuickFilterContract } from './search-quick-filter/search-quick-filter.contract.js'
+import { searchSuggestionItemContract } from './search-suggestion-item/search-suggestion-item.contract.js'
+export { searchSuggestionItemContract } from './search-suggestion-item/search-suggestion-item.contract.js'
 // node 安全入口（`@ddmc-ds/biz/contracts`）：只导出组件契约，供纯 node/tsx 脚本消费（清单生成脚本
 // `pnpm manifest`、页面校验器 `pnpm check:pages` 等，阶段方案 §6）。这些脚本跑在 tsx/node 里，
 // 没有 Vite 的转换管线，帮不上 CSS/antd-mobile 的忙。
@@ -41,6 +60,12 @@ export {
   frenzyHeaderContract,
   frenzyCategoryTabsContract,  frenzySectionTitleContract,  frenzyCountdownContract,
   frenzyProductCardContract,
+ cartGiftCardContract,
+ cartGiftCardProps,
+ cartProductCardContract,
+ cartProductCardProps,
+ cartBenefitCardContract,
+ cartNavigationContract,
   addToCartBarContract,
   couponCardContract,
   dingdongFeaturesContract,
@@ -69,6 +94,19 @@ export const contracts: Contract<ZodRawShape>[] = [
   frenzySectionTitleContract,
   frenzyCountdownContract,
   frenzyProductCardContract,
+  cartFloatingActionsContract,
+  cartGiftBarContract,
+ cartRecommendationsContract,
+ cartGiftCardContract,
+ cartProductCardContract,
+ cartBenefitCardContract,
+ cartNavigationContract,
+  searchFieldContract,
+  searchProductCardContract,
+  searchRankingCardContract,
+  searchPromotionCardContract,
+  searchQuickFilterContract,
+  searchSuggestionItemContract,
   priceContract,
   priceTextTagContract,
   locationBarContract,
@@ -87,3 +125,7 @@ export const contracts: Contract<ZodRawShape>[] = [
   dingdongFeaturesContract,
   productInfoListContract,
 ]
+
+export {cartRecommendationsContract,cartGiftBarContract,cartGiftBarProps}
+
+export {cartFloatingActionsContract}

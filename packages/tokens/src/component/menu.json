@@ -65,6 +65,17 @@
         }
       },
       "$description": "阶段 3 任务 10：菜单宽度自适应内容、最大 315px（Figma An7YbG0EWIpL2ha3r1Wd0B 10479:16891）。示例内容（分享/添加到小组件/规则三项）测出的宽 130 只是一个具体宽度快照，不是设计约束本身；本组件按「自适应宽度 + 上限」的设计意图实现，不复制这个快照值，取舍见 Menu/rules.md"
+    },
+    "min-width": {
+      "$type": "dimension",
+      "$value": "94px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "菜单最小宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89380：内容最小70+左右12=94；原有长文案菜单不受影响。"
     }
   }
 }

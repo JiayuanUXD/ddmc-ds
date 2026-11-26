@@ -160,3 +160,14 @@ import { Stepper } from '@ddmc-ds/ui'
 ```
 
 最小宽度使用 `stepper.shopping-min-width`（69px）；按钮尺寸复用 `cart-button.size-medium`（22px），禁用填充复用 `cart-button.disabled-fill`。原 stepper.cart-* 均已替换并删除，浅深色取值保持不变。数量较长时允许扩展宽度；减号/加号分别使用 hit-area-min-s / hit-area-min-e，触控热区不重叠。
+
+## 购物车三段式复用
+
+购物车白底三段式直接复用variant="default"、size="small"，不新增按页面命名的cart变体。默认shopping绿色控件保持原用途；当前购物车卡片显式选择small。小型款字重字号、数字格自适应宽和描边沿用原有组件规范，与本次稿件有细微差异，不为单页重复建款或改变已有基础变量。
+
+## 2026-11-12更新
+
+新版数字选择器8437:46432采用compact紧凑款：按钮24、数字格32、字体12/14，相邻0.5描边叠合形成79宽。继续复用Stepper单一数量逻辑，不新建购物车专属控件；原large/small/shopping不改变。compact有数量回调时点击数字进入浏览器原生编辑和选择态，回车/失焦提交整数并钳制到业务min/max，空值/非数字/取消恢复原数；未传回调时为数字展示。系统原生选择手柄不同于Figma静态示意，不用图片模拟交互。
+配送分为delivery（跨仓/预售）与deliveryPromise（仅今日/明日送达）两行，承诺在跨仓之后；时段与份数仍由业务传入，禁止按勾选自动编造时段。旧next-day输入兼容，页面新增调用放在第二标签位。
+
+紧凑输入格的纵向热区扩至44px；横向32px受相邻加减按钮约束，作为 CONVENTIONS §8.3 的具体待确认例外登记到 rules.touchTargetExceptions，由负责人审核。compact 三格不使用负半像素重叠，避免原生输入框截获相邻加减按钮边缘。

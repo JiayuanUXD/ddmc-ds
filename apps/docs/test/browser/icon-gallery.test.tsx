@@ -16,16 +16,16 @@ describe('IconGallery：Icon 组件页的全部图标图库', () => {
 
     // 断言"共 N 个图标"用真实的 ICON_NAMES.length，不是写死的数字——数据源变化时这条
     // 断言跟着变化，不会因为图标库以后新增/删减图标而失真。
-    await expect.element(screen.getByText(`共 ${ICON_NAMES.length} 个图标`)).toBeInTheDocument()
+    await expect.element(screen.getByText(`共 ${ICON_NAMES.filter(name => name !== 'Close filled').length} 个图标`)).toBeInTheDocument()
 
-    for (const name of ICON_NAMES) {
+    for (const name of ICON_NAMES.filter(name => name !== 'Close filled')) {
       await expect.element(screen.getByText(name, { exact: true })).toBeInTheDocument()
     }
   })
 
   it('没有搜索框；默认只显示一个尺寸（24），可切换到 12、16、24、32', async () => {
     const screen = await render(<IconGallery />)
-    await expect.element(screen.getByText(`共 ${ICON_NAMES.length} 个图标`)).toBeInTheDocument()
+    await expect.element(screen.getByText(`共 ${ICON_NAMES.filter(name => name !== 'Close filled').length} 个图标`)).toBeInTheDocument()
 
     expect(screen.container.querySelector('input')).toBeNull()
 

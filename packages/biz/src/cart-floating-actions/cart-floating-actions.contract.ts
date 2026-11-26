@@ -1,0 +1,4 @@
+import {z} from 'zod'
+import {defineContract} from '@ddmc-ds/ui/contracts'
+import {cartFloatingActionsMeta} from './cart-floating-actions.meta.js'
+export const cartFloatingActionsContract=defineContract({...cartFloatingActionsMeta,label:'购物车悬浮操作',layer:'biz',status:'draft',summary:'用户反馈入口与同设备购物车内容回顶',source:'packages/biz/src/cart-floating-actions',props:z.object({feedbackVisible:z.boolean().optional().meta({label:'显示用户反馈'}),backTopVisible:z.boolean().optional().meta({label:'覆盖回顶显示状态',description:'不传时超过购物车可视内容一屏后显示'})}),callbacks:[{name:'onFeedbackPress',label:'打开反馈入口'},{name:'onFeedbackClose',label:'关闭反馈入口'}],variants:[{name:'default',label:'反馈与回顶',props:{backTopVisible:true}},{name:'feedback',label:'反馈入口',props:{backTopVisible:false}},{name:'back-top',label:'仅回顶',props:{feedbackVisible:false,backTopVisible:true}}]})

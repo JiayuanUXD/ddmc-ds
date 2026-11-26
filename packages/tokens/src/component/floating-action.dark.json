@@ -1,0 +1,30 @@
+{
+  "floating-action": {
+    "close-fill": {
+      "$type": "color",
+      "$value": "{color.text.tertiary}",
+      "$description": "推不出：Figma fucM4mOhsEJgHxHLEqcnhd 8451:89352，灰底白叉，原色CCCCCC；夜间复用辅助色，待验收。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "悬浮关闭图标·底色",
+          "provisional": true,
+          "darkBasis": "unresolved",
+          "darkSpecOverride": "#CCCCCC → #515151"
+        }
+      }
+    },
+    "arrow-color": {
+      "$type": "color",
+      "$value": "{color.neutral.900}",
+      "$description": "推不出：暂无暗色设计，暂保留浅色取值；Figma fucM4mOhsEJgHxHLEqcnhd 8436:26705，回顶箭头位于固定白色SVG底图上，保持深色确保可读，待所有者确认。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "回顶箭头·固定浅色底图前景",
+          "provisional": true,
+          "darkBasis": "unresolved",
+          "darkSpecOverride": "#1A1A1A → #F9F9F9"
+        }
+      }
+    }
+  }
+}

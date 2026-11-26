@@ -71,3 +71,5 @@ task-14-rulings.md 裁决 5「absence of evidence means draft」保持 draft。*
 ## 组件内边距（2026-11-03）
 
 小号标题前标签的上下内边距使用 `title-tag.small-padding-y`（1.5px，引用 `dimension.1-5`），由现有公共间距迁移为组件变量；取值与浅色、深色外观均保持不变。
+
+2026-11-17用户确认新品new标签在暗黑宿主下仍保留浅色样式；根节点固定data-theme=light。其他标签仍遵循其原有规则。

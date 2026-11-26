@@ -1,0 +1,15 @@
+{
+  "guide-bubble": {
+    "background": {
+      "$type": "color",
+      "$value": "rgba(0,0,0,0.5)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "引导气泡底色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma fucM4mOhsEJgHxHLEqcnhd 8318:89379/89391；按原组件登记，待设计负责人验收。"
+    }
+  }
+}

@@ -504,7 +504,7 @@ describe('页面预览页：套着新外壳', () => {
 
     const article = document.querySelector('[data-docs-article]')!
     // 最终评审 O4：总览卡片上的状态数（含默认状态）就是这里「状态」下拉的项数
-    expect(article.querySelectorAll('select option'), '状态下拉：「默认」加每个命名状态').toHaveLength(entry.stateCount + 1)
+    expect(article.querySelectorAll('select option'), '声明了命名默认态的页面直接展示命名状态，其余加默认项').toHaveLength(entry.id === 'cart' ? entry.stateCount : entry.stateCount + 1)
     expect(typographyOf(article.querySelector('h1')!), '标题与「全部页面」同一套').toEqual(typographyOfClass('h1', 'docs-text-h1 docs-fg'))
     expect(typographyOf(article.querySelector('header > p')!), '副标题与总览页的导语同一套间距').toEqual(typographyOfClass('p', 'docs-page-lead docs-text-nav docs-fg-muted'))
   })

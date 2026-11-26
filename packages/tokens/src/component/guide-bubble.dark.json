@@ -1,0 +1,15 @@
+{
+  "guide-bubble": {
+    "background": {
+      "$type": "color",
+      "$value": "rgba(0,0,0,0.5)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：无对应夜间稿，暂保留半透明底色，待核实。 暂保留浅色取值，待设计负责人确认。"
+    }
+  }
+}

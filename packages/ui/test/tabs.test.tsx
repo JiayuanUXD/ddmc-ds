@@ -97,3 +97,17 @@ describe('Tabs（SSR 渲染：tablist 语义、横向/竖向、受控/非受控�
     expect(html).toContain(`data-ddmc-version="${tabsContract.version}"`)
   })
 })
+
+// 搜索页的禁用条目保留视觉，但禁止任何激活。
+describe('Tabs 禁用条目', () => {
+  it('横向和竖向均使用原生disabled，已选中禁用项时将Tab入口交给第一个启用项', () => {
+    for (const orientation of ['horizontal', 'vertical'] as const) {
+      const html = renderToStaticMarkup(<Tabs orientation={orientation} value="disabled" aria-label="搜索类别" items={[{key:'goods',label:'搜商品'},{key:'disabled',label:'暂不可用',disabled:true}]} />)
+      const ai = tabOpenTag(html,'暂不可用')
+      expect(ai).toContain('disabled=""')
+      expect(ai).toContain('aria-disabled="true"')
+      expect(ai).toContain('tabindex="-1"')
+      expect(tabOpenTag(html,'搜商品')).toContain('tabindex="0"')
+    }
+  })
+})

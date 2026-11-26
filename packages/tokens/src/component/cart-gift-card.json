@@ -1,0 +1,59 @@
+{
+  "cart-gift-card": {
+    "selected-bg": {
+      "$type": "color",
+      "$value": "#FEF8E4",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车赠品·选中底色",
+          "provisional": true
+        }
+      },
+      "$description": "本次核对Bn9R2vKLyTWAeYNxGyODhq节点5562:20431、5562:20433，原值#FEF8E4"
+    },
+    "tag-bg": {
+      "$type": "color",
+      "$value": "#FFF4CB",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车赠品·限量标签底色",
+          "provisional": true
+        }
+      },
+      "$description": "本次核对Bn9R2vKLyTWAeYNxGyODhq节点5562:20431、5562:20433，原值#FFF4CB"
+    },
+    "tag-border": {
+      "$type": "color",
+      "$value": "#FFE796",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车赠品·限量标签描边",
+          "provisional": true
+        }
+      },
+      "$description": "本次核对Bn9R2vKLyTWAeYNxGyODhq节点5562:20431、5562:20433，原值#FFE796"
+    },
+    "image-size": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车赠品·紧凑商品图尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "本次核对Bn9R2vKLyTWAeYNxGyODhq节点5562:20431、5562:20433，原值40px"
+    },
+    "tag-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "购物车赠品·标签文字",
+          "provisional": true
+        }
+      },
+      "$description": "本次核对5562:20431标签文字#955931，复用相同金色阶"
+    }
+  }
+}

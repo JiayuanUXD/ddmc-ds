@@ -56,7 +56,7 @@ export function IconGallery() {
   const ready = useFullIconSetRegistered()
   const [size, setSize] = useState<IconSize>(DEFAULT_SIZE)
   // 抽屉专用关闭素材仅有设计提供的 24px 版本。
-  const availableNames = ICON_NAMES.filter((name) => name !== 'Sheet Close' || size === 24)
+  const availableNames = ICON_NAMES.filter((name) => (name !== 'Sheet Close' || size === 24) && (name !== 'Close filled' || size === 16))
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
 
   // WAI-ARIA radiogroup：Tab 只停在选中项，方向键移动并立即生效（与顶栏的深浅色切换一致）。

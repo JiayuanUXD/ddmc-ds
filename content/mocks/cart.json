@@ -5,60 +5,6 @@
     "freeShippingThreshold": 39,
     "extraTip": "自营生鲜满39元免基础运费"
   },
-  "itemGroup": {
-    "title": "自营生鲜",
-    "items": [
-      {
-        "id": "c1",
-        "title": "元气森林气泡水乳酸菌味 1瓶",
-        "image": {
-          "$asset": "cart/product-yuanqi.png"
-        },
-        "price": "8.90",
-        "originPrice": "12.80",
-        "quantity": 2,
-        "checked": true
-      },
-      {
-        "id": "c2",
-        "title": "海鲜捞汁（升级版本）500ml",
-        "image": {
-          "$asset": "cart/product-haoxian.jpg"
-        },
-        "price": "19.90",
-        "originPrice": "20.89",
-        "quantity": 1,
-        "checked": true
-      }
-    ]
-  },
-  "itemGroupExpired": {
-    "title": "自营生鲜",
-    "items": [
-      {
-        "id": "c1",
-        "title": "元气森林气泡水乳酸菌味 1瓶",
-        "image": {
-          "$asset": "cart/product-yuanqi.png"
-        },
-        "price": "8.90",
-        "originPrice": "12.80",
-        "quantity": 2,
-        "checked": true
-      }
-    ],
-    "expiredItems": [
-      {
-        "id": "e1",
-        "title": "红洋葱",
-        "image": {
-          "$asset": "cart/product-expired.png"
-        },
-        "price": "8.90",
-        "reason": "补货中"
-      }
-    ]
-  },
   "itemGroupEmpty": {
     "items": [],
     "expiredItems": [],

@@ -43,6 +43,22 @@
         }
       },
       "$description": "阶段 3 任务 12：Tabs 竖向模式未选中项的背景色 #F3F3F3（选中项为白，Figma An7YbG0EWIpL2ha3r1Wd0B 8284:16424）；与色板任何色阶都不精确匹配（最近的 neutral.50 是 #F5F5F5），按 Figma 字面量登记，不强行对齐。选中态背景复用既有语义色 color.bg.card（与 light.white 同值），不重复登记。"
+    },
+    "large-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.18}",
+        "lineHeight": "{font.line-height.22}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5529；大字未选中18/22常规。现有standard无18档，paragraph18行高26，差4px不符合≤1px归并；登记组件组合文字，选中复用text.header.18。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "选项卡 · 大字未选中",
+          "provisional": true
+        }
+      }
     }
   }
 }

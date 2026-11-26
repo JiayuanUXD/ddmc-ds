@@ -1,0 +1,90 @@
+{
+  "search-promotion-card": {
+    "width": {
+      "$type": "dimension",
+      "$value": "182px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993；已核对原稿取值，现有语义阶梯无对应档位。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索促销卡 · 双列参考宽",
+          "provisional": true
+        }
+      }
+    },
+    "exchange-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFEEF0",
+          "position": 0
+        },
+        {
+          "color": "#FFE6E7",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。 2026-11-17用户确认01/02保留原稿渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索促销 · exchange-bg",
+          "provisional": true,
+          "angle": 180
+        }
+      }
+    },
+    "bundle-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#EBFAEF",
+          "position": 0
+        },
+        {
+          "color": "#DEFAE7",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。 2026-11-17用户确认01/02保留原稿渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索促销 · bundle-bg",
+          "provisional": true,
+          "angle": 180
+        }
+      }
+    },
+    "card-height": {
+      "$type": "dimension",
+      "$value": "304px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索促销 · 卡片高度",
+          "provisional": true
+        }
+      }
+    },
+    "static-height": {
+      "$type": "dimension",
+      "$value": "292px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索促销 · 静态高度",
+          "provisional": true
+        }
+      }
+    },
+    "list-height": {
+      "$type": "dimension",
+      "$value": "221px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索促销 · 列表高度",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

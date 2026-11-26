@@ -2,7 +2,7 @@
   "frenzy-chrome": {
     "entry-bg": {
       "$type": "color",
-      "$value": "rgba(26,26,26,0.9)",
+      "$value": "{color.bg.card}",
       "$extensions": {
         "com.ddmc": {
           "label": "疯抢翻牌入口·夜间背景",
@@ -10,7 +10,7 @@
           "darkBasis": "rule"
         }
       },
-      "$description": "日间白色90%按卡片夜间底转换为黑色90%；尚无夜间设计，保留draft。"
+      "$description": "按规则推出：翻牌入口夜间底复用卡片背景 color.bg.card；日间白色90%在夜间使用卡片底以确保文字对比，夜间设计仍待负责人确认。"
     },
     "button-bg": {
       "$type": "gradient",
@@ -29,21 +29,10 @@
           "label": "疯抢翻牌入口·夜间按钮渐变",
           "provisional": true,
           "angle": 211.187242,
-          "darkBasis": "rule"
+          "darkBasis": "unresolved"
         }
       },
-      "$description": "营销装饰沿用日间原稿，夜间待确认。"
-    },
-    "task-width": {
-      "$type": "dimension",
-      "$value": "154px",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "疯抢翻牌入口·任务进度宽度",
-          "provisional": true
-        }
-      },
-      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；夜间按文字和边框规则映射，营销强调沿用日间，待确认。"
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 营销装饰颜色无夜间稿，对照表推不出对应值，暂保留浅色取值，等待设计负责人确认。"
     },
     "task-text": {
       "$type": "color",
@@ -64,14 +53,14 @@
         "com.ddmc": {
           "label": "疯抢翻牌入口·任务秒数",
           "provisional": true,
-          "darkBasis": "rule"
+          "darkBasis": "unresolved"
         }
       },
-      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；夜间按文字和边框规则映射，营销强调沿用日间，待确认。"
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 营销装饰颜色无夜间稿，对照表推不出对应值，暂保留浅色取值，等待设计负责人确认。"
     },
     "task-track": {
       "$type": "color",
-      "$value": "{color.border.default}",
+      "$value": "{color.neutral.800}",
       "$extensions": {
         "com.ddmc": {
           "label": "疯抢翻牌入口·任务进度底色",
@@ -79,7 +68,7 @@
           "darkBasis": "rule"
         }
       },
-      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；夜间按文字和边框规则映射，营销强调沿用日间，待确认。"
+      "$description": "按规则推出：浏览任务进度槽为填充区域，不是外框描边；夜间使用语义中性色 color.neutral.800（#2D2D2D），保持原有夜间视觉取值。"
     }
   }
 }

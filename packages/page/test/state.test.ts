@@ -73,3 +73,8 @@ describe('applyPatch：按楼层 id 浅合并', () => {
     expect(applyPatch({ nested: { a: 1, b: 2 } }, { nested: { a: 9 } })).toEqual({ nested: { a: 9 } })
   })
 })
+
+describe('配置默认命名状态',()=>{
+ it('不指定状态时应用默认命名状态的变量和楼层覆盖',()=>{expect(applyState({...config,defaultState:'empty'})).toEqual(applyState(config,'empty'))})
+ it('显式选择其他状态时覆盖默认选择',()=>{expect(applyState({...config,defaultState:'empty'},'noExtra')).toEqual(applyState(config,'noExtra'))})
+})

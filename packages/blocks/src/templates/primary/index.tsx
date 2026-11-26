@@ -1,4 +1,9 @@
+import { CartSessionProvider, useCartSession } from '../../cart-session.js'
 import type { ReactNode } from 'react'
+import type { z } from 'zod'
+import type { primaryProps } from './primary.contract.js'
+import type { TemplateContext } from '../../define.js'
+import type { TemplateMarkers } from '../../define.js'
 import { vars } from '@ddmc-ds/tokens'
 import { ImageDim, NightDim, StatusBar, TabBar, useDeviceScrollLocked } from '@ddmc-ds/ui'
 import type { TabBarItemData } from '@ddmc-ds/ui'
@@ -14,7 +19,7 @@ function ContentArea({ scrollable, children }: { scrollable: boolean; children?:
     return <div className="flex-1 flex flex-col overflow-hidden min-h-0">{children}</div>
   }
   return (
-    <div className="flex-1 overflow-x-hidden overflow-y-auto" style={{ scrollbarWidth: 'none', overflowY: scrollLocked ? 'hidden' : 'auto' }}>
+    <div data-part="primary-scroll-content" className="flex-1 overflow-x-hidden overflow-y-auto" style={{ scrollbarWidth: 'none', overflowY: scrollLocked ? 'hidden' : 'auto' }}>
       {children}
     </div>
   )
@@ -46,7 +51,12 @@ const TAB_PAGES: Record<string, string> = { home: 'home', category: 'category', 
 
 export const primaryTemplate = defineTemplate({
   ...primaryDef,
-  render: (props, slots, ctx) => {
+  render: (props, slots, ctx) => props.interactiveCart ? <CartSessionProvider><PrimaryContent props={props} slots={slots} ctx={ctx}/></CartSessionProvider> : <PrimaryContent props={props} slots={slots} ctx={ctx}/>,
+})
+
+function PrimaryContent({props,slots,ctx}:{props:z.infer<typeof primaryProps>;slots:Record<string,ReactNode>;ctx:TemplateContext<NonNullable<typeof primaryDef.events>> & {markers:TemplateMarkers}}) {
+ const session=useCartSession()
+
     const isImmersive = props.header === 'immersive'
     const isStandard = props.header === 'standard'
     const onTabChange = ctx.handler?.('tabChange')
@@ -64,7 +74,7 @@ export const primaryTemplate = defineTemplate({
         label: '购物车',
         iconAsset: 'cart',
         // 接手 T4（CONVENTIONS §7）：badge 已是 Badge 数据形状，原样交给 TabBar（原来 cartBadge 是 number | string，要在这里换算）
-        badge: props.badge,
+        badge: session ? {count:Object.values(session.lines).filter(line=>!line.gift&&line.available!==false).reduce((sum,line)=>sum+(session.quantities[line.id]??line.quantity),0)} : props.badge,
       },
       { key: 'mine', label: '我的', iconAsset: 'mine' },
     ]
@@ -75,8 +85,10 @@ export const primaryTemplate = defineTemplate({
         className="relative flex flex-col overflow-hidden bg-page"
         style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
       >
+        {props.pageBackgroundImage&&<div data-part="page-background" className="absolute inset-x-0 top-0 pointer-events-none" aria-hidden><img src={props.pageBackgroundImage} alt="" className="block w-full h-auto"/><ImageDim/></div>}
+        <div className="relative flex flex-col flex-1 min-h-0">
         {isStandard && (
-          <div className="shrink-0 bg-card">
+          <div data-part="primary-status-bar" className={`shrink-0${props.pageBackgroundImage?'':' bg-card'}`}>
             <StatusBar theme={props.statusBarTheme ?? 'dark'} />
           </div>
         )}
@@ -114,10 +126,8 @@ export const primaryTemplate = defineTemplate({
           </div>
         )}
         {/* 组件暗黑模式 D3：整屏 16% 黑蒙层由页面骨架统一加（放在最后，盖住状态栏到横条）；在 DeviceProvider 里由设备容器统一画一层，浅色下不渲染 */}
+        </div>
         <NightDim />
       </div>
     )
-  },
-})
-
-export default primaryTemplate
+}

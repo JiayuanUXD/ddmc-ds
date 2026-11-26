@@ -15,12 +15,15 @@ export interface TabsItemData {
   key: string
   /** 文案 */
   label: string
+  disabled?: boolean
 }
 
 export interface TabsProps {
   items: TabsItemData[]
   /** 横向（默认，2–4 个等分列）或竖向（分类页左栏，固定宽度、每项固定高度） */
   orientation?: TabsOrientation
+  textSize?: 'default' | 'large'
+  appearance?: 'default' | 'search'
   /** 受控当前选中值 */
   value?: string
   /** 非受控默认选中值，仅用于首次渲染 */
@@ -66,12 +69,22 @@ export { wrapIndex } from '../behavior/roving-focus.js'
  * `aria-controls`（设计稿竖向模式连带画了右侧内容区，这部分不搬——面板内容
  * 由调用方自己组合，与 `TabBar` 不渲染路由页面是同一层次的取舍）。
  */
-export function Tabs({ items, orientation = 'horizontal', value, defaultValue, onChange, 'aria-label': ariaLabel, className }: TabsProps) {
+export function Tabs({
+  items,
+  orientation = 'horizontal',
+  textSize = 'default',
+  appearance = 'default',
+  value,
+  defaultValue,
+  onChange,
+  'aria-label': ariaLabel,
+  className,
+}: TabsProps) {
   const [internal, setInternal] = useState(defaultValue)
   const isControlled = value !== undefined
   const current = isControlled ? value : internal
-  const selectedIndex = items.findIndex((item) => item.key === current)
-  const tabbableIndex = selectedIndex >= 0 ? selectedIndex : 0
+  const selectedIndex = items.findIndex((item) => item.key === current && !item.disabled)
+  const tabbableIndex = selectedIndex >= 0 ? selectedIndex : items.findIndex((item) => !item.disabled)
   const isVertical = orientation === 'vertical'
   // Track C：方向键/Home/End 的索引计算与 DOM 焦点移动交给共享 hook（与 TabBar/Menu/SelectButton
   // 同一份实现）；hook 只管"移动到哪、把焦点放过去"，返回目标下标后由这里决定要不要连带提交——
@@ -79,11 +92,12 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
   const { itemRef, handleKeyDown: rovingKeyDown } = useRovingFocus<HTMLButtonElement>({
     length: items.length,
     orientation: isVertical ? 'vertical' : 'horizontal',
+    disabledFlags: items.map((item) => Boolean(item.disabled)),
   })
 
   function commit(index: number): void {
     const item = items[index]
-    if (!item) return
+    if (!item || item.disabled) return
     if (!isControlled) setInternal(item.key)
     onChange?.({ key: item.key })
   }
@@ -112,14 +126,31 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
               ref={itemRef(index)}
               type="button"
               role="tab"
+              disabled={item.disabled}
+              aria-disabled={item.disabled || undefined}
               aria-selected={selected}
               tabIndex={index === tabbableIndex ? 0 : -1}
               onClick={() => commit(index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
               className="hit-area-min-y relative flex w-full items-center justify-center bg-transparent"
-              style={{ height: vars.tabs.verticalRowHeight, backgroundColor: selected ? vars.color.bg.card : vars.tabs.verticalInactiveBg }}
+              style={{
+                height: vars.tabs.verticalRowHeight,
+                backgroundColor: selected ? vars.color.bg.card : vars.tabs.verticalInactiveBg,
+              }}
             >
-              <span className={selected ? 'type-header-14 text-brand whitespace-nowrap' : 'type-standard-14 text-primary whitespace-nowrap'}>
+              <span
+                style={textSize === 'large' && !selected ? { font: vars.tabs.largeText } : undefined}
+                className={[
+                  selected
+                    ? textSize === 'large'
+                      ? 'type-header-18 text-brand'
+                      : 'type-header-14 text-brand'
+                    : textSize === 'large'
+                      ? 'text-primary'
+                      : 'type-standard-14 text-primary',
+                  'whitespace-nowrap',
+                ].join(' ')}
+              >
                 {item.label}
               </span>
             </button>
@@ -134,14 +165,18 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
       {...markers}
       role="tablist"
       aria-label={ariaLabel}
-      className={['flex w-full bg-card', className].filter(Boolean).join(' ')}
+      className={['flex bg-card', appearance === 'search' ? 'w-max gap-20' : 'w-full', className]
+        .filter(Boolean)
+        .join(' ')}
       style={{
-        borderBottomWidth: vars.size['0-5'],
+        borderBottomWidth: appearance === 'search' ? 0 : vars.size['0-5'],
         borderBottomStyle: 'solid',
         borderBottomColor: vars.color.border.divider,
         // 二列布局左右各留白 60px（组件值 tabs.padding-x-two-col）；
         // 三/四列不设内边距——与 items.length 一一对应，不额外发明 columns prop（见 rules.md）。
-        ...(items.length === 2 ? { paddingLeft: vars.tabs.paddingXTwoCol, paddingRight: vars.tabs.paddingXTwoCol } : {}),
+        ...(appearance !== 'search' && items.length === 2
+          ? { paddingLeft: vars.tabs.paddingXTwoCol, paddingRight: vars.tabs.paddingXTwoCol }
+          : {}),
       }}
     >
       {items.map((item, index) => {
@@ -152,20 +187,65 @@ export function Tabs({ items, orientation = 'horizontal', value, defaultValue, o
             ref={itemRef(index)}
             type="button"
             role="tab"
+            disabled={item.disabled}
+            aria-disabled={item.disabled || undefined}
             aria-selected={selected}
             tabIndex={index === tabbableIndex ? 0 : -1}
             onClick={() => commit(index)}
             onKeyDown={(e) => handleKeyDown(e, index)}
-            className="hit-area-min-y relative flex min-w-0 flex-1 flex-col items-center bg-transparent pt-12"
+            className={
+              appearance === 'search'
+                ? 'hit-area-min-y relative flex h-32 shrink-0 items-center gap-4 bg-transparent'
+                : 'hit-area-min-y relative flex min-w-0 flex-1 flex-col items-center bg-transparent pt-12'
+            }
           >
-            <span className={['pb-14', selected ? 'type-header-14 text-brand whitespace-nowrap' : 'type-standard-14 text-primary whitespace-nowrap'].join(' ')}>
-              {item.label}
-            </span>
-            {/* 选中态 1px 绿色下划线，与容器底部 0.5px 分隔线重叠（相当于
-             * `marginBottom: -1` 的写法）：absolute + bottom:0，按钮自身的 padding box 就是原始
-             * 42px 内容高度（触控热区扩展改用 `hit-area-min-y` 的 `::before` 伪元素叠加，不再撑大按钮
-             * 自身的 padding box，下划线不需要再额外补偿任何扩展量，见 rules.md「决策：选中态下划线」）。 */}
-            {selected && <span aria-hidden className="absolute left-0 bottom-0 w-full bg-brand" style={{ height: vars.size['1'] }} />}
+            {appearance === 'search' ? (
+              <>
+                <span
+                  className="relative inline-flex h-32 items-center"
+                  style={{
+                    font:
+                      textSize === 'large'
+                        ? selected
+                          ? vars.text.header['18']
+                          : vars.tabs.largeText
+                        : selected
+                          ? vars.text.header['16']
+                          : vars.text.standard['16'],
+                    color: selected ? vars.color.text.primary : vars.color.text.secondary,
+                  }}
+                >
+                  {item.label}
+                  {selected && (
+                    <span
+                      aria-hidden
+                      className="absolute bottom-0 left-0 right-0 mx-auto rounded-full bg-brand"
+                      style={{ width: vars.size['14'], height: vars.size['3'] }}
+                    />
+                  )}
+                </span>
+              </>
+            ) : (
+              <>
+                <span
+                  className={[
+                    'pb-14',
+                    selected
+                      ? 'type-header-14 text-brand whitespace-nowrap'
+                      : 'type-standard-14 text-primary whitespace-nowrap',
+                  ].join(' ')}
+                >
+                  {item.label}
+                </span>
+                {selected && (
+                  <span
+                    aria-hidden
+                    className="absolute bottom-0 left-0 w-full bg-brand"
+                    style={{ height: vars.size['1'] }}
+                  />
+                )}
+              </>
+            )}
           </button>
         )
       })}

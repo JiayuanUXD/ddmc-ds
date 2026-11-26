@@ -1,4 +1,5 @@
 import type { Demo } from '../contract/index.js'
+import { DeviceProvider } from '../device/DeviceProvider.js'
 import { SegmentedFilter } from './SegmentedFilter.js'
 
 const ITEMS = [
@@ -8,6 +9,7 @@ const ITEMS = [
 ]
 
 export const demos: Demo[] = [
+{name:'search',label:'搜索原稿 · search',render:()=><DeviceProvider size="content"><SegmentedFilter appearance="search" items={[{key:'relevance',label:'综合'},{key:'sales',label:'销量'},{key:'price',label:'价格',sortable:true}]} defaultValue={{key:'relevance',order:'default'}} onChange={()=>{}}/></DeviceProvider>},
   {
     name: 'default',
     label: '默认（综合排序，未排序）',

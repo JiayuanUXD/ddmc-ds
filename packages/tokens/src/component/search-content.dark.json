@@ -1,0 +1,70 @@
+{
+  "search-content": {
+    "ranking-background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#feeee1",
+          "position": 0
+        },
+        {
+          "color": "#fff4eb",
+          "position": 0.50521
+        },
+        {
+          "color": "#fce4d6",
+          "position": 1
+        }
+      ],
+      "$description": "夜间不变。按用户2026-11-23确认的业务配色规则保留当前显示，不重新设计夜间色；仅为搜索发现榜单组件的业务值，不登记为全局色板。背景继续沿用现有ImageDim压暗效果。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单原稿背景渐变",
+          "provisional": true,
+          "angle": 90,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "ranking-inset-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#eaefff",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "10px",
+        "spread": "0px"
+      },
+      "$description": "夜间不变。按用户2026-11-23确认的业务配色规则保留当前显示，不重新设计夜间色；仅为搜索发现榜单组件的业务值，不登记为全局色板。背景继续沿用现有ImageDim压暗效果。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单原稿内阴影",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "ranking-ribbon-background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(153, 250, 185, 0.2)",
+          "position": 0.0085458
+        },
+        {
+          "color": "rgba(255, 255, 255, 0.2)",
+          "position": 1.039
+        }
+      ],
+      "$description": "夜间不变。按用户2026-11-23确认的业务配色规则保留当前显示，不重新设计夜间色；仅为搜索发现榜单组件的业务值，不登记为全局色板。背景继续沿用现有ImageDim压暗效果。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单原稿装饰渐变",
+          "provisional": true,
+          "angle": 179.69844682848793,
+          "darkBasis": "rule"
+        }
+      }
+    }
+  }
+}

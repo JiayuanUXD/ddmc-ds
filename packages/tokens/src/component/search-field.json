@@ -1,0 +1,26 @@
+{
+  "search-field": {
+    "term-bg": {
+      "$type": "color",
+      "$value": "#B3B3B3",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5400；结果词胶囊浅色底#B3B3B3与白字约2.1:1，2026-11-17用户确认05保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏 · 结果词底色",
+          "provisional": true
+        }
+      }
+    },
+    "input-bg": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5334/5350：原稿搜索输入容器浅色白色、夜间#2D2D2D，现有单个语义背景不能同时等价表达两种取值。 2026-11-17用户确认06保留夜间额外对应色#2D2D2D（color.neutral.800）。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏 · 输入底色",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

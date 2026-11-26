@@ -282,7 +282,7 @@ describe('建议修复 6：购物车三楼层', () => {
 
   it('CartSettleBar：栏内边距 6/9/6/18；「全选」12/14 #1A1A1A；合计与按钮间距 6', async () => {
     const { screen, root } = await renderBlock('CartSettleBar')
-    const s = css(root)
+    const s = css(root.querySelector('.border-t') ?? root)
     expect([s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft]).toEqual(['6px', '9px', '6px', '18px'])
     const all = textEl(screen.container, '全选')
     expect(font(all)).toEqual(['12px', '14px', '400'])

@@ -13,6 +13,8 @@ export const tabChangeEventPayload = z.object({
 })
 
 export const primaryProps = z.object({
+  interactiveCart:z.boolean().optional().meta({label:'启用购物车共享交互数据'}),
+  pageBackgroundImage:z.string().optional().meta({label:'页面顶部背景图',description:'位于状态栏与内容下方，按原图宽高比铺满页面宽度；区别于带黑色遮罩的首页头图'}),
   header: z.enum(['standard', 'immersive', 'none']).optional().default('standard').meta({
     label: '头部样式',
     description: 'standard=顶部正常占位状态栏；immersive=状态栏绝对定位悬浮；none=无模板状态栏（由内容区头部楼层自行承接）',

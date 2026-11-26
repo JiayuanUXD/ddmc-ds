@@ -39,7 +39,7 @@ export const demos: Demo[] = [
   { name: 'sold-out-added', label: '通栏商卡 · 售罄，已加购', render: () => <PurchaseCard {...listProduct} image={toast} title="叮咚定制 日式生吐司 400g" outOfStock badge={{ count: 1 }} /> },
   { name: 'channel-added', label: '通栏商卡 · 专享价，有库存，已加购', render: () => <PurchaseCard {...listProduct} image={berries} title="泰国山竹 500g" priceType="channel" badge={{ count: 1 }} progress={{ value: 0.9, text: '仅剩2件' }} tags={['近21天低价']} /> },
   { name: 'order-completed', label: '通栏商卡 · 专享价，已完单', render: () => <PurchaseCard {...listProduct} image={berries} title="泰国山竹 500g" priceType="channel" orderCompleted badge={{ count: 1 }} progress={{ value: 0.9, text: '仅剩2件' }} tags={['近21天低价']} /> },
-  { name: 'campaign-sold-out', label: '通栏商卡 · 活动库存售罄', render: () => <PurchaseCard {...listProduct} image={berries} title="泰国山竹 500g" priceType="channel" campaignStock="sold-out" progress={{ value: 1, text: '已抢光' }} tags={['近21天低价']} /> },
+  { name: 'campaign-sold-out', label: '通栏商卡 · 活动库存售罄', render: () => <PurchaseCard {...listProduct} image={berries} title="泰国山竹 500g" priceType="channel" onBuyReject={() => {}} campaignStock="sold-out" progress={{ value: 1, text: '已抢光' }} tags={['近21天低价']} /> },
   { name: 'channel-sold-out', label: '通栏商卡 · 专享价，全部库存售罄', render: () => <PurchaseCard {...listProduct} image={berries} title="泰国山竹 500g" priceType="channel" outOfStock tags={['近21天低价']} /> },
 
   { name: 'compact-order-completed', label: '泳道商卡 · 活动有库存，已完单', render: () => <PurchaseCard image={berries} title="18mm+啵啵脆蓝莓100g" price="15.8" originalPrice="18.8" channelLabel="频道专享价" benefit="低至4折" orderCompleted /> },
@@ -58,7 +58,7 @@ export const demos: Demo[] = [
   { name: 'card-sold-out-added', label: '卡片商卡 · 售罄，已加购', render: () => <PurchaseCard {...listProduct} listStyle="card" image={toast} title="叮咚定制 日式生吐司 400g" outOfStock badge={{ count: 1 }} /> },
   { name: 'card-channel-added', label: '卡片商卡 · 专享价，有库存，已加购', render: () => <PurchaseCard {...listProduct} listStyle="card" image={berries} title="泰国山竹 500g" priceType="channel" badge={{ count: 1 }} progress={{ value: 0.9, text: '仅剩2件' }} tags={['近21天低价']} /> },
   { name: 'card-order-completed', label: '卡片商卡 · 专享价，已完单', render: () => <PurchaseCard {...listProduct} listStyle="card" image={berries} title="泰国山竹 500g" priceType="channel" orderCompleted badge={{ count: 1 }} progress={{ value: 0.9, text: '仅剩2件' }} tags={['近21天低价']} /> },
-  { name: 'card-campaign-sold-out', label: '卡片商卡 · 活动库存售罄', render: () => <PurchaseCard {...listProduct} listStyle="card" image={berries} title="泰国山竹 500g" priceType="channel" campaignStock="sold-out" progress={{ value: 1, text: '已抢光' }} tags={['近21天低价']} /> },
+  { name: 'card-campaign-sold-out', label: '卡片商卡 · 活动库存售罄', render: () => <PurchaseCard {...listProduct} listStyle="card" image={berries} title="泰国山竹 500g" priceType="channel" onBuyReject={() => {}} campaignStock="sold-out" progress={{ value: 1, text: '已抢光' }} tags={['近21天低价']} /> },
   { name: 'card-channel-sold-out', label: '卡片商卡 · 专享价，全部库存售罄', render: () => <PurchaseCard {...listProduct} listStyle="card" image={berries} title="泰国山竹 500g" priceType="channel" outOfStock tags={['近21天低价']} /> },
   { name: 'card-over-limit', label: '卡片商卡 · 超过优惠件数后按非专享价加购', render: () => <PurchaseCard {...listProduct} listStyle="card" priceType="channel" limit={1} initialCount={1} /> },
   { name: 'card-interactive', label: '卡片商卡 · 抢购回调示例', render: () => <InteractiveCard listStyle="card" onPress={() => {}} onBuyPress={() => {}} /> },

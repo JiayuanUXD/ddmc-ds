@@ -1,0 +1,74 @@
+{
+  "search-ranking-card": {
+    "subtitle-color": {
+      "$type": "color",
+      "$value": "#BD9C73",
+      "$description": "按业务色不变规则处理，夜间不变。2026-11-17用户明确确认03/04保留原稿业务色。",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "action-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#E6D7BE",
+          "position": 0
+        },
+        {
+          "color": "#BD9B70",
+          "position": 0.56075
+        },
+        {
+          "color": "#BC9F79",
+          "position": 1
+        }
+      ],
+      "$description": "按业务色不变规则处理，夜间不变。2026-11-17用户明确确认03/04保留原稿业务色。已记录原稿白字在金色最浅色标上的对比度1.42:1；按用户确认保留该具体组合，不改通用对比度标准。",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule",
+          "angle": 161.2882621249
+        }
+      }
+    },
+    "title-underline": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FDD2BC",
+          "position": 0
+        },
+        {
+          "color": "#D3B692",
+          "position": 1
+        }
+      ],
+      "$description": "夜间不变。彩色不变，氛围背景由ImageDim统一压暗。 按背景图压暗与彩色不变规则处理。 2026-11-17用户明确确认03保留原稿业务色。",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule",
+          "angle": 90
+        }
+      }
+    },
+    "action-text": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "按业务色不变规则处理，夜间不变。2026-11-17用户明确确认03/04保留原稿业务色。已记录原稿白字在金色最浅色标上的对比度1.42:1；按用户确认保留该具体组合，不改通用对比度标准。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 操作文字",
+          "provisional": true,
+          "darkBasis": "rule",
+          "darkSpecOverride": "#FFFFFF → #1F1F1F"
+        }
+      }
+    }
+  }
+}

@@ -1,3 +1,7 @@
+import {floatingActionContract} from './floating-action/floating-action.contract.js'
+import {productImageContract} from './product-image/product-image.contract.js'
+import {guideBubbleContract} from './guide-bubble/guide-bubble.contract.js'
+import {emptyStateContract} from './empty-state/empty-state.contract.js'
 // node 安全入口（`@ddmc-ds/ui/contracts`）：只导出组件契约、契约辅助函数与不依赖 antd-mobile/CSS
 // 的取值工具，给纯 node 端工具用（阶段方案 §6 的清单生成脚本 `pnpm manifest`、页面校验器等；
 // 这些跑在 tsx/node 里，没有 Vite 的转换管线，帮不上 CSS/antd-mobile 的忙）。
@@ -83,6 +87,10 @@ export {
 
 /** 本包全部组件的契约；`src/index.ts` 的 `contracts` 直接从这里重新导出，不重复维护第二份数组 */
 export const contracts: Contract<ZodRawShape>[] = [
+  floatingActionContract,
+ productImageContract,
+ guideBubbleContract,
+ emptyStateContract,
   iconContract,
   squircleContract,
   badgeContract,
@@ -114,3 +122,5 @@ export const contracts: Contract<ZodRawShape>[] = [
   imageViewerContract,
   infiniteScrollContract,
 ]
+
+export {floatingActionContract}

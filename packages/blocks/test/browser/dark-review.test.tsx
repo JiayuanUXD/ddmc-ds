@@ -145,7 +145,7 @@ describe('购物车商品行与结算栏（Figma J8ggVhfJYKHceGctw21hOo 505:2879
     expect(bgOf(block.querySelector('.bg-card')!)).toBe(rgb('#1F1F1F'))
     expect(colorOf(byText(block, '崇明生态草莓 500g 精装盒'))).toBe(rgb('#F9F9F9'))
     expect(colorOf(byText(block, '500g/盒'))).toBe(rgb('#999999'))
-    expect(colorOf(byText(block, '29'))).toBe(rgb('#FF3133'))
+    expect(colorOf(byText(block, '29.9'))).toBe(rgb('#FF3133'))
     expect(bgOf(block.querySelector('[role="checkbox"][aria-checked="true"] span.rounded-full, [aria-checked="true"] span.rounded-full')!)).toBe(rgb('#00B740'))
   })
 

@@ -15,3 +15,11 @@
 ## 修改画板对齐
 
 按 Figma qnVwwUMzep6qH9JTRcfC4m 4374:42693 换用原始矢量字形，移除预览下方的演示计数。
+
+## 间接使用的设计变量
+
+`frenzy-section.banner-height`、`frenzy-section.banner-width`、`frenzy-section.header-height`、`frenzy-section.warm-wash`、`frenzy-section.wash`：由共享 FrenzyFloor 实现引用，用于两个疯抢楼层。
+
+## 已登记、尚未使用的设计变量
+
+`frenzy-section.tab-width`：分类固定宽原稿的覆盖记录，当前分类宽度随设备容器。

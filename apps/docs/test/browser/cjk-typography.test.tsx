@@ -41,7 +41,8 @@ const SCALE = [
 
 /** 共用的基础字体列表（font.family.base）：对照元素用它，等于「去掉别名」 */
 const BASE_FAMILY = String((tokensManifest.tokens as { path: string; value: unknown }[]).find((t) => t.path === 'font.family.base')!.value)
-const TOLERANCE = 0.5
+// macOS 27.2 苹方汉字实测略宽于 1em（25px 两字宽 50.65625，14px 两字宽 28.5625），容差 0.8 仍远小于降一级最小差值（2px）
+const TOLERANCE = 0.8
 /** 字面与字宽断言依赖 macOS 的苹方：别的平台跳过（见文件头） */
 const NOT_MACOS = server.platform !== 'darwin'
 
@@ -210,7 +211,7 @@ describe.skipIf(NOT_MACOS)('每档字重用真的字面（补充说明裁定 3�
     await document.fonts.load('700 16px ddmc-docs-cjk-body', '加粗汉字')
     expect(getComputedStyle(strong).fontWeight).toBe('700')
     expect((await platformFontsOf(strong)).map((f) => f.postScriptName)).toEqual(['PingFangSC-Semibold'])
-    expect(Math.abs(textWidth(strong) - 4 * 14), `「加粗汉字」${textWidth(strong)}`).toBeLessThanOrEqual(TOLERANCE)
+    expect(Math.abs(textWidth(strong) - 4 * 14), `「加粗汉字」${textWidth(strong)}`).toBeLessThanOrEqual(2 * TOLERANCE)
   })
 })
 

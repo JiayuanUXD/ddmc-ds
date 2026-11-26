@@ -2,6 +2,16 @@ import { frenzyMindPriceBlock } from './frenzy-mind-price/index.js'
 import { demos as frenzyMindPriceDemos } from './frenzy-mind-price/frenzy-mind-price.demos.js'
 import { frenzyFlashSaleBlock } from './frenzy-flash-sale/index.js'
 import { demos as frenzyFlashSaleDemos } from './frenzy-flash-sale/frenzy-flash-sale.demos.js'
+import { cartFrequentPurchaseBlock } from './cart-frequent-purchase/index.js'
+import { demos as cartFrequentPurchaseDemos } from './cart-frequent-purchase/cart-frequent-purchase.demos.js'
+import {cartExchangeBlock} from './cart-exchange/index.js'
+import {demos as cartExchangeDemos} from './cart-exchange/cart-exchange.demos.js'
+import {searchHeaderBlock} from './search-header/index.js'
+import {demos as searchHeaderDemos} from './search-header/search-header.demos.js'
+import {searchContentBlock} from './search-content/index.js'
+import {demos as searchContentDemos} from './search-content/search-content.demos.js'
+import {searchTemplate} from './templates/search/index.js'
+import {demos as searchTemplateDemos} from './templates/search/search.demos.js'
 import type { Demo } from '@ddmc-ds/ui'
 import { bottomActionBarBlock } from './bottom-action-bar/index.js'
 import { demos as bottomActionBarDemos } from './bottom-action-bar/bottom-action-bar.demos.js'
@@ -102,6 +112,7 @@ export * from './contracts.js'
 export {
   frenzyMindPriceBlock,
   frenzyFlashSaleBlock,
+  cartFrequentPurchaseBlock,
   productGalleryBlock,
   productSummaryBlock,
   promoBarBlock,
@@ -159,6 +170,8 @@ export {
  * 类型安全的，不需要在消费端（`@ddmc-ds/page`）再做任何逐项转换。
  */
 export const blocks: Record<string, Block<any>> = {
+  SearchHeader: searchHeaderBlock,
+  SearchContent: searchContentBlock,
   ProductGallery: productGalleryBlock,
   ProductSummary: productSummaryBlock,
   PromoBar: promoBarBlock,
@@ -185,6 +198,8 @@ export const blocks: Record<string, Block<any>> = {
   CategoryView: categoryViewBlock,
   CartHeader: cartHeaderBlock,
   CartItemGroup: cartItemGroupBlock,
+  CartFrequentPurchase: cartFrequentPurchaseBlock,
+  CartExchange: cartExchangeBlock,
   CartSettleBar: cartSettleBarBlock,
   ProfileHeader: profileHeaderBlock,
   ProfileBenefitBar: profileBenefitBarBlock,
@@ -208,6 +223,7 @@ export const blocks: Record<string, Block<any>> = {
 
 /** 骨架注册表键（primary、secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
 export const templates: Record<string, Template<any>> = {
+  search: searchTemplate,
   primary: primaryTemplate,
   secondary: secondaryTemplate,
   sheet: sheetTemplate,
@@ -215,6 +231,9 @@ export const templates: Record<string, Template<any>> = {
 
 /** 楼层/骨架契约名 → 该楼层/骨架的示例列表 */
 export const demos: Record<string, Demo[]> = {
+  SearchHeader:searchHeaderDemos,
+  SearchContent:searchContentDemos,
+  SearchTemplate:searchTemplateDemos,
   ProductGallery: productGalleryDemos,
   ProductSummary: productSummaryDemos,
   PromoBar: promoBarDemos,
@@ -241,6 +260,8 @@ export const demos: Record<string, Demo[]> = {
   CategoryView: categoryViewDemos,
   CartHeader: cartHeaderDemos,
   CartItemGroup: cartItemGroupDemos,
+  CartFrequentPurchase: cartFrequentPurchaseDemos,
+  CartExchange: cartExchangeDemos,
   CartSettleBar: cartSettleBarDemos,
   ProfileHeader: profileHeaderDemos,
   ProfileBenefitBar: profileBenefitBarDemos,
@@ -264,3 +285,5 @@ export const demos: Record<string, Demo[]> = {
   SecondaryTemplate: secondaryTemplateDemos,
   SheetTemplate: sheetTemplateDemos,
 }
+
+export {searchHeaderBlock,searchContentBlock,searchTemplate}

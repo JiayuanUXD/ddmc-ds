@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { defineContract } from '../contract/index.js'
 import { stepperMeta } from './stepper.meta.js'
 
-const SIZES = ['large', 'small'] as const
+const SIZES = ['large', 'small', 'compact'] as const
 
 /** CONVENTIONS.md §1：onChange 的载荷，对象参数，不是位置参数 */
 export const stepperOnChangePayload = z.object({ value: z.number().meta({ label: '变化后的数量' }) })
@@ -19,7 +19,7 @@ export const stepperContract = defineContract({
     variant: z.enum(['default', 'shopping']).optional().meta({ label: '样式', description: 'default=通用大/小两型；shopping=导购链路加购后数量控件，按钮 22px、绿色减号描边与实心加号，导购与购物车共用；业务上限由 max 显式传入' }),
     size: z.enum(SIZES).optional().meta({
       label: '类型',
-      description: 'Figma variant「类型」：large=大（自由浮动，间距充裕场景，默认），small=小（三格合一分段边框，紧凑列表/卡片内嵌）；仅 default 变体生效',
+      description: 'Figma variant「类型」：large=大（自由浮动，间距充裕场景，默认），small=小（三格合一分段边框，紧凑列表/卡片内嵌）；compact=新版79宽固定数字格和原生数量输入；仅 default 变体生效',
     }),
     value: z.number().optional().meta({
       label: '数量（受控）',
@@ -60,6 +60,9 @@ export const stepperContract = defineContract({
     },
   ],
   variants: [
+    {name:'compact',label:'紧凑·新版购物车',props:{size:'compact',value:1}},
+    {name:'compact-long',label:'紧凑·长数量',props:{size:'compact',value:12222}},
+    {name:'compact-editing',label:'紧凑·点击数字输入',props:{size:'compact',value:122}},
     { name: 'shopping', label: '导购·加购后', props: { variant: 'shopping', value: 1, min: 0, max: 9 } },
     { name: 'shopping-flow', label: '导购·加购入口与步进器切换', props: { variant: 'shopping', value: 1, min: 0, max: 5 } },
     { name: 'default', label: '大·默认', props: { size: 'large', value: 5 } },

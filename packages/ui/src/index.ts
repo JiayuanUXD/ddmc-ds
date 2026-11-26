@@ -1,3 +1,11 @@
+import {floatingActionDemos} from './floating-action/index.js'
+export * from './floating-action/index.js'
+import {productImageDemos} from './product-image/index.js'
+export * from './product-image/index.js'
+import {guideBubbleDemos} from './guide-bubble/index.js'
+export * from './guide-bubble/index.js'
+import {emptyStateDemos} from './empty-state/index.js'
+export * from './empty-state/index.js'
 import type { Demo } from './contract/index.js'
 import { badgeDemos } from './badge/index.js'
 import { buttonDemos } from './button/index.js'
@@ -70,6 +78,10 @@ export { contracts } from './contracts.js'
 
 /** 组件英文名 → 该组件的示例列表 */
 export const demos: Record<string, Demo[]> = {
+ FloatingAction:floatingActionDemos,
+  ProductImage:productImageDemos,
+ GuideBubble:guideBubbleDemos,
+ EmptyState:emptyStateDemos,
   Icon: iconDemos,
   Squircle: squircleDemos,
   Badge: badgeDemos,

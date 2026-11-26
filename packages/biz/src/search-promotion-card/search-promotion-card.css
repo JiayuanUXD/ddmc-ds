@@ -1,0 +1,3 @@
+.ddmc-search-promotion-scroll { scrollbar-width: none; }
+.ddmc-search-promotion-scroll::-webkit-scrollbar { display: none; }
+.ddmc-search-promotion-list .adm-swiper-slide { height: auto; }
