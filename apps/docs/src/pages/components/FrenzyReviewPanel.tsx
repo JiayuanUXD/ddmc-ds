@@ -8,7 +8,7 @@ import { DocsHeading } from '../../layout/DocsHeading.js'
 import { ExampleCard } from './ExampleCard.js'
 
 const groups = [
-  { label: '组件', items: ['FrenzyHeader', 'FrenzyFlipEntry', 'FrenzyCategoryTabs', 'FrenzySectionTitle', 'FrenzyCountdown'] },
+  { label: '组件', items: ['FrenzyHeader', 'FrenzyFlipEntry', 'FrenzyCategoryTabs', 'FrenzyCountdown'] },
   { label: '楼层', items: ['FrenzyMindPrice', 'FrenzyFlashSale'] },
 ]
 const names = groups.flatMap(group => group.items)
@@ -30,7 +30,7 @@ export default function FrenzyReviewPanel() {
   const detail = loaded?.name === nav.name ? loaded : undefined
   return <section className="docs-section">
     <DocsHeading level={2} id="frenzy-review" className="docs-text-h2 docs-fg">其他组件与楼层</DocsHeading>
-    <p className="docs-text-body docs-fg-muted">共 5 个组件、2 个楼层。按下面的顺序逐项查看和优化；楼层中的商品继续复用已确认的商卡。</p>
+    <p className="docs-text-body docs-fg-muted">共 4 个组件、2 个楼层。按下面的顺序逐项查看和优化；楼层中的商品继续复用已确认的商卡。</p>
     <nav aria-label="选择待优化的组件或楼层" style={{ display: 'flex', flexDirection: 'column', gap: vars.space['12'], marginBlock: vars.space['24'] }}>
       {groups.map(group => <div key={group.label} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: vars.space['9'] }}>
         <span className="docs-text-label docs-fg-muted">{group.label}</span>
