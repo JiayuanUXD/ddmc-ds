@@ -23,6 +23,36 @@ describe('FrenzyProductCard 独立交互目标', () => {
     expect(onBuyPress).toHaveBeenCalledExactlyOnceWith({ title: product.title, price: product.price })
     expect(onPress).not.toHaveBeenCalled()
   })
+  it.each(['frenzy', 'standard', 'member'] as const)('泳道卡 %s 的图片与标题共用导航，购买热区不串到导航', async (compactPriceStyle) => {
+    const onPress = vi.fn(), onBuyPress = vi.fn()
+    const screen = await render(<FrenzyProductCard {...product} compactPriceStyle={compactPriceStyle} onPress={onPress} onBuyPress={onBuyPress} />)
+    const navigation = screen.getByRole('button', { name: `查看${product.title}`, exact: true })
+    const title = screen.container.querySelector('[data-part="product-title"]')!
+    const image = screen.container.querySelector('img')!
+    for (const visual of [image, title]) {
+      const rect = visual.getBoundingClientRect(), target = navigation.element().getBoundingClientRect()
+      await navigation.click({ position: { x: rect.left + rect.width / 2 - target.left, y: rect.top + rect.height / 2 - target.top } })
+    }
+    expect(onPress).toHaveBeenCalledTimes(2)
+    expect(screen.container.querySelectorAll('button[aria-label^="查看"]')).toHaveLength(1)
+    const buy = screen.getByRole('button', { name: `${compactPriceStyle === 'frenzy' ? '抢购' : '加购'}${product.title}`, exact: true })
+    // 点在图标左侧的透明热区，验证用户实际点击会落在购买入口。
+    await buy.click({ position: { x: -8, y: 8 } })
+    expect(onBuyPress).toHaveBeenCalledExactlyOnceWith({ title: product.title, price: product.price })
+    expect(onPress).toHaveBeenCalledTimes(2)
+  })
+  it.each(['frenzy', 'standard', 'member'] as const)('并排泳道卡 %s 的购买热区不伸进下一张商品卡', async (compactPriceStyle) => {
+    const buy = vi.fn(), view = vi.fn()
+    const screen = await render(<div style={{ display: 'flex' }}>{['左侧商品', '右侧商品'].map(title => <FrenzyProductCard key={title} {...product} title={title} compactPriceStyle={compactPriceStyle} onPress={view} onBuyPress={buy} />)}</div>)
+    const left = screen.getByRole('button', { name: `${compactPriceStyle === 'frenzy' ? '抢购' : '加购'}左侧商品`, exact: true }).element()
+    const rect = left.getBoundingClientRect(), pseudo = getComputedStyle(left, '::before')
+    const halfHeight = parseFloat(pseudo.height) / 2
+    for (const [x, y] of [[rect.right - 1, rect.top + rect.height / 2 - halfHeight + 1], [rect.right - 1, rect.top + rect.height / 2 + halfHeight - 1]]) {
+      const target = document.elementFromPoint(x, y)
+      expect(left === target || left.contains(target), '购买热区右侧仍命中本卡购买按钮').toBe(true)
+    }
+    expect(screen.container.querySelectorAll('button button')).toHaveLength(0)
+  })
   it('列表卡抢购可以通过键盘激活', async () => {
     const onBuyPress = vi.fn()
     await render(<FrenzyProductCard {...product} layout="list" onBuyPress={onBuyPress} />)

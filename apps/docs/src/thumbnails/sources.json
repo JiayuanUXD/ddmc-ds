@@ -10,7 +10,7 @@
   "environment": {
     "platform": "darwin",
     "arch": "arm64",
-    "osRelease": "27.2.0",
+    "osRelease": "24.6.0",
     "playwright": "1.63.0",
     "chromium": "153.0.8010.12"
   },
@@ -1971,16 +1971,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-mind-price-default-chromium-darwin.png",
       "demoHash": "2e3807f5b5f54ec02f3b44dd72bd73853692be11af733cbaa0a5b8a8fdd4eb79",
-      "baselineHash": "2a274c398eaa9f8cf6f8bac24e2527075fdfc250ac9766039df55d7c48ce9561",
+      "baselineHash": "a4cfb4fc9b7a55cba9e3f695a0d5692ac167166b50acc62e77e8f70ec59b90aa",
       "pixelWidth": 1071,
-      "pixelHeight": 543,
-      "webpHash": "a1679860afd29b72ad9438f33c3428578a8179002f5b436ab7326407fe307da9",
+      "pixelHeight": 585,
+      "webpHash": "1d71efc7f2b8c8c7a1575bd7a66f56d3bb797fa8fc957763ba319e78a0752f7f",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-mind-price-default-dark-chromium-darwin.png",
-        "baselineHash": "c88da0769bc4539d14aee4def506a98cd5722d0e9bc9a73afbd8b7392c1458f0",
+        "baselineHash": "40966bf1ca262d3c7a4b0ad8921ac7834ffa1a1e795d47be49da2abc4ae5dcf5",
         "pixelWidth": 1071,
-        "pixelHeight": 543,
-        "webpHash": "845203f61866b628cfbe1f2f34cb871ac3fcab2b3de8968e496028c57aa4bb82"
+        "pixelHeight": 585,
+        "webpHash": "626f2a8ae53cb3ec29aadac9d66d6b56f8c3a745cfa1fac7245723b71371c4fa"
       }
     },
     "FrenzyProductCard": {
@@ -2003,16 +2003,16 @@
       "demo": "default",
       "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-section-title-default-chromium-darwin.png",
       "demoHash": "5821e7608477f9b774bc720115aea875999c45021b9b2feadde8a0d80da18c88",
-      "baselineHash": "e444b9ccd3c4172aa3ba2b50e163358dd34f516709687751391a4e230887a8c9",
+      "baselineHash": "3239448a6ea87783b6680ce4058e1a7a4fdcc87f6649a982e9d6091c79b480d4",
       "pixelWidth": 1113,
       "pixelHeight": 48,
-      "webpHash": "963bab03a48e00f6d3998900510a4dcca28a982b808dcc97098c18bbc48052d3",
+      "webpHash": "47265a4c83ac8d79710bedae87c14dd6ba91aaf7b28b25988bc1add90e82f592",
       "dark": {
         "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-section-title-default-dark-chromium-darwin.png",
-        "baselineHash": "be26193f838975ba7f110748d18f4bde76edd4c9cca9c72ce4b9de7611729f08",
+        "baselineHash": "bc3bdbf98fdf862c8368a0a6e3d914bbd8ab6da5154132a4cea8c02383cf7a2f",
         "pixelWidth": 1113,
         "pixelHeight": 48,
-        "webpHash": "a72eb14ba45f6c02f88b6ce82f57d8543f6205988c1fae00edc08d79a6ddaedc"
+        "webpHash": "d1a43ea20291f408e891bba1928c39f022f69707af785092107ed1810a508158"
       }
     }
   }
