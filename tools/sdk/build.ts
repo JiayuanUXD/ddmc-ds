@@ -4,13 +4,14 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { build } from 'vite'
+import { build, esmExternalRequirePlugin } from 'vite'
 import { scopeSdkCss } from './scope-css.js'
 
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)))
 const OUT = path.join(ROOT, 'dist-sdk')
 const DIST = path.join(OUT, 'dist')
 const CATALOG = path.join(DIST, 'catalog')
+const CLIENT_EXTERNAL = [/^react($|\/)/, /^react-dom($|\/)/, /^zod($|\/)/]
 
 const PAGE_CATEGORIES: Record<string, string> = {
   home: '导购核心',
@@ -72,7 +73,7 @@ async function buildBundle() {
   await build({
     root: ROOT,
     configFile: false,
-    plugins: [tailwindcss(), react()],
+    plugins: [tailwindcss(), react(), esmExternalRequirePlugin({ external: CLIENT_EXTERNAL }) as never],
     build: {
       outDir: DIST,
       emptyOutDir: false,
@@ -84,7 +85,6 @@ async function buildBundle() {
         fileName: () => 'client.mjs',
       },
       rollupOptions: {
-        external: ['react', 'react-dom', 'react/jsx-runtime', 'zod'],
         output: {
           assetFileNames: (asset) => (asset.name?.endsWith('.css') ? 'styles.css' : 'assets/[name]-[hash][extname]'),
         },
@@ -113,7 +113,7 @@ async function buildBundle() {
         fileName: () => 'contracts.mjs',
       },
       rollupOptions: {
-        external: ['zod'],
+        external: ['react', 'zod'],
       },
     },
   })
@@ -224,7 +224,7 @@ export function hasBasePage(id) {
     `import type { ZodType } from 'zod'
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json }
 export interface ContentSource { mocks: Record<string, unknown>; assetUrl: (path: string) => string | undefined }
-export interface Issue { code: string; level: 'error' | 'warning'; path: string; message: string }
+export interface Issue { code: string; level: 'error' | 'warning'; path: string; message: string; hint?: string }
 export interface BlockEntry { id: string; type: string; props?: Record<string, Json>; visible?: boolean | { $var: string }; on?: Record<string, unknown[]> }
 export interface PageConfig {
   $schema?: string; id: string; title: string; dsVersion: string; source?: string;
@@ -242,8 +242,8 @@ export declare const blockContracts: Record<string, BlockContract>
 export declare const templateContracts: ContractRegistry['templates']
 export declare const pageConfigSchema: ZodType<PageConfig>
 export declare const blockEntrySchema: ZodType<BlockEntry>
-export declare function validatePage(config: PageConfig, registry: ContractRegistry, content: ContentSource): Issue[]
-export declare function resolveRefs(value: unknown, ctx: { content: ContentSource; vars?: Record<string, unknown>; event?: Record<string, unknown> }): unknown
+export declare function validatePage(config: unknown, registry: ContractRegistry, content: ContentSource): Issue[]
+export declare function resolveRefs(value: unknown, ctx: { content: ContentSource; vars: Record<string, unknown>; event?: Record<string, unknown> }): unknown
 export declare function lookupMock(mocks: Record<string, unknown>, key: string): unknown
 export declare function refOf(value: unknown): { kind: '$mock' | '$asset' | '$var' | '$event'; key: string } | null
 export declare function applyState(config: PageConfig, state?: string): { vars: Record<string, unknown>; patch: Record<string, Record<string, unknown>>; overlay?: string }
@@ -260,6 +260,7 @@ export declare function propPathLabel(type: string, prop: string): string
     `import type { ReactElement, ReactNode } from 'react'
 import type { ContentSource, Issue, PageConfig } from './contracts'
 export interface Registry { blocks: Record<string, unknown>; templates: Record<string, unknown> }
+export interface DeviceShellProps { children: ReactNode }
 export interface PageViewProps {
   config: PageConfig
   registry: Registry
@@ -271,8 +272,8 @@ export interface PageViewProps {
 }
 export declare const registry: Registry
 export declare function PageView(props: PageViewProps): ReactElement
-export declare function DeviceShell(props: { children: ReactNode }): ReactElement
-export declare function showToast(text: string): void
+export declare function DeviceShell(props: DeviceShellProps): ReactElement
+export declare function showToast(text: string, options?: Record<string, unknown>): void
 `,
     'utf8',
   )
