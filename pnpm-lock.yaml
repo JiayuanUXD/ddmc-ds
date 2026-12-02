@@ -505,6 +505,9 @@ importers:
       '@ddmc-ds/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      postcss:
+        specifier: ^8.5.28
+        version: 8.5.28
       react:
         specifier: ^19.3.0
         version: 19.3.0

@@ -12,6 +12,7 @@
     "@ddmc-ds/page": "workspace:*",
     "@ddmc-ds/tokens": "workspace:*",
     "@ddmc-ds/ui": "workspace:*",
+    "postcss": "^8.5.28",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "zod": "^4.6.0"
