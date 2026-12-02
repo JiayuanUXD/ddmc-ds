@@ -23,6 +23,7 @@
     "export": "pnpm --filter @ddmc-ds/export exec tsx scripts/export.ts",
     "docs:dev": "pnpm --filter @ddmc-ds/docs dev",
     "docs:build": "pnpm --filter @ddmc-ds/docs build",
-    "docs:thumbnails": "pnpm --filter @ddmc-ds/docs thumbnails"
+    "docs:thumbnails": "pnpm --filter @ddmc-ds/docs thumbnails",
+    "build:sdk": "pnpm --filter @ddmc-ds/sdk-builder run build"
   }
 }
