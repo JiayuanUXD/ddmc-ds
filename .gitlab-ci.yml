@@ -24,8 +24,9 @@ workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_PIPELINE_SOURCE == "push"
-    # 在 GitLab 上手动点「运行流水线」
+    # 在 GitLab 上手动点「运行流水线」或 CLI 触发
     - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == "api"
 
 stages:
   - gates
@@ -92,6 +93,9 @@ sync_museai:
     - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == "main"
       when: on_success
       allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "main"
+      when: on_success
+      allow_failure: true
     - when: never
   interruptible: true
   timeout: 20m
@@ -138,6 +142,9 @@ sync_museai:
       when: on_success
       allow_failure: true
     - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == "main"
+      when: on_success
+      allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "main"
       when: on_success
       allow_failure: true
     - when: never

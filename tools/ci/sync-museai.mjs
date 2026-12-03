@@ -38,18 +38,25 @@ function run(cmd, args, { cwd = ROOT, env = {}, capture = false } = {}) {
   return result.stdout ?? ''
 }
 
+function normalizePem(content) {
+  const unescaped =
+    content.includes('\\n') && !content.includes('\n') ? content.replace(/\\n/g, '\n') : content
+  const normalized = unescaped.replace(/\r\n?/g, '\n').trim()
+  return `${normalized}\n`
+}
+
 function resolveDeployKeyContent() {
   const keyFile = process.env.MUSEAI_SSH_KEY_FILE?.trim()
   if (keyFile && fs.existsSync(keyFile)) {
-    return fs.readFileSync(keyFile, 'utf8')
+    return normalizePem(fs.readFileSync(keyFile, 'utf8'))
   }
   const raw = process.env.MUSEAI_SSH_KEY?.trim()
   if (!raw) return null
   if (!raw.includes('\n') && fs.existsSync(raw)) {
-    return fs.readFileSync(raw, 'utf8')
+    return normalizePem(fs.readFileSync(raw, 'utf8'))
   }
   const pem = raw.includes('-----BEGIN') ? raw : Buffer.from(raw, 'base64').toString('utf8')
-  return pem.endsWith('\n') ? pem : `${pem}\n`
+  return normalizePem(pem)
 }
 
 function listStagedPaths(museaiDir) {
@@ -62,12 +69,44 @@ function listStagedPaths(museaiDir) {
 
 function buildSshEnv(tmpDir) {
   const keyContent = resolveDeployKeyContent()
-  if (!keyContent) return {}
+  if (!keyContent) return { GIT_TERMINAL_PROMPT: '0' }
   const keyPath = path.join(tmpDir, 'museai_deploy_key')
   fs.writeFileSync(keyPath, keyContent, { mode: 0o600 })
   return {
-    GIT_SSH_COMMAND: `ssh -i ${JSON.stringify(keyPath)} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new`,
+    GIT_TERMINAL_PROMPT: '0',
+    GIT_SSH_COMMAND: [
+      'ssh',
+      `-i ${JSON.stringify(keyPath)}`,
+      '-o IdentitiesOnly=yes',
+      '-o BatchMode=yes',
+      '-o StrictHostKeyChecking=accept-new',
+      '-o ConnectTimeout=15',
+      '-o ServerAliveInterval=15',
+      '-o ServerAliveCountMax=3',
+    ].join(' '),
   }
+}
+
+function cloneWithFallback(sshEnv, museaiDir) {
+  const candidates = process.env.MUSEAI_REPO
+    ? [process.env.MUSEAI_REPO]
+    : [
+        'ssh://git@ssh.github.com:443/JiayuanUXD/museai.git',
+        'git@github.com:JiayuanUXD/museai.git',
+      ]
+  let lastError
+  for (const url of candidates) {
+    fs.rmSync(museaiDir, { recursive: true, force: true })
+    try {
+      run('git', ['clone', '--progress', '--depth=1', '--branch', museaiBranch, url, museaiDir], {
+        env: sshEnv,
+      })
+      return url
+    } catch (error) {
+      lastError = error
+    }
+  }
+  throw lastError
 }
 
 async function main() {
@@ -92,9 +131,7 @@ async function main() {
 
   try {
     const sshEnv = buildSshEnv(tmpDir)
-    run('git', ['clone', '--depth=1', '--branch', museaiBranch, museaiRepo, museaiDir], {
-      env: sshEnv,
-    })
+    const activeRepoUrl = cloneWithFallback(sshEnv, museaiDir)
 
     run('pnpm', ['sync:ddmc'], {
       cwd: museaiDir,
@@ -140,11 +177,11 @@ async function main() {
       return
     }
 
-    run('git', ['push', 'origin', `HEAD:${museaiBranch}`], {
+    run('git', ['push', '--progress', 'origin', `HEAD:${museaiBranch}`], {
       cwd: museaiDir,
       env: sshEnv,
     })
-    console.log(`\n[sync-museai] 已同步并推送至 ${museaiRepo} (${museaiBranch})：${message}`)
+    console.log(`\n[sync-museai] 已同步并推送至 ${activeRepoUrl} (${museaiBranch})：${message}`)
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true })
   }
