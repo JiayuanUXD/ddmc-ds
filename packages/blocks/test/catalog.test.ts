@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest'
 import { blockContracts, templateContracts } from '../src/contracts.js'
 import { demos } from '../src/index.js'
 
-const PORTAL_BASED_TEMPLATE_KEYS = new Set(['sheet'])
+const PORTAL_BASED_TEMPLATE_KEYS = new Set(['sheet', 'dialog'])
 
 const blockList = Object.values(blockContracts)
 const templateEntries = Object.entries(templateContracts)

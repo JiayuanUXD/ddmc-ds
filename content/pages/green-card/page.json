@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "green-card",
+  "title": "绿卡会员",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:43007（绿卡会员页）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "light"
+    }
+  },
+  "vars": {
+    "activeTab": "home",
+    "cartCount": 3
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "greenCardHeader",
+        "type": "GreenCardHeader",
+        "props": { "$mock": "green-card.header" },
+        "on": {
+          "back": [{ "action": "navigate", "to": "profile" }],
+          "cartPress": [{ "action": "navigate", "to": "cart" }],
+          "renewPress": [{ "action": "navigate", "to": "checkout" }],
+          "shortcutPress": [{ "action": "navigate", "to": "coupons" }]
+        }
+      },
+      {
+        "id": "greenCardBenefits",
+        "type": "GreenCardBenefits",
+        "props": {
+          "featured": { "$mock": "green-card.featured" },
+          "vipProducts": { "$mock": "green-card.vipProducts" },
+          "freePicks": { "$mock": "green-card.freePicks" },
+          "coupons": { "$mock": "green-card.coupons" },
+          "privileges": { "$mock": "green-card.privileges" }
+        },
+        "on": {
+          "productAdd": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已按绿卡专享价加入购物车" }
+          ],
+          "viewAllVip": [{ "action": "navigate", "to": "category" }],
+          "freePickPress": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已领取今日 0 元免费菜" }
+          ],
+          "couponClaim": [{ "action": "navigate", "to": "coupons" }],
+          "privilegePress": [{ "action": "navigate", "to": "customer-service" }]
+        }
+      }
+    ],
+    "footer": [
+      {
+        "id": "greenCardTabBar",
+        "type": "GreenCardTabBar",
+        "props": { "activeTab": { "$var": "activeTab" } },
+        "on": {
+          "tabChange": [{ "action": "set", "var": "activeTab", "value": { "$event": "tab" } }]
+        }
+      }
+    ]
+  },
+  "states": {
+    "home": {
+      "label": "绿卡首页",
+      "vars": { "activeTab": "home" }
+    },
+    "price": {
+      "label": "专享价页签",
+      "vars": { "activeTab": "price" }
+    }
+  },
+  "defaultState": "home"
+}

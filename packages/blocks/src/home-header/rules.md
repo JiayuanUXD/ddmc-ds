@@ -17,6 +17,7 @@
 | 状态栏 | `<StatusBar theme="light" />`（`@ddmc-ds/ui`），HomeHeader 最上方 | 高 `status-bar.height` 59px，时间文字白色 |
 | 定位地址栏 | `<LocationBar />` (`@ddmc-ds/biz`) + HomeHeaderActions | 地址/站点选择与福利中心、消息入口分开组合 |
 | 搜索框与扫码、AI入口 | `<SearchBar />` (`@ddmc-ds/biz`) | 推荐搜索词、扫码按钮、AI 快捷入口 |
+| 上滑吸顶态（`scrolled: true`） | Figma `AJikPirZmrpaP59L6Gqhnn 25699:12513`（首页-上滑后） | 左侧展示可约配送时效胶囊，右侧为绿边搜索框与搜索按钮，下方支持可选深色提示条 |
 | 上下及子项内边距 | `vars.space['9']` | `9px` 统一间距 |
 
 ## 事件交互
@@ -26,6 +27,7 @@
 - `search`: 触发热词/输入内容搜索，载荷 `{ keyword: string }`
 - `scan`: 点击扫码图标
 - `aiPress`: 点击左侧 AI 快捷入口
+- `promptPress`: 上滑吸顶态下点击底部提示条按钮
 
 ## 触控热区
 

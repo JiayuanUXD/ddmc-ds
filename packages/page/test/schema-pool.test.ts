@@ -5,7 +5,10 @@ function expand(node: unknown, defs: Record<string, unknown>): unknown {
   if (Array.isArray(node)) return node.map(value => expand(value, defs))
   if (!node || typeof node !== 'object') return node
   const obj = node as Record<string, unknown>
-  if (typeof obj.$ref === 'string' && obj.$ref.startsWith('#/$defs/')) return expand(defs[obj.$ref.slice('#/$defs/'.length)], defs)
+  if (typeof obj.$ref === 'string' && obj.$ref.startsWith('#/$defs/')) {
+    const id = obj.$ref.slice('#/$defs/'.length)
+    if (id in defs) return expand(defs[id], defs)
+  }
   return Object.fromEntries(Object.entries(obj).map(([key, value]) => [key, expand(value, defs)]))
 }
 

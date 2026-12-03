@@ -140,6 +140,18 @@
           }
         }
       }
+    },
+    "allCategories": {
+      "label": "分类聚合面板",
+      "overlay": "allCategories"
+    },
+    "l3Expanded": {
+      "label": "展开三级分类",
+      "overlay": "l3Expanded"
+    },
+    "bestMatch": {
+      "label": "最佳搭配弹窗",
+      "overlay": "bestMatch"
     }
   },
   "overlays": {
@@ -148,12 +160,107 @@
         "type": "sheet",
         "props": {
           "title": "全部分类",
-          "height": "max85",
-          "placeholder": "占位：全部分类面板本原型不实现（D-6：浮层保留并标注）"
+          "height": "max85"
         }
       },
       "slots": {
-        "content": []
+        "content": [
+          {
+            "id": "allCategoryPanel",
+            "type": "CategoryAllPanel",
+            "props": {
+              "selectedId": {
+                "$var": "categoryId"
+              },
+              "groups": {
+                "$mock": "category.allPanel.groups"
+              }
+            },
+            "on": {
+              "select": [
+                {
+                  "action": "set",
+                  "var": "categoryId",
+                  "value": {
+                    "$event": "id"
+                  }
+                },
+                {
+                  "action": "closeOverlay"
+                }
+              ],
+              "collapse": [
+                {
+                  "action": "closeOverlay"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "l3Expanded": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "全部分类标签",
+          "height": "auto"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "l3ExpandedPanel",
+            "type": "CategoryL3Expanded",
+            "props": {
+              "$mock": "category.l3Expanded"
+            },
+            "on": {
+              "select": [
+                {
+                  "action": "closeOverlay"
+                }
+              ],
+              "collapse": [
+                {
+                  "action": "closeOverlay"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "bestMatch": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "推荐搭配",
+          "height": "max85"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "bestMatchGrid",
+            "type": "RecommendMatchGrid",
+            "props": {
+              "$mock": "category.bestMatch"
+            },
+            "on": {
+              "productAdd": [
+                {
+                  "action": "increment",
+                  "var": "cartCount"
+                },
+                {
+                  "action": "toast",
+                  "text": "已加入购物车"
+                }
+              ]
+            }
+          }
+        ]
       }
     }
   }

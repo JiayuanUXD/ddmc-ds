@@ -18,6 +18,7 @@ import { pruneHtmlCustomProperties, type CssVariableReport } from './css-variabl
 import { collectPageIconNames, iconSubsetPlugin } from './icon-subset.js'
 import { imageCompressPlugin } from './images.js'
 import { ddmcPagePlugin, planPage } from './page-plugin.js'
+import { varsTreeShakePlugin } from './vars-treeshake.js'
 // 第三方许可声明（接手整修 B 第 3 项）：复用文档站的生成脚本（按构建模块图与 CSS 横幅取包、读包自带的许可证全文），只换开头说明
 import { NOTICES_FILE_NAME, thirdPartyNoticesPlugin } from '@ddmc-ds/third-party-notices'
 
@@ -135,6 +136,7 @@ export async function buildPage(repoRoot: string, appRoot: string, pageId: strin
         ddmcPagePlugin({ repoRoot, plan }),
         iconSubsetPlugin({ iconNames }),
         imageCompressPlugin(),
+        varsTreeShakePlugin(),
         // 放在 viteSingleFile 之前：它在 generateBundle 里把 JS/CSS 内联进 HTML，声明要在那之前看到各个 chunk 的模块图与 CSS 横幅
         thirdPartyNoticesPlugin({
           name: 'ddmc-export-third-party-notices',

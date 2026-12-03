@@ -1,0 +1,77 @@
+{
+  "heroItems": [
+    {
+      "id": "na-h1",
+      "image": { "$asset": "quality-love/hero-milk.jpg" },
+      "quote": "“肠胃亲和好吸收”",
+      "title": "叮咚V5有机A2β-酪蛋白4.0鲜牛奶 950mL/盒",
+      "price": "12.8",
+      "unit": "/份",
+      "originPrice": "14.76"
+    },
+    {
+      "id": "na-h2",
+      "image": { "$asset": "quality-love/hero-oyster.jpg" },
+      "quote": "TOP 鲜活人气榜第1名",
+      "title": "鲜活有机乳山净化生蚝 280g",
+      "price": "12.8",
+      "unit": "/份",
+      "originPrice": "16.90"
+    }
+  ],
+  "trialItems": [
+    { "id": "tr-1", "image": { "$asset": "quality-love/tab-yogurt.webp" }, "title": "希腊风味酸奶", "originPrice": "10.9" },
+    { "id": "tr-2", "image": { "$asset": "quality-love/tab-buns.webp" }, "title": "紫薯萌包", "originPrice": "10.9" },
+    { "id": "tr-3", "image": { "$asset": "quality-love/tab-organic.webp" }, "title": "有机小黄瓜", "originPrice": "10.9" },
+    { "id": "tr-4", "image": { "$asset": "quality-love/tab-lowgi.webp" }, "title": "低GI荞麦面", "originPrice": "10.9" }
+  ],
+  "tabs": [
+    { "key": "new", "label": "新品推荐" },
+    { "key": "season", "label": "11月正当时" },
+    { "key": "quality", "label": "品质上新" }
+  ],
+  "products": [
+    {
+      "id": "na-p1",
+      "title": "叮咚V5有机A2β-酪蛋白4.0鲜牛奶 950mL/盒",
+      "price": "12.80",
+      "unit": "/盒",
+      "benefitPoint": "原生高钙｜A2蛋白易吸收",
+      "image": { "$asset": "quality-love/hero-milk.jpg" },
+      "originPrice": "14.76",
+      "star": true,
+      "mktTags": [{ "type": "green", "text": "新品" }, { "type": "pink", "text": "好评率99%" }]
+    },
+    {
+      "id": "na-p2",
+      "title": "鲜活有机乳山净化生蚝 280g",
+      "price": "12.80",
+      "unit": "/份",
+      "benefitPoint": "蒸10分钟｜鲜活直达",
+      "image": { "$asset": "quality-love/hero-oyster.jpg" },
+      "originPrice": "16.90",
+      "mktTags": [{ "type": "green", "text": "新品" }]
+    },
+    {
+      "id": "na-p3",
+      "title": "简爱0蔗糖发酵乳 高钙原味 135g*4杯",
+      "price": "26.90",
+      "unit": "/组",
+      "benefitPoint": "0蔗糖｜生牛乳纯净发酵",
+      "image": { "$asset": "search/product-jianai0.png" },
+      "originPrice": "31.90",
+      "mktTags": [{ "type": "green", "text": "新品" }, { "type": "low-price", "text": "近14天低价" }]
+    },
+    {
+      "id": "na-p4",
+      "title": "光明如实酸奶 纯净发酵乳 135g*3杯",
+      "price": "21.90",
+      "unit": "/组",
+      "benefitPoint": "绵密拉丝｜100%生牛乳",
+      "image": { "$asset": "search/product-rushi.jpg" },
+      "originPrice": "25.90",
+      "star": true,
+      "mktTags": [{ "type": "green", "text": "新品" }]
+    }
+  ]
+}

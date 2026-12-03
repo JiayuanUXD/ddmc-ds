@@ -19,10 +19,29 @@ export const demos: Demo[] = [
             site: '唐镇站',
             hotword: '有机鸡蛋',
             showAi: true,
+            scrolled: false,
           },
           demoBlockContext('home-header-demo'),
         )}
       </div>
     ),
+  },
+  {
+    name: 'scrolled',
+    label: '上滑吸顶态',
+    render: () =>
+      homeHeaderBlock.render(
+        {
+          address: '张建创业工坊',
+          site: '唐镇站',
+          hotword: '母亲节鲜花',
+          showAi: false,
+          scrolled: true,
+          deliveryText: '可约09:30配送',
+          promptText: '今日满减已就绪，去精选好物看看',
+          promptAction: '去看看',
+        },
+        demoBlockContext('home-header-scrolled-demo'),
+      ),
   },
 ]

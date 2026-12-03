@@ -1,0 +1,56 @@
+{
+  "categories": [
+    { "id": "all", "label": "全部" },
+    { "id": "dairy", "label": "乳品烘焙" },
+    { "id": "frozen", "label": "冻品面点" },
+    { "id": "oil", "label": "粮油调味" },
+    { "id": "tea", "label": "围炉煮茶" },
+    { "id": "winter", "label": "冬日养生" },
+    { "id": "drink", "label": "酒水饮料" },
+    { "id": "hotpot", "label": "火锅到家" }
+  ],
+  "products": [
+    {
+      "id": "fd-p1",
+      "title": "元气森林气泡水 无糖乳酸菌味 480ml",
+      "price": "5.50",
+      "unit": "/瓶",
+      "benefitPoint": "0糖0脂｜满3件立享8折",
+      "image": { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+      "originPrice": "6.50",
+      "star": true,
+      "mktTags": [{ "type": "green", "text": "明日送达" }, { "type": "pink", "text": "特惠" }]
+    },
+    {
+      "id": "fd-p2",
+      "title": "简爱0蔗糖发酵乳 高钙原味 135g*4杯",
+      "price": "26.90",
+      "unit": "/组",
+      "benefitPoint": "生牛乳发酵｜凑单直降",
+      "image": { "$asset": "search/product-jianai0.png" },
+      "originPrice": "31.90",
+      "mktTags": [{ "type": "green", "text": "明日送达" }, { "type": "pink", "text": "特惠" }]
+    },
+    {
+      "id": "fd-p3",
+      "title": "简爱父爱配方酸奶 儿童吸吸装 100g*4袋",
+      "price": "19.90",
+      "unit": "/组",
+      "benefitPoint": "0添加蔗糖｜满3件8折",
+      "image": { "$asset": "search/product-fuaipf.jpg" },
+      "originPrice": "23.90",
+      "mktTags": [{ "type": "green", "text": "明日送达" }]
+    },
+    {
+      "id": "fd-p4",
+      "title": "光明如实酸奶 纯净发酵乳 135g*3杯",
+      "price": "21.90",
+      "unit": "/组",
+      "benefitPoint": "100%生牛乳｜满3件8折",
+      "image": { "$asset": "search/product-rushi.jpg" },
+      "originPrice": "25.90",
+      "star": true,
+      "mktTags": [{ "type": "pink", "text": "特惠" }]
+    }
+  ]
+}

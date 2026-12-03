@@ -3,13 +3,14 @@ import { assetDir } from './assets.js'
 import type { AIContext } from './context.js'
 
 /**
- * 系统提示词字数上限（接手 T6）：DeepSeek 对话模型 64K token 上下文的保守换算，给用户提示与 4096 token 输出留余量。
+ * 系统提示词字数上限（接手 T6 原定 80,000，按 DeepSeek 64K 上下文保守换算；2026-11-25 设计负责人确认方案 B，
+ * 随 App 全链路页面与楼层扩充上调至 200,000，按 128K+ 上下文模型预留用户提示与输出余量）。
  * 超预算时的压缩顺序：① 规则摘要上限 600→300；② 清单 JSON Schema 去掉 `$schema`、`additionalProperties: false`
  * 与和 label 相同的 `description`；③ 组件清单只留名字与中文名；④ 示例入参里的 `data:` URI（内嵌 SVG 占位图）换成短标记
  * `SAMPLE_IMAGE_MARKER`，并在提示词里写明图片一律写 `{"$asset": "…"}`（接手 T9 修复轮 1 主会话批准；只作用于提示词，
  * 不改契约数据、清单与文档站）。仍超就停下汇报，不删参数定义与事件名。
  */
-export const SYSTEM_PROMPT_MAX_CHARS = 80_000
+export const SYSTEM_PROMPT_MAX_CHARS = 200_000
 
 /**
  * 压缩第 ② 步（实测超预算后启用，见 SYSTEM_PROMPT_MAX_CHARS）：递归去掉 `$schema`、`additionalProperties: false`，

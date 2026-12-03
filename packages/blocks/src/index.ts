@@ -102,6 +102,98 @@ import { orderItemBlock } from './order-item/index.js'
 import { demos as orderItemDemos } from './order-item/order-item.demos.js'
 import { orderItemCorridorBlock } from './order-item-corridor/index.js'
 import { demos as orderItemCorridorDemos } from './order-item-corridor/order-item-corridor.demos.js'
+import { messageCenterHeaderBlock } from './message-center-header/index.js'
+import { demos as messageCenterHeaderDemos } from './message-center-header/message-center-header.demos.js'
+import { messageListBlock } from './message-list/index.js'
+import { demos as messageListDemos } from './message-list/message-list.demos.js'
+import { addressHeaderBlock } from './address-header/index.js'
+import { demos as addressHeaderDemos } from './address-header/address-header.demos.js'
+import { addressSectionListBlock } from './address-section-list/index.js'
+import { demos as addressSectionListDemos } from './address-section-list/address-section-list.demos.js'
+import { orderListHeaderBlock } from './order-list-header/index.js'
+import { demos as orderListHeaderDemos } from './order-list-header/order-list-header.demos.js'
+import { orderCardListBlock } from './order-card-list/index.js'
+import { demos as orderCardListDemos } from './order-card-list/order-card-list.demos.js'
+import { paySuccessHeaderBlock } from './pay-success-header/index.js'
+import { demos as paySuccessHeaderDemos } from './pay-success-header/pay-success-header.demos.js'
+import { paySuccessBenefitsBlock } from './pay-success-benefits/index.js'
+import { demos as paySuccessBenefitsDemos } from './pay-success-benefits/pay-success-benefits.demos.js'
+import { couponCenterHeaderBlock } from './coupon-center-header/index.js'
+import { demos as couponCenterHeaderDemos } from './coupon-center-header/coupon-center-header.demos.js'
+import { couponCenterListBlock } from './coupon-center-list/index.js'
+import { demos as couponCenterListDemos } from './coupon-center-list/coupon-center-list.demos.js'
+import { couponCenterFooterBlock } from './coupon-center-footer/index.js'
+import { demos as couponCenterFooterDemos } from './coupon-center-footer/coupon-center-footer.demos.js'
+import { reviewFilterHeaderBlock } from './review-filter-header/index.js'
+import { demos as reviewFilterHeaderDemos } from './review-filter-header/review-filter-header.demos.js'
+import { reviewFeedListBlock } from './review-feed-list/index.js'
+import { demos as reviewFeedListDemos } from './review-feed-list/review-feed-list.demos.js'
+import { serviceCenterHeaderBlock } from './service-center-header/index.js'
+import { demos as serviceCenterHeaderDemos } from './service-center-header/service-center-header.demos.js'
+import { serviceCenterBodyBlock } from './service-center-body/index.js'
+import { demos as serviceCenterBodyDemos } from './service-center-body/service-center-body.demos.js'
+import { serviceCenterFooterBlock } from './service-center-footer/index.js'
+import { demos as serviceCenterFooterDemos } from './service-center-footer/service-center-footer.demos.js'
+import { greenCardHeaderBlock } from './green-card-header/index.js'
+import { demos as greenCardHeaderDemos } from './green-card-header/green-card-header.demos.js'
+import { greenCardBenefitsBlock } from './green-card-benefits/index.js'
+import { demos as greenCardBenefitsDemos } from './green-card-benefits/green-card-benefits.demos.js'
+import { greenCardTabBarBlock } from './green-card-tab-bar/index.js'
+import { demos as greenCardTabBarDemos } from './green-card-tab-bar/green-card-tab-bar.demos.js'
+import { qualityChannelHeaderBlock } from './quality-channel-header/index.js'
+import { demos as qualityChannelHeaderDemos } from './quality-channel-header/quality-channel-header.demos.js'
+import { qualityChannelFeedBlock } from './quality-channel-feed/index.js'
+import { demos as qualityChannelFeedDemos } from './quality-channel-feed/quality-channel-feed.demos.js'
+import { aiButlerChatBlock } from './ai-butler-chat/index.js'
+import { demos as aiButlerChatDemos } from './ai-butler-chat/ai-butler-chat.demos.js'
+import { aiButlerInputBarBlock } from './ai-butler-input-bar/index.js'
+import { demos as aiButlerInputBarDemos } from './ai-butler-input-bar/ai-butler-input-bar.demos.js'
+import { frenzyHeroHeaderBlock } from './frenzy-hero-header/index.js'
+import { demos as frenzyHeroHeaderDemos } from './frenzy-hero-header/frenzy-hero-header.demos.js'
+import { frenzyDealListBlock } from './frenzy-deal-list/index.js'
+import { demos as frenzyDealListDemos } from './frenzy-deal-list/frenzy-deal-list.demos.js'
+import { newArrivalsHeaderBlock } from './new-arrivals-header/index.js'
+import { demos as newArrivalsHeaderDemos } from './new-arrivals-header/new-arrivals-header.demos.js'
+import { promoGatherHeaderBlock } from './promo-gather-header/index.js'
+import { demos as promoGatherHeaderDemos } from './promo-gather-header/promo-gather-header.demos.js'
+import { promoGatherFooterBlock } from './promo-gather-footer/index.js'
+import { demos as promoGatherFooterDemos } from './promo-gather-footer/promo-gather-footer.demos.js'
+import { homeModalCardBlock } from './home-modal-card/index.js'
+import { demos as homeModalCardDemos } from './home-modal-card/home-modal-card.demos.js'
+import { categoryAllPanelBlock } from './category-all-panel/index.js'
+import { demos as categoryAllPanelDemos } from './category-all-panel/category-all-panel.demos.js'
+import { categoryL3ExpandedBlock } from './category-l3-expanded/index.js'
+import { demos as categoryL3ExpandedDemos } from './category-l3-expanded/category-l3-expanded.demos.js'
+import { recommendMatchGridBlock } from './recommend-match-grid/index.js'
+import { demos as recommendMatchGridDemos } from './recommend-match-grid/recommend-match-grid.demos.js'
+import { orderAppendCardBlock } from './order-append-card/index.js'
+import { demos as orderAppendCardDemos } from './order-append-card/order-append-card.demos.js'
+import { orderMapBannerBlock } from './order-map-banner/index.js'
+import { demos as orderMapBannerDemos } from './order-map-banner/order-map-banner.demos.js'
+import { profileMemberHeaderBlock } from './profile-member-header/index.js'
+import { demos as profileMemberHeaderDemos } from './profile-member-header/profile-member-header.demos.js'
+import { skuSelectPanelBlock } from './sku-select-panel/index.js'
+import { demos as skuSelectPanelDemos } from './sku-select-panel/sku-select-panel.demos.js'
+import { productComboSectionBlock } from './product-combo-section/index.js'
+import { demos as productComboSectionDemos } from './product-combo-section/product-combo-section.demos.js'
+import { miniProductFeedBlock } from './mini-product-feed/index.js'
+import { demos as miniProductFeedDemos } from './mini-product-feed/mini-product-feed.demos.js'
+import { cartAmountDetailBlock } from './cart-amount-detail/index.js'
+import { demos as cartAmountDetailDemos } from './cart-amount-detail/cart-amount-detail.demos.js'
+import { cartGatherPanelBlock } from './cart-gather-panel/index.js'
+import { demos as cartGatherPanelDemos } from './cart-gather-panel/cart-gather-panel.demos.js'
+import { addressSelectSheetBlock } from './address-select-sheet/index.js'
+import { demos as addressSelectSheetDemos } from './address-select-sheet/address-select-sheet.demos.js'
+import { deliveryTimeSheetBlock } from './delivery-time-sheet/index.js'
+import { demos as deliveryTimeSheetDemos } from './delivery-time-sheet/delivery-time-sheet.demos.js'
+import { orderRemarkSheetBlock } from './order-remark-sheet/index.js'
+import { demos as orderRemarkSheetDemos } from './order-remark-sheet/order-remark-sheet.demos.js'
+import { checkoutItemsSheetBlock } from './checkout-items-sheet/index.js'
+import { demos as checkoutItemsSheetDemos } from './checkout-items-sheet/checkout-items-sheet.demos.js'
+import { draftBlockBlock } from './draft-block/index.js'
+import { demos as draftBlockDemos } from './draft-block/draft-block.demos.js'
+import { dialogTemplate } from './templates/dialog/index.js'
+import { demos as dialogTemplateDemos } from './templates/dialog/dialog.demos.js'
 
 export * from './contracts.js'
 
@@ -150,6 +242,35 @@ export {
   orderActionBarBlock,
   orderItemBlock,
   orderItemCorridorBlock,
+  messageCenterHeaderBlock,
+  messageListBlock,
+  addressHeaderBlock,
+  addressSectionListBlock,
+  orderListHeaderBlock,
+  orderCardListBlock,
+  paySuccessHeaderBlock,
+  paySuccessBenefitsBlock,
+  couponCenterHeaderBlock,
+  couponCenterListBlock,
+  couponCenterFooterBlock,
+  reviewFilterHeaderBlock,
+  reviewFeedListBlock,
+  serviceCenterHeaderBlock,
+  serviceCenterBodyBlock,
+  serviceCenterFooterBlock,
+  greenCardHeaderBlock,
+  greenCardBenefitsBlock,
+  greenCardTabBarBlock,
+  qualityChannelHeaderBlock,
+  qualityChannelFeedBlock,
+  aiButlerChatBlock,
+  aiButlerInputBarBlock,
+  frenzyHeroHeaderBlock,
+  frenzyDealListBlock,
+  newArrivalsHeaderBlock,
+  promoGatherHeaderBlock,
+  promoGatherFooterBlock,
+  draftBlockBlock,
   primaryTemplate,
   secondaryTemplate,
   sheetTemplate,
@@ -211,14 +332,60 @@ export const blocks: Record<string, Block<any>> = {
   OrderActionBar: orderActionBarBlock,
   OrderItem: orderItemBlock,
   OrderItemCorridor: orderItemCorridorBlock,
+  MessageCenterHeader: messageCenterHeaderBlock,
+  MessageList: messageListBlock,
+  AddressHeader: addressHeaderBlock,
+  AddressSectionList: addressSectionListBlock,
+  OrderListHeader: orderListHeaderBlock,
+  OrderCardList: orderCardListBlock,
+  PaySuccessHeader: paySuccessHeaderBlock,
+  PaySuccessBenefits: paySuccessBenefitsBlock,
+  CouponCenterHeader: couponCenterHeaderBlock,
+  CouponCenterList: couponCenterListBlock,
+  CouponCenterFooter: couponCenterFooterBlock,
+  ReviewFilterHeader: reviewFilterHeaderBlock,
+  ReviewFeedList: reviewFeedListBlock,
+  ServiceCenterHeader: serviceCenterHeaderBlock,
+  ServiceCenterBody: serviceCenterBodyBlock,
+  ServiceCenterFooter: serviceCenterFooterBlock,
+  GreenCardHeader: greenCardHeaderBlock,
+  GreenCardBenefits: greenCardBenefitsBlock,
+  GreenCardTabBar: greenCardTabBarBlock,
+  QualityChannelHeader: qualityChannelHeaderBlock,
+  QualityChannelFeed: qualityChannelFeedBlock,
+  AiButlerChat: aiButlerChatBlock,
+  AiButlerInputBar: aiButlerInputBarBlock,
+  FrenzyHeroHeader: frenzyHeroHeaderBlock,
+  FrenzyDealList: frenzyDealListBlock,
+  NewArrivalsHeader: newArrivalsHeaderBlock,
+  PromoGatherHeader: promoGatherHeaderBlock,
+  PromoGatherFooter: promoGatherFooterBlock,
+  HomeModalCard: homeModalCardBlock,
+  CategoryAllPanel: categoryAllPanelBlock,
+  CategoryL3Expanded: categoryL3ExpandedBlock,
+  RecommendMatchGrid: recommendMatchGridBlock,
+  OrderAppendCard: orderAppendCardBlock,
+  OrderMapBanner: orderMapBannerBlock,
+  ProfileMemberHeader: profileMemberHeaderBlock,
+  SkuSelectPanel: skuSelectPanelBlock,
+  ProductComboSection: productComboSectionBlock,
+  MiniProductFeed: miniProductFeedBlock,
+  CartAmountDetail: cartAmountDetailBlock,
+  CartGatherPanel: cartGatherPanelBlock,
+  AddressSelectSheet: addressSelectSheetBlock,
+  DeliveryTimeSheet: deliveryTimeSheetBlock,
+  OrderRemarkSheet: orderRemarkSheetBlock,
+  CheckoutItemsSheet: checkoutItemsSheetBlock,
+  DraftBlock: draftBlockBlock,
 }
 
-/** 骨架注册表键（primary、secondary、sheet）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
+/** 骨架注册表键（primary、secondary、sheet、dialog）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
 export const templates: Record<string, Template<any>> = {
   search: searchTemplate,
   primary: primaryTemplate,
   secondary: secondaryTemplate,
   sheet: sheetTemplate,
+  dialog: dialogTemplate,
 }
 
 /** 楼层/骨架契约名 → 该楼层/骨架的示例列表 */
@@ -271,9 +438,55 @@ export const demos: Record<string, Demo[]> = {
   OrderActionBar: orderActionBarDemos,
   OrderItem: orderItemDemos,
   OrderItemCorridor: orderItemCorridorDemos,
+  MessageCenterHeader: messageCenterHeaderDemos,
+  MessageList: messageListDemos,
+  AddressHeader: addressHeaderDemos,
+  AddressSectionList: addressSectionListDemos,
+  OrderListHeader: orderListHeaderDemos,
+  OrderCardList: orderCardListDemos,
+  PaySuccessHeader: paySuccessHeaderDemos,
+  PaySuccessBenefits: paySuccessBenefitsDemos,
+  CouponCenterHeader: couponCenterHeaderDemos,
+  CouponCenterList: couponCenterListDemos,
+  CouponCenterFooter: couponCenterFooterDemos,
+  ReviewFilterHeader: reviewFilterHeaderDemos,
+  ReviewFeedList: reviewFeedListDemos,
+  ServiceCenterHeader: serviceCenterHeaderDemos,
+  ServiceCenterBody: serviceCenterBodyDemos,
+  ServiceCenterFooter: serviceCenterFooterDemos,
+  GreenCardHeader: greenCardHeaderDemos,
+  GreenCardBenefits: greenCardBenefitsDemos,
+  GreenCardTabBar: greenCardTabBarDemos,
+  QualityChannelHeader: qualityChannelHeaderDemos,
+  QualityChannelFeed: qualityChannelFeedDemos,
+  AiButlerChat: aiButlerChatDemos,
+  AiButlerInputBar: aiButlerInputBarDemos,
+  FrenzyHeroHeader: frenzyHeroHeaderDemos,
+  FrenzyDealList: frenzyDealListDemos,
+  NewArrivalsHeader: newArrivalsHeaderDemos,
+  PromoGatherHeader: promoGatherHeaderDemos,
+  PromoGatherFooter: promoGatherFooterDemos,
+  HomeModalCard: homeModalCardDemos,
+  CategoryAllPanel: categoryAllPanelDemos,
+  CategoryL3Expanded: categoryL3ExpandedDemos,
+  RecommendMatchGrid: recommendMatchGridDemos,
+  OrderAppendCard: orderAppendCardDemos,
+  OrderMapBanner: orderMapBannerDemos,
+  ProfileMemberHeader: profileMemberHeaderDemos,
+  SkuSelectPanel: skuSelectPanelDemos,
+  ProductComboSection: productComboSectionDemos,
+  MiniProductFeed: miniProductFeedDemos,
+  CartAmountDetail: cartAmountDetailDemos,
+  CartGatherPanel: cartGatherPanelDemos,
+  AddressSelectSheet: addressSelectSheetDemos,
+  DeliveryTimeSheet: deliveryTimeSheetDemos,
+  OrderRemarkSheet: orderRemarkSheetDemos,
+  CheckoutItemsSheet: checkoutItemsSheetDemos,
+  DraftBlock: draftBlockDemos,
   PrimaryTemplate: primaryTemplateDemos,
   SecondaryTemplate: secondaryTemplateDemos,
   SheetTemplate: sheetTemplateDemos,
+  DialogTemplate: dialogTemplateDemos,
 }
 
 export {searchHeaderBlock,searchContentBlock,searchTemplate}

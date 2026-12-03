@@ -51,8 +51,8 @@ import { collectDocsIconNames, docsIconSubsetPlugin } from './scripts/icon-subse
 import { SHIKI_OPTIMIZE_DEPS } from './scripts/optimize-deps.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
-/** 浏览器类 project 同时打开的标签页数（Vitest 默认是核数 − 1）；说明与实测见上面「并发与顺序」，test/test-concurrency.test.ts 守着 */
-const BROWSER_MAX_WORKERS = 4
+/** 浏览器类 project 同时打开的标签页数（当前单预览约 1,524 个模块请求、峰值 701 并发，多标签页共用渲染进程会超 Chromium 1,350 请求上限）；test/test-concurrency.test.ts 守着 */
+const BROWSER_MAX_WORKERS = 1
 /** 组件页的「设计变量」一节读 dist-manifest/（git 忽略的构建产物）：在这个 project 的用例开始前重新生成，见文件里的说明 */
 const MANIFEST_GLOBAL_SETUP = fileURLToPath(new URL('./test/global-setup.ts', import.meta.url))
 
@@ -93,7 +93,7 @@ function plainBrowserProject() {
     server: { fs: { allow: [REPO_ROOT] } },
     plugins: [react(), tailwindcss(), docsIconSubsetPlugin({ iconNames: DOCS_ICON_NAMES }), ...docsDataPlugins()],
     ...preset,
-    test: { ...preset.test, globalSetup: [MANIFEST_GLOBAL_SETUP] },
+    test: { ...preset.test, globalSetup: [MANIFEST_GLOBAL_SETUP], sequence: { groupOrder: 0 } },
     optimizeDeps: {
       ...preset.optimizeDeps,
       include: [...preset.optimizeDeps.include, ...EXTRA_OPTIMIZE_DEPS],
@@ -105,13 +105,13 @@ function plainBrowserProject() {
  * docsIconSubsetPlugin 实例（真实机制，不是重新实现的模拟版，iconNames 由调用方给）、独立的 project 名与专属的单文件
  * include——icon-safety-net/icon-safety-net-counterproof 两个 project 只有 iconNames 不同，共用
  * 这一份工厂，不重复写四遍几乎一样的 project 配置对象。 */
-function iconSubsetBrowserProject(name: string, testFile: string, iconNames: string[]) {
+function iconSubsetBrowserProject(name: string, testFile: string, iconNames: string[], groupOrder: number) {
   const preset = browserPreset()
   return {
     server: { fs: { allow: [REPO_ROOT] } },
     plugins: [react(), tailwindcss(), docsIconSubsetPlugin({ iconNames }), ...docsDataPlugins()],
     ...preset,
-    test: { ...preset.test, name, include: [testFile] },
+    test: { ...preset.test, name, include: [testFile], sequence: { groupOrder } },
     optimizeDeps: {
       ...preset.optimizeDeps,
       include: [...preset.optimizeDeps.include, ...EXTRA_OPTIMIZE_DEPS],
@@ -131,6 +131,7 @@ function systemDarkBrowserProject() {
       ...project.test,
       name: 'system-dark',
       include: ['test/system-dark/**/*.test.tsx'],
+      sequence: { groupOrder: 1 },
       browser: { ...project.test.browser, provider: playwright({ contextOptions: { viewport: { width: 1280, height: 960 }, colorScheme: 'dark' } }) },
     },
   }
@@ -152,18 +153,19 @@ export default defineConfig({
           environment: 'node',
           include: ['test/**/*.test.ts'],
           exclude: ['test/browser/**'],
-          // 排在浏览器类 project（默认 groupOrder 0）之后：真实 `vite build` 的测试不与浏览器测试抢 CPU，见上面「并发与顺序」
-          sequence: { groupOrder: 1 },
+          // 排在全部浏览器类 project（groupOrder 0..3）之后：真实 `vite build` 的测试不与浏览器测试抢 CPU，见上面「并发与顺序」
+          sequence: { groupOrder: 4 },
           ...uiVitestPreset.test,
         },
       },
       plainBrowserProject(),
       systemDarkBrowserProject(),
-      iconSubsetBrowserProject('icon-safety-net', 'test/icon-safety-net.test.tsx', DOCS_ICON_NAMES),
+      iconSubsetBrowserProject('icon-safety-net', 'test/icon-safety-net.test.tsx', DOCS_ICON_NAMES, 2),
       iconSubsetBrowserProject(
         'icon-safety-net-counterproof',
         'test/icon-safety-net-counterproof.test.tsx',
         DOCS_ICON_NAMES.filter((name) => name !== 'Cart'),
+        3,
       ),
     ],
   },

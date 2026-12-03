@@ -47,6 +47,52 @@ import { adSlotDef } from './ad-slot/ad-slot.contract.js'
 import { orderActionBarDef } from './order-action-bar/order-action-bar.contract.js'
 import { orderItemDef } from './order-item/order-item.contract.js'
 import { orderItemCorridorDef } from './order-item-corridor/order-item-corridor.contract.js'
+import { messageCenterHeaderDef } from './message-center-header/message-center-header.contract.js'
+import { messageListDef } from './message-list/message-list.contract.js'
+import { addressHeaderDef } from './address-header/address-header.contract.js'
+import { addressSectionListDef } from './address-section-list/address-section-list.contract.js'
+import { orderListHeaderDef } from './order-list-header/order-list-header.contract.js'
+import { orderCardListDef } from './order-card-list/order-card-list.contract.js'
+import { paySuccessHeaderDef } from './pay-success-header/pay-success-header.contract.js'
+import { paySuccessBenefitsDef } from './pay-success-benefits/pay-success-benefits.contract.js'
+import { couponCenterHeaderDef } from './coupon-center-header/coupon-center-header.contract.js'
+import { couponCenterListDef } from './coupon-center-list/coupon-center-list.contract.js'
+import { couponCenterFooterDef } from './coupon-center-footer/coupon-center-footer.contract.js'
+import { reviewFilterHeaderDef } from './review-filter-header/review-filter-header.contract.js'
+import { reviewFeedListDef } from './review-feed-list/review-feed-list.contract.js'
+import { serviceCenterHeaderDef } from './service-center-header/service-center-header.contract.js'
+import { serviceCenterBodyDef } from './service-center-body/service-center-body.contract.js'
+import { serviceCenterFooterDef } from './service-center-footer/service-center-footer.contract.js'
+import { greenCardHeaderDef } from './green-card-header/green-card-header.contract.js'
+import { greenCardBenefitsDef } from './green-card-benefits/green-card-benefits.contract.js'
+import { greenCardTabBarDef } from './green-card-tab-bar/green-card-tab-bar.contract.js'
+import { qualityChannelHeaderDef } from './quality-channel-header/quality-channel-header.contract.js'
+import { qualityChannelFeedDef } from './quality-channel-feed/quality-channel-feed.contract.js'
+import { aiButlerChatDef } from './ai-butler-chat/ai-butler-chat.contract.js'
+import { aiButlerInputBarDef } from './ai-butler-input-bar/ai-butler-input-bar.contract.js'
+import { frenzyHeroHeaderDef } from './frenzy-hero-header/frenzy-hero-header.contract.js'
+import { frenzyDealListDef } from './frenzy-deal-list/frenzy-deal-list.contract.js'
+import { newArrivalsHeaderDef } from './new-arrivals-header/new-arrivals-header.contract.js'
+import { promoGatherHeaderDef } from './promo-gather-header/promo-gather-header.contract.js'
+import { promoGatherFooterDef } from './promo-gather-footer/promo-gather-footer.contract.js'
+import { homeModalCardDef } from './home-modal-card/home-modal-card.contract.js'
+import { categoryAllPanelDef } from './category-all-panel/category-all-panel.contract.js'
+import { categoryL3ExpandedDef } from './category-l3-expanded/category-l3-expanded.contract.js'
+import { recommendMatchGridDef } from './recommend-match-grid/recommend-match-grid.contract.js'
+import { orderAppendCardDef } from './order-append-card/order-append-card.contract.js'
+import { orderMapBannerDef } from './order-map-banner/order-map-banner.contract.js'
+import { profileMemberHeaderDef } from './profile-member-header/profile-member-header.contract.js'
+import { skuSelectPanelDef } from './sku-select-panel/sku-select-panel.contract.js'
+import { productComboSectionDef } from './product-combo-section/product-combo-section.contract.js'
+import { miniProductFeedDef } from './mini-product-feed/mini-product-feed.contract.js'
+import { cartAmountDetailDef } from './cart-amount-detail/cart-amount-detail.contract.js'
+import { cartGatherPanelDef } from './cart-gather-panel/cart-gather-panel.contract.js'
+import { addressSelectSheetDef } from './address-select-sheet/address-select-sheet.contract.js'
+import { deliveryTimeSheetDef } from './delivery-time-sheet/delivery-time-sheet.contract.js'
+import { orderRemarkSheetDef } from './order-remark-sheet/order-remark-sheet.contract.js'
+import { checkoutItemsSheetDef } from './checkout-items-sheet/checkout-items-sheet.contract.js'
+import { draftBlockContract } from './draft-block/draft-block.contract.js'
+import { dialogDef } from './templates/dialog/dialog.contract.js'
 import { priceEstimateDef } from './price-estimate/price-estimate.contract.js'
 import { productGalleryDef } from './product-gallery/product-gallery.contract.js'
 import { productSummaryDef } from './product-summary/product-summary.contract.js'
@@ -115,10 +161,56 @@ export const adSlotContract = defineBlockContract(adSlotDef)
 export const orderActionBarContract = defineBlockContract(orderActionBarDef)
 export const orderItemContract = defineBlockContract(orderItemDef)
 export const orderItemCorridorContract = defineBlockContract(orderItemCorridorDef)
+export const messageCenterHeaderContract = defineBlockContract(messageCenterHeaderDef)
+export const messageListContract = defineBlockContract(messageListDef)
+export const addressHeaderContract = defineBlockContract(addressHeaderDef)
+export const addressSectionListContract = defineBlockContract(addressSectionListDef)
+export const orderListHeaderContract = defineBlockContract(orderListHeaderDef)
+export const orderCardListContract = defineBlockContract(orderCardListDef)
+export const paySuccessHeaderContract = defineBlockContract(paySuccessHeaderDef)
+export const paySuccessBenefitsContract = defineBlockContract(paySuccessBenefitsDef)
+export const couponCenterHeaderContract = defineBlockContract(couponCenterHeaderDef)
+export const couponCenterListContract = defineBlockContract(couponCenterListDef)
+export const couponCenterFooterContract = defineBlockContract(couponCenterFooterDef)
+export const reviewFilterHeaderContract = defineBlockContract(reviewFilterHeaderDef)
+export const reviewFeedListContract = defineBlockContract(reviewFeedListDef)
+export const serviceCenterHeaderContract = defineBlockContract(serviceCenterHeaderDef)
+export const serviceCenterBodyContract = defineBlockContract(serviceCenterBodyDef)
+export const serviceCenterFooterContract = defineBlockContract(serviceCenterFooterDef)
+export const greenCardHeaderContract = defineBlockContract(greenCardHeaderDef)
+export const greenCardBenefitsContract = defineBlockContract(greenCardBenefitsDef)
+export const greenCardTabBarContract = defineBlockContract(greenCardTabBarDef)
+export const qualityChannelHeaderContract = defineBlockContract(qualityChannelHeaderDef)
+export const qualityChannelFeedContract = defineBlockContract(qualityChannelFeedDef)
+export const aiButlerChatContract = defineBlockContract(aiButlerChatDef)
+export const aiButlerInputBarContract = defineBlockContract(aiButlerInputBarDef)
+export const frenzyHeroHeaderContract = defineBlockContract(frenzyHeroHeaderDef)
+export const frenzyDealListContract = defineBlockContract(frenzyDealListDef)
+export const newArrivalsHeaderContract = defineBlockContract(newArrivalsHeaderDef)
+export const promoGatherHeaderContract = defineBlockContract(promoGatherHeaderDef)
+export const promoGatherFooterContract = defineBlockContract(promoGatherFooterDef)
+export const homeModalCardContract = defineBlockContract(homeModalCardDef)
+export const categoryAllPanelContract = defineBlockContract(categoryAllPanelDef)
+export const categoryL3ExpandedContract = defineBlockContract(categoryL3ExpandedDef)
+export const recommendMatchGridContract = defineBlockContract(recommendMatchGridDef)
+export const orderAppendCardContract = defineBlockContract(orderAppendCardDef)
+export const orderMapBannerContract = defineBlockContract(orderMapBannerDef)
+export const profileMemberHeaderContract = defineBlockContract(profileMemberHeaderDef)
+export const skuSelectPanelContract = defineBlockContract(skuSelectPanelDef)
+export const productComboSectionContract = defineBlockContract(productComboSectionDef)
+export const miniProductFeedContract = defineBlockContract(miniProductFeedDef)
+export const cartAmountDetailContract = defineBlockContract(cartAmountDetailDef)
+export const cartGatherPanelContract = defineBlockContract(cartGatherPanelDef)
+export const addressSelectSheetContract = defineBlockContract(addressSelectSheetDef)
+export const deliveryTimeSheetContract = defineBlockContract(deliveryTimeSheetDef)
+export const orderRemarkSheetContract = defineBlockContract(orderRemarkSheetDef)
+export const checkoutItemsSheetContract = defineBlockContract(checkoutItemsSheetDef)
+export { draftBlockContract }
 
 export const primaryContract = defineTemplateContract(primaryDef)
 export const secondaryContract = defineTemplateContract(secondaryDef)
 export const sheetContract = defineTemplateContract(sheetDef)
+export const dialogContract = defineTemplateContract(dialogDef)
 
 /** 楼层类型（契约名，与楼层注册表键一致）→ 该楼层的契约 */
 export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
@@ -169,14 +261,60 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   OrderActionBar: orderActionBarContract,
   OrderItem: orderItemContract,
   OrderItemCorridor: orderItemCorridorContract,
+  MessageCenterHeader: messageCenterHeaderContract,
+  MessageList: messageListContract,
+  AddressHeader: addressHeaderContract,
+  AddressSectionList: addressSectionListContract,
+  OrderListHeader: orderListHeaderContract,
+  OrderCardList: orderCardListContract,
+  PaySuccessHeader: paySuccessHeaderContract,
+  PaySuccessBenefits: paySuccessBenefitsContract,
+  CouponCenterHeader: couponCenterHeaderContract,
+  CouponCenterList: couponCenterListContract,
+  CouponCenterFooter: couponCenterFooterContract,
+  ReviewFilterHeader: reviewFilterHeaderContract,
+  ReviewFeedList: reviewFeedListContract,
+  ServiceCenterHeader: serviceCenterHeaderContract,
+  ServiceCenterBody: serviceCenterBodyContract,
+  ServiceCenterFooter: serviceCenterFooterContract,
+  GreenCardHeader: greenCardHeaderContract,
+  GreenCardBenefits: greenCardBenefitsContract,
+  GreenCardTabBar: greenCardTabBarContract,
+  QualityChannelHeader: qualityChannelHeaderContract,
+  QualityChannelFeed: qualityChannelFeedContract,
+  AiButlerChat: aiButlerChatContract,
+  AiButlerInputBar: aiButlerInputBarContract,
+  FrenzyHeroHeader: frenzyHeroHeaderContract,
+  FrenzyDealList: frenzyDealListContract,
+  NewArrivalsHeader: newArrivalsHeaderContract,
+  PromoGatherHeader: promoGatherHeaderContract,
+  PromoGatherFooter: promoGatherFooterContract,
+  HomeModalCard: homeModalCardContract,
+  CategoryAllPanel: categoryAllPanelContract,
+  CategoryL3Expanded: categoryL3ExpandedContract,
+  RecommendMatchGrid: recommendMatchGridContract,
+  OrderAppendCard: orderAppendCardContract,
+  OrderMapBanner: orderMapBannerContract,
+  ProfileMemberHeader: profileMemberHeaderContract,
+  SkuSelectPanel: skuSelectPanelContract,
+  ProductComboSection: productComboSectionContract,
+  MiniProductFeed: miniProductFeedContract,
+  CartAmountDetail: cartAmountDetailContract,
+  CartGatherPanel: cartGatherPanelContract,
+  AddressSelectSheet: addressSelectSheetContract,
+  DeliveryTimeSheet: deliveryTimeSheetContract,
+  OrderRemarkSheet: orderRemarkSheetContract,
+  CheckoutItemsSheet: checkoutItemsSheetContract,
+  DraftBlock: draftBlockContract,
 }
 
-/** 骨架注册表键（primary、secondary、sheet）→ 该骨架的契约 */
+/** 骨架注册表键（primary、secondary、sheet、dialog）→ 该骨架的契约 */
 export const templateContracts: Record<string, TemplateContract<ZodRawShape>> = {
   search: defineTemplateContract(searchTemplateDef),
   primary: primaryContract,
   secondary: secondaryContract,
   sheet: sheetContract,
+  dialog: dialogContract,
 }
 
 /** 本包全部楼层 + 骨架的契约，供 node 端工具消费（清单生成脚本、页面校验器等） */

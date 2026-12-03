@@ -79,6 +79,37 @@ CartItemGroup 的 activity 配置现覆盖满减、满折、返券、满赠、M�
 
 CartHeader复用导航公开属性，CartItemGroup接入基础空态和通用推荐，CartExchange补新版泳道示例，CartSettleBar包含新源十九种费用状态与五种提示条。页面保留穷举/空态，并补充我常买样式1/样式2切换。
 
+## 全链路页面第 1 批新增楼层（draft）
+
+- 消息中心：`MessageCenterHeader`、`MessageList`
+- 选择收货地址：`AddressHeader`、`AddressSectionList`
+- 订单列表：`OrderListHeader`、`OrderCardList`
+
+## 全链路页面第 2 批新增楼层（draft）
+
+- 支付成功：`PaySuccessHeader`、`PaySuccessBenefits`
+- 我的优惠券：`CouponCenterHeader`、`CouponCenterList`、`CouponCenterFooter`
+- 商品评价：`ReviewFilterHeader`、`ReviewFeedList`
+- 联系客服：`ServiceCenterHeader`、`ServiceCenterBody`、`ServiceCenterFooter`
+
+## 全链路页面第 3 批新增楼层（draft）
+
+- 绿卡会员：`GreenCardHeader`、`GreenCardBenefits`、`GreenCardTabBar`
+- 品质之爱：`QualityChannelHeader`、`QualityChannelFeed`
+- AI 饮食管家：`AiButlerChat`、`AiButlerInputBar`
+- 今日疯抢：`FrenzyHeroHeader`、`FrenzyDealList`
+- 新品时令：`NewArrivalsHeader`
+- 满减凑单会场：`PromoGatherHeader`、`PromoGatherFooter`
+
+## 全链路页面第 4 批新增骨架与楼层（draft）
+
+- 居中弹窗骨架：`DialogTemplate`（`dialog`）
+- 首页状态与弹窗：`HomeHeader`（含上滑吸顶态）、`HomeModalCard`
+- 分类浮层与搭配：`CategoryAllPanel`、`CategoryL3Expanded`、`RecommendMatchGrid`
+- 商详多态与浮层：`SkuSelectPanel`、`ProductComboSection`、`MiniProductFeed`
+- 购物车与提单浮层：`CartAmountDetail`、`CartGatherPanel`、`AddressSelectSheet`、`DeliveryTimeSheet`、`OrderRemarkSheet`、`CheckoutItemsSheet`
+- 订单详情与我的多态：`OrderAppendCard`、`OrderMapBanner`、`ProfileMemberHeader`
+
 CartFrequentPurchase：购物车我常买楼层，list筛选列表/grouped分组推荐，复用通用商卡与推荐，draft；触发条件由外部算法提供，当前在购物车状态区手动切换。
 ## 搜索2026新增草稿
 

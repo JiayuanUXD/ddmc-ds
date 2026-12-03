@@ -10,7 +10,29 @@ import { hex, sampleScreen, scrollContainerOf } from './dark-sampling.js'
 import type { Sample } from './dark-sampling.js'
 import { realPageIds, renderRealPage } from './real-page.js'
 
-const PAGE_IDS = ['cart', 'category', 'checkout', 'home', 'order-detail', 'product-detail', 'profile', 'search']
+const PAGE_IDS = [
+  'address-select',
+  'ai-diet-butler',
+  'cart',
+  'category',
+  'checkout',
+  'coupons',
+  'customer-service',
+  'frenzy-landing',
+  'full-discount',
+  'green-card',
+  'home',
+  'message-center',
+  'new-arrivals',
+  'order-detail',
+  'order-list',
+  'pay-success',
+  'product-detail',
+  'product-reviews',
+  'profile',
+  'quality-love',
+  'search',
+]
 
 /** 价格字体与页面上的图片都加载完（与各包截图测试的 ensurePriceFontLoaded、ensureImagesLoaded 同样的做法） */
 async function settle(): Promise<void> {
@@ -40,8 +62,8 @@ async function renderDark(pageId: string) {
 const residueOf = (samples: Sample[]) =>
   samples.filter((s) => s.kind === 'residue').map((s) => `(${Math.round(s.x)}, ${Math.round(s.y)}) ${hex(s.rgb)} 亮度 ${s.luminance.toFixed(2)} ${s.source}`)
 
-describe('8 个真实页面的暗黑模式（组件暗黑模式 D5）', () => {
-  it('真实页面恰好是这 8 个（新增页面要在这里加上，并补暗色截图基准）', () => {
+describe('21 个真实页面的暗黑模式（组件暗黑模式 D5）', () => {
+  it('真实页面恰好是这 21 个（新增页面要在这里加上，并补暗色截图基准）', () => {
     expect(realPageIds()).toEqual(PAGE_IDS)
   })
 

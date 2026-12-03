@@ -13,6 +13,21 @@
     "memberActionText": "立即开通",
     "memberBubbleText": "送20元无门槛券"
   },
+  "memberHeader": {
+    "nickname": "豆芽儿",
+    "avatar": {
+      "$asset": "profile/profile/avatar.png"
+    },
+    "memberYears": "3年",
+    "phone": "130****8876",
+    "noticeCount": 1,
+    "savedAmount": "1000.09",
+    "renewText": "¥68续年卡",
+    "freeVegImage": {
+      "$asset": "profile/order/product-thumb.jpg"
+    },
+    "couponAmount": "4"
+  },
   "benefitBar": {
     "items": [
       {

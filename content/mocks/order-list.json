@@ -1,0 +1,69 @@
+{
+  "orders": [
+    {
+      "id": "ord-pending-pay",
+      "tabGroup": "pending-pay",
+      "time": "2017-11-16 18:23:21",
+      "statusText": "待支付",
+      "thumbnails": [
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" }
+      ],
+      "hasMoreThumbnails": true,
+      "itemCount": 3,
+      "totalPrice": "10.50",
+      "feeNote": "(含配送费 ¥5.00)",
+      "showMore": true,
+      "actions": [
+        { "key": "edit", "label": "修改订单信息", "variant": "neutral" },
+        { "key": "share", "label": "分享", "variant": "neutral" },
+        { "key": "pay", "label": "去支付06:03", "variant": "primary" }
+      ]
+    },
+    {
+      "id": "ord-pending-sort",
+      "tabGroup": "pending-receive",
+      "time": "2017-11-16 18:23:21",
+      "statusText": "待分拣",
+      "thumbnails": [
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" }
+      ],
+      "hasMoreThumbnails": true,
+      "itemCount": 3,
+      "totalPrice": "10.50",
+      "feeNote": "(含配送费 ¥5.00)",
+      "showMore": true,
+      "actions": [
+        { "key": "share", "label": "分享", "variant": "neutral" },
+        { "key": "urge", "label": "催单", "variant": "neutral" },
+        { "key": "append", "label": "追加商品", "variant": "secondary" }
+      ]
+    },
+    {
+      "id": "ord-sorting",
+      "tabGroup": "pending-receive",
+      "time": "2017-11-16 18:23:21",
+      "statusText": "分拣中",
+      "thumbnails": [
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+        { "$asset": "checkout/product-yuanqi-qipaoshui.png" }
+      ],
+      "hasMoreThumbnails": true,
+      "itemCount": 3,
+      "totalPrice": "10.50",
+      "feeNote": "(含配送费 ¥5.00)",
+      "showMore": false,
+      "actions": []
+    }
+  ]
+}

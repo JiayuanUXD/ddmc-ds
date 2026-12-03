@@ -39,14 +39,19 @@ describe('页面状态：阶段 5 的页面（提单页除外，见上）都有�
         const applied = applyState(page, name)
         const content = loadContent(join(PAGES_DIR, '..'))
         const base = applyState(page)
-        const changed = entriesOf(page).some((entry) => {
-          const patch = applied.patch[entry.id]
-          const before = resolveRefs(applyPatch(entry.props, base.patch[entry.id]), { content, vars: base.vars })
-          const after = resolveRefs(applyPatch(entry.props, patch), { content, vars: applied.vars })
-          return JSON.stringify(before) !== JSON.stringify(after)
-        })
+        const changed =
+          applied.overlay !== base.overlay ||
+          entriesOf(page).some((entry) => {
+            const visibleBefore = entry.visible === undefined ? true : Boolean(resolveRefs(entry.visible, { content, vars: base.vars }))
+            const visibleAfter = entry.visible === undefined ? true : Boolean(resolveRefs(entry.visible, { content, vars: applied.vars }))
+            if (visibleBefore !== visibleAfter) return true
+            const patch = applied.patch[entry.id]
+            const before = resolveRefs(applyPatch(entry.props, base.patch[entry.id]), { content, vars: base.vars })
+            const after = resolveRefs(applyPatch(entry.props, patch), { content, vars: applied.vars })
+            return JSON.stringify(before) !== JSON.stringify(after)
+          })
         if (name === page.defaultState) continue
-        expect(changed, `${id} 的状态「${state.label}」没有改到任何楼层的 props，切了也没有效果`).toBe(true)
+        expect(changed, `${id} 的状态「${state.label}」没有改到任何楼层的 props、显隐或浮层，切了也没有效果`).toBe(true)
       }
     })
   }

@@ -162,5 +162,101 @@
     "detailImages": [
       { "$asset": "product/图文详情-长图.jpg" }
     ]
+  },
+  "skuSelect": {
+    "title": "【日日鲜】高原脆甜白萝卜 500g",
+    "image": { "$asset": "product/radish-main.jpg" },
+    "marketingTag": "限时特惠",
+    "price": "5.90",
+    "unit": "/份",
+    "originPrice": "8.90",
+    "quantity": 1,
+    "skuOptions": [
+      { "id": "sk1", "label": "高原脆甜白萝卜 500g/份", "price": "5.90", "badge": "立省3元", "selected": true },
+      { "id": "sk2", "label": "高原脆甜白萝卜 1000g/袋", "price": "10.80" },
+      { "id": "sk3", "label": "高原脆甜白萝卜 2000g/箱", "price": "19.90", "unitHint": "¥4.98/斤", "disabled": true }
+    ],
+    "chipGroups": [
+      {
+        "title": "规格",
+        "options": [
+          { "label": "500g", "selected": true },
+          { "label": "1000g" },
+          { "label": "2000g", "disabled": true }
+        ]
+      },
+      {
+        "title": "贮存方式",
+        "options": [
+          { "label": "冰镇", "selected": true },
+          { "label": "常温" },
+          { "label": "冷冻", "disabled": true }
+        ]
+      },
+      {
+        "title": "处理方式",
+        "note": "处理后失重约10%-30%",
+        "options": [
+          { "label": "清洗干净", "selected": true },
+          { "label": "去皮切块" }
+        ]
+      }
+    ],
+    "addons": [
+      { "id": "ad1", "title": "崇明小葱 200g 现摘", "price": "3.90", "image": { "$asset": "cart/product-xiaocong.webp" }, "qty": 0 },
+      { "id": "ad2", "title": "元气森林气泡水白桃味 480ml", "price": "5.50", "image": { "$asset": "checkout/product-yuanqi-qipaoshui.png" }, "qty": 1 }
+    ]
+  },
+  "addSuccess": {
+    "variant": "addSuccess",
+    "successTitle": "加入购物车成功",
+    "successSubtitle": "邻居们还会买这些",
+    "items": [
+      { "id": "as1", "title": "元气森林气泡水白桃味 480ml", "image": { "$asset": "checkout/product-yuanqi-qipaoshui.png" }, "tags": ["明日送达", "特惠"], "price": "5.50", "unit": "/瓶" },
+      { "id": "as2", "title": "崇明小葱 200g 现摘", "image": { "$asset": "cart/product-xiaocong.webp" }, "tags": ["明日送达", "特惠"], "price": "3.90", "unit": "/把" },
+      { "id": "as3", "title": "海鲜捞汁（升级版本）500ml", "image": { "$asset": "cart/product-haoxian.jpg" }, "tags": ["明日送达", "特惠"], "price": "19.90", "unit": "/瓶" },
+      { "id": "as4", "title": "叮咚自产 鲜嫩茼蒿 300g", "image": { "$asset": "goods/信息流商品图/1.png" }, "tags": ["明日送达"], "price": "5.90", "unit": "/把" },
+      { "id": "as5", "title": "乳山 鲜活带壳生蚝 6只", "image": { "$asset": "goods/信息流商品图/4.png" }, "tags": ["特惠"], "price": "29.90", "unit": "/盒" },
+      { "id": "as6", "title": "智利进口 特大车厘子 500g", "image": { "$asset": "goods/紫/车厘子01.jpg" }, "tags": ["明日送达"], "price": "38.80", "unit": "/盒" }
+    ]
+  },
+  "comboSingle": {
+    "mode": "single",
+    "comboBadge": "满3件9折",
+    "price": "5.90",
+    "title": "云南剑川高原白萝卜 500g/份",
+    "description": "云南高原昼夜温差大，果肉清脆饱满、汁水清甜无辣味，生吃、清炖或煲汤皆宜。",
+    "productionDate": "生产：2025.06.22",
+    "specs": [
+      { "value": "云南省剑川县", "label": "原料产地" },
+      { "value": "高原白萝卜", "label": "推荐理由" },
+      { "value": "可炖可拌", "label": "推荐理由" }
+    ]
+  },
+  "comboBundle": {
+    "mode": "combo",
+    "comboBadge": "3件39.9元",
+    "comboTip": "仅需39.9元，可任选2件，还差1件",
+    "comboItems": [
+      { "id": "cb1", "title": "云南剑川高原白萝卜 500g/份", "image": { "$asset": "product/radish-main.jpg" }, "tag": "当前商品", "benefit": "五星｜清脆甘甜", "sales": "2.1万人已下单", "price": "5.90", "checked": true },
+      { "id": "cb2", "title": "海鲜捞汁（升级版本）500ml", "image": { "$asset": "cart/product-haoxian.jpg" }, "tag": "搭配热卖", "benefit": "五星｜鲜香解腻", "sales": "1.6万人已下单", "price": "19.90", "checked": false },
+      { "id": "cb3", "title": "崇明小葱 200g 现摘", "image": { "$asset": "cart/product-xiaocong.webp" }, "tag": "今日达", "benefit": "五星｜当日鲜采", "sales": "1.9万人已下单", "price": "3.90", "checked": false }
+    ],
+    "summaryText": "已选1件，组合价¥5.90 共减¥27.41",
+    "ctaText": "一键加购 1 件"
+  },
+  "miniDetail": {
+    "image": { "$asset": "product/radish-main.jpg" },
+    "imageCounter": "1/6",
+    "reviewCountText": "评价 (1000+)",
+    "reviewQuote": "“清甜脆爽炖汤特别香，孩子很爱吃”",
+    "memberPrice": "4.90",
+    "normalPrice": "5.90",
+    "unit": "/份",
+    "recentOrderText": "3分钟前有人下单",
+    "badges": ["买手严选", "新品"],
+    "title": "云南剑川高原白萝卜 500g",
+    "rankText": "根茎菜人气榜·第2名",
+    "cartCount": 2
   }
 }

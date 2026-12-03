@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.react.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"]
+  },
+  "include": ["build.ts", "scope-css.ts", "scope-css.test.ts", "entries"]
+}

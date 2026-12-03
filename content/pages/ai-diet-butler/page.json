@@ -1,0 +1,82 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "ai-diet-butler",
+  "title": "AI 饮食管家",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25704:74493（AI饮食管家）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "dark"
+    }
+  },
+  "vars": {
+    "userQuestion": "今天吃什么",
+    "aiReply": "结合饮食偏好和本餐需求，近日上海阴雨微凉，更适合使用温润健脾的应季食材，以下是为您生成的菜谱",
+    "aiFollowUp": "如果需要调整也可以告诉我哟"
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "aiButlerChat",
+        "type": "AiButlerChat",
+        "props": {
+          "title": { "$mock": "ai-diet-butler.chat.title" },
+          "dailyTitle": { "$mock": "ai-diet-butler.chat.dailyTitle" },
+          "dateText": { "$mock": "ai-diet-butler.chat.dateText" },
+          "weatherMain": { "$mock": "ai-diet-butler.chat.weatherMain" },
+          "weatherRange": { "$mock": "ai-diet-butler.chat.weatherRange" },
+          "alertLead": { "$mock": "ai-diet-butler.chat.alertLead" },
+          "alertBody": { "$mock": "ai-diet-butler.chat.alertBody" },
+          "tipHeading": { "$mock": "ai-diet-butler.chat.tipHeading" },
+          "tips": { "$mock": "ai-diet-butler.chat.tips" },
+          "userQuestion": { "$var": "userQuestion" },
+          "aiReply": { "$var": "aiReply" },
+          "aiFollowUp": { "$var": "aiFollowUp" }
+        },
+        "on": {
+          "back": [{ "action": "navigate", "to": "home" }],
+          "cartPress": [{ "action": "navigate", "to": "cart" }],
+          "feedbackPress": [{ "action": "navigate", "to": "product-detail" }]
+        }
+      }
+    ],
+    "footer": [
+      {
+        "id": "aiButlerInputBar",
+        "type": "AiButlerInputBar",
+        "props": {
+          "placeholder": "可以问我问题哦~",
+          "prompts": { "$mock": "ai-diet-butler.prompts" }
+        },
+        "on": {
+          "promptPress": [
+            { "action": "set", "var": "userQuestion", "value": { "$event": "label" } },
+            { "action": "toast", "text": "已为您切换饮食推荐话题" }
+          ],
+          "cameraPress": [{ "action": "navigate", "to": "search" }],
+          "voicePress": [{ "action": "navigate", "to": "search" }],
+          "morePress": [{ "action": "navigate", "to": "category" }]
+        }
+      }
+    ]
+  },
+  "states": {
+    "default": {
+      "label": "默认问答",
+      "vars": {
+        "userQuestion": "今天吃什么",
+        "aiReply": "结合饮食偏好和本餐需求，近日上海阴雨微凉，更适合使用温润健脾的应季食材，以下是为您生成的菜谱"
+      }
+    },
+    "dietPlan": {
+      "label": "减脂食谱推荐",
+      "vars": {
+        "userQuestion": "减脂食谱",
+        "aiReply": "为您搭配高蛋白低GI晚餐：香煎谷饲牛肉粒配有机小黄瓜与低脂希腊酸奶，约 460 千卡，清爽有饱腹感。"
+      }
+    }
+  },
+  "defaultState": "default"
+}

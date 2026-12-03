@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "new-arrivals",
+  "title": "新品·时令",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:79093（新品时令会场）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "light"
+    }
+  },
+  "vars": {
+    "activeTab": "new",
+    "cartCount": 2
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "newArrivalsHeader",
+        "type": "NewArrivalsHeader",
+        "props": {
+          "title": "新品·时令",
+          "heroItems": { "$mock": "new-arrivals.heroItems" },
+          "trialItems": { "$mock": "new-arrivals.trialItems" },
+          "activeTab": { "$var": "activeTab" },
+          "tabs": { "$mock": "new-arrivals.tabs" }
+        },
+        "on": {
+          "back": [{ "action": "navigate", "to": "home" }],
+          "sharePress": [{ "action": "navigate", "to": "home" }],
+          "cartPress": [{ "action": "navigate", "to": "cart" }],
+          "heroAdd": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已加入购物车" }
+          ],
+          "trialApply": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已报名 0 元试吃活动" }
+          ],
+          "tabChange": [{ "action": "set", "var": "activeTab", "value": { "$event": "key" } }]
+        }
+      },
+      {
+        "id": "newArrivalsWaterfall",
+        "type": "ProductWaterfall",
+        "props": {
+          "products": { "$mock": "new-arrivals.products" }
+        },
+        "on": {
+          "cardPress": [{ "action": "navigate", "to": "product-detail" }],
+          "add": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已加入购物车" }
+          ]
+        }
+      }
+    ]
+  },
+  "states": {
+    "new": {
+      "label": "新品推荐",
+      "vars": { "activeTab": "new" }
+    },
+    "season": {
+      "label": "11月正当时",
+      "vars": { "activeTab": "season" }
+    }
+  },
+  "defaultState": "new"
+}

@@ -23,6 +23,8 @@ export interface ActionRunContext {
   content: ContentSource
   /** 触发这批动作的事件载荷（若有），供动作参数里的 $event 引用解析 */
   event?: Record<string, unknown>
+  /** 宿主提供的跨页跳转回调；省略时回退为 showToast 轻提示 */
+  onNavigate?: (to: string) => void
 }
 
 /** 运行时动作失败复用的错误编号：ref 解析失败几种（含 final-fix D2 新增的 E_MOCK_CYCLE）沿用
@@ -107,7 +109,8 @@ export function runActions(actions: readonly Action[], ctx: ActionRunContext): A
           error = { index, code: 'E_ACTION_TARGET', message: `跳转目标取不到页面：${JSON.stringify(action.to)}` }
           break
         }
-        showToast(`将跳转到 ${to}`)
+        if (ctx.onNavigate) ctx.onNavigate(to)
+        else showToast(`将跳转到 ${to}`)
         break
       }
       case 'setState': {

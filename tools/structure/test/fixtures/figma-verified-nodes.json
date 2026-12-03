@@ -2311,6 +2311,314 @@
       "note": "2026-11-05 使用 Figma MCP get_design_context 核对价格样式。"
     },
     {
+      "node": "25708:91243",
+      "name": "搜索-浮层页",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_metadata/get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:91059",
+      "name": "搜索-联想页",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:91092",
+      "name": "搜索-结果页/双列商卡",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:91178",
+      "name": "搜索-结果页/单列商卡",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25699:25349",
+      "name": "消息中心",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25699:55933",
+      "name": "首页选择地址",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:176170",
+      "name": "待支付/待分拣/分拣中订单列表",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25720:191897",
+      "name": "支付成功-普通用户",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25720:191939",
+      "name": "支付成功-会员用户",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25721:192567",
+      "name": "优惠券页",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:150505",
+      "name": "商品评价页",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:163111",
+      "name": "联系客服-普通用户",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:163275",
+      "name": "联系客服-绿卡会员",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25699:43007",
+      "name": "绿卡会员页",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25699:23339",
+      "name": "品质之爱频道页",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25704:74493",
+      "name": "AI饮食管家",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:78288",
+      "name": "今日疯抢会场",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:79093",
+      "name": "新品时令会场",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25723:193261",
+      "name": "满减凑单会场",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25723:193474",
+      "name": "满减凑单会场-全部分类展开",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_design_context 核对 App全链路页面。"
+    },
+    {
+      "node": "25699:19402",
+      "name": "首页-弹窗",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25699:19417",
+      "name": "首页-弹窗2",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25699:12513",
+      "name": "首页-上滑后",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25699:15296",
+      "name": "首页-金刚位左滑后",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25704:75462",
+      "name": "首页-公告",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:87741",
+      "name": "展开三级分类",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:88231",
+      "name": "分类聚合面板",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:152376",
+      "name": "最佳搭配弹窗",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:143940",
+      "name": "加购/聚合面板",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:150943",
+      "name": "商详加购成功弹窗",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:151903",
+      "name": "商品详情-单品/搭配购买1",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:151509",
+      "name": "商品详情-单品/搭配购买2",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:152116",
+      "name": "mini商详",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:106019",
+      "name": "明细弹窗",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:106344",
+      "name": "凑单弹窗",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:108149",
+      "name": "优惠券弹窗",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:110816",
+      "name": "购物车选择收货地址",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25720:191016",
+      "name": "选择时间",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25720:189849",
+      "name": "提单页选择收货地址",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25720:189272",
+      "name": "备注",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25720:191187",
+      "name": "查看商品",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:175918",
+      "name": "订单详情_待分拣",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25708:176057",
+      "name": "配送中-地图展开",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "25723:196433",
+      "name": "我的页-会员",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "basis": "figma-api",
+      "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
       "node": "12694:8562",
       "name": "Search/RankingCard · 组件对照",
       "file": "SqyZjJ4dOJ6cPnzsD5iDFP",

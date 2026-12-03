@@ -21,10 +21,10 @@ function importContractNames(specifier: string): string[] {
 
 describe('node 安全入口（不经过 Vite/Vitest，直接用 tsx 跑）', () => {
   it(
-    '@ddmc-ds/blocks/contracts 可在纯 node 环境加载，列出全部 47 个楼层与 4 个骨架',
+    '@ddmc-ds/blocks/contracts 可在纯 node 环境加载，列出全部 92 个楼层与 5 个骨架',
     () => {
       const names = importContractNames('@ddmc-ds/blocks/contracts')
-      expect(names).toHaveLength(51)
+      expect(names).toHaveLength(97)
       expect(names, 'OrderTimeline 已按 Q8 A 删除（接手 T13）').not.toContain('OrderTimeline')
       expect(names).toEqual(
         expect.arrayContaining([
@@ -64,9 +64,30 @@ describe('node 安全入口（不经过 Vite/Vitest，直接用 tsx 跑）', () 
           'CheckoutAddressDelivery', 'PageNotice', 'CheckoutMemberCard', 'CheckoutPriceDetail', // 接手 T12 新建
           'CheckoutPayBar',
           'OrderStatusHeader', 'OrderRiderPanel', 'OrderInfoRows', 'OrderRewardEntry', 'AdSlot', // 接手 T13 新建（OrderTimeline 按 Q8 A 删除）
+          'MessageCenterHeader', 'MessageList',
+          'AddressHeader', 'AddressSectionList',
+          'OrderListHeader', 'OrderCardList',
+          'PaySuccessHeader', 'PaySuccessBenefits',
+          'CouponCenterHeader', 'CouponCenterList', 'CouponCenterFooter',
+          'ReviewFilterHeader', 'ReviewFeedList',
+          'ServiceCenterHeader', 'ServiceCenterBody', 'ServiceCenterFooter',
+          'GreenCardHeader', 'GreenCardBenefits', 'GreenCardTabBar',
+          'QualityChannelHeader', 'QualityChannelFeed',
+          'AiButlerChat', 'AiButlerInputBar',
+          'FrenzyHeroHeader', 'FrenzyDealList',
+          'NewArrivalsHeader',
+          'PromoGatherHeader', 'PromoGatherFooter',
+          'HomeModalCard',
+          'CategoryAllPanel', 'CategoryL3Expanded', 'RecommendMatchGrid',
+          'OrderAppendCard', 'OrderMapBanner', 'ProfileMemberHeader',
+          'SkuSelectPanel', 'ProductComboSection', 'MiniProductFeed',
+          'CartAmountDetail', 'CartGatherPanel',
+          'AddressSelectSheet', 'DeliveryTimeSheet', 'OrderRemarkSheet', 'CheckoutItemsSheet',
+          'DraftBlock',
           'PrimaryTemplate',
           'SecondaryTemplate',
           'SheetTemplate',
+          'DialogTemplate',
         ]),
       )
     },

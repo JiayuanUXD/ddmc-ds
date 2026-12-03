@@ -50,11 +50,56 @@ const BLOCK_NAMES = [
   'OrderActionBar',
   'OrderItem',
   'OrderItemCorridor',
+  'MessageCenterHeader',
+  'MessageList',
+  'AddressHeader',
+  'AddressSectionList',
+  'OrderListHeader',
+  'OrderCardList',
+  'PaySuccessHeader',
+  'PaySuccessBenefits',
+  'CouponCenterHeader',
+  'CouponCenterList',
+  'CouponCenterFooter',
+  'ReviewFilterHeader',
+  'ReviewFeedList',
+  'ServiceCenterHeader',
+  'ServiceCenterBody',
+  'ServiceCenterFooter',
+  'GreenCardHeader',
+  'GreenCardBenefits',
+  'GreenCardTabBar',
+  'QualityChannelHeader',
+  'QualityChannelFeed',
+  'AiButlerChat',
+  'AiButlerInputBar',
+  'FrenzyHeroHeader',
+  'FrenzyDealList',
+  'NewArrivalsHeader',
+  'PromoGatherHeader',
+  'PromoGatherFooter',
+  'HomeModalCard',
+  'CategoryAllPanel',
+  'CategoryL3Expanded',
+  'RecommendMatchGrid',
+  'OrderAppendCard',
+  'OrderMapBanner',
+  'ProfileMemberHeader',
+  'SkuSelectPanel',
+  'ProductComboSection',
+  'MiniProductFeed',
+  'CartAmountDetail',
+  'CartGatherPanel',
+  'AddressSelectSheet',
+  'DeliveryTimeSheet',
+  'OrderRemarkSheet',
+  'CheckoutItemsSheet',
+  'DraftBlock',
 ] as const
 
-describe('契约：全部 47 个楼层 + 4 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 51 个契约', () => {
-    expect(contracts).toHaveLength(51)
+describe('契约：全部 92 个楼层 + 5 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 97 个契约', () => {
+    expect(contracts).toHaveLength(97)
   })
 
   it('每个契约都带 jsonSchema', () => {
@@ -69,9 +114,10 @@ describe('契约：全部 47 个楼层 + 4 个骨架都能生成 JSON Schema', (
     }
   })
 
-  it('骨架注册表键与 data-ddmc-template 短名一致（secondary、sheet），契约名带 Template 后缀', () => {
+  it('骨架注册表键与 data-ddmc-template 短名一致（secondary、sheet、dialog），契约名带 Template 后缀', () => {
     expect(templates.secondary?.name).toBe('SecondaryTemplate')
     expect(templates.sheet?.name).toBe('SheetTemplate')
+    expect(templates.dialog?.name).toBe('DialogTemplate')
   })
 
   it('SecondaryTemplate 声明 back、cart、share、service 骨架事件', () => { // 接手 T13 加 service（订单详情标题栏右侧客服图标 25708:176044）
@@ -867,7 +913,10 @@ describe('楼层：事件全部未绑定时不渲染任何可交互控件（C4�
   // 自带内部状态的楼层（非受控级联视图）：即使一个事件都没绑，它的控件点击后也**真的**会改变界面
   // （换选中项、换列表内容、重排列表），不是"点了没反应"。这类楼层必须有一份用真实点击断言"界面真的变了"
   // 的浏览器测试，才允许出现在这个白名单里（见 test/browser/interactions.test.tsx）。
-  const UNCONTROLLED_STATE_BLOCKS = new Map([['CategoryView', 'test/browser/interactions.test.tsx 用真实点击断言选中项/列表/排序真的变了']])
+  const UNCONTROLLED_STATE_BLOCKS = new Map([
+    ['CategoryView', 'test/browser/interactions.test.tsx 用真实点击断言选中项/列表/排序真的变了'],
+    ['DraftBlock', 'test/browser/interactions.test.tsx 用真实点击断言带 toastText 的按钮弹出轻提示'],
+  ])
 
   it('参与守卫的楼层数与注册表一致（防止推导逻辑悄悄漏掉楼层）', () => {
     expect(blockContracts.length).toBe(BLOCK_NAMES.length)
