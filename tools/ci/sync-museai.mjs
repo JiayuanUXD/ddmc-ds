@@ -133,7 +133,7 @@ async function main() {
     const sshEnv = buildSshEnv(tmpDir)
     const activeRepoUrl = cloneWithFallback(sshEnv, museaiDir)
 
-    run('pnpm', ['sync:ddmc'], {
+    run('node', ['scripts/sync-ddmc-sdk.mjs'], {
       cwd: museaiDir,
       env: { DDMC_DS_DIR: ROOT },
     })
@@ -142,11 +142,16 @@ async function main() {
     const changed = listStagedPaths(museaiDir)
     const substantive = changed.filter((file) => file !== 'vendor/ddmc-sdk/dist/catalog/meta.json')
     if (substantive.length === 0 && !forceVerify) {
-      console.log('\n[sync-museai] SDK 与静态素材无实质变更，跳过提交与推送。')
+      console.log('\n[sync-museai] SDK 与静态素材无实质变更，跳过安装、提交与推送。')
       return
     }
 
-    run('pnpm', ['install', '--frozen-lockfile'], { cwd: museaiDir })
+    run('pnpm', ['install', '--frozen-lockfile'], {
+      cwd: museaiDir,
+      env: {
+        npm_config_registry: process.env.MUSEAI_NPM_REGISTRY ?? 'https://registry.npmmirror.com',
+      },
+    })
     run('pnpm', ['typecheck'], { cwd: museaiDir })
     run('pnpm', ['test'], { cwd: museaiDir })
     if (process.env.MUSEAI_SYNC_RUN_BUILD === '1') {
