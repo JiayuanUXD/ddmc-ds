@@ -70,6 +70,29 @@ ui→biz→blocks 的传递链）。这份约定会带入阶段 4，新组件在
 主操作「加入购物车」叫 `onPress`，三个次要点击目标叫 `onCartPress`/`onFavoritePress`/`onAssistantPress`。透传它的
 `BottomActionBar` 楼层的事件名 `add`/`cart`/`favorite`/`assistant` 是页面配置的公开接口，不跟着改。
 
+### 2.1 楼层事件名（草案，待设计负责人批准）
+
+第 2 节管的是组件回调（`onPress` 这一类）。楼层的事件名是**页面配置的公开接口**（`on: { <事件名>: … }`），也是 agent 生成页面时要照着写的词，取词不统一，agent 就会写出页面里根本接不上的事件。
+2026-12-03 盘点（`dist-manifest/blocks.json`）：92 个楼层和骨架共声明 169 个不同的事件名、263 处。
+
+**现状**：`<目标>Press` 最多（95 个名字）；其余是 `<目标>Change`（15）、`<目标>Close`（6）、`<目标>Select`（4），以及一批没带动词后缀的短名（`add`、`back`、`cart`、`share`、`claim`……）。同一件事有好几种叫法：
+
+| 语义 | 现有叫法（楼层） | 草案取词 |
+|---|---|---|
+| 加购一个商品 | `add`（SearchContent、BottomActionBar、ProductWaterfall、CartFrequentPurchase、QualityChannelFeed）、`cartAdd`（CategoryView）、`productAdd`（GreenCardBenefits、RecommendMatchGrid）、`heroAdd`（NewArrivalsHeader）、`addCart`（MiniProductFeed）、`addProduct`（CartGatherPanel）、`addCombo`（ProductComboSection） | **`add`**（载荷带商品标识）；一个楼层里有多个加购目标、需要区分时用 `<目标>Add`，如 `heroAdd` |
+| 点返回 | `back`（15 个，含 `secondary` 骨架）、`backPress`（RecommendMatchGrid） | **`back`** |
+| 点击某个目标 | `<目标>Press`（95 个） | `<目标>Press`，不变 |
+| 值变化 | `<目标>Change`（15 个） | `<目标>Change`，不变 |
+| 多项选一 | `<目标>Select`（4 个）、`select` | `<目标>Select`，不变 |
+| 关闭 | `<目标>Close`（6 个）、`closeNotice` | `<目标>Close`；`closeNotice` 这类动词在前的写法不再新增 |
+
+**给新楼层的规则**（旧楼层不改名：事件名写在页面配置里，改名要和 museai 一起约好迁移期，见路线图 1.2）：
+
+1. 一律英文驼峰，不带 `on` 前缀，不用中文、缩写或拼音。
+2. 取词顺序是「目标 + 动作」，动作只用 `Press`、`Change`、`Select`、`Close` 四个；加购固定叫 `add`、返回固定叫 `back`，这两个是上表里已经占多数的短名。
+3. 载荷遵守第 1 节：没有，或恰好一个对象；选中某一项时带能区分它的标识（`{ id }`、`{ key }`）。
+4. 同一个楼层里不要有两个事件表达同一件事。
+
 ## 3. 回调一律可选；非受控组件不传 `onChange` 也能用
 
 所有回调 prop（含 `onChange`）都是可选的（`onChange?:`，不是 `onChange:`）。非受控组件
