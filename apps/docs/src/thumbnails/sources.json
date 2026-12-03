@@ -747,13 +747,13 @@
       "demo": "promoCard",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/draft-block-promoCard-chromium-darwin.png",
       "demoHash": "8538c17ce78336a5dea571f5da799d98cb16bbe880580d2979217fec07b34ad1",
-      "baselineHash": "fe740115f9e42c17e298b567a8df442e806dd2f07e99ea55099433246503c7e3",
+      "baselineHash": "e3756136942f3120398779f6dcd887eb4559219cd827bb34ffe8961a8bd59b3f",
       "pixelWidth": 1098,
       "pixelHeight": 330,
       "webpHash": "46009552916a319e0163bcc95c0dc8c45e9d9e945e275555d8af39a6628d1467",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/draft-block-promoCard-dark-chromium-darwin.png",
-        "baselineHash": "c623f02313af883ab3e668c32c03e799ee35c699a51bab057ebd9fe39040475a",
+        "baselineHash": "9164760be0de27a18425a2006ec3b7ba6d52948ed22002f7f0b798e732ab511e",
         "pixelWidth": 1098,
         "pixelHeight": 330,
         "webpHash": "19699e6d04241b45653149d51e5259740a2527ace851ec5e9bca9fb07ee071a2"
