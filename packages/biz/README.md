@@ -1,6 +1,6 @@
 # @ddmc-ds/biz
 
-DDMC 设计系统的业务组件包（`PriceTextTag`、`LocationBar`、`FrenzyPriceTag`、`Price`、`MindBelt`、`CouponCard`、`AddToCartBar`）。两个入口：
+DDMC 设计系统的业务组件包，共 30 个业务组件，完整清单以 `src/contracts.ts` 为准。两个入口：
 
 - `@ddmc-ds/biz`（`src/index.ts`）：主入口，导出全部组件、契约（`contracts`）与示例（`demos`）。本包自身不依赖 antd-mobile，但主入口经由 `@ddmc-ds/ui` 间接引入它，浏览器/Vite 环境（应用代码、`*.demos.tsx`、Vitest 浏览器模式测试）用这个入口。
 - `@ddmc-ds/biz/contracts`（`src/contracts.ts`）：不依赖 antd-mobile/CSS 的 node 安全入口，只导出组件契约（`contracts`）；只从各组件的 `*.contract.ts`、`zod`、`@ddmc-ds/ui/contracts` 导入。纯 node/tsx 脚本（清单生成脚本 `pnpm manifest`、页面校验器 `pnpm check:pages` 等，没有 Vite 的转换管线）必须用这个入口而不是主入口，原理见 `packages/ui/README.md`。

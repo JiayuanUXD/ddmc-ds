@@ -1,8 +1,7 @@
 # @ddmc-ds/blocks
 
-DDMC 设计系统的楼层与骨架包：8 个楼层（`ProductGallery`、`ProductSummary`、`PromoBar`、`ServiceBar`、
-`BottomActionBar`、`PriceEstimate`、`PromoActivities`、`CouponList`）与 2 个骨架（`secondary`、
-`sheet`）。两个入口：
+DDMC 设计系统的楼层与骨架包：92 个楼层与 5 个骨架（`search`、`primary`、`secondary`、`sheet`、
+`dialog`）。完整清单以 `src/contracts.ts` 为准，下文按批次说明各批新增的楼层。两个入口：
 
 - `@ddmc-ds/blocks`（`src/index.ts`）：主入口，导出 `defineBlock`/`defineTemplate`、`blocks`、
   `templates`、契约（`contracts`，与 node 安全入口是同一份）与示例（`demos`）。本包自身不依赖

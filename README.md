@@ -34,7 +34,7 @@ packages/
   blocks/    楼层与骨架
   page/      页面配置的校验、渲染与 AI 生成
 content/
-  pages/     7 个页面配置
+  pages/     21 个页面配置
   assets/    页面素材图片
   mocks/     模拟数据
 apps/
