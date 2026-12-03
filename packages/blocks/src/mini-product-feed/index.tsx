@@ -1,6 +1,7 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { Badge, Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { HeaderIconButton } from '../header-parts.js'
 import { defineBlock } from '../define.js'
 import { miniProductFeedDef } from './mini-product-feed.contract.js'
 
@@ -164,14 +165,7 @@ export const miniProductFeedBlock = defineBlock({
                 </span>
               )}
             </OptionalPressable>
-            <OptionalPressable
-              aria-label="收藏"
-              onPress={onFavorite && (() => onFavorite())}
-              className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-              style={{ width: vars.size['44'], height: vars.size['44'] }}
-            >
-              <Icon name="Star" size={24} className="icon-primary" />
-            </OptionalPressable>
+            <HeaderIconButton label="收藏" icon="Star" onPress={onFavorite && (() => onFavorite())} />
             <OptionalPressable
               onPress={onAddCart && (() => onAddCart())}
               className="flex flex-1 items-center justify-center text-center bg-brand type-header-16 text-inverse cursor-pointer"

@@ -1,6 +1,7 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Button, Icon, OptionalPressable, Tabs } from '@ddmc-ds/ui'
+import { Button, Tabs } from '@ddmc-ds/ui'
+import { HeaderIconButton } from '../header-parts.js'
 import { defineBlock } from '../define.js'
 import { orderListHeaderDef } from './order-list-header.contract.js'
 
@@ -24,34 +25,13 @@ export const orderListHeaderBlock = defineBlock({
               paddingRight: vars.space['3'],
             }}
           >
-            <OptionalPressable
-              aria-label="返回"
-              onPress={onBack && (() => onBack())}
-              className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-              style={{ width: vars.size['44'], height: vars.size['44'] }}
-            >
-              <Icon name="Left 2" size={24} className="icon-primary" />
-            </OptionalPressable>
+            <HeaderIconButton label="返回" icon="Left 2" onPress={onBack && (() => onBack())} />
 
             <span className="type-header-16 text-primary">{props.title}</span>
 
             <div className="flex shrink-0 items-center">
-              <OptionalPressable
-                aria-label="购物车"
-                onPress={onCartPress && (() => onCartPress())}
-                className="flex items-center justify-center text-center cursor-pointer"
-                style={{ width: vars.size['44'], height: vars.size['44'] }}
-              >
-                <Icon name="Cart2" size={24} className="icon-primary" />
-              </OptionalPressable>
-              <OptionalPressable
-                aria-label="搜索订单"
-                onPress={onSearchPress && (() => onSearchPress())}
-                className="flex items-center justify-center text-center cursor-pointer"
-                style={{ width: vars.size['44'], height: vars.size['44'] }}
-              >
-                <Icon name="Search" size={24} className="icon-primary" />
-              </OptionalPressable>
+              <HeaderIconButton label="购物车" icon="Cart2" shrink={false} onPress={onCartPress && (() => onCartPress())} />
+              <HeaderIconButton label="搜索订单" icon="Search" shrink={false} onPress={onSearchPress && (() => onSearchPress())} />
             </div>
           </div>
 

@@ -1,6 +1,7 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { OptionalPressable } from '@ddmc-ds/ui'
+import { HeaderIconButton } from '../header-parts.js'
 import { defineBlock } from '../define.js'
 import { qualityChannelHeaderDef } from './quality-channel-header.contract.js'
 
@@ -30,34 +31,13 @@ export const qualityChannelHeaderBlock = defineBlock({
             paddingRight: vars.space['3'],
           }}
         >
-          <OptionalPressable
-            aria-label="返回"
-            onPress={onBack && (() => onBack())}
-            className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-            style={{ width: vars.size['44'], height: vars.size['44'] }}
-          >
-            <Icon name="Left 2" size={24} className="icon-inverse" />
-          </OptionalPressable>
+          <HeaderIconButton label="返回" icon="Left 2" tone="inverse" onPress={onBack && (() => onBack())} />
 
           <span className="type-header-18 text-inverse truncate">{props.title}</span>
 
           <div className="flex shrink-0 items-center">
-            <OptionalPressable
-              aria-label="分享"
-              onPress={onSharePress && (() => onSharePress())}
-              className="flex items-center justify-center text-center cursor-pointer"
-              style={{ width: vars.size['44'], height: vars.size['44'] }}
-            >
-              <Icon name="Share2" size={24} className="icon-inverse" />
-            </OptionalPressable>
-            <OptionalPressable
-              aria-label="购物车"
-              onPress={onCartPress && (() => onCartPress())}
-              className="flex items-center justify-center text-center cursor-pointer"
-              style={{ width: vars.size['44'], height: vars.size['44'] }}
-            >
-              <Icon name="Cart2" size={24} className="icon-inverse" />
-            </OptionalPressable>
+            <HeaderIconButton label="分享" icon="Share2" tone="inverse" shrink={false} onPress={onSharePress && (() => onSharePress())} />
+            <HeaderIconButton label="购物车" icon="Cart2" tone="inverse" shrink={false} onPress={onCartPress && (() => onCartPress())} />
           </div>
         </div>
 

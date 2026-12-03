@@ -1,6 +1,7 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { HeaderIconButton } from '../header-parts.js'
 import { defineBlock } from '../define.js'
 import { greenCardHeaderDef } from './green-card-header.contract.js'
 
@@ -30,27 +31,13 @@ export const greenCardHeaderBlock = defineBlock({
             paddingRight: vars.space['3'],
           }}
         >
-          <OptionalPressable
-            aria-label="返回"
-            onPress={onBack && (() => onBack())}
-            className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-            style={{ width: vars.size['44'], height: vars.size['44'] }}
-          >
-            <Icon name="Left 2" size={24} className="icon-inverse" />
-          </OptionalPressable>
+          <HeaderIconButton label="返回" icon="Left 2" tone="inverse" onPress={onBack && (() => onBack())} />
 
           <span className="type-header-18" style={{ color: vars.color.member.gold }}>
             {props.title}
           </span>
 
-          <OptionalPressable
-            aria-label="购物车"
-            onPress={onCartPress && (() => onCartPress())}
-            className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-            style={{ width: vars.size['44'], height: vars.size['44'] }}
-          >
-            <Icon name="Cart2" size={24} className="icon-inverse" />
-          </OptionalPressable>
+          <HeaderIconButton label="购物车" icon="Cart2" tone="inverse" onPress={onCartPress && (() => onCartPress())} />
         </div>
 
         {props.tickers.length > 0 && (
