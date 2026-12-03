@@ -1197,7 +1197,7 @@ describe('楼层条件显隐校验（entry.visible）', () => {
 })
 
 describe('E_REMOTE_ASSET：禁止引用远程资产', () => {
-  it('props 里的 http/https 字符串报 E_REMOTE_ASSET', () => {
+  it('props 里的 http/https 字符串报 E_REMOTE_ASSET（含大写协议）', () => {
     const issues = validatePage(
       basePage({
         slots: {
@@ -1211,6 +1211,19 @@ describe('E_REMOTE_ASSET：禁止引用远程资产', () => {
     expect(issue).toBeDefined()
     expect(issue!.path).toBe('/slots/content/0/props/image')
     expect(issue!.message).toContain('禁止引用远程资产')
+
+    const upperIssues = validatePage(
+      basePage({
+        slots: {
+          content: [{ id: 'c1', type: 'Counter', props: { count: 1, image: 'HTTPS://evil.example.com/a.png' } }],
+        },
+      }),
+      registry,
+      content,
+    )
+    const upperIssue = upperIssues.find((i) => i.code === 'E_REMOTE_ASSET')
+    expect(upperIssue).toBeDefined()
+    expect(upperIssue!.path).toBe('/slots/content/0/props/image')
   })
 
   it('mock 里的 http/https 字符串报 E_REMOTE_ASSET', () => {

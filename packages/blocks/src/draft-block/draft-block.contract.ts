@@ -1,23 +1,33 @@
 import { z } from 'zod'
 import { blockDef, defineBlockContract } from '../define.js'
 
+const ASSET_PREFIX = '/ddmc-assets/'
+const PROPOSAL_IMAGE_PREFIX = '/storage/v1/object/public/proposal-images/'
+
+function hasSafePathSegments(rawPath: string): boolean {
+  if (/\\|%2e|%2f|%5c/i.test(rawPath)) return false
+  let decoded: string
+  try {
+    decoded = decodeURIComponent(rawPath)
+  } catch {
+    return false
+  }
+  if (decoded.includes('\\')) return false
+  return decoded.split('/').every((seg) => seg !== '..' && seg !== '.')
+}
+
 /** 校验 DraftBlock 图片地址：仅允许内置素材（/ddmc-assets/ 且无路径穿越）或白名单上传图 */
 export function isAllowedDraftImageSrc(src: string): boolean {
-  if (
-    src.startsWith('/ddmc-assets/') &&
-    !src.includes('\\') &&
-    !src.toLowerCase().includes('%2e') &&
-    src.split('/').every((s) => s !== '..')
-  ) {
+  if (src.startsWith(ASSET_PREFIX) && src.length > ASSET_PREFIX.length && hasSafePathSegments(src)) {
     return true
   }
   try {
     const url = new URL(src)
     return (
       url.protocol === 'https:' &&
-      url.pathname.startsWith('/storage/v1/object/public/proposal-images/') &&
-      !url.pathname.toLowerCase().includes('%2e') &&
-      url.pathname.split('/').every((s) => s !== '..')
+      url.pathname.startsWith(PROPOSAL_IMAGE_PREFIX) &&
+      url.pathname.length > PROPOSAL_IMAGE_PREFIX.length &&
+      hasSafePathSegments(url.pathname)
     )
   } catch {
     return false

@@ -131,7 +131,7 @@ export function validatePage(
   // 循环检测——校验器与运行时对"什么算循环"必须给出一致的判断。
   const scanRefs = (value: unknown, path: PathSegment[], inAction = false, resolving: ReadonlySet<string> = new Set()): boolean => {
     if (typeof value === 'string') {
-      if ((value.startsWith('http://') || value.startsWith('https://')) && !options?.allowImageUrl?.(value)) {
+      if (/^https?:\/\//i.test(value) && !options?.allowImageUrl?.(value)) {
         err('E_REMOTE_ASSET', path, `禁止引用远程资产：${value}`, '页面与区块必须 100% 离线自闭环，请使用 content/assets 下的本地资产或 $asset 引用')
         return false
       }

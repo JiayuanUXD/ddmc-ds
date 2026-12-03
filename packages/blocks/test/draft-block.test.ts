@@ -71,9 +71,14 @@ describe('DraftBlock contract', () => {
 
     expect(isAllowedDraftImageSrc('/ddmc-assets/../secret.png')).toBe(false)
     expect(isAllowedDraftImageSrc('/ddmc-assets/%2e%2e/secret.png')).toBe(false)
+    expect(isAllowedDraftImageSrc('/ddmc-assets/..%2fsecret.png')).toBe(false)
     expect(isAllowedDraftImageSrc('/ddmc-assets/..\\secret.png')).toBe(false)
+    expect(isAllowedDraftImageSrc('/ddmc-assets/home/hero%5cv2.jpg')).toBe(false)
+    expect(isAllowedDraftImageSrc('/ddmc-assets/')).toBe(false)
     expect(isAllowedDraftImageSrc('/ddmc-assets/home/hero..v2.jpg')).toBe(true)
     expect(isAllowedDraftImageSrc('http://abc.supabase.co/storage/v1/object/public/proposal-images/u1/pic.png')).toBe(false)
+    expect(isAllowedDraftImageSrc('https://proj.supabase.co/storage/v1/object/public/proposal-images/..%2fother/secret.png')).toBe(false)
+    expect(isAllowedDraftImageSrc('https://proj.supabase.co/storage/v1/object/public/proposal-images/')).toBe(false)
     expect(isAllowedDraftImageSrc('https://evil.invalid/proxy/storage/v1/object/public/proposal-images/x.png')).toBe(false)
   })
 
