@@ -1,5 +1,9 @@
 # 搜索页骨架
 
+## 什么时候用
+
+搜索页（发现、联想、结果）的页面骨架：紧凑状态栏、随滚动分段收起的固定头部、独立滚动的内容区、底部 HomeIndicator。非搜索的页面不用这个。
+
 ## 组件状态：draft
 
 为搜索2026页组合库已有StatusBar、HomeIndicator、NightDim。待外观审核和Apple芯片Mac正式截图基准；不自行转stable。
