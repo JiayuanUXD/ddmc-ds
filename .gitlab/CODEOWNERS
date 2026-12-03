@@ -10,17 +10,375 @@
 # —— 默认：没有单独认领的，都由设计负责人审 ——
 * @liujiayuan
 
-# —— 组件认领（示例：换成真实用户名后去掉行首的 #）——
-# /packages/ui/src/cell/                        @zhangsan
-# /packages/tokens/src/component/cell.json      @zhangsan
-# /packages/tokens/src/component/cell.dark.json @zhangsan
-#
-# /packages/biz/src/coupon-card/                       @lisi
-# /packages/tokens/src/component/coupon-card.json      @lisi
-# /packages/tokens/src/component/coupon-card.dark.json @lisi
+# —— 已认领：购物车域（@wanghua20）——
+/content/pages/cart/ @wanghua20
 
-# —— 页面认领（示例）——
-# /content/pages/home/ @wangwu
+/packages/biz/src/cart-benefit-card/                      @wanghua20
+/packages/tokens/src/component/cart-benefit-card.json      @wanghua20
+/packages/tokens/src/component/cart-benefit-card.dark.json @wanghua20
+
+/packages/biz/src/cart-floating-actions/ @wanghua20
+
+/packages/biz/src/cart-gift-bar/                      @wanghua20
+/packages/tokens/src/component/cart-gift-bar.json      @wanghua20
+/packages/tokens/src/component/cart-gift-bar.dark.json @wanghua20
+
+/packages/biz/src/cart-gift-card/                      @wanghua20
+/packages/tokens/src/component/cart-gift-card.json      @wanghua20
+/packages/tokens/src/component/cart-gift-card.dark.json @wanghua20
+
+/packages/biz/src/cart-navigation/ @wanghua20
+
+/packages/biz/src/cart-product-card/                      @wanghua20
+/packages/tokens/src/component/cart-product-card.json      @wanghua20
+/packages/tokens/src/component/cart-product-card.dark.json @wanghua20
+
+/packages/biz/src/cart-recommendations/ @wanghua20
+
+/packages/blocks/src/cart-session.tsx @wanghua20
+
+/packages/blocks/src/cart-exchange/                      @wanghua20
+/packages/tokens/src/component/cart-exchange.json      @wanghua20
+/packages/tokens/src/component/cart-exchange.dark.json @wanghua20
+
+/packages/blocks/src/cart-frequent-purchase/                 @wanghua20
+/packages/tokens/src/component/cart-frequent-purchase.json @wanghua20
+
+/packages/blocks/src/cart-header/ @wanghua20
+
+/packages/blocks/src/cart-item-group/                      @wanghua20
+/packages/tokens/src/component/cart-item-group.json      @wanghua20
+/packages/tokens/src/component/cart-item-group.dark.json @wanghua20
+
+/packages/blocks/src/cart-settle-bar/                 @wanghua20
+/packages/tokens/src/component/cart-settle-bar.json @wanghua20
+
+# —— 已认领：搜索域（@zhuqiumeng）——
+/content/pages/search/ @zhuqiumeng
+
+/packages/biz/src/search-demo-data.ts @zhuqiumeng
+/packages/biz/src/search-products.ts  @zhuqiumeng
+/packages/blocks/src/search-model.ts  @zhuqiumeng
+
+/packages/biz/src/search-bar/                      @zhuqiumeng
+/packages/tokens/src/component/search-bar.json      @zhuqiumeng
+/packages/tokens/src/component/search-bar.dark.json @zhuqiumeng
+
+/packages/biz/src/search-field/                      @zhuqiumeng
+/packages/tokens/src/component/search-field.json      @zhuqiumeng
+/packages/tokens/src/component/search-field.dark.json @zhuqiumeng
+
+/packages/biz/src/search-product-card/                 @zhuqiumeng
+/packages/tokens/src/component/search-product-card.json @zhuqiumeng
+
+/packages/biz/src/search-promotion-card/                      @zhuqiumeng
+/packages/tokens/src/component/search-promotion-card.json      @zhuqiumeng
+/packages/tokens/src/component/search-promotion-card.dark.json @zhuqiumeng
+
+/packages/biz/src/search-quick-filter/                 @zhuqiumeng
+/packages/tokens/src/component/search-quick-filter.json @zhuqiumeng
+
+/packages/biz/src/search-ranking-card/                      @zhuqiumeng
+/packages/tokens/src/component/search-ranking-card.json      @zhuqiumeng
+/packages/tokens/src/component/search-ranking-card.dark.json @zhuqiumeng
+
+/packages/biz/src/search-suggestion-item/                 @zhuqiumeng
+/packages/tokens/src/component/search-suggestion-item.json @zhuqiumeng
+
+/packages/blocks/src/search-content/                      @zhuqiumeng
+/packages/tokens/src/component/search-content.json      @zhuqiumeng
+/packages/tokens/src/component/search-content.dark.json @zhuqiumeng
+
+/packages/blocks/src/search-header/ @zhuqiumeng
+
+# —— 待认领：其余页面（填写成员 @账号 后去掉行首 #；未认领前由 * @liujiayuan 兜底）——
+# /content/pages/address-select/   @成员账号
+# /content/pages/ai-diet-butler/   @成员账号
+# /content/pages/category/         @成员账号
+# /content/pages/checkout/         @成员账号
+# /content/pages/coupons/          @成员账号
+# /content/pages/customer-service/ @成员账号
+# /content/pages/frenzy-landing/   @成员账号
+# /content/pages/full-discount/    @成员账号
+# /content/pages/green-card/       @成员账号
+# /content/pages/home/             @成员账号
+# /content/pages/message-center/   @成员账号
+# /content/pages/new-arrivals/     @成员账号
+# /content/pages/order-detail/     @成员账号
+# /content/pages/order-list/       @成员账号
+# /content/pages/pay-success/      @成员账号
+# /content/pages/product-detail/   @成员账号
+# /content/pages/product-reviews/  @成员账号
+# /content/pages/profile/          @成员账号
+# /content/pages/quality-love/     @成员账号
+
+# —— 待认领：基础组件（packages/ui）——
+# /packages/ui/src/badge/                      @成员账号
+# /packages/tokens/src/component/badge.json    @成员账号
+# /packages/ui/src/button/                     @成员账号
+# /packages/tokens/src/component/button.json      @成员账号
+# /packages/tokens/src/component/button.dark.json @成员账号
+# /packages/ui/src/cart-button/                     @成员账号
+# /packages/tokens/src/component/cart-button.json      @成员账号
+# /packages/tokens/src/component/cart-button.dark.json @成员账号
+# /packages/ui/src/cell/                      @成员账号
+# /packages/tokens/src/component/cell.json      @成员账号
+# /packages/tokens/src/component/cell.dark.json @成员账号
+# /packages/ui/src/dialog/                    @成员账号
+# /packages/tokens/src/component/dialog.json @成员账号
+# /packages/ui/src/empty-state/                    @成员账号
+# /packages/tokens/src/component/empty-state.json @成员账号
+# /packages/ui/src/floating-action/                      @成员账号
+# /packages/tokens/src/component/floating-action.json      @成员账号
+# /packages/tokens/src/component/floating-action.dark.json @成员账号
+# /packages/ui/src/guide-bubble/                      @成员账号
+# /packages/tokens/src/component/guide-bubble.json      @成员账号
+# /packages/tokens/src/component/guide-bubble.dark.json @成员账号
+# /packages/ui/src/home-indicator/                      @成员账号
+# /packages/tokens/src/component/home-indicator.json      @成员账号
+# /packages/tokens/src/component/home-indicator.dark.json @成员账号
+# /packages/ui/src/icon/                    @成员账号
+# /packages/tokens/src/component/icon.json @成员账号
+# /packages/ui/src/image-viewer/            @成员账号
+# /packages/ui/src/infinite-scroll/         @成员账号
+# /packages/ui/src/input/                   @成员账号
+# /packages/ui/src/keyboard/                      @成员账号
+# /packages/tokens/src/component/keyboard.json      @成员账号
+# /packages/tokens/src/component/keyboard.dark.json @成员账号
+# /packages/ui/src/menu/                      @成员账号
+# /packages/tokens/src/component/menu.json      @成员账号
+# /packages/tokens/src/component/menu.dark.json @成员账号
+# /packages/ui/src/nav-bar/                    @成员账号
+# /packages/tokens/src/component/nav-bar.json @成员账号
+# /packages/ui/src/notice-bar/                      @成员账号
+# /packages/tokens/src/component/notice-bar.json      @成员账号
+# /packages/tokens/src/component/notice-bar.dark.json @成员账号
+# /packages/ui/src/notification/                      @成员账号
+# /packages/tokens/src/component/notification.json      @成员账号
+# /packages/tokens/src/component/notification.dark.json @成员账号
+# /packages/ui/src/pressable/               @成员账号
+# /packages/ui/src/product-image/                        @成员账号
+# /packages/tokens/src/component/product-image.json     @成员账号
+# /packages/tokens/src/component/product-image-tag.json      @成员账号
+# /packages/tokens/src/component/product-image-tag.dark.json @成员账号
+# /packages/ui/src/segmented-filter/                    @成员账号
+# /packages/tokens/src/component/segmented-filter.json @成员账号
+# /packages/ui/src/select-button/                      @成员账号
+# /packages/tokens/src/component/select-button.json      @成员账号
+# /packages/tokens/src/component/select-button.dark.json @成员账号
+# /packages/ui/src/sheet/                      @成员账号
+# /packages/tokens/src/component/sheet.json      @成员账号
+# /packages/tokens/src/component/sheet.dark.json @成员账号
+# /packages/ui/src/squircle/                @成员账号
+# /packages/ui/src/status-bar/                    @成员账号
+# /packages/tokens/src/component/status-bar.json @成员账号
+# /packages/ui/src/stepper/                      @成员账号
+# /packages/tokens/src/component/stepper.json      @成员账号
+# /packages/tokens/src/component/stepper.dark.json @成员账号
+# /packages/ui/src/swiper/                      @成员账号
+# /packages/tokens/src/component/swiper.json      @成员账号
+# /packages/tokens/src/component/swiper.dark.json @成员账号
+# /packages/ui/src/switch/                      @成员账号
+# /packages/tokens/src/component/switch.json      @成员账号
+# /packages/tokens/src/component/switch.dark.json @成员账号
+# /packages/ui/src/tab-bar/                      @成员账号
+# /packages/tokens/src/component/tab-bar.json      @成员账号
+# /packages/tokens/src/component/tab-bar.dark.json @成员账号
+# /packages/ui/src/tabs/                      @成员账号
+# /packages/tokens/src/component/tabs.json      @成员账号
+# /packages/tokens/src/component/tabs.dark.json @成员账号
+# /packages/ui/src/tag/                      @成员账号
+# /packages/tokens/src/component/tag.json      @成员账号
+# /packages/tokens/src/component/tag.dark.json @成员账号
+# /packages/ui/src/text-area/                    @成员账号
+# /packages/tokens/src/component/text-area.json @成员账号
+# /packages/ui/src/title-tag/                      @成员账号
+# /packages/tokens/src/component/title-tag.json      @成员账号
+# /packages/tokens/src/component/title-tag.dark.json @成员账号
+# /packages/ui/src/toast/                      @成员账号
+# /packages/tokens/src/component/toast.json      @成员账号
+# /packages/tokens/src/component/toast.dark.json @成员账号
+
+# —— 待认领：其余业务组件（packages/biz）——
+# /packages/biz/src/add-to-cart-bar/                    @成员账号
+# /packages/tokens/src/component/add-to-cart-bar.json  @成员账号
+# /packages/biz/src/coupon-card/                      @成员账号
+# /packages/tokens/src/component/coupon-card.json      @成员账号
+# /packages/tokens/src/component/coupon-card.dark.json @成员账号
+# /packages/biz/src/dingdong-features/                      @成员账号
+# /packages/tokens/src/component/dingdong-features.json      @成员账号
+# /packages/tokens/src/component/dingdong-features.dark.json @成员账号
+# /packages/biz/src/divider-title/                    @成员账号
+# /packages/tokens/src/component/divider-title.json  @成员账号
+# /packages/biz/src/frenzy-price-tag/                      @成员账号
+# /packages/tokens/src/component/frenzy-price-tag.json      @成员账号
+# /packages/tokens/src/component/frenzy-price-tag.dark.json @成员账号
+# /packages/biz/src/icon-grid/                      @成员账号
+# /packages/tokens/src/component/icon-grid.json      @成员账号
+# /packages/tokens/src/component/icon-grid.dark.json @成员账号
+# /packages/biz/src/ingredient-badge/                    @成员账号
+# /packages/tokens/src/component/ingredient-badge.json  @成员账号
+# /packages/biz/src/location-bar/                      @成员账号
+# /packages/tokens/src/component/location-bar.json      @成员账号
+# /packages/tokens/src/component/location-bar.dark.json @成员账号
+# /packages/biz/src/member-badge/                    @成员账号
+# /packages/tokens/src/component/member-badge.json  @成员账号
+# /packages/biz/src/mind-belt/                    @成员账号
+# /packages/tokens/src/component/mind-belt.json  @成员账号
+# /packages/biz/src/module-title/                    @成员账号
+# /packages/tokens/src/component/module-title.json  @成员账号
+# /packages/biz/src/price/                      @成员账号
+# /packages/tokens/src/component/price.json      @成员账号
+# /packages/tokens/src/component/price.dark.json @成员账号
+# /packages/biz/src/price-text-tag/                    @成员账号
+# /packages/tokens/src/component/price-text-tag.json  @成员账号
+# /packages/biz/src/product-card/                      @成员账号
+# /packages/tokens/src/component/product-card.json      @成员账号
+# /packages/tokens/src/component/product-card.dark.json @成员账号
+# /packages/biz/src/product-info-list/                    @成员账号
+# /packages/tokens/src/component/product-info-list.json  @成员账号
+# /packages/biz/src/today-frenzy/                      @成员账号
+# /packages/tokens/src/component/today-frenzy.json      @成员账号
+# /packages/tokens/src/component/today-frenzy.dark.json @成员账号
+
+# —— 待认领：其余楼层（packages/blocks）——
+# /packages/blocks/src/ad-slot/                    @成员账号
+# /packages/tokens/src/component/ad-slot.json     @成员账号
+# /packages/blocks/src/address-header/            @成员账号
+# /packages/blocks/src/address-section-list/      @成员账号
+# /packages/blocks/src/address-select-sheet/      @成员账号
+# /packages/blocks/src/ai-butler-chat/            @成员账号
+# /packages/blocks/src/ai-butler-input-bar/       @成员账号
+# /packages/blocks/src/bottom-action-bar/         @成员账号
+# /packages/blocks/src/cart-amount-detail/        @成员账号
+# /packages/blocks/src/cart-gather-panel/         @成员账号
+# /packages/blocks/src/category-all-panel/        @成员账号
+# /packages/blocks/src/category-header/                      @成员账号
+# /packages/tokens/src/component/category-header.json      @成员账号
+# /packages/tokens/src/component/category-header.dark.json @成员账号
+# /packages/blocks/src/category-l3-expanded/      @成员账号
+# /packages/blocks/src/category-view/                      @成员账号
+# /packages/tokens/src/component/category-view.json      @成员账号
+# /packages/tokens/src/component/category-view.dark.json @成员账号
+# /packages/blocks/src/checkout-address-delivery/                      @成员账号
+# /packages/tokens/src/component/checkout-address-delivery.json      @成员账号
+# /packages/tokens/src/component/checkout-address-delivery.dark.json @成员账号
+# /packages/blocks/src/checkout-items-sheet/      @成员账号
+# /packages/blocks/src/checkout-member-card/                      @成员账号
+# /packages/tokens/src/component/checkout-member-card.json      @成员账号
+# /packages/tokens/src/component/checkout-member-card.dark.json @成员账号
+# /packages/blocks/src/checkout-pay-bar/          @成员账号
+# /packages/blocks/src/checkout-price-detail/                      @成员账号
+# /packages/tokens/src/component/checkout-price-detail.json      @成员账号
+# /packages/tokens/src/component/checkout-price-detail.dark.json @成员账号
+# /packages/blocks/src/coupon-center-footer/      @成员账号
+# /packages/blocks/src/coupon-center-header/      @成员账号
+# /packages/blocks/src/coupon-center-list/        @成员账号
+# /packages/blocks/src/coupon-list/               @成员账号
+# /packages/blocks/src/delivery-time-sheet/       @成员账号
+# /packages/blocks/src/draft-block/               @成员账号
+# /packages/blocks/src/faq/                      @成员账号
+# /packages/tokens/src/component/faq.json      @成员账号
+# /packages/tokens/src/component/faq.dark.json @成员账号
+# /packages/blocks/src/frenzy-deal-list/          @成员账号
+# /packages/blocks/src/frenzy-hero-header/        @成员账号
+# /packages/blocks/src/green-card-benefits/       @成员账号
+# /packages/blocks/src/green-card-header/         @成员账号
+# /packages/blocks/src/green-card-tab-bar/        @成员账号
+# /packages/blocks/src/home-banner/               @成员账号
+# /packages/blocks/src/home-features/             @成员账号
+# /packages/blocks/src/home-header/                    @成员账号
+# /packages/tokens/src/component/home-hero-info.json  @成员账号
+# /packages/blocks/src/home-icon-grid/            @成员账号
+# /packages/blocks/src/home-modal-card/           @成员账号
+# /packages/blocks/src/home-today-frenzy/         @成员账号
+# /packages/blocks/src/ingredient-nutrition/                      @成员账号
+# /packages/tokens/src/component/ingredient-nutrition.json      @成员账号
+# /packages/tokens/src/component/ingredient-nutrition.dark.json @成员账号
+# /packages/blocks/src/message-center-header/     @成员账号
+# /packages/blocks/src/message-list/              @成员账号
+# /packages/blocks/src/mini-product-feed/         @成员账号
+# /packages/blocks/src/new-arrivals-header/       @成员账号
+# /packages/blocks/src/order-action-bar/                      @成员账号
+# /packages/tokens/src/component/order-action-bar.json      @成员账号
+# /packages/tokens/src/component/order-action-bar.dark.json @成员账号
+# /packages/blocks/src/order-append-card/         @成员账号
+# /packages/blocks/src/order-card-list/           @成员账号
+# /packages/blocks/src/order-info-rows/                      @成员账号
+# /packages/tokens/src/component/order-info-rows.json      @成员账号
+# /packages/tokens/src/component/order-info-rows.dark.json @成员账号
+# /packages/blocks/src/order-item/                      @成员账号
+# /packages/tokens/src/component/order-item.json      @成员账号
+# /packages/tokens/src/component/order-item.dark.json @成员账号
+# /packages/blocks/src/order-item-corridor/                      @成员账号
+# /packages/tokens/src/component/order-item-corridor.json      @成员账号
+# /packages/tokens/src/component/order-item-corridor.dark.json @成员账号
+# /packages/blocks/src/order-list-header/         @成员账号
+# /packages/blocks/src/order-map-banner/          @成员账号
+# /packages/blocks/src/order-remark-sheet/        @成员账号
+# /packages/blocks/src/order-reward-entry/                    @成员账号
+# /packages/tokens/src/component/order-reward-entry.json     @成员账号
+# /packages/blocks/src/order-rider-panel/                      @成员账号
+# /packages/tokens/src/component/order-rider-panel.json      @成员账号
+# /packages/tokens/src/component/order-rider-panel.dark.json @成员账号
+# /packages/blocks/src/order-status-header/       @成员账号
+# /packages/blocks/src/page-notice/               @成员账号
+# /packages/blocks/src/pay-success-benefits/      @成员账号
+# /packages/blocks/src/pay-success-header/        @成员账号
+# /packages/blocks/src/price-estimate/                      @成员账号
+# /packages/tokens/src/component/price-estimate.json      @成员账号
+# /packages/tokens/src/component/price-estimate.dark.json @成员账号
+# /packages/blocks/src/product-combo-section/     @成员账号
+# /packages/blocks/src/product-gallery/                      @成员账号
+# /packages/tokens/src/component/product-gallery.json         @成员账号
+# /packages/tokens/src/component/product-gallery.dark.json    @成员账号
+# /packages/tokens/src/component/product-main-image.json      @成员账号
+# /packages/tokens/src/component/product-main-image.dark.json @成员账号
+# /packages/blocks/src/product-summary/                      @成员账号
+# /packages/tokens/src/component/product-summary.json      @成员账号
+# /packages/tokens/src/component/product-summary.dark.json @成员账号
+# /packages/blocks/src/product-waterfall/         @成员账号
+# /packages/blocks/src/profile-ad-row/                      @成员账号
+# /packages/tokens/src/component/profile-ad-row.json      @成员账号
+# /packages/tokens/src/component/profile-ad-row.dark.json @成员账号
+# /packages/blocks/src/profile-benefit-bar/       @成员账号
+# /packages/blocks/src/profile-header/                      @成员账号
+# /packages/tokens/src/component/profile-header.json      @成员账号
+# /packages/tokens/src/component/profile-header.dark.json @成员账号
+# /packages/blocks/src/profile-order-belt/                      @成员账号
+# /packages/tokens/src/component/profile-order-belt.json      @成员账号
+# /packages/tokens/src/component/profile-order-belt.dark.json @成员账号
+# /packages/blocks/src/profile-service-grid/                    @成员账号
+# /packages/tokens/src/component/profile-service-grid.json     @成员账号
+# /packages/blocks/src/promo-activities/                    @成员账号
+# /packages/tokens/src/component/promo-activities.json     @成员账号
+# /packages/blocks/src/promo-bar/                      @成员账号
+# /packages/tokens/src/component/promo-bar.json      @成员账号
+# /packages/tokens/src/component/promo-bar.dark.json @成员账号
+# /packages/blocks/src/promo-gather-footer/       @成员账号
+# /packages/blocks/src/promo-gather-header/       @成员账号
+# /packages/blocks/src/quality-channel-feed/      @成员账号
+# /packages/blocks/src/quality-channel-header/    @成员账号
+# /packages/blocks/src/quality-traceability/                      @成员账号
+# /packages/tokens/src/component/quality-traceability.json      @成员账号
+# /packages/tokens/src/component/quality-traceability.dark.json @成员账号
+# /packages/blocks/src/recommend-match-grid/      @成员账号
+# /packages/blocks/src/review-area/                      @成员账号
+# /packages/tokens/src/component/review-area.json      @成员账号
+# /packages/tokens/src/component/review-area.dark.json @成员账号
+# /packages/blocks/src/review-feed-list/          @成员账号
+# /packages/blocks/src/review-filter-header/      @成员账号
+# /packages/blocks/src/rich-text-detail/          @成员账号
+# /packages/blocks/src/service-bar/                      @成员账号
+# /packages/tokens/src/component/service-bar.json      @成员账号
+# /packages/tokens/src/component/service-bar.dark.json @成员账号
+# /packages/blocks/src/service-center-body/       @成员账号
+# /packages/blocks/src/service-center-footer/     @成员账号
+# /packages/blocks/src/service-center-header/     @成员账号
+# /packages/blocks/src/sku-select-panel/          @成员账号
+# /packages/blocks/src/soul-recipe/                      @成员账号
+# /packages/tokens/src/component/soul-recipe.json      @成员账号
+# /packages/tokens/src/component/soul-recipe.dark.json @成员账号
 
 # —— 全局：只由设计负责人审，不要在这里加别人 ——
 /packages/tokens/src/primitive/ @liujiayuan
