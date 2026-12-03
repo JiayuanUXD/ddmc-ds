@@ -38,18 +38,25 @@ function run(cmd, args, { cwd = ROOT, env = {}, capture = false } = {}) {
   return result.stdout ?? ''
 }
 
+function normalizePem(content) {
+  const unescaped =
+    content.includes('\\n') && !content.includes('\n') ? content.replace(/\\n/g, '\n') : content
+  const normalized = unescaped.replace(/\r\n?/g, '\n').trim()
+  return `${normalized}\n`
+}
+
 function resolveDeployKeyContent() {
   const keyFile = process.env.MUSEAI_SSH_KEY_FILE?.trim()
   if (keyFile && fs.existsSync(keyFile)) {
-    return fs.readFileSync(keyFile, 'utf8')
+    return normalizePem(fs.readFileSync(keyFile, 'utf8'))
   }
   const raw = process.env.MUSEAI_SSH_KEY?.trim()
   if (!raw) return null
   if (!raw.includes('\n') && fs.existsSync(raw)) {
-    return fs.readFileSync(raw, 'utf8')
+    return normalizePem(fs.readFileSync(raw, 'utf8'))
   }
   const pem = raw.includes('-----BEGIN') ? raw : Buffer.from(raw, 'base64').toString('utf8')
-  return pem.endsWith('\n') ? pem : `${pem}\n`
+  return normalizePem(pem)
 }
 
 function listStagedPaths(museaiDir) {
