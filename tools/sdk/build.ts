@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { build, esmExternalRequirePlugin } from 'vite'
+import { sdkBlockRules } from './block-rules.js'
 import { scopeSdkCss } from './scope-css.js'
 
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)))
@@ -152,7 +153,8 @@ async function buildBundle() {
     name: string
     label: string
     summary: string
-    rules?: string
+    rules?: string | null
+    source?: string
     slots?: string[]
     propsSchema: Record<string, unknown>
     variants?: Array<{ name: string; label: string; props: Record<string, unknown> }>
@@ -163,7 +165,7 @@ async function buildBundle() {
     label: b.label,
     summary: b.summary,
     slots: b.slots ?? ['content'],
-    rules: (b.rules ?? '').replace(/\s+/g, ' ').trim().slice(0, 300),
+    rules: sdkBlockRules(b),
     compactSchema: compactSchema(b.propsSchema),
     variants: (b.variants ?? []).map((v) => ({
       name: v.name,
