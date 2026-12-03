@@ -98,7 +98,7 @@ sync_museai:
       allow_failure: true
     - when: never
   interruptible: true
-  timeout: 20m
+  timeout: 30m
   script:
     - node tools/ci/sync-museai.mjs
 
@@ -149,6 +149,6 @@ sync_museai:
       allow_failure: true
     - when: never
   interruptible: true
-  timeout: 20m
+  timeout: 30m
   script:
     - node tools/ci/sync-museai.mjs

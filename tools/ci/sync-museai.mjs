@@ -9,8 +9,9 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)))
 const dryRun = process.argv.includes('--dry-run') || process.env.MUSEAI_SYNC_DRY_RUN === '1'
 const forceVerify = process.argv.includes('--force')
-const museaiRepo = process.env.MUSEAI_REPO ?? 'ssh://git@ssh.github.com:443/JiayuanUXD/museai.git'
 const museaiBranch = process.env.MUSEAI_BRANCH ?? 'main'
+const cacheRepoDir =
+  process.env.MUSEAI_CACHE_DIR ?? path.join(os.homedir(), '.cache', 'ddmc-sync-museai', 'museai.git')
 const authorName = process.env.MUSEAI_GIT_AUTHOR_NAME ?? 'jiayuan'
 const authorEmail =
   process.env.MUSEAI_GIT_AUTHOR_EMAIL ?? '141123239+JiayuanUXD@users.noreply.github.com'
@@ -87,26 +88,85 @@ function buildSshEnv(tmpDir) {
   }
 }
 
-function cloneWithFallback(sshEnv, museaiDir) {
-  const candidates = process.env.MUSEAI_REPO
+function repoCandidates() {
+  return process.env.MUSEAI_REPO
     ? [process.env.MUSEAI_REPO]
     : [
         'ssh://git@ssh.github.com:443/JiayuanUXD/museai.git',
         'git@github.com:JiayuanUXD/museai.git',
       ]
-  let lastError
-  for (const url of candidates) {
-    fs.rmSync(museaiDir, { recursive: true, force: true })
+}
+
+function tryFetchCache(sshEnv) {
+  if (!fs.existsSync(path.join(cacheRepoDir, 'HEAD'))) return null
+  for (const url of repoCandidates()) {
     try {
-      run('git', ['clone', '--progress', '--depth=1', '--branch', museaiBranch, url, museaiDir], {
-        env: sshEnv,
-      })
+      run(
+        'git',
+        [
+          '-C',
+          cacheRepoDir,
+          'fetch',
+          '--progress',
+          '--depth=1',
+          url,
+          `+refs/heads/${museaiBranch}:refs/heads/${museaiBranch}`,
+        ],
+        { env: sshEnv },
+      )
       return url
     } catch (error) {
-      lastError = error
+      console.warn(`[sync-museai] 增量拉取缓存失败 (${url})：`, error instanceof Error ? error.message : error)
+    }
+  }
+  return null
+}
+
+function seedBareCache(sshEnv, tmpDir) {
+  fs.mkdirSync(path.dirname(cacheRepoDir), { recursive: true })
+  const stagingDir = path.join(tmpDir, 'museai-cache-seed.git')
+  let lastError
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    for (const url of repoCandidates()) {
+      fs.rmSync(stagingDir, { recursive: true, force: true })
+      try {
+        run(
+          'git',
+          [
+            'clone',
+            '--bare',
+            '--progress',
+            '--depth=1',
+            '--single-branch',
+            '--branch',
+            museaiBranch,
+            url,
+            stagingDir,
+          ],
+          { env: sshEnv },
+        )
+        fs.rmSync(cacheRepoDir, { recursive: true, force: true })
+        fs.cpSync(stagingDir, cacheRepoDir, { recursive: true })
+        fs.rmSync(stagingDir, { recursive: true, force: true })
+        return url
+      } catch (error) {
+        lastError = error
+      }
     }
   }
   throw lastError
+}
+
+function prepareWorkingRepo(sshEnv, tmpDir, museaiDir) {
+  let activeUrl = tryFetchCache(sshEnv)
+  if (!activeUrl) {
+    fs.rmSync(cacheRepoDir, { recursive: true, force: true })
+    activeUrl = seedBareCache(sshEnv, tmpDir)
+  }
+  fs.rmSync(museaiDir, { recursive: true, force: true })
+  run('git', ['clone', '--branch', museaiBranch, cacheRepoDir, museaiDir])
+  run('git', ['remote', 'set-url', 'origin', activeUrl], { cwd: museaiDir })
+  return activeUrl
 }
 
 async function main() {
@@ -131,7 +191,7 @@ async function main() {
 
   try {
     const sshEnv = buildSshEnv(tmpDir)
-    const activeRepoUrl = cloneWithFallback(sshEnv, museaiDir)
+    const activeRepoUrl = prepareWorkingRepo(sshEnv, tmpDir, museaiDir)
 
     run('node', ['scripts/sync-ddmc-sdk.mjs'], {
       cwd: museaiDir,
@@ -185,6 +245,9 @@ async function main() {
     run('git', ['push', '--progress', 'origin', `HEAD:${museaiBranch}`], {
       cwd: museaiDir,
       env: sshEnv,
+    })
+    run('git', ['push', cacheRepoDir, `HEAD:refs/heads/${museaiBranch}`], {
+      cwd: museaiDir,
     })
     console.log(`\n[sync-museai] 已同步并推送至 ${activeRepoUrl} (${museaiBranch})：${message}`)
   } finally {
