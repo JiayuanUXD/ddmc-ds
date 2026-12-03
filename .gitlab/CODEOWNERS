@@ -351,27 +351,27 @@
 /packages/tokens/src/component/toast.json      @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
 /packages/tokens/src/component/toast.dark.json @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
 
-# —— 无页面引用的组件与楼层（未在当前 21 个页面中使用，由 * @liujiayuan 兜底）——
-# /packages/blocks/src/draft-block/ @liujiayuan
-# /packages/ui/src/cell/                        @liujiayuan
-# /packages/tokens/src/component/cell.json      @liujiayuan
-# /packages/tokens/src/component/cell.dark.json @liujiayuan
-# /packages/ui/src/dialog/                   @liujiayuan
-# /packages/tokens/src/component/dialog.json @liujiayuan
-# /packages/ui/src/image-viewer/ @liujiayuan
-# /packages/ui/src/infinite-scroll/ @liujiayuan
-# /packages/ui/src/keyboard/                        @liujiayuan
-# /packages/tokens/src/component/keyboard.json      @liujiayuan
-# /packages/tokens/src/component/keyboard.dark.json @liujiayuan
-# /packages/ui/src/notification/                        @liujiayuan
-# /packages/tokens/src/component/notification.json      @liujiayuan
-# /packages/tokens/src/component/notification.dark.json @liujiayuan
-# /packages/ui/src/squircle/ @liujiayuan
-# /packages/ui/src/text-area/                   @liujiayuan
-# /packages/tokens/src/component/text-area.json @liujiayuan
-# /packages/tokens/src/component/home-hero-info.json            @liujiayuan
-# /packages/tokens/src/component/product-main-image.json        @liujiayuan
-# /packages/tokens/src/component/product-main-image.dark.json   @liujiayuan
+# —— 无页面引用的组件、楼层与遗留组件变量（@shenjiayi）——
+/packages/blocks/src/draft-block/ @shenjiayi
+/packages/ui/src/cell/                        @shenjiayi
+/packages/tokens/src/component/cell.json      @shenjiayi
+/packages/tokens/src/component/cell.dark.json @shenjiayi
+/packages/ui/src/dialog/                   @shenjiayi
+/packages/tokens/src/component/dialog.json @shenjiayi
+/packages/ui/src/image-viewer/ @shenjiayi
+/packages/ui/src/infinite-scroll/ @shenjiayi
+/packages/ui/src/keyboard/                        @shenjiayi
+/packages/tokens/src/component/keyboard.json      @shenjiayi
+/packages/tokens/src/component/keyboard.dark.json @shenjiayi
+/packages/ui/src/notification/                        @shenjiayi
+/packages/tokens/src/component/notification.json      @shenjiayi
+/packages/tokens/src/component/notification.dark.json @shenjiayi
+/packages/ui/src/squircle/ @shenjiayi
+/packages/ui/src/text-area/                   @shenjiayi
+/packages/tokens/src/component/text-area.json @shenjiayi
+/packages/tokens/src/component/home-hero-info.json            @shenjiayi
+/packages/tokens/src/component/product-main-image.json        @shenjiayi
+/packages/tokens/src/component/product-main-image.dark.json   @shenjiayi
 
 # —— 全局：只由设计负责人审，不要在这里加别人 ——
 /packages/tokens/src/primitive/                    @liujiayuan
