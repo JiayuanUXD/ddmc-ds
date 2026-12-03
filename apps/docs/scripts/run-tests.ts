@@ -13,7 +13,8 @@ import { fileURLToPath } from 'node:url'
 const DOCS_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const VITEST_BIN = join(DOCS_ROOT, 'node_modules/vitest/vitest.mjs')
 const BROWSER_TESTS_DIR = join(DOCS_ROOT, 'test/browser')
-const BROWSER_BATCH_COUNT = 8
+const BROWSER_BATCH_COUNT = 11
+const HEAVY_PREVIEW_RE = /(?:preview|surface-layers|component-page|component-stage|device-shell)/
 
 function collectBrowserTestFiles(dir: string): string[] {
   const files: string[] = []
@@ -29,7 +30,11 @@ function collectBrowserTestFiles(dir: string): string[] {
 }
 
 function splitIntoBatches(files: string[], batchCount: number): string[][] {
-  const sorted = [...files].sort((a, b) => statSync(join(DOCS_ROOT, b)).size - statSync(join(DOCS_ROOT, a)).size || a.localeCompare(b))
+  const sorted = [...files].sort((a, b) => {
+    const heavyDiff = Number(HEAVY_PREVIEW_RE.test(b)) - Number(HEAVY_PREVIEW_RE.test(a))
+    if (heavyDiff !== 0) return heavyDiff
+    return statSync(join(DOCS_ROOT, b)).size - statSync(join(DOCS_ROOT, a)).size || a.localeCompare(b)
+  })
   const batches: string[][] = Array.from({ length: batchCount }, () => [])
   sorted.forEach((file, index) => {
     batches[index % batchCount]!.push(file)
