@@ -1,5 +1,7 @@
+import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { draftBlockContract, draftBlockDef, draftBlockPropsSchema, isAllowedDraftImageSrc } from '../src/draft-block/draft-block.contract.js'
+import { DraftBlock } from '../src/draft-block/index.js'
 
 describe('DraftBlock contract', () => {
   it('合法声明式原语卡片通过校验', () => {
@@ -68,7 +70,49 @@ describe('DraftBlock contract', () => {
     expect(goodUpload.success).toBe(true)
 
     expect(isAllowedDraftImageSrc('/ddmc-assets/../secret.png')).toBe(false)
+    expect(isAllowedDraftImageSrc('/ddmc-assets/%2e%2e/secret.png')).toBe(false)
+    expect(isAllowedDraftImageSrc('/ddmc-assets/..\\secret.png')).toBe(false)
+    expect(isAllowedDraftImageSrc('/ddmc-assets/home/hero..v2.jpg')).toBe(true)
     expect(isAllowedDraftImageSrc('http://abc.supabase.co/storage/v1/object/public/proposal-images/u1/pic.png')).toBe(false)
+    expect(isAllowedDraftImageSrc('https://evil.invalid/proxy/storage/v1/object/public/proposal-images/x.png')).toBe(false)
+  })
+
+  it('深度恰好为 3、总元素恰好为 24 时通过校验', () => {
+    // 根元素为第 1 层 stack (1) -> 第 2 层 row (1) -> 第 3 层 text (1)，深度恰好 3
+    // 8 组 [stack(1) + row(1) + text(1)] = 24 个元素
+    const elements = Array.from({ length: 8 }, (_, i) => ({
+      kind: 'stack',
+      children: [{ kind: 'row', children: [{ kind: 'text', content: `item-${i}` }] }],
+    }))
+    const res = draftBlockPropsSchema.safeParse({ title: '边界通过', surface: 'card', elements })
+    expect(res.success).toBe(true)
+  })
+
+  it('toastText 仅包含空白字符时经 schema trim 后渲染为非交互 <span>', () => {
+    const parsed = draftBlockPropsSchema.parse({
+      title: '空白提示按钮',
+      surface: 'card',
+      elements: [{ kind: 'button', label: '查看', variant: 'primary', toastText: '   ' }],
+    })
+    const html = renderToStaticMarkup(
+      DraftBlock.render(parsed, { id: 'draft-blank-toast', emit: () => {}, handler: () => undefined }),
+    )
+    expect(html).toContain('<span')
+    expect(html).not.toContain('<button')
+
+    // 即使绕过 schema 直接传入空白 toastText，render 也回退为非交互 <span>
+    const rawHtml = renderToStaticMarkup(
+      DraftBlock.render(
+        {
+          title: '空白提示按钮',
+          surface: 'card',
+          elements: [{ kind: 'button', label: '查看', variant: 'primary', toastText: '  \t ' }],
+        },
+        { id: 'draft-blank-toast-raw', emit: () => {}, handler: () => undefined },
+      ),
+    )
+    expect(rawHtml).toContain('<span')
+    expect(rawHtml).not.toContain('<button')
   })
 
   it('draftBlockDef 与 draftBlockContract 同步约束深度/总数上限且可生成 jsonSchema', () => {

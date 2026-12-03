@@ -15,6 +15,7 @@ import {
   type Issue,
   type Json,
   type PageConfig,
+  type ValidatePageOptions,
 } from '@ddmc-ds/page/core'
 import { z, type ZodType } from 'zod'
 
@@ -77,4 +78,4 @@ export {
   templateContracts,
   validatePage,
 }
-export type { BlockEntry, ContentSource, ContractRegistry, Issue, Json, PageConfig }
+export type { BlockEntry, ContentSource, ContractRegistry, Issue, Json, PageConfig, ValidatePageOptions }

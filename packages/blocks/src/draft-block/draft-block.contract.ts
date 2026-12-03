@@ -3,10 +3,22 @@ import { blockDef, defineBlockContract } from '../define.js'
 
 /** 校验 DraftBlock 图片地址：仅允许内置素材（/ddmc-assets/ 且无路径穿越）或白名单上传图 */
 export function isAllowedDraftImageSrc(src: string): boolean {
-  if (src.startsWith('/ddmc-assets/') && !src.includes('..')) return true
+  if (
+    src.startsWith('/ddmc-assets/') &&
+    !src.includes('\\') &&
+    !src.toLowerCase().includes('%2e') &&
+    src.split('/').every((s) => s !== '..')
+  ) {
+    return true
+  }
   try {
     const url = new URL(src)
-    return url.protocol === 'https:' && url.pathname.includes('/storage/v1/object/public/proposal-images/')
+    return (
+      url.protocol === 'https:' &&
+      url.pathname.startsWith('/storage/v1/object/public/proposal-images/') &&
+      !url.pathname.toLowerCase().includes('%2e') &&
+      url.pathname.split('/').every((s) => s !== '..')
+    )
   } catch {
     return false
   }
@@ -44,7 +56,7 @@ const draftButtonSchema = z.strictObject({
   kind: z.literal('button').meta({ label: '元素类型' }),
   label: z.string().trim().min(1).max(24).meta({ label: '按钮文案' }),
   variant: z.enum(['primary', 'secondary', 'ghost']).default('primary').optional().meta({ label: '按钮样式' }),
-  toastText: z.string().max(60).optional().meta({ label: '点击提示文案' }),
+  toastText: z.string().trim().max(60).optional().meta({ label: '点击提示文案' }),
 })
 
 const draftImageSchema = z.strictObject({

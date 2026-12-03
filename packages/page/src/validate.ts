@@ -20,6 +20,15 @@ export interface Issue {
   hint?: string
 }
 
+export interface ValidatePageOptions {
+  /** 允许的远程图片 URL 白名单判断函数（默认全部拒绝，用于宿主工作台放行受控上传图） */
+  allowImageUrl?: (url: string) => boolean
+}
+
+function isTokenManifest(value: LiteTokenManifest | ValidatePageOptions | undefined): value is LiteTokenManifest {
+  return value !== undefined && 'byType' in value
+}
+
 export type PathSegment = string | number
 
 /** 已登记图标名的集合（E_ICON_NAME 用）：`ICON_NAMES` 是纯数据数组，在这里转成 Set 只做一次。 */
@@ -65,7 +74,29 @@ function surfacesOf(page: PageConfig): Surface[] {
  * `packages/page/test/node-safe-core.test.ts` 的三参调用（按要求原样保留，未曾改动）因此不受影响：
  * 省略第 4 个参数等价于"这次调用不需要 token 路径校验"。
  */
-export function validatePage(config: unknown, registry: ContractRegistry, content: ContentSource, tokenManifest?: LiteTokenManifest): Issue[] {
+export function validatePage(
+  config: unknown,
+  registry: ContractRegistry,
+  content: ContentSource,
+  tokenManifest?: LiteTokenManifest,
+  options?: ValidatePageOptions,
+): Issue[]
+export function validatePage(
+  config: unknown,
+  registry: ContractRegistry,
+  content: ContentSource,
+  options?: ValidatePageOptions,
+): Issue[]
+export function validatePage(
+  config: unknown,
+  registry: ContractRegistry,
+  content: ContentSource,
+  tokenManifestOrOptions?: LiteTokenManifest | ValidatePageOptions,
+  maybeOptions?: ValidatePageOptions,
+): Issue[] {
+  const hasManifest = isTokenManifest(tokenManifestOrOptions)
+  const tokenManifest = hasManifest ? tokenManifestOrOptions : undefined
+  const options = hasManifest ? maybeOptions : (tokenManifestOrOptions ?? maybeOptions)
   const issues: Issue[] = []
   const err = (code: string, path: readonly PathSegment[], message: string, hint?: string) => {
     issues.push(hint ? { code, level: 'error', path: pointer(path), message, hint } : { code, level: 'error', path: pointer(path), message })
@@ -100,7 +131,7 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
   // 循环检测——校验器与运行时对"什么算循环"必须给出一致的判断。
   const scanRefs = (value: unknown, path: PathSegment[], inAction = false, resolving: ReadonlySet<string> = new Set()): boolean => {
     if (typeof value === 'string') {
-      if (value.startsWith('http://') || value.startsWith('https://')) {
+      if ((value.startsWith('http://') || value.startsWith('https://')) && !options?.allowImageUrl?.(value)) {
         err('E_REMOTE_ASSET', path, `禁止引用远程资产：${value}`, '页面与区块必须 100% 离线自闭环，请使用 content/assets 下的本地资产或 $asset 引用')
         return false
       }

@@ -79,7 +79,7 @@ function renderElement(el: DraftElement, key: string): ReactNode {
       )
     case 'price':
       return (
-        <div key={key} className="inline-flex items-baseline gap-6 font-price">
+        <div key={key} className="inline-flex shrink-0 items-baseline gap-6 font-price">
           <span className="text-price type-price-20">
             <small className="type-price-12">¥</small>
             {el.value}
@@ -92,7 +92,7 @@ function renderElement(el: DraftElement, key: string): ReactNode {
       return (
         <span
           key={key}
-          className={`inline-flex items-center w-fit rounded-full type-header-11 ${TAG_CLASS[el.tone ?? 'brand']}`}
+          className={`inline-flex shrink-0 whitespace-nowrap items-center w-fit rounded-full type-header-11 ${TAG_CLASS[el.tone ?? 'brand']}`}
           style={{ padding: `${vars.space['2']} ${vars.space['8']}` }}
         >
           {el.label}
@@ -100,8 +100,9 @@ function renderElement(el: DraftElement, key: string): ReactNode {
       )
     case 'button': {
       const variant = el.variant ?? 'primary'
-      const baseClass = `inline-flex items-center justify-center h-36 px-14 rounded-full type-header-12 ${BUTTON_VARIANT_CLASS[variant]}`
-      if (!el.toastText) {
+      const baseClass = `inline-flex items-center justify-center h-36 min-w-44 shrink-0 whitespace-nowrap px-14 rounded-full type-header-12 ${BUTTON_VARIANT_CLASS[variant]}`
+      const toastMsg = el.toastText?.trim()
+      if (!toastMsg) {
         return (
           <span key={key} className={baseClass}>
             {el.label}
@@ -112,7 +113,7 @@ function renderElement(el: DraftElement, key: string): ReactNode {
         <button
           key={key}
           type="button"
-          onClick={() => showToast(el.toastText!)}
+          onClick={() => showToast(toastMsg)}
           className={`relative hit-area-min-y cursor-pointer ${baseClass}`}
         >
           {el.label}

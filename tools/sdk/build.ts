@@ -242,7 +242,8 @@ export declare const blockContracts: Record<string, BlockContract>
 export declare const templateContracts: ContractRegistry['templates']
 export declare const pageConfigSchema: ZodType<PageConfig>
 export declare const blockEntrySchema: ZodType<BlockEntry>
-export declare function validatePage(config: unknown, registry: ContractRegistry, content: ContentSource): Issue[]
+export interface ValidatePageOptions { allowImageUrl?: (url: string) => boolean }
+export declare function validatePage(config: unknown, registry: ContractRegistry, content: ContentSource, options?: ValidatePageOptions): Issue[]
 export declare function resolveRefs(value: unknown, ctx: { content: ContentSource; vars: Record<string, unknown>; event?: Record<string, unknown> }): unknown
 export declare function lookupMock(mocks: Record<string, unknown>, key: string): unknown
 export declare function refOf(value: unknown): { kind: '$mock' | '$asset' | '$var' | '$event'; key: string } | null
