@@ -19,6 +19,7 @@
     "images:optimize": "pnpm --filter @ddmc-ds/structure exec tsx scripts/optimize-images.ts",
     "check:pages": "pnpm --filter @ddmc-ds/page exec tsx scripts/check-pages.ts",
     "page:generate": "pnpm --filter @ddmc-ds/page exec tsx scripts/generate-page.ts",
+    "eval:pages": "pnpm --filter @ddmc-ds/page exec tsx scripts/eval-pages.ts",
     "manifest": "pnpm --filter @ddmc-ds/page exec tsx scripts/manifest.ts",
     "export": "pnpm --filter @ddmc-ds/export exec tsx scripts/export.ts",
     "docs:dev": "pnpm --filter @ddmc-ds/docs dev",

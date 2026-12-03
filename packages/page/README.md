@@ -250,6 +250,20 @@ DeepSeek（OpenAI 兼容协议，`POST <DEEPSEEK_BASE_URL>/chat/completions`）�
   那一个事件（确实没有去向时）。
 - 离线兜底只按 `OFFLINE_KEYWORDS`（`src/ai/generator.ts`）里的关键词拼页面，不是大模型生成；不绑定任何事件（不知道去向，P9）。
 
+## 页面生成评测（`pnpm eval:pages`）
+
+改了使用规则、SDK 目录或楼层契约之后，生成页面的质量是变好还是变差，靠这组评测来量。`eval/cases.json` 里有 24 条典型需求
+（21 条复刻现有页面、3 条是仓库里没有的新页面），每条写明骨架、必须出现的楼层、不该出现的楼层、顶层楼层数范围；
+`scripts/eval-pages.ts` 对页面逐项打分：校验通过、骨架符合、每个必须楼层各一项、没有禁用楼层、楼层数在范围内。
+
+- `pnpm eval:pages`：**自检**，离线、不花钱。复刻类用例用仓库里对应的页面打分，21 条应当全部通过；改了 `cases.json` 先跑这个，确认用例本身成立。
+- `pnpm eval:pages --generate`：让生成管道（同 `pnpm page:generate`）按每条需求真的生成一遍再打分，需要 DeepSeek 配置。没有配置时走离线关键词兜底，
+  每条都会标出「离线关键词兜底」，分数不能当大模型的水平。可加 `--case <id>`（可重复）、`--limit <n>`、`--json <文件>`（改动前后各存一份来比较）、
+  `--min-pass <0~1>`（通过率低于该值时以非 0 退出）。
+- 用例怎么写：`mustUse` 只写「定义这个页面」的楼层，不写可选的点缀；`mustNotUse` 写最容易混用的邻居楼层（如收银页里的购物车结算栏）。
+  新增页面时顺手补一条用例，把页面 id 填进 `reference`。
+- 评测目前只量结构（能不能渲染、选对了骨架和楼层），不量视觉和文案；页面级设计规则（如金额一致）见优化清单 3.3。
+
 ## Schema 生成
 
 `schema/page.schema.json` 由 `pnpm gen:schema`（`scripts/gen-schema.ts`）从 `pageConfigSchema` 用
