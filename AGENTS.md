@@ -28,7 +28,7 @@ Claude Code 通过 `CLAUDE.md` 读到本文件，其它工具直接读本文件�
 | `packages/biz/src/<kebab>/` | 业务组件 |
 | `packages/blocks/src/<kebab>/` | 楼层与骨架（页面模板） |
 | `packages/page/` | 页面配置的结构定义、校验、渲染与 AI 生成 |
-| `content/pages/<id>/page.json` | 7 个页面配置 |
+| `content/pages/<id>/page.json` | 21 个页面配置 |
 | `.claude/skills/ddmc-prototype/` | 技能包：做高保真页面原型的流程。用户要做、改页面原型时，先读 `.claude/skills/ddmc-prototype/SKILL.md`，照它的步骤做 |
 | `apps/docs/` | 文档站；`apps/export/` 单文件 HTML 导出 |
 | `docs/guides/` | 指南（文档站「指南」栏目） |
