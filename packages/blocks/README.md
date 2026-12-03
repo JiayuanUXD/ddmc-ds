@@ -63,10 +63,11 @@ const claim = ctx.handler('claim')
 概念，应该让每个控件都保持可交互；第二个参数可传 `vi.fn()`，交互测试断言"点击后 emit 被调用成
 什么样"时用。
 
-例外：**骨架**（`secondary`/`sheet`）没有 `ctx.emit`/`ctx.handler`——`TemplateDef` 的类型本来就不含
-`events` 字段。骨架自己内置的交互元素，如果当前页面配置层面根本没有对应的动作可挂（比如 `secondary`
-骨架的标题栏返回按钮——阶段 1 没有"返回上一页"这个页面级动作），按 ui 组件的规则 (a) 处理成不可交互
-（用 `OptionalPressable`，不传对应回调），而不是自己在骨架里造一个写死的副作用（比如直接调
+**骨架**也一样：`TemplateDef` 有可选的 `events` 字段，`ctx.emit`/`ctx.handler` 由页面渲染器注入，事件名同样按契约推导类型。
+目前声明了事件的骨架只有两个：`primary`（`tabChange`）和 `secondary`（`back`、`cart`、`share`、`service`）；
+`search`、`sheet`、`dialog` 没有声明事件。骨架自己内置的交互元素，如果页面配置没有给对应事件绑定动作
+（`ctx.handler?.('back')` 返回 `undefined`），按 ui 组件的规则 (a) 处理成不可交互（不传对应回调，
+`secondary` 的标题栏返回、购物车、分享按钮就是这样），而不是自己在骨架里造一个写死的副作用（比如直接调
 `window.history.back()`）冒充"这是一个真的接了线的按钮"。规则 (a) 的写法与判断依据见
 `packages/ui/src/pressable/rules.md`。
 
