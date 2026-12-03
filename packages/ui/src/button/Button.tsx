@@ -7,17 +7,17 @@ import { resolveTokenVar } from '../contract/token-ref.js'
 import type { GradientTokenPath, ColorTokenPath } from '@ddmc-ds/tokens'
 import { buttonMeta } from './button.meta.js'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'neutral'
-export type ButtonSize = 'xlarge' | 'large' | 'medium' | 'small' | 'search' | 'inline-large' | 'ranking'
+export type ButtonVariant = 'primary' | 'solid' | 'secondary' | 'neutral'
+export type ButtonSize = 'xxlarge' | 'xlarge' | 'large' | 'medium' | 'small' | 'search' | 'inline-large' | 'ranking'
 
 export interface ButtonProps {
-  /** 类型：primary=绿色渐变主操作，secondary=绿描边次操作，neutral=灰描边次操作。默认 primary */
+  /** 类型：primary=绿色渐变主操作，solid=品牌纯色主操作（半屏面板、弹层底部的确认），secondary=绿描边次操作，neutral=灰描边次操作。默认 primary */
   variant?: ButtonVariant
-  /** 尺寸：XLarge(42)/Large(30)/Medium(24)/Small(20)。默认 large */
+  /** 尺寸：XXLarge(44)/XLarge(42)/Large(30)/Medium(24)/Small(20)。默认 large */
   size?: ButtonSize
   /** 撑满父容器宽度（底部固定操作栏用）。默认 false（内容宽度） */
   fullWidth?: boolean
-  /** 仅 primary 使用的已登记渐变；不传沿用品牌渐变 */
+  /** 仅 primary 使用的已登记渐变；不传沿用品牌渐变（solid 是纯色，不用渐变） */
   gradient?: GradientTokenPath
   textColor?:ColorTokenPath
   /** 左侧图标，必须传 <Icon> 元素；渲染时会按 size 自动改写图标尺寸 */
@@ -44,6 +44,8 @@ const SIZE_SPEC: Record<ButtonSize, SizeSpec> = {
   ranking:{wrapClass:'px-5',textClass:'type-header-11',iconSize:12},
   'inline-large':{wrapClass:'h-24 gap-3 px-9',textClass:'type-header-14',iconSize:16},
   search: {wrapClass:'px-12',textClass:'type-header-14',iconSize:16},
+  // 44 高：半屏面板、弹层底部的确认/提交按钮（设计负责人 2026-12-03 确认以这些楼层原来手写的纯色 44 高为标准），搭配 variant="solid"
+  xxlarge: { wrapClass: 'h-44 gap-4 px-16', textClass: 'type-header-16', iconSize: 16 },
   xlarge: { wrapClass: 'h-42 gap-6 px-24 py-12', textClass: 'type-header-16', iconSize: 16 },
   large: { wrapClass: 'h-30 gap-3 px-12 py-6', textClass: 'type-header-14', iconSize: 16 },
   // 12px/字重 medium 的组合没有现成的 type-* 工具类，登记为组件值 button.label-md（见 packages/tokens/src/component/button.json）
@@ -53,6 +55,7 @@ const SIZE_SPEC: Record<ButtonSize, SizeSpec> = {
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   primary: 'text-inverse',
+  solid: 'bg-brand text-inverse',
   secondary: 'bg-transparent text-brand',
   neutral: 'bg-transparent text-primary',
 }

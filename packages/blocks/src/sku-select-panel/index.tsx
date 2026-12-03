@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { CartButton, Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Button, CartButton, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { skuSelectPanelDef } from './sku-select-panel.contract.js'
 
@@ -196,13 +196,9 @@ export const skuSelectPanelBlock = defineBlock({
           </div>
         )}
 
-        <OptionalPressable
-          onPress={onConfirm && (() => onConfirm())}
-          className="w-full flex items-center justify-center text-center bg-brand type-header-16 text-inverse cursor-pointer"
-          style={{ height: vars.size['44'], borderRadius: vars.radius.full }}
-        >
+        <Button variant="solid" size="xxlarge" fullWidth onPress={onConfirm && (() => onConfirm())}>
           {props.confirmText}
-        </OptionalPressable>
+        </Button>
       </div>
     )
   },

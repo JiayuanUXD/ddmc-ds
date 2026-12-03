@@ -3,8 +3,8 @@ import { tokenPathSchema } from '../contract/token-ref.js'
 import { defineContract } from '../contract/index.js'
 import { buttonMeta } from './button.meta.js'
 
-const VARIANTS = ['primary', 'secondary', 'neutral'] as const
-const SIZES = ['xlarge', 'large', 'medium', 'small', 'search', 'inline-large', 'ranking'] as const
+const VARIANTS = ['primary', 'solid', 'secondary', 'neutral'] as const
+const SIZES = ['xxlarge', 'xlarge', 'large', 'medium', 'small', 'search', 'inline-large', 'ranking'] as const
 
 export const buttonContract = defineContract({
   ...buttonMeta,
@@ -16,11 +16,11 @@ export const buttonContract = defineContract({
   props: z.object({
     variant: z.enum(VARIANTS).optional().meta({
       label: '类型',
-      description: 'Figma variant「类型」，primary=绿色渐变主操作，secondary=绿描边次操作，neutral=灰描边次操作；默认 primary',
+      description: 'Figma variant「类型」，primary=绿色渐变主操作，solid=品牌纯色主操作（半屏面板、弹层底部确认），secondary=绿描边次操作，neutral=灰描边次操作；默认 primary',
     }),
     size: z.enum(SIZES).optional().meta({
       label: '尺寸',
-      description: 'Figma variant「尺寸」，对应 XLarge(42)/Large(30)/Medium(24)/Small(20)；默认 large',
+      description: 'Figma variant「尺寸」，对应 XXLarge(44)/XLarge(42)/Large(30)/Medium(24)/Small(20)；默认 large',
     }),
     textColor:tokenPathSchema('color').optional().meta({label:'文字颜色',description:'仅接受已登记颜色变量，默认沿用按钮变体的语义色'}),
     gradient: tokenPathSchema('gradient').optional().meta({ label: '主要按钮渐变', description: '仅 primary 生效；引用已有渐变变量，默认品牌渐变' }),
