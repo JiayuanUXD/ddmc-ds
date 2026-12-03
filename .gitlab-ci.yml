@@ -29,6 +29,7 @@ workflow:
 
 stages:
   - gates
+  - sync
 
 gates:
   stage: gates
@@ -73,6 +74,30 @@ gates:
     exclude:
       - "**/node_modules/**/*"
 
+# main 合入设计资产（packages/content/tools/sdk）后自动构建 SDK 并同步推送到 GitHub museai main，触发 Vercel 上线。
+# 需在 GitLab CI/CD 变量配置可写 Deploy Key：MUSEAI_SSH_KEY（未配置时跳过，不影响 gates）。
+sync_museai:
+  stage: sync
+  tags:
+    - macos
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"
+      changes:
+        - "packages/**/*"
+        - "content/**/*"
+        - "tools/sdk/**/*"
+        - "tools/ci/sync-museai.mjs"
+      when: on_success
+      allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == "main"
+      when: on_success
+      allow_failure: true
+    - when: never
+  interruptible: true
+  timeout: 20m
+  script:
+    - node tools/ci/sync-museai.mjs
+
 # Intel Mac 的贡献者可手动在合规执行机生成基准；产物经查看后再提交。
 # 此任务不替代 gates、不自动接受截图、不自动合并。
 update_visual_baselines:
@@ -96,3 +121,27 @@ update_visual_baselines:
       - "apps/docs/src/thumbnails/"
     exclude:
       - "**/node_modules/**/*"
+
+# main 合入设计资产（packages/content/tools/sdk）后自动构建 SDK 并同步推送到 GitHub museai main，触发 Vercel 上线。
+# 需在 GitLab CI/CD 变量配置可写 Deploy Key：MUSEAI_SSH_KEY（未配置时跳过，不影响 gates）。
+sync_museai:
+  stage: sync
+  tags:
+    - macos
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"
+      changes:
+        - "packages/**/*"
+        - "content/**/*"
+        - "tools/sdk/**/*"
+        - "tools/ci/sync-museai.mjs"
+      when: on_success
+      allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == "main"
+      when: on_success
+      allow_failure: true
+    - when: never
+  interruptible: true
+  timeout: 20m
+  script:
+    - node tools/ci/sync-museai.mjs
