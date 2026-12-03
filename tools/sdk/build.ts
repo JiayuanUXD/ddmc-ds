@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { build, esmExternalRequirePlugin } from 'vite'
+import { dropDefaultedRequired } from '@ddmc-ds/page/ai'
 import { sdkBlockRules } from './block-rules.js'
 import { scopeSdkCss } from './scope-css.js'
 
@@ -166,7 +167,7 @@ async function buildBundle() {
     summary: b.summary,
     slots: b.slots ?? ['content'],
     rules: sdkBlockRules(b),
-    compactSchema: compactSchema(b.propsSchema),
+    compactSchema: compactSchema(dropDefaultedRequired(b.propsSchema)),
     variants: (b.variants ?? []).map((v) => ({
       name: v.name,
       label: v.label,
