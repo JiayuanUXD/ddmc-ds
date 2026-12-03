@@ -17,8 +17,8 @@
 // 不是某个类名。scrollTop 设成 100 再读回：能滚的文档读回 100，滚不动的读回 0。
 import { values } from '@ddmc-ds/tokens'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it, vi } from 'vitest'
-import { render } from 'vitest-browser-react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, render } from 'vitest-browser-react'
 import { PREVIEW_HEIGHT_MESSAGE } from '../../src/preview/message.js'
 import { PreviewComponent } from '../../src/preview/PreviewComponent.js'
 import { ExamplePreview } from '../../src/pages/components/ExampleCard.js'
@@ -57,6 +57,11 @@ function expectNotScrollable({ frame, doc }: MountedPreview): void {
 }
 
 const devicesIn = (doc: Document) => [...doc.querySelectorAll<HTMLElement>('[data-ddmc-device]')]
+
+afterEach(async () => {
+  for (const frame of document.querySelectorAll('iframe')) frame.src = 'about:blank'
+  await cleanup()
+})
 
 describe('组件示例预览：不能被滚动（设计负责人 2026-10-14）', () => {
   it.each([

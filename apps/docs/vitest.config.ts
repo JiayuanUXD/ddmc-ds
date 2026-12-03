@@ -52,7 +52,7 @@ import { SHIKI_OPTIMIZE_DEPS } from './scripts/optimize-deps.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
 /** 浏览器类 project 同时打开的标签页数（Vitest 默认是核数 − 1）；说明与实测见上面「并发与顺序」，test/test-concurrency.test.ts 守着 */
-const BROWSER_MAX_WORKERS = 4
+const BROWSER_MAX_WORKERS = 2
 /** 组件页的「设计变量」一节读 dist-manifest/（git 忽略的构建产物）：在这个 project 的用例开始前重新生成，见文件里的说明 */
 const MANIFEST_GLOBAL_SETUP = fileURLToPath(new URL('./test/global-setup.ts', import.meta.url))
 
