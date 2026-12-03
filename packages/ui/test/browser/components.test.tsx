@@ -2009,3 +2009,34 @@ describe('NoticeBar 跑马灯：运行中切换「减少动态效果」、卸载
     }
   })
 })
+
+// 2026-12-03（设计负责人确认以设计稿为准）：标题栏图标位置对齐 Figma AJikPirZmrpaP59L6Gqhnn 25708:142893「顶部操作」——
+// 返回、分享等入口是 32×32 的点击帧（距边 9），里面的 24 图标再内缩 4，所以图标距屏幕边 13px；右侧两个图标的点击帧间距 12，图标之间 20。
+// 写在文件末尾，不挪动上面各行的行号（各 rules.md 按行号引用本文件）。
+describe('NavBar 图标位置（设计稿 25708:142893）', () => {
+  it('返回图标距左边 13px、右侧最后一个图标距右边 13px、右侧图标之间相距 20px', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(<NavBar title="商品详情" showShare showCart onBack={() => {}} onSharePress={() => {}} onCartPress={() => {}} />)
+    const bar = screen.container.querySelector('[data-ddmc-component="NavBar"]') as HTMLElement
+    const barBox = bar.getBoundingClientRect()
+    const iconBox = (name: string) =>
+      (screen.getByRole('button', { name }).element().querySelector('[data-ddmc-component="Icon"]') as HTMLElement).getBoundingClientRect()
+    const back = iconBox('返回')
+    const share = iconBox('分享')
+    const cart = iconBox('购物车')
+    expect(back.left - barBox.left, '返回图标距左边').toBeCloseTo(13, 0)
+    expect(barBox.right - cart.right, '最右图标距右边').toBeCloseTo(13, 0)
+    expect(cart.left - share.right, '分享与购物车图标的间距').toBeCloseTo(20, 0)
+    expect(back.width, '图标仍是 24').toBeCloseTo(24, 0)
+  })
+
+  it('购物车角标相对图标的位置不变：右上角外凸 4px', async () => {
+    await page.viewport(DEVICE.width, DEVICE.height)
+    const screen = await render(<NavBar title="商品详情" showCart badge={{ count: 3 }} onCartPress={() => {}} />)
+    const button = screen.getByRole('button', { name: '购物车' }).element()
+    const icon = (button.querySelector('[data-ddmc-component="Icon"]') as HTMLElement).getBoundingClientRect()
+    const badge = (button.querySelector('.ddmc-nav-bar-badge') as HTMLElement).getBoundingClientRect()
+    expect(icon.top - badge.top, '角标上沿比图标上沿高').toBeCloseTo(4, 0)
+    expect(badge.right - icon.right, '角标右沿比图标右沿多出').toBeCloseTo(4, 0)
+  })
+})
