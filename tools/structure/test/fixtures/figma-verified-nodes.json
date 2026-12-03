@@ -4,7 +4,8 @@
     "AJikPirZmrpaP59L6Gqhnn": "DDMC APP UI Kits",
     "An7YbG0EWIpL2ha3r1Wd0B": "组件库",
     "J8ggVhfJYKHceGctw21hOo": "暗黑模式",
-    "Uj1oD0tCaUB7X71nbJKpWw": "加购icon"
+    "Uj1oD0tCaUB7X71nbJKpWw": "加购icon",
+    "SqyZjJ4dOJ6cPnzsD5iDFP": "整合-搜索2026"
   },
   "nodes": [
     {
@@ -2616,6 +2617,27 @@
       "file": "AJikPirZmrpaP59L6Gqhnn",
       "basis": "figma-api",
       "note": "2026-11-25 使用 Figma MCP get_screenshot 核对 App全链路页面。"
+    },
+    {
+      "node": "12694:8562",
+      "name": "Search/RankingCard · 组件对照",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "basis": "figma-api",
+      "note": "2026-11-23 使用Figma MCP get_design_context核对实际节点、尺寸和素材。"
+    },
+    {
+      "node": "12694:8644",
+      "name": "Search/RankingCard · list 390标准版",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "basis": "figma-api",
+      "note": "2026-11-23 使用Figma MCP get_design_context核对实际节点、尺寸和素材。"
+    },
+    {
+      "node": "12693:6064",
+      "name": "搜索榜单 · 查看榜单按钮",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "basis": "figma-api",
+      "note": "2026-11-23 使用Figma MCP get_design_context核对实际节点、尺寸和素材。"
     }
   ]
 }

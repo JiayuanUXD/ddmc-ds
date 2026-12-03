@@ -23,6 +23,7 @@ const REPLACED = new Set(['IMG', 'VIDEO', 'CANVAS', 'IFRAME', 'OBJECT', 'EMBED',
 
 /** 按设计固定宽度、在纵向 flex 里居中摆放的按钮（不是按内容收缩）：只查 (i)，不查 (ii) 的宽度。键是按钮的可访问名称，值写明出处。 */
 const FIXED_WIDTH_BUTTONS: Record<string, string> = {
+  查看榜单: 'Figma SqyZjJ4dOJ6cPnzsD5iDFP 12694:8644 / 12693:6064，搜索榜单按钮固定62×21，置于84px标题栏中居中，已由search-ranking-standard回归断言几何和居中',
   去翻牌: '今日疯抢的「去翻牌」按钮按设计固定 51×16，在 80 宽的纵向 flex 里居中（按钮宽 51，设计变量 today-frenzy.flip-btn-width）',
 }
 

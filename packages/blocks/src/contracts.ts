@@ -1,5 +1,8 @@
 import { cartFrequentPurchaseDef } from './cart-frequent-purchase/cart-frequent-purchase.contract.js'
 import {cartExchangeDef} from './cart-exchange/cart-exchange.contract.js'
+import {searchHeaderDef} from './search-header/search-header.contract.js'
+import {searchContentDef} from './search-content/search-content.contract.js'
+import {searchTemplateDef} from './templates/search/search.contract.js'
 // node 安全入口（`@ddmc-ds/blocks/contracts`）：只导出楼层/骨架契约，供纯 node/tsx 脚本消费（清单
 // 生成脚本 `pnpm manifest`、页面校验器 `pnpm check:pages` 等，阶段方案 §6）。这些脚本跑在 tsx/node
 // 里，没有 Vite 的转换管线，帮不上 CSS/antd-mobile 的忙。
@@ -44,10 +47,6 @@ import { adSlotDef } from './ad-slot/ad-slot.contract.js'
 import { orderActionBarDef } from './order-action-bar/order-action-bar.contract.js'
 import { orderItemDef } from './order-item/order-item.contract.js'
 import { orderItemCorridorDef } from './order-item-corridor/order-item-corridor.contract.js'
-import { searchHeaderDef } from './search-header/search-header.contract.js'
-import { searchDiscoveryDef } from './search-discovery/search-discovery.contract.js'
-import { searchSuggestListDef } from './search-suggest-list/search-suggest-list.contract.js'
-import { searchResultListDef } from './search-result-list/search-result-list.contract.js'
 import { messageCenterHeaderDef } from './message-center-header/message-center-header.contract.js'
 import { messageListDef } from './message-list/message-list.contract.js'
 import { addressHeaderDef } from './address-header/address-header.contract.js'
@@ -162,10 +161,6 @@ export const adSlotContract = defineBlockContract(adSlotDef)
 export const orderActionBarContract = defineBlockContract(orderActionBarDef)
 export const orderItemContract = defineBlockContract(orderItemDef)
 export const orderItemCorridorContract = defineBlockContract(orderItemCorridorDef)
-export const searchHeaderContract = defineBlockContract(searchHeaderDef)
-export const searchDiscoveryContract = defineBlockContract(searchDiscoveryDef)
-export const searchSuggestListContract = defineBlockContract(searchSuggestListDef)
-export const searchResultListContract = defineBlockContract(searchResultListDef)
 export const messageCenterHeaderContract = defineBlockContract(messageCenterHeaderDef)
 export const messageListContract = defineBlockContract(messageListDef)
 export const addressHeaderContract = defineBlockContract(addressHeaderDef)
@@ -219,6 +214,8 @@ export const dialogContract = defineTemplateContract(dialogDef)
 
 /** 楼层类型（契约名，与楼层注册表键一致）→ 该楼层的契约 */
 export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
+  SearchHeader: defineBlockContract(searchHeaderDef),
+  SearchContent: defineBlockContract(searchContentDef),
   ProductGallery: productGalleryContract,
   ProductSummary: productSummaryContract,
   PromoBar: promoBarContract,
@@ -264,10 +261,6 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   OrderActionBar: orderActionBarContract,
   OrderItem: orderItemContract,
   OrderItemCorridor: orderItemCorridorContract,
-  SearchHeader: searchHeaderContract,
-  SearchDiscovery: searchDiscoveryContract,
-  SearchSuggestList: searchSuggestListContract,
-  SearchResultList: searchResultListContract,
   MessageCenterHeader: messageCenterHeaderContract,
   MessageList: messageListContract,
   AddressHeader: addressHeaderContract,
@@ -317,6 +310,7 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
 
 /** 骨架注册表键（primary、secondary、sheet、dialog）→ 该骨架的契约 */
 export const templateContracts: Record<string, TemplateContract<ZodRawShape>> = {
+  search: defineTemplateContract(searchTemplateDef),
   primary: primaryContract,
   secondary: secondaryContract,
   sheet: sheetContract,

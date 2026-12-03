@@ -15,7 +15,9 @@ for (const [pkg, file, pattern] of [
   ['biz', 'components.test.tsx', scope==='all'?'截图基准':'截图基准.*cart-(gift-card|floating-actions)'],
   ['blocks', 'blocks.test.tsx', scope==='all'?'截图基准':'截图基准.*cart-(item-group|exchange)'],
 ]) run('pnpm', ['--filter', `@ddmc-ds/${pkg}`, 'exec', 'vitest', 'run', `test/browser/${file}`, '--project', 'browser', '--update=true', '-t', pattern])
-run('pnpm', ['--filter', '@ddmc-ds/page', 'exec', 'vitest', 'run', 'test/browser/page-dark.test.tsx', '--project', 'browser', '--update=true', '-t', '整页暗色截图基准'])
+// 整页基准按完整暗色检查顺序捕获，和 gates 一样先检查根节点与首尾屏采样。
+// 只过滤截图用例会跳过滚动后的重新渲染，在新 Chromium 上留下圆角合成像素差异。
+run('pnpm', ['--filter', '@ddmc-ds/page', 'exec', 'vitest', 'run', 'test/browser/page-dark.test.tsx', '--project', 'browser', '--update=true'])
 run('pnpm', ['docs:thumbnails'])
 const tracked = spawnSync('git', ['diff', '--name-only'], { encoding: 'utf8' }).stdout.trim().split('\n')
 const added = spawnSync('git', ['ls-files', '--others', '--exclude-standard'], { encoding: 'utf8' }).stdout.trim().split('\n')

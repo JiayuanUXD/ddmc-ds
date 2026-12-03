@@ -1,51 +1,40 @@
 import type { Demo } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { searchHeaderBlock } from './index.js'
-
 export const demos: Demo[] = [
   {
-    name: 'entry',
-    label: '浮层态（空输入带热词标签）',
+    name: 'discovery',
+    label: '搜索发现头部',
     render: () =>
       searchHeaderBlock.render(
-        searchHeaderBlock.props.parse({
-          mode: 'entry',
-          activeTab: 'goods',
-          keyword: '',
-          placeholder: '酸奶',
-          placeholderTag: '0添加',
-          showVoice: true,
-        }),
-        demoBlockContext('search-header-demo-entry'),
+        searchHeaderBlock.props.parse({ view: 'discovery', sort: { key: 'relevance', order: 'default' } }),
+        demoBlockContext('search-header-discovery'),
       ),
   },
   {
-    name: 'suggest',
-    label: '联想态（已输入关键词）',
+    name: 'results',
+    label: '搜索结果头部',
     render: () =>
       searchHeaderBlock.render(
         searchHeaderBlock.props.parse({
-          mode: 'entry',
-          activeTab: 'goods',
+          view: 'results',
           keyword: '酸奶',
-          placeholder: '酸奶',
-          showVoice: false,
+          sort: { key: 'relevance', order: 'default' },
         }),
-        demoBlockContext('search-header-demo-suggest'),
+        demoBlockContext('search-header-results'),
       ),
   },
   {
-    name: 'result',
-    label: '结果态（关键词胶囊与视图切换）',
+    name: 'mixed',
+    label: '带快筛和活动',
     render: () =>
       searchHeaderBlock.render(
         searchHeaderBlock.props.parse({
-          mode: 'result',
+          view: 'mixed',
           keyword: '酸奶',
-          cartBadge: { count: 10 },
-          resultLayout: 'double-col',
+          sort: { key: 'relevance', order: 'default' },
         }),
-        demoBlockContext('search-header-demo-result'),
+        demoBlockContext('search-header-mixed'),
       ),
   },
 ]

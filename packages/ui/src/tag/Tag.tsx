@@ -6,7 +6,7 @@ import { tagMeta } from './tag.meta.js'
 
 export type TagVariant = 'basic' | 'solid' | 'outline' | 'dashed'
 export type TagColor = 'green' | 'red' | 'blue' | 'neutral'
-export type TagSize = '28' | '24' | '18' | '14'
+export type TagSize = '28' | '24' | '18' | '14' | '18-compact' | '24-search' | '28-search'
 
 /** 自定义色调（裁决 2）：背景/描边/文字分别取一个颜色类设计变量路径（如 "color.brand.default"、
  * "promo-bar.discount-bg"）。传入后完全覆盖 `color` 预设——见 rules.md「决策：自定义色调何时用」。
@@ -26,13 +26,13 @@ export interface TagProps {
   /** 类型：basic=浅底色，solid=主色填充，outline=透明+实线描边，dashed=透明+虚线描边。默认 basic。
    * 传入 `tone`/`gradient` 时不生效（颜色完全由 tone/gradient 决定，见 rules.md） */
   variant?: TagVariant
+  shape?: 'default' | 'image-corner' | 'speech'
   /** 颜色：green/red/blue/neutral。默认 green。传入 `tone`/`gradient` 时不生效 */
   color?: TagColor
   /** 尺寸：对应行高 28/24/18/14px。默认 24 */
   size?: TagSize
   /** 圆角：true=胶囊形。默认 false */
   pill?: boolean
-  shape?:'default'|'speech'
   /** 自定义色调：Figma 未覆盖的一次性颜色组合（如促销栏的标签/券）。传入后覆盖 `variant`/`color` 预设 */
   tone?: TagTone
   /** 自定义渐变背景：渐变类设计变量路径。传入后背景改为该渐变，忽略 `tone.bg`/`color` 预设的纯色背景。
@@ -60,10 +60,31 @@ interface SizeSpec {
 }
 
 const SIZE_SPEC: Record<TagSize, SizeSpec> = {
+  '28-search': { textClass: 'type-standard-12', paddingXKey: '9', paddingYKey: '6', radiusKey: '6' },
+  '18-compact': { textClass: 'type-standard-11', paddingXKey: '4', paddingYKey: '2', radiusKey: '6' },
+  '24-search': { textClass: 'type-standard-12', paddingXKey: '9', paddingYKey: '5', radiusKey: '3' },
   '28': { textClass: 'type-standard-14', paddingXKey: '12', paddingYKey: '6', radiusKey: '6' },
-  '24': { textClass: 'type-standard-12', paddingXKey: '9', paddingYKey: '5', pillExtraXKey: '2', radiusKey: '3' },
-  '18': { textClass: 'type-standard-11', paddingXKey: '6', paddingYKey: '2', pillExtraXKey: '2', radiusKey: '3' },
-  '14': { textClass: 'type-standard-10', paddingXKey: '3', paddingYKey: '1', pillExtraXKey: '2', radiusKey: '3' },
+  '24': {
+    textClass: 'type-standard-12',
+    paddingXKey: '9',
+    paddingYKey: '5',
+    pillExtraXKey: '2',
+    radiusKey: '3',
+  },
+  '18': {
+    textClass: 'type-standard-11',
+    paddingXKey: '6',
+    paddingYKey: '2',
+    pillExtraXKey: '2',
+    radiusKey: '3',
+  },
+  '14': {
+    textClass: 'type-standard-10',
+    paddingXKey: '3',
+    paddingYKey: '1',
+    pillExtraXKey: '2',
+    radiusKey: '3',
+  },
 }
 
 function variantStyle(variant: TagVariant, primary: string, subtleBg: string): CSSProperties {
@@ -73,9 +94,21 @@ function variantStyle(variant: TagVariant, primary: string, subtleBg: string): C
     case 'solid':
       return { background: primary, color: vars.color.text.inverse }
     case 'outline':
-      return { background: 'transparent', color: primary, borderStyle: 'solid', borderColor: primary, borderWidth: vars.size['0-5'] }
+      return {
+        background: 'transparent',
+        color: primary,
+        borderStyle: 'solid',
+        borderColor: primary,
+        borderWidth: vars.size['0-5'],
+      }
     case 'dashed':
-      return { background: 'transparent', color: primary, borderStyle: 'dashed', borderColor: primary, borderWidth: vars.size['0-5'] }
+      return {
+        background: 'transparent',
+        color: primary,
+        borderStyle: 'dashed',
+        borderColor: primary,
+        borderWidth: vars.size['0-5'],
+      }
   }
 }
 
@@ -99,9 +132,21 @@ function customToneStyle(tone: TagTone | undefined, gradient: GradientTokenPath 
 const markers = componentMarkers(tagMeta)
 
 /** 行内文字标签：标注商品/菜谱的属性、状态、来源等信息（见 rules.md 的类型/颜色/尺寸选择规则）。 */
-export function Tag({ variant = 'basic', color = 'green', size = '24', pill = false, shape='default', tone, gradient, children, className }: TagProps) {
+export function Tag({
+  variant = 'basic',
+  color = 'green',
+  size = '24',
+  shape = 'default',
+  pill = false,
+  tone,
+  gradient,
+  children,
+  className,
+}: TagProps) {
   const spec = SIZE_SPEC[size]
-  const paddingX = spaceToPx(spec.paddingXKey) + (pill && spec.pillExtraXKey ? spaceToPx(spec.pillExtraXKey) : 0)
+  const visualHeight = size === '18-compact' ? vars.size['18'] : size === '24-search' ? vars.size['24'] : size === '28-search' ? vars.size['28'] : vars.size[size]
+  const paddingX =
+    spaceToPx(spec.paddingXKey) + (pill && spec.pillExtraXKey ? spaceToPx(spec.pillExtraXKey) : 0)
 
   // tone/gradient 缺席时走原有逻辑，产出与裁决 2 之前完全相同的 style 对象——保证既有 Tag 基准图
   // （tag-*.png）不受这次扩展影响。
@@ -112,12 +157,15 @@ export function Tag({ variant = 'basic', color = 'green', size = '24', pill = fa
 
   const style: CSSProperties = {
     ...colorStyle,
-    // Figma 8259:99454 的右侧 12px 圆角按短边一半呈现；直接写 12 会触发 CSS 全角等比缩小，连带压小左上角。
-    // 左上 7px 按项目吸附规则复用 radius.6（差 1px），左下保持直角。
-    borderRadius: shape === 'speech'
-      ? `${vars.radius['6']} calc(${vars.size[size]} / 2) calc(${vars.size[size]} / 2) ${vars.size['0']}`
-      : pill ? vars.radius.full : vars.radius[spec.radiusKey],
-    ...(shape==='speech'?{borderColor:vars.tag.speechBorder,borderWidth:vars.size['0-5'],borderStyle:'solid' as const}:{}),
+    height: size === '28-search' ? vars.size['28'] : undefined,
+    ...(shape === 'image-corner'
+      ? {
+          borderTopLeftRadius: vars.radius['6'],
+          borderTopRightRadius: vars.radius['1'],
+          borderBottomRightRadius: vars.radius['6'],
+          borderBottomLeftRadius: vars.radius['1'],
+        }
+      : { borderRadius: shape === 'speech' ? `${vars.radius['6']} calc(${visualHeight} / 2) calc(${visualHeight} / 2) ${vars.size['0']}` : pill ? vars.radius.full : vars.radius[spec.radiusKey], ...(shape === 'speech' ? {borderColor:vars.tag.speechBorder,borderWidth:vars.size['0-5'],borderStyle:'solid' as const}: {}) }),
     paddingLeft: paddingX,
     paddingRight: paddingX,
     paddingTop: vars.space[spec.paddingYKey],
@@ -127,7 +175,9 @@ export function Tag({ variant = 'basic', color = 'green', size = '24', pill = fa
   return (
     <span
       {...markers}
-      className={['inline-flex items-center gap-2 whitespace-nowrap', spec.textClass, className].filter(Boolean).join(' ')}
+      className={['inline-flex items-center gap-2 whitespace-nowrap', spec.textClass, className]
+        .filter(Boolean)
+        .join(' ')}
       style={style}
     >
       {children}

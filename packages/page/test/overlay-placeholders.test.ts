@@ -96,7 +96,7 @@ describe('页面配置的设计来源（source，评审 D-2、复验收重要-4�
   for (const id of PAGE_IDS) {
     it(`${id}：source 是 Figma 节点（文件 key + 节点 id），不写旧仓库文件路径`, () => {
       const source = loadPage(id).source ?? ''
-      expect(source, source).toMatch(/Figma[^。]*?(?:AJikPirZmrpaP59L6Gqhnn|An7YbG0EWIpL2ha3r1Wd0B|Bn9R2vKLyTWAeYNxGyODhq|fucM4mOhsEJgHxHLEqcnhd)[^。]*?\b\d+:\d+\b/)
+      expect(source, source).toMatch(/Figma[^。]*?(?:AJikPirZmrpaP59L6Gqhnn|An7YbG0EWIpL2ha3r1Wd0B|Bn9R2vKLyTWAeYNxGyODhq|fucM4mOhsEJgHxHLEqcnhd|SqyZjJ4dOJ6cPnzsD5iDFP)[^。]*?\b\d+:\d+\b/)
       expect(source, source).not.toMatch(new RegExp(['d', 'd', 'd', 's'].join(''), 'i'))
       expect(source, source).not.toMatch(/(?<![\w/])src\/|\.tsx\b|page\.json/)
     })

@@ -1,274 +1,135 @@
-import React from 'react'
+import { Icon, OptionalPressable, SegmentedFilter, Tabs } from '@ddmc-ds/ui'
+import { SearchField, SearchQuickFilter } from '@ddmc-ds/biz'
 import { vars } from '@ddmc-ds/tokens'
-import { Badge, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
+import { nextSearch } from '../search-model.js'
+import { SearchHeaderRegion, SearchHeaderSession } from '../templates/search/search-header-motion.js'
 import { searchHeaderDef } from './search-header.contract.js'
-
 export const searchHeaderBlock = defineBlock({
   ...searchHeaderDef,
-  render: (props, ctx) => {
-    const onBack = ctx.handler('back')
-    const onTabChange = ctx.handler('tabChange')
-    const onCartPress = ctx.handler('cartPress')
-    const onSearch = ctx.handler('search')
-    const onInputPress = ctx.handler('inputPress')
-    const onClear = ctx.handler('clear')
-    const onLayoutToggle = ctx.handler('layoutToggle')
-
-    if (props.mode === 'result') {
-      const nextLayout = props.resultLayout === 'double-col' ? 'single-col' : 'double-col'
-      return (
-        <div
-          className="bg-card flex flex-col"
-          style={{ paddingTop: vars.statusBar.height }}
-        >
-          <div
-            className="flex items-center"
-            style={{
-              height: vars.size['44'],
-              paddingLeft: vars.space['3'],
-              paddingRight: vars.space['3'],
-              gap: vars.space['4'],
-            }}
-          >
-          <OptionalPressable
-            aria-label="返回"
-            onPress={onBack && (() => onBack())}
-            className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-            style={{ width: vars.size['44'], height: vars.size['44'] }}
-          >
-            <Icon name="Left 2" size={24} className="icon-primary" />
-          </OptionalPressable>
-
-          <div
-            className="bg-card flex flex-1 min-w-0 items-center"
-            style={{
-              height: vars.size['32'],
-              borderRadius: vars.radius.full,
-              border: `${vars.size['1']} solid ${vars.color.brand.default}`,
-              paddingLeft: vars.space['9'],
-              paddingRight: vars.space['9'],
-              gap: vars.space['6'],
-            }}
-          >
-            <Icon name="Search" size={16} className="icon-tertiary shrink-0" />
-
-            {props.keyword ? (
-              <OptionalPressable
-                aria-label={`清除关键词 ${props.keyword}`}
-                onPress={onClear && (() => onClear())}
-                className="hit-area-min-y relative flex items-center text-center cursor-pointer shrink-0"
-                style={{
-                  backgroundColor: vars.color.text.tertiary,
-                  color: vars.color.text.inverse,
-                  borderRadius: vars.radius.full,
-                  paddingLeft: vars.space['9'],
-                  paddingRight: vars.space['6'],
-                  paddingTop: vars.space['3'],
-                  paddingBottom: vars.space['3'],
-                  gap: vars.space['3'],
-                }}
-              >
-                <span className="type-standard-12">{props.keyword}</span>
-                <Icon name="Close" size={12} className="icon-inverse" />
-              </OptionalPressable>
-            ) : (
-              <OptionalPressable
-                onPress={onInputPress && (() => onInputPress())}
-                className="hit-area-min-y relative flex flex-1 min-w-0 items-center text-left type-standard-14 text-tertiary cursor-pointer"
-              >
-                <span className="truncate">{props.placeholder}</span>
-              </OptionalPressable>
-            )}
-          </div>
-
-          <OptionalPressable
-            aria-label="购物车"
-            onPress={onCartPress && (() => onCartPress())}
-            className="relative flex shrink-0 items-center justify-center text-center cursor-pointer"
-            style={{ width: vars.size['44'], height: vars.size['44'] }}
-          >
-            <span className="relative inline-flex items-center justify-center">
-              <Icon name="Cart2" size={24} className="icon-primary" />
-              {props.cartBadge && <Badge {...props.cartBadge} size="small" />}
-            </span>
-          </OptionalPressable>
-
-          <OptionalPressable
-            aria-label={props.resultLayout === 'double-col' ? '切换为单列视图' : '切换为双列视图'}
-            onPress={onLayoutToggle && (() => onLayoutToggle({ layout: nextLayout }))}
-            className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-            style={{ width: vars.size['44'], height: vars.size['44'] }}
-          >
-            <Icon name={props.resultLayout === 'double-col' ? 'Category' : 'Category2'} size={24} className="icon-primary" />
-          </OptionalPressable>
-          </div>
-        </div>
-      )
-    }
-
-    const activeKeyword = props.keyword || props.placeholder
+  render(p, ctx) {
+    const search = ctx.handler('search'),
+      change = ctx.handler('keywordChange'),
+      back = ctx.handler('back'),
+      cart = ctx.handler('cartPress'),
+      layout = ctx.handler('layoutChange'),
+      sort = ctx.handler('sortChange'),
+      filter = ctx.handler('filterChange'),
+      promotion = ctx.handler('promotionChange')
+    const input = p.view === 'discovery' || p.view === 'suggestions'
     return (
-      <div className="bg-card flex flex-col" style={{ paddingTop: vars.statusBar.height }}>
-        <div
-          className="flex items-center"
-          style={{
-            height: vars.size['44'],
-            paddingLeft: vars.space['3'],
-            paddingRight: vars.space['3'],
-            gap: vars.space['8'],
-          }}
-        >
-          <OptionalPressable
-            aria-label="返回"
-            onPress={onBack && (() => onBack())}
-            className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-            style={{ width: vars.size['44'], height: vars.size['44'] }}
-          >
-            <Icon name="Left 2" size={24} className="icon-primary" />
-          </OptionalPressable>
-
-          <div className="flex flex-1 min-w-0 items-center" style={{ gap: vars.space['16'] }}>
-            <OptionalPressable
-              onPress={onTabChange && (() => onTabChange({ tab: 'goods' }))}
-              className="flex flex-col items-center justify-center text-center cursor-pointer"
-              style={{ height: vars.size['44'], gap: vars.space['3'] }}
-            >
-              <span className={props.activeTab === 'goods' ? 'type-header-16 text-primary' : 'type-standard-16 text-secondary'}>
-                搜商品
-              </span>
-              <span
-                aria-hidden="true"
-                style={{
-                  width: vars.size['16'],
-                  height: vars.size['3'],
-                  borderRadius: vars.radius.full,
-                  backgroundColor: props.activeTab === 'goods' ? vars.color.brand.default : 'transparent',
-                }}
-              />
-            </OptionalPressable>
-
-            <OptionalPressable
-              onPress={onTabChange && (() => onTabChange({ tab: 'ai' }))}
-              className="flex items-center justify-center text-center cursor-pointer"
-              style={{ height: vars.size['44'], gap: vars.space['4'] }}
-            >
-              <span className={props.activeTab === 'ai' ? 'type-header-16 text-primary' : 'type-standard-16 text-secondary'}>
-                问AI
-              </span>
-              {props.aiBadgeText && (
-                <span
-                  className="type-standard-10 text-inverse"
-                  style={{
-                    backgroundColor: vars.color.status.info,
-                    borderRadius: vars.radius['4'],
-                    paddingLeft: vars.space['4'],
-                    paddingRight: vars.space['4'],
-                    paddingTop: vars.space['2'],
-                    paddingBottom: vars.space['2'],
-                  }}
-                >
-                  {props.aiBadgeText}
-                </span>
-              )}
-            </OptionalPressable>
-          </div>
-
-          <OptionalPressable
-            aria-label="购物车"
-            onPress={onCartPress && (() => onCartPress())}
-            className="relative flex shrink-0 items-center justify-center text-center cursor-pointer"
-            style={{ width: vars.size['44'], height: vars.size['44'] }}
-          >
-            <span className="relative inline-flex items-center justify-center">
-              <Icon name="Cart2" size={24} className="icon-primary" />
-              {props.cartBadge && <Badge {...props.cartBadge} size="small" />}
-            </span>
-          </OptionalPressable>
-        </div>
-
-        <div
-          style={{
-            paddingLeft: vars.space['9'],
-            paddingRight: vars.space['9'],
-            paddingTop: vars.space['6'],
-            paddingBottom: vars.space['8'],
-          }}
-        >
-          <div
-            className="bg-card flex items-center"
-            style={{
-              height: vars.size['32'],
-              borderRadius: vars.radius.full,
-              border: `${vars.size['1']} solid ${vars.color.brand.default}`,
-              paddingLeft: vars.space['10'],
-              paddingRight: vars.space['2'],
-              gap: vars.space['6'],
-            }}
-          >
-            <Icon name="Search" size={16} className="icon-tertiary shrink-0" />
-
-            <OptionalPressable
-              onPress={onInputPress && (() => onInputPress())}
-              className="hit-area-min-y relative flex flex-1 min-w-0 items-center text-left cursor-pointer"
-              style={{ height: vars.size['30'], gap: vars.space['6'] }}
-            >
-              {props.keyword ? (
-                <span className="type-standard-14 text-primary truncate">{props.keyword}</span>
-              ) : (
-                <>
-                  <span className="type-standard-14 text-tertiary truncate">{props.placeholder}</span>
-                  {props.placeholderTag && (
-                    <span
-                      className="type-standard-11 text-brand bg-brand-subtle shrink-0"
-                      style={{
-                        borderRadius: vars.radius['4'],
-                        paddingLeft: vars.space['4'],
-                        paddingRight: vars.space['4'],
-                        paddingTop: vars.space['1'],
-                        paddingBottom: vars.space['1'],
-                      }}
-                    >
-                      {props.placeholderTag}
-                    </span>
-                  )}
-                </>
-              )}
-            </OptionalPressable>
-
-            {props.keyword ? (
-              <OptionalPressable
-                aria-label="清空输入"
-                onPress={onClear && (() => onClear())}
-                className="hit-area-min-y relative flex shrink-0 items-center justify-center text-center cursor-pointer"
-                style={{ width: vars.size['44'], height: vars.size['30'] }}
+      <SearchHeaderSession sessionKey={`${p.view}:${p.keyword}`}>
+        <div className="bg-card">
+          {input && (
+            <SearchHeaderRegion stage="navigation">
+              <div
+                className="flex items-center gap-9 px-9"
+                style={{ height: `calc(${vars.size['32']} + ${vars.space['6']})` }}
               >
-                <Icon name="Close filled" size={16} className="icon-tertiary" />
-              </OptionalPressable>
-            ) : (
-              props.showVoice && (
-                <Icon name="Microphone" size={16} className="icon-secondary shrink-0" />
-              )
-            )}
-
-            <OptionalPressable
-              onPress={onSearch && (() => onSearch({ keyword: activeKeyword }))}
-              className="hit-area-min-y relative flex shrink-0 items-center justify-center text-center type-header-12 text-inverse cursor-pointer"
-              style={{
-                background: vars.gradient.brand,
-                borderRadius: vars.radius.full,
-                height: vars.size['28'],
-                paddingLeft: vars.space['14'],
-                paddingRight: vars.space['14'],
-              }}
-            >
-              搜索
-            </OptionalPressable>
-          </div>
+                <OptionalPressable
+                  onPress={back && (() => back())}
+                  aria-label="返回"
+                  className="hit-area-min-y relative inline-flex h-24 w-24 items-center justify-center text-primary text-center"
+                >
+                  <Icon name="Left 2" size={24} />
+                </OptionalPressable>
+                <div className="min-w-0 flex-1">
+                  <Tabs
+                    appearance="search"
+                    textSize={p.size}
+                    value="goods"
+                    items={[
+                      { key: 'goods', label: '搜商品' },
+                    ]}
+                    aria-label="搜索类别"
+                  />
+                </div>
+                <OptionalPressable
+                  onPress={cart && (() => cart({ items: p.cartItems?.length ? p.cartItems : p.initialCart }))}
+                  data-part="cart"
+                  aria-label="购物车"
+                  className="hit-area-min-s relative inline-flex h-24 w-24 items-center justify-center text-primary text-center"
+                >
+                  <Icon name="Cart2" size={24} />
+                </OptionalPressable>
+              </div>
+            </SearchHeaderRegion>
+          )}
+          <SearchHeaderRegion stage="search">
+            <SearchField
+              mode={input ? (p.view === 'suggestions' ? 'editing' : 'idle') : 'results'}
+              resultLayout={p.layout}
+              value={p.keyword}
+              showBadge={p.view === 'discovery'}
+              badge={{ count: p.cartCount }}
+              onChange={
+                change &&
+                (({ value }) => change({ keyword: value, view: value ? 'suggestions' : 'discovery' }))
+              }
+              onSearch={search && (({ keyword }) => search(nextSearch(keyword, p.history)))}
+              onBackPress={back && (() => back())}
+              onCartPress={cart && (() => cart({ items: p.cartItems?.length ? p.cartItems : p.initialCart }))}
+              onLayoutPress={layout && (() => layout({ layout: p.layout === 'grid' ? 'list' : 'grid' }))}
+            />
+          </SearchHeaderRegion>
+          {!input && (
+            <SearchHeaderRegion stage="sort">
+              <SegmentedFilter
+                appearance="search"
+                items={[
+                  { key: 'relevance', label: '综合' },
+                  { key: 'sales', label: '销量' },
+                  { key: 'price', label: '价格', sortable: true },
+                ]}
+                value={p.sort}
+                onChange={sort}
+              />
+            </SearchHeaderRegion>
+          )}
+          {p.view === 'mixed' && (
+            <SearchHeaderRegion stage="quick">
+              <div className="flex gap-8 overflow-x-auto px-9 py-6" style={{ scrollbarWidth: 'none' }}>
+                {p.filters.map((f) => (
+                  <SearchQuickFilter
+                    key={f.key}
+                    label={f.label}
+                    contentSized
+                    image={f.image}
+                    size={p.size}
+                    selected={p.selectedFilters.includes(f.key)}
+                    showBadge={Boolean(f.badgeText)}
+                    badgeText={f.badgeText}
+                    onChange={
+                      filter &&
+                      (({ checked }) =>
+                        filter({
+                          selected:
+                            f.key === 'all'
+                              ? []
+                              : checked
+                                ? [...p.selectedFilters, f.key]
+                                : p.selectedFilters.filter((k) => k !== f.key),
+                        }))
+                    }
+                  />
+                ))}
+              </div>
+              <div className="px-9 py-6">
+                <OptionalPressable
+                  onPress={promotion && (() => promotion({ active: !p.promotionOnly }))}
+                  aria-pressed={p.promotionOnly}
+                  className="hit-area-min-y relative flex w-full justify-center rounded-full py-6 type-standard-12 text-secondary text-center"
+                  style={{ background: vars.color.status.errorSubtle }}
+                >
+                  点击筛选&nbsp;<span className="text-price">促销活动</span>&nbsp;商品
+                  {p.promotionOnly && <Icon name="Close" size={12} />}
+                </OptionalPressable>
+              </div>
+            </SearchHeaderRegion>
+          )}
         </div>
-      </div>
+      </SearchHeaderSession>
     )
   },
 })
-
 export default searchHeaderBlock

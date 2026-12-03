@@ -23,9 +23,11 @@ export const vars = {
     "glass": "var(--blur-glass)"
   },
   "button": {
+    "compactHeight": "var(--button-compact-height)",
     "dangerGradientBg": "var(--button-danger-gradient-bg)",
     "labelMd": "var(--button-label-md)",
-    "neutralBorder": "var(--button-neutral-border)"
+    "neutralBorder": "var(--button-neutral-border)",
+    "rankingInsetShadow": "var(--button-ranking-inset-shadow)"
   },
   "cartBenefitCard": {
     "benefitAction": "var(--cart-benefit-card-benefit-action)",
@@ -838,6 +840,55 @@ export const vars = {
     "dividerHeight": "var(--search-bar-divider-height)",
     "inputHeight": "var(--search-bar-input-height)"
   },
+  "searchContent": {
+    "boardWidth": "var(--search-content-board-width)",
+    "medalWidth": "var(--search-content-medal-width)",
+    "rankingBackground": "var(--search-content-ranking-background)",
+    "rankingInsetShadow": "var(--search-content-ranking-inset-shadow)",
+    "rankingRibbonBackground": "var(--search-content-ranking-ribbon-background)",
+    "rankingRibbonHeight": "var(--search-content-ranking-ribbon-height)",
+    "rankingRibbonTransform": "var(--search-content-ranking-ribbon-transform)",
+    "rankingRibbonWidth": "var(--search-content-ranking-ribbon-width)",
+    "topicImageSize": "var(--search-content-topic-image-size)",
+    "topicRowHeight": "var(--search-content-topic-row-height)"
+  },
+  "searchField": {
+    "inputBg": "var(--search-field-input-bg)",
+    "termBg": "var(--search-field-term-bg)"
+  },
+  "searchProductCard": {
+    "imageSize": "var(--search-product-card-image-size)",
+    "tileImageSize": "var(--search-product-card-tile-image-size)"
+  },
+  "searchPromotionCard": {
+    "bundleBg": "var(--search-promotion-card-bundle-bg)",
+    "cardHeight": "var(--search-promotion-card-card-height)",
+    "exchangeBg": "var(--search-promotion-card-exchange-bg)",
+    "listHeight": "var(--search-promotion-card-list-height)",
+    "staticHeight": "var(--search-promotion-card-static-height)",
+    "width": "var(--search-promotion-card-width)"
+  },
+  "searchQuickFilter": {
+    "imageSize": "var(--search-quick-filter-image-size)",
+    "width": "var(--search-quick-filter-width)"
+  },
+  "searchRankingCard": {
+    "actionBg": "var(--search-ranking-card-action-bg)",
+    "actionText": "var(--search-ranking-card-action-text)",
+    "listTitleWidth": "var(--search-ranking-card-list-title-width)",
+    "listTypeWidth": "var(--search-ranking-card-list-type-width)",
+    "subtitleColor": "var(--search-ranking-card-subtitle-color)",
+    "subtitleText": "var(--search-ranking-card-subtitle-text)",
+    "thumbnailSize": "var(--search-ranking-card-thumbnail-size)",
+    "titleText": "var(--search-ranking-card-title-text)",
+    "titleUnderline": "var(--search-ranking-card-title-underline)",
+    "typeText": "var(--search-ranking-card-type-text)",
+    "typeWidth": "var(--search-ranking-card-type-width)",
+    "width": "var(--search-ranking-card-width)"
+  },
+  "searchSuggestionItem": {
+    "imageSize": "var(--search-suggestion-item-image-size)"
+  },
   "secondaryTemplate": {
     "headerBackdrop": "var(--secondary-template-header-backdrop)",
     "headerBackdropHeight": "var(--secondary-template-header-backdrop-height)",
@@ -997,6 +1048,7 @@ export const vars = {
     "topBorder": "var(--tab-bar-top-border)"
   },
   "tabs": {
+    "largeText": "var(--tabs-large-text)",
     "paddingXTwoCol": "var(--tabs-padding-x-two-col)",
     "verticalInactiveBg": "var(--tabs-vertical-inactive-bg)",
     "verticalRailWidth": "var(--tabs-vertical-rail-width)",
@@ -1169,6 +1221,7 @@ export const values = {
     "glass": "9.7px"
   },
   "button": {
+    "compactHeight": "26px",
     "dangerGradientBg": [
       {
         "color": "#FF3133",
@@ -1185,7 +1238,14 @@ export const values = {
       "lineHeight": "14px",
       "fontWeight": 500
     },
-    "neutralBorder": "#CCCCCC"
+    "neutralBorder": "#CCCCCC",
+    "rankingInsetShadow": {
+      "color": "#FDF4E4",
+      "offsetX": "0px",
+      "offsetY": "0px",
+      "blur": "1px",
+      "spread": "0px"
+    }
   },
   "cartBenefitCard": {
     "benefitAction": "#218F47",
@@ -3003,6 +3063,138 @@ export const values = {
     "dividerHeight": "18px",
     "inputHeight": "32px"
   },
+  "searchContent": {
+    "boardWidth": "272px",
+    "medalWidth": "22px",
+    "rankingBackground": [
+      {
+        "color": "#feeee1",
+        "position": 0
+      },
+      {
+        "color": "#fff4eb",
+        "position": 0.50521
+      },
+      {
+        "color": "#fce4d6",
+        "position": 1
+      }
+    ],
+    "rankingInsetShadow": {
+      "color": "#eaefff",
+      "offsetX": "0px",
+      "offsetY": "0px",
+      "blur": "10px",
+      "spread": "0px"
+    },
+    "rankingRibbonBackground": [
+      {
+        "color": "rgba(153, 250, 185, 0.2)",
+        "position": 0.0085458
+      },
+      {
+        "color": "rgba(255, 255, 255, 0.2)",
+        "position": 1.039
+      }
+    ],
+    "rankingRibbonHeight": "130.35px",
+    "rankingRibbonTransform": "rotate(-42deg) skewX(6deg)",
+    "rankingRibbonWidth": "74.2px",
+    "topicImageSize": "62px",
+    "topicRowHeight": "64px"
+  },
+  "searchField": {
+    "inputBg": "#FFFFFF",
+    "termBg": "#B3B3B3"
+  },
+  "searchProductCard": {
+    "imageSize": "54px",
+    "tileImageSize": "108px"
+  },
+  "searchPromotionCard": {
+    "bundleBg": [
+      {
+        "color": "#EBFAEF",
+        "position": 0
+      },
+      {
+        "color": "#DEFAE7",
+        "position": 1
+      }
+    ],
+    "cardHeight": "304px",
+    "exchangeBg": [
+      {
+        "color": "#FFEEF0",
+        "position": 0
+      },
+      {
+        "color": "#FFE6E7",
+        "position": 1
+      }
+    ],
+    "listHeight": "221px",
+    "staticHeight": "292px",
+    "width": "182px"
+  },
+  "searchQuickFilter": {
+    "imageSize": "48px",
+    "width": "56px"
+  },
+  "searchRankingCard": {
+    "actionBg": [
+      {
+        "color": "#E6D7BE",
+        "position": 0
+      },
+      {
+        "color": "#BD9B70",
+        "position": 0.56075
+      },
+      {
+        "color": "#BC9F79",
+        "position": 1
+      }
+    ],
+    "actionText": "#FFFFFF",
+    "listTitleWidth": "84px",
+    "listTypeWidth": "47px",
+    "subtitleColor": "#BD9C73",
+    "subtitleText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "12px",
+      "fontWeight": 500
+    },
+    "thumbnailSize": "48px",
+    "titleText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "19px",
+      "lineHeight": "19px",
+      "fontWeight": 600
+    },
+    "titleUnderline": [
+      {
+        "color": "#FDD2BC",
+        "position": 0
+      },
+      {
+        "color": "#D3B692",
+        "position": 1
+      }
+    ],
+    "typeText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "11px",
+      "lineHeight": "11px",
+      "fontWeight": 600
+    },
+    "typeWidth": "77px",
+    "width": "182px"
+  },
+  "searchSuggestionItem": {
+    "imageSize": "48px"
+  },
   "secondaryTemplate": {
     "headerBackdrop": [
       {
@@ -3244,6 +3436,12 @@ export const values = {
     "topBorder": "#E6E6E6"
   },
   "tabs": {
+    "largeText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "18px",
+      "lineHeight": "22px",
+      "fontWeight": 400
+    },
     "paddingXTwoCol": "60px",
     "verticalInactiveBg": "#F3F3F3",
     "verticalRailWidth": "124px",
@@ -4445,6 +4643,7 @@ export const values = {
       "textPaddingRightSmall": "4px"
     },
     "button": {
+      "compactHeight": "26px",
       "dangerGradientBg": [
         {
           "color": "#FF3133",
@@ -4461,7 +4660,14 @@ export const values = {
         "lineHeight": "14px",
         "fontWeight": 500
       },
-      "neutralBorder": "#CCCCCC"
+      "neutralBorder": "#CCCCCC",
+      "rankingInsetShadow": {
+        "color": "#FDF4E4",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "1px",
+        "spread": "0px"
+      }
     },
     "cartBenefitCard": {
       "benefitAction": "#218F47",
@@ -5645,6 +5851,138 @@ export const values = {
       "dividerHeight": "18px",
       "inputHeight": "32px"
     },
+    "searchContent": {
+      "boardWidth": "272px",
+      "medalWidth": "22px",
+      "rankingBackground": [
+        {
+          "color": "#feeee1",
+          "position": 0
+        },
+        {
+          "color": "#fff4eb",
+          "position": 0.50521
+        },
+        {
+          "color": "#fce4d6",
+          "position": 1
+        }
+      ],
+      "rankingInsetShadow": {
+        "color": "#eaefff",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "10px",
+        "spread": "0px"
+      },
+      "rankingRibbonBackground": [
+        {
+          "color": "rgba(153, 250, 185, 0.2)",
+          "position": 0.0085458
+        },
+        {
+          "color": "rgba(255, 255, 255, 0.2)",
+          "position": 1.039
+        }
+      ],
+      "rankingRibbonHeight": "130.35px",
+      "rankingRibbonTransform": "rotate(-42deg) skewX(6deg)",
+      "rankingRibbonWidth": "74.2px",
+      "topicImageSize": "62px",
+      "topicRowHeight": "64px"
+    },
+    "searchField": {
+      "inputBg": "#FFFFFF",
+      "termBg": "#B3B3B3"
+    },
+    "searchProductCard": {
+      "imageSize": "54px",
+      "tileImageSize": "108px"
+    },
+    "searchPromotionCard": {
+      "bundleBg": [
+        {
+          "color": "#EBFAEF",
+          "position": 0
+        },
+        {
+          "color": "#DEFAE7",
+          "position": 1
+        }
+      ],
+      "cardHeight": "304px",
+      "exchangeBg": [
+        {
+          "color": "#FFEEF0",
+          "position": 0
+        },
+        {
+          "color": "#FFE6E7",
+          "position": 1
+        }
+      ],
+      "listHeight": "221px",
+      "staticHeight": "292px",
+      "width": "182px"
+    },
+    "searchQuickFilter": {
+      "imageSize": "48px",
+      "width": "56px"
+    },
+    "searchRankingCard": {
+      "actionBg": [
+        {
+          "color": "#E6D7BE",
+          "position": 0
+        },
+        {
+          "color": "#BD9B70",
+          "position": 0.56075
+        },
+        {
+          "color": "#BC9F79",
+          "position": 1
+        }
+      ],
+      "actionText": "#FFFFFF",
+      "listTitleWidth": "84px",
+      "listTypeWidth": "47px",
+      "subtitleColor": "#BD9C73",
+      "subtitleText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "12px",
+        "fontWeight": 500
+      },
+      "thumbnailSize": "48px",
+      "titleText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "19px",
+        "lineHeight": "19px",
+        "fontWeight": 600
+      },
+      "titleUnderline": [
+        {
+          "color": "#FDD2BC",
+          "position": 0
+        },
+        {
+          "color": "#D3B692",
+          "position": 1
+        }
+      ],
+      "typeText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "11px",
+        "lineHeight": "11px",
+        "fontWeight": 600
+      },
+      "typeWidth": "77px",
+      "width": "182px"
+    },
+    "searchSuggestionItem": {
+      "imageSize": "48px"
+    },
     "secondaryTemplate": {
       "headerBackdrop": [
         {
@@ -5793,6 +6131,12 @@ export const values = {
       "topBorder": "#E6E6E6"
     },
     "tabs": {
+      "largeText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "18px",
+        "lineHeight": "22px",
+        "fontWeight": 400
+      },
       "paddingXTwoCol": "60px",
       "verticalInactiveBg": "#F3F3F3",
       "verticalRailWidth": "124px",

@@ -130,3 +130,11 @@ Enter/Space 键盘测试——`Button` 内部直接渲染原生 `<button>`（与
 ## 灰色描边变体（2026-10-15）
 
 用户指定新增 `neutral` 变体，原绿色 `secondary` 保留。描边使用 `button.neutral-border`（引用语义色 `color.border.button`「描边·按钮」）：浅色 #CCCCCC，深色引用 `color.neutral.675`（#515151，设计负责人 2026-10-16 决定，依据为按规则推出）；文字使用 `color.text.primary`。四档尺寸、图标、禁用和交互规则与其他按钮一致，0.5px 描边同样以内侧阴影绘制。
+
+## 搜索组合扩展
+
+主要按钮允许 gradient 引用已登记的渐变变量（与 Tag 同一类型），仅 primary 生效；不传时沿用品牌渐变，尺寸、焦点环、可选点击与热区仍复用 Button。
+
+## 搜索榜单按钮精确尺寸（2026-11-23）
+
+ranking为搜索榜单专用组合。根据已核对390px标准稿，宽62px、高21px，文字复用text.header.11（11/14px Medium），左右内边距均为5px，文字在固定62×21px按钮中水平、垂直居中（2026-11-23用户批注修订）；复用radius.6。尺寸由既有size.20+size.1、size.44+space.18表达，不新增尺寸变量。内高光使用button.ranking-inset-shadow组件值并加inset；其它尺寸与默认按钮保持原有实现。

@@ -8,6 +8,8 @@ export type StatusBarTheme = 'light' | 'dark'
 export interface StatusBarProps {
   /** 显示的时间文字，默认 "9:41" */
   time?: string
+  /** compact为搜索2026参考稿的44px状态栏；默认59px保持原样 */
+  density?: 'default' | 'compact'
   /** light=白色图标（适用深色/彩色背景，默认），dark=深色图标（适用白色/浅色背景） */
   theme?: StatusBarTheme
   className?: string
@@ -73,14 +75,14 @@ const markers = componentMarkers(statusBarMeta)
  * 2026-10-28 设计负责人要求去掉灵动岛（黑色圆角背景）：中间只保留设计稿里的 125px 占位间距
  * （status-bar.island-gap），时间与图标位置不变，不放黑色胶囊。外壳内外都不再画胶囊，也不再有差别。
  */
-export function StatusBar({ time = '9:41', theme = 'light', className }: StatusBarProps) {
+export function StatusBar({ time = '9:41', theme = 'light', density = 'default', className }: StatusBarProps) {
   const color = theme === 'dark' ? vars.color.text.primary : vars.color.text.inverse
 
   return (
     <div
       {...markers}
       className={['flex items-stretch', className].filter(Boolean).join(' ')}
-      style={{ width: vars.layout.screen.width, height: vars.statusBar.height }}
+      style={{ width: vars.layout.screen.width, height: density === 'compact' ? vars.size['44'] : vars.statusBar.height }}
     >
       <div className="flex flex-1 items-center justify-center">
         <span style={{ font: vars.statusBar.timeText, letterSpacing: vars.statusBar.timeTextLetterSpacing, color }}>{time}</span>

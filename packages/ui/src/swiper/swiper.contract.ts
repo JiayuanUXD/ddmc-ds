@@ -30,6 +30,18 @@ export const swiperContract = defineContract({
       label: '是否循环',
       description: '滑到最后一张后是否可以继续滑回第一张；默认 false（首页 Banner/商品主图区均为静态单图，未见循环轮播证据，此项为通用能力，默认关闭）',
     }),
+    slideSize: z.number().positive().max(100).optional().meta({
+      label: '单页占比',
+      description: '百分比；默认100铺满可视区域，较小取值用于固定宽度商品横滑并露出下一件',
+    }),
+    showIndicator: z.boolean().optional().meta({
+      label: '显示内置指示点',
+      description: '默认true；业务使用自己的页码指示器时传false，单张时始终不显示',
+    }),
+    stepByGesture: z.boolean().optional().meta({
+      label: '每次横滑逐页切换',
+      description: '默认false沿用原轮播；true从本次手势开始时的已确认页码前进或后退一页，避免连续手势从尚未结束的动画位置推算导致重复页',
+    }),
     autoplay: z.boolean().optional().meta({
       label: '是否自动播放',
       description: '默认 false；开启时鼠标悬停或键盘焦点进入轮播区域会暂停自动播放（antd-mobile 本身不提供这项暂停能力，由本组件补充）',

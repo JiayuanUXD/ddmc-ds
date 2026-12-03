@@ -125,3 +125,6 @@ Cart 的 11/14/16px 文件来自 2026-11-04 指定的加购 icon 设计，保留
 导购加减符号另提供 14px 原生尺寸（Pluses/Minuses），路径宽 10px、描边 2px、圆头；依据 2026-11-04 用户截图两倍像素测量。通过 Icon 渲染，不影响原有 12/16/24/32 文件。
 
 Close filled仅提供Figma fucM4mOhsEJgHxHLEqcnhd 8451:89352实际提供的16px源SVG，灰底跟随currentColor、叉保留白色；用于反馈关闭，不补造12/24/32px。调用时显式size={16}。
+## 商品搜索面性清除图标（2026-11-20）
+
+用户在本会话明确要求商品搜索的清除按钮为面性。新增 circle-Close-filled（12/16/24/32），沿用库 circle-Close 的圆形占位和居中叉号，以填充圆形和透明镂空叉号实现；颜色继续由 currentColor 控制。此项是根据用户要求扩展的库图标，不宣称已核对新的 Figma 节点；原 circle-Close 线性版本保持原样。

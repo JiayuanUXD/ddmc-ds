@@ -88,6 +88,24 @@
           "figmaPath": "button/label-md"
         }
       }
+    },
+    "ranking-inset-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#FDF4E4",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "1px",
+        "spread": "0px"
+      },
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6064，已通过12694:8644设计上下文核对；查看榜单按钮的1px内高光，使用时加inset。金色业务按钮沿用已确认的配色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "按钮 · 搜索榜单内高光",
+          "provisional": true,
+          "figmaPath": "button/ranking-inset-shadow"
+        }
+      }
     }
   },
   "cart-benefit-card": {
@@ -2653,6 +2671,221 @@
       }
     }
   },
+  "search-content": {
+    "ranking-background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#feeee1",
+          "position": 0
+        },
+        {
+          "color": "#fff4eb",
+          "position": 0.50521
+        },
+        {
+          "color": "#fce4d6",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217050 原稿；沿用本会话已确认保留的业务背景，拆分底色和装饰，避免整张背景拉伸导致圆角变形。 2026-11-23用户确认保留现有显示，备注为组件业务配色，不登记为全局色板。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单原稿背景渐变",
+          "provisional": true,
+          "figmaPath": "search-content/ranking-background",
+          "angle": 90
+        }
+      }
+    },
+    "ranking-inset-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#eaefff",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "10px",
+        "spread": "0px"
+      },
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217050 原稿；沿用本会话已确认保留的业务背景，拆分底色和装饰，避免整张背景拉伸导致圆角变形。 2026-11-23用户确认保留现有显示，备注为组件业务配色，不登记为全局色板。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单原稿内阴影",
+          "provisional": true,
+          "figmaPath": "search-content/ranking-inset-shadow"
+        }
+      }
+    },
+    "ranking-ribbon-background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(153, 250, 185, 0.2)",
+          "position": 0.0085458
+        },
+        {
+          "color": "rgba(255, 255, 255, 0.2)",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217051 / 11840:217053 已读取原稿；保持原装饰矩形几何和渐变，不拉伸带圆角的整组导出图。位置按≤1px复用已有15/18px阶梯。 2026-11-23用户确认保留现有显示，备注为组件业务配色，不登记为全局色板。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索发现 · 榜单原稿装饰渐变",
+          "provisional": true,
+          "figmaPath": "search-content/ranking-ribbon-background",
+          "angle": 179.69844682848793
+        }
+      }
+    }
+  },
+  "search-promotion-card": {
+    "bundle-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#EBFAEF",
+          "position": 0
+        },
+        {
+          "color": "#DEFAE7",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。 2026-11-17用户确认01/02保留原稿渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索促销 · bundle-bg",
+          "provisional": true,
+          "figmaPath": "search-promotion-card/bundle-bg",
+          "angle": 180
+        }
+      }
+    },
+    "exchange-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFEEF0",
+          "position": 0
+        },
+        {
+          "color": "#FFE6E7",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:5993 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。 2026-11-17用户确认01/02保留原稿渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索促销 · exchange-bg",
+          "provisional": true,
+          "figmaPath": "search-promotion-card/exchange-bg",
+          "angle": 180
+        }
+      }
+    }
+  },
+  "search-ranking-card": {
+    "action-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#E6D7BE",
+          "position": 0
+        },
+        {
+          "color": "#BD9B70",
+          "position": 0.56075
+        },
+        {
+          "color": "#BC9F79",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。 2026-11-17用户确认03/04：金色作为业务色，保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 列表操作渐变",
+          "provisional": true,
+          "figmaPath": "search-ranking-card/action-bg",
+          "angle": 161.2882621249
+        }
+      }
+    },
+    "subtitle-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "12px",
+        "lineHeight": "12px",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 说明",
+          "provisional": true,
+          "figmaPath": "search-ranking-card/subtitle-text"
+        }
+      }
+    },
+    "title-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "19px",
+        "lineHeight": "19px",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 标题",
+          "provisional": true,
+          "figmaPath": "search-ranking-card/title-text"
+        }
+      }
+    },
+    "title-underline": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FDD2BC",
+          "position": 0
+        },
+        {
+          "color": "#D3B692",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。 2026-11-17用户确认03/04：金色作为业务色，保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 标题衬底",
+          "provisional": true,
+          "figmaPath": "search-ranking-card/title-underline",
+          "angle": 90
+        }
+      }
+    },
+    "type-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "11px",
+        "lineHeight": "11px",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12693:6080 原稿取值。用于保持原稿外观的组件扩展，不改变现有默认变体。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "榜单 · 类型",
+          "provisional": true,
+          "figmaPath": "search-ranking-card/type-text"
+        }
+      }
+    }
+  },
   "secondary-template": {
     "header-backdrop": {
       "$type": "gradient",
@@ -2910,6 +3143,25 @@
           "label": "状态栏·时间文字",
           "provisional": true,
           "figmaPath": "status-bar/time-text"
+        }
+      }
+    }
+  },
+  "tabs": {
+    "large-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.18}",
+        "lineHeight": "{font.line-height.22}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 12692:5529；大字未选中18/22常规。现有standard无18档，paragraph18行高26，差4px不符合≤1px归并；登记组件组合文字，选中复用text.header.18。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "选项卡 · 大字未选中",
+          "provisional": true,
+          "figmaPath": "tabs/large-text"
         }
       }
     }

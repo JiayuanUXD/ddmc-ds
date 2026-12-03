@@ -91,7 +91,8 @@ describe('21 个真实页面的暗黑模式（组件暗黑模式 D5）', () => {
         const first = await sampleScreen(device)
         expect(first, '第一屏取满 40 个点').toHaveLength(40)
         expect(residueOf(first), '第一屏的浅色残留').toEqual([])
-        expect(first.filter((s) => s.kind === 'dark').length, '第一屏大多数点是暗的').toBeGreaterThan(first.length / 2)
+        const pageSamples = first.filter(s => s.kind !== 'business')
+        expect(pageSamples.filter(s => s.kind === 'dark').length, '除用户确认的浅色业务区域外，第一屏大多数点是暗的').toBeGreaterThan(pageSamples.length / 2)
         const scroller = scrollContainerOf(device)
         if (scroller) {
           scroller.scrollTop = scroller.scrollHeight

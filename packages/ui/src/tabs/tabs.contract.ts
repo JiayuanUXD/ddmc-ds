@@ -5,7 +5,16 @@ import { tabsMeta } from './tabs.meta.js'
 const ORIENTATIONS = ['horizontal', 'vertical'] as const
 
 const tabsItemSchema = z.object({
-  key: z.string().meta({ label: '标识', description: '传给 onChange 回调，用于识别选中了哪个 tab；也是 value/defaultValue 比对的依据' }),
+  disabled: z
+    .boolean()
+    .optional()
+    .meta({ label: '禁止切换', description: '保留显示，禁用鼠标和键盘激活；方向键跳过' }),
+  key: z
+    .string()
+    .meta({
+      label: '标识',
+      description: '传给 onChange 回调，用于识别选中了哪个 tab；也是 value/defaultValue 比对的依据',
+    }),
   label: z.string().meta({ label: '文案' }),
 })
 
@@ -17,14 +26,27 @@ export const tabsContract = defineContract({
   label: '选项卡',
   layer: 'ui',
   status: 'stable',
-  summary: '页面内容区域的 Tab 切换（商详的详情/参数/评价，分类页的分类切换）；自动激活：方向键/Home/End 移动焦点的同时切换选中并触发 onChange',
+  summary:
+    '页面内容区域的 Tab 切换（商详的详情/参数/评价，分类页的分类切换）；自动激活：方向键/Home/End 移动焦点的同时切换选中并触发 onChange',
   source: 'packages/ui/src/tabs',
   figma: { file: 'An7YbG0EWIpL2ha3r1Wd0B', node: '8284:16424' },
   props: z.object({
+    appearance: z
+      .enum(['default', 'search'])
+      .optional()
+      .meta({
+        label: '外观',
+        description: 'default保持现有布局；search按搜索稿的内容宽、16/18文字与短指示器',
+      }),
+    textSize: z
+      .enum(['default', 'large'])
+      .optional()
+      .meta({ label: '文字尺寸', description: '默认14px保持已有布局；large复用18px组合文字' }),
     items: z.array(tabsItemSchema).meta({ label: 'Tab 列表' }),
     orientation: z.enum(ORIENTATIONS).optional().meta({
       label: '方向',
-      description: 'horizontal=横向（默认，2–4 个等分列，如商详内容切换），vertical=竖向（如分类页左侧分类栏，固定宽度、每项固定行高）',
+      description:
+        'horizontal=横向（默认，2–4 个等分列，如商详内容切换），vertical=竖向（如分类页左侧分类栏，固定宽度、每项固定行高）',
     }),
     value: z.string().optional().meta({
       label: '当前选中（受控）',
@@ -36,7 +58,8 @@ export const tabsContract = defineContract({
     }),
     'aria-label': z.string().meta({
       label: '无障碍名称',
-      description: '整组 tablist 的无障碍名称（如"商品详情标签"），供屏幕阅读器朗读这是一个什么标签组；必须传',
+      description:
+        '整组 tablist 的无障碍名称（如"商品详情标签"），供屏幕阅读器朗读这是一个什么标签组；必须传',
     }),
   }),
   callbacks: [

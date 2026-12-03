@@ -81,7 +81,6 @@ CartHeader复用导航公开属性，CartItemGroup接入基础空态和通用推
 
 ## 全链路页面第 1 批新增楼层（draft）
 
-- 搜索链路：`SearchHeader`、`SearchDiscovery`、`SearchSuggestList`、`SearchResultList`
 - 消息中心：`MessageCenterHeader`、`MessageList`
 - 选择收货地址：`AddressHeader`、`AddressSectionList`
 - 订单列表：`OrderListHeader`、`OrderCardList`
@@ -112,3 +111,12 @@ CartHeader复用导航公开属性，CartItemGroup接入基础空态和通用推
 - 订单详情与我的多态：`OrderAppendCard`、`OrderMapBanner`、`ProfileMemberHeader`
 
 CartFrequentPurchase：购物车我常买楼层，list筛选列表/grouped分组推荐，复用通用商卡与推荐，draft；触发条件由外部算法提供，当前在购物车状态区手动切换。
+## 搜索2026新增草稿
+
+| 注册名 | 用途 | 状态 |
+|---|---|---|
+| `SearchHeader` | 搜索输入、类别、排序、快筛与活动入口 | draft |
+| `SearchContent` | 发现、联想、结果、混排和异常状态 | draft |
+| `search` / `SearchTemplate` | 44px状态栏、固定头部、独立内容滚动、系统横条 | draft |
+
+页面配置：`content/pages/search/page.json`。组合现有搜索、页签、商品、榜单和促销组件；支持搜索发现/联想、单双列、混排、少结果、无结果、胶囊词和拼音纠错。交互使用本地模拟数据。
