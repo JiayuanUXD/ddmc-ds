@@ -7,6 +7,10 @@
 - 底层组件依赖：依赖的 ProductCard 处于 draft 状态；
 - 转为 stable 的条件：底层 ProductCard 转正后，归档瀑布流交错排版与加购事件测试证据。
 
+## 什么时候用
+
+双列交错的商品瀑布流，放在页面 `content` 的末尾做商品推荐。目前首页、`full-discount`、`new-arrivals`、`pay-success` 四个页面各用一个。
+
 ## 视觉与实现对照
 
 | 属性 / 区域 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 |

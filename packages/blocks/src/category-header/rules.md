@@ -9,6 +9,10 @@
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:63`–`:65` 三条用例（`categorySelect` 载荷 `{ id: 'meat', label: '肉禽蛋' }`，目标按 `role="tab"` 找、`searchPress`、`allPress`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4、T7）；真实页面——`packages/page/test/browser/category-page.test.tsx:42`（点「肉禽蛋」→ 它 `aria-selected="true"`、「水产海鲜」变 false，点回恢复，接手 T7）；
 - 转为 stable 的条件：对照表已逐行重做（接手 T14，见 (b)），偏差已在接手整修 A 修复；待设计负责人确认。
 
+## 什么时候用
+
+分类页顶部的搜索栏加一级分类横向滑动导航，放在分类页 `content` 的最前面，后面接 `CategoryView`。
+
 ## 设计目标
 承接分类页顶部的全功能导航：状态栏区域渐变浸润、全局商品搜索入口、一级高频分类横向滑动胶囊与“全部”分类展开入口。
 

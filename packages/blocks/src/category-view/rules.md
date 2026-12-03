@@ -9,6 +9,10 @@
 - (d) 测试：点击——`packages/blocks/test/browser/interactions.test.tsx:68`–`:151`（二级分类切换与过滤、三级标签、价格/销量排序、空态、`subCategoryChange` 载荷）；接手 T4 补齐五个事件的点击与键盘用例：`packages/blocks/test/browser/event-payloads.test.tsx:68`–`:78`（`subCategoryChange` `{ id: 'live', name: '活鲜' }`、`subTagChange` `{ tag: '崇明好菜' }`、`sortChange` `{ sort: 'sales' }`、`productPress` `{ id: 'p1', title: '上海崇明本地茼蒿 200g' }`、`cartAdd` `{ id: 'p1', title: '上海崇明本地茼蒿 200g', price: '6.90' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；二级分类是 `role="tab"` 的原生按钮，同样按 Enter；滚动——`packages/blocks/test/browser/category-scroll.test.tsx:38`（CategoryHeader + 8 个商品放进一级页骨架，右侧列表 scrollHeight > clientHeight，滚到底后最后一个商品卡片下沿不低于 TabBar 顶边，接手 T7）；真实页面——`packages/page/test/browser/category-page.test.tsx:30`（同一滚动断言）、`:42`（切到「肉禽蛋」显示空态、切回「水产海鲜」恢复列表）、`:64`（加购后 TabBar 角标加一）；
 - 转为 stable 的条件：对照表已逐行重做（接手 T14，见 (b)），偏差已在接手整修 A 修复（侧栏底色 ΔE2000 1.02 按 G5 归并）；待设计负责人确认（复验收 §3 I4「真实页面里右侧列表能滚动」已由接手 T7 完成）。
 
+## 什么时候用
+
+分类页的主体：左侧二级类目导航，右侧是三级胶囊筛选和商品单列流。放在分类页 `content` 里 `CategoryHeader` 之后。
+
 ## 设计目标
 实现分类页的核心交互主视图：左侧二级品类纵向导航列表与右侧三级细分类目、排序切换与单列商品卡片流的双列联动。
 

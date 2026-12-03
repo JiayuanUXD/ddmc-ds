@@ -7,6 +7,10 @@
 - 底层组件依赖：依赖的 TodayFrenzy 处于 draft 状态；
 - 转为 stable 的条件：底层 TodayFrenzy 转正后，归档楼层倒计时与事件交互测试证据。
 
+## 什么时候用
+
+首页的今日疯抢营销区：倒计时场次、翻牌互动卡和横滑的疯抢商品。放在首页 `content` 里，位于 `HomeBanner` 之后、`ProductWaterfall` 之前。
+
 ## 视觉与实现对照
 
 | 属性 / 区域 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 |

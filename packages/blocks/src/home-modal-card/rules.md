@@ -6,3 +6,7 @@
 
 - 草稿原因：为首页三种居中弹窗新建的业务楼层，尚缺逐项视觉对照表。
 - 转稳定条件：补齐视觉对照表并经设计负责人确认。
+
+## 什么时候用
+
+首页居中弹窗的内容，作为 `dialog` 浮层的 `content`，有 `campaign`（大促）、`grid`（网格）、`notice`（公告）三种形态。首页配了 `promoModal`、`springGridModal`、`noticeModal` 三个弹窗浮层，各用一个实例。

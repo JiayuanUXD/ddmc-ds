@@ -9,6 +9,10 @@
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:99`、`:100`（computed 变体 `checkAll` `{ checked: true, checkedIds: ['c1', 'c2'] }`、default 变体 `settle` `{ count: 3, total: '72.60' }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，全选是 checkbox，聚焦后按空格；去结算按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4、T7）；真实页面——`packages/page/test/browser/cart-page.test.tsx:44`–`:104`（合计、已减、件数按算式随数量与勾选变化，全选/取消全选，都不选时「去结算」不可用，接手 T7）；
 - 转为 stable 的条件：对照表已逐行重做（接手 T14，见 (b)），表里「偏差」行由设计负责人认可或修复。
 
+## 什么时候用
+
+购物车页底部常驻的结算栏：全选、合计金额、优惠明细和「去结算」按钮。放在 `primary` 骨架的 `footer` 插槽（不是 `content`），购物车页就是这么用的。
+
 ## 1. 结构与排版
 - 常驻在购物车骨架底部的固定操作栏，集成全选勾选框、合计金额与去结算按钮。
 - 最小高度 `vars.size['44']`，上下 `space.6`、左 `space.18`、右 `space.9`（接手整修 A），上边框使用 `border-t border-subtle`。

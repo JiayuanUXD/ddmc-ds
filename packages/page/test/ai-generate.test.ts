@@ -544,15 +544,17 @@ describe('生成上下文：使用规则与组件清单进系统提示词（评�
     }
     expect(checked).toBeGreaterThan(0)
 
-    // CartItemGroup（计划点名）：rules.md 没有「什么时候用」「常见误用」两节，按兜底取一级标题后第一段；
-    // 跳过「组件状态」段（那是治理状态记录，不是使用规则）
+    // CartItemGroup（计划点名）：原来没有「什么时候用」，摘要只能按兜底取一级标题后第一段；现在补了这一节，
+    // 摘要以它开头，不含「组件状态」段（那是治理状态记录，不是使用规则）。兜底路径由上面的合成数据测试覆盖，
+    // 真实清单里每个楼层现在都有这一节，没有真实楼层可以再拿来验证兜底。
     const cartMd = readFileSync(join(REPO_ROOT, blockContracts.CartItemGroup!.source, 'rules.md'), 'utf8')
-    expect(firstSentenceOf(cartMd)).toBeUndefined()
+    const cartSentence = firstSentenceOf(cartMd)
+    expect(cartSentence).toBeDefined()
     const cartExcerpt = context.blocks.CartItemGroup!.rulesExcerpt
-    expect(cartExcerpt.length).toBeGreaterThan(0)
-    expect(cartMd).toContain(cartExcerpt.split('\n')[0]!)
+    expect(cartExcerpt.startsWith('什么时候用：')).toBe(true)
+    expect(cartExcerpt).toContain(cartSentence!)
     expect(cartExcerpt).not.toContain('P3-R25')
-    expect(prompt).toContain(cartExcerpt.split('\n')[0]!)
+    expect(prompt).toContain(cartSentence!)
 
     // 组件清单：components.json 里每个组件的名字都在「可用组件」一节
     const components = JSON.parse(readFileSync(join(dir, 'components.json'), 'utf8')) as { name: string }[]

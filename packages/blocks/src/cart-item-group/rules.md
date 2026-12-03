@@ -9,6 +9,10 @@
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:92`–`:96`（`itemCheck` `{ id: 'c1', checked: false, checkedIds: ['c2'] }`、`itemQuantityChange` `{ id: 'c1', quantity: 3, quantities: { c1: 3, c2: 1 }, totalQuantity: 4 }`、`itemPress` `{ id: 'c1' }`、`clearExpired` `{ count: 1 }`（with-expired 变体）），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，勾选是 checkbox，聚焦后按空格；其余按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4、T7）；真实页面——`packages/page/test/browser/cart-page.test.tsx:44`–`:114`（点「+」数量真的加一、合计/已减/件数/TabBar 角标按算式同步变化；取消勾选、全选、清空失效商品；页面里没有 `role="radio"`，接手 T7）；层级——「清空失效商品」用 `z-sticky` 抬到带 `opacity-disabled` 的失效商品行之上（接手 T4，热区才不被盖住），根节点 `isolate` 把这个层级关在楼层里、不盖过页面上更早出现的 `z-sticky` 层（如沉浸式头部的状态栏），与 ProductCard 同一做法（接手 T4 修复轮 1，评审 M-3；`packages/blocks/test/browser/blocks.test.tsx:506`）；
 - 转为 stable 的条件：对照表已逐行重做（接手 T14，见 (b)），表里「偏差」行由设计负责人认可或修复（复验收 §3 C4 的「真实页面里数量、合计随操作变化」与多选语义已由接手 T7 完成）。
 
+## 什么时候用
+
+购物车页的商品分组：普通商品、满减/满折/返券/满赠/M元N件/组合随心配等活动商品组、失效商品区、猜你喜欢和空态。一个分组或一类活动放一个实例，购物车页放了多个。全场换购用 `CartExchange`，不放在这里。
+
 ## 1. 结构与排版
 - 分组卡片包裹在售商品列表，支持多选勾选框（`SelectButtonOption selectionMode="multiple"`，`role="checkbox"`）、商品图片、标题规格及 `Stepper variant="shopping"` 步进器。
 - 支持可选的失效商品区，支持一键清空失效商品。
