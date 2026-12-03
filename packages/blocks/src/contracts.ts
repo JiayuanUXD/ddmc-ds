@@ -92,6 +92,7 @@ import { addressSelectSheetDef } from './address-select-sheet/address-select-she
 import { deliveryTimeSheetDef } from './delivery-time-sheet/delivery-time-sheet.contract.js'
 import { orderRemarkSheetDef } from './order-remark-sheet/order-remark-sheet.contract.js'
 import { checkoutItemsSheetDef } from './checkout-items-sheet/checkout-items-sheet.contract.js'
+import { draftBlockContract } from './draft-block/draft-block.contract.js'
 import { dialogDef } from './templates/dialog/dialog.contract.js'
 import { priceEstimateDef } from './price-estimate/price-estimate.contract.js'
 import { productGalleryDef } from './product-gallery/product-gallery.contract.js'
@@ -209,6 +210,7 @@ export const addressSelectSheetContract = defineBlockContract(addressSelectSheet
 export const deliveryTimeSheetContract = defineBlockContract(deliveryTimeSheetDef)
 export const orderRemarkSheetContract = defineBlockContract(orderRemarkSheetDef)
 export const checkoutItemsSheetContract = defineBlockContract(checkoutItemsSheetDef)
+export { draftBlockContract }
 
 export const primaryContract = defineTemplateContract(primaryDef)
 export const secondaryContract = defineTemplateContract(secondaryDef)
@@ -310,6 +312,7 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   DeliveryTimeSheet: deliveryTimeSheetContract,
   OrderRemarkSheet: orderRemarkSheetContract,
   CheckoutItemsSheet: checkoutItemsSheetContract,
+  DraftBlock: draftBlockContract,
 }
 
 /** 骨架注册表键（primary、secondary、sheet、dialog）→ 该骨架的契约 */

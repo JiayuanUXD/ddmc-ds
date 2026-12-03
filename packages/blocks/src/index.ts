@@ -192,6 +192,8 @@ import { orderRemarkSheetBlock } from './order-remark-sheet/index.js'
 import { demos as orderRemarkSheetDemos } from './order-remark-sheet/order-remark-sheet.demos.js'
 import { checkoutItemsSheetBlock } from './checkout-items-sheet/index.js'
 import { demos as checkoutItemsSheetDemos } from './checkout-items-sheet/checkout-items-sheet.demos.js'
+import { draftBlockBlock } from './draft-block/index.js'
+import { demos as draftBlockDemos } from './draft-block/draft-block.demos.js'
 import { dialogTemplate } from './templates/dialog/index.js'
 import { demos as dialogTemplateDemos } from './templates/dialog/dialog.demos.js'
 
@@ -274,6 +276,7 @@ export {
   newArrivalsHeaderBlock,
   promoGatherHeaderBlock,
   promoGatherFooterBlock,
+  draftBlockBlock,
   primaryTemplate,
   secondaryTemplate,
   sheetTemplate,
@@ -381,6 +384,7 @@ export const blocks: Record<string, Block<any>> = {
   DeliveryTimeSheet: deliveryTimeSheetBlock,
   OrderRemarkSheet: orderRemarkSheetBlock,
   CheckoutItemsSheet: checkoutItemsSheetBlock,
+  DraftBlock: draftBlockBlock,
 }
 
 /** 骨架注册表键（primary、secondary、sheet、dialog）→ 完整骨架实例（含 render）。标注理由同 `blocks`。 */
@@ -486,6 +490,7 @@ export const demos: Record<string, Demo[]> = {
   DeliveryTimeSheet: deliveryTimeSheetDemos,
   OrderRemarkSheet: orderRemarkSheetDemos,
   CheckoutItemsSheet: checkoutItemsSheetDemos,
+  DraftBlock: draftBlockDemos,
   PrimaryTemplate: primaryTemplateDemos,
   SecondaryTemplate: secondaryTemplateDemos,
   SheetTemplate: sheetTemplateDemos,

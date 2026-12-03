@@ -174,3 +174,19 @@ describe('CategoryView：点二级分类真的切换选中并过滤右侧列表'
     expect(screen.container.textContent).toContain('大连鲜活生蚝 6颗')
   })
 })
+
+describe('DraftBlock：点击带 toastText 的按钮真的弹出轻提示', () => {
+  it('点击「立即参与」弹出「点击了草稿按钮」', async () => {
+    const props = blocks.DraftBlock!.props.parse({
+      title: '新增营销卡片',
+      surface: 'accent',
+      elements: [
+        { kind: 'text', content: '限时活动说明', variant: 'body' },
+        { kind: 'button', label: '立即参与', variant: 'primary', toastText: '点击了草稿按钮' },
+      ],
+    })
+    const screen = await render(<>{blocks.DraftBlock!.render(props, noHandlerCtx('draft-block-1'))}</>)
+    await screen.getByRole('button', { name: '立即参与' }).click()
+    await expect.poll(() => document.body.textContent ?? '').toContain('点击了草稿按钮')
+  })
+})
