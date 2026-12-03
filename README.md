@@ -71,6 +71,7 @@ pnpm export <页面 id>               # 导出单文件 HTML 页面，不带 id 
 | `pnpm census proxy` / `run` / `pages` | 普查 Figma 里用到的取值（`run`、`pages` 要 Figma 令牌，`proxy` 不要） |
 | `pnpm governance list` / `check --phase <阶段>` | 待设计负责人确认的事项（`check` 有待确认项时以非 0 退出，末尾的 `ERR_PNPM_…` 是 pnpm 自己的输出，不是报错） |
 | `pnpm page:generate <意图>` | 用 AI 生成页面配置 |
+| `pnpm eval:pages` | 页面生成评测：自检（离线，21 条参考页面应全部通过）；加 `--generate` 让生成管道真跑一遍打分，说明见 `packages/page/README.md` |
 | `pnpm manifest` | 生成文档站用的组件、页面清单 |
 | `pnpm docs:build`、`pnpm docs:thumbnails` | 构建文档站、重新生成组件缩略图（只能在 macOS 上） |
 
