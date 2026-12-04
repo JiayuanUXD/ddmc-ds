@@ -267,7 +267,7 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
     // radius.full（rounded-full）、size.*/space.*（h-* 归 size.*，gap-*/px-*/py-* 归 space.*——
     // final-fix D2 需求 1 的前缀族区分，SIZE_SPEC 里 h-42/h-30/h-24/h-20 只用了 h 这个尺寸类前缀，
     // gap-6/px-24/py-12/gap-3/px-12/py-6/px-9/py-5/py-4 都是间距类前缀，去重后是 space.{3,4,5,6,9,
-    // 12,24}）、text.header/standard.*（type-* 工具类精确匹配）。
+    // 12,24}；xxlarge 尺寸的 px-16 再加一档 space.16）、text.header/standard.*（type-* 工具类精确匹配）。
     expect(button!.tokens.map((t) => t.path)).toEqual([
       'button.compact-height',
       'button.label-md',
@@ -288,6 +288,7 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
       'size.42',
       'size.44',
       'space.12',
+      'space.16',
       'space.18',
       'space.24',
       'space.3',
