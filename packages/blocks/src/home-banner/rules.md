@@ -11,6 +11,13 @@
 
 首页的横幅广告：一张图片（`image` 加 `alt`），点击跳转营销活动（`bannerPress`）。放在首页 `content` 里，位于 `HomeIconGrid` 之后、`HomeTodayFrenzy` 之前。
 
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- 想放多张轮播图 → 只有一张 `image`，不是轮播；`bannerPress` 的载荷固定是 `{ index: 0 }`
+- `alt` 不传默认「活动 Banner」，建议按图的内容写；没绑定 `bannerPress` 时渲染成不可交互
+
 ## 视觉与实现对照
 
 | 属性 / 区域 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 |

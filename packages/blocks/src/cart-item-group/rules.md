@@ -13,6 +13,15 @@
 
 购物车页的商品分组：普通商品、满减/满折/返券/满赠/M元N件/组合随心配等活动商品组、失效商品区、猜你喜欢和空态。一个分组或一类活动放一个实例，购物车页放了多个。全场换购用 `CartExchange`，不放在这里。
 
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- `sessionAdded: true` 但没有购物车共享会话，或会话里没有加购商品 → 整个楼层不渲染
+- 同时写商品自己的 `checked`、`quantity` 和楼层的 `checkedIds`、`quantities` → 传了 `checkedIds` 就以它为准，`quantities` 里有的商品也以它为准
+- `emptyState` 只在 `items` 为空时显示
+- 想隐藏分组标题 → `showTitle` 不传也显示（只在没有 `activity` 时显示），要写 `false`；`title` 默认「自营生鲜」
+
 ## 1. 结构与排版
 - 分组卡片包裹在售商品列表，支持多选勾选框（`SelectButtonOption selectionMode="multiple"`，`role="checkbox"`）、商品图片、标题规格及 `Stepper variant="shopping"` 步进器。
 - 支持可选的失效商品区，支持一键清空失效商品。

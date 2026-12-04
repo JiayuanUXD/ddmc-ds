@@ -13,6 +13,15 @@
 
 购物车页底部常驻的结算栏：全选、合计金额、优惠明细和「去结算」按钮。放在 `primary` 骨架的 `footer` 插槽（不是 `content`），购物车页就是这么用的。
 
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- 传了 `items` 还手写 `totalPrice`、`discountDesc`、`selectedCount`、`allChecked`、`disabled` → 传了 `items` 时合计、已减、件数、全选由楼层按 `checkedIds`、`quantities`（缺省按 1 件）计算，这几个手写字段只在没传 `items` 时才原样使用
+- 已选 0 件 → 结算按钮自动禁用（不用再写 `disabled: true`）
+- 「已减」只统计写了 `originPrice` 的商品
+- `floatingActions` 不传 → 不显示反馈和回顶按钮；事件只有 `checkAll`、`settle`（以及悬浮操作、赠品条等子区域的事件）
+
 ## 1. 结构与排版
 - 常驻在购物车骨架底部的固定操作栏，集成全选勾选框、合计金额与去结算按钮。
 - 最小高度 `vars.size['44']`，上下 `space.6`、左 `space.18`、右 `space.9`（接手整修 A），上边框使用 `border-t border-subtle`。
