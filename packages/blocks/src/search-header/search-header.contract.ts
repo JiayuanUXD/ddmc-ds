@@ -80,5 +80,23 @@ export const searchHeaderDef = blockDef({
       label: '带快筛和活动',
       props: { view: 'mixed', keyword: '酸奶', sort: { key: 'relevance', order: 'default' } },
     },
+    {
+      // 空态：搜索无结果（搜索页真实状态 `empty` 的 view 与关键词）
+      name: 'empty',
+      label: '无结果头部（空态）',
+      props: { view: 'empty', keyword: '丑土豆', sort: { key: 'relevance', order: 'default' } },
+    },
+    {
+      // 异常：拼音纠错（搜索页真实状态 `corrected` 的 view 与关键词）
+      name: 'corrected',
+      label: '拼音纠错头部（异常）',
+      props: { view: 'corrected', keyword: 'niurou', sort: { key: 'relevance', order: 'default' } },
+    },
+    {
+      // 多状态：单列结果（搜索页真实状态 `list`）
+      name: 'list',
+      label: '单列结果头部',
+      props: { view: 'results', keyword: '酸奶', layout: 'list', sort: { key: 'relevance', order: 'default' } },
+    },
   ],
 })

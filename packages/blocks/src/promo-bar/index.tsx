@@ -57,6 +57,10 @@ export const promoBarBlock = defineBlock({
     // final-fix D4：page.json 里 promo.press 已绑定 openOverlay（打开优惠面板），但楼层本身不应该
     // 假设"press 一定会被绑定"——换成 OptionalPressable + ctx.handler，没绑定时整卡不可交互（P1-R11）。
     const press = ctx.handler('press')
+    // 空态：`rows` 为空数组时不渲染整个楼层（与 ProductWaterfall「没有推荐商品时整个楼层不放」一致）。
+    // 不加这一句时，rows 为空仍会画出整卡的可点击容器——一个没有内容、高度只有内边距的空按钮，
+    // 触控热区达不到 44px（touch-targets 测试量到 396×18）。
+    if (props.rows.length === 0) return null
     // fix round 1 #1（ruling P3-R15）：`mx-9 mt-9` 不能写在 OptionalPressable 自己
     // 的 className 上——有 press 绑定时它渲染成原生 <button>，shrink-wrap 到内容最宽的一行，不会撑满
     // 容器减去左右页面边距（`packages/ui/src/cell/Cell.tsx:123` 同样的坑）。改成外层套一个纯布局用的
