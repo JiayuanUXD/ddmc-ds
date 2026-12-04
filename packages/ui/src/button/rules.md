@@ -19,6 +19,8 @@
 |------|------|
 | 半屏面板、弹层底部的确认/提交（保存、选好了、新增地址、加入购物车） | `xxlarge`（44px），搭配 `solid`；整行时加 `fullWidth` |
 | 页面底部固定操作栏（结算、确认支付、提交订单） | `xlarge`（42px），必须搭配 `fullWidth` |
+
+底栏主按钮（设计负责人 2026-12-04 确认）：**新建的底栏一律用 `Button`**；红色的「立即支付」是 `xlarge` + `gradient="gradient.promo-red"`（`CheckoutPayBar` 已是这样）。已有的 `CartSettleBar`「去结算」（宽 105、左右内边距 14、字 `type-standard-16`）和 `PromoGatherFooter` 的按钮（高 44、左右 24、品牌渐变）与 `Button` 现有尺寸都对不上，**保持手写现状，不为统一而改**。
 | 弹窗内主操作、卡片内操作 | `large`（30px，默认） |
 | 列表行内操作、标签旁次要动作 | `medium`（24px） |
 | 紧凑布局、标签式操作 | `small`（20px） |
