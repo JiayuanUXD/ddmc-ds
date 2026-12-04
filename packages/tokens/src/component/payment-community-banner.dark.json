@@ -1,0 +1,52 @@
+{
+  "payment-community-banner": {
+    "background": {
+      "$type": "color",
+      "$value": "{color.status.error-subtle}",
+      "$description": "按用户要求复用项目已有变量 color.status.errorSubtle，不保留独立营销色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "社群横幅底色",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.primary}",
+      "$description": "按用户要求复用项目已有变量 color.text.primary，不保留独立营销色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "社群标题",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.price.default}",
+      "$description": "复用设计系统现有变量 color.price.default，不新增同值颜色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "社群券利益点",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "caption": {
+      "$type": "color",
+      "$value": "{color.text.secondary}",
+      "$description": "按用户要求复用项目已有变量 color.text.secondary，不保留独立营销色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "社群说明",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    }
+  }
+}

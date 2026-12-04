@@ -1,3 +1,19 @@
+import {paymentOrderGiftContract} from './payment-order-gift/payment-order-gift.contract.js'
+export {paymentOrderGiftContract} from './payment-order-gift/payment-order-gift.contract.js'
+import {paymentActionGroupContract} from './payment-action-group/payment-action-group.contract.js'
+export {paymentActionGroupContract} from './payment-action-group/payment-action-group.contract.js'
+import {paymentSceneBackgroundContract} from './payment-scene-background/payment-scene-background.contract.js'
+export {paymentSceneBackgroundContract} from './payment-scene-background/payment-scene-background.contract.js'
+import {paymentResultHeaderContract} from './payment-result-header/payment-result-header.contract.js'
+export {paymentResultHeaderContract} from './payment-result-header/payment-result-header.contract.js'
+import {paymentBenefitBarContract} from './payment-benefit-bar/payment-benefit-bar.contract.js'
+export {paymentBenefitBarContract} from './payment-benefit-bar/payment-benefit-bar.contract.js'
+import {paymentFlipRewardContract} from './payment-flip-reward/payment-flip-reward.contract.js'
+export {paymentFlipRewardContract} from './payment-flip-reward/payment-flip-reward.contract.js'
+import {paymentCampaignCardContract} from './payment-campaign-card/payment-campaign-card.contract.js'
+export {paymentCampaignCardContract} from './payment-campaign-card/payment-campaign-card.contract.js'
+import {paymentCommunityBannerContract} from './payment-community-banner/payment-community-banner.contract.js'
+export {paymentCommunityBannerContract} from './payment-community-banner/payment-community-banner.contract.js'
 import {cartFloatingActionsContract} from './cart-floating-actions/cart-floating-actions.contract.js'
 import {cartGiftBarContract,cartGiftBarProps} from './cart-gift-bar/cart-gift-bar.contract.js'
 import {cartRecommendationsContract} from './cart-recommendations/cart-recommendations.contract.js'
@@ -78,6 +94,15 @@ export {
 
 /** 本包全部组件的契约，供 node 端工具消费（清单生成脚本、页面校验器等） */
 export const contracts: Contract<ZodRawShape>[] = [
+  paymentOrderGiftContract,
+  paymentActionGroupContract,
+  paymentSceneBackgroundContract,
+  paymentResultHeaderContract,
+  paymentBenefitBarContract,
+  paymentFlipRewardContract,
+  paymentCampaignCardContract,
+  paymentCommunityBannerContract,
+
   cartFloatingActionsContract,
   cartGiftBarContract,
  cartRecommendationsContract,

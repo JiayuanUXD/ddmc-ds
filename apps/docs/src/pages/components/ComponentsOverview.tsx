@@ -5,7 +5,7 @@
 // 放得下就按真实尺寸，放不下（ImageViewer 这样的整屏组件、骨架，宽的楼层）就等比缩小到放得下，不裁掉内容。尺寸算法在 styles/overview.css，这里只把组件的真实尺寸交给它。
 // 组件暗黑模式 D5：深色外壳里换成暗色缩略图（同一套生成，透明背景，组件按暗色取值渲染）。按外壳当前的主题只放一套的地址，另一套不请求，切换主题时才请求。
 import type { CSSProperties } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { COMPONENT_GROUPS } from '../../data/contracts.js'
 import type { NavIndexEntry } from '../../data/contracts.js'
 import { statusLabel } from '../../data/status.js'
@@ -13,6 +13,7 @@ import { thumbnailOf } from '../../data/thumbnails.js'
 import { DocsHeading } from '../../layout/DocsHeading.js'
 import type { ResolvedTheme } from '../../theme/theme.js'
 import { useDocsTheme } from '../../theme/useDocsTheme.js'
+import { DraftOverviewPreview } from './DraftOverviewPreview.js'
 
 // 分组与组内排序由 data/contracts.ts 的 COMPONENT_GROUPS 定义（左侧目录共用）。契约是构建期数据，运行时不变，所以只算一次；
 // 空分组不画
@@ -51,7 +52,9 @@ function OverviewCard({ contract, theme }: { contract: NavIndexEntry; theme: Res
   return (
     <Link to={`/components/${contract.name}`} className="docs-overview-card">
       <div className="docs-overview-thumb docs-border">
-        <OverviewThumbnail name={contract.name} theme={theme} />
+        {contract.status === 'draft' && !thumbnailOf(contract.name, theme)
+          ? <DraftOverviewPreview name={contract.name} source={contract.source} theme={theme}/>
+          : <OverviewThumbnail name={contract.name} theme={theme} />}
       </div>
       <div className="docs-overview-card-title">
         <span className="docs-text-card-title docs-fg">{contract.label}</span>
@@ -65,11 +68,14 @@ function OverviewCard({ contract, theme }: { contract: NavIndexEntry; theme: Res
 export function ComponentsOverview() {
   // 外壳当前的深浅色：整页读一次，交给每张卡片
   const theme = useDocsTheme()
+  const [params] = useSearchParams()
+  const paymentOnly = params.get('collection') === 'payment'
+  const groups = paymentOnly ? OVERVIEW_GROUPS.map(group => ({...group,items:group.items.filter(item => item.source.includes('/payment-'))})).filter(group => group.items.length) : OVERVIEW_GROUPS
   return (
     <div>
-      <h1 className="docs-text-h1 docs-fg">全部组件</h1>
-      <p className="docs-page-lead docs-text-body docs-fg-muted">设计系统的基础组件、业务组件、楼层和骨架，点卡片进入详情。</p>
-      {OVERVIEW_GROUPS.map((group) => (
+      <h1 className="docs-text-h1 docs-fg">{paymentOnly ? '支付结果业务组件' : '全部组件'}</h1>
+      <p className="docs-page-lead docs-text-body docs-fg-muted">{paymentOnly ? '按场景背景、支付头部、按钮区域与购后运营模块拆分，点击卡片检查各场景、参数和使用规则。' : '设计系统的基础组件、业务组件、楼层和骨架，点卡片进入详情。'}</p>
+      {groups.map((group) => (
         <section key={group.id} className="docs-overview-section">
           <DocsHeading level={2} id={group.id} className="docs-text-h2 docs-fg">
             {group.title}

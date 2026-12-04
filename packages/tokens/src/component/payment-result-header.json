@@ -1,0 +1,141 @@
+{
+  "payment-result-header": {
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.primary}",
+      "$description": "复用设计系统现有变量 color.text.primary，不新增同值颜色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "普通头部文字",
+          "provisional": true
+        }
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{color.text.secondary}",
+      "$description": "复用设计系统现有变量 color.text.secondary，不新增同值颜色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "送达说明",
+          "provisional": true
+        }
+      }
+    },
+    "member-text": {
+      "$type": "color",
+      "$value": "{color.white.1000-a93}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61230。复用现有白色93%原始值，保留原稿透明度。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员头部文字·白93%",
+          "provisional": true
+        }
+      }
+    },
+    "gold": {
+      "$type": "color",
+      "$value": "{color.rank-gold.300}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61240，复用已有变量color.rank-gold.300。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员礼操作底色",
+          "provisional": true
+        }
+      }
+    },
+    "gold-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61243，复用已有变量color.rank-gold.800。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员礼操作文字",
+          "provisional": true
+        }
+      }
+    },
+    "action-width": {
+      "$type": "dimension",
+      "$value": "124px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61224，原始取值 124px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "追加商品宽",
+          "provisional": true
+        }
+      }
+    },
+    "back-width": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61224，原始取值 56px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "返回区域宽",
+          "provisional": true
+        }
+      }
+    },
+    "pickup-height": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61224，原始取值 44px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "自提码行高",
+          "provisional": true
+        }
+      }
+    },
+    "background-height": {
+      "$type": "dimension",
+      "$value": "364px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61224，原始取值 364px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "页面头部装饰高",
+          "provisional": true
+        }
+      }
+    },
+    "pickup-number-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.36}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.line-height.44}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "自提码数字·Medium",
+          "provisional": true
+        }
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61185。原稿DdmcSans Medium 36/44；使用项目已有Medium字库，不能套用价格Bold字重。"
+    },
+    "pickup-label-lift": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "自提文字字形底边光学校正",
+          "provisional": true
+        }
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61184。用户要求实际字形底边对齐，而非行框底对齐。PingFang SC Medium 16/18与DdmcSans Medium 36/44具有不同下沿留白，依据浏览器字形度量校正7px，并以截图字形像素底边复核；此值仅用于该字体组合，不作为公共间距档位。"
+    },
+    "pickup-opacity": {
+      "$type": "number",
+      "$value": 0.9,
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61184。自提码、取货说明与攻略均保留原稿90%透明度。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "自提信息不透明度",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

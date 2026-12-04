@@ -36,3 +36,9 @@ SearchSuggestionItem（query/category）、SearchQuickFilter、SearchField（idl
 SearchField与SearchProductCard独立组合Input、Button、Tag、Price、CartButton，原有SearchBar保持原样；ProductCard可选textSize扩展不改变默认字号。Tabs/SegmentedFilter提供可选search外观，默认样式不变。
 
 SearchField夜间输入底#2D2D2D与结果词底#515151分别引用库已有color.neutral.800、color.neutral.675。
+
+## 支付结果组件草稿
+
+按场景背景、支付成功头部、按钮区域、绿卡权益、惊喜翻翻乐、N单有礼、植愈世界专题、入群资源位拆分为八类。按钮区仅提供领积分＋追加、订单＋追加、仅积分、仅追加、仅订单五种组合；含会员返白共10种。
+专题完整复用 SearchProductCard；其余文字、颜色、按钮、图标引用设计系统已有实现。猜你喜欢信息流继续使用现有能力，本轮不新增。
+业务组件总览可用 collection=payment 筛选，点卡片查看同名独立示例及规则。组合审查位于支付成功头部的 composition 示例。正式切图待提供清单；本轮仅本地审查。

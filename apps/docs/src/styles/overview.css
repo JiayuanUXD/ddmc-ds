@@ -27,6 +27,7 @@
 }
 
 .docs-overview-thumb {
+  position: relative;
   /* 缩略区里的组件居中、等比缩到放得下要知道缩略区的内框有多大：它是尺寸容器，里面用 100cqw、100cqh 取它的内框宽高（高度是下面的变量，宽度随网格列宽） */
   container-type: size;
   /* 组件与缩略区内沿之间至少留的空隙（评审 Minor 5）：按宽度或高度放不下的组件不顶到边沿。取值是代为决定的（已有阶梯 --space-8），记在验收记录 §12 */
@@ -45,6 +46,22 @@
   /* 预览舞台（docs.color.preview-stage）：组件的页面底 color.bg.page，与组件页的预览舞台一致（设计负责人 2026-10-14 决定所有组件的画布用页面底色）。
    * 缩略图是透明背景（组件以外的像素透明），组件外围看到的就是它 */
   background-color: var(--docs-color-preview-stage);
+}
+
+.docs-overview-draft-preview {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.docs-overview-draft-preview iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  border: 0;
+  transform-origin: center;
+  pointer-events: none;
 }
 
 /* 缩略图（scripts/thumbnails.ts）：透明背景、只有组件本身，直接放在缩略区里，没有画布、没有描边（设计负责人 2026-10-09 第二次调整：去掉组件的白色背景；

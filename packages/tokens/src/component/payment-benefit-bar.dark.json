@@ -1,0 +1,64 @@
+{
+  "payment-benefit-bar": {
+    "background": {
+      "$type": "color",
+      "$value": "rgba(254,247,242,0.1)",
+      "$description": "源稿 4404:61216 标注屏蔽暗黑模式，活动保持品牌原色；待设计负责人审核。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "买返背景",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.18)",
+      "$description": "源稿 4404:61216 标注屏蔽暗黑模式，活动保持品牌原色；待设计负责人审核。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "买返描边",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.inverse}",
+      "$description": "复用设计系统现有变量 color.text.inverse，不新增同值颜色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "买返文案",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "notice-amount": {
+      "$type": "color",
+      "$value": "{color.rank-gold.300}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61240。复用现有金色300。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开卡提示权益金额",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "notice-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61243，去看看为棕色，复用现有金色800，不借会员绿色文字色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开卡提示按钮文字",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    }
+  }
+}

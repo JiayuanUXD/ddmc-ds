@@ -1,0 +1,49 @@
+{
+  "payment-flip-reward": {
+    "title": {
+      "$type": "color",
+      "$value": "#B31D2C",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61321。用户2026-12-04要求按稿自定义配色，浅深同值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌标题",
+          "provisional": true
+        }
+      }
+    },
+    "caption": {
+      "$type": "color",
+      "$value": "#BE3F4C",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61323。用户2026-12-04要求按稿自定义配色，规则4404:61327同值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌副标题与规则",
+          "provisional": true
+        }
+      }
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{color.bg.card}",
+      "$description": "按用户要求复用项目已有变量 color.bg.card，不保留独立营销色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌卡区底色",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "reward-threshold": {
+      "$type": "color",
+      "$value": "{color.red.400}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4436:28180。活动屏蔽夜间，沿用已有红400。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "券门槛说明",
+          "provisional": true
+        }
+      }
+    }
+  }
+}
