@@ -71,6 +71,9 @@ export const primaryDef = templateDef({
     { name: 'category', label: '分类态', props: { activeTab: 'category', header: 'standard' } },
     { name: 'cart', label: '购物车态', props: { activeTab: 'cart', header: 'standard', badge: { count: 3 } } },
     { name: 'mine', label: '我的态', props: { activeTab: 'mine', header: 'standard' } },
+    { name: 'eat', label: '吃什么态', props: { activeTab: 'eat', header: 'standard' } },
+    { name: 'rank', label: '榜单态', props: { activeTab: 'rank', header: 'standard' } },
+    { name: 'no-tab-bar', label: '隐藏底部导航（空态）', props: { activeTab: 'home', header: 'none', showTabBar: false } },
   ],
 })
 

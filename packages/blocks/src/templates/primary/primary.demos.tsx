@@ -75,4 +75,60 @@ export const demos: Demo[] = [
       )
     },
   },
+  {
+    // 多状态：契约 activeTab 里另外两个页签（eat、rank），现有示例只覆盖 home / category / cart / mine
+    name: 'eat',
+    label: '吃什么高亮态',
+    render: () => {
+      const ctx = demoBlockContext('primary-demo-eat')
+      return primaryTemplate.render(
+        { activeTab: 'eat', header: 'standard', statusBarTheme: 'dark', showTabBar: true, scrollContent: true },
+        {
+          content: (
+            <div className="p-4 text-center type-standard-12 text-secondary">
+              吃什么内容区示例
+            </div>
+          ),
+        },
+        ctx,
+      )
+    },
+  },
+  {
+    name: 'rank',
+    label: '榜单高亮态',
+    render: () => {
+      const ctx = demoBlockContext('primary-demo-rank')
+      return primaryTemplate.render(
+        { activeTab: 'rank', header: 'standard', statusBarTheme: 'dark', showTabBar: true, scrollContent: true },
+        {
+          content: (
+            <div className="p-4 text-center type-standard-12 text-secondary">
+              榜单内容区示例
+            </div>
+          ),
+        },
+        ctx,
+      )
+    },
+  },
+  {
+    // 空态：不显示底部导航（showTabBar=false），内容区铺满
+    name: 'no-tab-bar',
+    label: '隐藏底部导航（空态）',
+    render: () => {
+      const ctx = demoBlockContext('primary-demo-no-tab-bar')
+      return primaryTemplate.render(
+        { activeTab: 'home', header: 'none', statusBarTheme: 'dark', showTabBar: false, scrollContent: true },
+        {
+          content: (
+            <div className="p-4 text-center type-standard-12 text-secondary">
+              不显示底部导航时的内容区示例（内容区铺满到底部）
+            </div>
+          ),
+        },
+        ctx,
+      )
+    },
+  },
 ]

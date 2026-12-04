@@ -48,6 +48,8 @@ export const TOUCH_TARGET_EXCEPTIONS: ReadonlyArray<{
   {block:'SearchContent',match:'酸奶',allowMisses:2,reason:'查询联想按稿42px行高连续排布，44px热区上下各1px与相邻查询冲突；横向铺满，保留原稿行高（§8.3）',origin:'搜索组件核对'},
   {block:'CartItemGroup',match:'修改',axis:'width',reason:'compact 数字输入格宽32，两侧紧邻24px加减按钮，横向不能扩大而侵占相邻操作；纵向输入已扩到44px（CONVENTIONS §8.3）',origin:'购物车新组件核对'},
   { block: 'ProductGallery', match: '视频', axis: 'width', reason: '同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）' },
+  { block: 'ProductGallery', match: '图片', axis: 'width', reason: '同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）' },
+  { block: 'ProductGallery', match: '营养', axis: 'width', reason: '同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）' },
   {
     block: 'ProductSummary',
     match: '*',

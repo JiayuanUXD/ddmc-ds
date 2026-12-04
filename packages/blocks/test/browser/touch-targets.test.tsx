@@ -57,7 +57,14 @@ const TOUCH_EXCEPTIONS: Record<string, Exception[]> = {
   ],
   SearchContent: [{match:'酸奶',allowMisses:2,reason:'查询联想按稿42px行高连续排布，44px热区上下各1px与相邻查询冲突；横向铺满，保留原稿行高（§8.3）'}],
   CartItemGroup: [{match:'修改',axis:'width',reason:'compact 数字输入格宽32，两侧紧邻24px加减按钮，横向不能扩大而侵占相邻操作；纵向输入已扩到44px（CONVENTIONS §8.3）'}],
-  ProductGallery: [{ match: '视频', axis: 'width', reason: '同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）' }],
+  // 锚点胶囊同一行、间距 9px，横向扩到 44px 会与相邻锚点重叠（§8.3），楼层 rules.md「触控热区」已写明用
+  // hit-area-min-y 只加高、视觉宽可以小于 44px。真实商详页 `product.gallery` 是三个锚点（视频 / 图片 / 营养），
+  // 未选中的锚点宽 22px，这里按文字逐个登记（补示例前只有「视频」一条，只覆盖到两个锚点的示例）
+  ProductGallery: [
+    { match: '视频', axis: 'width', reason: '同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）' },
+    { match: '图片', axis: 'width', reason: '同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）' },
+    { match: '营养', axis: 'width', reason: '同一行相邻锚点（gap 9px）之间横向扩不到 44px（§8.3）' },
+  ],
   ProductSummary: [
     {
       match: '*',
