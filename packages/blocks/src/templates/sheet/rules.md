@@ -18,6 +18,16 @@
 浮层页面（`page.json` 的 `overlays.<name>.template.type` 填 `sheet`），承载优惠面板、优惠券列表等
 需要在页面内以半屏浮层展示的内容。
 
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- 尚未实现的浮层借业务楼层拼说明 → 一律写 `template.props.placeholder`，`slots.content` 留空数组；设了 `placeholder` 就不渲染 `content`，不接受空字符串
+- 新增占位浮层 → 占位只覆盖已有的 8 个浮层，新增会被 `packages/page/test/overlay-placeholders.test.ts` 拦下
+- 在页面里自己切浮层显示 → 骨架的 `visible` 固定为 `true`，显示与否靠挂载/卸载；关闭走 `ctx.closeOverlay`
+- 不传 `title` → 头部只剩右上角关闭图标；`height` 默认 `auto` 按内容，`max85` 固定为设备高度的 85%
+- 在 `DeviceProvider` 外渲染 → `Sheet` 要在 `DeviceProvider` 里，页面引擎提供；单独预览自己包一层
+
 ## 插槽
 
 | 插槽 | 说明 |

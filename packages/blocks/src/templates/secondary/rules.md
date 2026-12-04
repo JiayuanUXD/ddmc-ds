@@ -18,6 +18,17 @@ Figma AJikPirZmrpaP59L6Gqhnn 25708:142893（顶部操作）。
 
 二级及以下页面（商品详情等），页面配置的 `template.type` 填 `secondary`。
 
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- 返回按钮点了没反应 → `back` 没绑定时返回按钮不可交互，页面配置里要写 `back`（如 `navigate`）；`cart`、`share`、`service` 同理
+- `headerBackdrop` 配 `header: 'standard'` → 不生效，只在 `immersive` 时有渐变页头；楼层从标题栏下方开始
+- `statusBarTheme` 配 `immersive`、`standard` → 不生效，只在 `header: 'none'` 时有效
+- 指望沉浸式标题栏滚动后变白底 → 不做：`immersive` 始终是透明背景加反白图标
+- 还写 `cartBadge`（数字）→ 已改名 `badge`，用 Badge 数据形状，透传给 NavBar
+- 底部操作栏放进 `content` → 放 `footer`；`content` 放可滚动的楼层。`HomeIndicator` 骨架固定渲染，`footer` 为空也会显示
+
 ## 插槽
 
 | 插槽 | 说明 |
