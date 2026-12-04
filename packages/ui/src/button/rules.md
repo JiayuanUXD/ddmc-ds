@@ -88,6 +88,9 @@ import { Button, Icon } from '@ddmc-ds/ui'
 <Button variant="secondary" onPress={handleCancel}>取消</Button>
 <Button variant="primary" onPress={handleConfirm}>确认</Button>
 
+// 半屏面板、弹层底部的确认（品牌纯色、44 高、整行）
+<Button variant="solid" size="xxlarge" fullWidth onPress={handleConfirm}>确认</Button>
+
 // 禁用状态（onPress 照常传，等 outOfStock 变 false 后同一个按钮直接可点）
 <Button size="xlarge" fullWidth disabled={outOfStock} onPress={handleCheckout}>去结算</Button>
 

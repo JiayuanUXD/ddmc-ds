@@ -42,6 +42,7 @@ export const buttonContract = defineContract({
 {name:'search-compact',label:'搜索原稿 · search-compact',props:{"size": "search"}},{name:'inline-large',label:'搜索原稿 · inline-large',props:{"size": "inline-large", "variant": "secondary"}},{name:'ranking',label:'搜索原稿 · ranking',props:{"size": "ranking", "gradient": "search-ranking-card.action-bg", "textColor": "search-ranking-card.action-text"}},
     { name: 'neutral-large', label: '灰色描边·大', props: { variant: 'neutral', size: 'large' } },
     { name: 'primary-xlarge', label: '主要·超大（底部固定操作栏）', props: { variant: 'primary', size: 'xlarge', fullWidth: true } },
+    { name: 'solid-xxlarge', label: '品牌纯色·超大·撑满（半屏面板、弹层底部确认）', props: { variant: 'solid', size: 'xxlarge', fullWidth: true } },
     { name: 'primary-large', label: '主要·大（弹窗/卡片内主操作）', props: { variant: 'primary', size: 'large' } },
     { name: 'secondary-large', label: '次要·大（弹窗内取消/返回）', props: { variant: 'secondary', size: 'large' } },
     { name: 'primary-medium', label: '主要·中（列表行内操作）', props: { variant: 'primary', size: 'medium' } },
