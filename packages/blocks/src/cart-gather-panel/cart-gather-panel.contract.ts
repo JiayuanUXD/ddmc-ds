@@ -59,6 +59,55 @@ export const cartGatherPanelDef = blockDef({
         ],
       },
     },
+    {
+      // 空态：没有页签也没有商品（两项都允许为空数组）
+      name: 'empty',
+      label: '空凑单面板（空态）',
+      props: { activeTabId: 'shipping', tabs: [], items: [] },
+    },
+    {
+      // 边界：只有一个商品（真实数据 `cart.gatherPanel.items` 的第一项）
+      name: 'single-item',
+      label: '单个商品',
+      props: {
+        activeTabId: 'shipping',
+        tabs: [{ id: 'shipping', title: '配送费', subtitle: '已免基础配送费' }],
+        items: [
+          {
+            id: 'cg1',
+            title: '元气森林气泡水乳酸菌味 1瓶',
+            image: placeholderImage('气泡水', 120, 120),
+            benefit: '五星｜0糖0脂气泡绵密',
+            tags: ['明日送达', '2件8.5折'],
+            price: '8.90',
+            unit: '/份',
+          },
+        ],
+      },
+    },
+    {
+      // 多状态：切到「7件8.8折」页签（真实数据 `cart.gatherPanel.tabs` 的第二项）
+      name: 'discount-tab',
+      label: '7件8.8折页签',
+      props: {
+        activeTabId: 'discount',
+        tabs: [
+          { id: 'shipping', title: '配送费', subtitle: '已免基础配送费' },
+          { id: 'discount', title: '7件8.8折', subtitle: '还差3件' },
+        ],
+        items: [
+          {
+            id: 'cg1',
+            title: '元气森林气泡水乳酸菌味 1瓶',
+            image: placeholderImage('气泡水', 120, 120),
+            benefit: '五星｜0糖0脂气泡绵密',
+            tags: ['明日送达', '2件8.5折'],
+            price: '8.90',
+            unit: '/份',
+          },
+        ],
+      },
+    },
   ],
 })
 
