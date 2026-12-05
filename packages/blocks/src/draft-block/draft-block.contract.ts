@@ -163,6 +163,48 @@ export const draftBlockDef = blockDef({
         ],
       },
     },
+    {
+      // 多状态：横幅底色（`surface` 枚举取值之一）
+      name: 'banner',
+      label: '横幅草稿',
+      props: {
+        title: '新增横幅草稿',
+        note: '用于需求讨论的非标探索模块',
+        surface: 'banner',
+        elements: [
+          { kind: 'text', content: '横幅说明文案，双击可直接修改', variant: 'body' },
+          { kind: 'button', label: '立即参与', variant: 'primary', toastText: '点击了草稿按钮' },
+        ],
+      },
+    },
+    {
+      // 多状态：弱化底色（`surface` 枚举取值之一）
+      name: 'subtle',
+      label: '弱化底色草稿',
+      props: {
+        title: '新增弱化草稿',
+        note: '用于需求讨论的非标探索模块',
+        surface: 'subtle',
+        elements: [
+          { kind: 'text', content: '弱化底色说明文案，双击可直接修改', variant: 'body' },
+          { kind: 'button', label: '立即参与', variant: 'primary', toastText: '点击了草稿按钮' },
+        ],
+      },
+    },
+    {
+      // 多状态：卡片底色（`surface` 的默认值）
+      name: 'card',
+      label: '卡片底色草稿',
+      props: {
+        title: '新增卡片草稿',
+        note: '用于需求讨论的非标探索模块',
+        surface: 'card',
+        elements: [
+          { kind: 'text', content: '卡片说明文案，双击可直接修改', variant: 'body' },
+          { kind: 'button', label: '立即参与', variant: 'primary', toastText: '点击了草稿按钮' },
+        ],
+      },
+    },
   ],
 })
 

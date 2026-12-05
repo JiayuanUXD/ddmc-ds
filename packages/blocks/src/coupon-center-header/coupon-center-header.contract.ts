@@ -36,5 +36,23 @@ export const couponCenterHeaderDef = blockDef({
       label: '历史优惠券',
       props: { title: '我的优惠券', activeTab: 'history', unusedCount: 8 },
     },
+    {
+      // 边界：没有未使用的优惠券
+      name: 'zero-unused',
+      label: '未使用 0 张',
+      props: { title: '我的优惠券', activeTab: 'unused', unusedCount: 0 },
+    },
+    {
+      // 异常：未使用张数很多
+      name: 'many-unused',
+      label: '未使用很多张（异常）',
+      props: { title: '我的优惠券', activeTab: 'unused', unusedCount: 128 },
+    },
+    {
+      // 多状态：历史页签且没有未使用的优惠券（真实页面 `activeTab` 变量与 `unusedCount` 的组合）
+      name: 'history-zero',
+      label: '历史页签、未使用 0 张',
+      props: { title: '我的优惠券', activeTab: 'history', unusedCount: 0 },
+    },
   ],
 })

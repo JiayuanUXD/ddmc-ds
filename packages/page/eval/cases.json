@@ -1,0 +1,507 @@
+{
+  "$comment": "页面生成评测用例。reference 有值的是复刻类：用仓库里对应的页面自检，确认用例本身成立；reference 为 null 的是新页面类，只能让生成管道真跑。mustUse 只写定义这个页面的楼层，不写可选的点缀楼层。",
+  "cases": [
+    {
+      "id": "home",
+      "title": "首页",
+      "brief": "做一个首页：顶部定位和搜索，功能入口，金刚区图标，轮播 banner，今日疯抢，最后是商品推荐流；再来一个大促弹窗。",
+      "reference": "home",
+      "expect": {
+        "template": "primary",
+        "mustUse": [
+          "HomeHeader",
+          "HomeBanner",
+          "HomeIconGrid",
+          "HomeTodayFrenzy",
+          "ProductWaterfall"
+        ],
+        "mustNotUse": [
+          "CartItemGroup",
+          "CheckoutPayBar"
+        ],
+        "blocks": {
+          "min": 5,
+          "max": 12
+        }
+      }
+    },
+    {
+      "id": "cart",
+      "title": "购物车",
+      "brief": "做购物车页：顶部是送达时效和满额免运费提示，中间按活动分组展示商品，还要有换购和我常买，底部是结算栏；点金额能看明细。",
+      "reference": "cart",
+      "expect": {
+        "template": "primary",
+        "mustUse": [
+          "CartHeader",
+          "CartItemGroup",
+          "CartSettleBar"
+        ],
+        "mustNotUse": [
+          "HomeHeader",
+          "CheckoutPayBar"
+        ],
+        "blocks": {
+          "min": 4,
+          "max": 30
+        }
+      }
+    },
+    {
+      "id": "category",
+      "title": "分类页",
+      "brief": "做分类页：顶部搜索，左侧一级分类导航，右侧商品列表，点全部分类能展开一个浮层。",
+      "reference": "category",
+      "expect": {
+        "template": "primary",
+        "mustUse": [
+          "CategoryHeader",
+          "CategoryView"
+        ],
+        "mustNotUse": [
+          "CartSettleBar"
+        ],
+        "blocks": {
+          "min": 2,
+          "max": 8
+        }
+      }
+    },
+    {
+      "id": "profile",
+      "title": "我的页",
+      "brief": "做「我的」页：顶部头像和会员信息，会员权益条，订单入口，广告位，常用服务宫格。",
+      "reference": "profile",
+      "expect": {
+        "template": "primary",
+        "mustUse": [
+          "ProfileHeader",
+          "ProfileMemberHeader",
+          "ProfileOrderBelt",
+          "ProfileServiceGrid"
+        ],
+        "mustNotUse": [
+          "CartItemGroup"
+        ],
+        "blocks": {
+          "min": 4,
+          "max": 10
+        }
+      }
+    },
+    {
+      "id": "search",
+      "title": "搜索页",
+      "brief": "做搜索页：顶部搜索框，下面是搜索发现、联想和结果列表，结果支持单双列切换。",
+      "reference": "search",
+      "expect": {
+        "template": "search",
+        "mustUse": [
+          "SearchHeader",
+          "SearchContent"
+        ],
+        "mustNotUse": [
+          "CartSettleBar",
+          "HomeHeader"
+        ],
+        "blocks": {
+          "min": 2,
+          "max": 6
+        }
+      }
+    },
+    {
+      "id": "checkout",
+      "title": "确认订单",
+      "brief": "做确认订单页：收货地址和送达时间，商品清单，会员卡，价格明细，底部支付栏；备注和送达时间都用半屏浮层选。",
+      "reference": "checkout",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "CheckoutAddressDelivery",
+          "CheckoutPriceDetail",
+          "CheckoutPayBar"
+        ],
+        "mustNotUse": [
+          "CartSettleBar",
+          "HomeBanner"
+        ],
+        "blocks": {
+          "min": 4,
+          "max": 12
+        }
+      }
+    },
+    {
+      "id": "product-detail",
+      "title": "商品详情",
+      "brief": "做商品详情页：商品主图，价格和标题，促销条，服务保障，用户评价，常见问题，图文详情，底部加入购物车栏；规格要用半屏选。",
+      "reference": "product-detail",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "ProductGallery",
+          "ProductSummary",
+          "ReviewArea",
+          "BottomActionBar"
+        ],
+        "mustNotUse": [
+          "CartSettleBar",
+          "CheckoutPayBar"
+        ],
+        "blocks": {
+          "min": 6,
+          "max": 24
+        }
+      }
+    },
+    {
+      "id": "order-list",
+      "title": "订单列表",
+      "brief": "做订单列表页：顶部标题栏和筛选，下面是订单卡片列表。",
+      "reference": "order-list",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "OrderListHeader",
+          "OrderCardList"
+        ],
+        "mustNotUse": [
+          "CartItemGroup"
+        ],
+        "blocks": {
+          "min": 2,
+          "max": 5
+        }
+      }
+    },
+    {
+      "id": "order-detail",
+      "title": "订单详情",
+      "brief": "做订单详情页：地图和配送状态，骑手信息，订单信息，追加商品，底部操作按钮。",
+      "reference": "order-detail",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "OrderStatusHeader",
+          "OrderRiderPanel",
+          "OrderInfoRows",
+          "OrderActionBar"
+        ],
+        "mustNotUse": [
+          "CartSettleBar"
+        ],
+        "blocks": {
+          "min": 5,
+          "max": 16
+        }
+      }
+    },
+    {
+      "id": "address-select",
+      "title": "选择收货地址",
+      "brief": "做选择收货地址页：顶部标题和新增地址入口，下面按「当前地址、附近地址」分组列出地址。",
+      "reference": "address-select",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "AddressHeader",
+          "AddressSectionList"
+        ],
+        "mustNotUse": [
+          "CheckoutPayBar"
+        ],
+        "blocks": {
+          "min": 2,
+          "max": 5
+        }
+      }
+    },
+    {
+      "id": "coupons",
+      "title": "我的优惠券",
+      "brief": "做我的优惠券页：顶部标题和分类标签，券列表，底部有「领券中心」入口。",
+      "reference": "coupons",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "CouponCenterHeader",
+          "CouponCenterList"
+        ],
+        "mustNotUse": [
+          "CartItemGroup"
+        ],
+        "blocks": {
+          "min": 2,
+          "max": 6
+        }
+      }
+    },
+    {
+      "id": "message-center",
+      "title": "消息中心",
+      "brief": "做消息中心页：顶部标题栏，下面是按类别分组的消息列表，可以一键全部已读。",
+      "reference": "message-center",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "MessageCenterHeader",
+          "MessageList"
+        ],
+        "mustNotUse": [
+          "CartItemGroup"
+        ],
+        "blocks": {
+          "min": 2,
+          "max": 5
+        }
+      }
+    },
+    {
+      "id": "pay-success",
+      "title": "支付成功",
+      "brief": "做支付成功页：顶部是支付成功提示和订单信息，下面是权益福利，最后是推荐商品流。",
+      "reference": "pay-success",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "PaySuccessHeader",
+          "PaySuccessBenefits",
+          "ProductWaterfall"
+        ],
+        "mustNotUse": [
+          "CheckoutPayBar"
+        ],
+        "blocks": {
+          "min": 3,
+          "max": 8
+        }
+      }
+    },
+    {
+      "id": "product-reviews",
+      "title": "商品评价",
+      "brief": "做商品评价列表页：顶部有评价筛选标签，下面是评价列表，底部有加入购物车栏。",
+      "reference": "product-reviews",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "ReviewFilterHeader",
+          "ReviewFeedList",
+          "BottomActionBar"
+        ],
+        "mustNotUse": [
+          "CartSettleBar"
+        ],
+        "blocks": {
+          "min": 3,
+          "max": 6
+        }
+      }
+    },
+    {
+      "id": "customer-service",
+      "title": "联系客服",
+      "brief": "做联系客服页：顶部标题栏，常见问题和快捷入口，底部有联系人工客服的按钮。",
+      "reference": "customer-service",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "ServiceCenterHeader",
+          "ServiceCenterBody",
+          "ServiceCenterFooter"
+        ],
+        "mustNotUse": [
+          "CartItemGroup"
+        ],
+        "blocks": {
+          "min": 3,
+          "max": 6
+        }
+      }
+    },
+    {
+      "id": "green-card",
+      "title": "绿卡会员",
+      "brief": "做绿卡会员页：顶部会员卡头图，权益列表，底部是开通会员的标签栏。",
+      "reference": "green-card",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "GreenCardHeader",
+          "GreenCardBenefits",
+          "GreenCardTabBar"
+        ],
+        "mustNotUse": [
+          "CartSettleBar"
+        ],
+        "blocks": {
+          "min": 3,
+          "max": 6
+        }
+      }
+    },
+    {
+      "id": "quality-love",
+      "title": "品质之爱",
+      "brief": "做品质之爱频道页：顶部频道头图和标签，下面是内容和商品混排的信息流。",
+      "reference": "quality-love",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "QualityChannelHeader",
+          "QualityChannelFeed"
+        ],
+        "mustNotUse": [
+          "CartSettleBar"
+        ],
+        "blocks": {
+          "min": 2,
+          "max": 5
+        }
+      }
+    },
+    {
+      "id": "ai-diet-butler",
+      "title": "AI 饮食管家",
+      "brief": "做 AI 饮食管家聊天页：上面是对话区，底部是输入栏。",
+      "reference": "ai-diet-butler",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "AiButlerChat",
+          "AiButlerInputBar"
+        ],
+        "mustNotUse": [
+          "CartSettleBar"
+        ],
+        "blocks": {
+          "min": 2,
+          "max": 4
+        }
+      }
+    },
+    {
+      "id": "frenzy-landing",
+      "title": "今日疯抢",
+      "brief": "做今日疯抢落地页：顶部红色大促头图和倒计时，下面是限时抢购的商品列表。",
+      "reference": "frenzy-landing",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "FrenzyHeroHeader",
+          "FrenzyDealList"
+        ],
+        "mustNotUse": [
+          "CartSettleBar"
+        ],
+        "blocks": {
+          "min": 2,
+          "max": 5
+        }
+      }
+    },
+    {
+      "id": "full-discount",
+      "title": "满减凑单会场",
+      "brief": "做满减凑单会场页：顶部是满减进度，中间是商品双列流，底部是去结算栏。",
+      "reference": "full-discount",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "PromoGatherHeader",
+          "ProductWaterfall",
+          "PromoGatherFooter"
+        ],
+        "mustNotUse": [
+          "CheckoutPayBar"
+        ],
+        "blocks": {
+          "min": 3,
+          "max": 6
+        }
+      }
+    },
+    {
+      "id": "new-arrivals",
+      "title": "新品时令",
+      "brief": "做新品时令页：顶部新品头图，下面是新品双列商品流。",
+      "reference": "new-arrivals",
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "NewArrivalsHeader",
+          "ProductWaterfall"
+        ],
+        "mustNotUse": [
+          "CartSettleBar"
+        ],
+        "blocks": {
+          "min": 2,
+          "max": 5
+        }
+      }
+    },
+    {
+      "id": "novel-promo-landing",
+      "title": "新页面：活动落地页",
+      "brief": "做一个夏日水果活动落地页：顶部有一条活动公告，下面是双列商品流。",
+      "reference": null,
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "ProductWaterfall"
+        ],
+        "mustNotUse": [
+          "CartSettleBar",
+          "CheckoutPayBar"
+        ],
+        "blocks": {
+          "min": 2,
+          "max": 8
+        }
+      }
+    },
+    {
+      "id": "novel-coupon-claim",
+      "title": "新页面：领券页",
+      "brief": "做一个新人领券页：顶部标题栏，下面是可领取的优惠券列表。",
+      "reference": null,
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "CouponList"
+        ],
+        "mustNotUse": [
+          "CartSettleBar",
+          "CheckoutPayBar"
+        ],
+        "blocks": {
+          "min": 2,
+          "max": 6
+        }
+      }
+    },
+    {
+      "id": "novel-order-follow",
+      "title": "新页面：订单跟踪",
+      "brief": "做一个订单跟踪页：顶部是订单状态和预计送达时间，中间是骑手位置和联系骑手，下面是订单商品信息。",
+      "reference": null,
+      "expect": {
+        "template": "secondary",
+        "mustUse": [
+          "OrderStatusHeader",
+          "OrderRiderPanel"
+        ],
+        "mustNotUse": [
+          "CartSettleBar",
+          "HomeBanner"
+        ],
+        "blocks": {
+          "min": 3,
+          "max": 12
+        }
+      }
+    }
+  ]
+}

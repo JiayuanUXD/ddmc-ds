@@ -32,5 +32,11 @@ export const bottomActionBarDef = blockDef({
   variants: [
     { name: 'default', label: '默认（正常可售）', props: { badge: { count: 2 } } },
     { name: 'out-of-stock', label: '缺货', props: { outOfStock: true } },
+    // 空态：购物车为空，不传 badge（角标不渲染）
+    { name: 'empty-cart', label: '购物车为空（不显示角标）', props: {} },
+    // 多状态：已收藏（收藏图标选中态）
+    { name: 'favorited', label: '已收藏', props: { badge: { count: 2 }, favorited: true } },
+    // 异常：角标数量超过上限，按 max 显示「99+」
+    { name: 'badge-overflow', label: '角标超过上限（显示 99+）', props: { badge: { count: 128, max: 99 } } },
   ],
 })

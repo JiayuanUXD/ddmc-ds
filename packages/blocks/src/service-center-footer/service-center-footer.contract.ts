@@ -33,5 +33,23 @@ export const serviceCenterFooterDef = blockDef({
       label: '绿卡会员',
       props: { theme: 'member', chatText: '专属在线客服 7:00-23:00' },
     },
+    {
+      // 多状态：普通用户、不传 unreadText（可选），不显示未读条数
+      name: 'no-unread',
+      label: '无未读条数',
+      props: { theme: 'regular', chatText: '在线客服 7:00-22:00' },
+    },
+    {
+      // 多状态：绿卡会员带未读条数（真实页面 `member` 状态不传 unreadText，这里补上组合）
+      name: 'member-with-unread',
+      label: '绿卡会员、带未读',
+      props: { theme: 'member', chatText: '专属在线客服 7:00-23:00', unreadText: '3条未读' },
+    },
+    {
+      // 多状态：不传 hotlineText（可选），用契约默认的「热线」
+      name: 'no-hotline',
+      label: '无热线文案（用默认）',
+      props: { theme: 'regular', chatText: '在线客服 7:00-22:00', unreadText: '3条未读' },
+    },
   ],
 })

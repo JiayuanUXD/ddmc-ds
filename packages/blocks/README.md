@@ -1,8 +1,7 @@
 # @ddmc-ds/blocks
 
-DDMC 设计系统的楼层与骨架包：8 个楼层（`ProductGallery`、`ProductSummary`、`PromoBar`、`ServiceBar`、
-`BottomActionBar`、`PriceEstimate`、`PromoActivities`、`CouponList`）与 2 个骨架（`secondary`、
-`sheet`）。两个入口：
+DDMC 设计系统的楼层与骨架包：92 个楼层与 5 个骨架（`search`、`primary`、`secondary`、`sheet`、
+`dialog`）。完整清单以 `src/contracts.ts` 为准，下文按批次说明各批新增的楼层。两个入口：
 
 - `@ddmc-ds/blocks`（`src/index.ts`）：主入口，导出 `defineBlock`/`defineTemplate`、`blocks`、
   `templates`、契约（`contracts`，与 node 安全入口是同一份）与示例（`demos`）。本包自身不依赖
@@ -36,6 +35,13 @@ DDMC 设计系统的楼层与骨架包：8 个楼层（`ProductGallery`、`Produ
 骨架）才能直接标注成 `Record<string, Block<any>>`/`Record<string, Template<any>>`，供
 `@ddmc-ds/page` 的 `Registry` 直接消费，不需要逐项转换（阶段方案 fix round 1 #3）。
 
+## 头部共用零件（`src/header-parts.tsx`）
+
+十几个 `*Header`、聊天栏、商品流楼层都有同一个「44×44 点击区里放一个 24 图标」的按钮（返回、购物车、搜索、分享……）。
+`HeaderIconButton` 把它收成一处：传无障碍名称、图标名和回调，没有回调时自动渲染成不可交互的元素（P1-R11）。
+它渲染出的 DOM 与原来各楼层手写的逐字一致（类名、样式、无障碍名称都不变），不是对外组件，不进契约和 SDK 目录。
+新楼层里要放这种按钮，直接用它，不要再手写。把头部整体换成 ui 的 `NavBar` 会让图标位移几个像素，要设计负责人决定，见优化清单 2.1。
+
 ## 规则：楼层里的每个交互元素都要接一个声明过的事件（P1-R11 规则 b，任务 9 fix round 1 #2）
 
 楼层渲染的组件（`Tag`/`Button`/`CouponCard` 等）如果带可选的点击回调，楼层必须把它接到自己契约里
@@ -64,10 +70,11 @@ const claim = ctx.handler('claim')
 概念，应该让每个控件都保持可交互；第二个参数可传 `vi.fn()`，交互测试断言"点击后 emit 被调用成
 什么样"时用。
 
-例外：**骨架**（`secondary`/`sheet`）没有 `ctx.emit`/`ctx.handler`——`TemplateDef` 的类型本来就不含
-`events` 字段。骨架自己内置的交互元素，如果当前页面配置层面根本没有对应的动作可挂（比如 `secondary`
-骨架的标题栏返回按钮——阶段 1 没有"返回上一页"这个页面级动作），按 ui 组件的规则 (a) 处理成不可交互
-（用 `OptionalPressable`，不传对应回调），而不是自己在骨架里造一个写死的副作用（比如直接调
+**骨架**也一样：`TemplateDef` 有可选的 `events` 字段，`ctx.emit`/`ctx.handler` 由页面渲染器注入，事件名同样按契约推导类型。
+目前声明了事件的骨架只有两个：`primary`（`tabChange`）和 `secondary`（`back`、`cart`、`share`、`service`）；
+`search`、`sheet`、`dialog` 没有声明事件。骨架自己内置的交互元素，如果页面配置没有给对应事件绑定动作
+（`ctx.handler?.('back')` 返回 `undefined`），按 ui 组件的规则 (a) 处理成不可交互（不传对应回调，
+`secondary` 的标题栏返回、购物车、分享按钮就是这样），而不是自己在骨架里造一个写死的副作用（比如直接调
 `window.history.back()`）冒充"这是一个真的接了线的按钮"。规则 (a) 的写法与判断依据见
 `packages/ui/src/pressable/rules.md`。
 

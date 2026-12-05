@@ -49,6 +49,27 @@ export const messageListDef = blockDef({
       label: '默认（6 个消息频道）',
       props: { items: DEMO_ITEMS, allRead: false },
     },
+    {
+      // 空态：没有消息（`items` 允许为空数组）
+      name: 'empty',
+      label: '空消息列表（空态）',
+      props: { items: [], allRead: false },
+    },
+    {
+      // 多状态：全部已读（allRead 取 true，不显示未读角标）
+      name: 'all-read',
+      label: '全部已读',
+      props: { items: DEMO_ITEMS, allRead: true },
+    },
+    {
+      // 边界：只有一个消息频道（真实数据 `message-center.items` 的第一项）
+      name: 'single-item',
+      label: '单个消息频道',
+      props: {
+        items: [{ id: 'subscribe', title: '订阅消息', preview: '宝妈严选上新啦~', time: '2022-6-22 09:30', unread: 20, channel: 'subscribe' }],
+        allRead: false,
+      },
+    },
   ],
 })
 

@@ -116,7 +116,7 @@ const steps = [
   ['全部测试（含截图）', () => run('pnpm', ['-r', '--no-bail', 'run', 'test']).status === 0],
   ['写死数值检查', () => run('pnpm', ['lint:tokens']).status === 0],
   ['页面配置校验', () => run('pnpm', ['check:pages']).status === 0],
-  ['导出 7 个页面（单页体积预算）', () => run('pnpm', ['export']).status === 0],
+  ['导出全部页面（单页体积预算）', () => run('pnpm', ['export']).status === 0],
   ['构建文档站', () => run('pnpm', ['docs:build']).status === 0],
   [
     '治理文件没有漂移',

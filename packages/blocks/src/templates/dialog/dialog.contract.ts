@@ -19,5 +19,11 @@ export const dialogDef = templateDef({
   variants: [
     { name: 'default', label: '带关闭钮', props: { showCloseBelow: true, maskClosable: true } },
     { name: 'no-close', label: '无关闭钮', props: { showCloseBelow: false, maskClosable: true } },
+    {
+      // 多状态：点击遮罩不关闭（`maskClosable` 取 false）
+      name: 'mask-not-closable',
+      label: '点击遮罩不关闭',
+      props: { showCloseBelow: true, maskClosable: false },
+    },
   ],
 })

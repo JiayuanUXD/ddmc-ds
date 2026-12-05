@@ -33,5 +33,24 @@ export const cartFrequentPurchaseDef = blockDef({
   variants: [
     { name: 'list', label: '我常买·样式1', props: { variant: 'list', products: [example] } },
     { name: 'grouped', label: '我常买·样式2', props: { variant: 'grouped', products: [example], buyNowProducts: [example] } },
+    {
+      // 空态：没有常买商品（`products` 允许为空数组）
+      name: 'empty',
+      label: '空常买列表（空态）',
+      props: { variant: 'list', products: [] },
+    },
+    {
+      // 多状态：展开「其他常买」（真实页面 `cart` 的常买商品前两项）
+      name: 'expanded',
+      label: '展开其他常买',
+      props: {
+        variant: 'list',
+        expanded: true,
+        products: [
+          { id: 'frequent-0', image: placeholderImage('常买商品', 120, 120), title: '元气森林气泡水乳酸菌味 1瓶', price: '38.76', unit: '/份', purchaseCount: 7, discountRate: 0.8, mktTags: [{ type: 'pink', text: '近半年买过7次' }, { type: 'save', text: '省1.8元' }] },
+          { id: 'frequent-1', image: placeholderImage('常买商品', 120, 120), title: '元气森林气泡水乳酸菌味 1瓶', price: '38.76', unit: '/份', purchaseCount: 8, discountRate: 0.75, mktTags: [{ type: 'pink', text: '近半年买过7次' }, { type: 'save', text: '省1.8元' }] },
+        ],
+      },
+    },
   ],
 })

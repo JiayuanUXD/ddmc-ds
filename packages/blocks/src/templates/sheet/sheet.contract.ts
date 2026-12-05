@@ -33,5 +33,8 @@ export const sheetDef = templateDef({
       label: '占位说明（D-6）',
       props: { title: '选择配送时段', placeholder: '占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟）' },
     },
+    { name: 'no-title', label: '无标题（仅关闭图标）', props: {} },
+    { name: 'long-content', label: '长内容（超出后面板内滚动）', props: { title: '优惠明细' } },
+    { name: 'empty-content', label: '内容为空（空态）', props: { title: '优惠明细' } },
   ],
 })

@@ -11,6 +11,14 @@
 
 页面配置里需要以居中弹窗形式呈现的浮层（`overlays.<name>.template.type` 填 `dialog`），如活动弹窗、公告通知弹窗。
 
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- 把整页内容放进去 → 只给居中弹窗用（活动弹窗、公告通知弹窗），`overlays.<name>.template.type` 填 `dialog`；半屏面板用 `sheet`
+- `showCloseBelow`、`maskClosable` 都默认 `true`：不想要卡片下方的关闭钮、不想点遮罩关闭，要显式写 `false`
+- 插槽只有 `content`，没有 `header`、`footer`
+
 ## 插槽
 
 | 插槽 | 说明 |

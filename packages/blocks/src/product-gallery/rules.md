@@ -15,6 +15,16 @@
 
 商品详情页首屏顶部的主图区域，`content` 插槽的第一个楼层。
 
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- 传多张 `images` 想要轮播 → 只显示 `images[0]`，其余暂不展示
+- 以为点锚点后选中态会自己切换 → 楼层没有内部状态，只发 `anchorPress`（`{ anchor }`，值是该锚点的 `label`），选中态由页面改 `anchors[].active`
+- 传了 `totalCount` → 任何 `active` 的锚点都显示成「文字1/总数」，不限「图片」锚点
+- 不传 `anchors`、`careGuide` → 对应的胶囊和养护手册入口不渲染（`anchors` 默认 `[]`）
+- 没绑定 `anchorPress`、`careGuidePress` → 胶囊和入口渲染成视觉相同的不可交互元素
+
 ## Props 与期望的 mock 路径
 
 | Prop | 类型 | 期望的 mock 路径 | 说明 |

@@ -22,6 +22,19 @@ export const demos: Demo[] = [
     ),
   },
   {
+    // 与契约变体 solid-xxlarge 同名：品牌纯色 44 高的整行确认按钮，用于半屏面板、弹层底部
+    // （见 rules.md「变体选择」）。整行宽用 fullWidth，容器宽度沿用 primary-xlarge-fullwidth 的写法。
+    name: 'solid-xxlarge',
+    label: '品牌纯色·超大·撑满（半屏面板、弹层底部确认）',
+    render: () => (
+      <div style={{ width: 320 }}>
+        <Button variant="solid" size="xxlarge" fullWidth onPress={() => {}}>
+          确认
+        </Button>
+      </div>
+    ),
+  },
+  {
     // 与契约变体 primary-xlarge 同名：撑满宽度不是这个变体本身的取值（见 button.contract.ts 的
     // primary-xlarge 变体 props 没有 fullWidth），单独给一个不撑满的示例，与上面的
     // primary-xlarge-fullwidth（额外演示 fullWidth 用法）区分开

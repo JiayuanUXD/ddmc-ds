@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Button, Icon } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { orderRemarkSheetDef } from './order-remark-sheet.contract.js'
 
@@ -195,13 +195,9 @@ export const orderRemarkSheetBlock = defineBlock({
             <Icon name="Info circle" size={12} className="icon-tertiary" />
             <span className="type-standard-11 text-tertiary">除“其他收货说明”外其他修改将默认应用于当前地址</span>
           </div>
-          <OptionalPressable
-            onPress={onSave && (() => onSave())}
-            className="w-full flex items-center justify-center text-center bg-brand type-header-16 text-inverse cursor-pointer"
-            style={{ height: vars.size['44'], borderRadius: vars.radius.full }}
-          >
+          <Button variant="solid" size="xxlarge" fullWidth onPress={onSave && (() => onSave())}>
             保存
-          </OptionalPressable>
+          </Button>
         </div>
       </div>
     )

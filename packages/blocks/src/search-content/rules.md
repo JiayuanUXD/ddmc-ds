@@ -4,6 +4,19 @@
 
 搜索页面组装草稿，复用已确认的业务组件。可先提交草稿供审阅；合并前完成页面外观审核、Apple芯片Mac正式截图基准与完整门禁，不自行转stable。
 
+## 什么时候用
+
+搜索页的内容区：按 `view` 切换搜索发现、搜索联想、搜索结果三种状态，含搜索历史、商品混排和无结果/纠错。放在 `search` 骨架的 `content` 插槽，与 `SearchHeader`（`header` 插槽）配套使用。
+
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- 放进 `header` 插槽 → 它只占 `content` 插槽，搜索头部是 SearchHeader（`header` 插槽）；两个楼层各有一份 `view`、`keyword`、`layout`、`sort`、`selectedFilters`、`promotionOnly`，要绑到同一批页面变量，否则头部和内容对不上
+- 以为要自己过滤、排序商品 → 楼层会按 `keyword`（标题包含）、`selectedFilters`（按品牌）、`promotionOnly` 过滤，`sort.key` 为 `sales` 时按 `sales` 降序
+- `refreshDiscovery` 只发事件、没有载荷 → 「换一换」要页面改 `discoveryOffset`，楼层按它轮转 `discovery` 词；`historyExpanded` 同理，展开状态由页面改，楼层只发 `historyExpansionChange`（`{ expanded }`）
+- `boards[].items` 超过 6 条 → 每个榜单只显示前 6 条
+
 ## 来源与规则
 
 Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:216968 / 11840:220094 / 11840:219672，本次已读取上下文。搜索页入口、联想、商品结果和混排按现有组件组合；业务色沿用用户本会话确认结论。

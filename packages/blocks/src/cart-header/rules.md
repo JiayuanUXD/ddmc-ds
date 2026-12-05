@@ -9,6 +9,18 @@
 - (d) 测试：点击与键盘——`packages/blocks/test/browser/event-payloads.test.tsx:87`、`:88`（`sitePress` `{ siteName: '叮咚长宁站' }`、`addMorePress` `{ neededAmount: 10.5 }`），由同文件「真实点击 → 事件与载荷」（`:221`）与「键盘触发」（`:231`，聚焦后按 Enter）两组逐条执行，断言恰好发出一次、载荷符合契约（接手 T4）；computed 变体「去凑单」`{ neededAmount: 21.2 }`（同文件 `:260`，接手 T8）；真实页面——`packages/page/test/browser/cart-page.test.tsx:133`、`:144`（默认「还差 1.30 元免配送费」，c1 加一后「已免配送费」且没有「去凑单」，取消勾选 c2 后「还差 21.20 元免配送费」，接手 T8）；
 - 转为 stable 的条件：对照表已逐行重做（接手 T14，见 (b)），表里「偏差」行由设计负责人认可或修复。
 
+## 什么时候用
+
+购物车页顶部的站点配送时效提示和满额免运费进度栏，购物车页 `content` 里的第一个楼层，排在所有商品分组之前。
+
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- `showBenefit`、`showShippingNotice` 想隐藏却不写 → 不传也显示（代码按「不等于 false」判断），隐藏必须写 `false`；会员权益卡还要有 `benefit` 数据才出现
+- `stickyNavigation` 单独打开 → 要同时传 `navigation` 才生效，并且只在页面滚动时启用
+- 同时传 `currentAmount` 和 `items` → `currentAmount` 不起作用，金额按 `checkedIds` 里的商品和 `quantities` 算（缺省按 1 件）；两个都不传按 0 算
+
 ## 1. 结构与排版
 - 顶部展示当前站点名称与配送时效说明，支持点击切换/查看站点。
 - 下方胶囊容器提供免运费门槛进度，提示还需凑单金额，未满足时展示「去凑单」快捷入口。

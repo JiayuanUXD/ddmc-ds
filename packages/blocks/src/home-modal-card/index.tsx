@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Button, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { homeModalCardDef } from './home-modal-card.contract.js'
 
@@ -27,9 +27,9 @@ export const homeModalCardBlock = defineBlock({
               </p>
             ))}
           </div>
-          <OptionalPressable onPress={ctaPress} className={`${BTN} mt-6 bg-brand text-inverse`}>
+          <Button variant="solid" size="xxlarge" fullWidth className="mt-6" onPress={ctaPress}>
             {props.ctaText}
-          </OptionalPressable>
+          </Button>
         </div>
       )
     }

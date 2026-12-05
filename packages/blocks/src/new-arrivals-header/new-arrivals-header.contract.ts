@@ -91,5 +91,42 @@ export const newArrivalsHeaderDef = blockDef({
         ],
       },
     },
+    {
+      // 空态：主推、试用与页签都为空（三项都允许为空数组）
+      name: 'empty',
+      label: '空主推与试用（空态）',
+      props: { title: '新品·时令', heroItems: [], trialItems: [], activeTab: 'new', tabs: [] },
+    },
+    {
+      // 边界：只有一个主推商品（真实数据 `new-arrivals.heroItems` 的第一项）
+      name: 'single-hero',
+      label: '单个主推商品',
+      props: {
+        title: '新品·时令',
+        heroItems: [
+          { id: 'na-h1', image: placeholderImage('鲜牛奶', 300, 300), quote: '“肠胃亲和好吸收”', title: '叮咚V5有机A2β-酪蛋白4.0鲜牛奶 950mL/盒', price: '12.8', unit: '/份', originPrice: '14.76' },
+        ],
+        trialItems: [{ id: 'tr-1', image: placeholderImage('酸奶', 200, 200), title: '希腊风味酸奶', originPrice: '10.9' }],
+        activeTab: 'new',
+        tabs: [{ key: 'new', label: '新品推荐' }],
+      },
+    },
+    {
+      // 多状态：切到「11月正当时」页签（真实页面 `new-arrivals` 的 `activeTab` 变量取值之一）
+      name: 'season-tab',
+      label: '11月正当时页签',
+      props: {
+        title: '新品·时令',
+        heroItems: [
+          { id: 'na-h2', image: placeholderImage('生蚝', 300, 300), quote: 'TOP 鲜活人气榜第1名', title: '鲜活有机乳山净化生蚝 280g', price: '12.8', unit: '/份', originPrice: '16.90' },
+        ],
+        trialItems: [{ id: 'tr-2', image: placeholderImage('紫薯包', 200, 200), title: '紫薯萌包', originPrice: '10.9' }],
+        activeTab: 'season',
+        tabs: [
+          { key: 'new', label: '新品推荐' },
+          { key: 'season', label: '11月正当时' },
+        ],
+      },
+    },
   ],
 })

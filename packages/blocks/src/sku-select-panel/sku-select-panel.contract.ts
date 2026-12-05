@@ -114,6 +114,54 @@ export const skuSelectPanelDef = blockDef({
         ],
       },
     },
+    {
+      // 空态：没有规格选项（`skuOptions` 允许为空数组）
+      name: 'no-sku-options',
+      label: '无规格选项（空态）',
+      props: {
+        title: '【日日鲜】高原脆甜白萝卜 500g',
+        image: placeholderImage('白萝卜', 300, 300),
+        marketingTag: '限时特惠',
+        price: '5.90',
+        unit: '/份',
+        originPrice: '8.90',
+        quantity: 1,
+        skuOptions: [],
+      },
+    },
+    {
+      // 边界：只有一个规格（真实数据 `product.skuSelect.skuOptions` 的第一项）
+      name: 'single-sku',
+      label: '单个规格',
+      props: {
+        title: '【日日鲜】高原脆甜白萝卜 500g',
+        image: placeholderImage('白萝卜', 300, 300),
+        marketingTag: '限时特惠',
+        price: '5.90',
+        unit: '/份',
+        originPrice: '8.90',
+        quantity: 1,
+        skuOptions: [{ id: 'sk1', label: '高原脆甜白萝卜 500g/份', price: '5.90', badge: '立省3元', selected: true }],
+      },
+    },
+    {
+      // 多状态：不传 addons（可选），不显示加购项
+      name: 'no-addons',
+      label: '无加购项',
+      props: {
+        title: '【日日鲜】高原脆甜白萝卜 500g',
+        image: placeholderImage('白萝卜', 300, 300),
+        marketingTag: '限时特惠',
+        price: '5.90',
+        unit: '/份',
+        originPrice: '8.90',
+        quantity: 1,
+        skuOptions: [
+          { id: 'sk1', label: '高原脆甜白萝卜 500g/份', price: '5.90', badge: '立省3元', selected: true },
+          { id: 'sk2', label: '高原脆甜白萝卜 1000g/袋', price: '10.80' },
+        ],
+      },
+    },
   ],
 })
 

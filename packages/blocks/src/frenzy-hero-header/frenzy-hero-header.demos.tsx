@@ -21,4 +21,46 @@ export const demos: Demo[] = [
         demoBlockContext('frenzy-hero-header-default'),
       ),
   },
+  {
+    // 空态：没有疯抢商品（`flashItems` 允许为空数组）
+    name: 'empty',
+    label: '无疯抢商品（空态）',
+    render: () =>
+      frenzyHeroHeaderBlock.render(
+        frenzyHeroHeaderBlock.props.parse({ title: '今日疯抢', subscribed: false, flashItems: [] }),
+        demoBlockContext('frenzy-hero-header-empty'),
+      ),
+  },
+  {
+    // 多状态：已订阅（真实页面 `frenzy-landing` 的 `subscribed` 变量取 true）
+    name: 'subscribed',
+    label: '已订阅',
+    render: () =>
+      frenzyHeroHeaderBlock.render(
+        frenzyHeroHeaderBlock.props.parse({
+          title: '今日疯抢',
+          subscribed: true,
+          flashItems: [
+            { id: 'fl-1', image: placeholderImage('蓝莓', 200, 200), title: '春果秘鲁超大蓝莓 125g', hint: '近14天低价', price: '15.8', originPrice: '18.8' },
+          ],
+        }),
+        demoBlockContext('frenzy-hero-header-subscribed'),
+      ),
+  },
+  {
+    // 边界：只有一个疯抢商品（真实数据 `frenzy-landing.flashItems` 的第一项）
+    name: 'single-flash',
+    label: '单个疯抢商品',
+    render: () =>
+      frenzyHeroHeaderBlock.render(
+        frenzyHeroHeaderBlock.props.parse({
+          title: '今日疯抢',
+          subscribed: false,
+          flashItems: [
+            { id: 'fl-1', image: placeholderImage('蓝莓', 200, 200), title: '春果秘鲁超大蓝莓 125g', hint: '近14天低价', price: '15.8', originPrice: '18.8' },
+          ],
+        }),
+        demoBlockContext('frenzy-hero-header-single-flash'),
+      ),
+  },
 ]

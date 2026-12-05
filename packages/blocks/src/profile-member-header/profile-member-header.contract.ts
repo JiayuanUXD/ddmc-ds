@@ -46,6 +46,54 @@ export const profileMemberHeaderDef = blockDef({
         couponAmount: '4',
       },
     },
+    {
+      // 边界：没有未读通知
+      name: 'zero-notices',
+      label: '无未读通知',
+      props: {
+        nickname: '豆芽儿',
+        avatar: placeholderImage('头像', 96, 96),
+        memberYears: '3年',
+        phone: '130****8876',
+        noticeCount: 0,
+        savedAmount: '1000.09',
+        renewText: '¥68续年卡',
+        freeVegImage: placeholderImage('免费菜', 60, 60),
+        couponAmount: '4',
+      },
+    },
+    {
+      // 异常：未读通知很多
+      name: 'many-notices',
+      label: '未读通知很多（异常）',
+      props: {
+        nickname: '豆芽儿',
+        avatar: placeholderImage('头像', 96, 96),
+        memberYears: '3年',
+        phone: '130****8876',
+        noticeCount: 128,
+        savedAmount: '1000.09',
+        renewText: '¥68续年卡',
+        freeVegImage: placeholderImage('免费菜', 60, 60),
+        couponAmount: '4',
+      },
+    },
+    {
+      // 边界：累计已省为 0
+      name: 'zero-saved',
+      label: '累计已省为 0',
+      props: {
+        nickname: '豆芽儿',
+        avatar: placeholderImage('头像', 96, 96),
+        memberYears: '3年',
+        phone: '130****8876',
+        noticeCount: 1,
+        savedAmount: '0',
+        renewText: '¥68续年卡',
+        freeVegImage: placeholderImage('免费菜', 60, 60),
+        couponAmount: '4',
+      },
+    },
   ],
 })
 

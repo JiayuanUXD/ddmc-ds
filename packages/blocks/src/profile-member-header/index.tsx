@@ -1,6 +1,7 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { Badge, Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { HeaderIconButton } from '../header-parts.js'
 import { defineBlock } from '../define.js'
 import { profileMemberHeaderDef } from './profile-member-header.contract.js'
 
@@ -56,22 +57,8 @@ export const profileMemberHeaderBlock = defineBlock({
           </div>
 
           <div className="flex shrink-0 items-center">
-            <OptionalPressable
-              aria-label="客服"
-              onPress={onServicePress && (() => onServicePress())}
-              className="flex items-center justify-center text-center cursor-pointer"
-              style={{ width: vars.size['44'], height: vars.size['44'] }}
-            >
-              <Icon name="Headphones" size={24} className="icon-primary" />
-            </OptionalPressable>
-            <OptionalPressable
-              aria-label="设置"
-              onPress={onSettingsPress && (() => onSettingsPress())}
-              className="flex items-center justify-center text-center cursor-pointer"
-              style={{ width: vars.size['44'], height: vars.size['44'] }}
-            >
-              <Icon name="Settings" size={24} className="icon-primary" />
-            </OptionalPressable>
+            <HeaderIconButton label="客服" icon="Headphones" shrink={false} onPress={onServicePress && (() => onServicePress())} />
+            <HeaderIconButton label="设置" icon="Settings" shrink={false} onPress={onSettingsPress && (() => onSettingsPress())} />
             <OptionalPressable
               aria-label="通知"
               onPress={onNoticePress && (() => onNoticePress())}

@@ -49,6 +49,24 @@ export const orderListHeaderDef = blockDef({
       label: '默认（全部订单）',
       props: { title: '我的订单', activeTab: 'all' },
     },
+    {
+      // 多状态：待支付页签（订单列表页真实状态 `activeTab` 取值之一）
+      name: 'pending-pay',
+      label: '待支付页签',
+      props: { title: '我的订单', activeTab: 'pending-pay' },
+    },
+    {
+      // 多状态：待评价页签
+      name: 'pending-review',
+      label: '待评价页签',
+      props: { title: '我的订单', activeTab: 'pending-review' },
+    },
+    {
+      // 空态：不传 tabs（可选），不显示页签行
+      name: 'no-tabs',
+      label: '无页签行（空态）',
+      props: { title: '我的订单', activeTab: 'all', tabs: [] },
+    },
   ],
 })
 

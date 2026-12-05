@@ -17,7 +17,10 @@
 
 | 场景 | size |
 |------|------|
+| 半屏面板、弹层底部的确认/提交（保存、选好了、新增地址、加入购物车） | `xxlarge`（44px），搭配 `solid`；整行时加 `fullWidth` |
 | 页面底部固定操作栏（结算、确认支付、提交订单） | `xlarge`（42px），必须搭配 `fullWidth` |
+
+底栏主按钮（设计负责人 2026-12-04 确认）：**新建的底栏一律用 `Button`**；红色的「立即支付」是 `xlarge` + `gradient="gradient.promo-red"`（`CheckoutPayBar` 已是这样）。已有的 `CartSettleBar`「去结算」（宽 105、左右内边距 14、字 `type-standard-16`）和 `PromoGatherFooter` 的按钮（高 44、左右 24、品牌渐变）与 `Button` 现有尺寸都对不上，**保持手写现状，不为统一而改**。
 | 弹窗内主操作、卡片内操作 | `large`（30px，默认） |
 | 列表行内操作、标签旁次要动作 | `medium`（24px） |
 | 紧凑布局、标签式操作 | `small`（20px） |
@@ -27,6 +30,7 @@
 | 场景 | variant |
 |------|---------|
 | 每个页面/弹窗的唯一主操作 | `primary`（绿色渐变，默认） |
+| 半屏面板、弹层底部的确认（品牌纯色、不带渐变；设计负责人 2026-12-03 确认以这些楼层的现状为标准） | `solid`（品牌纯色，通常配 `xxlarge`） |
 | 与 primary 并列的取消/返回 | `secondary`（白底绿描边） |
 | 不强调品牌色的次要操作 | `neutral`（灰色描边、主要文字色） |
 
@@ -36,9 +40,9 @@
 
 - `fullWidth`（默认 `false`）：`false` = 内容宽度；`true` = 撑满父容器，底部操作栏必须设为 `true`
 - `disabled`：条件未满足时（购物车为空、表单未填完）使用；置灰且不触发 `onPress`
-- `iconLeft` / `iconRight`：**必须传 `<Icon>` 元素**（禁止内联 svg / 第三方图标库）；渲染时组件会按 `size` 自动改写图标的 `size`（xlarge/large→16，medium/small→12），调用方不需要自己计算
+- `iconLeft` / `iconRight`：**必须传 `<Icon>` 元素**（禁止内联 svg / 第三方图标库）；渲染时组件会按 `size` 自动改写图标的 `size`（xxlarge/xlarge/large→16，medium/small→12），调用方不需要自己计算
 - `aria-label`：**没有文案子节点（纯图标按钮）时必须传**，供屏幕阅读器朗读；有文案子节点时按钮的无障碍名称自动取自内部文字，可以不传
-- `variant` 支持 `primary` / `secondary` / `neutral`，**无 danger 型**；破坏性操作放 `弹窗` 的 `action kind=danger`（尚未迁移）
+- `variant` 支持 `primary` / `solid` / `secondary` / `neutral`，**无 danger 型**；`gradient` 只对 `primary` 生效，`solid` 永远是品牌纯色；破坏性操作放 `弹窗` 的 `action kind=danger`（尚未迁移）
 - **暂无 `loading` prop**："提交中" 由调用方 `disabled` + 改文案实现
 - 形状：各尺寸均为胶囊形；文字建议 ≤6 字、不换行
 - **一行最多 2 个按钮**（不考虑 3 个）；底部双按钮等分宽度、间距 12px，主操作（`primary`）放右侧
@@ -83,6 +87,9 @@ import { Button, Icon } from '@ddmc-ds/ui'
 // 弹窗双按钮
 <Button variant="secondary" onPress={handleCancel}>取消</Button>
 <Button variant="primary" onPress={handleConfirm}>确认</Button>
+
+// 半屏面板、弹层底部的确认（品牌纯色、44 高、整行）
+<Button variant="solid" size="xxlarge" fullWidth onPress={handleConfirm}>确认</Button>
 
 // 禁用状态（onPress 照常传，等 outOfStock 变 false 后同一个按钮直接可点）
 <Button size="xlarge" fullWidth disabled={outOfStock} onPress={handleCheckout}>去结算</Button>

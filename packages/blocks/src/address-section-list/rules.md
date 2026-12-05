@@ -12,3 +12,13 @@
 ## 什么时候用
 
 用于 `address-select` 页面主体，也可在后续批次复用到购物车/提单页的收货地址半屏浮层中。
+
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- 不传 `selectedId` → 默认值是 `addr-1`（注意和 AddressSelectSheet 的 `addr1` 不同），地址 id 不叫它时一个都不会选中
+- 以为点击后选中态会自己切换 → 楼层没有内部状态，只发 `select`（`{ id }`），选中态由页面改 `selectedId`
+- `disabled: true` 的已保存地址和附近地址 → 文字置灰、点击不发 `select`；但当前定位地址（`currentAddress`）的点击不看 `disabled`
+- 三个分组按数据出现：`savedAddresses` 为空、没传 `currentAddress`、`nearbyAddresses` 为空时，对应分组整块不渲染
+- 标签配色按 `tone` 字段（`brand-solid`、`warning-subtle` 等），不按标签文案

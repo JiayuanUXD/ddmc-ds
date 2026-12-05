@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { loadBlockUsage, loadContractDetail, loadRulesMd } from '../src/data/component-loaders.js'
 import { allContracts, isTemplateContract } from '../src/data/contracts.js'
-import { buildComponentMarkdown, demoteHeadings, importLine, markdownInputFrom } from '../src/pages/components/component-markdown.js'
+import { buildComponentMarkdown, demoteHeadings, importLine, markdownInputFrom, stripStatusSection } from '../src/pages/components/component-markdown.js'
 import type { ComponentMarkdownInput } from '../src/pages/components/component-markdown.js'
 import { PROPS_TEXT_STRING_LIMIT, describeProps, describeType, isRequired } from '../src/pages/components/props-format.js'
 import { renderRulesMarkdown } from '../src/pages/components/rules-markdown.js'
@@ -530,6 +530,68 @@ describe('demoteHeadings', () => {
 
   it('井号后面没有空格的不是标题；七个井号也不是', () => {
     expect(demoteHeadings('#标签\n#!/usr/bin/env node\n####### 七个')).toBe('#标签\n#!/usr/bin/env node\n####### 七个')
+  })
+})
+
+// 复制出去的 Markdown 和 llms-full 里，使用规则不带「## 组件状态」一节：那是给人和审核看的过程记录，AI 用不上；页面上的使用规则不受影响
+describe('stripStatusSection', () => {
+  it('去掉「## 组件状态…」一节，到下一个二级标题为止，其余原样保留', () => {
+    const md = ['# 标题', '', '出处一行', '', '## 组件状态：draft', '', '按 P3-R25 逐条列事实', '- (a) API：符合', '', '## 什么时候用', '', '放在页面顶部。', '', '## 常见误用', '', '- 不要这样'].join('\n')
+    expect(stripStatusSection(md)).toBe(['# 标题', '', '出处一行', '', '## 什么时候用', '', '放在页面顶部。', '', '## 常见误用', '', '- 不要这样'].join('\n'))
+  })
+
+  it('这一节在最后、或没有这一节时也对', () => {
+    expect(stripStatusSection('# a\n\n## 概述\n\n正文\n\n## 组件状态：draft\n\n过程记录').trim()).toBe('# a\n\n## 概述\n\n正文')
+    expect(stripStatusSection('# a\n\n## 概述\n\n正文')).toBe('# a\n\n## 概述\n\n正文')
+  })
+
+  it('一级标题也结束这一节；三级标题（### 组件状态…）和别的二级标题不动', () => {
+    expect(stripStatusSection('## 组件状态：draft\n\n记录\n\n# 另一篇\n\n正文')).toBe('# 另一篇\n\n正文')
+    expect(stripStatusSection('## 概述\n\n### 组件状态说明\n\n正文\n\n## 组件规格\n\n表')).toBe('## 概述\n\n### 组件状态说明\n\n正文\n\n## 组件规格\n\n表')
+  })
+
+  it('围栏代码块里的 # 行是代码：不当标题，也不会提前结束这一节', () => {
+    const inside = '## 组件状态：draft\n\n```bash\n## 什么时候用\n```\n\n仍在这一节里\n\n## 什么时候用\n\n留下'
+    expect(stripStatusSection(inside)).toBe('## 什么时候用\n\n留下')
+    const keep = '## 概述\n\n```bash\n## 组件状态：draft\n\n\n\n仍是代码\n```\n\n## 常见误用\n\n正文'
+    expect(stripStatusSection(keep)).toBe(keep)
+  })
+
+  it('复制出去的 Markdown 里没有这一节，但状态仍在「状态：…」一行，其余规则都在', () => {
+    const md = buildComponentMarkdown({
+      name: 'Sample',
+      label: '示例',
+      status: 'draft',
+      summary: '示例楼层',
+      layer: 'block',
+      props: {},
+      callbacks: [],
+      events: [],
+      rulesMd: '# 示例使用规则\n\n## 组件状态：draft\n\n接手 T7 的过程记录\n\n## 什么时候用\n\n首屏需要主图时用。',
+    })
+    expect(md).toContain('状态：草稿')
+    expect(md).toContain('首屏需要主图时用。')
+    expect(md).not.toContain('组件状态')
+    expect(md).not.toContain('接手 T7')
+  })
+
+  it('仓库里每份 rules.md 去掉这一节后，留下的内容里不再有它的标题，也没有多出来的空行', () => {
+    const root = fileURLToPath(new URL('../../../', import.meta.url))
+    let checked = 0
+    for (const nav of allContracts) {
+      let md: string
+      try {
+        md = readFileSync(join(root, nav.source, 'rules.md'), 'utf8')
+      } catch {
+        continue
+      }
+      checked += 1
+      const stripped = stripStatusSection(md)
+      expect(stripped, nav.name).not.toMatch(/^## 组件状态/m)
+      // 去掉之前没有连续三个换行，去掉之后也不该有
+      if (!/\n{3,}/.test(md)) expect(stripped, nav.name).not.toMatch(/\n{3,}/)
+    }
+    expect(checked, '至少要查到一批 rules.md').toBeGreaterThan(80)
   })
 })
 

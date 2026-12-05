@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Button, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { addressSelectSheetDef } from './address-select-sheet.contract.js'
 
@@ -121,14 +121,9 @@ export const addressSelectSheetBlock = defineBlock({
           </div>
         )}
 
-        <OptionalPressable
-          onPress={onAddPress && (() => onAddPress())}
-          className="w-full flex items-center justify-center text-center bg-brand type-header-16 text-inverse cursor-pointer"
-          style={{ height: vars.size['44'], borderRadius: vars.radius.full, gap: vars.space['4'] }}
-        >
-          <Icon name="Plus" size={16} className="icon-inverse" />
-          <span>{props.addButtonText}</span>
-        </OptionalPressable>
+        <Button variant="solid" size="xxlarge" fullWidth iconLeft={<Icon name="Plus" className="icon-inverse" />} onPress={onAddPress && (() => onAddPress())}>
+          {props.addButtonText}
+        </Button>
       </div>
     )
   },
