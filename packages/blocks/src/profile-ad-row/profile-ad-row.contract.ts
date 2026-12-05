@@ -47,6 +47,30 @@ export const profileAdRowDef = blockDef({
         ],
       },
     },
+    {
+      // 空态：没有活动入口（`items` 允许为空数组）
+      name: 'empty',
+      label: '空活动入口（空态）',
+      props: { items: [] },
+    },
+    {
+      // 边界：只有一个入口（真实数据 `profile.adRow.items` 的第一项）
+      name: 'single-item',
+      label: '单个入口',
+      props: { items: [{ key: 'fishpond', label: '叮咚鱼塘', image: placeholderImage('鱼塘', 40, 40) }] },
+    },
+    {
+      // 多状态：三个入口（真实数据的前三项）
+      name: 'three-items',
+      label: '三个入口',
+      props: {
+        items: [
+          { key: 'fishpond', label: '叮咚鱼塘', image: placeholderImage('鱼塘', 40, 40) },
+          { key: 'welfare', label: '福利中心', image: placeholderImage('福利', 40, 40) },
+          { key: 'greencard', label: '免费领绿卡', image: placeholderImage('绿卡', 40, 40) },
+        ],
+      },
+    },
   ],
 })
 
