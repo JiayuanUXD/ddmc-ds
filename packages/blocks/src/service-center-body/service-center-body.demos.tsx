@@ -43,4 +43,43 @@ export const demos: Demo[] = [
         demoBlockContext('service-center-body-member'),
       ),
   },
+  {
+    // 空态：没有常见问题（`faqs` 允许为空数组）
+    name: 'no-faqs',
+    label: '无常见问题（空态）',
+    render: () =>
+      serviceCenterBodyBlock.render(
+        serviceCenterBodyBlock.props.parse({ ...BASE_PROPS, theme: 'regular', faqs: [] }),
+        demoBlockContext('service-center-body-no-faqs'),
+      ),
+  },
+  {
+    // 多状态：切到「账户问题」页签（真实页面 `customer-service` 的 `activeFaqTab` 变量取值之一）
+    name: 'account-tab',
+    label: '账户问题页签',
+    render: () =>
+      serviceCenterBodyBlock.render(
+        serviceCenterBodyBlock.props.parse({
+          ...BASE_PROPS,
+          theme: 'regular',
+          activeFaqTab: 'account',
+          faqTabs: [
+            { key: 'focus', label: '问题聚焦' },
+            { key: 'account', label: '账户问题' },
+          ],
+          faqs: [{ id: 'a1', tab: 'account', title: '账户问题示例' }],
+        }),
+        demoBlockContext('service-center-body-account-tab'),
+      ),
+  },
+  {
+    // 多状态：没有页签（`faqTabs` 允许为空数组）
+    name: 'no-faq-tabs',
+    label: '无问题分类页签',
+    render: () =>
+      serviceCenterBodyBlock.render(
+        serviceCenterBodyBlock.props.parse({ ...BASE_PROPS, theme: 'regular', faqTabs: [] }),
+        demoBlockContext('service-center-body-no-faq-tabs'),
+      ),
+  },
 ]

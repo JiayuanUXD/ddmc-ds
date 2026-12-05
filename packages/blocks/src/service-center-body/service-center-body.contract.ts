@@ -95,5 +95,23 @@ export const serviceCenterBodyDef = blockDef({
         ],
       },
     },
+    {
+      // 空态：没有常见问题（`faqs` 允许为空数组）
+      name: 'no-faqs',
+      label: '无常见问题（空态）',
+      props: { theme: 'regular', ticketCreatedAt: '2017-11-16 18:23:21', ticketNo: '8383849499994', orderImage: placeholderImage('牛肉', 88, 88), orderTitle: '澳洲谷饲和牛牛肉粒 200g', orderTime: '送达时间 12:45', activeFaqTab: 'focus', faqTabs: [{ key: 'focus', label: '问题聚焦' }], faqs: [] },
+    },
+    {
+      // 多状态：切到「账户问题」页签（真实页面 `customer-service` 的 `activeFaqTab` 变量取值之一）
+      name: 'account-tab',
+      label: '账户问题页签',
+      props: { theme: 'regular', ticketCreatedAt: '2017-11-16 18:23:21', ticketNo: '8383849499994', orderImage: placeholderImage('牛肉', 88, 88), orderTitle: '澳洲谷饲和牛牛肉粒 200g', orderTime: '送达时间 12:45', activeFaqTab: 'account', faqTabs: [{ key: 'focus', label: '问题聚焦' }, { key: 'account', label: '账户问题' }], faqs: [{ id: 'a1', tab: 'account', title: '账户问题示例' }] },
+    },
+    {
+      // 多状态：没有页签（`faqTabs` 允许为空数组）
+      name: 'no-faq-tabs',
+      label: '无问题分类页签',
+      props: { theme: 'regular', ticketCreatedAt: '2017-11-16 18:23:21', ticketNo: '8383849499994', orderImage: placeholderImage('牛肉', 88, 88), orderTitle: '澳洲谷饲和牛牛肉粒 200g', orderTime: '送达时间 12:45', activeFaqTab: 'focus', faqTabs: [], faqs: [{ id: 'f1', tab: 'focus', title: '榴莲售后服务说明' }] },
+    },
   ],
 })

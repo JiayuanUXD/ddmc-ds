@@ -16,5 +16,25 @@ export const greenCardTabBarDef = blockDef({
   props: greenCardTabBarProps,
   slots: ['footer'],
   events: [{ name: 'tabChange', label: '切换底部导航', payload: z.object({ tab: z.enum(['home', 'price', 'bill', 'mine']) }) }],
-  variants: [{ name: 'default', label: '默认（绿卡首页）', props: { activeTab: 'home' } }],
+  variants: [
+    { name: 'default', label: '默认（绿卡首页）', props: { activeTab: 'home' } },
+    {
+      // 多状态：绿卡价页签（`activeTab` 枚举取值之一）
+      name: 'price',
+      label: '绿卡价页签',
+      props: { activeTab: 'price' },
+    },
+    {
+      // 多状态：账单页签
+      name: 'bill',
+      label: '账单页签',
+      props: { activeTab: 'bill' },
+    },
+    {
+      // 多状态：我的页签
+      name: 'mine',
+      label: '我的页签',
+      props: { activeTab: 'mine' },
+    },
+  ],
 })
