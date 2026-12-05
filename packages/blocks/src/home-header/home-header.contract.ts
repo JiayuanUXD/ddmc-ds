@@ -57,5 +57,30 @@ export const homeHeaderDef = blockDef({
         promptAction: '去看看',
       },
     },
+    {
+      // 多状态：未吸顶、不显示 AI 入口（真实首页地址与站点）
+      name: 'no-ai',
+      label: '未吸顶、无 AI 入口',
+      props: { address: '张建创业工坊', site: '唐镇站', hotword: '有机鸡蛋', showAi: false, scrolled: false },
+    },
+    {
+      // 多状态：吸顶、全部用默认文案（不传 hotword / deliveryText / promptText）
+      name: 'scrolled-defaults',
+      label: '吸顶、全部默认文案',
+      props: { address: '张建创业工坊', site: '唐镇站', showAi: false, scrolled: true },
+    },
+    {
+      // 多状态：吸顶且保留 AI 入口
+      name: 'scrolled-with-ai',
+      label: '吸顶、带 AI 入口',
+      props: {
+        address: '张建创业工坊',
+        site: '唐镇站',
+        hotword: '有机鸡蛋',
+        showAi: true,
+        scrolled: true,
+        deliveryText: '可约09:30配送',
+      },
+    },
   ],
 })
