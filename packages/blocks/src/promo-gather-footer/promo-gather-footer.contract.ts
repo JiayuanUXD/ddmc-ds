@@ -18,5 +18,25 @@ export const promoGatherFooterDef = blockDef({
   props: promoGatherFooterProps,
   slots: ['footer'],
   events: [{ name: 'goCart', label: '点击去购物车' }],
-  variants: [{ name: 'default', label: '默认', props: { count: 4, totalText: '¥39', buttonText: '去购物车' } }],
+  variants: [
+    { name: 'default', label: '默认', props: { count: 4, totalText: '¥39', buttonText: '去购物车' } },
+    {
+      // 边界：没有凑单商品
+      name: 'zero-count',
+      label: '0 件',
+      props: { count: 0, totalText: '¥0', buttonText: '去购物车' },
+    },
+    {
+      // 异常：凑单件数很多
+      name: 'many-count',
+      label: '件数很多（异常）',
+      props: { count: 128, totalText: '¥1288.50', buttonText: '去购物车' },
+    },
+    {
+      // 多状态：不传 totalText（可选），用契约默认的「¥39」
+      name: 'no-total',
+      label: '无合计文案（用默认）',
+      props: { count: 4, buttonText: '去购物车' },
+    },
+  ],
 })

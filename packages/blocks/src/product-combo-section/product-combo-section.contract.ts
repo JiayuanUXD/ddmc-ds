@@ -83,6 +83,34 @@ export const productComboSectionDef = blockDef({
         ctaText: '一键加购 1 件',
       },
     },
+    {
+      // 空态：没有规格参数（`specs` 允许为空数组）
+      name: 'no-specs',
+      label: '无规格参数（空态）',
+      props: {
+        mode: 'single',
+        price: '5.90',
+        title: '云南剑川高原白萝卜 500g/份',
+        description: '云南高原昼夜温差大，果肉清脆饱满、汁水清甜无辣味，生吃、清炖或煲汤皆宜。',
+        productionDate: '生产：2025.06.22',
+        specs: [],
+      },
+    },
+    {
+      // 多状态：组合购但没有组合商品（`comboItems` 允许为空数组）
+      name: 'combo-empty-items',
+      label: '组合购、无组合商品',
+      props: {
+        mode: 'combo',
+        comboBadge: '满3件9折',
+        price: '5.90',
+        title: '云南剑川高原白萝卜 500g/份',
+        comboTip: '仅需39.9元，可任选2件，还差1件',
+        comboItems: [],
+        summaryText: '已选0件，组合价¥0 共减¥0',
+        ctaText: '一键加购 0 件',
+      },
+    },
   ],
 })
 
