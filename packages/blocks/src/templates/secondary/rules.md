@@ -93,12 +93,13 @@ Figma AJikPirZmrpaP59L6Gqhnn 25708:142893（顶部操作）。
 透明背景+反白图标"）。本骨架据此保持静态：`immersive` 时标题栏用绝对定位叠在内容区之上、透明背景，
 不随滚动变化；`standard` 时标题栏正常占位（不叠加），白底。两种模式都不依赖滚动事件，简化了实现。
 
-## 决策：返回按钮走浏览器原生历史返回
+## 决策：返回按钮由页面配置的 `back` 事件接线，不写死浏览器历史返回
 
-共享接口 C 的骨架 `render` 签名只有 `(props, slots, ctx: { closeOverlay? })`，没有给"二级页"这类
-非浮层骨架传导航/返回回调（`closeOverlay` 只服务于浮层骨架）。`NavBar` 的返回按钮因此调用
-`window.history.back()` 作为安全默认。页面引擎（Task 7）如果需要接管返回行为（如返回前弹确认），
-需要在共享接口之外另行设计。
+骨架从 `ctx.handler('back')` 取页面绑定的 `back` 事件，传给 `NavBar` 的 `onBack`；`cart`、`share`、`service`
+同理。没绑定 `back` 时返回按钮渲染成不可交互的元素（`packages/blocks/test/blocks.test.tsx:247` 守着），
+骨架不给它接任何写死的副作用（如 `window.history.back()`，原因见 `packages/blocks/README.md` 与 `packages/ui/src/pressable/rules.md` 的规则 (a)）。
+页面配置里 `back` 都写成 `navigate` 等真实操作；要在返回前弹确认等，改页面配置里 `back` 绑的操作即可。
+设计负责人 2026-12-05 决定：把原先「返回按钮走浏览器原生历史返回」的旧决策改成现状。
 
 ## 尺寸
 
