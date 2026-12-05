@@ -85,6 +85,56 @@ export const demos: Demo[] = [
         baseCtx('with-refund'),
       ),
   },
+  {
+    // 空态：没有商品（`items` 允许为空数组）
+    name: 'empty',
+    label: '空商品列表（空态）',
+    render: () => orderItemBlock.render({ items: [] }, baseCtx('empty')),
+  },
+  {
+    // 边界：只有一个商品（真实数据 `order-detail.items` 的第一项）
+    name: 'single-item',
+    label: '单个商品',
+    render: () =>
+      orderItemBlock.render(
+        {
+          items: [
+            {
+              id: 'od1',
+              title: '元气森林气泡水乳酸菌味 480ml',
+              image: placeholderImage('气泡水', 300, 300),
+              unitPrice: '单价: ¥5.90/瓶',
+              paidPrice: '实付￥5.90/瓶',
+              quantityText: '数量: 1瓶',
+              showAddToCart: true,
+            },
+          ],
+        },
+        baseCtx('single-item'),
+      ),
+  },
+  {
+    // 多状态：只有赠品（真实数据 `order-detail.items` 里 paidPrice 为「赠品」的那一项）
+    name: 'gift-only',
+    label: '仅赠品',
+    render: () =>
+      orderItemBlock.render(
+        {
+          items: [
+            {
+              id: 'od4',
+              title: '海鲜捞汁（升级版本）500ml',
+              image: placeholderImage('海鲜捞汁', 300, 300),
+              unitPrice: '单价: ¥19.90/瓶',
+              paidPrice: '赠品',
+              quantityText: '数量: 1瓶',
+              showAddToCart: true,
+            },
+          ],
+        },
+        baseCtx('gift-only'),
+      ),
+  },
 ]
 
 export default demos

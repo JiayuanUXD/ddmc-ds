@@ -61,6 +61,49 @@ export const messageCenterHeaderDef = blockDef({
         allRead: false,
       },
     },
+    {
+      // 多状态：不显示通知提示条（noticeVisible 取 false）
+      name: 'no-notice',
+      label: '无通知提示条',
+      props: {
+        title: '消息中心',
+        markAllText: '全部已读',
+        noticeVisible: false,
+        categories: DEMO_CATEGORIES,
+        tickerText: '滚动辅助展示订单、账户、优惠无法一级透出的...',
+        allRead: false,
+      },
+    },
+    {
+      // 多状态：全部已读（allRead 取 true，不显示未读角标）
+      name: 'all-read',
+      label: '全部已读',
+      props: {
+        title: '消息中心',
+        markAllText: '全部已读',
+        noticeVisible: true,
+        noticeText: '开启消息通知，及时获取订单配送信息',
+        noticeActionText: '去开启',
+        categories: DEMO_CATEGORIES,
+        tickerText: '滚动辅助展示订单、账户、优惠无法一级透出的...',
+        allRead: true,
+      },
+    },
+    {
+      // 空态：没有消息分类（`categories` 允许为空数组）
+      name: 'no-categories',
+      label: '无消息分类（空态）',
+      props: {
+        title: '消息中心',
+        markAllText: '全部已读',
+        noticeVisible: true,
+        noticeText: '开启消息通知，及时获取订单配送信息',
+        noticeActionText: '去开启',
+        categories: [],
+        tickerText: '滚动辅助展示订单、账户、优惠无法一级透出的...',
+        allRead: false,
+      },
+    },
   ],
 })
 
