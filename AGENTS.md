@@ -60,6 +60,7 @@ Claude Code 通过 `CLAUDE.md` 读到本文件，其它工具直接读本文件�
 - 回调一律可选，载荷要么没有、要么恰好一个对象；命名 `onPress`、`on<目标>Press`、`onChange`、`onClose`、`onSelect`（详见 CONVENTIONS.md）；楼层事件名用英文驼峰。
 - **新建的组件、楼层一律 `status: 'draft'`**，`rules.md` 里要有 `## 组件状态：draft` 一节，写明为什么是草稿、满足什么条件能转稳定。转为 `stable` 只能由设计负责人批准（条件见 CONTRIBUTING.md）。
 - 新楼层要登记：`packages/blocks/src/contracts.ts`、`packages/blocks/src/index.ts`、`packages/blocks/test/` 里的名单与数量、README 的楼层清单；业务组件同样登记到 `packages/biz/src/contracts.ts`、`index.ts`。
+- **新业务组件的归属**（设计负责人 2026-12-05 定）：只有一个楼层要用的零件，放在那个楼层的目录里，不放进 `packages/biz`；等第二个楼层要用它，再搬进业务组件层，并在 `packages/biz/README.md`「业务组件的归属」表里加一行（`tools/structure/test/biz-ownership.test.ts` 会核对表和代码一致）。已有的「楼层专用」业务组件不搬。
 - 图标一律用 ui 的 `<Icon>`，不写内联 `<svg>`；新增图标后跑 `pnpm --filter @ddmc-ds/ui gen:icons`。图层位置写同目录 `layers.ts` 的百分比 inset，不为图层坐标登记设计变量。
 - 示例（`*.demos.tsx`）里不写十六进制颜色，设备宽度取 `vars.layout.screen.width`（参考机型 390×844）。
 
