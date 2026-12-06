@@ -5,6 +5,10 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { build, esmExternalRequirePlugin } from 'vite'
+import { dropDefaultedRequired } from '@ddmc-ds/page/ai'
+import { sdkBlockRules } from './block-rules.js'
+import { countPagesPerBlock } from './page-usage.js'
+import { blockReadiness } from './readiness.js'
 import { scopeSdkCss } from './scope-css.js'
 
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)))
@@ -152,19 +156,29 @@ async function buildBundle() {
     name: string
     label: string
     summary: string
-    rules?: string
+    rules?: string | null
+    source?: string
     slots?: string[]
     propsSchema: Record<string, unknown>
     variants?: Array<{ name: string; label: string; props: Record<string, unknown> }>
   }>
 
+  const pageCountByBlock = countPagesPerBlock(pagesMap, rawBlocks)
+  const readinessOf = (b: (typeof rawBlocks)[number]) => {
+    const { ready, missing } = blockReadiness({ pageCount: pageCountByBlock[b.name] ?? 0, variantCount: (b.variants ?? []).length, rules: b.rules })
+    return missing.length > 0 ? { ready, missing } : { ready }
+  }
   const blocksIndex = rawBlocks.map((b) => ({
     name: b.name,
     label: b.label,
     summary: b.summary,
     slots: b.slots ?? ['content'],
-    rules: (b.rules ?? '').replace(/\s+/g, ' ').trim().slice(0, 300),
-    compactSchema: compactSchema(b.propsSchema),
+    // 有几个基准页面用到它（0 = 还没有页面验证过）；只是事实计数，不是成熟度评级
+    pageCount: pageCountByBlock[b.name] ?? 0,
+    // agent 能不能放心直接用（三项事实条件，口径见 readiness.ts）；不满足时 missing 列出缺哪几项
+    ...readinessOf(b),
+    rules: sdkBlockRules(b),
+    compactSchema: compactSchema(dropDefaultedRequired(b.propsSchema)),
     variants: (b.variants ?? []).map((v) => ({
       name: v.name,
       label: v.label,
@@ -284,7 +298,7 @@ export declare function showToast(text: string, options?: Record<string, unknown
     `import type { PageConfig } from '../contracts'
 export interface PageTemplateMeta { id: string; title: string; category: string; frame: string }
 export interface BlockIndexEntry {
-  name: string; label: string; summary: string; slots: string[]; rules: string;
+  name: string; label: string; summary: string; slots: string[]; pageCount: number; ready: boolean; missing?: Array<'page' | 'variant' | 'whenToUse'>; rules: string;
   compactSchema: Record<string, unknown>;
   variants: Array<{ name: string; label: string; props: Record<string, unknown> }>;
 }

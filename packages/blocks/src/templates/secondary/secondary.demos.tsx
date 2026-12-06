@@ -125,4 +125,27 @@ export const demos: Demo[] = [
         {},
       ),
   },
+  {
+    // 空态：内容区还没有楼层时骨架的样子（标准标题栏，无底部栏）
+    name: 'empty-content',
+    label: '内容区为空（空态）',
+    render: () => secondaryTemplate.render({ header: 'standard', title: '商品详情' }, { content: [] }, {}),
+  },
+  {
+    // 多状态：右侧三个入口（分享、购物车、客服）同时打开，购物车带角标
+    name: 'all-entries',
+    label: '右侧三个入口全开（分享 / 购物车 / 客服）',
+    render: () =>
+      secondaryTemplate.render(
+        { header: 'standard', title: '商品详情', showCart: true, badge: { count: 12 }, showShare: true, showService: true },
+        { content: pdpContent(), footer },
+        {},
+      ),
+  },
+  {
+    // 多状态：header=none 时状态栏用深色自适应图标（statusBarTheme 只在 header=none 时生效）
+    name: 'status-bar-dark',
+    label: '无标题栏 + 深色状态栏图标',
+    render: () => secondaryTemplate.render({ header: 'none', statusBarTheme: 'dark' }, { content: pdpContent(), footer }, {}),
+  },
 ]

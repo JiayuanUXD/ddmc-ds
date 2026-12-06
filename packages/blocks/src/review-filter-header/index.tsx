@@ -1,6 +1,7 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { OptionalPressable } from '@ddmc-ds/ui'
+import { HeaderIconButton } from '../header-parts.js'
 import { defineBlock } from '../define.js'
 import { reviewFilterHeaderDef } from './review-filter-header.contract.js'
 
@@ -20,14 +21,7 @@ export const reviewFilterHeaderBlock = defineBlock({
             paddingRight: vars.space['3'],
           }}
         >
-          <OptionalPressable
-            aria-label="返回"
-            onPress={onBack && (() => onBack())}
-            className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-            style={{ width: vars.size['44'], height: vars.size['44'] }}
-          >
-            <Icon name="Left 2" size={24} className="icon-primary" />
-          </OptionalPressable>
+          <HeaderIconButton label="返回" icon="Left 2" onPress={onBack && (() => onBack())} />
 
           <span className="type-header-16 text-primary">{props.title}</span>
 

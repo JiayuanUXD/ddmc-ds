@@ -53,6 +53,63 @@ export const miniProductFeedDef = blockDef({
         cartCount: 10,
       },
     },
+    {
+      // 空态：没有角标（`badges` 允许为空数组）
+      name: 'no-badges',
+      label: '无角标（空态）',
+      props: {
+        image: placeholderImage('白萝卜', 300, 300),
+        imageCounter: '1/6',
+        reviewCountText: '评价 (1000+)',
+        reviewQuote: '“清甜脆爽炖汤特别香，孩子很爱吃”',
+        memberPrice: '4.90',
+        normalPrice: '5.90',
+        unit: '/份',
+        recentOrderText: '3分钟前有人下单',
+        badges: [],
+        title: '云南剑川高原白萝卜 500g',
+        rankText: '根茎菜人气榜·第2名',
+        cartCount: 2,
+      },
+    },
+    {
+      // 边界：购物车为空
+      name: 'zero-cart',
+      label: '购物车为空',
+      props: {
+        image: placeholderImage('白萝卜', 300, 300),
+        imageCounter: '1/6',
+        reviewCountText: '评价 (1000+)',
+        reviewQuote: '“清甜脆爽炖汤特别香，孩子很爱吃”',
+        memberPrice: '4.90',
+        normalPrice: '5.90',
+        unit: '/份',
+        recentOrderText: '3分钟前有人下单',
+        badges: ['买手严选', '新品'],
+        title: '云南剑川高原白萝卜 500g',
+        rankText: '根茎菜人气榜·第2名',
+        cartCount: 0,
+      },
+    },
+    {
+      // 异常：购物车件数很多
+      name: 'many-cart',
+      label: '购物车件数很多（异常）',
+      props: {
+        image: placeholderImage('白萝卜', 300, 300),
+        imageCounter: '1/6',
+        reviewCountText: '评价 (1000+)',
+        reviewQuote: '“清甜脆爽炖汤特别香，孩子很爱吃”',
+        memberPrice: '4.90',
+        normalPrice: '5.90',
+        unit: '/份',
+        recentOrderText: '3分钟前有人下单',
+        badges: ['买手严选', '新品'],
+        title: '云南剑川高原白萝卜 500g',
+        rankText: '根茎菜人气榜·第2名',
+        cartCount: 128,
+      },
+    },
   ],
 })
 

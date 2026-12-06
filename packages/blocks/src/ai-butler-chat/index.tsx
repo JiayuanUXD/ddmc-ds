@@ -1,6 +1,7 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { HeaderIconButton } from '../header-parts.js'
 import { defineBlock } from '../define.js'
 import { aiButlerChatDef } from './ai-butler-chat.contract.js'
 
@@ -35,14 +36,7 @@ export const aiButlerChatBlock = defineBlock({
             }}
           >
             <div className="flex items-center" style={{ gap: vars.space['4'] }}>
-              <OptionalPressable
-                aria-label="返回"
-                onPress={onBack && (() => onBack())}
-                className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-                style={{ width: vars.size['44'], height: vars.size['44'] }}
-              >
-                <Icon name="Left 2" size={24} className="icon-primary" />
-              </OptionalPressable>
+              <HeaderIconButton label="返回" icon="Left 2" onPress={onBack && (() => onBack())} />
 
               <span
                 className="flex items-center justify-center type-header-12 text-inverse"
@@ -60,14 +54,7 @@ export const aiButlerChatBlock = defineBlock({
               </span>
             </div>
 
-            <OptionalPressable
-              aria-label="购物车"
-              onPress={onCartPress && (() => onCartPress())}
-              className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-              style={{ width: vars.size['44'], height: vars.size['44'] }}
-            >
-              <Icon name="Cart2" size={24} className="icon-primary" />
-            </OptionalPressable>
+            <HeaderIconButton label="购物车" icon="Cart2" onPress={onCartPress && (() => onCartPress())} />
           </div>
         </div>
 

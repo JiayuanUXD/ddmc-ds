@@ -18,6 +18,10 @@
 - 纯展示无加购操作 → 改用普通图文布局
 - 菜谱内容卡片 → 不是商品，不用此组件
 
+## 新楼层怎么用（设计负责人 2026-12-04 确认）
+
+新建的楼层里，只要画的是「图 + 标题 + 价格 + 加购」这一类商品卡，一律复用 `ProductCard`（单列、双列、三列等变体），不要再各自手写一遍。已有楼层里各自画的那些（`ProductWaterfall`、`FrenzyDealList`、`QualityChannelFeed`、`MiniProductFeed`、`RecommendMatchGrid`、`CartGatherPanel`、`CategoryView` 等）**保持现状，不为统一而改**：换过去会改变像素，没有设计负责人逐处确认前不动。
+
 ## 变体与布局
 - `single-col`：单列横向卡片（搜索结果页、分类列表）
 - `double-col`：双列瀑布流卡片（推荐流）

@@ -1,6 +1,7 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { OptionalPressable } from '@ddmc-ds/ui'
+import { HeaderIconButton } from '../header-parts.js'
 import { defineBlock } from '../define.js'
 import { aiButlerInputBarDef } from './ai-butler-input-bar.contract.js'
 
@@ -75,36 +76,15 @@ export const aiButlerInputBarBlock = defineBlock({
             paddingRight: vars.space['4'],
           }}
         >
-          <OptionalPressable
-            aria-label="拍照识别"
-            onPress={onCameraPress && (() => onCameraPress())}
-            className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-            style={{ width: vars.size['44'], height: vars.size['44'] }}
-          >
-            <Icon name="Camera" size={24} className="icon-primary" />
-          </OptionalPressable>
+          <HeaderIconButton label="拍照识别" icon="Camera" onPress={onCameraPress && (() => onCameraPress())} />
 
           <span className="flex-1 min-w-0 type-standard-14 text-tertiary truncate">
             {props.placeholder}
           </span>
 
-          <OptionalPressable
-            aria-label="语音输入"
-            onPress={onVoicePress && (() => onVoicePress())}
-            className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-            style={{ width: vars.size['44'], height: vars.size['44'] }}
-          >
-            <Icon name="Microphone" size={24} className="icon-primary" />
-          </OptionalPressable>
+          <HeaderIconButton label="语音输入" icon="Microphone" onPress={onVoicePress && (() => onVoicePress())} />
 
-          <OptionalPressable
-            aria-label="更多功能"
-            onPress={onMorePress && (() => onMorePress())}
-            className="flex shrink-0 items-center justify-center text-center cursor-pointer"
-            style={{ width: vars.size['44'], height: vars.size['44'] }}
-          >
-            <Icon name="circle-Plus" size={24} className="icon-primary" />
-          </OptionalPressable>
+          <HeaderIconButton label="更多功能" icon="circle-Plus" onPress={onMorePress && (() => onMorePress())} />
         </div>
       </div>
     )

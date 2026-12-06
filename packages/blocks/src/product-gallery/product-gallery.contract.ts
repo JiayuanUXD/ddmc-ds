@@ -54,5 +54,32 @@ export const productGalleryDef = blockDef({
       },
     },
     { name: 'minimal', label: '仅主图', props: { images: ['radish-main.jpg'], anchors: [] } },
+    {
+      // 多状态：商详页真实配置 `product.gallery` 的三个锚点（视频 / 图片 / 营养），图片选中
+      name: 'three-anchors',
+      label: '三个锚点（视频 / 图片 / 营养，图片选中）',
+      props: {
+        images: ['radish-main.jpg'],
+        totalCount: 6,
+        anchors: [{ label: '视频' }, { label: '图片', active: true }, { label: '营养' }],
+        careGuide: '养护手册',
+      },
+    },
+    {
+      // 多状态：选中态落在「视频」上，带 totalCount 时显示「视频1/6」
+      name: 'video-active',
+      label: '选中视频锚点（显示「视频1/6」）',
+      props: {
+        images: ['radish-main.jpg'],
+        totalCount: 6,
+        anchors: [{ label: '视频', active: true }, { label: '图片' }, { label: '营养' }],
+      },
+    },
+    {
+      // 空态不适用：`images` 至少 1 张（见 rules.md）；这里补 minimal 的补集——无锚点、只有养护手册入口
+      name: 'care-guide-only',
+      label: '无锚点、仅养护手册',
+      props: { images: ['radish-main.jpg'], anchors: [], careGuide: '养护手册' },
+    },
   ],
 })

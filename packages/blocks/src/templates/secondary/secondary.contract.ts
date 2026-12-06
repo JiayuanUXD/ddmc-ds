@@ -58,5 +58,12 @@ export const secondaryDef = templateDef({
       label: '渐变页头（提单页，Figma 25720:188895）',
       props: { header: 'immersive', title: '确认订单', headerBackdrop: true },
     },
+    { name: 'empty-content', label: '内容区为空（空态）', props: { header: 'standard', title: '商品详情' } },
+    {
+      name: 'all-entries',
+      label: '右侧三个入口全开（分享 / 购物车 / 客服）',
+      props: { header: 'standard', title: '商品详情', showCart: true, badge: { count: 12 }, showShare: true, showService: true },
+    },
+    { name: 'status-bar-dark', label: '无标题栏 + 深色状态栏图标', props: { header: 'none', statusBarTheme: 'dark' } },
   ],
 })

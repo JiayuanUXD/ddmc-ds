@@ -55,5 +55,54 @@ export const homeTodayFrenzyDef = blockDef({
         ],
       },
     },
+    {
+      // 边界：只有一个商品（真实数据 `home.todayFrenzy.products` 的第一项）
+      name: 'single-product',
+      label: '单个商品',
+      props: {
+        session: '14点场',
+        countdownHours: 4,
+        countdownMinutes: 45,
+        countdownSeconds: 26,
+        subtitle: '金秋甜柚 低至¥2.8/个',
+        flipCount: 3,
+        products: [{ image: placeholderImage('菠菜卷', 200, 200), price: '7.8', originalPrice: '16.9' }],
+      },
+    },
+    {
+      // 多状态：倒计时接近结束（时、分都是 0）
+      name: 'last-minute',
+      label: '倒计时接近结束',
+      props: {
+        session: '14点场',
+        countdownHours: 0,
+        countdownMinutes: 0,
+        countdownSeconds: 30,
+        subtitle: '金秋甜柚 低至¥2.8/个',
+        flipCount: 3,
+        products: [
+          { image: placeholderImage('菠菜卷', 200, 200), price: '7.8', originalPrice: '16.9' },
+          { image: placeholderImage('沙拉', 200, 200), price: '12.8', originalPrice: '22.0' },
+          { image: placeholderImage('三明治', 200, 200), price: '15.8', originalPrice: '28.0' },
+        ],
+      },
+    },
+    {
+      // 多状态：不传 subtitle，用契约默认文案
+      name: 'no-subtitle',
+      label: '无副标题（用默认文案）',
+      props: {
+        session: '14点场',
+        countdownHours: 4,
+        countdownMinutes: 45,
+        countdownSeconds: 26,
+        flipCount: 3,
+        products: [
+          { image: placeholderImage('菠菜卷', 200, 200), price: '7.8', originalPrice: '16.9' },
+          { image: placeholderImage('沙拉', 200, 200), price: '12.8', originalPrice: '22.0' },
+          { image: placeholderImage('三明治', 200, 200), price: '15.8', originalPrice: '28.0' },
+        ],
+      },
+    },
   ],
 })

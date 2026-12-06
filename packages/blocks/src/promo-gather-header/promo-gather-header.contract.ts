@@ -78,5 +78,42 @@ export const promoGatherHeaderDef = blockDef({
         ],
       },
     },
+    {
+      // 空态：没有分类（`categories` 允许为空数组）
+      name: 'empty',
+      label: '无分类（空态）',
+      props: { categories: [] },
+    },
+    {
+      // 多状态：按价格排序（`activeSort` 枚举取值之一）
+      name: 'sorted-by-price',
+      label: '按价格排序',
+      props: {
+        promoTag: '满折',
+        promoText: '满3件立享8折，还差1件',
+        activeCategoryId: 'all',
+        activeSort: 'price',
+        categories: [
+          { id: 'all', label: '全部' },
+          { id: 'dairy', label: '乳品烘焙' },
+          { id: 'frozen', label: '冻品面点' },
+        ],
+      },
+    },
+    {
+      // 多状态：带购物车角标（真实页面 `full-discount` 的 `cartBadge` 绑定 `cartCount` 变量）
+      name: 'with-cart-badge',
+      label: '带购物车角标',
+      props: {
+        cartBadge: { count: 3 },
+        promoTag: '满折',
+        promoText: '满3件立享8折，还差1件',
+        activeCategoryId: 'all',
+        categories: [
+          { id: 'all', label: '全部' },
+          { id: 'dairy', label: '乳品烘焙' },
+        ],
+      },
+    },
   ],
 })

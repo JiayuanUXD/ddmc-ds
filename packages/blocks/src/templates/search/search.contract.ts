@@ -14,5 +14,13 @@ export const searchTemplateDef = templateDef({
       .meta({ label: '系统状态栏密度', description: '设计参考默认44px；iPhone样机使用库标准59px状态栏' }),
   }),
   slots: ['header', 'content', 'footer'],
-  variants: [{ name: 'default', label: '搜索页', props: {} }],
+  variants: [
+    { name: 'default', label: '搜索页', props: {} },
+    {
+      // 多状态：默认密度状态栏（`statusBarDensity` 枚举的另一取值）
+      name: 'default-density',
+      label: '默认密度状态栏',
+      props: { statusBarDensity: 'default' },
+    },
+  ],
 })

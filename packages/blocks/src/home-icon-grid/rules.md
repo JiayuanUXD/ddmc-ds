@@ -8,6 +8,18 @@
 - 视觉证据：历史对照表（`docs/superpowers/reports/2026-09-29-phase4-5-evidence/`） §3.3 共 6 行，全部一致（接手整修 A 改正楼层背景渐变后），`verify-table.mjs` 0 失败（证据 `docs/superpowers/reports/2026-09-30-phase4-5-takeover-evidence/t15b-fixes/`）；
 - 转为 stable 的条件：底层 IconGrid 转正后，归档楼层全量事件与多页切换测试证据。
 
+## 什么时候用
+
+首页的核心品类金刚位：5 列多行宫格，带分页指示器、大小图标和角标。放在首页 `content` 里，位于 `HomeFeatures` 之后、`HomeBanner` 之前。
+
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- `items` 传空数组 → 不合法（至少 1 项）
+- 图标尺寸只有两档：`small: true` 是 38，否则是 48
+- `columns` 默认 5、`activePage` 默认 0、`totalPages` 默认 1，这三个原样传给底层网格；`itemPress` 的载荷由底层网格给出，原样透传
+
 ## 视觉与实现对照
 
 | 属性 / 区域 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 | 说明 |

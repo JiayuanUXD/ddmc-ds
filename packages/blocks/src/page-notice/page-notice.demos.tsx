@@ -31,4 +31,39 @@ export const demos: Demo[] = [
         demoBlockContext('page-notice-demo-with-action'),
       ),
   },
+  // 空态不适用：`visible=false` 时楼层直接不渲染任何内容（见 index.tsx），没有可截图的画面，未补
+  {
+    // 多状态：important 类型（不可关闭），补齐现有示例没覆盖的两种 type
+    name: 'important',
+    label: '重要通知（important 类型，不可关闭）',
+    render: () =>
+      pageNoticeBlock.render(
+        pageNoticeBlock.props.parse({ type: 'important', iconName: 'Notice', text: '开启消息通知，及时获取订单配送信息', closable: false }),
+        demoBlockContext('page-notice-demo-important'),
+      ),
+  },
+  {
+    // 多状态：general 类型（默认深色底），文案取 ui NoticeBar 契约里 general 变体的原文
+    name: 'general',
+    label: '一般通知（general 类型）',
+    render: () =>
+      pageNoticeBlock.render(
+        pageNoticeBlock.props.parse({ type: 'general', text: '12:06前您可在「我的订单」中追加商品' }),
+        demoBlockContext('page-notice-demo-general'),
+      ),
+  },
+  {
+    // 异常：文案超出宽度时停顿滚动（文案取 ui NoticeBar 契约里 marquee 变体的原文）
+    name: 'marquee',
+    label: '长文案滚动（异常）',
+    render: () =>
+      pageNoticeBlock.render(
+        pageNoticeBlock.props.parse({
+          type: 'white',
+          iconName: 'Notice',
+          text: '12:06前您可在「我的订单」中追加商品，满 99 元免运费，更多优惠活动请前往活动页查看',
+        }),
+        demoBlockContext('page-notice-demo-marquee'),
+      ),
+  },
 ]

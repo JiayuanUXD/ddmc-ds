@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 /** 小哥面板（接手 T13 新建）：Figma AJikPirZmrpaP59L6Gqhnn 订单详情帧 25708:175995 的「小哥面板」实例 25708:176004（组件 10204:53878）——
@@ -26,7 +27,27 @@ export const orderRiderPanelDef = blockDef({
     { name: 'chatPress', label: '点「在线联系」', description: '帧里没有去向设计（Q7）；订单详情页绑到联系配送员占位浮层' },
     { name: 'callPress', label: '点「拨打电话」', description: '帧里没有去向设计（Q7）；订单详情页绑到联系配送员占位浮层' },
   ] as const,
-  variants: [{ name: 'default', label: '配送中（订单详情帧 25708:176004）', props: { riderName: '丁小咚', unreadCount: 2 } }],
+  variants: [
+    { name: 'default', label: '配送中（订单详情帧 25708:176004）', props: { riderName: '丁小咚', unreadCount: 2 } },
+    {
+      // 多状态：不传 unreadCount（可选），不显示未读角标
+      name: 'no-unread',
+      label: '无未读角标',
+      props: { riderName: '丁小咚' },
+    },
+    {
+      // 多状态：带头像（真实数据 `order-detail.rider` 没给头像，示例用占位图）
+      name: 'with-avatar',
+      label: '带骑手头像',
+      props: { riderName: '丁小咚', unreadCount: 2, avatar: placeholderImage('骑手', 48, 48) },
+    },
+    {
+      // 异常：未读消息数很多
+      name: 'many-unread',
+      label: '未读消息很多（异常）',
+      props: { riderName: '丁小咚', unreadCount: 128 },
+    },
+  ],
 })
 
 export default orderRiderPanelDef

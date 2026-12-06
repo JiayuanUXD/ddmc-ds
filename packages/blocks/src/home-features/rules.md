@@ -7,6 +7,18 @@
 - 底层组件依赖：依赖的 DingdongFeatures 处于 draft 状态；
 - 转为 stable 的条件：底层 DingdongFeatures 转正后，归档楼层点击事件与横滑测试证据。
 
+## 什么时候用
+
+首页的品质之爱与特色金刚位：品牌特色标、天天赢免单入口和横滑的精选瓷片。放在首页 `content` 里，位于 `HomeHeader` 之后、`HomeIconGrid` 之前。
+
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- `tiles` 传空数组 → 不合法（至少 1 项）
+- `activityText` 不传 → 默认「天天赢免单」；`activityPress` 没有载荷
+- `tilePress` 的载荷 `{ key }` 来自底层瓷片组件，原样透传
+
 ## 视觉与实现对照
 
 | 属性 / 区域 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 |

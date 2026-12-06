@@ -11,3 +11,11 @@
 ## 什么时候用
 
 用于 `order-list` 页面主体，放在 `OrderListHeader` 下方。
+
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- 以为页签在这个楼层里 → 页签在 OrderListHeader，这里只按 `activeTab` 过滤：`all` 显示全部订单，其他只显示 `tabGroup` 相同的；页面要把两边的 `activeTab` 一起改
+- 不传 `feeNote`、`hasMoreThumbnails`、`showMore` → 默认每张订单都带「(含配送费 ¥5.00)」、缩略图省略号和左下角「更多」；缩略图最多显示 5 张
+- `cardPress`、`morePress` 的载荷是 `{ id }`，`actionPress` 是 `{ id, action }`（`action` 是按钮的 `key`）；按钮 `variant` 默认 `neutral`

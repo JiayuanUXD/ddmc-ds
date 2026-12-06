@@ -43,6 +43,45 @@ export const checkoutMemberCardDef = blockDef({
         checked: true,
       },
     },
+    {
+      // 多状态：未勾选续费（真实数据 `checkout.memberCard`，checked 取 false）
+      name: 'unchecked',
+      label: '未勾选续费',
+      props: {
+        badgeText: '续费绿卡会员享优惠',
+        title: '14天后过期，立即续费年卡会员',
+        price: '¥299/年',
+        originalPrice: '￥380',
+        note: '续费最高送价值39.99元好礼',
+        noteHighlight: '39.99元',
+        checked: false,
+      },
+    },
+    {
+      // 多状态：不传 originalPrice（可选），不显示原价
+      name: 'no-original-price',
+      label: '无原价',
+      props: {
+        badgeText: '续费绿卡会员享优惠',
+        title: '14天后过期，立即续费年卡会员',
+        price: '¥299/年',
+        note: '续费最高送价值39.99元好礼',
+        noteHighlight: '39.99元',
+        checked: true,
+      },
+    },
+    {
+      // 多状态：不传 note 与 noteHighlight（都可选），不显示赠礼说明
+      name: 'no-note',
+      label: '无赠礼说明',
+      props: {
+        badgeText: '续费绿卡会员享优惠',
+        title: '14天后过期，立即续费年卡会员',
+        price: '¥299/年',
+        originalPrice: '￥380',
+        checked: true,
+      },
+    },
   ],
 })
 

@@ -11,3 +11,11 @@
 ## 什么时候用
 
 用于 `address-select` 页面顶部（配合 `SecondaryTemplate` 的 `header: "none"`）。
+
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- 以为城市会自动定位 → `city` 只是传入的文案，不传显示默认的「上海市」，定位要页面自己做
+- `searchPress` 是「点击地址搜索栏」，楼层没有输入事件、没有输入内容的载荷
+- `back`、`addPress`、`cityPress`、`searchPress` 都没有载荷；没绑定的位置渲染成不可交互

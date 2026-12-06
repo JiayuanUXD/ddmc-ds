@@ -3,8 +3,8 @@ import { tokenPathSchema } from '../contract/token-ref.js'
 import { defineContract } from '../contract/index.js'
 import { buttonMeta } from './button.meta.js'
 
-const VARIANTS = ['primary', 'secondary', 'neutral'] as const
-const SIZES = ['xlarge', 'large', 'medium', 'small', 'search', 'inline-large', 'ranking'] as const
+const VARIANTS = ['primary', 'solid', 'secondary', 'neutral'] as const
+const SIZES = ['xxlarge', 'xlarge', 'large', 'medium', 'small', 'search', 'inline-large', 'ranking'] as const
 
 export const buttonContract = defineContract({
   ...buttonMeta,
@@ -16,11 +16,11 @@ export const buttonContract = defineContract({
   props: z.object({
     variant: z.enum(VARIANTS).optional().meta({
       label: '类型',
-      description: 'Figma variant「类型」，primary=绿色渐变主操作，secondary=绿描边次操作，neutral=灰描边次操作；默认 primary',
+      description: 'Figma variant「类型」，primary=绿色渐变主操作，solid=品牌纯色主操作（半屏面板、弹层底部确认），secondary=绿描边次操作，neutral=灰描边次操作；默认 primary',
     }),
     size: z.enum(SIZES).optional().meta({
       label: '尺寸',
-      description: 'Figma variant「尺寸」，对应 XLarge(42)/Large(30)/Medium(24)/Small(20)；默认 large',
+      description: 'Figma variant「尺寸」，对应 XXLarge(44)/XLarge(42)/Large(30)/Medium(24)/Small(20)；默认 large',
     }),
     textColor:tokenPathSchema('color').optional().meta({label:'文字颜色',description:'仅接受已登记颜色变量，默认沿用按钮变体的语义色'}),
     gradient: tokenPathSchema('gradient').optional().meta({ label: '主要按钮渐变', description: '仅 primary 生效；引用已有渐变变量，默认品牌渐变' }),
@@ -42,6 +42,7 @@ export const buttonContract = defineContract({
 {name:'search-compact',label:'搜索原稿 · search-compact',props:{"size": "search"}},{name:'inline-large',label:'搜索原稿 · inline-large',props:{"size": "inline-large", "variant": "secondary"}},{name:'ranking',label:'搜索原稿 · ranking',props:{"size": "ranking", "gradient": "search-ranking-card.action-bg", "textColor": "search-ranking-card.action-text"}},
     { name: 'neutral-large', label: '灰色描边·大', props: { variant: 'neutral', size: 'large' } },
     { name: 'primary-xlarge', label: '主要·超大（底部固定操作栏）', props: { variant: 'primary', size: 'xlarge', fullWidth: true } },
+    { name: 'solid-xxlarge', label: '品牌纯色·超大·撑满（半屏面板、弹层底部确认）', props: { variant: 'solid', size: 'xxlarge', fullWidth: true } },
     { name: 'primary-large', label: '主要·大（弹窗/卡片内主操作）', props: { variant: 'primary', size: 'large' } },
     { name: 'secondary-large', label: '次要·大（弹窗内取消/返回）', props: { variant: 'secondary', size: 'large' } },
     { name: 'primary-medium', label: '主要·中（列表行内操作）', props: { variant: 'primary', size: 'medium' } },

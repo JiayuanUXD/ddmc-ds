@@ -208,6 +208,17 @@ export const cartItemGroupDef = blockDef({
       },
     },
     ...cartActivityExamples.map(example=>({name:example.name,label:example.label,props:{title:'',showTitle:false,activity:{kind:example.kind,qualification:example.qualification,description:example.description,actionText:example.actionText,...('badge' in example?{label:example.badge}:{}),...('repeatable' in example?{repeatable:example.repeatable}:{})},items:[{id:'promo-soda',title:'元气森林气泡水乳酸菌味 1瓶',image:placeholderImage('气泡水',75,75),price:'8.9',originPrice:'12.8',quantity:example.quantity,checked:!('checked' in example)||example.checked}],...(example.kind==='gift'?{gifts:Array.from({length:example.name==='gift-multiple'?2:1},(_,index)=>({id:`promo-gift-${index}`,title:'【捶走班味】艾草精美小锤1个',image:placeholderImage('艾草小锤',60,60),imageFit:'cover',originPrice:'12.8',quantity:1,available:!('giftAvailable' in example)||example.giftAvailable,eligible:example.qualification==='qualified'}))}:{})}})),
+    {
+      // 空态：购物车没有商品（真实页面 `cart` 的空购物车配置，`cart.itemGroupEmpty`）
+      name: 'empty',
+      label: '购物车为空（空态）',
+      props: {
+        title: '购物车',
+        items: [],
+        expiredItems: [],
+        emptyState: { image: placeholderImage('空购物车', 200, 200), message: '购物车还是空的，快去加购吧', actionLabel: '去逛逛' },
+      },
+    },
   ],
 })
 

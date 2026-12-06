@@ -50,4 +50,28 @@ export const demos: Demo[] = [
       </DeviceProvider>
     ),
   },
+  {
+    // 多状态：点击遮罩不关闭（`maskClosable` 取 false）
+    name: 'mask-not-closable',
+    label: '点击遮罩不关闭',
+    render: () => (
+      <DeviceProvider>
+        {dialogTemplate.render(
+          { showCloseBelow: true, maskClosable: false },
+          {
+            content: (
+              <div
+                className="bg-card w-full flex flex-col items-center text-center"
+                style={{ borderRadius: vars.radius.card, padding: vars.space['24'], gap: vars.space['12'] }}
+              >
+                <span className="type-header-18 text-primary">超级品牌周</span>
+                <span className="type-standard-14 text-secondary">爆款低至买一赠一，限时抢购</span>
+              </div>
+            ),
+          },
+          {},
+        )}
+      </DeviceProvider>
+    ),
+  },
 ]

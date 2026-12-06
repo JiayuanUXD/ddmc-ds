@@ -50,10 +50,10 @@ function byText(root: Element, text: string): HTMLElement {
 const card = (root: HTMLElement) => root.firstElementChild as HTMLElement
 
 describe('ProfileHeader：顶部通栏 + 会员栏（「我的」页，过期会员态）', () => {
-  it('只有过期会员态：契约只剩 default 一个变体，没有 memberType 开关（Q4 取 A：删除 black-gold、regular）', () => {
+  it('只有过期会员态：没有 memberType 开关，变体里没有 black-gold / regular 会员类型（Q4 取 A：删除这两个会员类型）', () => {
     const contract = contracts.find((c) => c.name === 'ProfileHeader')!
-    expect(contract.variants?.map((v) => v.name)).toEqual(['default'])
     expect(Object.keys(blocks.ProfileHeader!.props.shape)).not.toContain('memberType')
+    expect(contract.variants?.map((v) => v.name).filter((name) => name === 'black-gold' || name === 'regular')).toEqual([])
   })
 
   it('顶栏渐变区高 290px，两层径向渐变：右上 rgb(255,228,233)、左上 rgb(225,252,236)', async () => {

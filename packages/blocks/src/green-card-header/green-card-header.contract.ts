@@ -53,5 +53,23 @@ export const greenCardHeaderDef = blockDef({
         ],
       },
     },
+    {
+      // 空态：没有滚动播报（`tickers` 允许为空数组）
+      name: 'no-tickers',
+      label: '无滚动播报（空态）',
+      props: { title: '绿卡会员', tickers: [], userName: '脆甜芒果探险家', expiryText: '2019.10.30到期 续费管理 >', savedAmount: '1470.89', shortcuts: [{ id: 'price', label: '绿卡专享价', icon: 'Vip' }] },
+    },
+    {
+      // 空态：没有快捷入口（`shortcuts` 允许为空数组）
+      name: 'no-shortcuts',
+      label: '无快捷入口（空态）',
+      props: { title: '绿卡会员', tickers: ['叮**Y 5秒前购物返3元'], userName: '脆甜芒果探险家', expiryText: '2019.10.30到期 续费管理 >', savedAmount: '1470.89', shortcuts: [] },
+    },
+    {
+      // 边界：只有一个快捷入口（真实数据 `green-card.header.shortcuts` 的第一项）
+      name: 'single-shortcut',
+      label: '单个快捷入口',
+      props: { title: '绿卡会员', tickers: ['叮**Y 5秒前购物返3元'], userName: '脆甜芒果探险家', expiryText: '2019.10.30到期 续费管理 >', savedAmount: '1470.89', shortcuts: [{ id: 'price', label: '绿卡专享价', icon: 'Vip' }] },
+    },
   ],
 })

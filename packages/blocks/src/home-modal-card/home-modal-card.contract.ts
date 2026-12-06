@@ -77,6 +77,24 @@ export const homeModalCardDef = blockDef({
         ctaText: '知道了',
       },
     },
+    {
+      // 空态：活动弹窗没有商品（`products` 允许为空数组）
+      name: 'no-products',
+      label: '无商品（空态）',
+      props: { variant: 'campaign', title: '超级品牌周', subtitle: '爆款买一赠一', products: [] },
+    },
+    {
+      // 空态：通知弹窗没有正文段落（`paragraphs` 允许为空数组）
+      name: 'no-paragraphs',
+      label: '无正文段落（空态）',
+      props: { variant: 'notice', title: '包装费通知', subtitle: '尊敬的用户：', paragraphs: [], ctaText: '知道了' },
+    },
+    {
+      // 多状态：不传 ctaText（可选），用契约默认的「点击查看」
+      name: 'no-cta',
+      label: '无按钮文案（用默认）',
+      props: { variant: 'campaign', title: '超级品牌周', subtitle: '爆款买一赠一', products: [] },
+    },
   ],
 })
 

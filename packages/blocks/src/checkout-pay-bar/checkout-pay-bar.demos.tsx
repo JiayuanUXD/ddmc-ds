@@ -13,4 +13,31 @@ export const demos: Demo[] = [
         demoBlockContext('checkout-pay-bar-demo-default'),
       ),
   },
+  {
+    // 多状态：不传 discountText（可选），不显示已优惠金额
+    name: 'no-discount',
+    label: '无优惠文案',
+    render: () =>
+      checkoutPayBarBlock.render(checkoutPayBarBlock.props.parse({ amount: '88' }), demoBlockContext('checkout-pay-bar-demo-no-discount')),
+  },
+  {
+    // 边界：待支付金额为 0
+    name: 'zero-amount',
+    label: '金额为 0',
+    render: () =>
+      checkoutPayBarBlock.render(
+        checkoutPayBarBlock.props.parse({ amount: '0', discountText: '已优惠￥10.01' }),
+        demoBlockContext('checkout-pay-bar-demo-zero-amount'),
+      ),
+  },
+  {
+    // 异常：金额位数较多（千位与小数）
+    name: 'large-amount',
+    label: '大金额（异常）',
+    render: () =>
+      checkoutPayBarBlock.render(
+        checkoutPayBarBlock.props.parse({ amount: '1288.50', discountText: '已优惠￥10.01' }),
+        demoBlockContext('checkout-pay-bar-demo-large-amount'),
+      ),
+  },
 ]

@@ -42,4 +42,53 @@ export const demos: Demo[] = [
         demoBlockContext('promo-gather-header-expanded'),
       ),
   },
+  {
+    // 空态：没有分类（`categories` 允许为空数组）
+    name: 'empty',
+    label: '无分类（空态）',
+    render: () =>
+      promoGatherHeaderBlock.render(
+        promoGatherHeaderBlock.props.parse({ categories: [] }),
+        demoBlockContext('promo-gather-header-empty'),
+      ),
+  },
+  {
+    // 多状态：按价格排序（`activeSort` 枚举取值之一）
+    name: 'sorted-by-price',
+    label: '按价格排序',
+    render: () =>
+      promoGatherHeaderBlock.render(
+        promoGatherHeaderBlock.props.parse({
+          promoTag: '满折',
+          promoText: '满3件立享8折，还差1件',
+          activeCategoryId: 'all',
+          activeSort: 'price',
+          categories: [
+            { id: 'all', label: '全部' },
+            { id: 'dairy', label: '乳品烘焙' },
+            { id: 'frozen', label: '冻品面点' },
+          ],
+        }),
+        demoBlockContext('promo-gather-header-sorted-by-price'),
+      ),
+  },
+  {
+    // 多状态：带购物车角标（真实页面 `full-discount` 的 `cartBadge` 绑定 `cartCount` 变量）
+    name: 'with-cart-badge',
+    label: '带购物车角标',
+    render: () =>
+      promoGatherHeaderBlock.render(
+        promoGatherHeaderBlock.props.parse({
+          cartBadge: { count: 3 },
+          promoTag: '满折',
+          promoText: '满3件立享8折，还差1件',
+          activeCategoryId: 'all',
+          categories: [
+            { id: 'all', label: '全部' },
+            { id: 'dairy', label: '乳品烘焙' },
+          ],
+        }),
+        demoBlockContext('promo-gather-header-with-cart-badge'),
+      ),
+  },
 ]

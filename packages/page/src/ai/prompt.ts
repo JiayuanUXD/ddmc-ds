@@ -30,6 +30,36 @@ export function compactSchema(node: unknown): unknown {
   return out
 }
 
+/**
+ * 把「带默认值的参数」从 JSON Schema 的 `required` 里拿掉，其余原样保留，不改动传入对象。
+ *
+ * 为什么：契约的 JSON Schema 是 zod 的**输出** schema，带 `.default()` 的字段在输出里一定有值，所以也被列进 `required`；
+ * 可页面配置里这些字段完全可以不传（校验时由 zod 补上默认值）。结果是 agent 被告知一堆「必填」，其实没有一个必须写：
+ * 2026-12-03 盘点 97 个楼层的 396 个顶层必填项里有 259 个（65%）带默认值，`CartAmountDetail` 列了 13 个必填，实际只有 `thumbs` 一个。
+ * 为了满足「必填」，模型只能编造金额、文案之类的值。文档站的参数表早就这样处理（`isRequired`：在 required 里且没有默认值才算必填）。
+ * 递归处理嵌套对象、数组元素与 anyOf；某个对象拿掉后 `required` 变空就整个去掉这个键。
+ */
+export function dropDefaultedRequired(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(dropDefaultedRequired)
+  if (!node || typeof node !== 'object') return node
+  const record = node as Record<string, unknown>
+  const properties = record.properties
+  const out: Record<string, unknown> = {}
+  for (const [key, value] of Object.entries(record)) {
+    if (key === 'required' && Array.isArray(value) && properties && typeof properties === 'object') {
+      const props = properties as Record<string, unknown>
+      const kept = value.filter((name) => {
+        const prop = typeof name === 'string' ? props[name] : undefined
+        return !(prop && typeof prop === 'object' && 'default' in (prop as Record<string, unknown>))
+      })
+      if (kept.length > 0) out[key] = kept
+      continue
+    }
+    out[key] = dropDefaultedRequired(value)
+  }
+  return out
+}
+
 /** 压缩第 ④ 步：示例入参里内嵌占位图（data: URI）的替换标记 */
 export const SAMPLE_IMAGE_MARKER = '<示例图片>'
 
@@ -100,7 +130,7 @@ export function buildSystemPrompt(context: AIContext): string {
     )
     .join('\n')
 
-  const pooled = poolSchemas(Object.fromEntries(Object.values(context.blocks).filter(b => b.propsSchema).map(b => [b.name, compactSchema(b.propsSchema)])))
+  const pooled = poolSchemas(Object.fromEntries(Object.values(context.blocks).filter(b => b.propsSchema).map(b => [b.name, compactSchema(dropDefaultedRequired(b.propsSchema))])))
   const blockList = Object.values(context.blocks)
     .map((b) => {
       const eventsStr = b.events.length > 0 ? b.events.map((e) => `${e.name}（${e.label}）`).join(', ') : '无'

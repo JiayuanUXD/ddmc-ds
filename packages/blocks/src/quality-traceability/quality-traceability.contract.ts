@@ -27,5 +27,23 @@ export const qualityTraceabilityDef = blockDef({
         steps: ['基地直采', '冷链直达', '入库质检', '严格分级', '安全配送'],
       },
     },
+    {
+      // 边界：只有一步（真实数据 `product.traceability.steps` 的第一项）
+      name: 'single-step',
+      label: '单步溯源',
+      props: { title: '叮咚品控 安心溯源', steps: ['基地直采'] },
+    },
+    {
+      // 多状态：两步（真实数据的前两项）
+      name: 'two-steps',
+      label: '两步溯源',
+      props: { title: '叮咚品控 安心溯源', steps: ['基地直采', '冷链直达'] },
+    },
+    {
+      // 多状态：三步（真实数据的前三项）
+      name: 'three-steps',
+      label: '三步溯源',
+      props: { title: '叮咚品控 安心溯源', steps: ['基地直采', '冷链直达', '入库质检'] },
+    },
   ],
 })
