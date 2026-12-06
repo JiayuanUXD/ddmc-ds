@@ -59,11 +59,11 @@
 |---|---|---|
 | 容器高度 | `vars.dividerTitle.compactHeight` | 18px |
 | 标题文字排版 | `vars.dividerTitle.compactTitleText` | 16px/18px regular |
-| 细线上偏移 | `vars.dividerTitle.compactLineTop` | 9px |
-| 菱形上偏移 | `vars.dividerTitle.compactDiamondTop` | 7px |
-| 左侧线至菱形间距 | `vars.dividerTitle.compactLineDiamondGapLeft` | 13.8px |
-| 左侧菱形至文字间距 | `vars.dividerTitle.compactDiamondTextGapLeft` | 5.2px |
-| 右侧文字至菱形间距 | `vars.dividerTitle.compactDiamondTextGapRight` | 10.7px |
-| 右侧菱形至线间距 | `vars.dividerTitle.compactLineDiamondGapRight` | 6.4px |
+| 细线上偏移 | `vars.dividerTitle.compactLineTop`（引用 `space.9`） | 9px |
+| 菱形上偏移 | `vars.dividerTitle.compactDiamondTop` | 7px（设计稿约 6.85；最近的已有档位 6 会让菱形偏离线中心约 1.25px，所以保留 7px，待设计负责人确认） |
+| 左侧线至菱形间距 | `vars.dividerTitle.compactLineDiamondGapLeft`（引用 `space.14`） | 14px（设计稿 13.8，相差 0.2） |
+| 左侧菱形至文字间距 | `vars.dividerTitle.compactDiamondTextGapLeft`（引用 `space.5`） | 5px（设计稿 5.2，相差 0.2） |
+| 右侧文字至菱形间距 | `vars.dividerTitle.compactDiamondTextGapRight`（引用 `space.10`） | 10px（设计稿 10.7，相差 0.7） |
+| 右侧菱形至线间距 | `vars.dividerTitle.compactLineDiamondGapRight`（引用 `space.6`） | 6px（设计稿 6.4，相差 0.4） |
 
-设计稿里左右间距并不对称（和默认尺寸一样），按设计稿原值登记，没有拉平。设计稿标题文字框宽 67.5px，16px 四个字实际 64px，差值未计入。
+间距取值按「相差不超过 1px 就复用已有变量」收敛到已有档位，上表写明了与设计稿的差值；左右间距在设计稿里并不对称（和默认尺寸一样），保留不对称，没有拉平。设计稿标题文字框宽 67.5px，16px 四个字实际 64px，差值未计入。

@@ -1895,12 +1895,12 @@ export const values = {
     "tileWidth": "74px"
   },
   "dividerTitle": {
-    "compactDiamondTextGapLeft": "5.2px",
-    "compactDiamondTextGapRight": "10.7px",
+    "compactDiamondTextGapLeft": "5px",
+    "compactDiamondTextGapRight": "10px",
     "compactDiamondTop": "7px",
     "compactHeight": "18px",
-    "compactLineDiamondGapLeft": "13.8px",
-    "compactLineDiamondGapRight": "6.4px",
+    "compactLineDiamondGapLeft": "14px",
+    "compactLineDiamondGapRight": "6px",
     "compactLineTop": "9px",
     "compactTitleText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -5080,12 +5080,12 @@ export const values = {
       "tileWidth": "74px"
     },
     "dividerTitle": {
-      "compactDiamondTextGapLeft": "5.2px",
-      "compactDiamondTextGapRight": "10.7px",
+      "compactDiamondTextGapLeft": "5px",
+      "compactDiamondTextGapRight": "10px",
       "compactDiamondTop": "7px",
       "compactHeight": "18px",
-      "compactLineDiamondGapLeft": "13.8px",
-      "compactLineDiamondGapRight": "6.4px",
+      "compactLineDiamondGapLeft": "14px",
+      "compactLineDiamondGapRight": "6px",
       "compactLineTop": "9px",
       "compactTitleText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
