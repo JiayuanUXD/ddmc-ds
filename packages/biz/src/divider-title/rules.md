@@ -18,6 +18,7 @@
 
 ## 变体与属性
 - `text`：居中标题文本，建议 2–6 字，单行不换行，默认“猜你喜欢”
+- `size`：`default`（整行高 36，商品详情、搜索、支付成功等）或 `compact`（整行高 18，购物车猜你喜欢），默认 `default`。造型、颜色相同，只有整行高度、文字行高和几处间距不同
 - `onPress`：点击回调事件，遵循单对象入参规范 `{ text: string }`
 
 ## 实现取值
@@ -49,3 +50,20 @@
 ## 菱形直角化（2026-10-19）
 
 用户确认两侧 4×4px 菱形装饰改为直角，复用 `radius.0`；移除原 `divider-title.diamond-radius` 与 `radius.0-5`。
+
+## 紧凑尺寸（2026-12-06）
+
+购物车「猜你喜欢」不再自己手写标题，改用本组件的 `size="compact"`。设计参考：Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394（购物车组件集「购物车猜喜」的标题组）。颜色与默认尺寸一致（文字 #1A1A1A、菱形 #4D4D4D、细线 #E6E6E6），尺寸取值登记为 `divider-title.compact-*` 组件值：
+
+| 属性 / 元素 | 设计变量 | 解析值 |
+|---|---|---|
+| 容器高度 | `vars.dividerTitle.compactHeight` | 18px |
+| 标题文字排版 | `vars.dividerTitle.compactTitleText` | 16px/18px regular |
+| 细线上偏移 | `vars.dividerTitle.compactLineTop` | 9px |
+| 菱形上偏移 | `vars.dividerTitle.compactDiamondTop` | 7px |
+| 左侧线至菱形间距 | `vars.dividerTitle.compactLineDiamondGapLeft` | 13.8px |
+| 左侧菱形至文字间距 | `vars.dividerTitle.compactDiamondTextGapLeft` | 5.2px |
+| 右侧文字至菱形间距 | `vars.dividerTitle.compactDiamondTextGapRight` | 10.7px |
+| 右侧菱形至线间距 | `vars.dividerTitle.compactLineDiamondGapRight` | 6.4px |
+
+设计稿里左右间距并不对称（和默认尺寸一样），按设计稿原值登记，没有拉平。设计稿标题文字框宽 67.5px，16px 四个字实际 64px，差值未计入。

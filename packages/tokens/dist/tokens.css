@@ -214,6 +214,14 @@
   --dingdong-features-tile-radius: 9px;
   --dingdong-features-tile-text-color: #1A1A1A;
   --dingdong-features-tile-width: 74px;
+  --divider-title-compact-diamond-text-gap-left: 5.2px;
+  --divider-title-compact-diamond-text-gap-right: 10.7px;
+  --divider-title-compact-diamond-top: 7px;
+  --divider-title-compact-height: 18px;
+  --divider-title-compact-line-diamond-gap-left: 13.8px;
+  --divider-title-compact-line-diamond-gap-right: 6.4px;
+  --divider-title-compact-line-top: 9px;
+  --divider-title-compact-title-text: 400 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --divider-title-diamond-size: 4px;
   --divider-title-diamond-text-gap-left: 7.17px;
   --divider-title-diamond-text-gap-right: 6.83px;

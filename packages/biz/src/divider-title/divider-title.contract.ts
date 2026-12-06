@@ -11,6 +11,7 @@ export const dividerTitleContract = defineContract({
   source: 'packages/biz/src/divider-title',
   props: z.object({
     text: z.string().default('猜你喜欢').meta({ label: '标题文字', description: '居中显示的标题文本，如“猜你喜欢”' }),
+    size: z.enum(['default', 'compact']).default('default').meta({ label: '尺寸', description: 'default 整行高 36；compact 整行高 18（购物车猜你喜欢用）' }),
   }),
   callbacks: [
     {
@@ -23,5 +24,6 @@ export const dividerTitleContract = defineContract({
   variants: [
     { name: 'default', label: '猜你喜欢（默认）', props: { text: '猜你喜欢' } },
     { name: 'recommend', label: '为你推荐', props: { text: '为你推荐' } },
+    { name: 'compact', label: '紧凑（购物车）', props: { text: '猜你喜欢', size: 'compact' } },
   ],
 })

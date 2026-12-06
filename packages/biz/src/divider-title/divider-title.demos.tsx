@@ -12,4 +12,9 @@ export const demos: Demo[] = [
     label: '为你推荐',
     render: () => <DividerTitle text="为你推荐" />,
   },
+  {
+    name: 'compact',
+    label: '紧凑（购物车）',
+    render: () => <DividerTitle text="猜你喜欢" size="compact" />,
+  },
 ]
