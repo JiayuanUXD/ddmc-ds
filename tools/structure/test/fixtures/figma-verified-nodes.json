@@ -1,11 +1,12 @@
 {
-  "说明": "已核对的 Figma 节点与所在文件。basis=figma-api：2026-10-09 主会话用 Figma API 在两个文件里逐个查过（原表见 docs/superpowers/reports/ 下 2026-10-09 解耦证据目录里的 fix1/figma-file-check.md）；basis=design-link：只有设计稿链接原文写明了文件 key，没有经 API 核对。file 为 null 表示前两个文件里都没有。组件暗黑模式 D1（2026-10-09）加入第三个文件「暗黑模式」J8ggVhfJYKHceGctw21hOo：执行方用 Figma API 逐个查过用到的节点（basis=figma-api），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D1/。组件暗黑模式 D2（2026-10-09）又在这个文件里核对了组件值夜间取值用到的节点（色板对比 7768:8135 与各业务页的夜间稿），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D2/。组件暗黑模式 D3（2026-10-09）又核对了运行时用到的节点（色板对比的蒙层两行、夜间帧的全局遮罩与背景图蒙版、横条、状态栏），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D3/。组件暗黑模式 D4（2026-10-13）又核对了组件逐个核对用到的节点（重点组件的夜间实例与夜间帧、弹框遮罩与面板底、底部导航切图），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D4/。契约的 figma 字段只能指向这里列出的节点，文中写到这里的节点时文件 key 也必须一致（tools/structure/test/figma-nodes.test.ts）。新增节点前先核对它在哪个文件，再加进来。",
+  "说明": "已核对的 Figma 节点与所在文件。basis=figma-api：2026-10-09 主会话用 Figma API 在两个文件里逐个查过（原表见 docs/superpowers/reports/ 下 2026-10-09 解耦证据目录里的 fix1/figma-file-check.md）；basis=design-link：只有设计稿链接原文写明了文件 key，没有经 API 核对。file 为 null 表示前两个文件里都没有。组件暗黑模式 D1（2026-10-09）加入第三个文件「暗黑模式」J8ggVhfJYKHceGctw21hOo：执行方用 Figma API 逐个查过用到的节点（basis=figma-api），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D1/。组件暗黑模式 D2（2026-10-09）又在这个文件里核对了组件值夜间取值用到的节点（色板对比 7768:8135 与各业务页的夜间稿），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D2/。组件暗黑模式 D3（2026-10-09）又核对了运行时用到的节点（色板对比的蒙层两行、夜间帧的全局遮罩与背景图蒙版、横条、状态栏），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D3/。组件暗黑模式 D4（2026-10-13）又核对了组件逐个核对用到的节点（重点组件的夜间实例与夜间帧、弹框遮罩与面板底、底部导航切图），原表见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D4/。购物车需求设计稿 fucM4mOhsEJgHxHLEqcnhd（2026-12-06 设计负责人确认加入）：分隔标题紧凑尺寸用到的节点 8318:89394，执行方用 Figma MCP 逐项读过（basis=figma-api）；该文件已在多处设计变量描述里作为出处，除本条登记的节点外其余节点尚未逐个核对。契约的 figma 字段只能指向这里列出的节点，文中写到这里的节点时文件 key 也必须一致（tools/structure/test/figma-nodes.test.ts）。新增节点前先核对它在哪个文件，再加进来。",
   "files": {
     "AJikPirZmrpaP59L6Gqhnn": "DDMC APP UI Kits",
     "An7YbG0EWIpL2ha3r1Wd0B": "组件库",
     "J8ggVhfJYKHceGctw21hOo": "暗黑模式",
     "Uj1oD0tCaUB7X71nbJKpWw": "加购icon",
-    "SqyZjJ4dOJ6cPnzsD5iDFP": "整合-搜索2026"
+    "SqyZjJ4dOJ6cPnzsD5iDFP": "整合-搜索2026",
+    "fucM4mOhsEJgHxHLEqcnhd": "购物车需求设计稿"
   },
   "nodes": [
     {
@@ -2638,6 +2639,13 @@
       "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
       "basis": "figma-api",
       "note": "2026-11-23 使用Figma MCP get_design_context核对实际节点、尺寸和素材。"
+    },
+    {
+      "node": "8318:89394",
+      "file": "fucM4mOhsEJgHxHLEqcnhd",
+      "name": "分隔标题（购物车猜你喜欢，紧凑尺寸）",
+      "basis": "figma-api",
+      "note": "2026-12-06 使用 Figma MCP get_metadata、get_variable_defs、get_screenshot 核对：整行高 18、文字 16/18，其余间距数值见 packages/tokens/src/component/divider-title.json 的 compact-* 组件值。"
     }
   ]
 }

@@ -28,8 +28,8 @@ const byNode = new Map(verified.nodes.map((n) => [n.node, n]))
 
 describe('已核对的 Figma 节点清单', () => {
   // 组件暗黑模式 D1（2026-10-09）：加入第三个文件「暗黑模式」J8ggVhfJYKHceGctw21hOo（设计负责人给的暗色配色方案与白天/夜间成对设计稿）
-  it('清单本身格式正确：节点不重复，文件 key 只能是五个已核对文件之一或 null（前两个文件里都没有）', () => {
-    expect(FILE_KEYS.sort()).toEqual(['AJikPirZmrpaP59L6Gqhnn', 'An7YbG0EWIpL2ha3r1Wd0B', 'J8ggVhfJYKHceGctw21hOo', 'SqyZjJ4dOJ6cPnzsD5iDFP', 'Uj1oD0tCaUB7X71nbJKpWw'])
+  it('清单本身格式正确：节点不重复，文件 key 只能是六个已核对文件之一或 null（前两个文件里都没有）', () => {
+    expect(FILE_KEYS.sort()).toEqual(['AJikPirZmrpaP59L6Gqhnn', 'An7YbG0EWIpL2ha3r1Wd0B', 'J8ggVhfJYKHceGctw21hOo', 'SqyZjJ4dOJ6cPnzsD5iDFP', 'Uj1oD0tCaUB7X71nbJKpWw', 'fucM4mOhsEJgHxHLEqcnhd'])
     expect(verified.nodes.length).toBeGreaterThan(50)
     expect(byNode.size).toBe(verified.nodes.length)
     for (const n of verified.nodes) {
