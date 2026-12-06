@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { OptionalPressable } from '@ddmc-ds/ui'
+import { OptionalPressable, Tag } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { frenzyDealListDef } from './frenzy-deal-list.contract.js'
 
@@ -81,19 +81,9 @@ export const frenzyDealListBlock = defineBlock({
                   {deal.tags.length > 0 && (
                     <div className="flex flex-wrap items-center" style={{ gap: vars.space['4'] }}>
                       {deal.tags.map((tag, idx) => (
-                        <span
-                          key={idx}
-                          className="bg-page type-standard-10 text-secondary"
-                          style={{
-                            borderRadius: vars.radius['3'],
-                            paddingLeft: vars.space['4'],
-                            paddingRight: vars.space['4'],
-                            paddingTop: vars.space['1'],
-                            paddingBottom: vars.space['1'],
-                          }}
-                        >
+                        <Tag key={idx} size="14" tone={{ bg: 'color.bg.page', text: 'color.text.secondary' }}>
                           {tag}
-                        </span>
+                        </Tag>
                       ))}
                     </div>
                   )}

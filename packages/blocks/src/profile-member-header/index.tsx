@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Badge, Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Badge, Icon, OptionalPressable, Tag } from '@ddmc-ds/ui'
 import { HeaderIconButton } from '../header-parts.js'
 import { defineBlock } from '../define.js'
 import { profileMemberHeaderDef } from './profile-member-header.contract.js'
@@ -39,18 +39,10 @@ export const profileMemberHeaderBlock = defineBlock({
             <div className="flex flex-col min-w-0" style={{ gap: vars.space['4'] }}>
               <span className="type-header-18 text-primary truncate">{props.nickname}</span>
               <div className="flex items-center" style={{ gap: vars.space['6'] }}>
-                <span
-                  className="inline-flex items-center bg-brand type-standard-10 text-inverse"
-                  style={{
-                    borderRadius: vars.radius['3'],
-                    paddingLeft: vars.space['4'],
-                    paddingRight: vars.space['4'],
-                    gap: vars.space['2'],
-                  }}
-                >
+                <Tag variant="solid" color="green" size="14">
                   <Icon name="Vip" size={16} className="icon-inverse" />
                   <span>{props.memberYears}</span>
-                </span>
+                </Tag>
                 <span className="type-standard-12 text-tertiary">{props.phone}</span>
               </div>
             </div>
