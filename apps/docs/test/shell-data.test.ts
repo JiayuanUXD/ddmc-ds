@@ -20,6 +20,7 @@ interface SurfaceLike {
   slots?: Record<string, EntryLike[]>
 }
 interface PageLike extends SurfaceLike {
+  defaultState?: string
   title?: string
   states?: Record<string, unknown>
   overlays?: Record<string, SurfaceLike>
@@ -37,10 +38,11 @@ describe('页面索引', () => {
     for (const entry of nav) {
       const page = readPage(entry.id)
       expect(entry.title).toBe(page.title)
-      expect(entry.stateCount).toBe(Object.keys(page.states ?? {}).length)
+      expect(entry.stateCount).toBe(Object.keys(page.states ?? {}).filter(name => name !== page.defaultState).length)
       expect(entry.templateType).toBe(page.template?.type)
     }
     expect(nav.find((p) => p.id === 'product-detail')).toMatchObject({ title: '商品详情', templateType: 'secondary' })
+    expect(nav.find((p) => p.id === 'payment-result')).toMatchObject({ title: '支付结果', stateCount: 1, templateType: 'secondary' })
   })
 
   it('版本号取自 packages/ui/package.json', () => {

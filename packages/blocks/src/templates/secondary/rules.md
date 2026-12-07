@@ -30,6 +30,7 @@ Figma AJikPirZmrpaP59L6Gqhnn 25708:142893（顶部操作）。
 | Prop | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | `header` | `'immersive' \| 'standard'` | `'immersive'` | 见下 |
+| `showStatusBar` | `boolean`（可选） | `true` | 仅 `header=none` 生效；内容楼层自行承接状态栏时设为 false，避免两份状态栏叠加，其他页面默认不变 |
 | `title` | `string`（可选） | — | 透传给内部 `NavBar` 的标题 |
 | `showCart` | `boolean`（可选） | — | 透传给内部 `NavBar` |
 | `badge` | Badge 数据形状（可选，`{ count?, type?, max?, showZero?, text? }`） | — | 透传给内部 `NavBar`（CONVENTIONS.md §7；原名 `cartBadge`，number） |

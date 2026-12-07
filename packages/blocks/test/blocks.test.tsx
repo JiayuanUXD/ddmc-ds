@@ -12,6 +12,7 @@ function noHandlerCtx(id: string): BlockContext {
 }
 
 const BLOCK_NAMES = [
+  'PaymentResultContent',
   'SearchHeader',
   'SearchContent',
   'ProductGallery',
@@ -52,9 +53,9 @@ const BLOCK_NAMES = [
   'OrderItemCorridor',
 ] as const
 
-describe('契约：全部 47 个楼层 + 4 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 51 个契约', () => {
-    expect(contracts).toHaveLength(51)
+describe('契约：全部 48 个楼层 + 4 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 52 个契约', () => {
+    expect(contracts).toHaveLength(52)
   })
 
   it('每个契约都带 jsonSchema', () => {

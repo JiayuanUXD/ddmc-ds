@@ -4,6 +4,10 @@ import { badgeDataSchema } from '@ddmc-ds/ui/contracts'
 import { templateDef } from '../../define.js'
 
 export const secondaryProps = z.object({
+  showStatusBar: z.boolean().optional().meta({
+    label: '无标题栏时显示骨架状态栏',
+    description: '仅 header=none 时生效；默认显示，支付结果等由内容自行承接状态栏的页面传 false，避免重复叠加。',
+  }),
   header: z.enum(['immersive', 'standard', 'none']).default('immersive').meta({
     label: '头部样式',
     description: 'immersive=状态栏+标题栏叠在内容上、透明背景反白图标；standard=状态栏+标题栏正常占位；none=无标题栏（首页/一级页）',
