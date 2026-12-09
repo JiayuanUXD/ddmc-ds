@@ -15,11 +15,11 @@ export interface StartGroup {
 export const START_GROUPS: StartGroup[] = [
   {
     title: '概览',
-    items: [{ slug: 'introduction' }, { slug: 'quick-start' }, { slug: 'design-principles' }, { slug: 'cli' }, { label: 'Figma', external: FIGMA_UI_KITS_URL }],
+    items: [{ slug: 'introduction' }, { slug: 'quick-start' }, { slug: 'design-principles' }, { slug: 'cli' }, { slug: 'npm' }, { label: 'Figma', external: FIGMA_UI_KITS_URL }],
   },
   {
     title: '面向智能体的 UI',
-    items: [{ slug: 'mcp-server' }, { slug: 'agent-skills' }, { slug: 'llms-txt' }],
+    items: [{ slug: 'agent-skills' }, { slug: 'agents-md' }, { slug: 'claude-md' }, { slug: 'design-md' }, { slug: 'llms-txt' }],
   },
 ]
 

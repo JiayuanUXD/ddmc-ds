@@ -892,7 +892,7 @@ describe('快速入门栏目', () => {
     const nav = screen.getByRole('navigation', { name: '快速入门目录' })
     const text = nav.element().textContent!
     for (const title of ['概览', '面向智能体的 UI']) expect(text).toContain(title)
-    expect([...nav.element().querySelectorAll('a')].map((a) => a.textContent)).toEqual(['简介', '快速开始', '设计原则', '命令行', 'Figma', 'MCP Server', 'Agent Skills', 'LLM 文档'])
+    expect([...nav.element().querySelectorAll('a')].map((a) => a.textContent)).toEqual(['简介', '快速开始', '设计原则', '命令行', 'npm 包', 'Figma', 'Agent Skills', 'AGENTS.md', 'CLAUDE.md', 'DESIGN.md', 'LLM 文档'])
     await expect.element(nav.getByRole('link', { name: '快速开始' })).toHaveAttribute('aria-current', 'page')
   })
 
