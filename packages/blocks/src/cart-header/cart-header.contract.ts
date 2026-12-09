@@ -111,6 +111,20 @@ export const cartHeaderDef = blockDef({
         checkedIds: ['c1'],
       },
     },
+    {
+      // 多状态：不传 benefit（真实页面给的是 guest + 已省 10.26），只有配送信息。
+      // 带导航与会员条的两个变体没有补：真实页面配置下十几个可交互目标热区不达标或互相重叠，待设计负责人决定
+      name: 'no-benefit',
+      label: '无权益条',
+      props: {
+        siteName: '叮咚长宁站',
+        deliveryNotice: '最快29分钟送达',
+        freeShippingThreshold: 39,
+        currentAmount: 45.0,
+        notice: '已享免运费优惠',
+        extraTip: '自营生鲜满39元免基础运费',
+      },
+    },
   ],
 })
 

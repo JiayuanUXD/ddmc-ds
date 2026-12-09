@@ -293,7 +293,7 @@ export function healPageConfig(
   _maxAttempts: number = 3,
 ): { page: PageConfig; healingRounds: number; issues: Issue[]; corrections: string[]; diagnostics: string[] } {
   const { page, corrections, diagnostics } = repairPageConfig(rawPage, context, registry)
-  const issues = validatePage(page, registry, content, tokenManifest)
+  const issues = validatePage(page, registry, content, tokenManifest, { designChecks: true })
   return { page, healingRounds: 0, issues, corrections, diagnostics }
 }
 
@@ -503,7 +503,7 @@ export async function generatePage(requirement: string, options: GeneratePageOpt
       context,
       registry,
     )
-    const issues = validatePage(repaired.page, registry, content, tokenManifest)
+    const issues = validatePage(repaired.page, registry, content, tokenManifest, { designChecks: true })
     return {
       page: repaired.page,
       healingRounds: 0,
@@ -556,7 +556,7 @@ export async function generatePage(requirement: string, options: GeneratePageOpt
     page = repaired.page
     corrections.push(...repaired.corrections)
     diagnostics.push(...repaired.diagnostics)
-    issues = validatePage(page, registry, content, tokenManifest)
+    issues = validatePage(page, registry, content, tokenManifest, { designChecks: true })
     lastErrors = issues.filter((i) => i.level === 'error')
     if (lastErrors.length === 0) break
   }

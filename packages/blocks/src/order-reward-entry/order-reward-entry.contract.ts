@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
 /** 奖励入口（接手 T13 新建）：Figma AJikPirZmrpaP59L6Gqhnn 订单详情帧 25708:175995 的「鱼塘」25708:176008——
@@ -20,7 +21,21 @@ export const orderRewardEntryDef = blockDef({
   props: orderRewardEntryProps,
   slots: ['content'],
   events: [{ name: 'press', label: '点整卡', description: '帧里没有去向设计（Q7）；订单详情页不绑定' }] as const,
-  variants: [{ name: 'default', label: '叮咚鱼塘（订单详情帧 25708:176008）', props: { title: '叮咚鱼塘奖励', highlight: '20g', text: '饲料待领取' } }],
+  variants: [
+    { name: 'default', label: '叮咚鱼塘（订单详情帧 25708:176008）', props: { title: '叮咚鱼塘奖励', highlight: '20g', text: '饲料待领取' } },
+    {
+      // 多状态：不传 highlight（可选），不显示高亮数字
+      name: 'no-highlight',
+      label: '无高亮数字',
+      props: { title: '叮咚鱼塘奖励', text: '饲料待领取' },
+    },
+    {
+      // 多状态：带图标（真实数据 `order-detail.reward` 没给图标，示例用占位图）
+      name: 'with-icon',
+      label: '带图标',
+      props: { title: '叮咚鱼塘奖励', highlight: '20g', text: '饲料待领取', icon: placeholderImage('鱼塘', 40, 40) },
+    },
+  ],
 })
 
 export default orderRewardEntryDef

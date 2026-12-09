@@ -8,6 +8,10 @@ export const secondaryProps = z.object({
     label: '头部样式',
     description: 'immersive=状态栏+标题栏叠在内容上、透明背景反白图标；standard=状态栏+标题栏正常占位；none=无标题栏（首页/一级页）',
   }),
+  statusBarTheme: z.enum(['light', 'dark']).optional().meta({
+    label: '状态栏配色',
+    description: '仅 header=none 时生效：light=白色图标（深色/彩色顶栏，默认），dark=深色自适应图标（白底/浅色顶栏，自动随深色模式反色）',
+  }),
   title: z.string().optional().meta({ label: '标题', description: '透传给内部 NavBar 的 title' }),
   showCart: z.boolean().optional().meta({ label: '显示购物车入口' }),
   badge: badgeDataSchema.optional().meta({
@@ -54,5 +58,12 @@ export const secondaryDef = templateDef({
       label: '渐变页头（提单页，Figma 25720:188895）',
       props: { header: 'immersive', title: '确认订单', headerBackdrop: true },
     },
+    { name: 'empty-content', label: '内容区为空（空态）', props: { header: 'standard', title: '商品详情' } },
+    {
+      name: 'all-entries',
+      label: '右侧三个入口全开（分享 / 购物车 / 客服）',
+      props: { header: 'standard', title: '商品详情', showCart: true, badge: { count: 12 }, showShare: true, showService: true },
+    },
+    { name: 'status-bar-dark', label: '无标题栏 + 深色状态栏图标', props: { header: 'none', statusBarTheme: 'dark' } },
   ],
 })

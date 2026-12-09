@@ -92,8 +92,8 @@
           ],
           "morePress": [
             {
-              "action": "navigate",
-              "to": "提单商品清单"
+              "action": "openOverlay",
+              "overlay": "viewItems"
             }
           ]
         }
@@ -190,26 +190,123 @@
         "type": "sheet",
         "props": {
           "title": "选择收货地址",
-          "height": "auto",
-          "placeholder": "占位：选择收货地址需要地址选择器，尚未封装（设计负责人 2026-09-30 决定 D-6：选择器封装推迟）"
+          "height": "max85"
         }
       },
       "slots": {
-        "content": []
+        "content": [
+          {
+            "id": "checkoutAddressSheet",
+            "type": "AddressSelectSheet",
+            "props": {
+              "$mock": "checkout.addressSheet"
+            },
+            "on": {
+              "select": [
+                {
+                  "action": "closeOverlay"
+                }
+              ],
+              "addPress": [
+                {
+                  "action": "navigate",
+                  "to": "address-select"
+                }
+              ]
+            }
+          }
+        ]
       }
     },
     "deliveryTime": {
       "template": {
         "type": "sheet",
         "props": {
-          "title": "选择配送时段",
-          "height": "max85",
-          "placeholder": "占位：选择配送时段需要时间选择器，尚未封装（D-6：选择器封装推迟）"
+          "title": "选择送达时间",
+          "height": "max85"
         }
       },
       "slots": {
-        "content": []
+        "content": [
+          {
+            "id": "checkoutDeliveryTimeSheet",
+            "type": "DeliveryTimeSheet",
+            "props": {
+              "$mock": "checkout.deliveryTimeSheet"
+            },
+            "on": {
+              "select": [
+                {
+                  "action": "closeOverlay"
+                }
+              ]
+            }
+          }
+        ]
       }
+    },
+    "orderRemark": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "备注",
+          "height": "max85"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "checkoutRemarkSheet",
+            "type": "OrderRemarkSheet",
+            "props": {},
+            "on": {
+              "save": [
+                {
+                  "action": "closeOverlay"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "viewItems": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "共3件商品",
+          "height": "auto"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "checkoutItemsSheet",
+            "type": "CheckoutItemsSheet",
+            "props": {
+              "$mock": "checkout.itemsSheet"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "states": {
+    "selectDeliveryTime": {
+      "label": "选择时间",
+      "overlay": "deliveryTime"
+    },
+    "selectAddress": {
+      "label": "选择收货地址",
+      "overlay": "addressSelector"
+    },
+    "orderRemark": {
+      "label": "备注",
+      "overlay": "orderRemark"
+    },
+    "viewItems": {
+      "label": "查看商品",
+      "overlay": "viewItems"
     }
   }
 }

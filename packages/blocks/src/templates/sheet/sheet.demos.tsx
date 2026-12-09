@@ -60,4 +60,48 @@ export const demos: Demo[] = [
       </DeviceProvider>
     ),
   },
+  {
+    // 边界：不传 title，头部只保留右上角关闭图标
+    name: 'no-title',
+    label: '无标题（仅关闭图标）',
+    render: () => (
+      <DeviceProvider>
+        {sheetTemplate.render({}, { content: <div className="type-standard-14 p-9 text-primary">预估价明细 / 优惠活动 / 优惠券列表</div> }, {})}
+      </DeviceProvider>
+    ),
+  },
+  {
+    // 异常：内容超出面板高度，面板内滚动（文案取 default 示例同一句，重复 24 行撑高）
+    name: 'long-content',
+    label: '长内容（超出后面板内滚动）',
+    render: () => (
+      <DeviceProvider>
+        {sheetTemplate.render(
+          { title: '优惠明细' },
+          {
+            content: (
+              <div className="type-standard-14 p-9 text-primary">
+                {Array.from({ length: 24 }, (_, i) => (
+                  <div key={i} className="py-3">
+                    第 {i + 1} 行：预估价明细 / 优惠活动 / 优惠券列表
+                  </div>
+                ))}
+              </div>
+            ),
+          },
+          {},
+        )}
+      </DeviceProvider>
+    ),
+  },
+  {
+    // 空态：content 插槽为空
+    name: 'empty-content',
+    label: '内容为空（空态）',
+    render: () => (
+      <DeviceProvider>
+        {sheetTemplate.render({ title: '优惠明细' }, { content: [] }, {})}
+      </DeviceProvider>
+    ),
+  },
 ]

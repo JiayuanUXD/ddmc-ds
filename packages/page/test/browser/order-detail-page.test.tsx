@@ -99,10 +99,10 @@ describe('真实订单详情页（content/pages/order-detail）按帧 25708:1759
     expect(mock.items.moreText).toBe('还有1种商品')
   })
 
-  it('命名状态只有 pendingPayment（待支付）：「订单操作」10204:23480 只有待支付与配送中两份，没有「已送达」（Q7 取 C）', async () => {
+  it('命名状态覆盖待支付、待分拣（25708:175918）与配送中地图展开（25708:176057）', async () => {
     const { pageConfigSchema } = await import('../../src/schema.js')
     const raw = (await import('../../../../content/pages/order-detail/page.json')).default
-    expect(Object.keys(pageConfigSchema.parse(raw).states ?? {})).toEqual(['pendingPayment'])
+    expect(Object.keys(pageConfigSchema.parse(raw).states ?? {})).toEqual(['pendingPayment', 'pendingSorting', 'mapExpanded'])
   })
 
   it('待支付态：操作栏按钮组等于组件母版默认：分享、修改订单信息、去支付02:03（10204:23451/23453/23454）；状态「待支付」；小哥面板不可见；没有「催单」', async () => {

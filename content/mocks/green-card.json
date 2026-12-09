@@ -1,0 +1,105 @@
+{
+  "header": {
+    "title": "绿卡会员",
+    "tickers": ["叮**Y 5秒前购物返3元", "叮**I 5秒前购物返5元"],
+    "userName": "脆甜芒果探险家",
+    "expiryText": "2019.10.30到期 续费管理 >",
+    "savedAmount": "1470.89",
+    "shortcuts": [
+      { "id": "price", "label": "绿卡专享价", "icon": "Vip" },
+      { "id": "free", "label": "免费领菜", "icon": "Gift", "badge": "待领" },
+      { "id": "coupon", "label": "绿卡专享券", "icon": "Coupon 1", "badge": "可膨胀" },
+      { "id": "life", "label": "生活特权", "icon": "Coffee" },
+      { "id": "day", "label": "绿卡会员日", "icon": "Calendar" }
+    ]
+  },
+  "featured": {
+    "id": "gc-vp0",
+    "image": { "$asset": "search/rank-orange.jpg" },
+    "title": "四川耙耙柑（单果180g+）约900g",
+    "tag": "鲜摘口感 | 无药残 | 酸甜多汁",
+    "memberPrice": "36.76",
+    "originPrice": "38.76"
+  },
+  "vipProducts": [
+    {
+      "id": "gc-vp1",
+      "image": { "$asset": "search/rank-salad.jpg" },
+      "title": "有机轻食沙拉菜 约500g",
+      "tag": "鲜摘口感",
+      "memberPrice": "9.90",
+      "originPrice": "12.90"
+    },
+    {
+      "id": "gc-vp2",
+      "image": { "$asset": "customer-service/order-beef.jpg" },
+      "title": "澳洲谷饲和牛牛肉粒 200g",
+      "tag": "无药残",
+      "memberPrice": "29.90",
+      "originPrice": "36.80"
+    },
+    {
+      "id": "gc-vp3",
+      "image": { "$asset": "search/rank-tomato.jpg" },
+      "title": "新疆普罗旺斯西红柿 400g/份",
+      "tag": "酸甜多汁",
+      "memberPrice": "10.90",
+      "originPrice": "13.90"
+    }
+  ],
+  "freePicks": [
+    {
+      "id": "gc-fp1",
+      "image": { "$asset": "search/rank-kiwi.jpg" },
+      "title": "新西兰阳光奇异果 2粒",
+      "originPrice": "9.90",
+      "buttonText": "0元领"
+    },
+    {
+      "id": "gc-fp2",
+      "image": { "$asset": "search/rank-avocado.jpg" },
+      "title": "秘鲁即食牛油果 2枚",
+      "originPrice": "9.90",
+      "buttonText": "0元领"
+    },
+    {
+      "id": "gc-fp3",
+      "image": { "$asset": "search/rank-blueberry.jpg" },
+      "title": "春果秘鲁超大蓝莓 125g",
+      "originPrice": "9.90",
+      "buttonText": "0元尝鲜"
+    }
+  ],
+  "coupons": [
+    { "id": "gc-c1", "amount": "4.6", "threshold": "满55元可用", "scope": "全场通用", "expandable": false, "claimed": false },
+    { "id": "gc-c2", "amount": "6", "threshold": "满55元可用", "scope": "全场通用", "expandable": true, "claimed": false },
+    { "id": "gc-c3", "amount": "7", "threshold": "满109元可用", "scope": "全场通用", "expandable": true, "claimed": false },
+    { "id": "gc-c4", "amount": "9", "threshold": "满55元可用", "scope": "全场通用", "expandable": false, "claimed": true }
+  ],
+  "privileges": [
+    {
+      "id": "member-day",
+      "sectionTitle": "绿卡会员日",
+      "sectionSub": "每周二、周五提供更多低价爆品",
+      "headline": "大额神券 绿卡会员日专享",
+      "desc": "半价爆款 超多精选热卖爆款",
+      "icon": "Calendar"
+    },
+    {
+      "id": "free-delivery",
+      "sectionTitle": "免配送费",
+      "sectionSub": "5元基础配送券×6，每日可使用1次",
+      "headline": "本月已享受 4次（共6次）",
+      "desc": "下单自动抵扣，无需领取",
+      "icon": "Delivery"
+    },
+    {
+      "id": "vip-service",
+      "sectionTitle": "专属客服",
+      "sectionSub": "专线优先处理，服务优质更贴心",
+      "headline": "专属星级客服接待",
+      "desc": "预计24小时内处理完结",
+      "icon": "Headphones"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "quality-love",
+  "title": "品质之爱",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:23339（品质之爱频道页）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "light"
+    }
+  },
+  "vars": {
+    "activeTopicId": "organic",
+    "activeCategoryId": "rec",
+    "cartCount": 2
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "qualityChannelHeader",
+        "type": "QualityChannelHeader",
+        "props": {
+          "title": "叮咚买菜 品质之爱",
+          "activeTopicId": { "$var": "activeTopicId" },
+          "topics": { "$mock": "quality-love.topics" }
+        },
+        "on": {
+          "back": [{ "action": "navigate", "to": "home" }],
+          "sharePress": [{ "action": "navigate", "to": "home" }],
+          "cartPress": [{ "action": "navigate", "to": "cart" }],
+          "topicSelect": [{ "action": "set", "var": "activeTopicId", "value": { "$event": "id" } }]
+        }
+      },
+      {
+        "id": "qualityChannelFeed",
+        "type": "QualityChannelFeed",
+        "props": {
+          "activeCategoryId": { "$var": "activeCategoryId" },
+          "categories": { "$mock": "quality-love.categories" },
+          "products": { "$mock": "quality-love.products" }
+        },
+        "on": {
+          "categorySelect": [{ "action": "set", "var": "activeCategoryId", "value": { "$event": "id" } }],
+          "cardPress": [{ "action": "navigate", "to": "product-detail" }],
+          "add": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已加入购物车" }
+          ]
+        }
+      }
+    ]
+  },
+  "states": {
+    "organic": {
+      "label": "有机汇·推荐",
+      "vars": { "activeTopicId": "organic", "activeCategoryId": "rec" }
+    },
+    "seafood": {
+      "label": "水产海鲜",
+      "vars": { "activeTopicId": "organic", "activeCategoryId": "seafood" }
+    }
+  },
+  "defaultState": "organic"
+}

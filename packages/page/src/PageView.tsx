@@ -29,6 +29,7 @@ export interface PageViewProps {
    */
   theme?: 'light' | 'dark'
   onIssue?: (issue: Issue) => void
+  onNavigate?: (to: string) => void
 }
 
 /** 把 resolveRefs 抛出的引用错误统一包成 Issue，运行时上报给 onIssue 而不是让它把整棵组件树炸掉
@@ -82,13 +83,13 @@ function computeInitialPageState(config: PageConfig, initialState: string | unde
   }
 }
 
-export function PageView({ config, registry, content, state, theme, onIssue }: PageViewProps) {
+export function PageView({ config, registry, content, state, theme, onIssue, onNavigate }: PageViewProps) {
   return (
     <DeviceProvider theme={theme}>
       {/* 外部传入的 config/state 变化时用 key 整体重挂载：变量/patch/打开的浮层全部按新状态重新
           初始化，而不是试图把"内部因交互产生的运行时状态"迁移过去（需求 4：状态切换是整体重置）。
           内部动作触发的 setState 走 PageInstance 自己的 useState，不经过这层 key，不会重挂载。 */}
-      <PageInstance key={`${config.id}|${state ?? ''}`} config={config} registry={registry} content={content} initialState={state} onIssue={onIssue} />
+      <PageInstance key={`${config.id}|${state ?? ''}`} config={config} registry={registry} content={content} initialState={state} onIssue={onIssue} onNavigate={onNavigate} />
     </DeviceProvider>
   )
 }
@@ -99,9 +100,10 @@ interface PageInstanceProps {
   content: ContentSource
   initialState?: string
   onIssue?: (issue: Issue) => void
+  onNavigate?: (to: string) => void
 }
 
-function PageInstance({ config, registry, content, initialState, onIssue }: PageInstanceProps) {
+function PageInstance({ config, registry, content, initialState, onIssue, onNavigate }: PageInstanceProps) {
   // final-fix D5 第 3 条：渲染过程中发现的问题（楼层/骨架未知、props 不合法、状态浮层不存在……）
   // 不能在渲染期间直接调用 onIssue——消费方很自然地会在 onIssue 里把问题存进自己的 state
   // （比如展示一个调试面板），这正是 React "不要在渲染一个组件的过程中触发另一个组件的更新"
@@ -143,7 +145,7 @@ function PageInstance({ config, registry, content, initialState, onIssue }: Page
    * 是安全的，也刻意不做去重——同一个坏引用被反复点到，消费方应该每次都知道（见上方大注释）。 */
   const runEntryActions = (actions: readonly Action[], payload: unknown, actionsPath: string) => {
     const event = isPlainObject(payload) ? payload : undefined
-    const result = runActions(actions, { config, vars, content, event })
+    const result = runActions(actions, { config, vars, content, event, onNavigate })
     // 出错动作之前的效果（vars/patch/overlay 的变化）已经折算进 result 里，原样提交——
     // 序列在出错处停下，不回滚已经生效的部分（actions.ts 的约定，fix round 1 #2）。
     setVars(result.vars)

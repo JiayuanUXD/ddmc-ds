@@ -5,6 +5,9 @@
   "statusHeaderPendingPay": {
     "status": "待支付"
   },
+  "statusHeaderPendingSort": {
+    "status": "待分拣"
+  },
   "notice": {
     "type": "white-neutral",
     "layout": "close-first",
@@ -22,6 +25,10 @@
     "tip": "支付后尽快送达时间将更新，早支付早送达",
     "compensationLabel": "超时补偿",
     "payCountdown": "02:03"
+  },
+  "actionBarPendingSort": {
+    "state": "delivering",
+    "statusTitle": "等待商品分拣打包"
   },
   "rider": {
     "riderName": "丁小咚",

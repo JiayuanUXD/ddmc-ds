@@ -15,6 +15,14 @@
 
 商品详情页核心特征楼层，展示商品配料表（支持配料干净标识及高亮食材说明点击）、多规格（每100g/每份）横滑营养成分表以及营养特征标签。
 
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- 以为规格选中态由页面管 → 楼层自己记住当前规格：`currentSpec` 只是初始值（不在 `specs` 里就取第一个规格），切换后发 `specChange`（`{ spec }`）
+- `specs` 只有 1 个 → 不显示规格切换；`ingredients`、`nutrients`、`specs` 都不能为空
+- `ingredientPress` 的载荷是 `{ ingredient }`；`cleanBadgePress`、`infoPress` 没有载荷
+
 ## Props 与期望的 mock 路径
 
 | Prop | 类型 | mock 路径 | 说明 |

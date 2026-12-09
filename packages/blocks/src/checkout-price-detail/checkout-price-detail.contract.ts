@@ -79,6 +79,35 @@ export const checkoutPriceDetailDef = blockDef({
         subtotal: { discount: '已优惠 ¥4', amount: '17' },
       },
     },
+    {
+      // 空态：没有费用明细行（`rows` 允许为空数组），保留合计
+      name: 'empty',
+      label: '无明细行（空态）',
+      props: {
+        rows: [],
+        balance: { label: '余额', text: '用通用余额抵扣¥20', highlight: '¥20' },
+        balanceChecked: true,
+        subtotal: { discount: '已优惠 ¥4', amount: '17' },
+      },
+    },
+    {
+      // 多状态：不传 balance（可选），不显示余额抵扣
+      name: 'no-balance',
+      label: '无余额抵扣',
+      props: {
+        rows: FRAME_ROWS.map((row) => ({ ...row })),
+        subtotal: { discount: '已优惠 ¥4', amount: '17' },
+      },
+    },
+    {
+      // 边界：只有一行明细（真实数据 `checkout.priceDetail.rows` 的第一行）
+      name: 'single-row',
+      label: '单行明细',
+      props: {
+        rows: [{ label: '商品金额', subtitle: '共10件', originalValue: '¥112', value: '¥102' }],
+        subtotal: { discount: '已优惠 ¥4', amount: '17' },
+      },
+    },
   ],
 })
 

@@ -18,7 +18,21 @@ export const orderStatusHeaderDef = blockDef({
   props: orderStatusHeaderProps,
   slots: ['content'],
   events: [{ name: 'detailPress', label: '点「详细信息」', description: '帧里没有去向设计（Q7）；订单详情页绑到履约轨迹占位浮层' }] as const,
-  variants: [{ name: 'default', label: '配送中（订单详情帧 25708:175997）', props: { status: '配送中' } }],
+  variants: [
+    { name: 'default', label: '配送中（订单详情帧 25708:175997）', props: { status: '配送中' } },
+    {
+      // 多状态：待支付（订单详情页真实状态 `pendingPayment` 的 `order-detail.statusHeaderPendingPay`）
+      name: 'pending-payment',
+      label: '待支付',
+      props: { status: '待支付' },
+    },
+    {
+      // 多状态：待分拣（订单详情页真实状态 `pendingSorting` 的 `order-detail.statusHeaderPendingSort`）
+      name: 'pending-sorting',
+      label: '待分拣',
+      props: { status: '待分拣' },
+    },
+  ],
 })
 
 export default orderStatusHeaderDef

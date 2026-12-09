@@ -12,8 +12,9 @@ const mockProduct = {
   orderCount: '2.1万人已下单',
 }
 
-// 示例容器宽 = 页面里的卡片宽 = 参考机型屏宽 − 左右页边距（layout.screen.width − 2 × space.9，设计负责人 2026-09-30
-// 决定 D-7 起为 390 − 2×9 = 372）。原来写死 357，是旧机型 375 − 2×9；接手 T2 修复轮 1（评审 M-7）改为由设计变量推导。
+// 单列整行宽 = 参考机型屏宽 − 左右页边距（layout.screen.width − 2 × space.9，设计负责人 2026-09-30 决定 D-7 起为
+// 390 − 2×9 = 372）；原来写死 357 是旧机型 375 − 2×9，接手 T2 修复轮 1（评审 M-7）改为由设计变量推导。
+// 泳道、新人专区按设计稿定宽 112，不走整行宽：泳道用 swimlane-image-size，新人专区用 new-user-image-size + 左右 space.6。
 export const demos: Demo[] = [
   {
     name: 'default',
@@ -118,7 +119,7 @@ export const demos: Demo[] = [
     name: 'swimlane',
     label: '泳道卡片',
     render: () => (
-      <div style={{ width: `calc(${vars.layout.screen.width} - 2 * ${vars.space['9']})` }}>
+      <div style={{ width: vars.productCard.swimlaneImageSize }}>
         <ProductCard
           layout="swimlane"
           image={placeholderImage('日日鲜牛奶', 300, 300)}
@@ -135,7 +136,7 @@ export const demos: Demo[] = [
     name: 'new-user',
     label: '新人专区',
     render: () => (
-      <div style={{ width: 182 }}>
+      <div style={{ width: `calc(${vars.productCard.newUserImageSize} + 2 * ${vars.space['6']})` }}>
         <ProductCard
           layout="new-user"
           image={placeholderImage('崇明生态草莓', 300, 300)}

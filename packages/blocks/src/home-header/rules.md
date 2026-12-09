@@ -8,6 +8,19 @@
 - 示例：`home-header.demos.tsx` 外包一层深色占位背景（只在示例里），否则白色状态栏与定位文字看不见；
 - 转为 stable 的条件：设计变量与视觉背景决议落地，补齐事件交互测试并归档全量测试证据。
 
+## 什么时候用
+
+首页最顶部的定位、搜索、消息和扫码入口，有上滑吸顶态（`scrolled`）。放在首页 `content` 的最前面。
+
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- 以为楼层会监听滚动切换吸顶 → 楼层里没有滚动监听，吸顶态只看 `scrolled`（默认 `false`），要页面传
+- 不传 `deliveryText` → 显示默认文案「可约09:30配送」；不传 `hotword` → 默认热词「有机鸡蛋」，点热词发 `search`（`{ keyword }`，值就是热词）
+- 不想要 AI 入口 → `showAi` 默认 `true`，要写 `false`；`promptAction` 要有 `promptText` 才会出现
+- `addressPress`、`messagePress`、`scan`、`aiPress`、`promptPress` 没有载荷
+
 ## 视觉与实现对照
 
 | 属性 / 区域 | ddmc-ds 设计变量 / 组件 | 取值 / 还原说明 |
@@ -17,6 +30,7 @@
 | 状态栏 | `<StatusBar theme="light" />`（`@ddmc-ds/ui`），HomeHeader 最上方 | 高 `status-bar.height` 59px，时间文字白色 |
 | 定位地址栏 | `<LocationBar />` (`@ddmc-ds/biz`) + HomeHeaderActions | 地址/站点选择与福利中心、消息入口分开组合 |
 | 搜索框与扫码、AI入口 | `<SearchBar />` (`@ddmc-ds/biz`) | 推荐搜索词、扫码按钮、AI 快捷入口 |
+| 上滑吸顶态（`scrolled: true`） | Figma `AJikPirZmrpaP59L6Gqhnn 25699:12513`（首页-上滑后） | 左侧展示可约配送时效胶囊，右侧为绿边搜索框与搜索按钮，下方支持可选深色提示条 |
 | 上下及子项内边距 | `vars.space['9']` | `9px` 统一间距 |
 
 ## 事件交互
@@ -26,6 +40,7 @@
 - `search`: 触发热词/输入内容搜索，载荷 `{ keyword: string }`
 - `scan`: 点击扫码图标
 - `aiPress`: 点击左侧 AI 快捷入口
+- `promptPress`: 上滑吸顶态下点击底部提示条按钮
 
 ## 触控热区
 

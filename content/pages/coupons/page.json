@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "coupons",
+  "title": "我的优惠券",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25721:192567（优惠券页）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "dark"
+    }
+  },
+  "vars": {
+    "activeTab": "unused"
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "couponCenterHeader",
+        "type": "CouponCenterHeader",
+        "props": {
+          "title": "我的优惠券",
+          "activeTab": { "$var": "activeTab" },
+          "unusedCount": 8
+        },
+        "on": {
+          "back": [{ "action": "navigate", "to": "profile" }],
+          "redeemPress": [{ "action": "navigate", "to": "优惠券兑换" }],
+          "tabChange": [{ "action": "set", "var": "activeTab", "value": { "$event": "tab" } }],
+          "helpPress": [{ "action": "navigate", "to": "优惠券使用说明" }]
+        }
+      },
+      {
+        "id": "couponCenterList",
+        "type": "CouponCenterList",
+        "props": {
+          "activeTab": { "$var": "activeTab" },
+          "items": { "$mock": "coupons.items" }
+        },
+        "on": {
+          "usePress": [{ "action": "navigate", "to": "home" }],
+          "expandPress": [{ "action": "navigate", "to": "cart" }]
+        }
+      }
+    ],
+    "footer": [
+      {
+        "id": "couponCenterFooter",
+        "type": "CouponCenterFooter",
+        "props": {
+          "buttonText": "福利中心"
+        },
+        "on": {
+          "actionPress": [{ "action": "navigate", "to": "home" }]
+        }
+      }
+    ]
+  },
+  "states": {
+    "unused": {
+      "label": "未使用（8张）",
+      "vars": {
+        "activeTab": "unused"
+      }
+    },
+    "history": {
+      "label": "历史优惠券",
+      "vars": {
+        "activeTab": "history"
+      }
+    }
+  },
+  "defaultState": "unused"
+}

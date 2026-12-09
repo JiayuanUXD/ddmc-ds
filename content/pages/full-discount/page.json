@@ -1,0 +1,96 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "full-discount",
+  "title": "满减凑单会场",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25723:193261（满减凑单会场）、25723:193474（全部分类展开）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "dark"
+    }
+  },
+  "vars": {
+    "activeCategoryId": "all",
+    "categoriesExpanded": false,
+    "activeSort": "default",
+    "cartCount": 10,
+    "gatherCount": 4,
+    "gatherTotal": "¥39"
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "promoGatherHeader",
+        "type": "PromoGatherHeader",
+        "props": {
+          "cartBadge": { "count": { "$var": "cartCount" } },
+          "promoTag": "满折",
+          "promoText": "满3件立享8折，还差1件",
+          "activeCategoryId": { "$var": "activeCategoryId" },
+          "categories": { "$mock": "full-discount.categories" },
+          "categoriesExpanded": { "$var": "categoriesExpanded" },
+          "activeSort": { "$var": "activeSort" }
+        },
+        "on": {
+          "back": [{ "action": "navigate", "to": "cart" }],
+          "searchPress": [{ "action": "navigate", "to": "search" }],
+          "cartPress": [{ "action": "navigate", "to": "cart" }],
+          "categorySelect": [
+            { "action": "set", "var": "activeCategoryId", "value": { "$event": "id" } },
+            { "action": "set", "var": "categoriesExpanded", "value": false }
+          ],
+          "expandToggle": [{ "action": "toggle", "var": "categoriesExpanded" }],
+          "sortChange": [{ "action": "set", "var": "activeSort", "value": { "$event": "sort" } }]
+        }
+      },
+      {
+        "id": "promoGatherWaterfall",
+        "type": "ProductWaterfall",
+        "props": {
+          "products": { "$mock": "full-discount.products" }
+        },
+        "on": {
+          "cardPress": [{ "action": "navigate", "to": "product-detail" }],
+          "add": [
+            { "action": "increment", "var": "gatherCount" },
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已加入凑单购物车" }
+          ]
+        }
+      }
+    ],
+    "footer": [
+      {
+        "id": "promoGatherFooter",
+        "type": "PromoGatherFooter",
+        "props": {
+          "count": { "$var": "gatherCount" },
+          "totalText": { "$var": "gatherTotal" },
+          "buttonText": "去购物车"
+        },
+        "on": {
+          "goCart": [{ "action": "navigate", "to": "cart" }]
+        }
+      }
+    ]
+  },
+  "states": {
+    "default": {
+      "label": "默认收起分类",
+      "vars": {
+        "activeCategoryId": "all",
+        "categoriesExpanded": false
+      }
+    },
+    "expanded": {
+      "label": "全部分类展开（粮油调味）",
+      "vars": {
+        "activeCategoryId": "oil",
+        "categoriesExpanded": true
+      }
+    }
+  },
+  "defaultState": "default"
+}

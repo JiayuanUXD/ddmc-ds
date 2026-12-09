@@ -19,10 +19,13 @@
     "images:optimize": "pnpm --filter @ddmc-ds/structure exec tsx scripts/optimize-images.ts",
     "check:pages": "pnpm --filter @ddmc-ds/page exec tsx scripts/check-pages.ts",
     "page:generate": "pnpm --filter @ddmc-ds/page exec tsx scripts/generate-page.ts",
+    "eval:pages": "pnpm --filter @ddmc-ds/page exec tsx scripts/eval-pages.ts",
     "manifest": "pnpm --filter @ddmc-ds/page exec tsx scripts/manifest.ts",
     "export": "pnpm --filter @ddmc-ds/export exec tsx scripts/export.ts",
     "docs:dev": "pnpm --filter @ddmc-ds/docs dev",
     "docs:build": "pnpm --filter @ddmc-ds/docs build",
-    "docs:thumbnails": "pnpm --filter @ddmc-ds/docs thumbnails"
+    "docs:thumbnails": "pnpm --filter @ddmc-ds/docs thumbnails",
+    "build:sdk": "pnpm --filter @ddmc-ds/sdk-builder run build",
+    "publish:sdk": "pnpm --filter @ddmc-ds/sdk-builder run publish:npm"
   }
 }

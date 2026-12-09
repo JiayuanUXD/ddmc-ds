@@ -24,4 +24,70 @@ export const demos: Demo[] = [
         demoBlockContext('home-icon-grid-demo'),
       ),
   },
+  {
+    // 边界：只有三个入口（真实数据 `home.iconGrid.items` 的前三项）
+    name: 'few-items',
+    label: '三个入口',
+    render: () =>
+      homeIconGridBlock.render(
+        {
+          items: [
+            { id: '1', label: '菜豆制品', icon: placeholderImage('菜豆制品', 100, 100) },
+            { id: '2', label: '肉禽蛋', icon: placeholderImage('肉禽蛋', 100, 100) },
+            { id: '3', label: '水产海鲜', icon: placeholderImage('水产海鲜', 100, 100) },
+          ],
+          columns: 5,
+          activePage: 0,
+          totalPages: 1,
+        },
+        demoBlockContext('home-icon-grid-few-items'),
+      ),
+  },
+  {
+    // 多状态：真实数据 `home.iconGrid` 的十个入口、分两页、当前在第二页
+    name: 'multi-page',
+    label: '两页、当前第二页',
+    render: () =>
+      homeIconGridBlock.render(
+        {
+          items: [
+            { id: '1', label: '菜豆制品', icon: placeholderImage('菜豆制品', 100, 100) },
+            { id: '2', label: '肉禽蛋', icon: placeholderImage('肉禽蛋', 100, 100) },
+            { id: '3', label: '水产海鲜', icon: placeholderImage('水产海鲜', 100, 100) },
+            { id: '4', label: '水果鲜花', icon: placeholderImage('水果鲜花', 100, 100), badge: { type: 'text', text: '新' } },
+            { id: '5', label: '速食冻品', icon: placeholderImage('速食冻品', 100, 100) },
+            { id: '6', label: '粮油调味', icon: placeholderImage('粮油调味', 100, 100) },
+            { id: '7', label: '熟食卤味', icon: placeholderImage('熟食卤味', 100, 100) },
+            { id: '8', label: '个护清洁', icon: placeholderImage('个护清洁', 100, 100) },
+            { id: '9', label: '快手菜', icon: placeholderImage('快手菜', 100, 100) },
+            { id: '10', label: '饮品烘焙', icon: placeholderImage('饮品烘焙', 100, 100) },
+          ],
+          columns: 5,
+          activePage: 1,
+          totalPages: 2,
+        },
+        demoBlockContext('home-icon-grid-multi-page'),
+      ),
+  },
+  {
+    // 多状态：四列排布（真实数据的前五项）
+    name: 'four-columns',
+    label: '四列排布',
+    render: () =>
+      homeIconGridBlock.render(
+        {
+          items: [
+            { id: '1', label: '菜豆制品', icon: placeholderImage('菜豆制品', 100, 100) },
+            { id: '2', label: '肉禽蛋', icon: placeholderImage('肉禽蛋', 100, 100) },
+            { id: '3', label: '水产海鲜', icon: placeholderImage('水产海鲜', 100, 100) },
+            { id: '4', label: '水果鲜花', icon: placeholderImage('水果鲜花', 100, 100), badge: { type: 'text', text: '新' } },
+            { id: '5', label: '速食冻品', icon: placeholderImage('速食冻品', 100, 100) },
+          ],
+          columns: 4,
+          activePage: 0,
+          totalPages: 1,
+        },
+        demoBlockContext('home-icon-grid-four-columns'),
+      ),
+  },
 ]

@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "message-center",
+  "title": "消息中心",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:25349（消息中心）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "dark"
+    }
+  },
+  "vars": {
+    "noticeVisible": true,
+    "allRead": false
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "messageCenterHeader",
+        "type": "MessageCenterHeader",
+        "props": {
+          "title": { "$mock": "message-center.header.title" },
+          "markAllText": { "$mock": "message-center.header.markAllText" },
+          "noticeVisible": { "$var": "noticeVisible" },
+          "noticeText": { "$mock": "message-center.header.noticeText" },
+          "noticeActionText": { "$mock": "message-center.header.noticeActionText" },
+          "categories": { "$mock": "message-center.header.categories" },
+          "tickerText": { "$mock": "message-center.header.tickerText" },
+          "allRead": { "$var": "allRead" }
+        },
+        "on": {
+          "back": [{ "action": "navigate", "to": "home" }],
+          "markAllRead": [
+            { "action": "set", "var": "allRead", "value": true },
+            { "action": "toast", "text": "已全部标记为已读" }
+          ],
+          "closeNotice": [{ "action": "set", "var": "noticeVisible", "value": false }],
+          "enableNotice": [
+            { "action": "set", "var": "noticeVisible", "value": false },
+            { "action": "toast", "text": "已开启消息通知" }
+          ],
+          "categoryPress": [{ "action": "navigate", "to": "order-list" }]
+        }
+      },
+      {
+        "id": "messageList",
+        "type": "MessageList",
+        "props": {
+          "items": { "$mock": "message-center.items" },
+          "allRead": { "$var": "allRead" }
+        },
+        "on": {
+          "itemPress": [{ "action": "navigate", "to": "order-detail" }]
+        }
+      }
+    ]
+  },
+  "states": {
+    "allRead": {
+      "label": "全部已读",
+      "vars": {
+        "noticeVisible": false,
+        "allRead": true
+      }
+    }
+  }
+}

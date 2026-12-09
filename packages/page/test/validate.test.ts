@@ -1197,7 +1197,7 @@ describe('楼层条件显隐校验（entry.visible）', () => {
 })
 
 describe('E_REMOTE_ASSET：禁止引用远程资产', () => {
-  it('props 里的 http/https 字符串报 E_REMOTE_ASSET', () => {
+  it('props 里的 http/https 字符串报 E_REMOTE_ASSET（含大写协议）', () => {
     const issues = validatePage(
       basePage({
         slots: {
@@ -1211,6 +1211,19 @@ describe('E_REMOTE_ASSET：禁止引用远程资产', () => {
     expect(issue).toBeDefined()
     expect(issue!.path).toBe('/slots/content/0/props/image')
     expect(issue!.message).toContain('禁止引用远程资产')
+
+    const upperIssues = validatePage(
+      basePage({
+        slots: {
+          content: [{ id: 'c1', type: 'Counter', props: { count: 1, image: 'HTTPS://evil.example.com/a.png' } }],
+        },
+      }),
+      registry,
+      content,
+    )
+    const upperIssue = upperIssues.find((i) => i.code === 'E_REMOTE_ASSET')
+    expect(upperIssue).toBeDefined()
+    expect(upperIssue!.path).toBe('/slots/content/0/props/image')
   })
 
   it('mock 里的 http/https 字符串报 E_REMOTE_ASSET', () => {
@@ -1227,6 +1240,28 @@ describe('E_REMOTE_ASSET：禁止引用远程资产', () => {
     expect(issue).toBeDefined()
     expect(issue!.path).toBe('/slots/content/0/props/image')
     expect(issue!.message).toContain('禁止引用远程资产')
+  })
+
+  it('未传 allowImageUrl 时默认拒绝白名单域名的 https URL；传入 allowImageUrl 后放行匹配 URL 并继续拒绝其它远程 URL', () => {
+    const allowedPage = basePage({
+      slots: {
+        content: [{ id: 'c1', type: 'Counter', props: { count: 1, image: 'https://ok.example/uploads/a.png' } }],
+      },
+    })
+    const rejectedPage = basePage({
+      slots: {
+        content: [{ id: 'c1', type: 'Counter', props: { count: 1, image: 'https://other.example/x.png' } }],
+      },
+    })
+    const allowImageUrl = (u: string) => u.startsWith('https://ok.example/uploads/')
+
+    expect(codesOf(validatePage(allowedPage, registry, content))).toContain('E_REMOTE_ASSET')
+    expect(codesOf(validatePage(allowedPage, registry, content, { allowImageUrl }))).toEqual([])
+
+    const otherIssues = validatePage(rejectedPage, registry, content, { allowImageUrl })
+    const issue = otherIssues.find((i) => i.code === 'E_REMOTE_ASSET')
+    expect(issue).toBeDefined()
+    expect(issue!.path).toBe('/slots/content/0/props/image')
   })
 })
 
