@@ -11,7 +11,7 @@ export const frenzyMindPriceDef = blockDef({
   badge: z.string().default('省心价 闭眼买').meta({ label: '标题营销标签' }),
   products: z.array(product.meta({ label: '商品' })).min(1).meta({ label: '横滑商品列表' }),
  }),
- slots: [],
+ slots: ['content'],
  events: [{ name: 'morePress', label: '查看全部' }, { name: 'productPress', label: '查看商品', payload: z.object({ index: z.number().int().min(0).meta({ label: '商品序号' }) }) }, { name: 'buyPress', label: '抢购或加购', payload: z.object({ index: z.number().int().min(0).meta({ label: '商品序号' }) }) }],
  variants: [{ name: 'default', label: '默认楼层', props: { products: [{ image: '', title: '叮咚定制混合莓', price: '15.8', originalPrice: '18.8', tags: ['低至6.5折', '仅剩10件'] }] } }],
 })

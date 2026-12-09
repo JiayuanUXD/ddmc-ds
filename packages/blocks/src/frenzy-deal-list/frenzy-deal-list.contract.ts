@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { placeholderImage } from '@ddmc-ds/ui/contracts'
+import { frenzyProductCardContract } from '@ddmc-ds/biz/contracts'
 import { blockDef } from '../define.js'
 
 const dealTabSchema = z.object({
@@ -7,7 +8,7 @@ const dealTabSchema = z.object({
   label: z.string().meta({ label: '分类名' }),
 })
 
-const frenzyDealSchema = z.object({
+const frenzyDealSchema = frenzyProductCardContract.props.omit({ layout: true, listStyle: true, originalPrice: true, subtitle: true, benefit: true }).extend({
   id: z.string().meta({ label: '商品 ID' }),
   tab: z.string().meta({ label: '所属分类键' }),
   image: z.string().meta({ label: '商品图 URL' }),

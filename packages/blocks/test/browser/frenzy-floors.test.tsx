@@ -59,10 +59,10 @@ describe('会场楼层复用已确认组件后的事件衔接', () => {
   expect(screen.container.textContent).toContain('水果商品')
   expect(screen.container.textContent).not.toContain('蔬菜商品')
   emit.mockClear()
-  await screen.getByRole('button', { name: '水果商品', exact: true }).click()
+  await screen.getByRole('button', { name: '查看水果商品', exact: true }).first().click()
   expect(emit).toHaveBeenCalledExactlyOnceWith('cardPress', { id: 'fruit' })
   emit.mockClear()
-  await screen.getByRole('button', { name: /抢/ }).click()
+  await screen.getByRole('button', { name: '抢购水果商品', exact: true }).click()
   expect(emit).toHaveBeenCalledExactlyOnceWith('grabPress', { id: 'fruit' })
  })
  it('页头与分类没有事件绑定时不产生可操作入口', async () => {
@@ -73,4 +73,16 @@ describe('会场楼层复用已确认组件后的事件衔接', () => {
   </>)
   expect(screen.container.querySelectorAll('button')).toHaveLength(0)
  })
+})
+
+it('会场商品区全部复用已确认商卡，查看与加购事件独立', async () => {
+ const emit = vi.fn(), block = blocks.FrenzyHeroHeader
+ const screen = await render(block.render(block.props.parse({ flashItems: [{ id: 'fl-1', ...product, hint: '低至6.5折', originPrice: '18.8' }] }), demoBlockContext('hero-products', emit)))
+ expect(screen.container.querySelectorAll('[data-ddmc-component="FrenzyProductCard"]')).toHaveLength(1)
+ expect(screen.container.querySelectorAll('[aria-label="横滑商品列表"]')).toHaveLength(1)
+ await screen.getByRole('button', { name: '查看测试商品', exact: true }).click()
+ expect(emit).toHaveBeenCalledExactlyOnceWith('flashItemPress', { id: 'fl-1' })
+ emit.mockClear()
+ await screen.getByRole('button', { name: '抢购测试商品', exact: true }).click()
+ expect(emit).toHaveBeenCalledExactlyOnceWith('flashItemBuy', { id: 'fl-1' })
 })

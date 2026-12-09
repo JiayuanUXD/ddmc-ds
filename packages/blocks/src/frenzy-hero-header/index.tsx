@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, Menu, OptionalPressable } from '@ddmc-ds/ui'
+import { Menu } from '@ddmc-ds/ui'
 import { FrenzyHeader, FrenzyFlipEntry, type FrenzyHeaderProps } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
+import { FrenzyFloor } from '../frenzy-floor.js'
 import { frenzyHeroHeaderDef } from './frenzy-hero-header.contract.js'
 
 export const frenzyHeroHeaderBlock = defineBlock({
@@ -14,6 +15,7 @@ export const frenzyHeroHeaderBlock = defineBlock({
     const onCartPress = ctx.handler('cartPress')
     const onNoticeAction = ctx.handler('noticeAction')
     const onFlashItemPress = ctx.handler('flashItemPress')
+    const onFlashItemBuy = ctx.handler('flashItemBuy')
 
     return (
       <div
@@ -28,6 +30,7 @@ export const frenzyHeroHeaderBlock = defineBlock({
       >
         <ChannelHeader
           subscribed={props.subscribed}
+          badge={props.cartCount > 0 ? { count: props.cartCount } : undefined}
           onSubscribeToggle={onSubscribeToggle && (() => onSubscribeToggle())}
           onBackPress={onBack && (() => onBack())}
           onSharePress={onSharePress && (() => onSharePress())}
@@ -41,72 +44,17 @@ export const frenzyHeroHeaderBlock = defineBlock({
           />
         </div>
 
-        <div
-          className="flex items-center justify-center"
-          style={{ gap: vars.space['6'], paddingTop: vars.space['2'] }}
-        >
-          <span className="type-header-20 text-inverse">{props.bannerLead}</span>
-          <Icon name="Right 2" size={16} className="icon-inverse" />
-        </div>
+        {props.flashItems.length > 0 && <div className="flex justify-center">
+          <FrenzyFloor
+            kind="flash"
+            title={props.bannerLead}
+            remainingMilliseconds={props.remainingMilliseconds}
+            products={props.flashItems.map(item => ({ image: item.image, title: item.title, price: item.price, originalPrice: item.originPrice, unit: item.unit, benefit: item.hint, channelLabel: item.channelLabel }))}
+            onProductPress={onFlashItemPress && (({ index }) => onFlashItemPress({ id: props.flashItems[index]!.id }))}
+            onBuyPress={onFlashItemBuy && (({ index }) => onFlashItemBuy({ id: props.flashItems[index]!.id }))}
+          />
+        </div>}
 
-        <div style={{ paddingLeft: vars.space['9'], paddingRight: vars.space['9'] }}>
-          <div
-            className="bg-card grid grid-cols-3"
-            style={{
-              borderRadius: vars.radius.card,
-              padding: vars.space['8'],
-              gap: vars.space['8'],
-            }}
-          >
-            {props.flashItems.map((item) => (
-              <OptionalPressable
-                key={item.id}
-                onPress={onFlashItemPress && (() => onFlashItemPress({ id: item.id }))}
-                className="flex flex-col text-left cursor-pointer"
-                style={{ gap: vars.space['4'] }}
-              >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full aspect-square object-cover bg-page"
-                  style={{ borderRadius: vars.radius['8'] }}
-                />
-                <span className="type-standard-12 text-primary line-clamp-2">{item.title}</span>
-                <span className="type-standard-10 text-price truncate">{item.hint}</span>
-                <div
-                  className="flex items-center justify-between"
-                  style={{
-                    background: vars.gradient.promoRed,
-                    borderRadius: vars.radius.full,
-                    paddingLeft: vars.space['6'],
-                    paddingRight: vars.space['3'],
-                    paddingTop: vars.space['3'],
-                    paddingBottom: vars.space['3'],
-                  }}
-                >
-                  <div className="flex flex-col">
-                    <span className="type-price-12 text-inverse">{`¥${item.price}`}</span>
-                    <span className="type-strike-10 text-inverse" style={{ opacity: vars.opacity.mask }}>
-                      {`¥${item.originPrice}`}
-                    </span>
-                  </div>
-                  <span
-                    className="bg-card type-header-10 text-price"
-                    style={{
-                      borderRadius: vars.radius.full,
-                      paddingLeft: vars.space['5'],
-                      paddingRight: vars.space['5'],
-                      paddingTop: vars.space['2'],
-                      paddingBottom: vars.space['2'],
-                    }}
-                  >
-                    闭眼买
-                  </span>
-                </div>
-              </OptionalPressable>
-            ))}
-          </div>
-        </div>
       </div>
     )
   },

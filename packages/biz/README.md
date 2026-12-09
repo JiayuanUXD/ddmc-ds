@@ -21,9 +21,9 @@ DDMC 设计系统的业务组件包，共 36 个业务组件，完整清单以 `
 
 | 组件目录 | 归属 | 谁在用 |
 |---|---|---|
-| `frenzy-countdown` | 共享 | 楼层 `frenzy-flash-sale`、`frenzy-mind-price`（经公共布局 `frenzy-floor.tsx`） |
-| `frenzy-product-card` | 共享 | 楼层 `frenzy-flash-sale`、`frenzy-mind-price`（经公共布局 `frenzy-floor.tsx`） |
-| `frenzy-section-title` | 共享 | 楼层 `frenzy-flash-sale`、`frenzy-mind-price`（经公共布局 `frenzy-floor.tsx`） |
+| `frenzy-countdown` | 共享 | 楼层 `frenzy-flash-sale`、`frenzy-mind-price`、`frenzy-hero-header`（经公共布局 `frenzy-floor.tsx`） |
+| `frenzy-product-card` | 共享 | 楼层 `frenzy-deal-list`、`frenzy-flash-sale`、`frenzy-mind-price`、`frenzy-hero-header`（经公共布局 `frenzy-floor.tsx`） |
+| `frenzy-section-title` | 共享 | 楼层 `frenzy-flash-sale`、`frenzy-mind-price`、`frenzy-hero-header`（经公共布局 `frenzy-floor.tsx`） |
 | `frenzy-category-tabs` | 楼层专用 | 楼层 `frenzy-deal-list` |
 | `frenzy-flip-entry` | 楼层专用 | 楼层 `frenzy-hero-header` |
 | `frenzy-header` | 楼层专用 | 楼层 `frenzy-hero-header` |
