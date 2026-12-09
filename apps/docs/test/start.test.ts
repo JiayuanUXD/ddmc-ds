@@ -38,9 +38,16 @@ describe('目录登记 START_GROUPS', () => {
       { slug: 'quick-start' },
       { slug: 'design-principles' },
       { slug: 'cli' },
+      { slug: 'npm' },
       { label: 'Figma', external: FIGMA_UI_KITS_URL },
     ])
-    expect(START_GROUPS[1]!.items).toEqual([{ slug: 'mcp-server' }, { slug: 'agent-skills' }, { slug: 'llms-txt' }])
+    expect(START_GROUPS[1]!.items).toEqual([
+      { slug: 'agent-skills' },
+      { slug: 'agents-md' },
+      { slug: 'claude-md' },
+      { slug: 'design-md' },
+      { slug: 'llms-txt' },
+    ])
   })
 
   it('外链只有一条：设计稿 UI Kits 文件，地址是设计负责人给的原样地址', () => {
@@ -50,7 +57,7 @@ describe('目录登记 START_GROUPS', () => {
   })
 
   it('START_ORDER 是全部文章的 slug（外链不算），没有重复', () => {
-    expect(START_ORDER).toEqual(['introduction', 'quick-start', 'design-principles', 'cli', 'mcp-server', 'agent-skills', 'llms-txt'])
+    expect(START_ORDER).toEqual(['introduction', 'quick-start', 'design-principles', 'cli', 'npm', 'agent-skills', 'agents-md', 'claude-md', 'design-md', 'llms-txt'])
     expect(new Set(START_ORDER).size).toBe(START_ORDER.length)
   })
 })
@@ -59,7 +66,7 @@ describe('collectStart', () => {
   it('仓库里的文章与 START_ORDER 一一对应，标题取自文件', () => {
     const articles = collectStart(REPO_ROOT)
     expect(articles.map((a) => a.slug)).toEqual(START_ORDER)
-    expect(articles.map((a) => a.title)).toEqual(['简介', '快速开始', '设计原则', '命令行', 'MCP Server', 'Agent Skills', 'LLM 文档'])
+    expect(articles.map((a) => a.title)).toEqual(['简介', '快速开始', '设计原则', '命令行', 'npm 包', 'Agent Skills', 'AGENTS.md', 'CLAUDE.md', 'DESIGN.md', 'LLM 文档'])
     expect(articles.find((a) => a.slug === 'design-principles')!.headings.length, '设计原则每条是一个小节').toBeGreaterThanOrEqual(8)
   })
 
@@ -136,7 +143,7 @@ describe('文章内容', () => {
   // 只查「pnpm 脚本名」：后面跟的是小写字母、冒号、连字符组成的词（check:pages、docs:dev）；install、exec 是 pnpm 自带的命令；--filter 这类带横线开头的选项跳过
   it('文章里写的每条 pnpm 命令，都能在根 package.json 的 scripts 里找到（或是 pnpm 自带命令）', () => {
     const rootPackage = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')) as { scripts: Record<string, string> }
-    const builtins = new Set(['install', 'exec'])
+    const builtins = new Set(['install', 'add', 'exec'])
     const found = new Set<string>()
     for (const article of texts) {
       for (const match of article.text.matchAll(/\bpnpm\s+([a-z][a-z0-9:-]*)\b/g)) {

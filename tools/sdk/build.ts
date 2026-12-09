@@ -9,6 +9,7 @@ import { dropDefaultedRequired } from '@ddmc-ds/page/ai'
 import { sdkBlockRules } from './block-rules.js'
 import { countPagesPerBlock } from './page-usage.js'
 import { blockReadiness } from './readiness.js'
+import { createSdkPackageJson, createSdkReadme, normalizeGitUrlToHttp } from './package-manifest.js'
 import { scopeSdkCss } from './scope-css.js'
 
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)))
@@ -66,6 +67,18 @@ function readGitCommit(): string {
     return execSync('git rev-parse --short HEAD', { cwd: ROOT, encoding: 'utf8' }).trim()
   } catch {
     return 'unknown'
+  }
+}
+
+function readRepositoryHttpUrl(): string | undefined {
+  if (process.env.SDK_REPOSITORY_URL) {
+    return normalizeGitUrlToHttp(process.env.SDK_REPOSITORY_URL)
+  }
+  try {
+    const raw = execSync('git remote get-url origin', { cwd: ROOT, encoding: 'utf8' }).trim()
+    return normalizeGitUrlToHttp(raw)
+  } catch {
+    return undefined
   }
 }
 
@@ -191,8 +204,9 @@ async function buildBundle() {
   ) as Record<string, { subject: string | null }>
 
   const pagePkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/page/package.json'), 'utf8')) as { version: string }
+  const sdkVersion = process.env.SDK_VERSION?.trim() || pagePkg.version
   const meta = {
-    dsVersion: pagePkg.version,
+    dsVersion: sdkVersion,
     gitCommit: readGitCommit(),
     builtAt: new Date().toISOString(),
     pageCount: pageTemplates.length,
@@ -314,33 +328,13 @@ export declare function hasBasePage(id: string): boolean
     'utf8',
   )
 
-  // 6. 生成 dist-sdk/package.json
+  // 6. 生成 dist-sdk/package.json 与 README.md
   fs.writeFileSync(
     path.join(OUT, 'package.json'),
-    JSON.stringify(
-      {
-        name: '@ddmc-ds/sdk',
-        version: pagePkg.version,
-        private: true,
-        type: 'module',
-        sideEffects: ['./dist/styles.css'],
-        exports: {
-          './client': { types: './dist/client.d.ts', default: './dist/client.mjs' },
-          './contracts': { types: './dist/contracts.d.ts', default: './dist/contracts.mjs' },
-          './catalog': { types: './dist/catalog/index.d.ts', default: './dist/catalog/index.mjs' },
-          './styles.css': './dist/styles.css',
-        },
-        peerDependencies: {
-          react: '^19.0.0',
-          'react-dom': '^19.0.0',
-          zod: '^4.0.0',
-        },
-      },
-      null,
-      2,
-    ),
+    `${JSON.stringify(createSdkPackageJson(sdkVersion, { repositoryUrl: readRepositoryHttpUrl() }), null, 2)}\n`,
     'utf8',
   )
+  fs.writeFileSync(path.join(OUT, 'README.md'), createSdkReadme(), 'utf8')
 
   console.log(`[build:sdk] built ${meta.pageCount} pages, ${meta.blockCount} blocks -> ${OUT}`)
 }
