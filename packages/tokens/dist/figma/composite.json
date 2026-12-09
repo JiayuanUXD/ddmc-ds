@@ -1003,6 +1003,23 @@
     }
   },
   "divider-title": {
+    "compact-title-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.16}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "分隔标题紧凑尺寸文字排版 16px/18px regular（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394（购物车组件集「购物车猜喜」的标题组））",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·标题文字",
+          "provisional": true,
+          "figmaPath": "divider-title/compact-title-text"
+        }
+      }
+    },
     "title-text": {
       "$type": "typography",
       "$value": {

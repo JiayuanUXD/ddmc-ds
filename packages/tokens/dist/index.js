@@ -284,6 +284,14 @@ export const vars = {
     "tileWidth": "var(--dingdong-features-tile-width)"
   },
   "dividerTitle": {
+    "compactDiamondTextGapLeft": "var(--divider-title-compact-diamond-text-gap-left)",
+    "compactDiamondTextGapRight": "var(--divider-title-compact-diamond-text-gap-right)",
+    "compactDiamondTop": "var(--divider-title-compact-diamond-top)",
+    "compactHeight": "var(--divider-title-compact-height)",
+    "compactLineDiamondGapLeft": "var(--divider-title-compact-line-diamond-gap-left)",
+    "compactLineDiamondGapRight": "var(--divider-title-compact-line-diamond-gap-right)",
+    "compactLineTop": "var(--divider-title-compact-line-top)",
+    "compactTitleText": "var(--divider-title-compact-title-text)",
     "diamondSize": "var(--divider-title-diamond-size)",
     "diamondTextGapLeft": "var(--divider-title-diamond-text-gap-left)",
     "diamondTextGapRight": "var(--divider-title-diamond-text-gap-right)",
@@ -1887,6 +1895,19 @@ export const values = {
     "tileWidth": "74px"
   },
   "dividerTitle": {
+    "compactDiamondTextGapLeft": "5px",
+    "compactDiamondTextGapRight": "10px",
+    "compactDiamondTop": "7px",
+    "compactHeight": "18px",
+    "compactLineDiamondGapLeft": "14px",
+    "compactLineDiamondGapRight": "6px",
+    "compactLineTop": "9px",
+    "compactTitleText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "18px",
+      "fontWeight": 400
+    },
     "diamondSize": "4px",
     "diamondTextGapLeft": "7.17px",
     "diamondTextGapRight": "6.83px",
@@ -5059,6 +5080,19 @@ export const values = {
       "tileWidth": "74px"
     },
     "dividerTitle": {
+      "compactDiamondTextGapLeft": "5px",
+      "compactDiamondTextGapRight": "10px",
+      "compactDiamondTop": "7px",
+      "compactHeight": "18px",
+      "compactLineDiamondGapLeft": "14px",
+      "compactLineDiamondGapRight": "6px",
+      "compactLineTop": "9px",
+      "compactTitleText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "18px",
+        "fontWeight": 400
+      },
       "diamondSize": "4px",
       "diamondTextGapLeft": "7.17px",
       "diamondTextGapRight": "6.83px",

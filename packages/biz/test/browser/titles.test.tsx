@@ -43,6 +43,20 @@ describe('DividerTitle 渲染与交互', () => {
     const screen = await render(<DividerTitle text="猜你喜欢" />)
     expect(screen.container.querySelector('button')).toBeNull()
   })
+
+  it('紧凑尺寸：整行高 18，仍有两个菱形和两条细线', async () => {
+    const screen = await render(<DividerTitle text="猜你喜欢" size="compact" />)
+    expect(screen.container.querySelectorAll('[data-part="菱形"]').length).toBe(2)
+    expect(screen.container.querySelectorAll('[data-part="线"]').length).toBe(2)
+    const row = screen.container.querySelector('[data-ddmc-component] > *') as HTMLElement
+    expect(row.getBoundingClientRect().height).toBe(18)
+  })
+
+  it('默认尺寸整行高仍是 36', async () => {
+    const screen = await render(<DividerTitle text="猜你喜欢" />)
+    const row = screen.container.querySelector('[data-ddmc-component] > *') as HTMLElement
+    expect(row.getBoundingClientRect().height).toBe(36)
+  })
 })
 
 describe('ModuleTitle 渲染与交互', () => {
