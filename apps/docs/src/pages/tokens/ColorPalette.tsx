@@ -6,6 +6,7 @@ import '@ddmc-ds/tokens/primitives.css'
 import type { TokenEntry } from '../../data/tokens.js'
 import { colorTokens, gradientTokens, groupByLabelPrefix } from '../../data/tokens.js'
 import { DocsHeading } from '../../layout/DocsHeading.js'
+import { TokenGroup } from './TokenGroup.js'
 import { TokenRow } from './TokenRow.js'
 
 function ColorSwatch({ token }: { token: TokenEntry }) {
@@ -26,12 +27,19 @@ function colorLightness(token: TokenEntry): number {
   return linear[0]! * 0.2126 + linear[1]! * 0.7152 + linear[2]! * 0.0722
 }
 
-function ColorGroups({ tokens, darkToLight = false }: { tokens: TokenEntry[]; darkToLight?: boolean }) {
+function ColorGroups({
+  tokens,
+  darkToLight = false,
+  defaultOpen = false,
+}: {
+  tokens: TokenEntry[]
+  darkToLight?: boolean
+  defaultOpen?: boolean
+}) {
   return (
     <div className="flex flex-col gap-16">
-      {groupByLabelPrefix(tokens).map(([group, list]) => (
-        <div key={group}>
-          <div className="mb-4 type-standard-12 docs-fg-subtle">{group}</div>
+      {groupByLabelPrefix(tokens).map(([group, list], index) => (
+        <TokenGroup key={group} title={group} count={list.length} defaultOpen={defaultOpen && index === 0}>
           {group === '状态与标签' && (
             <p className="type-standard-12 docs-fg-subtle">
               红色用于错误状态、营销标签；绿色用于成功状态，以及心智、新鲜、履约等标签。
@@ -50,7 +58,7 @@ function ColorGroups({ tokens, darkToLight = false }: { tokens: TokenEntry[]; da
               </div>
             ))}
           </div>
-        </div>
+        </TokenGroup>
       ))}
     </div>
   )
@@ -65,7 +73,7 @@ export function ColorPalette() {
     <div className="flex flex-col gap-32">
       <section>
         <DocsHeading level={2} className="mb-16 type-header-18 docs-fg">语义色</DocsHeading>
-        <ColorGroups tokens={semantic} />
+        <ColorGroups tokens={semantic} defaultOpen />
       </section>
       <section>
         <DocsHeading level={2} className="mb-16 type-header-18 docs-fg">渐变</DocsHeading>
