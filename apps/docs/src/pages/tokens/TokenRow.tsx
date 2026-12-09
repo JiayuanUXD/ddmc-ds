@@ -155,7 +155,7 @@ export function TokenRow({
   const theme = useDocsTheme()
 
   return (
-    <div id={`token-${token.path}`} className={`docs-token-row flex flex-col gap-12 border-b docs-border py-16${expanded ? ' docs-token-row-open' : ''}`}>
+    <div id={`token-${token.path}`} className="flex flex-col gap-12 border-b docs-border py-16">
       <div className="flex flex-wrap items-start gap-16">
         {/* 预览槽最宽是一行的宽度（评审复查，裁决 P35）：比一行还宽的预览（当时组件值页里 9999px 的全圆角值画成的横条——该页 2026-10-09 已舍弃——、手机宽度下最大号的
             文字样张）在这一行里收窄、换行，不再撑宽整页。只限最大宽度，不加 overflow：阴影演示的投影画在自己的盒子外面，会被容器裁掉 */}
