@@ -267,6 +267,14 @@
   cursor: pointer;
 }
 
+/* 设计变量行（颜色类上百条）：屏幕外的行跳过布局与绘制（content-visibility: auto），DOM 仍在，
+ * 所以 #token-xxx 锚点、页内查找、测试断言都不受影响；展开详情的行高度不定，不跳过。
+ * 占位高度取一行的大致高度，滚动条不会随滚动明显跳动 */
+.docs-token-row:not(.docs-token-row-open) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+
 /* 窄屏抽屉：原生 <dialog>（showModal，在顶层，不用 z-index），靠左、上下拉满，遮罩是 ::backdrop。UA 给模态
  * dialog 的边框、内边距、居中的 margin 与最大宽高都要改掉。 */
 .docs-drawer {

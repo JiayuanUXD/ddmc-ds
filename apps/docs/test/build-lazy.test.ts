@@ -253,14 +253,11 @@ describe('构建产物冒烟检查：按路由懒加载后首屏入口的结构�
   )
 })
 
-// 清单瘦身（跟进计划 F6，补充说明裁定 3；来自接手分支 T6 评审）：dist-manifest/{components,blocks}.json 的每个条目有 rules（rules.md 全文）、
-// propsSchema、variants 等很多字段，文档站只用 name、label、layer 与 tokens（「用到的设计变量」与设计变量页的「使用它的组件与楼层」，
-// src/data/manifest.ts）。整份读进来时按需加载的清单 chunk 约 0.90 MB（T6 加 rules 之前约 0.39 MB）。使用规则正文另有出处（各组件的 rules.md
-// 按 ?raw 按需加载），清单里的不用。这里钉住：清单所在的 chunk 里没有任何条目的 rules 正文，也没有 propsSchema、variants 字段；
-// 正向对照：每个条目的中文名都在（清单确实读进来了）。
-describe('构建产物：文档站读的清单只带用到的字段', () => {
+// 清单运行时加载：dist-manifest/{components,blocks}.json 裁成只带用到字段的 docs-manifest.json 放进产物根目录，不进任何 JS chunk。
+// 钉住：产物里有这个文件、条目的中文名都在、没有 rules 正文与 propsSchema、variants；所有 JS chunk 里都不含清单条目的中文名与清单路径。
+describe('构建产物：文档站读的清单是运行时加载的静态文件', () => {
   it(
-    '清单所在的 chunk 不含 rules 全文与 propsSchema、variants，条目的中文名都在',
+    'docs-manifest.json 只带用到的字段，且清单内容不在任何 JS chunk 里',
     async () => {
       if (missingManifestFiles(MANIFEST_DIR).length > 0) generateManifest(MANIFEST_DIR)
       const entries = REQUIRED_MANIFEST_FILES.flatMap(
@@ -270,22 +267,21 @@ describe('构建产物：文档站读的清单只带用到的字段', () => {
       expect(withRules.length, '前提：清单条目带着 rules 全文').toBeGreaterThan(0)
       const docsBuild = await buildDocs(APP_ROOT)
       try {
-        const assetsDir = docsBuild.assetsDir
-        const manifestChunks = readdirSync(assetsDir)
-          .filter((f) => f.endsWith('.js'))
-          .filter((f) => readFileSync(join(assetsDir, f), 'utf8').includes('dist-manifest/components.json'))
-        expect(manifestChunks, '读清单（glob 键 dist-manifest/components.json）的 chunk 只有一个').toHaveLength(1)
-        const text = readFileSync(join(assetsDir, manifestChunks[0]!), 'utf8')
-        // 断言写成布尔值：chunk 有几百 KB，失败时不把整段内容打进日志
-        for (const entry of entries) expect(text.includes(entry.label), `${entry.name} 的中文名应该在清单 chunk 里（正向对照）`).toBe(true)
+        const distDir = join(docsBuild.assetsDir, '..')
+        const text = readFileSync(join(distDir, 'docs-manifest.json'), 'utf8')
+        const payload = JSON.parse(text) as { available: boolean; entries: { name: string; label: string }[] }
+        expect(payload.available).toBe(true)
+        const names = new Set(payload.entries.map((e) => e.name))
+        for (const entry of entries) expect(names.has(entry.name), `${entry.name} 应该在 docs-manifest.json 里`).toBe(true)
         for (const entry of withRules) {
-          // rules 里一行足够长、不含引号与反斜杠（这几个字符进产物时会被转义）的正文，作为这份 rules 的标记
           const line = entry.rules!.split('\n').find((l) => l.trim().length >= 12 && !/['"`\\]/.test(l))
           if (line === undefined) continue
-          expect(text.includes(line), `清单 chunk 里不应该有 ${entry.name} 的 rules 正文（${line.trim()}）`).toBe(false)
+          expect(text.includes(line), `docs-manifest.json 里不应该有 ${entry.name} 的 rules 正文`).toBe(false)
         }
-        expect(/propsSchema"?:/.test(text), '清单 chunk 里不应该有 propsSchema 字段').toBe(false)
-        expect(/variants"?:/.test(text), '清单 chunk 里不应该有 variants 字段').toBe(false)
+        expect(/propsSchema"?:/.test(text) || /variants"?:/.test(text), '不应该有 propsSchema、variants 字段').toBe(false)
+        const jsFiles = readdirSync(docsBuild.assetsDir).filter((f) => f.endsWith('.js'))
+        const inChunks = jsFiles.filter((f) => readFileSync(join(docsBuild.assetsDir, f), 'utf8').includes('dist-manifest/components.json'))
+        expect(inChunks, '没有任何 JS chunk 再内联清单').toEqual([])
       } finally {
         docsBuild.dispose()
       }
