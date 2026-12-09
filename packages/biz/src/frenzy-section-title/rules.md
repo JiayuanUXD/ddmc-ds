@@ -18,11 +18,19 @@
 
 ## 间接使用的设计变量
 
-`frenzy-section.banner-height`、`frenzy-section.banner-width`、`frenzy-section.header-height`、`frenzy-section.warm-wash`、`frenzy-section.wash`：由共享 FrenzyFloor 实现引用，用于两个疯抢楼层。
+| 变量 | 取值 | 用途 |
+|---|---|---|
+| `frenzy-section.banner-height` | `40px` | 共享楼层横幅高度 |
+| `frenzy-section.banner-width` | `253px` | 共享楼层横幅宽度 |
+| `frenzy-section.header-height` | `46px` | 共享秒杀标题区高度 |
+| `frenzy-section.warm-wash` | `#FFF8EF 5.0576% → rgba(255,255,255,0) 68.323%` | 共享省心价暖色渐变 |
+| `frenzy-section.wash` | `#FFEFEC 0% → #FFFFFF 100%` | 共享省心价基础渐变 |
 
 ## 已登记、尚未使用的设计变量
 
-`frenzy-section.tab-width`：分类固定宽原稿的覆盖记录，当前分类宽度随设备容器。
+| 变量 | 取值 | 用途 |
+|---|---|---|
+| `frenzy-section.tab-width` | `375px` | 原稿覆盖记录，当前宽度随设备容器 |
 
 ## 查看全部点击区域
 

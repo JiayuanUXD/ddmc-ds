@@ -1894,13 +1894,13 @@
       "baselineHash": "a9d76a22f1198ba03f72058189c3f4be7830f7f0195fb84d57cf3d712fe2294e",
       "pixelWidth": 274,
       "pixelHeight": 594,
-      "webpHash": "2c4ab4d44b1d0b58a5273dcb6dbafca1979c4168891a1a841686b43018b482c1",
+      "webpHash": "3d717d2bba52e741e0182f316f3c25e8afcc71560b8b8c77d043b5290b45a499",
       "dark": {
         "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-category-tabs-default-dark-chromium-darwin.png",
         "baselineHash": "9aaaab410f9c7fa8fd0a84a3553174cb311e42c5d3461e0970532a0e51d34fa2",
         "pixelWidth": 274,
         "pixelHeight": 594,
-        "webpHash": "2c715566b686c8fdce23d937436f71f81ad7f47e4d7dbe0d1574282e8cb7e3e2"
+        "webpHash": "71060bfd02e900cc21ef49849d3d08e26dcd948294a5636b0f86ac243f604dc0"
       }
     },
     "FrenzyCountdown": {

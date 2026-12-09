@@ -37,4 +37,6 @@ import { FrenzyCountdown } from '@ddmc-ds/biz'
 
 ## 已登记、尚未使用的设计变量
 
-`frenzy-countdown.digit-bg`：保留原设计取值的覆盖记录，当前数字底直接复用价格红语义。
+| 变量 | 取值 | 用途 |
+|---|---|---|
+| `frenzy-countdown.digit-bg` | `#FF3133` | 原稿覆盖记录，当前直接复用价格红语义 |

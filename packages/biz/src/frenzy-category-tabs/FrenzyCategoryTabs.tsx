@@ -27,7 +27,7 @@ export function FrenzyCategoryTabs({ items, value, defaultValue, defaultExpanded
  return <div ref={root} {...componentMarkers(frenzyCategoryTabsMeta)} style={{ position: 'relative', width: '100%', maxWidth: '100%', height: vars.frenzySection.tabHeight, background: vars.color.bg.card, borderTopLeftRadius: vars.radius.card, borderTopRightRadius: vars.radius.card }}>
   <nav aria-label="商品分类" style={{ display: 'flex', alignItems: 'flex-start', paddingLeft: vars.space['9'], height: '100%' }}>
    <div style={{ display: 'flex', overflowX: 'auto', flex: 1, minWidth: 0 }}>{items.map(e => item(e, false))}</div>
-   <OptionalPressable aria-label="展开全部分类" aria-expanded={expanded} aria-controls={id} onPress={onChange && (() => setExpanded(true))} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: vars.frenzySection.expandWidth, height: vars.size['36'], flexShrink: 0, background: vars.color.bg.card }}><Icon name="Spread" size={16} /></OptionalPressable>
+   <OptionalPressable aria-label="展开全部分类" className="text-center" aria-expanded={expanded} aria-controls={id} onPress={onChange && (() => setExpanded(true))} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: vars.frenzySection.expandWidth, height: vars.size['36'], flexShrink: 0, background: vars.color.bg.card }}><Icon name="Spread" size={16} /></OptionalPressable>
   </nav>
   {expanded && mounted && <CategoryPanel anchor={root} id={id} close={close}>{items.map(e => item(e, true))}</CategoryPanel>}
  </div>

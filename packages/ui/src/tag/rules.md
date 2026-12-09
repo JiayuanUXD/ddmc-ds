@@ -145,7 +145,6 @@ ProductImageTag 的六色标签组件已于 2026-11-05 删除：未核实其六�
 | `product-image-tag.bg-orange` | `#FF6B35` | 历史普查覆盖，来源待核实 |
 | `product-image-tag.bg-pink` | `#FF4D7E` | 历史普查覆盖，来源待核实 |
 | `product-image-tag.bg-yellow` | `#FFBB33` | 历史普查覆盖，来源待核实 |
-| `product-image-tag.border-gray` | `#D9D9D9` | 历史普查覆盖，来源待核实 |
 | `product-image-tag.border-red` | `#FF4D4F` | 历史普查覆盖，来源待核实 |
 | `product-image-tag.text` | `10px/10px · 字重 500` | 历史普查覆盖，来源待核实 |
 | `product-image-tag.text-gray` | `#8C8C8C` | 历史普查覆盖，来源待核实 |

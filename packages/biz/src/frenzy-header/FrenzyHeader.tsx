@@ -18,7 +18,7 @@ export function FrenzyHeader({ badge, onBackPress, onCartPress, onSharePress, on
    <img src={brand} alt="今日疯抢 特价爆款 一网打尽" style={{ display: 'block', minWidth: 0, maxWidth: '100%', flexShrink: 1, objectFit: 'contain', objectPosition: 'left' }} />
   </div>
   <div style={{ display: 'flex', gap: vars.space['9'], flexShrink: 0 }}>
-   {([{ label: '购物车', icon: 'Cart2', action: onCartPress }, { label: '分享', icon: 'Share2', action: onSharePress }, { label: '更多', icon: 'More', action: onMorePress }] as const).map(item => <OptionalPressable key={item.label} aria-label={item.label} onPress={item.action} className="hit-area-min-y" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: vars.size['30'], height: vars.size['30'] }}><Icon name={item.icon} size={24} className="icon-inverse" />{item.label === '购物车' && badge && <span style={{ position: 'absolute', right: 0, top: 0 }}><Badge {...badge} /></span>}</OptionalPressable>)}
+   {([{ label: '购物车', icon: 'Cart2', action: onCartPress }, { label: '分享', icon: 'Share2', action: onSharePress }, { label: '更多', icon: 'More', action: onMorePress }] as const).map(item => <OptionalPressable key={item.label} aria-label={item.label} onPress={item.action} className="hit-area-min-y text-center" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: vars.size['30'], height: vars.size['30'] }}><Icon name={item.icon} size={24} className="icon-inverse" />{item.label === '购物车' && badge && <span style={{ position: 'absolute', right: 0, top: 0 }}><Badge {...badge} /></span>}</OptionalPressable>)}
   </div>
  </nav>
 }
