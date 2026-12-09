@@ -1,6 +1,7 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { OptionalPressable } from '@ddmc-ds/ui'
+import { FrenzyCategoryTabs } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import { frenzyDealListDef } from './frenzy-deal-list.contract.js'
 
@@ -19,41 +20,7 @@ export const frenzyDealListBlock = defineBlock({
 
     return (
       <div className="bg-card flex flex-col" style={{ paddingBottom: vars.space['16'] }}>
-        <div
-          className="flex items-center overflow-x-auto"
-          style={{
-            paddingLeft: vars.space['12'],
-            paddingRight: vars.space['12'],
-            gap: vars.space['16'],
-            borderBottom: `${vars.size['1']} solid ${vars.color.border.divider}`,
-            scrollbarWidth: 'none',
-          }}
-        >
-          {props.tabs.map((tab) => {
-            const active = tab.key === props.activeTab
-            return (
-              <OptionalPressable
-                key={tab.key}
-                onPress={onTabChange && (() => onTabChange({ key: tab.key }))}
-                className="flex shrink-0 flex-col items-center justify-between text-center cursor-pointer"
-                style={{ minWidth: vars.size['44'], height: vars.size['44'], paddingTop: vars.space['10'] }}
-              >
-                <span className={active ? 'type-header-14 text-price' : 'type-standard-14 text-secondary'}>
-                  {tab.label}
-                </span>
-                <span
-                  aria-hidden="true"
-                  style={{
-                    width: vars.size['24'],
-                    height: vars.size['2'],
-                    borderRadius: vars.radius.full,
-                    backgroundColor: active ? vars.color.price.default : 'transparent',
-                  }}
-                />
-              </OptionalPressable>
-            )
-          })}
-        </div>
+        {props.tabs.length > 0 && <FrenzyCategoryTabs items={props.tabs} value={props.activeTab} onChange={onTabChange} />}
 
         <div className="flex flex-col" style={{ padding: vars.space['12'], gap: vars.space['14'] }}>
           {displayDeals.map((deal) => (

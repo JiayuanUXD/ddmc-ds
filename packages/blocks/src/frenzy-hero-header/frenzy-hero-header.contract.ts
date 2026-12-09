@@ -25,7 +25,7 @@ export const frenzyHeroHeaderDef = blockDef({
   label: '今日疯抢会场页头',
   version: '1.0.0',
   status: 'draft',
-  summary: '今日疯抢会场红底主视觉头图、订阅按钮、任务提示条与「省心价·闭眼买」横滑爆品卡',
+  summary: '复用已确认的疯抢标题栏、翻牌入口、更多菜单订阅与「省心价·闭眼买」横滑爆品卡',
   source: 'packages/blocks/src/frenzy-hero-header',
   figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:78288' },
   props: frenzyHeroHeaderProps,

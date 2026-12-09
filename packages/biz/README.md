@@ -24,9 +24,9 @@ DDMC 设计系统的业务组件包，共 36 个业务组件，完整清单以 `
 | `frenzy-countdown` | 共享 | 楼层 `frenzy-flash-sale`、`frenzy-mind-price`（经公共布局 `frenzy-floor.tsx`） |
 | `frenzy-product-card` | 共享 | 楼层 `frenzy-flash-sale`、`frenzy-mind-price`（经公共布局 `frenzy-floor.tsx`） |
 | `frenzy-section-title` | 共享 | 楼层 `frenzy-flash-sale`、`frenzy-mind-price`（经公共布局 `frenzy-floor.tsx`） |
-| `frenzy-category-tabs` | 内部零件 | 文档站疯抢预览，待接入楼层 |
-| `frenzy-flip-entry` | 内部零件 | 文档站疯抢预览，待接入楼层 |
-| `frenzy-header` | 内部零件 | 文档站疯抢预览，待接入楼层 |
+| `frenzy-category-tabs` | 楼层专用 | 楼层 `frenzy-deal-list` |
+| `frenzy-flip-entry` | 楼层专用 | 楼层 `frenzy-hero-header` |
+| `frenzy-header` | 楼层专用 | 楼层 `frenzy-hero-header` |
 | `cart-gift-card` | 共享 | 楼层 `cart-exchange`、`cart-frequent-purchase`、`cart-item-group`、`cart-settle-bar` |
 | `cart-product-card` | 共享 | 楼层 `cart-exchange`、`cart-frequent-purchase`、`cart-item-group`、`cart-settle-bar`；业务组件 `cart-benefit-card`、`cart-gift-card` |
 | `cart-recommendations` | 共享 | 楼层 `cart-frequent-purchase`、`cart-item-group` |
@@ -58,9 +58,9 @@ DDMC 设计系统的业务组件包，共 36 个业务组件，完整清单以 `
 | `price-text-tag` | 内部零件 | 业务组件 `today-frenzy` |
 | `search-product-card` | 内部零件 | 业务组件 `search-promotion-card` |
 
-合计：共享 10、楼层专用 19、内部零件 7。
+合计：共享 10、楼层专用 22、内部零件 4。
 
-疯抢标题栏、翻牌入口和分类目前由文档站示例组合使用，尚未接入实际楼层；归属检查会提示这三项，待设计负责人确认与主分支新增会场楼层的整合方式。
+疯抢标题栏与翻牌入口接入会场页头，分类组件接入单列商品流；复用姚映映已确认的组件样式，订阅操作保留在标题栏“更多”菜单内。
 
 **新增业务组件的规则**（设计负责人 2026-12-05 定，同写在 AGENTS.md）：只有一个楼层要用的零件，放在那个楼层的目录里，不放进业务组件层；等第二个楼层要用它，再搬进业务组件层，并在上表加一行。这样业务组件层里的组件都是真正被共享的。已有的「楼层专用」组件不搬：搬动会改包的导出路径、截图基准和 museai 的引用，收益很小，等有明确需要再说。
 

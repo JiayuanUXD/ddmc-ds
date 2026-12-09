@@ -18,6 +18,6 @@ export function FrenzyFlipEntry({ message = '没有次数了，去做任务赚�
    <span style={{ font: vars.text.standard['14'], color: vars.frenzyChrome.taskText, whiteSpace: 'nowrap' }}>还需浏览 <span style={{ color: vars.frenzyChrome.taskHighlight }}>{Math.max(0, remainingSeconds)}秒</span> 即可翻牌</span>
    <div role="progressbar" aria-label="浏览任务进度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progressPercent)} style={{ width: vars.frenzyChrome.taskWidth, maxWidth: '100%', height: vars.size['3'], background: vars.frenzyChrome.taskTrack, borderRadius: vars.radius.full, overflow: 'hidden' }}><div style={{ width: `${progressPercent}%`, height: '100%', background: vars.color.price.default, borderRadius: vars.radius.full }} /></div>
   </div>}</div>
-  <OptionalPressable onPress={onActivityPress} className="hit-area-min-y" style={{ flexShrink: 0, borderRadius: vars.radius.full, backgroundImage: vars.frenzyChrome.buttonBg, color: vars.color.text.inverse, padding: `${vars.space['5']} ${vars.space['9']}`, font: vars.button.labelMd }}>{actionText}</OptionalPressable>
+  <OptionalPressable onPress={onActivityPress} className="hit-area-min-y relative" style={{ flexShrink: 0, borderRadius: vars.radius.full, backgroundImage: vars.frenzyChrome.buttonBg, color: vars.color.text.inverse, padding: `${vars.space['5']} ${vars.space['9']}`, font: vars.button.labelMd }}>{actionText}</OptionalPressable>
  </div>
 }

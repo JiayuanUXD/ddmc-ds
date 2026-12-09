@@ -14,7 +14,7 @@ export interface FrenzyHeaderProps {
 export function FrenzyHeader({ badge, onBackPress, onCartPress, onSharePress, onMorePress }: FrenzyHeaderProps) {
  return <nav {...componentMarkers(frenzyHeaderMeta)} aria-label="疯抢频道导航" style={{ width: '100%', height: vars.navBar.height, boxSizing: 'border-box', paddingLeft: vars.space['9'], paddingRight: vars.space['12'], display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: vars.space['3'], background: vars.color.price.default }}>
   <div style={{ display: 'flex', alignItems: 'center', gap: vars.space['6'], minWidth: 0 }}>
-   <OptionalPressable aria-label="返回" onPress={onBackPress} className="hit-area-min-y"><Icon name="Left 2" size={24} className="icon-inverse" /></OptionalPressable>
+   <OptionalPressable aria-label="返回" onPress={onBackPress} className="hit-area-min-y relative"><Icon name="Left 2" size={24} className="icon-inverse" /></OptionalPressable>
    <img src={brand} alt="今日疯抢 特价爆款 一网打尽" style={{ display: 'block', minWidth: 0, maxWidth: '100%', flexShrink: 1, objectFit: 'contain', objectPosition: 'left' }} />
   </div>
   <div style={{ display: 'flex', gap: vars.space['9'], flexShrink: 0 }}>

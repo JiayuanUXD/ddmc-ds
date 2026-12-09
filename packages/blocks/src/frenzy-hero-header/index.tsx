@@ -1,7 +1,7 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
-import { HeaderIconButton } from '../header-parts.js'
+import { Icon, Menu, OptionalPressable } from '@ddmc-ds/ui'
+import { FrenzyHeader, FrenzyFlipEntry, type FrenzyHeaderProps } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import { frenzyHeroHeaderDef } from './frenzy-hero-header.contract.js'
 
@@ -18,73 +18,27 @@ export const frenzyHeroHeaderBlock = defineBlock({
     return (
       <div
         className="flex flex-col"
+        aria-label={props.title}
         style={{
           paddingTop: vars.statusBar.height,
           paddingBottom: vars.space['12'],
-          background: vars.gradient.promoRed,
+          background: vars.color.price.default,
           gap: vars.space['8'],
         }}
       >
-        <div
-          className="flex items-center justify-between"
-          style={{
-            height: vars.size['44'],
-            paddingLeft: vars.space['3'],
-            paddingRight: vars.space['3'],
-          }}
-        >
-          <div className="flex items-center" style={{ gap: vars.space['6'] }}>
-            <HeaderIconButton label="返回" icon="Left 2" tone="inverse" onPress={onBack && (() => onBack())} />
-
-            <span className="type-header-20 text-inverse">{props.title}</span>
-
-            <OptionalPressable
-              onPress={onSubscribeToggle && (() => onSubscribeToggle())}
-              className="hit-area-min-y relative bg-card flex items-center justify-center text-center type-header-11 text-price cursor-pointer"
-              style={{
-                borderRadius: vars.radius.full,
-                height: vars.size['24'],
-                paddingLeft: vars.space['10'],
-                paddingRight: vars.space['10'],
-              }}
-            >
-              {props.subscribed ? '已订阅' : '+ 订阅'}
-            </OptionalPressable>
-          </div>
-
-          <div className="flex shrink-0 items-center">
-            <HeaderIconButton label="分享" icon="Share2" tone="inverse" shrink={false} onPress={onSharePress && (() => onSharePress())} />
-            <HeaderIconButton label="购物车" icon="Cart2" tone="inverse" shrink={false} onPress={onCartPress && (() => onCartPress())} />
-          </div>
-        </div>
-
-        <div style={{ paddingLeft: vars.space['9'], paddingRight: vars.space['9'] }}>
-          <div
-            className="bg-card flex items-center justify-between"
-            style={{
-              borderRadius: vars.radius.full,
-              paddingLeft: vars.space['12'],
-              paddingRight: vars.space['6'],
-              paddingTop: vars.space['6'],
-              paddingBottom: vars.space['6'],
-              gap: vars.space['8'],
-            }}
-          >
-            <span className="type-standard-12 text-primary flex-1 min-w-0 truncate">{props.noticeText}</span>
-            <OptionalPressable
-              onPress={onNoticeAction && (() => onNoticeAction())}
-              className="hit-area-min-y relative flex shrink-0 items-center justify-center text-center type-header-11 text-inverse cursor-pointer"
-              style={{
-                background: vars.gradient.promoRedStrong,
-                borderRadius: vars.radius.full,
-                height: vars.size['24'],
-                paddingLeft: vars.space['10'],
-                paddingRight: vars.space['10'],
-              }}
-            >
-              {props.noticeActionText}
-            </OptionalPressable>
-          </div>
+        <ChannelHeader
+          subscribed={props.subscribed}
+          onSubscribeToggle={onSubscribeToggle && (() => onSubscribeToggle())}
+          onBackPress={onBack && (() => onBack())}
+          onSharePress={onSharePress && (() => onSharePress())}
+          onCartPress={onCartPress && (() => onCartPress())}
+        />
+        <div className="flex justify-center" style={{ paddingLeft: vars.space['9'], paddingRight: vars.space['9'] }}>
+          <FrenzyFlipEntry
+            message={props.noticeText}
+            actionText={props.noticeActionText}
+            onActivityPress={onNoticeAction && (() => onNoticeAction())}
+          />
         </div>
 
         <div
@@ -159,3 +113,18 @@ export const frenzyHeroHeaderBlock = defineBlock({
 })
 
 export default frenzyHeroHeaderBlock
+
+/** Preserve the existing subscription action in the channel navigation's More menu. */
+function ChannelHeader({ subscribed, onSubscribeToggle, ...navigation }: FrenzyHeaderProps & { subscribed: boolean; onSubscribeToggle?: () => void }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  return <>
+    <FrenzyHeader {...navigation} onMorePress={onSubscribeToggle && (() => setMenuOpen(true))} />
+    {menuOpen && <Menu
+      visible
+      ariaLabel="疯抢更多操作"
+      items={[{ key: 'subscribe', label: subscribed ? '取消开抢提醒' : '订阅开抢提醒' }]}
+      onClose={() => setMenuOpen(false)}
+      onSelect={onSubscribeToggle && (() => { setMenuOpen(false); onSubscribeToggle() })}
+    />}
+  </>
+}

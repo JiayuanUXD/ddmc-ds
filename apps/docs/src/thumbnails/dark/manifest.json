@@ -246,12 +246,12 @@
   },
   "FrenzyDealList": {
     "width": 390,
-    "height": 303,
+    "height": 306,
     "fillsScreen": false
   },
   "FrenzyHeroHeader": {
     "width": 390,
-    "height": 412,
+    "height": 410,
     "fillsScreen": false
   },
   "FrenzyPriceTag": {

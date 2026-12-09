@@ -811,32 +811,32 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-deal-list-default-chromium-darwin.png",
       "demoHash": "970bca5d3811ae3955e67482143421026f098df7a3bcc99286fcdd84cf00eb61",
-      "baselineHash": "8c5fe45714457026822520c020907a435cb94b88a3f2d6b270114f3f3a0e68b4",
-      "pixelWidth": 765,
+      "baselineHash": "a2824b29199806dbd785a6b2bf85af0b2f83204fcbb6fb218c00558c622c9e9f",
+      "pixelWidth": 757,
       "pixelHeight": 594,
-      "webpHash": "aaa86095b707bd70c7cb9053167121fae01e0d2a37d8de5c239fc3a8921bbaab",
+      "webpHash": "f55268702f29ea3869a7c26a8606f81d360f1bcd39f6e4c3a48edb8285455304",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-deal-list-default-dark-chromium-darwin.png",
-        "baselineHash": "74173f73258c6ad19517ccb88de45a66c64396c5d3d0b2f4ff6bb791403929ae",
-        "pixelWidth": 765,
+        "baselineHash": "f0fcefd584e8ce0ef4ad7adbc1afa19505fd2dbd7671d428e44fecf8c55cfa01",
+        "pixelWidth": 757,
         "pixelHeight": 594,
-        "webpHash": "72dc4d354a524c8c00d8b10509fba66dcec143ba55c12d30472ea450b679d173"
+        "webpHash": "e96128a12a0dada594122a35be75b59df21b992bad7fc1243e0d5c53de778286"
       }
     },
     "FrenzyHeroHeader": {
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-hero-header-default-chromium-darwin.png",
       "demoHash": "71a7e34fa52c92178239f150357e9729de4467640c4790559122788af0db5a0d",
-      "baselineHash": "3b3868c21d186cb00f4d5767042c1149f28ac76898f2ccf0cf3e26228bc58edd",
-      "pixelWidth": 562,
+      "baselineHash": "7231ae9e3bd852426d9f030693de2bb94fd0a477e83e8d3474f9d99da515ccd3",
+      "pixelWidth": 565,
       "pixelHeight": 594,
-      "webpHash": "c75199cf45e2fdebd0735297506867458e39b39fb61586862fa0d43c4c6d4ffd",
+      "webpHash": "bb5684c451ce365cf1973a56698253721befafae21b999c5210e82fbb5ed00cf",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-hero-header-default-dark-chromium-darwin.png",
-        "baselineHash": "59cba90305cc8abc20c0bbbadb7418972e8b266f4c7f8a93cc189f69d0f87021",
-        "pixelWidth": 562,
+        "baselineHash": "83faeef1e25d61dca20aa324bd091c908549938b2cad25b0a68b0622cb9c6fd7",
+        "pixelWidth": 565,
         "pixelHeight": 594,
-        "webpHash": "d0c5ffff1e9677501e954fd8a91b83efe4edd34a79efbb610a9c4617e2bab8c6"
+        "webpHash": "d40739e6561a4f995be0ffb4190bf3320a79529d061b0cffb57da4faa1cb0a18"
       }
     },
     "FrenzyPriceTag": {
