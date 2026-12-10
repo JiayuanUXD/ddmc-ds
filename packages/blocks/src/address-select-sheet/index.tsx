@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Button, Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Button, Icon, OptionalPressable, Tag } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { addressSelectSheetDef } from './address-select-sheet.contract.js'
 
@@ -48,28 +48,34 @@ export const addressSelectSheetBlock = defineBlock({
 
             <div className="flex flex-1 min-w-0 flex-col" style={{ gap: vars.space['6'] }}>
               <div className="flex flex-wrap items-center" style={{ gap: vars.space['4'] }}>
-                {item.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className={[
-                      'type-standard-10',
-                      !item.inRange
-                        ? 'bg-page text-tertiary'
-                        : tag === '默认'
-                          ? 'bg-brand text-inverse'
-                          : tag === '常用'
-                            ? 'bg-status-warning-subtle text-primary'
-                            : 'bg-brand-subtle text-brand',
-                    ].join(' ')}
-                    style={{
-                      borderRadius: vars.radius['3'],
-                      paddingLeft: vars.space['4'],
-                      paddingRight: vars.space['4'],
-                    }}
-                  >
-                    {tag}
-                  </span>
-                ))}
+                {item.tags.map((tag) => {
+                  if (!item.inRange) {
+                    return (
+                      <Tag key={tag} size="14" tone={{ bg: 'color.bg.page', text: 'color.text.tertiary' }}>
+                        {tag}
+                      </Tag>
+                    )
+                  }
+                  if (tag === '默认') {
+                    return (
+                      <Tag key={tag} variant="solid" color="green" size="14">
+                        {tag}
+                      </Tag>
+                    )
+                  }
+                  if (tag === '常用') {
+                    return (
+                      <Tag key={tag} size="14" tone={{ bg: 'color.status.warning-subtle', text: 'color.text.primary' }}>
+                        {tag}
+                      </Tag>
+                    )
+                  }
+                  return (
+                    <Tag key={tag} size="14">
+                      {tag}
+                    </Tag>
+                  )
+                })}
                 <span className="type-header-14 text-primary">{item.address}</span>
               </div>
 

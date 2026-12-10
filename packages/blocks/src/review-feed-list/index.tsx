@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable, Tag } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { reviewFeedListDef } from './review-feed-list.contract.js'
 
@@ -58,20 +58,9 @@ export const reviewFeedListBlock = defineBlock({
                       <span className="type-header-14 text-primary">{review.userName}</span>
                       {review.isVip && <Icon name="Vip" size={16} className="text-brand shrink-0" />}
                       {review.tenureTag && (
-                        <span
-                          className="type-standard-10"
-                          style={{
-                            backgroundColor: vars.reviewArea.orangeTagBg,
-                            color: vars.reviewArea.orangeTagText,
-                            borderRadius: vars.radius['3'],
-                            paddingLeft: vars.space['4'],
-                            paddingRight: vars.space['4'],
-                            paddingTop: vars.space['1'],
-                            paddingBottom: vars.space['1'],
-                          }}
-                        >
+                        <Tag size="14" tone={{ bg: 'review-area.orange-tag-bg', text: 'review-area.orange-tag-text' }}>
                           {review.tenureTag}
-                        </span>
+                        </Tag>
                       )}
                     </div>
 
@@ -91,35 +80,15 @@ export const reviewFeedListBlock = defineBlock({
                       </div>
 
                       {review.repurchaseTag && (
-                        <span
-                          className="type-standard-10 text-brand bg-brand-subtle"
-                          style={{
-                            borderRadius: vars.radius['3'],
-                            paddingLeft: vars.space['4'],
-                            paddingRight: vars.space['4'],
-                            paddingTop: vars.space['1'],
-                            paddingBottom: vars.space['1'],
-                          }}
-                        >
+                        <Tag size="14">
                           {review.repurchaseTag}
-                        </span>
+                        </Tag>
                       )}
 
                       {review.tasterTag && (
-                        <span
-                          className="type-standard-10"
-                          style={{
-                            backgroundColor: vars.reviewArea.orangeTagBg,
-                            color: vars.reviewArea.orangeTagText,
-                            borderRadius: vars.radius['3'],
-                            paddingLeft: vars.space['4'],
-                            paddingRight: vars.space['4'],
-                            paddingTop: vars.space['1'],
-                            paddingBottom: vars.space['1'],
-                          }}
-                        >
+                        <Tag size="14" tone={{ bg: 'review-area.orange-tag-bg', text: 'review-area.orange-tag-text' }}>
                           {review.tasterTag}
-                        </span>
+                        </Tag>
                       )}
                     </div>
                   </div>
