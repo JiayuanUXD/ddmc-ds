@@ -91,6 +91,11 @@ describe('per-page 打包不应该带上页面没用到的楼层（C1）', () =>
     expect(html.includes('底部加购栏')).toBe(true)
   })
 
+  // 设计变量也按页裁剪（vars-treeshake.ts）：这一页用不到的组件，它们的变量名（JS 映射与 CSS 声明）一个都不该带上
+  it('不带用不到的组件的设计变量（个人页页头、今日疯抢、文档站）', () => {
+    expect(html.match(/--(profile-header|today-frenzy|docs)-[\w-]+/g) ?? []).toEqual([])
+  })
+
   for (const { type, label } of UNUSED_BLOCKS) {
     // 用 .includes() 再包一层 expect(...).toBe(false)，而不是 expect(html).not.toContain(...)：
     // 断言失败时 vitest 只需要打印两个布尔值的 diff，不会把整份几百 KB 的单文件 HTML（内联了全部

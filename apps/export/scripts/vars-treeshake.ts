@@ -1,5 +1,5 @@
 // 导出页用：把 `@ddmc-ds/tokens` 的整包 `vars` 拆成按顶层命名空间（`vars.<ns>`）独立导出，
-// 让 Rollup 在单文件构建时摇掉本页未用到的设计变量命名空间。
+// 让 Rollup 在单文件构建时摇掉本页未用到的设计变量命名空间。所有命名空间一视同仁，新增组件变量不用来这里登记。
 //
 // 这样 `css-variables.ts` 才能进一步把未用到的 `--*` 自定义属性声明从 `<style>` 中剪掉
 // （此前因 JS 里保留整份 `vars` 映射，几乎所有 `--*` 都被判定为已引用）。
@@ -12,9 +12,6 @@ import type { Plugin } from 'vite'
 
 const VAR_PREFIX = '__ddmc_var_'
 const ALL_TOP_LEVEL_KEYS = new Set(Object.keys(vars))
-// 保留给 `export.test.ts` 的「模拟摇树后重剪」守卫：把文档站专属 `docs` 与搜索组件群 `search*` 拆成按需摇树，
-// 既为首页导出留出充足体积余量，也让现有未改动的摇树守卫继续成立。
-const SPLIT_KEYS = new Set(Object.keys(vars).filter((key) => key === 'docs' || key.startsWith('search')))
 const TOKENS_ENTRY = resolve(fileURLToPath(new URL('../../../packages/tokens/dist/index.js', import.meta.url)))
 
 interface TextEdit {
@@ -32,6 +29,12 @@ function applyEdits(source: string, edits: TextEdit[]): string {
   return out
 }
 
+/**
+ * 把设计变量入口里的 `export const vars = {…}` 改写成：每个命名空间一个具名导出，`vars` 只是把它们再拼起来。
+ * 组件代码里的 `vars.<ns>` 由下面的 `rewriteVarsAccess` 改成直接引用具名导出，`vars` 没人引用时整个对象连同
+ * 用不到的命名空间一起被摇掉；万一有整体用法（`Object.values(vars)`、`vars[name]`）没改写到，`vars` 里仍是全部
+ * 命名空间，只是少省一点，不会缺变量。
+ */
 function rewriteTokensModule(): string {
   const raw = readFileSync(TOKENS_ENTRY, 'utf8')
   const sf = ts.createSourceFile(TOKENS_ENTRY, raw, ts.ScriptTarget.ESNext, true, ts.ScriptKind.JS)
@@ -39,24 +42,16 @@ function rewriteTokensModule(): string {
   for (const stmt of sf.statements) {
     if (!ts.isVariableStatement(stmt)) continue
     for (const decl of stmt.declarationList.declarations) {
-      if (ts.isIdentifier(decl.name) && decl.name.text === 'vars' && decl.initializer) {
-        const splitKeys = [...SPLIT_KEYS].sort()
-        const restVars = Object.fromEntries(
-          Object.entries(vars as Record<string, unknown>).filter(([key]) => !SPLIT_KEYS.has(key)),
-        )
-        const lines = splitKeys.map(
-          (key) => `export const ${VAR_PREFIX}${key} = ${JSON.stringify((vars as Record<string, unknown>)[key])};`,
-        )
-        const fallback = `export const vars = ${JSON.stringify(restVars)};`
-        edits.push({
-          start: stmt.getStart(sf),
-          end: stmt.getEnd(),
-          replacement: [...lines, fallback].join('\n'),
-        })
-      }
+      if (!ts.isIdentifier(decl.name) || decl.name.text !== 'vars' || !decl.initializer) continue
+      const entries = Object.entries(vars as Record<string, unknown>)
+      const lines = entries.map(([key, value]) => `export const ${VAR_PREFIX}${key} = ${JSON.stringify(value)};`)
+      const composed = entries.map(([key]) => `${JSON.stringify(key)}: ${VAR_PREFIX}${key}`).join(', ')
+      edits.push({ start: stmt.getStart(sf), end: stmt.getEnd(), replacement: [...lines, `export const vars = {${composed}};`].join('\n') })
     }
   }
-  return edits.length > 0 ? applyEdits(raw, edits) : raw
+  // 改写不到说明产物写法变了：直接中止，否则按页裁剪悄悄失效，首页会超预算
+  if (edits.length === 0) throw new Error(`按页裁剪设计变量没有生效：在 ${TOKENS_ENTRY} 里找不到 export const vars`)
+  return applyEdits(raw, edits)
 }
 
 function isPropertyNamePosition(node: ts.Identifier): boolean {
@@ -124,7 +119,7 @@ export function rewriteVarsAccess(code: string, id: string): string | null {
   if (hasShadowingDeclaration(sf, localName, varsImport)) return null
 
   const usedKeys = new Set<string>()
-  let usesRestVars = false
+  let usesWholeVars = false
   const edits: TextEdit[] = []
 
   const visit = (node: ts.Node): void => {
@@ -133,17 +128,13 @@ export function rewriteVarsAccess(code: string, id: string): string | null {
       const parent = node.parent
       if (ts.isPropertyAccessExpression(parent) && parent.expression === node) {
         const key = parent.name.text
-        if (SPLIT_KEYS.has(key)) {
+        if (ALL_TOP_LEVEL_KEYS.has(key)) {
           usedKeys.add(key)
           edits.push({ start: parent.getStart(sf), end: parent.getEnd(), replacement: `${VAR_PREFIX}${key}` })
           return
         }
-        if (ALL_TOP_LEVEL_KEYS.has(key)) {
-          usesRestVars = true
-          return
-        }
       }
-      usesRestVars = true
+      usesWholeVars = true
       return
     }
     ts.forEachChild(node, visit)
@@ -157,7 +148,7 @@ export function rewriteVarsAccess(code: string, id: string): string | null {
   const importReplacements = [...usedKeys].sort().map((key) => `${VAR_PREFIX}${key}`)
   const allSpecs = [
     ...otherSpecs,
-    ...(usesRestVars ? [varsImport.getText(sf)] : []),
+    ...(usesWholeVars ? [varsImport.getText(sf)] : []),
     ...importReplacements,
   ]
   edits.push({
