@@ -14,6 +14,7 @@ import { START_GROUPS } from '../data/start-order.js'
 import { statusLabel } from '../data/status.js'
 import { TOKEN_CATEGORIES } from '../data/token-categories.js'
 import { DocsIcon } from '../icons/DocsIcon.js'
+import { prefetchRoute } from './route-loaders.js'
 import { sectionOf } from './sections.js'
 
 export interface SidebarProps {
@@ -32,7 +33,14 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 
 function Item({ to, end, onNavigate, children }: { to: string; end?: boolean; onNavigate?: () => void; children: ReactNode }) {
   return (
-    <NavLink to={to} end={end} className="docs-nav-link docs-text-nav" onClick={onNavigate}>
+    <NavLink
+      to={to}
+      end={end}
+      className="docs-nav-link docs-text-nav"
+      onClick={onNavigate}
+      onPointerEnter={() => prefetchRoute(to)}
+      onFocus={() => prefetchRoute(to)}
+    >
       {children}
     </NavLink>
   )

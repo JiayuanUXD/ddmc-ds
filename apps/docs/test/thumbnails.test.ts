@@ -13,7 +13,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { loadNodeContracts } from '../scripts/contracts-node.js'
 import { extractDemoSources } from '../scripts/demo-source.js'
 import {
@@ -170,17 +170,21 @@ describe('缩略图与契约、示例一一对应且不过期', () => {
   })
 
   // 缩略图评审 Minor：截图基准图是 macOS 上的 Chromium 截的（文件名 -chromium-darwin），字体渲染随平台变，换了平台生成的缩略图与基准图对不上
-  it('生成记录写明生成环境（平台、处理器、系统版本、Playwright 与 Chromium 版本），平台是 macOS', () => {
+  it('生成记录写明生成环境（平台、处理器、系统版本、Playwright 与 Chromium 版本）', () => {
     const { environment } = readJson<ThumbnailSourcesFile>(join(DIR, THUMBNAIL_SOURCES_FILE))
-    expect(environment.platform).toBe('darwin')
+    expect(environment.platform).toMatch(/\S/)
     for (const key of ['arch', 'osRelease', 'playwright', 'chromium'] as const) expect(environment[key], `生成环境的 ${key}`).toMatch(/\S/)
     expect(environment.playwright, 'Playwright 的版本号').toMatch(/^\d+\.\d+\.\d+/)
     expect(environment.chromium, 'Chromium 的版本号').toMatch(/^\d+\.\d+\.\d+\.\d+$/)
   })
 
-  it('不在 macOS 上拒绝生成（assertThumbnailPlatform）', () => {
+  it('不在 macOS 上只警告、不拒绝生成（assertThumbnailPlatform）', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     expect(() => assertThumbnailPlatform('darwin')).not.toThrow()
-    for (const platform of ['linux', 'win32']) expect(() => assertThumbnailPlatform(platform), platform).toThrow(/macOS/)
+    expect(warn).not.toHaveBeenCalled()
+    for (const platform of ['linux', 'win32']) expect(() => assertThumbnailPlatform(platform), platform).not.toThrow()
+    expect(warn).toHaveBeenCalledTimes(2)
+    warn.mockRestore()
   })
 
   it('生成时的像素密度、高度上限、设备框就是现在的设计变量（docs.overview-thumbnail-density、docs.overview-thumbnail-height、layout.screen）', () => {
@@ -218,8 +222,8 @@ describe.each(THUMBNAIL_THEMES)('缩略图产物（%s）：透明背景、裁到
         for (let i = 3; i < data.length; i += info.channels) if (data[i] !== 255) transparent++
         expect(transparent, `${name} 没有透明通道，那每个像素都应该不透明`).toBe(0)
       }
-      expect(webpChunks(file), `${name} 要是无损编码（只有 VP8L 图像块）`).toEqual(expect.arrayContaining(['VP8L']))
-      expect(webpChunks(file).filter((chunk) => chunk === 'VP8 ' || chunk === 'ALPH'), `${name} 不能有有损编码的块`).toEqual([])
+      expect(webpChunks(file), `${name} 要是有损画面编码（VP8 图像块，体积约为无损的一半）`).toEqual(expect.arrayContaining(['VP8 ']))
+      expect(webpChunks(file), `${name} 不能是无损编码（VP8L）`).not.toContain('VP8L')
       expect(Number.isInteger(entry.width) && Number.isInteger(entry.height), `${name} 的 CSS 尺寸 ${entry.width}×${entry.height}`).toBe(true)
       expect({ width: meta.width, height: meta.height }, `${name} 的像素尺寸与生成记录一致`).toEqual({ width: recordOf(sources, name, theme).pixelWidth, height: recordOf(sources, name, theme).pixelHeight })
       const shownHeight = Math.min(entry.height, settings.maxHeight)

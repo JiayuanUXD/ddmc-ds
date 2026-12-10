@@ -17,7 +17,7 @@ llms.txt 是文档站给 AI 读的副本：纯文本的 Markdown，没有页面�
 - **本地运行文档站时**：`pnpm docs:dev` 启动后，文件在 `http://localhost:5173/llms.txt`。同一台电脑上、允许访问本机地址的 AI 工具可以直接读它。
 - **文档站放到线上之后**：把「站点地址/llms.txt」交给 AI，网页版聊天工具里直接贴链接就行。
 - **AI 打不开链接时**：打开 `llms-full.txt`，全选复制，贴进对话。
-- **AI 就在仓库里工作时**：不需要 llms.txt，它本来就能读到全部源文件，见 [MCP Server](/start/mcp-server) 里的对照表。
+- **AI 就在仓库里工作时**：不需要 llms.txt，它本来就能读到全部源文件，见 [AGENTS.md](/start/agents-md) 与 [DESIGN.md](/start/design-md)。
 
 ## 内容怎么保持最新
 

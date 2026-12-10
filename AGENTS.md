@@ -29,10 +29,10 @@ Claude Code 通过 `CLAUDE.md` 读到本文件，其它工具直接读本文件�
 | `packages/blocks/src/<kebab>/` | 楼层与骨架（页面模板） |
 | `packages/page/` | 页面配置的结构定义、校验、渲染与 AI 生成 |
 | `content/pages/<id>/page.json` | 21 个页面配置 |
-| `.claude/skills/ddmc-prototype/` | 技能包：做高保真页面原型的流程。用户要做、改页面原型时，先读 `.claude/skills/ddmc-prototype/SKILL.md`，照它的步骤做 |
 | `apps/docs/` | 文档站；`apps/export/` 单文件 HTML 导出 |
 | `docs/guides/` | 指南（文档站「指南」栏目） |
 | `docs/quick-start/` | 快速入门文章（文档站「快速入门」栏目，纯 Markdown）；顺序与分组登记在 `apps/docs/src/data/start-order.ts` |
+| `DESIGN.md` | 面向 AI 的视觉与主题契约（语义颜色、排版、间距、圆角、暗黑模式与 Do/Don't 规则） |
 | `governance/` | 治理：普查、待确认项、决定；JSON 只能由治理命令行写 |
 | `tools/` | 普查、治理、结构守卫、写死数值检查、门禁脚本 |
 | `docs/superpowers/` | 过程记录（方案、计划、验收记录、证据）：除 `README.md` 外都被忽略，不入库；以前的记录在哪里见那份 `README.md` |

@@ -3,5 +3,5 @@
   "compilerOptions": {
     "types": ["node", "vite/client"]
   },
-  "include": ["build.ts", "block-rules.ts", "block-rules.test.ts", "scope-css.ts", "scope-css.test.ts", "entries"]
+  "include": ["build.ts", "publish.ts", "package-manifest.ts", "package-manifest.test.ts", "block-rules.ts", "block-rules.test.ts", "scope-css.ts", "scope-css.test.ts", "entries"]
 }
