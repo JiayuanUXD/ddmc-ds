@@ -3,6 +3,7 @@
 // 这里用真实浏览器点击断言"点了之后界面真的变了"，不再靠 toast 冒充成功。
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
+import { userEvent } from 'vitest/browser'
 import { blocks, type BlockContext } from '../../src/index.js'
 import { categoryViewProps } from '../../src/category-view/category-view.contract.js'
 import { supermarketCategoriesProps } from '../../src/supermarket-categories/supermarket-categories.contract.js'
@@ -221,6 +222,22 @@ describe('SupermarketHero：点后面的小商卡真的切换头图', () => {
     // 回到第一款是继续向左走，不是倒退回原位
     expect(trackShift()).not.toBe(afterOne)
     expect(trackShift()).toContain('-2')
+  })
+
+  it('键盘焦点停在小商卡上时不自动换，移出后继续轮播', async () => {
+    const props = supermarketHeroProps.parse({ autoplayInterval: 800, slides: [slide('a', '第一款'), slide('b', '第二款')] })
+    const screen = await render(<>{blocks.SupermarketHero!.render(props, noHandlerCtx('supermarket-hero-3'))}</>)
+    // 轨道只会往前走：两张时转两次标题会回到原样，要看轨道有没有动过
+    const trackShift = () => screen.container.querySelector<HTMLElement>('[data-part="supermarket-hero-track"]')!.style.transform
+    await userEvent.tab()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: '切换到第二款' }).element())
+    const atFocus = trackShift()
+
+    await new Promise((resolve) => setTimeout(resolve, 2000))
+    expect(trackShift()).toBe(atFocus)
+
+    ;(document.activeElement as HTMLElement).blur()
+    await expect.poll(trackShift, { timeout: 3000 }).not.toBe(atFocus)
   })
 
   it('在卡片一排向右滑：上一张从左边进来', async () => {

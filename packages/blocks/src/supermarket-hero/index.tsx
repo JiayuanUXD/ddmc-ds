@@ -76,6 +76,8 @@ function MiniCard({ slide, active, onSelect, onAdd, onRemind }: { slide: Slide; 
 function SupermarketHero({ slides, autoplay, autoplayInterval, onCardPress, onAdd, onRemind }: HeroProps) {
   const swiper = useRef<SwiperRef>(null)
   const reducedMotion = useReducedMotion()
+  /** 键盘焦点停在头图里（含下面的小商卡）时不自动换，免得正在操作的按钮被换走 */
+  const [keyboardFocus, setKeyboardFocus] = useState(false)
   // 轨道上的虚拟位置，可以一直增减；对总数取余就是当前第几张。这样首尾相接时卡片也是平移过去的
   const [position, setPosition] = useState(0)
   /** 下一次切换往哪边走：1 向左滑出（下一张），-1 向右滑出（上一张）。自动播放、点卡片都是 1 */
@@ -114,6 +116,13 @@ function SupermarketHero({ slides, autoplay, autoplayInterval, onCardPress, onAd
       data-part="supermarket-hero"
       className="relative overflow-hidden"
       style={{ height: vars.supermarketHero.height, '--cart-button-fill': vars.supermarketTheme.cartFill } as CSSProperties}
+      // 小商卡不在轮播组件里面，焦点要在这一层看。只认键盘焦点：点按过卡片后照常轮播
+      onFocus={(event) => {
+        if (event.target.matches(':focus-visible')) setKeyboardFocus(true)
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false)
+      }}
       // 轮播组件只回报第几张，两张时分不出方向：手指移动时先记下来
       onPointerDownCapture={(event) => {
         press.current = { x: event.clientX, y: event.clientY }
@@ -140,7 +149,7 @@ function SupermarketHero({ slides, autoplay, autoplayInterval, onCardPress, onAd
           loop={total > 1}
           stepByGesture
           showIndicator={false}
-          autoplay={autoplay && !reducedMotion && total > 1}
+          autoplay={autoplay && !reducedMotion && !keyboardFocus && total > 1}
           autoplayInterval={autoplayInterval}
           onIndexChange={follow}
         >
