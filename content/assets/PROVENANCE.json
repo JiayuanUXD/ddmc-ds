@@ -740,5 +740,115 @@
     "source": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:217051",
     "renderedAt": null,
     "subject": null
+  },
+  "supermarket/hero-melon.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54866",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/hero-pomelo.jpg": {
+    "source": null,
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/mini-melon.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54873",
+    "renderedAt": null,
+    "subject": "西瓜汁"
+  },
+  "supermarket/mini-pomelo.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54906",
+    "renderedAt": null,
+    "subject": "柚汁"
+  },
+  "supermarket/product-pomelo.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54543",
+    "renderedAt": null,
+    "subject": "柚汁"
+  },
+  "supermarket/product-melon.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54575",
+    "renderedAt": null,
+    "subject": "西瓜汁"
+  },
+  "supermarket/product-pineapple.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54609",
+    "renderedAt": null,
+    "subject": "凤梨梅子"
+  },
+  "supermarket/product-peach.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54642",
+    "renderedAt": null,
+    "subject": "黄桃汁"
+  },
+  "supermarket/product-chips.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54971",
+    "renderedAt": null,
+    "subject": "虾片"
+  },
+  "supermarket/product-peanuts.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54938",
+    "renderedAt": null,
+    "subject": "花生仁"
+  },
+  "supermarket/poster-oat-milk.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54918",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/coupon.png": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:55181",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-recommend.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-drinks.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-wine.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-snacks.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-instant.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-care.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-paper.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-daily.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-organic.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-low-gi.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
   }
 }

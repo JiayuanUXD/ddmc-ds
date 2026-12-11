@@ -2638,6 +2638,156 @@
       "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
       "basis": "figma-api",
       "note": "2026-11-23 使用Figma MCP get_design_context核对实际节点、尺寸和素材。"
+    },
+    {
+      "node": "27004:54862",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "叮咚超市-首页",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54446",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "叮咚超市-点击tab-上滑后",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54865",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "头部大商品",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54866",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "Group 1312321788",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54870",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "Frame 1312322092",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54873",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "14826665185140190954 1",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54906",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "IMG_4435 2",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54913",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "金刚位/Default",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54915",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "信息流",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54918",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "海报",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54937",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "商卡",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54938",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "商品图-双",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54971",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "商品图-双",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54543",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": null,
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54575",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": null,
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54609",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": null,
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54642",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": null,
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54803",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "tab",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54839",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "三级分类",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54835",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "悬浮icon",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:55159",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "title",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:55170",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "tab3/广告位",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:55171",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": null,
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:55181",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "Group 1312321815",
+      "basis": "figma-api"
+    },
+    {
+      "node": "27004:54448",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "Rectangle 34624212",
+      "basis": "figma-api"
     }
   ]
 }

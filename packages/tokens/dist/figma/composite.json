@@ -3147,6 +3147,25 @@
       }
     }
   },
+  "supermarket-header": {
+    "subtitle-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.15}",
+        "lineHeight": "21px",
+        "fontWeight": 400
+      },
+      "$description": "超市页标题右侧副标题 15/21 常规（Figma AJikPirZmrpaP59L6Gqhnn 27004:55163）；语义字号没有 15 这一档。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页头·副标题文字",
+          "provisional": true,
+          "figmaPath": "supermarket-header/subtitle-text"
+        }
+      }
+    }
+  },
   "tabs": {
     "large-text": {
       "$type": "typography",

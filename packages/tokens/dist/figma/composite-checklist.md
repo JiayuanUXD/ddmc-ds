@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（110 个）
+## 文字样式（111 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -71,6 +71,7 @@
 | 榜单 · 类型 | 600 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | search-ranking-card/type-text | 是 |
 | 灵魂菜谱·封面艺术字 | 600 24px/28px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | soul-recipe/cover-text | 是 |
 | 状态栏·时间文字 | 600 17px/22px SF Pro Text, -apple-system, BlinkMacSystemFont, sans-serif，字间距 -0.41px | status-bar/time-text | 是 |
+| 超市页头·副标题文字 | 400 15px/21px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | supermarket-header/subtitle-text | 是 |
 | 选项卡 · 大字未选中 | 400 18px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | tabs/large-text | 是 |
 | 文字·header·10 | 500 10px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/10 | 是 |
 | 文字·header·11 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | text/header/11 | 是 |

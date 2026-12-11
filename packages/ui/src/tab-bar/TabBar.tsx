@@ -89,6 +89,11 @@ function TabBarAssetIcon({ assetKey, selected }: { assetKey: TabBarIconAssetKey;
   )
 }
 
+/** 选中时文字是否转品牌色：个别图标（超市页吉祥物）设计稿里文字不高亮 */
+function labelHighlights(assetKey: TabBarIconAssetKey | undefined): boolean {
+  return !assetKey || TAB_ICON_ASSET_LAYERS[assetKey].highlightLabel !== false
+}
+
 /** `variant:'ai'` 广告位：38×38 渐变圆铺满容器（非绝对定位），
  * "Ai✦" 文字层叠在上面；同一张图不区分选中态（见 rules.md「决策：AI 广告位」）。 */
 function TabBarAIIcon() {
@@ -194,7 +199,7 @@ export function TabBar({ items, value, defaultValue, onChange, showHomeIndicator
                       />
                     )}
                   </span>
-                  <span className={['tab-bar-label', 'type-standard-11', 'whitespace-nowrap', selected ? 'text-brand' : 'text-secondary'].join(' ')}>{item.label}</span>
+                  <span className={['tab-bar-label', 'type-standard-11', 'whitespace-nowrap', selected && labelHighlights(item.iconAsset) ? 'text-brand' : 'text-secondary'].join(' ')}>{item.label}</span>
                 </>
               )}
             </button>

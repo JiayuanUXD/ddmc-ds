@@ -105,10 +105,10 @@ describe('评测用例（eval/cases.json）', () => {
     expect(cases.filter((c) => c.reference === null).length).toBeGreaterThanOrEqual(3)
   })
 
-  it('复刻类每个参考页面只被一条用例用到，21 个页面一个不落', () => {
+  it('复刻类每个参考页面只被一条用例用到，22 个页面一个不落', () => {
     const refs = loadCases().cases.map((c) => c.reference).filter((r): r is string => r !== null)
     expect(new Set(refs).size).toBe(refs.length)
-    expect(refs).toHaveLength(21)
+    expect(refs).toHaveLength(22)
   })
 
   it('能发现写错的用例：未注册的楼层、骨架、不存在的参考页面、范围颠倒、重复 id', () => {
@@ -135,11 +135,11 @@ describe('评测用例（eval/cases.json）', () => {
 })
 
 describe('自检模式', () => {
-  it('用仓库里的参考页面给复刻类用例打分，21 条全部通过，退出码 0', async () => {
+  it('用仓库里的参考页面给复刻类用例打分，22 条全部通过，退出码 0', async () => {
     const lines: string[] = []
     const code = await main([], { log: (s) => lines.push(s), error: (s) => lines.push(`ERR ${s}`) })
     const text = lines.join('\n')
-    expect(text).toContain('共 21 条：通过 21（100%），可渲染 100%，平均得分 100%')
+    expect(text).toContain('共 22 条：通过 22（100%），可渲染 100%，平均得分 100%')
     expect(text).toContain('另有 3 条新页面类用例，自检不打分')
     expect(code).toBe(0)
   })

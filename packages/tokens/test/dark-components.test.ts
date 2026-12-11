@@ -145,6 +145,15 @@ const NOTICE_IMPORTANT_ADDED: Record<string, unknown> = {
   'notice-bar.important-text': '#8A650F',
 }
 
+// 叮咚超市页新增的颜色类组件值
+const SUPERMARKET_ADDED: Record<string, unknown> = {
+  'supermarket-categories.selected': '#F98024',
+  'supermarket-header.chip-active-bg': '#FFF8F2',
+  'supermarket-header.chip-active-text': '#FF7A00',
+  'supermarket-header.tab-indicator': '#FF9633',
+  'supermarket-theme.cart-fill': '#FD840A',
+}
+
 /** D4（组件逐个核对）新增的颜色类组件值：浅色解析值与组件原来用的颜色相同（像素不变），单独钉住 */
 const D4_ADDED: Record<string, unknown> = {
   // 底部导航原来用 bg-page 类（#F5F5F5），夜间稿的底是卡片底，单独登记
@@ -302,10 +311,10 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     expect(colorLike.filter((p) => !COLOR_TYPES.has(lightLeaves.get(p)!.leaf.$type ?? ''))).toEqual(['keyboard.key-shadow', 'switch.thumb-shadow'])
   })
 
-  it('颜色类组件值共242个：旧快照保持不变，购物车23个与普通搜索12个浅色取值有独立快照', () => {
-    const added: Record<string, unknown> = { ...SEARCH_ADDED, ...CART_ADDED, ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED, 'sheet.scrollbar-color': '#B3B3B3', 'cart-button.fill': '#01C435' }
+  it('颜色类组件值共247个：旧快照保持不变，购物车23个与普通搜索12个浅色取值有独立快照', () => {
+    const added: Record<string, unknown> = { ...SEARCH_ADDED, ...CART_ADDED, ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED, ...SUPERMARKET_ADDED, 'sheet.scrollbar-color': '#B3B3B3', 'cart-button.fill': '#01C435' }
     // 删除购物车独立款，禁用色复用 cart-button.disabled-fill，颜色组件值相应减少一条。
-    expect(colorLike).toHaveLength(242)
+    expect(colorLike).toHaveLength(247)
     expect(colorLike).toEqual([...Object.keys(fixture.values), ...Object.keys(added)].sort())
     for (const p of colorLike) expect(lightOf(byPath.get(p)!), p).toEqual(p in added ? added[p] : fixture.values[p])
   })
@@ -335,7 +344,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
   })
 
   it('<组件>.dark.json 只写颜色类组件值：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变', () => {
-    expect(darkLeaves.size).toBe(242 - Object.keys(SEMANTIC_REPOINT).length)
+    expect(darkLeaves.size).toBe(247 - Object.keys(SEMANTIC_REPOINT).length)
     for (const [p, { leaf, file }] of darkLeaves) {
       const light = lightLeaves.get(p)
       expect(light, `${file} 里的 ${p} 在浅色源文件里没有`).toBeDefined()
@@ -374,7 +383,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
 })
 
 describe('组件值的暗色取值：依据（darkBasis）', () => {
-  it('每条都标暂定与合法暗色依据：spec 9、design 78、rule 73、unresolved 62', () => {
+  it('每条都标暂定与合法暗色依据：spec 9、design 78、rule 78、unresolved 62', () => {
     const count: Record<string, number> = {}
     for (const [p, { leaf }] of darkLeaves) {
       const ext = leaf.$extensions?.['com.ddmc']
@@ -382,7 +391,7 @@ describe('组件值的暗色取值：依据（darkBasis）', () => {
       expect(ext?.provisional, p).toBe(true)
       count[ext!.darkBasis!] = (count[ext!.darkBasis!] ?? 0) + 1
     }
-    expect(count).toEqual({ spec: 9, design: 78, rule: 73, unresolved: 62 })
+    expect(count).toEqual({ spec: 9, design: 78, rule: 78, unresolved: 62 })
   })
 
   it('对照表（spec）：浅色解析值的每个颜色都在对照表里，夜间解析值就是对照表的夜间值，说明写对照表出处与这一行', () => {
@@ -501,7 +510,7 @@ describe('组件值的暗色取值：底与字的夜间对比度（评审 I1）'
 })
 
 describe('组件值的暗色取值：处理方式计数与产物', () => {
-  it('处理方式：语义引用20、新增夜间值62、夜间不变86、待确认62', () => {
+  it('处理方式：语义引用20、新增夜间值65、夜间不变100、待确认62', () => {
     const kinds = { 改引用语义: 0, 新增夜间取值: 0, 夜间不变: 0, 待确认: 0 }
     for (const p of colorLike) {
       if (!darkLeaves.has(p)) kinds.改引用语义++
@@ -509,10 +518,10 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       else if (JSON.stringify(darkOf(byPath.get(p)!)) === JSON.stringify(lightOf(byPath.get(p)!))) kinds.夜间不变++
       else kinds.新增夜间取值++
     }
-    expect(kinds).toEqual({ 改引用语义: 20, 新增夜间取值: 64, 夜间不变: 96, 待确认: 62 })
+    expect(kinds).toEqual({ 改引用语义: 20, 新增夜间取值: 65, 夜间不变: 100, 待确认: 62 })
   })
 
-  it('123个夜间取值变化的组件值进入显式浅深色CSS块，不变的值不重复生成', () => {
+  it('126个夜间取值变化的组件值进入显式浅深色CSS块，不变的值不重复生成', () => {
     const css = readFileSync(join(DIST, 'tokens.css'), 'utf8')
     const block = (head: string, nth = 0) => {
       const starts = [...css.matchAll(new RegExp(`^${head.replace(/[[\]"]/g, (m) => `\\${m}`)} \\{$`, 'gm'))].map((m) => m.index!)
@@ -535,7 +544,7 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       expect(inDark, p).toBeDefined()
       expect(inLight, p).toBeDefined()
     }
-    expect(changed).toBe(125)
+    expect(changed).toBe(126)
   })
 
   it('D2 新登记 19 个暗色原始色（夜间设计稿里的取值，按原值登记）：取值、中文标签、暂定，说明写 Figma 暗黑模式文件的节点与治理项 tokens.darkPalette', () => {

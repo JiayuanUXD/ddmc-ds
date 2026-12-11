@@ -759,6 +759,31 @@
     "height": 23,
     "fillsScreen": false
   },
+  "SupermarketCategories": {
+    "width": 390,
+    "height": 178,
+    "fillsScreen": false
+  },
+  "SupermarketFeed": {
+    "width": 372,
+    "height": 526,
+    "fillsScreen": false
+  },
+  "SupermarketFloating": {
+    "width": 44,
+    "height": 44,
+    "fillsScreen": false
+  },
+  "SupermarketHeader": {
+    "width": 344,
+    "height": 60,
+    "fillsScreen": false
+  },
+  "SupermarketHero": {
+    "width": 390,
+    "height": 320,
+    "fillsScreen": false
+  },
   "Swiper": {
     "width": 390,
     "height": 280,

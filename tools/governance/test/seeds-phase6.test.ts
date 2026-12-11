@@ -146,6 +146,7 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
   // 设计负责人 2026-10-27：标题栏高度统一（NavBar 改用 nav-bar.height，2026-10-28 由 42 改 44）+ 沉浸式页头压暗层（secondary-template.header-scrim，按规则推出）→ 组件值按规则推出 59 → 60
 // 设计负责人 2026-10-28：状态栏去掉灵动岛（删除 status-bar.pill-bg）→ 组件值按规则推出 60 → 59、derive 组件值 101 → 100
   // 2026-10-28：通知条「重要」类型文字（notice-bar.important-text）浅色改深黄棕、夜间保持警示黄（按规则推出）→ 组件值按规则推出 59 → 60、derive 组件值 100 → 101
+  // 叮咚超市页：新增 5 个按规则推出的组件夜间值（supermarket-*）→ 组件值按规则推出 73 → 78
   it('tokens.darkDerived：列出没照对照表逐值取的 24 个语义颜色（按规则推出 20、推不出 4）与 101 个组件值（按规则推出 60、推不出 41），每条带推导理由', () => {
     const detail = item('tokens.darkDerived').detail!
     const rule = linePaths(detail, '[按规则推出] ')
@@ -153,13 +154,13 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     expect(rule.filter(isSemantic).sort()).toEqual(RULE.slice().sort())
     expect(unresolved.filter(isSemantic).sort()).toEqual(UNRESOLVED.slice().sort())
     // 统一步进器后删除独立禁用色，复用 cart-button.disabled-fill，按规则推导与偏离对照表的组件值各减少一条。
-    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(73)
+    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(78)
     expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(62)
     expect(rule).toEqual(expect.arrayContaining(['search-content.ranking-background', 'search-content.ranking-inset-shadow', 'search-content.ranking-ribbon-background']))
     expect(rule).toEqual(expect.arrayContaining(['button.ranking-inset-shadow', 'search-ranking-card.action-bg', 'search-ranking-card.action-text', 'search-promotion-card.exchange-bg']))
     for (const line of detail.split('\n').filter((l) => l.startsWith('['))) expect(line.split('：').slice(2).join('：').length, line).toBeGreaterThan(20)
     expect(item('tokens.darkDerived').summary).toMatch(/语义颜色按规则推出 20 个、推不出 4 个/)
-    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 73 个、推不出 62 个/)
+    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 78 个、推不出 62 个/)
   })
 
   // 评审修复 I2：分割线按规则取 #2D2D2D，夜间稿的 #515151 是反向证据。设计负责人 2026-10-14 决定分割线取 5 号色 #515151（依据业务页走查标注），
