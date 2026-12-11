@@ -34,9 +34,10 @@ import mineSelInterSrc from './mine-sel-inter.svg'
 import mineSelUnionSrc from './mine-sel-union.svg'
 import rankDefaultSrc from './rank-default.svg'
 import rankSelectedSrc from './rank-selected.svg'
+import storeSrc from './store.png'
 
 // Track C（fix-wave.md）：TabBarIconAssetKey 单一来源到 icon-asset-keys.ts（不含 .svg 导入，
-// tab-bar.contract.ts 的 zod enum 也从那边取，不再各自维护一份同样的 6 个键名）；这里重新导出，
+// tab-bar.contract.ts 的 zod enum 也从那边取，不再各自维护一份同样的键名清单）；这里重新导出，
 // TabBar.tsx 继续 `import type { TabBarIconAssetKey } from './assets/layers.js'` 不用改路径。
 export type { TabBarIconAssetKey } from './icon-asset-keys.js'
 
@@ -48,6 +49,8 @@ export interface TabBarIconAssetSpec {
   /** 对应设计稿每个图标外层容器是否 `overflow:hidden`——除"吃什么"以外都是 true（Part B 已核实：
    * 「吃什么」的 Union 轮廓比 30×30 容器略大，不裁切） */
   overflowHidden: boolean
+  /** 选中时文字是否转品牌色，默认 true。超市页的吉祥物图标设计稿里文字不高亮（Figma AJikPirZmrpaP59L6Gqhnn 27004:55170） */
+  highlightLabel?: boolean
   default: TabBarAssetLayer[]
   selected: TabBarAssetLayer[]
 }
@@ -111,6 +114,14 @@ export const TAB_ICON_ASSET_LAYERS: Record<TabBarIconAssetKey, TabBarIconAssetSp
       { src: mineSelGroupSrc, inset: '16.67% 31.12% 46.12% 31.67%' },
       { src: mineSelUnionSrc, inset: '15% 21.67% 15.54% 21.67%', tint: OUTLINE },
     ],
+  },
+  // 超市页中间位的吉祥物「叮咚便利」：位图 40×40，比 30×30 容器大，向上冒出 10、左右各 5（Figma AJikPirZmrpaP59L6Gqhnn 27004:55170）；
+  // 彩色图不做夜间着色，选中与未选中是同一张图
+  store: {
+    overflowHidden: false,
+    highlightLabel: false,
+    default: [{ src: storeSrc, inset: '-33.33% -16.67% 0% -16.67%' }],
+    selected: [{ src: storeSrc, inset: '-33.33% -16.67% 0% -16.67%' }],
   },
 }
 

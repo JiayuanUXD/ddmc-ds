@@ -2471,6 +2471,86 @@
         "webpHash": "61c5e97df465a3a6cc79eaab0f49060fced5709cc6b0039811922ac8876415dd"
       }
     },
+    "SupermarketCategories": {
+      "demo": "default",
+      "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/supermarket-categories-default-chromium-darwin.png",
+      "demoHash": "973d14bce623783d449a6e0258317915573c14cdf71fc813baa784a8e3ff2390",
+      "baselineHash": "8a8b78dc9980c5df76a741cbb7a845231ca6a770ed9626272264c276b591bc8c",
+      "pixelWidth": 1170,
+      "pixelHeight": 534,
+      "webpHash": "b9f927042b90a4b1f39ea11fa4d46073cc7fc0021d119d7c6af3fb8fbb44f983",
+      "dark": {
+        "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/supermarket-categories-default-dark-chromium-darwin.png",
+        "baselineHash": "200e38d743d10e02701888d203728a916b7fe4d25c7082cde260f2080ff5d4bc",
+        "pixelWidth": 1170,
+        "pixelHeight": 534,
+        "webpHash": "812a32ecb70eaee1ba9168f782e2040d504b0fe99bfaa28b2ee165b7ac88e32f"
+      }
+    },
+    "SupermarketFeed": {
+      "demo": "default",
+      "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/supermarket-feed-default-chromium-darwin.png",
+      "demoHash": "bae3c31c547078476ac71929ff6474ae726c21389f35a8d75f217245bba49997",
+      "baselineHash": "d3bc03d319db199b5d430e9623e3b2c7e705d36912f313fbe2ea04eedba977f8",
+      "pixelWidth": 420,
+      "pixelHeight": 594,
+      "webpHash": "69ddcda7a04d7fcffbe33a75b4efc77de8cc4eeecd74a6d01139114adb883c4a",
+      "dark": {
+        "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/supermarket-feed-default-dark-chromium-darwin.png",
+        "baselineHash": "a5dc1d7e5807835f1586ea381251bfb9960657e9667f64b92b0fe9c37fe14ed0",
+        "pixelWidth": 420,
+        "pixelHeight": 594,
+        "webpHash": "21aa4916a794368dbe60c1cf2c8a489c7de69675d94646a2a36277856d5d6b2d"
+      }
+    },
+    "SupermarketFloating": {
+      "demo": "coupon",
+      "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/supermarket-floating-coupon-chromium-darwin.png",
+      "demoHash": "e105a887b81017ec47dfaf5ca50e66aee520c2801d7b5bc3c8b8e3c3a7cc5958",
+      "baselineHash": "c6c7d9b8f1a6aa8050b61f0bd6e40225ed93f3601bd74affd722536e9c652dfe",
+      "pixelWidth": 132,
+      "pixelHeight": 132,
+      "webpHash": "2ecf2d76710f018cb341a1cf76848f3cf878a72e7b60283ff5732922a7507168",
+      "dark": {
+        "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/supermarket-floating-coupon-dark-chromium-darwin.png",
+        "baselineHash": "b436e129631ecdfc9e3060a168b7c4ad5647be652d0119e00b952be116f43dca",
+        "pixelWidth": 132,
+        "pixelHeight": 132,
+        "webpHash": "565feab68245d8429fce565848e029b1907419d02fe2a1c502be27f38a82f891"
+      }
+    },
+    "SupermarketHeader": {
+      "demo": "expanded",
+      "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/supermarket-header-expanded-chromium-darwin.png",
+      "demoHash": "6f4f1399dd810adc70364218d2aab390e9d64ca741d522a44172579188c78a0f",
+      "baselineHash": "113db7479cc85a03745f44e50917384c00d958ecc3ac37d330134b7e7860fc9b",
+      "pixelWidth": 1032,
+      "pixelHeight": 180,
+      "webpHash": "3a10712add9295bf67ceca348b1d53def732ecdbee73f248dec1b130c7e3278d",
+      "dark": {
+        "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/supermarket-header-expanded-dark-chromium-darwin.png",
+        "baselineHash": "c717357c355acc0ee6a92e40ed3a520a39ba53caf3ded461b01fac39ceced556",
+        "pixelWidth": 1032,
+        "pixelHeight": 180,
+        "webpHash": "1c5231a389921cdb78111d680dc1a37652c7eaa560a1a86f0a663f84928779f2"
+      }
+    },
+    "SupermarketHero": {
+      "demo": "default",
+      "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/supermarket-hero-default-chromium-darwin.png",
+      "demoHash": "92ec53b10f90f99a999d3dd72eff1844e6ed016d6057f6dc9a93edfcc9994159",
+      "baselineHash": "65937381ba7aa448b6ed799076ad340f9d266bf3f08fdcd862624038a8d25c35",
+      "pixelWidth": 724,
+      "pixelHeight": 594,
+      "webpHash": "b3e560463516a78ef7bd44f9cd5404f8f336fb59373f5181b05e194b5afe5ca7",
+      "dark": {
+        "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/supermarket-hero-default-dark-chromium-darwin.png",
+        "baselineHash": "b4596d3f51a41a0456780b821fd9d2209dd9804c682d1d4c2ec705faa19dba77",
+        "pixelWidth": 724,
+        "pixelHeight": 594,
+        "webpHash": "3ba4495b21de3572f4639e53281755e3cb43e1dec789f64553baaef3f29214b1"
+      }
+    },
     "Swiper": {
       "demo": "default",
       "baseline": "packages/ui/test/browser/__screenshots__/swiper.test.tsx/swiper-default-chromium-darwin.png",

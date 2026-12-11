@@ -32,6 +32,7 @@ const PAGE_IDS = [
   'profile',
   'quality-love',
   'search',
+  'supermarket',
 ]
 
 /** 价格字体与页面上的图片都加载完（与各包截图测试的 ensurePriceFontLoaded、ensureImagesLoaded 同样的做法） */
@@ -62,8 +63,8 @@ async function renderDark(pageId: string) {
 const residueOf = (samples: Sample[]) =>
   samples.filter((s) => s.kind === 'residue').map((s) => `(${Math.round(s.x)}, ${Math.round(s.y)}) ${hex(s.rgb)} 亮度 ${s.luminance.toFixed(2)} ${s.source}`)
 
-describe('21 个真实页面的暗黑模式（组件暗黑模式 D5）', () => {
-  it('真实页面恰好是这 21 个（新增页面要在这里加上，并补暗色截图基准）', () => {
+describe('22 个真实页面的暗黑模式（组件暗黑模式 D5）', () => {
+  it('真实页面恰好是这 22 个（新增页面要在这里加上，并补暗色截图基准）', () => {
     expect(realPageIds()).toEqual(PAGE_IDS)
   })
 

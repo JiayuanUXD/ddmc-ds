@@ -47,7 +47,7 @@ function HeroLayer({ image, scrollable, children }: { image: string; scrollable:
 }
 
 /** Tab 标识 → 目标页面（整体评审 I-1）：有页面的写 content/pages/ 下的页面 id，AI 位没有页面写中文页名 */
-const TAB_PAGES: Record<string, string> = { home: 'home', category: 'category', eat: '吃什么', cart: 'cart', mine: 'profile' }
+const TAB_PAGES: Record<string, string> = { home: 'home', category: 'category', eat: '吃什么', cart: 'cart', mine: 'profile', store: 'supermarket' }
 
 export const primaryTemplate = defineTemplate({
   ...primaryDef,
@@ -68,7 +68,7 @@ function PrimaryContent({props,slots,ctx}:{props:z.infer<typeof primaryProps>;sl
     const tabItems: TabBarItemData[] = [
       { key: 'home', label: '首页', iconAsset: 'home' },
       { key: 'category', label: '分类', iconAsset: 'category' },
-      { key: 'eat', label: '吃什么', iconAsset: 'eat' },
+      props.middleTab === 'store' ? { key: 'store', label: '叮咚便利', iconAsset: 'store' } : { key: 'eat', label: '吃什么', iconAsset: 'eat' },
       {
         key: 'cart',
         label: '购物车',

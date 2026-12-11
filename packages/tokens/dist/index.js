@@ -1027,6 +1027,29 @@ export const vars = {
     "countBoxWidthLarge": "var(--stepper-count-box-width-large)",
     "shoppingMinWidth": "var(--stepper-shopping-min-width)"
   },
+  "supermarketCategories": {
+    "iconSize": "var(--supermarket-categories-icon-size)",
+    "selected": "var(--supermarket-categories-selected)"
+  },
+  "supermarketFeed": {
+    "minHeight": "var(--supermarket-feed-min-height)"
+  },
+  "supermarketHeader": {
+    "chipActiveBg": "var(--supermarket-header-chip-active-bg)",
+    "chipActiveText": "var(--supermarket-header-chip-active-text)",
+    "subtitleText": "var(--supermarket-header-subtitle-text)",
+    "tabIndicator": "var(--supermarket-header-tab-indicator)",
+    "tabIndicatorWidth": "var(--supermarket-header-tab-indicator-width)",
+    "tabWidth": "var(--supermarket-header-tab-width)"
+  },
+  "supermarketHero": {
+    "cardImage": "var(--supermarket-hero-card-image)",
+    "cardWidth": "var(--supermarket-hero-card-width)",
+    "height": "var(--supermarket-hero-height)"
+  },
+  "supermarketTheme": {
+    "cartFill": "var(--supermarket-theme-cart-fill)"
+  },
   "swiper": {
     "indicatorActiveDotColor": "var(--swiper-indicator-active-dot-color)",
     "indicatorDotColor": "var(--swiper-indicator-dot-color)",
@@ -3414,6 +3437,34 @@ export const values = {
     "countBoxHeightLarge": "26px",
     "countBoxWidthLarge": "46px",
     "shoppingMinWidth": "69px"
+  },
+  "supermarketCategories": {
+    "iconSize": "48px",
+    "selected": "#F98024"
+  },
+  "supermarketFeed": {
+    "minHeight": "620px"
+  },
+  "supermarketHeader": {
+    "chipActiveBg": "#FFF8F2",
+    "chipActiveText": "#FF7A00",
+    "subtitleText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "15px",
+      "lineHeight": "21px",
+      "fontWeight": 400
+    },
+    "tabIndicator": "#FF9633",
+    "tabIndicatorWidth": "26px",
+    "tabWidth": "70px"
+  },
+  "supermarketHero": {
+    "cardImage": "62px",
+    "cardWidth": "219px",
+    "height": "320px"
+  },
+  "supermarketTheme": {
+    "cartFill": "#FD840A"
   },
   "swiper": {
     "indicatorActiveDotColor": "#FFFFFF",
@@ -6109,6 +6160,34 @@ export const values = {
       "countBoxHeightLarge": "26px",
       "countBoxWidthLarge": "46px",
       "shoppingMinWidth": "69px"
+    },
+    "supermarketCategories": {
+      "iconSize": "48px",
+      "selected": "#F98024"
+    },
+    "supermarketFeed": {
+      "minHeight": "620px"
+    },
+    "supermarketHeader": {
+      "chipActiveBg": "#FFF8F2",
+      "chipActiveText": "#FF7A00",
+      "subtitleText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "15px",
+        "lineHeight": "21px",
+        "fontWeight": 400
+      },
+      "tabIndicator": "#FF9633",
+      "tabIndicatorWidth": "26px",
+      "tabWidth": "70px"
+    },
+    "supermarketHero": {
+      "cardImage": "62px",
+      "cardWidth": "219px",
+      "height": "320px"
+    },
+    "supermarketTheme": {
+      "cartFill": "#FD840A"
     },
     "swiper": {
       "indicatorActiveDotColor": "#FFFFFF",

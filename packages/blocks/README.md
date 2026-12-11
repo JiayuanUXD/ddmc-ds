@@ -1,6 +1,6 @@
 # @ddmc-ds/blocks
 
-DDMC 设计系统的楼层与骨架包：92 个楼层与 5 个骨架（`search`、`primary`、`secondary`、`sheet`、
+DDMC 设计系统的楼层与骨架包：97 个楼层与 5 个骨架（`search`、`primary`、`secondary`、`sheet`、
 `dialog`）。完整清单以 `src/contracts.ts` 为准，下文按批次说明各批新增的楼层。两个入口：
 
 - `@ddmc-ds/blocks`（`src/index.ts`）：主入口，导出 `defineBlock`/`defineTemplate`、`blocks`、
@@ -118,6 +118,10 @@ CartHeader复用导航公开属性，CartItemGroup接入基础空态和通用推
 - 订单详情与我的多态：`OrderAppendCard`、`OrderMapBanner`、`ProfileMemberHeader`
 
 CartFrequentPurchase：购物车我常买楼层，list筛选列表/grouped分组推荐，复用通用商卡与推荐，draft；触发条件由外部算法提供，当前在购物车状态区手动切换。
+## 叮咚超市页新增楼层（draft）
+
+- `SupermarketHeader`（吸顶页头与两级分类）、`SupermarketHero`（氛围图与小商卡联动轮播）、`SupermarketCategories`、`SupermarketFeed`、`SupermarketFloating`
+
 ## 搜索2026新增草稿
 
 | 注册名 | 用途 | 状态 |

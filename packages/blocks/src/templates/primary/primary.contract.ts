@@ -8,7 +8,7 @@ export const tabChangeEventPayload = z.object({
   // 映射写在骨架里，与 Tab 的文字、图标同处
   page: z.string().meta({
     label: '目标页面',
-    description: '这个 Tab 对应的页面：content/pages/ 下的页面 id（home、category、cart、profile）；没有页面的 AI 位写中文页名「吃什么」',
+    description: '这个 Tab 对应的页面：content/pages/ 下的页面 id（home、category、cart、profile、supermarket）；没有页面的 AI 位写中文页名「吃什么」',
   }),
 })
 
@@ -23,7 +23,11 @@ export const primaryProps = z.object({
     label: '状态栏主题',
     description: 'light=白字反白（深色背景）；dark=黑字（浅色背景）',
   }),
-  activeTab: z.enum(['home', 'category', 'eat', 'rank', 'cart', 'mine']).optional().default('home').meta({
+  middleTab: z.enum(['eat', 'store']).optional().meta({
+    label: '中间 Tab',
+    description: '不传或 eat=吃什么；store=叮咚便利吉祥物（超市页用）',
+  }),
+  activeTab: z.enum(['home', 'category', 'eat', 'rank', 'cart', 'mine', 'store']).optional().default('home').meta({
     label: '当前活跃 Tab',
     description: '对应底部 TabBar 选中的 tab key',
   }),
@@ -73,6 +77,7 @@ export const primaryDef = templateDef({
     { name: 'mine', label: '我的态', props: { activeTab: 'mine', header: 'standard' } },
     { name: 'eat', label: '吃什么态', props: { activeTab: 'eat', header: 'standard' } },
     { name: 'rank', label: '榜单态', props: { activeTab: 'rank', header: 'standard' } },
+    { name: 'store', label: '超市态', props: { activeTab: 'store', middleTab: 'store', header: 'none' } },
     { name: 'no-tab-bar', label: '隐藏底部导航（空态）', props: { activeTab: 'home', header: 'none', showTabBar: false } },
   ],
 })

@@ -91,6 +91,11 @@ import { addressSelectSheetDef } from './address-select-sheet/address-select-she
 import { deliveryTimeSheetDef } from './delivery-time-sheet/delivery-time-sheet.contract.js'
 import { orderRemarkSheetDef } from './order-remark-sheet/order-remark-sheet.contract.js'
 import { checkoutItemsSheetDef } from './checkout-items-sheet/checkout-items-sheet.contract.js'
+import { supermarketHeaderDef } from './supermarket-header/supermarket-header.contract.js'
+import { supermarketHeroDef } from './supermarket-hero/supermarket-hero.contract.js'
+import { supermarketCategoriesDef } from './supermarket-categories/supermarket-categories.contract.js'
+import { supermarketFeedDef } from './supermarket-feed/supermarket-feed.contract.js'
+import { supermarketFloatingDef } from './supermarket-floating/supermarket-floating.contract.js'
 import { draftBlockContract } from './draft-block/draft-block.contract.js'
 import { dialogDef } from './templates/dialog/dialog.contract.js'
 import { priceEstimateDef } from './price-estimate/price-estimate.contract.js'
@@ -205,6 +210,11 @@ export const addressSelectSheetContract = defineBlockContract(addressSelectSheet
 export const deliveryTimeSheetContract = defineBlockContract(deliveryTimeSheetDef)
 export const orderRemarkSheetContract = defineBlockContract(orderRemarkSheetDef)
 export const checkoutItemsSheetContract = defineBlockContract(checkoutItemsSheetDef)
+export const supermarketHeaderContract = defineBlockContract(supermarketHeaderDef)
+export const supermarketHeroContract = defineBlockContract(supermarketHeroDef)
+export const supermarketCategoriesContract = defineBlockContract(supermarketCategoriesDef)
+export const supermarketFeedContract = defineBlockContract(supermarketFeedDef)
+export const supermarketFloatingContract = defineBlockContract(supermarketFloatingDef)
 export { draftBlockContract }
 
 export const primaryContract = defineTemplateContract(primaryDef)
@@ -305,6 +315,11 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   DeliveryTimeSheet: deliveryTimeSheetContract,
   OrderRemarkSheet: orderRemarkSheetContract,
   CheckoutItemsSheet: checkoutItemsSheetContract,
+  SupermarketHeader: supermarketHeaderContract,
+  SupermarketHero: supermarketHeroContract,
+  SupermarketCategories: supermarketCategoriesContract,
+  SupermarketFeed: supermarketFeedContract,
+  SupermarketFloating: supermarketFloatingContract,
   DraftBlock: draftBlockContract,
 }
 

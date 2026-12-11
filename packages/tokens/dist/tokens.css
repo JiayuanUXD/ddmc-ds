@@ -790,6 +790,19 @@
   --stepper-count-box-height-large: 26px;
   --stepper-count-box-width-large: 46px;
   --stepper-shopping-min-width: 69px;
+  --supermarket-categories-icon-size: 48px;
+  --supermarket-categories-selected: #F98024;
+  --supermarket-feed-min-height: 620px;
+  --supermarket-header-chip-active-bg: #FFF8F2;
+  --supermarket-header-chip-active-text: #FF7A00;
+  --supermarket-header-subtitle-text: 400 15px/21px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
+  --supermarket-header-tab-indicator: #FF9633;
+  --supermarket-header-tab-indicator-width: 26px;
+  --supermarket-header-tab-width: 70px;
+  --supermarket-hero-card-image: 62px;
+  --supermarket-hero-card-width: 219px;
+  --supermarket-hero-height: 320px;
+  --supermarket-theme-cart-fill: #FD840A;
   --swiper-indicator-active-dot-color: #FFFFFF;
   --swiper-indicator-dot-color: rgba(255,255,255,0.35);
   --swiper-indicator-dot-radius: 9999px;
@@ -1073,6 +1086,7 @@
   --service-bar-delivery-badge-border: #146498;
   --stepper-box-bg: #0C0C0C;
   --stepper-cell-border: #2D2D2D;
+  --supermarket-header-chip-active-bg: #392A1C;
   --switch-track-off: #515151;
   --tab-bar-bg: #1F1F1F;
   --tab-bar-top-border: #515151;
@@ -1231,6 +1245,7 @@
     --service-bar-delivery-badge-border: #146498;
     --stepper-box-bg: #0C0C0C;
     --stepper-cell-border: #2D2D2D;
+    --supermarket-header-chip-active-bg: #392A1C;
     --switch-track-off: #515151;
     --tab-bar-bg: #1F1F1F;
     --tab-bar-top-border: #515151;
@@ -1389,6 +1404,7 @@
   --service-bar-delivery-badge-border: #B3E1FF;
   --stepper-box-bg: #F7F7F7;
   --stepper-cell-border: #EBEBEB;
+  --supermarket-header-chip-active-bg: #FFF8F2;
   --switch-track-off: #E8E8EA;
   --tab-bar-bg: #F5F5F5;
   --tab-bar-top-border: #E6E6E6;

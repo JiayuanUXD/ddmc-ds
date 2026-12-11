@@ -113,6 +113,18 @@ export const demos: Demo[] = [
     },
   },
   {
+    name: 'store',
+    label: '超市态',
+    render: () => {
+      const ctx = demoBlockContext('primary-demo-store')
+      return primaryTemplate.render(
+        { activeTab: 'store', middleTab: 'store', header: 'none', statusBarTheme: 'dark', showTabBar: true, scrollContent: true },
+        { content: <div className="p-4 text-center type-standard-12 text-secondary">超市页内容区示例（中间位是叮咚便利）</div> },
+        ctx,
+      )
+    },
+  },
+  {
     // 空态：不显示底部导航（showTabBar=false），内容区铺满
     name: 'no-tab-bar',
     label: '隐藏底部导航（空态）',

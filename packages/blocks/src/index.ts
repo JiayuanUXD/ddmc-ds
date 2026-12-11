@@ -190,6 +190,16 @@ import { orderRemarkSheetBlock } from './order-remark-sheet/index.js'
 import { demos as orderRemarkSheetDemos } from './order-remark-sheet/order-remark-sheet.demos.js'
 import { checkoutItemsSheetBlock } from './checkout-items-sheet/index.js'
 import { demos as checkoutItemsSheetDemos } from './checkout-items-sheet/checkout-items-sheet.demos.js'
+import { supermarketHeaderBlock } from './supermarket-header/index.js'
+import { demos as supermarketHeaderDemos } from './supermarket-header/supermarket-header.demos.js'
+import { supermarketHeroBlock } from './supermarket-hero/index.js'
+import { demos as supermarketHeroDemos } from './supermarket-hero/supermarket-hero.demos.js'
+import { supermarketCategoriesBlock } from './supermarket-categories/index.js'
+import { demos as supermarketCategoriesDemos } from './supermarket-categories/supermarket-categories.demos.js'
+import { supermarketFeedBlock } from './supermarket-feed/index.js'
+import { demos as supermarketFeedDemos } from './supermarket-feed/supermarket-feed.demos.js'
+import { supermarketFloatingBlock } from './supermarket-floating/index.js'
+import { demos as supermarketFloatingDemos } from './supermarket-floating/supermarket-floating.demos.js'
 import { draftBlockBlock } from './draft-block/index.js'
 import { demos as draftBlockDemos } from './draft-block/draft-block.demos.js'
 import { dialogTemplate } from './templates/dialog/index.js'
@@ -270,6 +280,11 @@ export {
   newArrivalsHeaderBlock,
   promoGatherHeaderBlock,
   promoGatherFooterBlock,
+  supermarketHeaderBlock,
+  supermarketHeroBlock,
+  supermarketCategoriesBlock,
+  supermarketFeedBlock,
+  supermarketFloatingBlock,
   draftBlockBlock,
   primaryTemplate,
   secondaryTemplate,
@@ -376,6 +391,11 @@ export const blocks: Record<string, Block<any>> = {
   DeliveryTimeSheet: deliveryTimeSheetBlock,
   OrderRemarkSheet: orderRemarkSheetBlock,
   CheckoutItemsSheet: checkoutItemsSheetBlock,
+  SupermarketHeader: supermarketHeaderBlock,
+  SupermarketHero: supermarketHeroBlock,
+  SupermarketCategories: supermarketCategoriesBlock,
+  SupermarketFeed: supermarketFeedBlock,
+  SupermarketFloating: supermarketFloatingBlock,
   DraftBlock: draftBlockBlock,
 }
 
@@ -482,6 +502,11 @@ export const demos: Record<string, Demo[]> = {
   DeliveryTimeSheet: deliveryTimeSheetDemos,
   OrderRemarkSheet: orderRemarkSheetDemos,
   CheckoutItemsSheet: checkoutItemsSheetDemos,
+  SupermarketHeader: supermarketHeaderDemos,
+  SupermarketHero: supermarketHeroDemos,
+  SupermarketCategories: supermarketCategoriesDemos,
+  SupermarketFeed: supermarketFeedDemos,
+  SupermarketFloating: supermarketFloatingDemos,
   DraftBlock: draftBlockDemos,
   PrimaryTemplate: primaryTemplateDemos,
   SecondaryTemplate: secondaryTemplateDemos,

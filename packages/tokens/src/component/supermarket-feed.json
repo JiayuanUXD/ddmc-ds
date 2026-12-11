@@ -1,0 +1,15 @@
+{
+  "supermarket-feed": {
+    "min-height": {
+      "$type": "dimension",
+      "$value": "620px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市商品流·最小高度",
+          "provisional": true
+        }
+      },
+      "$description": "非设计稿取值：分类下没有或只有少量商品时仍能把页头滚到吸顶位置（滚动区高约 766，减去吸顶页头 162，再留少量余量）。"
+    }
+  }
+}
