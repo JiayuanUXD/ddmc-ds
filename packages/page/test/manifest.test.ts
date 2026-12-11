@@ -300,6 +300,7 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
       'text.header.14',
       'text.header.16',
       'text.standard.10',
+      'text.standard.11',
     ])
   }, 30000)
 
@@ -358,6 +359,7 @@ describe('manifest：「用到的设计变量」准确性（final-fix D3）', ()
 
     const sheet = components.find((c) => c.name === 'Sheet')
     expect(sheet!.callbacks).toEqual([
+      { name: 'onLeadingPress', label: '左侧操作', description: '查看说明等左侧入口', payloadSchema: null },
       { name: 'onClose', label: '关闭回调', description: '点遮罩、关闭图标、Escape 或下拉达到距离/速度阈值时触发，由调用方把 visible 置为 false', payloadSchema: null },
     ])
   }, 30000)

@@ -9,10 +9,10 @@
   },
   "environment": {
     "platform": "darwin",
-    "arch": "arm64",
-    "osRelease": "24.4.0",
+    "arch": "x64",
+    "osRelease": "24.6.0",
     "playwright": "1.63.0",
-    "chromium": "153.0.8010.12"
+    "chromium": "159.0.8154.58"
   },
   "thumbnails": {
     "AdSlot": {
@@ -166,13 +166,13 @@
       "baselineHash": "8a0ff3d1f4af048ac2a6bf4bfd39e66cd024026354937608d429e61430598a80",
       "pixelWidth": 156,
       "pixelHeight": 78,
-      "webpHash": "0a46f8d3172502ded48473e3d6708e96d2f4fa8c2ae8eaf87780b02e37001cc2",
+      "webpHash": "778860b713ee0e14a13e5fdb0d57f63ad15c01914f2d83a92cb3dc76eb7f37f2",
       "dark": {
         "baseline": "packages/ui/test/browser/__screenshots__/components.test.tsx/button-search-compact-dark-chromium-darwin.png",
         "baselineHash": "80793fc0c2467fe9983dca124b03af8ca64f5476436d2a22c4957da79fd98a85",
         "pixelWidth": 156,
         "pixelHeight": 78,
-        "webpHash": "0a46f8d3172502ded48473e3d6708e96d2f4fa8c2ae8eaf87780b02e37001cc2"
+        "webpHash": "778860b713ee0e14a13e5fdb0d57f63ad15c01914f2d83a92cb3dc76eb7f37f2"
       }
     },
     "CartAmountDetail": {
@@ -578,17 +578,17 @@
     "CouponCard": {
       "demo": "regular-use",
       "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/coupon-card-regular-use-chromium-darwin.png",
-      "demoHash": "da64814cecd62396f00d44514f6f82eb88db8ce6884831e836fb858a89d61f22",
+      "demoHash": "9b7971ee49d7d85342fa09a639e2c35e6369e0cc822d840c904c0cde2b2129a3",
       "baselineHash": "97b8bad53b85da9c4fc960aff13041634747db87639cd57cbd45b27378f4b59b",
       "pixelWidth": 1116,
-      "pixelHeight": 333,
-      "webpHash": "56f9d6a7cbd92f7e511a7a3bcc9e65a17b7064490d0d1446d18b1f88d5824aaf",
+      "pixelHeight": 297,
+      "webpHash": "f01a627ad8ac6cf0c43e1f01fde2675529e2497a2d04cbe92f1e2d6530083c4f",
       "dark": {
         "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/coupon-card-regular-use-dark-chromium-darwin.png",
         "baselineHash": "27603023e07489e7d24c1ca4ce2e58c85e702769091315bbcea2b5cb97e689ac",
         "pixelWidth": 1116,
-        "pixelHeight": 333,
-        "webpHash": "58e7d97430463629672ddb352dc0242cd1dcf73131f6308e9d268c8193d8a742"
+        "pixelHeight": 297,
+        "webpHash": "7cef00dc5eea1d963ad2c9594e678da1e4adcfb63b73dbcc2ec4cdd98eaab549"
       }
     },
     "CouponCenterFooter": {
@@ -613,30 +613,30 @@
       "demoHash": "46cea6ec14b5f05ca42d1aa8c62e3a71d528be64929b2f230b51a23c2c9152a9",
       "baselineHash": "69d3a52e288c764f06c51f8fd1069cce1f7a95cf1e98e497e679523d3b5a4495",
       "pixelWidth": 1170,
-      "pixelHeight": 441,
-      "webpHash": "d2728e487299e8bf7635f51fdabc8f3ab04e35c65f575ec56fdb1c2ce9cd61b2",
+      "pixelHeight": 396,
+      "webpHash": "97af296c750ee456761b9ce908d098e76ccf33f5b2e8b825a8a292a0266b8323",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/coupon-center-header-default-dark-chromium-darwin.png",
         "baselineHash": "10b2e97f98155f7f0f7db27b59ab11fd5702ff4388095ba49628eacacd37c9bf",
         "pixelWidth": 1170,
-        "pixelHeight": 441,
-        "webpHash": "58ade2eaa0278d0bfd5b27b4a83376f3b08f12ba2955c18d1f77997f9f8ac2be"
+        "pixelHeight": 396,
+        "webpHash": "b31f82004584de4f25e69014f1427a56d170f074512dcd0b8005f53b1ab03c99"
       }
     },
     "CouponCenterList": {
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/coupon-center-list-default-chromium-darwin.png",
-      "demoHash": "18f21412fd783b1e1b971049a7273e1c837f38a4ac6999ce7be600a207cc06a3",
+      "demoHash": "a1f29334828d6c396c9b1a7ab478e88d956ed1c21462da977ed8011102fd3fc7",
       "baselineHash": "4bfe41c3d976ae2b138775cbf4ef3d7bb0e8376be043a0f9a7493322650afc5a",
-      "pixelWidth": 578,
+      "pixelWidth": 477,
       "pixelHeight": 594,
-      "webpHash": "ee47d6098f1cd191b2e153a77de50a9c9bf430a9fce1a92754adf47a37625df0",
+      "webpHash": "07c503ec3ae9a789c264033d315ff7c54760543cc76e109f523d13e759c62d0c",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/coupon-center-list-default-dark-chromium-darwin.png",
         "baselineHash": "953ab650f6d127cf2279a21063329f09baf58bc4e4ce473bd3f4756c42e3fc13",
-        "pixelWidth": 578,
+        "pixelWidth": 477,
         "pixelHeight": 594,
-        "webpHash": "cab02b7f6f0a3f540994b1ef1aa8cf7ab85fb0535571de76faf4dc9f0fb16890"
+        "webpHash": "9fa5e571e5fd8156e39ee0163850da7ee789ac165244c0675183ca22ac7c5ce8"
       }
     },
     "CouponList": {
@@ -645,14 +645,14 @@
       "demoHash": "abd0d7c3fc3b52a5bdf66a8c2f8671a14d40cb9f1f50c1b58a4df201e702a000",
       "baselineHash": "2fc35b2826529473d6b7a6b11d8a1dcb4d61221ad0c348535a49916abfeeb6ed",
       "pixelWidth": 1116,
-      "pixelHeight": 369,
-      "webpHash": "45026c3fd427d8522bf077cf5368346c9279e26335271bd4cb0624dd86347951",
+      "pixelHeight": 360,
+      "webpHash": "a13ca646cbc1f39419629b2c20aa7b3c8a42828f90947d94daccd6d40d3dbb91",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/coupon-list-member-dark-chromium-darwin.png",
         "baselineHash": "db37a7e0e5ee23c7593922b8bdc954e95c30fe17c99f10322f30962f6bcc2684",
         "pixelWidth": 1116,
-        "pixelHeight": 369,
-        "webpHash": "81a841a967d37c3696c831e3e319185f9a85a860bac4f44c52b33464cf9e50f6"
+        "pixelHeight": 360,
+        "webpHash": "6edc0ec30746c6ba3cc837bac0374c5897ddb9f2e9037519dc4225a54d679cd3"
       }
     },
     "DeliveryTimeSheet": {
@@ -1940,15 +1940,15 @@
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/promo-gather-header-default-chromium-darwin.png",
       "demoHash": "2a681ee49bdcc00952bdf5ff54265072e275f367541c9f2d6082f6ea3219c75f",
       "baselineHash": "65c6a4a4195416dfae1eec9d3cdf88c0ec911a263753aea33d2b5dcf37e0ac95",
-      "pixelWidth": 1012,
+      "pixelWidth": 1164,
       "pixelHeight": 594,
-      "webpHash": "c8ccc34605e9e1e20aeab1fe38433329e8778a4051208e7bb279434ebed1de3e",
+      "webpHash": "9b572fb9b419f762d67338a1caa696998a4c5c07d564cebb42219c800afd61f9",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/promo-gather-header-default-dark-chromium-darwin.png",
         "baselineHash": "fad1659632e6233249695e772660872fbb72c8ef46e25db8e5ce7c5401cadca3",
-        "pixelWidth": 1012,
+        "pixelWidth": 1164,
         "pixelHeight": 594,
-        "webpHash": "80ad97ef174128b5af1d40afdc0ededfab1f0b382e78da92ccf10d4c8165a9e3"
+        "webpHash": "a0a11f49877e3765df45927700ba0fca285ad1a54c156f655098c460c07bcd86"
       }
     },
     "QualityChannelFeed": {
@@ -2246,13 +2246,13 @@
       "baselineHash": "a740b6da0a7b32eeb4ef2b48069ee3336e4f59e765bc1e47c169d31f629e6b6a",
       "pixelWidth": 274,
       "pixelHeight": 594,
-      "webpHash": "2a618c2391b4b1ffc4c2b07254c8e10b068d37dd9e993a4643a543414d0a468e",
+      "webpHash": "21f67cb27782b4556a65702bd7f5fc56d9bf506466abb0092bac0d3a969201db",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-secondary-default-dark-chromium-darwin.png",
         "baselineHash": "b2b2d6e046133881077547060d4c807416442b7c42d46c7ebfe8bbdd3afaeca7",
         "pixelWidth": 274,
         "pixelHeight": 594,
-        "webpHash": "d35c1ce2b198f58e7905b4cef175c5f9409f163ed50e4cd32b7d4ea603382cf5"
+        "webpHash": "d4429040e620f3b9f2cb85c733899ae5be1ca53178574e6c82dbeb8a60d235a1"
       }
     },
     "SegmentedFilter": {
@@ -2358,13 +2358,13 @@
       "baselineHash": "f3b911df31d475ef495baf688033bf1101b10fa96b4ac5891752d74e528c944d",
       "pixelWidth": 1098,
       "pixelHeight": 594,
-      "webpHash": "961e0f9ab1f436fe2ab6bd344c4aecea8a117c03674d5827723fa56b98589665",
+      "webpHash": "03277ce26a15f01eacf5904966e30fe4b1d8d2875c15aa97308c90e891bd3c1e",
       "dark": {
         "baseline": "packages/ui/test/browser/__screenshots__/overlays.test.tsx/sheet-auto-dark-chromium-darwin.png",
         "baselineHash": "faa0b38935913ed88192c5b027441c6c8b5993f73ce9cebce77a23ba23b1f394",
         "pixelWidth": 1098,
         "pixelHeight": 594,
-        "webpHash": "41d56030ab8bdfb61c5e7b0a9e44d50ac7c2cff718943d5e2a11c7d6d1b0cedc"
+        "webpHash": "d28e2183b7d559153708255f441805b9f6f69b15e7e1cc3e1bc6039323df7746"
       },
       "inPlaceHashes": {
         "apps/docs/src/preview/in-place-overlays.ts": "07bc7de3670916a5e2cea7f09707e6f10a541001937e4ced98eea27fa40ab01f",
@@ -2372,7 +2372,7 @@
         "packages/ui/src/device/overlay-in-place.tsx": "5fdda7422abb3fd6b964bada50be1fa597a8479a106b53c4e26fdf3caa4ef894",
         "packages/ui/src/device/overlay-in-place.css": "957acaefcfcb3f4ca060fe3f5d7a913aa3a1fc91fcad70b754537080bf986a4a",
         "packages/ui/src/device/DeviceProvider.tsx": "2c94165ae52539a30581d02ea96f20bae1b7624d0b356454b96c7271ff54404b",
-        "packages/ui/src/sheet/Sheet.tsx": "b4c4b5fc471e1a134458d680e49290cec1ae89ddc6a8428a9d9394987d9fc778"
+        "packages/ui/src/sheet/Sheet.tsx": "8e1ae20c0c10713b64df677b1e7fbe580bcef5f727d0d7ea6f824cfefe196f46"
       }
     },
     "SheetTemplate": {
@@ -2382,13 +2382,13 @@
       "baselineHash": "774d3dc3ce246c71963b36759e29cc571cab766a2cffa55f140bd97cd2672976",
       "pixelWidth": 274,
       "pixelHeight": 594,
-      "webpHash": "215a7fcea873976df72d26d130df3ebbf63b79adbdad534c980e81a24b36fbbd",
+      "webpHash": "493912fa7113f2b2f17982fd99b12326b3b669d7076ea40506c20e5fd021fe89",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-sheet-default-dark-chromium-darwin.png",
         "baselineHash": "e07f6d66de0bd7960942219e851a2714d5da706a3eb5eb1df89aa3ca04cb328e",
         "pixelWidth": 274,
         "pixelHeight": 594,
-        "webpHash": "dd1ade31065f0c3f1a5d7b03a18c5c25baf3c92da3a3f6db676fdacbd28c6fc8"
+        "webpHash": "c178f622d41673b8daaee2bd0486d01867f2cc0bfe84d77f5508eb8c7eb531d0"
       }
     },
     "SkuSelectPanel": {

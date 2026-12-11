@@ -96,7 +96,7 @@
 |---|---|---|---|
 | `visible` | `boolean` | 必填 | 是否显示 |
 | `title` | `string` | — | 头部居中标题；不传则头部只保留右上角关闭图标 |
-| `height` | `'auto' \| 'max85'` | `'auto'` | 见下 |
+| `height` | `'auto' \| 'max85' \| 'max70'` | `'auto'` | 见下 |
 | `onClose` | `() => void` | 必填 | 点遮罩或点关闭图标时触发；调用方负责把 `visible` 置为 `false` |
 | `children` | `ReactNode` | — | 内容区域（可滚动） |
 
@@ -223,3 +223,15 @@ Track C 曾让 `packages/blocks` 的 3 张 `template-sheet-*` 截图基准多出
 ## 滚动指示器
 
 用户 2026-11-03 确认：滑块宽 3px，颜色 #B3B3B3，浅深色一致；高度 = 轨道高度 × 可视内容高度 / 内容总高度，随内容与容器尺寸变化重新计算。仅内容可滚动时展示，随滚动进度移动，原生内容区继续处理触摸、滚轮和键盘操作。
+
+## 固定操作底栏
+
+提单选券抽屉通过可选 footer 插入操作栏，位于内容滚动区之外；不传时保持原布局。SheetTemplate 同步支持 footer 插槽。内容滚动不会带走确认按钮，键盘焦点仍由同一浮层管理。
+
+## 紧凑选券面板
+
+新提单可显式使用 height="max70" 与 headerVariant="compact"：按845高原稿y256登记0.697比例，标题栏46高、18号标题、12圆角。leadingLabel 与可选 onLeadingPress 组合左侧说明入口。其余面板默认值不变。Figma usBvCSYldbv2uJ3lINQbgm 5927:33095。
+
+## 输入类抽屉
+
+`subtitle` 在标题下增加12号说明，标题区按内容自然撑高；默认无说明时仍保持54px。`initialFocus="input"` 通过已有浮层焦点管理直接聚焦内容中的第一个可用输入框，关闭仍归还焦点。兑换页不另造焦点陷阱。Figma kBnCmJtYP9Z5XeuHcjljPt 888:112400。

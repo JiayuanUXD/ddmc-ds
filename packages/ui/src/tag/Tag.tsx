@@ -6,7 +6,7 @@ import { tagMeta } from './tag.meta.js'
 
 export type TagVariant = 'basic' | 'solid' | 'outline' | 'dashed'
 export type TagColor = 'green' | 'red' | 'blue' | 'neutral'
-export type TagSize = '28' | '24' | '18' | '14' | '18-compact' | '24-search' | '28-search'
+export type TagSize = '28' | '24' | '20' | '18' | '14' | '18-compact' | '24-search' | '28-search'
 
 /** 自定义色调（裁决 2）：背景/描边/文字分别取一个颜色类设计变量路径（如 "color.brand.default"、
  * "promo-bar.discount-bg"）。传入后完全覆盖 `color` 预设——见 rules.md「决策：自定义色调何时用」。
@@ -29,7 +29,7 @@ export interface TagProps {
   shape?: 'default' | 'image-corner' | 'speech'
   /** 颜色：green/red/blue/neutral。默认 green。传入 `tone`/`gradient` 时不生效 */
   color?: TagColor
-  /** 尺寸：对应行高 28/24/18/14px。默认 24 */
+  /** 尺寸：对应高度 28/24/20/18/14px。默认 24 */
   size?: TagSize
   /** 圆角：true=胶囊形。默认 false */
   pill?: boolean
@@ -71,6 +71,7 @@ const SIZE_SPEC: Record<TagSize, SizeSpec> = {
     pillExtraXKey: '2',
     radiusKey: '3',
   },
+  '20': { textClass: 'type-standard-11', paddingXKey: '6', paddingYKey: '3', radiusKey: '6' },
   '18': {
     textClass: 'type-standard-11',
     paddingXKey: '6',
@@ -157,7 +158,7 @@ export function Tag({
 
   const style: CSSProperties = {
     ...colorStyle,
-    height: size === '28-search' ? vars.size['28'] : undefined,
+    height: size === '28-search' ? vars.size['28'] : size === '20' ? vars.size['20'] : undefined,
     ...(shape === 'image-corner'
       ? {
           borderTopLeftRadius: vars.radius['6'],

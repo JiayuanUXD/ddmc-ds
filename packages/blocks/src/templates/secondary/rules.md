@@ -130,3 +130,11 @@ templates.secondary.render(
   {},
 )
 ```
+
+## 固定页头与吸底操作
+
+header插槽承载自定义页头，与footer同在滚动内容区外。优惠券页与凑单页复用已有页头楼层放在header；内容独立滚动。渐变页头可由pinHeader开启导航吸顶，默认行为保留。footer始终在屏幕底部安全区上方，内容区min-height为0。
+
+存在footer时，HomeIndicator安全区与底部操作容器同用bg-card，浅深色均连续衔接；安全区不压缩，横条颜色继续跟随主题。
+
+`statusBarDensity="compact"` 复用库内44px状态栏，供2026优惠券及凑单页参考稿使用；默认仍用59px，避免影响其他页面。

@@ -1090,6 +1090,18 @@
     }
   },
   "coupon-card": {
+    "action-width": {
+      "$type": "dimension",
+      "$value": "69px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 5982:37550 / 4107:22635，操作区宽度 69px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·操作区宽度",
+          "provisional": true,
+          "figmaPath": "coupon-card/action-width"
+        }
+      }
+    },
     "amount-width": {
       "$type": "dimension",
       "$value": "102px",
@@ -1099,6 +1111,38 @@
           "label": "优惠券卡片·面额区宽度",
           "provisional": true,
           "figmaPath": "coupon-card/amount-width"
+        }
+      }
+    },
+    "checkout-member-divider": {
+      "$type": "color",
+      "$value": "#FFF4CB",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5927:33122，浅色原值#FFF4CB直接登记为组件值；同色的rank-gold.125仅供暗色使用，不从浅色引用。夜间按库分割线规则映射。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·提单会员券分隔线",
+          "provisional": true,
+          "figmaPath": "coupon-card/checkout-member-divider",
+          "modes": {
+            "light": "#FFF4CB",
+            "dark": "#515151"
+          }
+        }
+      }
+    },
+    "checkout-unavailable-bg": {
+      "$type": "color",
+      "$value": "{color.status.error-subtle}",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5927:33137，原值#FFF9F9；按吸附规则复用错误浅底#FFF5F5，deltaEHex实测ΔE2000=1.8624，小于2。夜间跟随该语义值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·提单不可用原因底色",
+          "provisional": true,
+          "figmaPath": "coupon-card/checkout-unavailable-bg",
+          "modes": {
+            "light": "#FFF5F5",
+            "dark": "#352020"
+          }
         }
       }
     },
@@ -1123,6 +1167,22 @@
           "label": "优惠券卡片·信息区含按钮时的右内边距",
           "provisional": true,
           "figmaPath": "coupon-card/content-padding-right-with-button"
+        }
+      }
+    },
+    "detail-bg": {
+      "$type": "color",
+      "$value": "#F2F2F2",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:16013 / 4113:14880，券下详情 #F2F2F2。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·展开详情底色",
+          "provisional": true,
+          "figmaPath": "coupon-card/detail-bg",
+          "modes": {
+            "light": "#F2F2F2",
+            "dark": "#1F1F1F"
+          }
         }
       }
     },
@@ -1187,6 +1247,62 @@
           "label": "优惠券卡片·立即膨胀按钮高度",
           "provisional": true,
           "figmaPath": "coupon-card/expand-height"
+        }
+      }
+    },
+    "gather-height": {
+      "$type": "dimension",
+      "$value": "85px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5214:41752，优惠券入口凑单页紧凑券卡高度85px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·凑单券卡高度",
+          "provisional": true,
+          "figmaPath": "coupon-card/gather-height"
+        }
+      }
+    },
+    "inactive-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.100}",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4106:22590，失效面额区 #E6E6E6，复用中性色100。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·失效面额区底色",
+          "provisional": true,
+          "figmaPath": "coupon-card/inactive-bg",
+          "modes": {
+            "light": "#E6E6E6",
+            "dark": "#2D2D2D"
+          }
+        }
+      }
+    },
+    "inactive-border": {
+      "$type": "color",
+      "$value": "{color.neutral.200}",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4106:22590 / 4133:15636，失效券 #CCCCCC 描边。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·失效整券描边",
+          "provisional": true,
+          "figmaPath": "coupon-card/inactive-border",
+          "modes": {
+            "light": "#CCCCCC",
+            "dark": "#515151"
+          }
+        }
+      }
+    },
+    "logo-height": {
+      "$type": "dimension",
+      "$value": "20.429px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 5982:37550 / 4107:22635，隐藏面额标志高度 20.429px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·隐藏面额标志高度",
+          "provisional": true,
+          "figmaPath": "coupon-card/logo-height"
         }
       }
     },
@@ -1262,6 +1378,18 @@
         }
       }
     },
+    "popup-height": {
+      "$type": "dimension",
+      "$value": "74px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 5982:37550 / 4107:22635，弹窗券最小高度 74px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·弹窗券最小高度",
+          "provisional": true,
+          "figmaPath": "coupon-card/popup-height"
+        }
+      }
+    },
     "regular-border": {
       "$type": "color",
       "$value": "{color.red.150}",
@@ -1278,6 +1406,50 @@
         }
       }
     },
+    "regular-corner-bg": {
+      "$type": "color",
+      "$value": "#FFF0F0",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 4132:15936，右上数量角标 #FFF0F0。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·普通券数量角标底色",
+          "provisional": true,
+          "figmaPath": "coupon-card/regular-corner-bg",
+          "modes": {
+            "light": "#FFF0F0",
+            "dark": "#2D2D2D"
+          }
+        }
+      }
+    },
+    "stack-bg": {
+      "$type": "color",
+      "$value": "#F0F0F0",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 4119:15419，多张券叠层 #F0F0F0。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·多张叠层底色",
+          "provisional": true,
+          "figmaPath": "coupon-card/stack-bg",
+          "modes": {
+            "light": "#F0F0F0",
+            "dark": "#2D2D2D"
+          }
+        }
+      }
+    },
+    "stackable-corner-rotation": {
+      "$type": "number",
+      "$value": -45,
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6009:17136 / 5787:123264，右下可叠加文字旋转 -45 度。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·提单可叠加角标文字角度",
+          "provisional": true,
+          "figmaPath": "coupon-card/stackable-corner-rotation"
+        }
+      }
+    },
     "stamp-color": {
       "$type": "color",
       "$value": "{color.member-gold.300}",
@@ -1291,6 +1463,18 @@
             "light": "#F0CB72",
             "dark": "#F3DB98"
           }
+        }
+      }
+    },
+    "stamp-frame-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4109:22971 / 5716:118394, 48px.",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·信息戳及提单角标尺寸",
+          "provisional": true,
+          "figmaPath": "coupon-card/stamp-frame-size"
         }
       }
     },
@@ -1315,6 +1499,20 @@
           "label": "优惠券卡片·已膨胀印章直径",
           "provisional": true,
           "figmaPath": "coupon-card/stamp-size"
+        }
+      }
+    }
+  },
+  "coupon-center-header": {
+    "redeem-input-height": {
+      "$type": "dimension",
+      "$value": "54px",
+      "$description": "Figma kBnCmJtYP9Z5XeuHcjljPt 888:112404，优惠券兑换抽屉输入框高度54px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券页头·兑换输入框高度",
+          "provisional": true,
+          "figmaPath": "coupon-center-header/redeem-input-height"
         }
       }
     }
@@ -5076,6 +5274,18 @@
     }
   },
   "sheet": {
+    "compact-max-height": {
+      "$type": "number",
+      "$value": 0.697,
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5927:33095，845高参考页面的券面板从y256开始，可视区域589，比例589/845约0.697；height=max70使用约70%的紧凑面板，不修改原85%高度。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·紧凑高度比例",
+          "provisional": true,
+          "figmaPath": "sheet/compact-max-height"
+        }
+      }
+    },
     "damping-ratio": {
       "$type": "number",
       "$value": 1,

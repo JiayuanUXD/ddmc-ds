@@ -1,230 +1,56 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useId, useState } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { SelectButtonOption } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { couponCardMeta } from './coupon-card.meta.js'
-import expandArrow from './assets/expand-arrow.svg'
-import greenCardBadge from './assets/green-card-badge.svg'
+import type { CouponCardProps } from './coupon-card.types.js'
+import { couponAppearance, CouponValue, CouponInfo, CouponActions, CouponScope, CouponCorner, CouponStack, CouponStatusStamp, CouponCheckoutCorners, CouponDetails } from './parts.js'
 
-export type CouponCardType = 'member' | 'regular'
-export type CouponCardButton = 'use' | 'claim' | 'expand' | 'none'
+export type { CouponCardProps, CouponCardType, CouponCardButton, CouponCardKind } from './coupon-card.types.js'
 
-export interface CouponCardProps {
-  /** 类型：member=会员券（金色系），regular=普通券（红色系）。默认 regular */
-  type?: CouponCardType
-  /** 面额数字，如 "8"，不要自己带 ¥ */
-  amount: string
-  /** 使用门槛，如 "满 55 元使用" */
-  threshold: string
-  title: string
-  /** 标题前绿卡角标（会员券专属）。默认 false */
-  memberBadge?: boolean
-  /** 有效期前的红色临期提示，如 "剩 3 天" */
-  remainingHint?: string
-  /** 如 "有效期至 2026-08-31 23:59" */
-  expiry: string
-  /** 会员券专属的金色说明文字，如 "已膨胀" */
-  note?: string
-  /** 底部使用范围说明，传入时可点击 */
-  scope?: string
-  /** 右侧按钮：use=去使用，claim=立即领取，expand=立即膨胀，none=无按钮。默认 use */
-  button?: CouponCardButton
-  /** 左上角"已膨胀"印章（会员券专属）。默认 false */
-  expanded?: boolean
-  onButtonPress?: () => void
-  onScopePress?: () => void
-  className?: string
-}
-
-interface ThemeSpec {
-  /** 面额文字、去使用按钮文字（会员券两者同值） */
-  accent: string
-  /** 卡片描边 */
-  border: string
-  /** 面额区与信息区之间的虚线分隔色 */
-  divider: string
-  /** 面额区背景渐变 */
-  bg: string
-  /** 「去使用」按钮背景渐变 */
-  useBg: string
-  /** 「去使用」按钮文字色 */
-  useText: string
-}
-
-// 会员券金色系、普通券红色系，取值见 packages/tokens/src/component/coupon-card.json；
-// 普通券的 accent 直接复用语义值 color.price.default（与 accentRed.primary 同值），不重复登记组件值
-const THEME: Record<CouponCardType, ThemeSpec> = {
-  member: {
-    accent: vars.couponCard.memberAccent,
-    border: vars.couponCard.memberBorder,
-    divider: vars.couponCard.memberDivider,
-    bg: vars.couponCard.memberBg,
-    useBg: vars.couponCard.memberButtonBg,
-    useText: vars.couponCard.memberUseText,
-  },
-  regular: {
-    accent: vars.color.price.default,
-    border: vars.couponCard.regularBorder,
-    divider: vars.couponCard.regularBorder,
-    bg: vars.couponCard.regularBg,
-    useBg: vars.couponCard.ctaBg,
-    useText: vars.color.text.inverse,
-  },
-}
-
-const buttonPillStyle = (backgroundImage: string, color: string): CSSProperties => ({
-  backgroundImage,
-  color,
-  font: vars.couponCard.buttonText,
-})
-
-function ButtonContent({ button, theme }: { button: CouponCardButton; theme: ThemeSpec }): ReactNode {
-  switch (button) {
-    case 'use':
-      return (
-        <span className="flex items-center gap-3 rounded-full px-9 py-6" style={buttonPillStyle(theme.useBg, theme.useText)}>
-          去使用 <Icon name="Right 2" size={12} />
-        </span>
-      )
-    case 'claim':
-      return (
-        <span className="flex items-center justify-center rounded-full px-9 py-6" style={buttonPillStyle(vars.couponCard.ctaBg, vars.color.text.inverse)}>
-          立即领取
-        </span>
-      )
-    case 'expand':
-      return (
-        <span
-          className="relative flex items-center rounded-full py-6 pl-9 pr-12"
-          style={{ height: vars.couponCard.expandHeight, ...buttonPillStyle(vars.couponCard.expandBg, vars.color.text.inverse) }}
-        >
-          立即膨胀
-          <img
-            src={expandArrow}
-            alt=""
-            className="absolute top-4"
-            style={{ left: vars.couponCard.expandArrowLeft, width: vars.couponCard.expandArrowWidth, height: vars.couponCard.expandArrowHeight }}
-          />
-        </span>
-      )
-    case 'none':
-      return null
-  }
-}
-
-const markers = componentMarkers(couponCardMeta)
-
-/**
- * 优惠券卡片：左侧面额区 + 右侧信息区 + 右侧按钮，颜色/渐变按 `type` 整体切换主题（见 rules.md）。
- * 「使用范围」行与右侧按钮都用 `OptionalPressable`：`onScopePress`/`onButtonPress` 提供时是原生
- * button（键盘可达），缺席时是视觉相同但不可交互的 span（P1-R11，见
- * packages/ui/src/pressable/rules.md）——`scope`/`button` 只控制"要不要显示这一行/这个按钮"，
- * 不代表它一定可交互，两件事分开判断。仍保留两处有意的简化：「使用范围」分隔线不用负外边距
- * 延伸到按钮下方、「立即领取」按钮不固定 `w-[69px]`——评审已确认可以接受，详见 rules.md 的决策记录。
- */
-export function CouponCard({
-  type = 'regular',
-  amount,
-  threshold,
-  title,
-  memberBadge = false,
-  remainingHint,
-  expiry,
-  note,
-  scope,
-  button = 'use',
-  expanded = false,
-  onButtonPress,
-  onScopePress,
-  className,
-}: CouponCardProps) {
-  const theme = THEME[type]
-  const hasButton = button !== 'none'
-
-  const cardStyle: CSSProperties = {
-    borderWidth: vars.size['0-5'],
-    borderStyle: 'solid',
-    borderColor: theme.border,
-  }
-  const amountPanelStyle: CSSProperties = {
-    width: vars.couponCard.amountWidth,
-    backgroundImage: theme.bg,
-    borderRightWidth: vars.size['0-5'],
-    borderRightStyle: 'dashed',
-    borderRightColor: theme.divider,
-    color: theme.accent,
-  }
-  const stampStyle: CSSProperties = {
-    width: vars.couponCard.stampSize,
-    height: vars.couponCard.stampSize,
-    borderWidth: vars.size['1'],
-    borderStyle: 'solid',
-    borderColor: vars.couponCard.stampColor,
-    color: vars.couponCard.stampColor,
-    // number 类型组件值（不带单位），按 sheet.max-height 的先例用 calc(... * 1deg) 换算成角度
-    transform: `rotate(calc(${vars.couponCard.stampRotation} * 1deg))`,
-  }
-  const scopeDividerStyle: CSSProperties = {
-    borderTopWidth: vars.size['0-5'],
-    borderTopStyle: 'dashed',
-    borderTopColor: vars.couponCard.divider,
-  }
+/** 子元素负责展示，整券负责布局与展开状态；资格、领取及选择结果由调用方提供。 */
+export function CouponCard(props: CouponCardProps) {
+  const { scope, scopeDetails, scopeExpanded, defaultScopeExpanded = false, onScopeChange, onScopePress, button = 'use', selected = false, onSelect, status = 'available', className } = props
+  const [internalExpanded, setExpanded] = useState(defaultScopeExpanded)
+  const detailsId = useId()
+  const open = scopeExpanded ?? internalExpanded
+  const a = couponAppearance(props)
+  const showScope = !!scope && !a.popup
+  const showAction = !a.inactive && !a.checkout && button !== 'none'
+  const dualActions = showAction && button === 'expand'
+  const reserveAction = showAction || status !== 'available' || a.checkout
+  const inlineDetails = !!scopeDetails && !!onScopeChange
+  const toggleScope = inlineDetails ? () => {
+    if (scopeExpanded === undefined) setExpanded(!open)
+    onScopeChange?.({ expanded: !open })
+  } : onScopePress
+  const radius = vars.radius.card
 
   return (
-    <div {...markers} className={['relative flex w-full items-stretch overflow-hidden rounded-12', className].filter(Boolean).join(' ')} style={cardStyle}>
-      <div
-        className="relative flex shrink-0 flex-col items-center justify-center gap-3 px-9 py-15"
-        style={{ ...amountPanelStyle, minHeight: vars.couponCard.panelMinHeight }}
-      >
-        <div className="flex items-end justify-center">
-          <span className="type-price-14">¥</span>
-          <span className="type-price-36">{amount}</span>
-        </div>
-        <p className="w-full text-center type-standard-11">{threshold}</p>
-        {expanded && (
-          <span className="absolute -top-6 right-2 flex items-center justify-center rounded-full type-standard-11" style={stampStyle}>
-            已膨胀
-          </span>
-        )}
-      </div>
-
-      <div className="flex min-w-0 flex-1 items-center gap-9 bg-card px-9">
-        {/* 外层 min-h（panel-min-height）与左侧面额区一致，保证有无「使用范围」行的卡片同高；
-            内层 min-h（content-min-height）只包住标题/剩余提示/说明这一段，不含「使用范围」——
-            两层嵌套，见 rules.md */}
-        <div className="flex min-w-0 flex-1 flex-col justify-center" style={{ minHeight: vars.couponCard.panelMinHeight }}>
-          <div className="flex flex-col justify-center gap-6 py-15" style={{ minHeight: vars.couponCard.contentMinHeight }}>
-            <div className="flex items-center gap-6">
-              {memberBadge && <img src={greenCardBadge} alt="绿卡" className="size-18 shrink-0" />}
-              <p className="min-w-0 flex-1 truncate type-header-14 text-primary">{title}</p>
+    <div {...componentMarkers(couponCardMeta)} className={['w-full min-w-0', className].filter(Boolean).join(' ')}>
+      <div className="relative" style={{ borderRadius: radius, backgroundColor: a.checkout && props.unavailableReason ? vars.couponCard.checkoutUnavailableBg : vars.couponCard.detailBg }}>
+        <div data-part="coupon-body" className="relative flex w-full items-stretch bg-card" style={{ borderRadius: radius }}>
+          <CouponValue {...props} appearance={a} />
+          <div data-part="coupon-content" className={[a.popup ? 'relative flex min-w-0 flex-1' : 'relative flex min-w-0 flex-1 flex-col', a.popup ? 'items-center gap-9 bg-card px-9' : 'justify-center bg-card px-9'].join(' ')} style={{ borderTopRightRadius: radius, borderBottomRightRadius: radius }}>
+            <div className={showScope ? 'w-full min-w-0 pt-5' : a.popup ? 'min-w-0 flex-1' : 'w-full min-w-0'} style={{ minHeight: showScope ? vars.couponCard.contentMinHeight : undefined, paddingRight: reserveAction && !a.popup ? 'calc(' + vars.couponCard.actionWidth + ' + ' + vars.space['6'] + ')' : undefined }}>
+              <CouponInfo {...props} appearance={a} />
             </div>
-            <p className="type-standard-11 text-secondary">
-              {remainingHint && (
-                <span className="text-price" style={{ font: vars.couponCard.hintText }}>
-                  {remainingHint}{' '}
-                </span>
-              )}
-              {expiry}
-            </p>
-            {note && (
-              <p className="type-standard-11" style={{ color: theme.accent }}>
-                {note}
-              </p>
-            )}
+            {showScope && <CouponScope scope={scope!} open={open} detailsId={detailsId} hasDetails={!!scopeDetails} reserveAction={reserveAction} compactArrowHit={dualActions} large={a.large} checkout={a.checkout} inactive={a.inactive} onPress={toggleScope} />}
+            {(showAction || status !== 'available' || (a.checkout && !a.inactive)) && <div data-part="coupon-control" className={[a.popup ? 'relative shrink-0' : 'absolute', a.popup ? '' : 'right-9'].join(' ')}
+              style={{ top: a.popup ? undefined : showScope && !dualActions ? 'calc(50% - ' + vars.size['0-5'] + ')' : '50%', transform: a.popup ? undefined : 'translateY(-50%)' }}>
+              {showAction && <CouponActions appearance={a} button={button} onButtonPress={props.onButtonPress} onUsePress={props.onUsePress} />}
+              {a.checkout && !a.inactive && <SelectButtonOption selectionMode="multiple" state={selected ? 'selected' : 'unselected'} type="default" aria-label={'选择' + props.title} onPress={onSelect && (() => onSelect({ checked: !selected }))} className="hit-area-min relative" />}
+              <CouponStatusStamp status={status} />
+            </div>}
           </div>
-          {scope && (
-            <OptionalPressable onPress={onScopePress} className="hit-area-min-y relative flex items-end gap-3 py-6 text-left text-tertiary" style={scopeDividerStyle}>
-              <p className="min-w-0 flex-1 truncate type-paragraph-11">{scope}</p>
-              <Icon name="Down 2" size={12} />
-            </OptionalPressable>
-          )}
+          {!a.popup && <CouponCorner {...props} appearance={a} />}
+          {a.checkout && <CouponCheckoutCorners {...props} />}
+          <span aria-hidden className="pointer-events-none absolute inset-0" style={{ borderRadius: radius, boxShadow: 'inset 0 0 0 ' + vars.size['0-5'] + ' ' + a.border }} />
         </div>
-        {hasButton && (
-          <OptionalPressable onPress={onButtonPress} className="hit-area-min relative flex shrink-0 text-center">
-            <ButtonContent button={button} theme={theme} />
-          </OptionalPressable>
-        )}
+        {showScope && open && scopeDetails && <CouponDetails id={detailsId} details={scopeDetails} />}
+        {a.checkout && props.unavailableReason && <p data-part="coupon-unavailable-reason" className="rounded-b-card px-12 py-6 type-paragraph-11 text-price">{props.unavailableReason}</p>}
       </div>
+      {(props.count ?? 0) > 1 && !a.popup && !a.checkout && <CouponStack />}
     </div>
   )
 }

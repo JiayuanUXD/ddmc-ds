@@ -176,7 +176,7 @@
   },
   "CouponCard": {
     "width": 372,
-    "height": 111,
+    "height": 99,
     "fillsScreen": false
   },
   "CouponCenterFooter": {
@@ -186,17 +186,17 @@
   },
   "CouponCenterHeader": {
     "width": 390,
-    "height": 147,
+    "height": 132,
     "fillsScreen": false
   },
   "CouponCenterList": {
     "width": 390,
-    "height": 401,
+    "height": 486,
     "fillsScreen": false
   },
   "CouponList": {
     "width": 372,
-    "height": 123,
+    "height": 120,
     "fillsScreen": false
   },
   "DeliveryTimeSheet": {
@@ -596,7 +596,7 @@
   },
   "PromoGatherHeader": {
     "width": 390,
-    "height": 229,
+    "height": 199,
     "fillsScreen": false
   },
   "QualityChannelFeed": {

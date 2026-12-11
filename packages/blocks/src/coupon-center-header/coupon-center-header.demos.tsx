@@ -17,7 +17,7 @@ export const demos: Demo[] = [
     label: '历史优惠券',
     render: () =>
       couponCenterHeaderBlock.render(
-        couponCenterHeaderBlock.props.parse({ title: '我的优惠券', activeTab: 'history', unusedCount: 8 }),
+        couponCenterHeaderBlock.props.parse({ title: '我的优惠券', mode: 'history', historyTab: 'used', activeTab: 'history', unusedCount: 8 }),
         demoBlockContext('coupon-center-header-history'),
       ),
   },
@@ -47,7 +47,7 @@ export const demos: Demo[] = [
     label: '历史页签、未使用 0 张',
     render: () =>
       couponCenterHeaderBlock.render(
-        couponCenterHeaderBlock.props.parse({ title: '我的优惠券', activeTab: 'history', unusedCount: 0 }),
+        couponCenterHeaderBlock.props.parse({ title: '我的优惠券', mode: 'history', historyTab: 'used', activeTab: 'history', unusedCount: 0 }),
         demoBlockContext('coupon-center-header-history-zero'),
       ),
   },

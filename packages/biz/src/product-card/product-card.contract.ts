@@ -24,6 +24,7 @@ export const productCardContract = defineContract({
   summary: '电商最核心资产；支持单列、双列瀑布流、三列、泳道、新人专区多种布局，内置价格拆分、营销标签、榜单横幅与缺货遮罩',
   source: 'packages/biz/src/product-card',
   props: z.object({
+    cartAction: z.enum(['cart', 'grab']).optional().meta({ label: '购买操作', description: 'grab使用公共Button展示抢购操作，cart沿用加购图标' }),
     imageBadges:z.object({topImage:z.string().optional().meta({label:'右上角标底图'}),topText:z.string().optional().meta({label:'右上角标文案'}),bottomImage:z.string().optional().meta({label:'左下角标底图'}),bottomValue:z.string().optional().meta({label:'左下角标数值'}),bottomUnit:z.string().optional().meta({label:'左下角标单位'})}).optional().meta({label:'商品图角标'}),
 
     textSize: z.enum(['default','large']).optional().meta({label:'标题字号',description:'单/双列搜索大字版16/18；默认14/16不变'}),

@@ -618,6 +618,45 @@
     }
   },
   "coupon-card": {
+    "amount-text-medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.32}",
+        "lineHeight": "{font.line-height.44}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$description": "用户2026-12-10明确：金额默认36，不按位数缩小；实际宽度不足时依次尝试32、28。本值补齐价格字32档，保留默认金额44行高；夜间沿用相同字体排版。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·金额溢出中档文字",
+          "provisional": true,
+          "figmaPath": "coupon-card/amount-text-medium"
+        }
+      }
+    },
+    "best-offer-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF8D8E",
+          "position": 0.12274
+        },
+        {
+          "color": "#FF3133",
+          "position": 0.93019
+        }
+      ],
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6009:17136 / 5716:118391，154.726度，粉红至价格红。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·最优惠角标渐变",
+          "provisional": true,
+          "figmaPath": "coupon-card/best-offer-bg",
+          "angle": 154.726
+        }
+      }
+    },
     "button-text": {
       "$type": "typography",
       "$value": {
@@ -632,6 +671,28 @@
           "label": "优惠券卡片·按钮文字",
           "provisional": true,
           "figmaPath": "coupon-card/button-text"
+        }
+      }
+    },
+    "checkout-best-offer-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF332C",
+          "position": 0
+        },
+        {
+          "color": "#FF175C",
+          "position": 1
+        }
+      ],
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5927:33129，折角中段#FF332C→#FF175C；两侧复用原稿SVG。夜间暂保留彩色渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·本单最优折角渐变",
+          "provisional": true,
+          "figmaPath": "coupon-card/checkout-best-offer-bg",
+          "angle": 90
         }
       }
     },
@@ -825,6 +886,41 @@
               }
             ]
           }
+        }
+      }
+    },
+    "stack-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.08)",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px"
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 4119:15419，叠层阴影 0 1 2 0、黑色8%；已有level-1的2/8不能表达此阴影。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·多张叠层阴影",
+          "provisional": true,
+          "figmaPath": "coupon-card/stack-shadow"
+        }
+      }
+    },
+    "stackable-corner-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "9px",
+        "lineHeight": "10px",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5787:123264 / 5787:123268，9/10px Regular。现有10/12字行高差2px，不能归并。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·提单可叠加角标字",
+          "provisional": true,
+          "figmaPath": "coupon-card/stackable-corner-text"
         }
       }
     }
