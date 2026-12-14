@@ -27,7 +27,7 @@ export function CouponCard(props: CouponCardProps) {
   const radius = vars.radius.card
 
   return (
-    <div {...componentMarkers(couponCardMeta)} className={['w-full min-w-0', className].filter(Boolean).join(' ')}>
+    <div {...componentMarkers(couponCardMeta)} data-theme="light" className={['w-full min-w-0', className].filter(Boolean).join(' ')}>
       <div className="relative" style={{ borderRadius: radius, backgroundColor: a.checkout && props.unavailableReason ? vars.couponCard.checkoutUnavailableBg : vars.couponCard.detailBg }}>
         <div data-part="coupon-body" className="relative flex w-full items-stretch bg-card" style={{ borderRadius: radius }}>
           <CouponValue {...props} appearance={a} />

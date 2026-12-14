@@ -9,6 +9,23 @@ import { demos } from '../../src/coupon-card/coupon-card.demos.js'
 const base = { amount: '7', threshold: '满 109 元使用', title: '这是优惠券名称', expiry: '有效期至 2026-12-31 23:59' }
 
 describe('优惠券整理', () => {
+  it.each(demos)('$name：券本体保持浅色，页面背景独立切换主题', async demo => {
+    const screen = await render(<div className="flex flex-col gap-12">
+      {(['light', 'dark'] as const).map(theme => <div key={theme} data-testid={'page-' + theme} data-theme={theme} className="bg-page">{demo.render()}</div>)}
+    </div>)
+    const lightPage = screen.container.querySelector<HTMLElement>('[data-testid="page-light"]')!
+    const darkPage = screen.container.querySelector<HTMLElement>('[data-testid="page-dark"]')!
+    expect(getComputedStyle(darkPage).backgroundColor).not.toBe(getComputedStyle(lightPage).backgroundColor)
+    const colors = (page: HTMLElement) => {
+      const card = page.querySelector<HTMLElement>('[data-ddmc-component="CouponCard"]')!
+      return [card, ...card.querySelectorAll<HTMLElement>('*')].map(element => {
+        const style = getComputedStyle(element)
+        return [style.color, style.backgroundColor, style.backgroundImage, style.borderColor, style.boxShadow]
+      })
+    }
+    expect(colors(darkPage)).toEqual(colors(lightPage))
+    expect(getComputedStyle(darkPage.querySelector('[data-part="coupon-body"]')!).backgroundColor).toBe('rgb(255, 255, 255)')
+  })
   it.each(['member-use', 'member-expanded'])('%s：会员券详情可展开和收起', async name => {
     const screen = await render(demos.find(demo => demo.name === name)!.render())
     if (name === 'member-use') expect(screen.container.querySelector('[data-part="coupon-body"]')!.getBoundingClientRect().height).toBe(99)

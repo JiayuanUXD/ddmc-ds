@@ -582,13 +582,13 @@
       "baselineHash": "97b8bad53b85da9c4fc960aff13041634747db87639cd57cbd45b27378f4b59b",
       "pixelWidth": 1116,
       "pixelHeight": 297,
-      "webpHash": "f01a627ad8ac6cf0c43e1f01fde2675529e2497a2d04cbe92f1e2d6530083c4f",
+      "webpHash": "6a6aeb537dda6c4fe16079e6e94ba2fee27200c4900c28fd991af3794379248a",
       "dark": {
         "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/coupon-card-regular-use-dark-chromium-darwin.png",
         "baselineHash": "27603023e07489e7d24c1ca4ce2e58c85e702769091315bbcea2b5cb97e689ac",
         "pixelWidth": 1116,
         "pixelHeight": 297,
-        "webpHash": "7cef00dc5eea1d963ad2c9594e678da1e4adcfb63b73dbcc2ec4cdd98eaab549"
+        "webpHash": "6a6aeb537dda6c4fe16079e6e94ba2fee27200c4900c28fd991af3794379248a"
       }
     },
     "CouponCenterFooter": {
@@ -636,7 +636,7 @@
         "baselineHash": "953ab650f6d127cf2279a21063329f09baf58bc4e4ce473bd3f4756c42e3fc13",
         "pixelWidth": 477,
         "pixelHeight": 594,
-        "webpHash": "9fa5e571e5fd8156e39ee0163850da7ee789ac165244c0675183ca22ac7c5ce8"
+        "webpHash": "5358792ea387f29784a738ee882a70986b0ff5ac05cdd57e557aa473038f1094"
       }
     },
     "CouponList": {
@@ -646,13 +646,13 @@
       "baselineHash": "2fc35b2826529473d6b7a6b11d8a1dcb4d61221ad0c348535a49916abfeeb6ed",
       "pixelWidth": 1116,
       "pixelHeight": 360,
-      "webpHash": "a13ca646cbc1f39419629b2c20aa7b3c8a42828f90947d94daccd6d40d3dbb91",
+      "webpHash": "4300d6abca31d00a2ac28b6c6d0be121edfd89e4693a16bafdb8face66501e92",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/coupon-list-member-dark-chromium-darwin.png",
         "baselineHash": "db37a7e0e5ee23c7593922b8bdc954e95c30fe17c99f10322f30962f6bcc2684",
         "pixelWidth": 1116,
         "pixelHeight": 360,
-        "webpHash": "6edc0ec30746c6ba3cc837bac0374c5897ddb9f2e9037519dc4225a54d679cd3"
+        "webpHash": "f3f9d1ecede5935f20cf724b33b292d5c757146d1920dfb426e636f72a534de2"
       }
     },
     "DeliveryTimeSheet": {
