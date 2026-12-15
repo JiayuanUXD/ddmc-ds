@@ -3,18 +3,19 @@
   "id": "frenzy-landing",
   "title": "今日疯抢",
   "dsVersion": "0.1.0",
-  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:78288（今日疯抢会场）",
+  "source": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:24319（默认；保留后续已确认组件修正）",
   "template": {
     "type": "secondary",
     "props": {
       "header": "none",
-      "statusBarTheme": "light"
+      "statusBarTheme": "light",
+      "homeIndicatorOverlay": true
     }
   },
   "vars": {
     "subscribed": false,
     "activeTab": "rec",
-    "cartCount": 2
+    "cartCount": 7
   },
   "slots": {
     "content": [
@@ -31,43 +32,19 @@
           },
           "cartCount": {
             "$var": "cartCount"
+          },
+          "mindProducts": {
+            "$mock": "frenzy-landing.mindProducts"
+          },
+          "region": "floors",
+          "flashMoreProducts": {
+            "$mock": "frenzy-landing.flashMoreProducts"
+          },
+          "mindMoreProducts": {
+            "$mock": "frenzy-landing.mindMoreProducts"
           }
         },
         "on": {
-          "back": [
-            {
-              "action": "navigate",
-              "to": "home"
-            }
-          ],
-          "subscribeToggle": [
-            {
-              "action": "toggle",
-              "var": "subscribed"
-            },
-            {
-              "action": "toast",
-              "text": "已更新疯抢开抢提醒"
-            }
-          ],
-          "sharePress": [
-            {
-              "action": "navigate",
-              "to": "home"
-            }
-          ],
-          "cartPress": [
-            {
-              "action": "navigate",
-              "to": "cart"
-            }
-          ],
-          "noticeAction": [
-            {
-              "action": "navigate",
-              "to": "coupons"
-            }
-          ],
           "flashItemPress": [
             {
               "action": "navigate",
@@ -83,31 +60,30 @@
               "action": "toast",
               "text": "加购成功"
             }
-          ]
-        }
-      },
-      {
-        "id": "frenzyMindPrice",
-        "type": "FrenzyMindPrice",
-        "props": {
-          "products": {
-            "$mock": "frenzy-landing.mindProducts"
-          }
-        },
-        "on": {
-          "morePress": [
-            {
-              "action": "navigate",
-              "to": "category"
-            }
           ],
-          "productPress": [
+          "mindProductPress": [
             {
               "action": "navigate",
               "to": "product-detail"
             }
           ],
-          "buyPress": [
+          "mindBuyPress": [
+            {
+              "action": "increment",
+              "var": "cartCount"
+            },
+            {
+              "action": "toast",
+              "text": "加购成功"
+            }
+          ],
+          "panelProductPress": [
+            {
+              "action": "navigate",
+              "to": "product-detail"
+            }
+          ],
+          "panelBuyPress": [
             {
               "action": "increment",
               "var": "cartCount"
@@ -161,21 +137,57 @@
           ]
         }
       }
+    ],
+    "header": [
+      {
+        "id": "frenzyFixedNavigation",
+        "type": "FrenzyHeroHeader",
+        "props": {
+          "title": "今日疯抢",
+          "subscribed": {
+            "$var": "subscribed"
+          },
+          "flashItems": [],
+          "cartCount": {
+            "$var": "cartCount"
+          },
+          "region": "navigation"
+        },
+        "on": {
+          "back": [
+            {
+              "action": "navigate",
+              "to": "home"
+            }
+          ],
+          "sharePress": [
+            {
+              "action": "navigate",
+              "to": "home"
+            }
+          ],
+          "cartPress": [
+            {
+              "action": "navigate",
+              "to": "cart"
+            }
+          ],
+          "noticeAction": [
+            {
+              "action": "navigate",
+              "to": "coupons"
+            }
+          ]
+        }
+      }
     ]
   },
   "states": {
     "default": {
-      "label": "推荐场",
+      "label": "默认",
       "vars": {
         "activeTab": "rec",
         "subscribed": false
-      }
-    },
-    "fruit": {
-      "label": "水果鲜花（已订阅）",
-      "vars": {
-        "activeTab": "fruit",
-        "subscribed": true
       }
     }
   },

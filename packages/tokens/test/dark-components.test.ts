@@ -148,6 +148,12 @@ const NOTICE_IMPORTANT_ADDED: Record<string, unknown> = {
 
 /** 2026-11-12 疯抢补充稿：浅色值逐项钉住，夜间未核对的七项保留 unresolved；倒计时直接复用价格红语义。 */
 const FRENZY_ADDED: Record<string, unknown> = {
+  'frenzy-section.page-background': [{ color: '#E71113', position: 0.40536 }, { color: '#FFEBEB', position: 0.71161 }],
+  'frenzy-section.panel-blue': '#ADE1F3',
+  'frenzy-section.panel-countdown-bg': 'rgba(255,255,255,0.3)',
+  'frenzy-section.panel-header-blue': '#00AAFF',
+  'frenzy-section.panel-header-wash': [{ color: '#00A7FF', position: 0 }, { color: '#0096FF', position: 0.56712 }, { color: '#00A7FF', position: 1 }],
+  'frenzy-section.panel-header-fade': [{ color: '#01B0FF', position: 0 }, { color: 'rgba(1,165,255,0)', position: 0.93878 }],
   'frenzy-chrome.entry-bg': 'rgba(255,255,255,0.9)',
   'frenzy-chrome.button-bg': [{ color: '#FF8B4A', position: 0.071429 }, { color: '#FF2E2E', position: 0.93862 }],
   'frenzy-chrome.task-text': '#333333',
@@ -329,10 +335,10 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     expect(colorLike.filter((p) => !COLOR_TYPES.has(lightLeaves.get(p)!.leaf.$type ?? ''))).toEqual(['keyboard.key-shadow', 'switch.thumb-shadow'])
   })
 
-  it('颜色类组件值共255个，保留原快照并核对购物车、搜索和疯抢新增取值', () => {
+  it('颜色类组件值共261个，保留原快照并核对购物车、搜索和疯抢新增取值', () => {
     const added: Record<string, unknown> = { ...SEARCH_ADDED, ...CART_ADDED, ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED, ...FRENZY_ADDED, 'sheet.scrollbar-color': '#B3B3B3', 'cart-button.fill': '#01C435' }
     // 删除购物车独立款，禁用色复用 cart-button.disabled-fill，颜色组件值相应减少一条。
-    expect(colorLike).toHaveLength(255)
+    expect(colorLike).toHaveLength(261)
     expect(colorLike).toEqual([...Object.keys(fixture.values), ...Object.keys(added)].sort())
     for (const p of colorLike) expect(lightOf(byPath.get(p)!), p).toEqual(p in added ? added[p] : fixture.values[p])
   })
@@ -362,7 +368,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
   })
 
   it('<组件>.dark.json 只写颜色类组件值：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变', () => {
-    expect(darkLeaves.size).toBe(255 - Object.keys(SEMANTIC_REPOINT).length)
+    expect(darkLeaves.size).toBe(261 - Object.keys(SEMANTIC_REPOINT).length)
     for (const [p, { leaf, file }] of darkLeaves) {
       const light = lightLeaves.get(p)
       expect(light, `${file} 里的 ${p} 在浅色源文件里没有`).toBeDefined()
@@ -401,7 +407,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
 })
 
 describe('组件值的暗色取值：依据（darkBasis）', () => {
-  it('每条都标暂定与合法暗色依据：spec 9、design 78、rule 76、unresolved 71', () => {
+  it('每条都标暂定与合法暗色依据：spec 9、design 78、rule 76、unresolved 77', () => {
     const count: Record<string, number> = {}
     for (const [p, { leaf }] of darkLeaves) {
       const ext = leaf.$extensions?.['com.ddmc']
@@ -409,7 +415,7 @@ describe('组件值的暗色取值：依据（darkBasis）', () => {
       expect(ext?.provisional, p).toBe(true)
       count[ext!.darkBasis!] = (count[ext!.darkBasis!] ?? 0) + 1
     }
-    expect(count).toEqual({ spec: 9, design: 78, rule: 76, unresolved: 71 })
+    expect(count).toEqual({ spec: 9, design: 78, rule: 76, unresolved: 77 })
   })
 
   it('对照表（spec）：浅色解析值的每个颜色都在对照表里，夜间解析值就是对照表的夜间值，说明写对照表出处与这一行', () => {
@@ -528,7 +534,7 @@ describe('组件值的暗色取值：底与字的夜间对比度（评审 I1）'
 })
 
 describe('组件值的暗色取值：处理方式计数与产物', () => {
-  it('处理方式：语义引用21、新增夜间值67、夜间不变96、待确认71', () => {
+  it('处理方式：语义引用21、新增夜间值67、夜间不变96、待确认77', () => {
     const kinds = { 改引用语义: 0, 新增夜间取值: 0, 夜间不变: 0, 待确认: 0 }
     for (const p of colorLike) {
       if (!darkLeaves.has(p)) kinds.改引用语义++
@@ -536,7 +542,7 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       else if (JSON.stringify(darkOf(byPath.get(p)!)) === JSON.stringify(lightOf(byPath.get(p)!))) kinds.夜间不变++
       else kinds.新增夜间取值++
     }
-    expect(kinds).toEqual({ 改引用语义: 21, 新增夜间取值: 67, 夜间不变: 96, 待确认: 71 })
+    expect(kinds).toEqual({ 改引用语义: 21, 新增夜间取值: 67, 夜间不变: 96, 待确认: 77 })
   })
 
   it('130个夜间取值变化的组件值进入显式浅深色CSS块，不变的值不重复生成', () => {

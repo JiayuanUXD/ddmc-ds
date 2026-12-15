@@ -130,3 +130,7 @@ templates.secondary.render(
   {},
 )
 ```
+
+## 2026-12-15 固定会场导航与透明底部
+
+header=none时可使用header插槽，放在滚动容器外，供会场固定标题栏与翻牌。homeIndicatorOverlay=true时横条透明悬浮，内容从下方经过；滚动区保留底部安全区，最后一件商品可完整滚出。未传该配置的现有页面保持原布局。

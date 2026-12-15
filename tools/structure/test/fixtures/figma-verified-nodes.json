@@ -2793,6 +2793,13 @@
       "name": "疯抢翻牌入口",
       "basis": "figma-api",
       "note": "2026-11-26 通过Figma MCP设计上下文核对。"
+    },
+    {
+      "node": "4110:24319",
+      "file": "qnVwwUMzep6qH9JTRcfC4m",
+      "name": "默认",
+      "basis": "figma-api",
+      "note": "2026-12-10 经 Figma MCP screenshot、metadata 与子节点 design context 核实，姚映映指定为默认会场整页基准。"
     }
   ]
 }

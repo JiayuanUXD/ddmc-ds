@@ -1191,6 +1191,76 @@
     }
   },
   "frenzy-section": {
+    "page-background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#E71113",
+          "position": 0.40536
+        },
+        {
+          "color": "#FFEBEB",
+          "position": 0.71161
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:24319 默认整页 / 4110:24321 背景；姚映映 2026-12-10 指定以默认稿为准。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢会场·默认会场连续渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-section/page-background",
+          "angle": 180
+        }
+      }
+    },
+    "panel-header-fade": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#01B0FF",
+          "position": 0
+        },
+        {
+          "color": "rgba(1,165,255,0)",
+          "position": 0.93878
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:8980 原稿翻转渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢弹窗标题底部渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-header-fade",
+          "angle": 0
+        }
+      }
+    },
+    "panel-header-wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#00A7FF",
+          "position": 0
+        },
+        {
+          "color": "#0096FF",
+          "position": 0.56712
+        },
+        {
+          "color": "#00A7FF",
+          "position": 1
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:8977 原稿渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢弹窗标题遮盖渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-header-wash",
+          "angle": 90
+        }
+      }
+    },
     "warm-wash": {
       "$type": "gradient",
       "$value": [

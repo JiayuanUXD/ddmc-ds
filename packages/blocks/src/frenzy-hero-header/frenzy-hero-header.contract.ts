@@ -1,5 +1,7 @@
 import { z } from 'zod'
 import { placeholderImage } from '@ddmc-ds/ui/contracts'
+import { frenzyDealListDef } from '../frenzy-deal-list/frenzy-deal-list.contract.js'
+import { frenzyMindPriceDef } from '../frenzy-mind-price/frenzy-mind-price.contract.js'
 import { blockDef } from '../define.js'
 
 const flashItemSchema = z.object({
@@ -14,6 +16,8 @@ const flashItemSchema = z.object({
 })
 
 export const frenzyHeroHeaderProps = z.object({
+  region: z.enum(['all', 'navigation', 'floors']).default('all').meta({ label: '渲染区域', description: 'all整体展示；navigation固定标题和翻牌；floors滚动楼层' }),
+
   title: z.string().default('今日疯抢').meta({ label: '会场标题' }),
   subscribed: z.boolean().default(false).meta({ label: '是否已订阅' }),
   cartCount: z.number().int().min(0).default(0).meta({ label: '购物车数量，由页面传入' }),
@@ -21,6 +25,9 @@ export const frenzyHeroHeaderProps = z.object({
   noticeActionText: z.string().default('查看活动').meta({ label: '任务按钮文案' }),
   bannerLead: z.string().default('限时抢特价').meta({ label: '秒杀楼层标题' }),
   remainingMilliseconds: z.number().min(0).default(17126400).meta({ label: '秒杀剩余毫秒数，由页面统一传入' }),
+  flashMoreProducts: frenzyDealListDef.props.shape.deals.optional().meta({ label: '限时抢弹窗商品列表' }),
+  mindMoreProducts: frenzyDealListDef.props.shape.deals.optional().meta({ label: '省心价弹窗商品列表' }),
+  mindProducts: frenzyMindPriceDef.props.shape.products.optional().meta({ label: '默认会场省心价横滑商品' }),
   flashItems: z.array(flashItemSchema).meta({ label: '顶部秒杀横滑商品' }),
 })
 
@@ -31,15 +38,21 @@ export const frenzyHeroHeaderDef = blockDef({
   status: 'draft',
   summary: '复用已确认的疯抢标题栏、翻牌入口、更多菜单订阅与已确认秒杀楼层与泳道商卡',
   source: 'packages/blocks/src/frenzy-hero-header',
-  figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:78288' },
+  figma: { file: 'qnVwwUMzep6qH9JTRcfC4m', node: '4110:24319' },
   props: frenzyHeroHeaderProps,
-  slots: ['content'],
+  slots: ['header', 'content'],
   events: [
     { name: 'back', label: '点击返回' },
     { name: 'subscribeToggle', label: '点击订阅/已订阅' },
     { name: 'sharePress', label: '点击分享' },
     { name: 'cartPress', label: '点击购物车' },
     { name: 'noticeAction', label: '点击查看活动' },
+    { name: 'panelProductPress', label: '查看弹窗商品', payload: z.object({ id: z.string().meta({ label: '商品ID' }) }) },
+    { name: 'panelBuyPress', label: '加购弹窗商品', payload: z.object({ id: z.string().meta({ label: '商品ID' }) }) },
+    { name: 'flashMorePress', label: '查看全部限时抢' },
+    { name: 'mindMorePress', label: '查看全部省心价' },
+    { name: 'mindProductPress', label: '查看省心价商品', payload: z.object({ index: z.number().int().min(0).meta({ label: '商品序号' }) }) },
+    { name: 'mindBuyPress', label: '加购省心价商品', payload: z.object({ index: z.number().int().min(0).meta({ label: '商品序号' }) }) },
     { name: 'flashItemBuy', label: '加购秒杀商品', payload: z.object({ id: z.string().meta({ label: '商品ID' }) }) },
     { name: 'flashItemPress', label: '查看秒杀商品', payload: z.object({ id: z.string() }) },
   ],

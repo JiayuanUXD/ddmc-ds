@@ -1,14 +1,22 @@
-import React, { useState } from 'react'
+import React, { useState, type CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Menu } from '@ddmc-ds/ui'
+import { Menu, withImageDim } from '@ddmc-ds/ui'
 import { FrenzyHeader, FrenzyFlipEntry, type FrenzyHeaderProps } from '@ddmc-ds/biz'
-import { defineBlock } from '../define.js'
+import type { z } from 'zod'
+import { FrenzyProductsSheet } from './FrenzyProductsSheet.js'
+import { defineBlock, type BlockContext } from '../define.js'
 import { FrenzyFloor } from '../frenzy-floor.js'
-import { frenzyHeroHeaderDef } from './frenzy-hero-header.contract.js'
+import { frenzyHeroHeaderDef, frenzyHeroHeaderProps } from './frenzy-hero-header.contract.js'
 
 export const frenzyHeroHeaderBlock = defineBlock({
   ...frenzyHeroHeaderDef,
-  render: (props, ctx) => {
+  render: (props, ctx) => <FrenzyVenue props={props} ctx={ctx} />,
+})
+
+function FrenzyVenue({ props, ctx }: { props: z.output<typeof frenzyHeroHeaderProps>; ctx: BlockContext<NonNullable<typeof frenzyHeroHeaderDef.events>> }) {
+    const [panel, setPanel] = useState<'flash' | 'mind' | null>(null)
+    const onPanelProduct = ctx.handler('panelProductPress')
+    const onPanelBuy = ctx.handler('panelBuyPress')
     const onBack = ctx.handler('back')
     const onSubscribeToggle = ctx.handler('subscribeToggle')
     const onSharePress = ctx.handler('sharePress')
@@ -16,18 +24,28 @@ export const frenzyHeroHeaderBlock = defineBlock({
     const onNoticeAction = ctx.handler('noticeAction')
     const onFlashItemPress = ctx.handler('flashItemPress')
     const onFlashItemBuy = ctx.handler('flashItemBuy')
+    const onFlashMore = ctx.handler('flashMorePress')
+    const onMindMore = ctx.handler('mindMorePress')
+    const onMindProduct = ctx.handler('mindProductPress')
+    const onMindBuy = ctx.handler('mindBuyPress')
 
     return (
+      <>
       <div
         className="flex flex-col"
-        aria-label={props.title}
+        aria-label={props.region === 'navigation' ? '疯抢固定头部' : props.title}
         style={{
-          paddingTop: vars.statusBar.height,
-          paddingBottom: vars.space['12'],
-          background: vars.color.price.default,
-          gap: vars.space['8'],
-        }}
+          paddingTop: props.region === 'floors' ? 0 : vars.layout.safeArea.top,
+          paddingBottom: vars.space['6'],
+          backgroundImage: withImageDim(vars.frenzySection.pageBackground),
+          backgroundSize: `100% ${vars.frenzySection.pageBackgroundHeight}`,
+          backgroundRepeat: 'no-repeat',
+          backgroundPositionY: props.region === 'floors' ? `calc(${vars.size['0']} - ${vars.frenzySection.navigationHeight})` : undefined,
+          '--frenzy-flip-width': '100%',
+          '--frenzy-header-background': 'transparent',
+        } as CSSProperties}
       >
+        {props.region !== 'floors' && <>
         <ChannelHeader
           subscribed={props.subscribed}
           badge={props.cartCount > 0 ? { count: props.cartCount } : undefined}
@@ -44,9 +62,12 @@ export const frenzyHeroHeaderBlock = defineBlock({
           />
         </div>
 
-        {props.flashItems.length > 0 && <div className="flex justify-center">
+        </>}
+
+        {props.region !== 'navigation' && props.flashItems.length > 0 && <div className="flex justify-center" style={{ marginTop: props.region === 'floors' ? 0 : vars.space['6'] }}>
           <FrenzyFloor
             kind="flash"
+            onMorePress={props.flashMoreProducts?.length ? (() => { setPanel('flash'); onFlashMore?.() }) : onFlashMore && (() => onFlashMore())}
             title={props.bannerLead}
             remainingMilliseconds={props.remainingMilliseconds}
             products={props.flashItems.map(item => ({ image: item.image, title: item.title, price: item.price, originalPrice: item.originPrice, unit: item.unit, benefit: item.hint, channelLabel: item.channelLabel }))}
@@ -55,10 +76,16 @@ export const frenzyHeroHeaderBlock = defineBlock({
           />
         </div>}
 
+        {props.region !== 'navigation' && props.mindProducts && <div style={{ marginTop: vars.space['6'] }}>
+          <FrenzyFloor kind="mind" title="省心价" badge="省心价 闭眼买" products={props.mindProducts}
+            onMorePress={props.mindMoreProducts?.length ? (() => { setPanel('mind'); onMindMore?.() }) : onMindMore && (() => onMindMore())}
+            onProductPress={onMindProduct} onBuyPress={onMindBuy} />
+        </div>}
       </div>
+      {panel && <FrenzyProductsSheet kind={panel} products={(panel === 'flash' ? props.flashMoreProducts : props.mindMoreProducts) ?? []} remainingMilliseconds={props.remainingMilliseconds} onClose={() => setPanel(null)} onProductPress={onPanelProduct} onBuyPress={onPanelBuy} />}
+      </>
     )
-  },
-})
+}
 
 export default frenzyHeroHeaderBlock
 

@@ -19,10 +19,10 @@ import { secondaryDef } from './secondary.contract.js'
  * "Invalid hook call"。包一层真正的组件（`<ScrollableContent>`，以 JSX 元素形式出现在
  * `render` 返回的树里）就满足这个前提——React 在 reconcile 这棵树时会正常把它当组件调用。
  */
-function ScrollableContent({ children }: { children?: ReactNode }) {
+function ScrollableContent({ children, indicatorOverlay }: { children?: ReactNode; indicatorOverlay?: boolean }) {
   const scrollLocked = useDeviceScrollLocked()
   return (
-    <div className="flex-1 overflow-x-hidden overflow-y-auto" style={{ scrollbarWidth: 'none', overflowY: scrollLocked ? 'hidden' : 'auto' }}>
+    <div className="flex-1 overflow-x-hidden overflow-y-auto" style={{ scrollbarWidth: 'none', overflowY: scrollLocked ? 'hidden' : 'auto', paddingBottom: indicatorOverlay ? vars.layout.safeArea.bottom : undefined }}>
       {children}
     </div>
   )
@@ -92,7 +92,8 @@ export const secondaryTemplate = defineTemplate({
             {navBar}
           </div>
         )}
-        <ScrollableContent>
+        {none && slots.header && <div className="shrink-0 relative z-sticky">{slots.header}</div>}
+        <ScrollableContent indicatorOverlay={props.homeIndicatorOverlay}>
           {backdrop ? (
             <HeaderBackdrop
               header={
@@ -130,7 +131,7 @@ export const secondaryTemplate = defineTemplate({
         )}
         {slots.footer && <div className="shrink-0 bg-card">{slots.footer}</div>}
         {/* 横条不传 mode：跟随页面主题（浅色黑条、暗黑模式白条） */}
-        <HomeIndicator />
+        <HomeIndicator className={props.homeIndicatorOverlay ? "pointer-events-none absolute inset-x-0 bottom-0 z-sticky bg-transparent" : undefined} />
         {/* 组件暗黑模式 D3：整屏 16% 黑蒙层由页面骨架统一加（放在最后，盖住状态栏到横条）；在 DeviceProvider 里由设备容器统一画一层，浅色下不渲染 */}
         <NightDim />
       </div>

@@ -454,6 +454,18 @@ export const vars = {
     "chipText": "var(--frenzy-section-chip-text)",
     "expandWidth": "var(--frenzy-section-expand-width)",
     "headerHeight": "var(--frenzy-section-header-height)",
+    "navigationHeight": "var(--frenzy-section-navigation-height)",
+    "pageBackground": "var(--frenzy-section-page-background)",
+    "pageBackgroundHeight": "var(--frenzy-section-page-background-height)",
+    "panelBlue": "var(--frenzy-section-panel-blue)",
+    "panelCountdownBg": "var(--frenzy-section-panel-countdown-bg)",
+    "panelHeaderBlue": "var(--frenzy-section-panel-header-blue)",
+    "panelHeaderBlur": "var(--frenzy-section-panel-header-blur)",
+    "panelHeaderFade": "var(--frenzy-section-panel-header-fade)",
+    "panelHeaderWash": "var(--frenzy-section-panel-header-wash)",
+    "panelIntroTextWidth": "var(--frenzy-section-panel-intro-text-width)",
+    "panelRadishHeight": "var(--frenzy-section-panel-radish-height)",
+    "panelRadishWidth": "var(--frenzy-section-panel-radish-width)",
     "panelRadius": "var(--frenzy-section-panel-radius)",
     "tabHeight": "var(--frenzy-section-tab-height)",
     "tabWidth": "var(--frenzy-section-tab-width)",
@@ -2313,6 +2325,49 @@ export const values = {
     "chipText": "#CC3637",
     "expandWidth": "36px",
     "headerHeight": "46px",
+    "navigationHeight": "128px",
+    "pageBackground": [
+      {
+        "color": "#E71113",
+        "position": 0.40536
+      },
+      {
+        "color": "#FFEBEB",
+        "position": 0.71161
+      }
+    ],
+    "pageBackgroundHeight": "560px",
+    "panelBlue": "#ADE1F3",
+    "panelCountdownBg": "rgba(255,255,255,0.3)",
+    "panelHeaderBlue": "#00AAFF",
+    "panelHeaderBlur": "4.85px",
+    "panelHeaderFade": [
+      {
+        "color": "#01B0FF",
+        "position": 0
+      },
+      {
+        "color": "rgba(1,165,255,0)",
+        "position": 0.93878
+      }
+    ],
+    "panelHeaderWash": [
+      {
+        "color": "#00A7FF",
+        "position": 0
+      },
+      {
+        "color": "#0096FF",
+        "position": 0.56712
+      },
+      {
+        "color": "#00A7FF",
+        "position": 1
+      }
+    ],
+    "panelIntroTextWidth": "270px",
+    "panelRadishHeight": "51px",
+    "panelRadishWidth": "66px",
     "panelRadius": "18px",
     "tabHeight": "48px",
     "tabWidth": "375px",
@@ -5334,6 +5389,49 @@ export const values = {
       "chipText": "#CC3637",
       "expandWidth": "36px",
       "headerHeight": "46px",
+      "navigationHeight": "128px",
+      "pageBackground": [
+        {
+          "color": "#E71113",
+          "position": 0.40536
+        },
+        {
+          "color": "#FFEBEB",
+          "position": 0.71161
+        }
+      ],
+      "pageBackgroundHeight": "560px",
+      "panelBlue": "#ADE1F3",
+      "panelCountdownBg": "rgba(255,255,255,0.3)",
+      "panelHeaderBlue": "#00AAFF",
+      "panelHeaderBlur": "4.85px",
+      "panelHeaderFade": [
+        {
+          "color": "#01B0FF",
+          "position": 0
+        },
+        {
+          "color": "rgba(1,165,255,0)",
+          "position": 0.93878
+        }
+      ],
+      "panelHeaderWash": [
+        {
+          "color": "#00A7FF",
+          "position": 0
+        },
+        {
+          "color": "#0096FF",
+          "position": 0.56712
+        },
+        {
+          "color": "#00A7FF",
+          "position": 1
+        }
+      ],
+      "panelIntroTextWidth": "270px",
+      "panelRadishHeight": "51px",
+      "panelRadishWidth": "66px",
       "panelRadius": "18px",
       "tabHeight": "48px",
       "tabWidth": "375px",

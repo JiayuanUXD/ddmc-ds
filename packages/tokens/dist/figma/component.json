@@ -2096,6 +2096,114 @@
         }
       }
     },
+    "navigation-height": {
+      "$type": "dimension",
+      "$value": "128px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:24319，顶部44+导航44+翻牌34+底部6；姚映映2026-12-15要求固定头部。用于滚动楼层背景与固定头部对齐。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢会场·固定头部高度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/navigation-height"
+        }
+      }
+    },
+    "page-background-height": {
+      "$type": "dimension",
+      "$value": "560px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:24319 默认整页 / 4110:24321 背景；姚映映 2026-12-10 指定以默认稿为准。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢会场·默认会场背景高度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/page-background-height"
+        }
+      }
+    },
+    "panel-blue": {
+      "$type": "color",
+      "$value": "#ADE1F3",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·秒杀弹窗底色",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-blue"
+        }
+      }
+    },
+    "panel-countdown-bg": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.3)",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·弹窗倒计时底色",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-countdown-bg"
+        }
+      }
+    },
+    "panel-header-blue": {
+      "$type": "color",
+      "$value": "#00AAFF",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:8976、3288:8977。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·弹窗标题遮盖蓝",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-header-blue"
+        }
+      }
+    },
+    "panel-header-blur": {
+      "$type": "dimension",
+      "$value": "4.85px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:8976、3288:8977。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·弹窗标题遮盖模糊",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-header-blur"
+        }
+      }
+    },
+    "panel-intro-text-width": {
+      "$type": "dimension",
+      "$value": "270px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·省心价说明文字宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-intro-text-width"
+        }
+      }
+    },
+    "panel-radish-height": {
+      "$type": "dimension",
+      "$value": "51px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·省心价萝卜高度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-radish-height"
+        }
+      }
+    },
+    "panel-radish-width": {
+      "$type": "dimension",
+      "$value": "66px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·省心价萝卜宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-radish-width"
+        }
+      }
+    },
     "panel-radius": {
       "$type": "dimension",
       "$value": "18px",

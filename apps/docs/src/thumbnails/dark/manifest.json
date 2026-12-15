@@ -246,12 +246,12 @@
   },
   "FrenzyDealList": {
     "width": 390,
-    "height": 334,
+    "height": 313,
     "fillsScreen": false
   },
   "FrenzyHeroHeader": {
     "width": 390,
-    "height": 379,
+    "height": 347,
     "fillsScreen": false
   },
   "FrenzyPriceTag": {
@@ -815,8 +815,8 @@
     "fillsScreen": false
   },
   "FrenzyFlashSale": {
-    "width": 357,
-    "height": 214,
+    "width": 372,
+    "height": 213,
     "fillsScreen": false
   },
   "FrenzyFlipEntry": {
@@ -830,8 +830,8 @@
     "fillsScreen": false
   },
   "FrenzyMindPrice": {
-    "width": 357,
-    "height": 195,
+    "width": 372,
+    "height": 168,
     "fillsScreen": false
   },
   "FrenzyProductCard": {

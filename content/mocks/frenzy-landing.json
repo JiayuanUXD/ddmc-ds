@@ -19,20 +19,34 @@
       },
       "title": "18mm厚切软酸面包100g",
       "hint": "低至4折",
-      "price": "14.8",
+      "price": "15.8",
       "originPrice": "18.8",
-      "unit": "/份"
+      "unit": "/份",
+      "channelLabel": "频道专享价"
     },
     {
       "id": "fl-3",
       "image": {
+        "$asset": "frenzy-landing/bread.jpg"
+      },
+      "title": "18mm厚切软酸面包100g",
+      "hint": "已省¥30.20",
+      "price": "15.8",
+      "originPrice": "18.8",
+      "unit": "/份",
+      "channelLabel": "频道专享价"
+    },
+    {
+      "id": "fl-4",
+      "image": {
         "$asset": "frenzy-landing/milk.png"
       },
       "title": "高品质鲜牛奶250g/份",
-      "hint": "",
-      "price": "13.8",
+      "hint": "低至4折 限购1件",
+      "price": "15.8",
       "originPrice": "18.8",
-      "unit": "/份"
+      "unit": "/份",
+      "channelLabel": "频道专享价"
     }
   ],
   "tabs": [
@@ -59,6 +73,25 @@
   ],
   "deals": [
     {
+      "id": "fd-2",
+      "tab": "veg",
+      "image": {
+        "$asset": "frenzy-landing/vegetable.png"
+      },
+      "title": "日日鲜 莴笋丝 200g",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折",
+        "销量飙升30%",
+        "29万人已买"
+      ],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "mind"
+    },
+    {
       "id": "fd-1",
       "tab": "fruit",
       "image": {
@@ -80,13 +113,13 @@
       }
     },
     {
-      "id": "fd-2",
-      "tab": "veg",
+      "id": "fd-4",
+      "tab": "rec",
       "image": {
-        "$asset": "frenzy-landing/vegetable.png"
+        "$asset": "frenzy-landing/milk.png"
       },
-      "title": "日日鲜 莴笋丝 200g",
-      "sellingPoint": "当日鲜采｜开袋即食｜爽口清甜",
+      "title": "高品质鲜牛奶250g/份",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
       "tags": [
         "满3件8折",
         "销量飙升30%",
@@ -96,7 +129,7 @@
       "price": "11.8",
       "unit": "/盒",
       "originPrice": "13.8",
-      "priceType": "mind"
+      "priceType": "regular"
     },
     {
       "id": "fd-3",
@@ -107,8 +140,51 @@
       "title": "智利西梅 约250g",
       "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
       "tags": [
-        "近21天低价",
-        "买1赠1"
+        "满3件8折",
+        "29万人已买",
+        "98%+好评率"
+      ],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "channel",
+      "progress": {
+        "value": 0.5,
+        "text": "仅剩5件"
+      }
+    },
+    {
+      "id": "fd-5",
+      "tab": "fruit",
+      "image": {
+        "$asset": "frenzy-landing/plums.png"
+      },
+      "title": "智利西梅 约250g",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折",
+        "销量飙升30%",
+        "29万人已买"
+      ],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "regular"
+    },
+    {
+      "id": "fd-6",
+      "tab": "fruit",
+      "image": {
+        "$asset": "frenzy-landing/plums.png"
+      },
+      "title": "智利西梅 约250g",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折",
+        "销量飙升30%",
+        "29万人已买"
       ],
       "discountLabel": "低至6.3折",
       "price": "11.8",
@@ -141,9 +217,227 @@
         "$asset": "frenzy-landing/milk.png"
       },
       "title": "高品质鲜牛奶250g/份",
-      "price": "13.8",
+      "price": "217.55",
       "unit": "/份",
       "compactPriceStyle": "standard"
+    },
+    {
+      "image": {
+        "$asset": "frenzy-landing/milk.png"
+      },
+      "title": "高品质鲜牛奶250g/份",
+      "price": "217.55",
+      "unit": "/份",
+      "compactPriceStyle": "standard"
+    }
+  ],
+  "flashMoreProducts": [
+    {
+      "id": "flash-more-0",
+      "tab": "fruit",
+      "image": {
+        "$asset": "frenzy-landing/plums.png"
+      },
+      "title": "智利西梅 约250g",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折",
+        "29万人已买",
+        "98%+好评率"
+      ],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "channel"
+    },
+    {
+      "id": "flash-more-1",
+      "tab": "fruit",
+      "image": {
+        "$asset": "frenzy-landing/plums.png"
+      },
+      "title": "智利西梅 约250g",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折",
+        "销量飙升30%",
+        "29万人已买"
+      ],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "channel"
+    },
+    {
+      "id": "flash-more-2",
+      "tab": "veg",
+      "image": {
+        "$asset": "frenzy-landing/vegetable.png"
+      },
+      "title": "日日鲜 莴笋丝 200g",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折",
+        "销量飙升30%",
+        "29万人已买"
+      ],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "channel"
+    },
+    {
+      "id": "flash-more-3",
+      "tab": "fruit",
+      "image": {
+        "$asset": "frenzy-landing/grapes.png"
+      },
+      "title": "智利进口红提 300g",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折"
+      ],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "channel"
+    },
+    {
+      "id": "flash-more-4",
+      "tab": "rec",
+      "image": {
+        "$asset": "frenzy-landing/milk.png"
+      },
+      "title": "高品质鲜牛奶250g/份",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折",
+        "销量飙升30%",
+        "29万人已买"
+      ],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "channel"
+    },
+    {
+      "id": "flash-more-5",
+      "tab": "fruit",
+      "image": {
+        "$asset": "frenzy-landing/plums.png"
+      },
+      "title": "智利西梅 约250g",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折",
+        "29万人已买",
+        "98%+好评率"
+      ],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "channel"
+    }
+  ],
+  "mindMoreProducts": [
+    {
+      "id": "mind-more-0",
+      "tab": "fruit",
+      "image": {
+        "$asset": "frenzy-landing/plums.png"
+      },
+      "title": "智利西梅 约250g",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折",
+        "销量飙升30%",
+        "29万人已买"
+      ],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "mind"
+    },
+    {
+      "id": "mind-more-1",
+      "tab": "veg",
+      "image": {
+        "$asset": "frenzy-landing/vegetable.png"
+      },
+      "title": "日日鲜 莴笋丝 200g",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折",
+        "销量飙升30%",
+        "29万人已买"
+      ],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "mind"
+    },
+    {
+      "id": "mind-more-2",
+      "tab": "fruit",
+      "image": {
+        "$asset": "frenzy-landing/grapes.png"
+      },
+      "title": "智利进口红提 300g",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折"
+      ],
+      "discountLabel": "低至6.3折 限购1份",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "mind"
+    },
+    {
+      "id": "mind-more-3",
+      "tab": "rec",
+      "image": {
+        "$asset": "frenzy-landing/milk.png"
+      },
+      "title": "高品质鲜牛奶250g/份",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折",
+        "销量飙升30%",
+        "29万人已买"
+      ],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "mind"
+    },
+    {
+      "id": "mind-more-4",
+      "tab": "fruit",
+      "image": {
+        "$asset": "frenzy-landing/plums.png"
+      },
+      "title": "智利西梅 约250g",
+      "sellingPoint": "放软更甜｜汁水充足｜饱满圆润",
+      "tags": [
+        "满3件8折",
+        "29万人已买",
+        "98%+好评率"
+      ],
+      "discountLabel": "低至6.3折",
+      "price": "11.8",
+      "unit": "/盒",
+      "originPrice": "13.8",
+      "priceType": "mind"
     }
   ]
 }

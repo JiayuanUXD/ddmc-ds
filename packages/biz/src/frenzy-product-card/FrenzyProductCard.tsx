@@ -52,7 +52,7 @@ export function FrenzyProductCard({
   return (
     <article {...componentMarkers(frenzyProductCardMeta)} data-layout={layout} data-list-style={compact ? undefined : listStyle}
       style={{ position: 'relative', display: 'flex', flexDirection: compact ? 'column' : 'row',
-        width: compact ? vars.frenzyProductCard.compactWidth : vars.frenzyProductCard.listWidth,
+        width: compact ? vars.frenzyProductCard.compactWidth : `var(--frenzy-list-width, ${vars.frenzyProductCard.listWidth})`,
         maxWidth: '100%', gap: compact ? 0 : vars.space['9'],
         padding: !compact && listStyle === 'card' ? `${vars.space['3']} ${vars.space['9']} ${vars.space['3']} ${vars.space['3']}` : 0, boxSizing: 'border-box',
         background: vars.color.bg.card,
@@ -60,7 +60,7 @@ export function FrenzyProductCard({
         borderRadius: compact ? vars.radius['6'] : vars.radius['12'] } as CSSProperties}>
       {!compact ? <FrenzyListCard {...listProps} listStyle={listStyle} image={image} title={title} price={price} originalPrice={originalPrice} unit={unit} benefit={benefit} tags={tags} onPress={onPress} onBuyPress={onBuyPress} /> : <>
       <OptionalPressable aria-label={`查看${title}`} onPress={onPress && (() => onPress(payload))}
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', textAlign: 'left', borderRadius: 'inherit', pointerEvents: onPress ? 'auto' : 'none' }} />
+        style={{ position: 'absolute', inset: 0, top: 'var(--frenzy-card-navigation-top, 0)', width: '100%', textAlign: 'left', borderRadius: 'inherit', pointerEvents: onPress ? 'auto' : 'none' }} />
       <span style={{ display: 'block', position: 'relative', flexShrink: 0, pointerEvents: 'none',
           width: '100%', height: vars.frenzyProductCard.compactWidth, background: vars.color.bg.card, borderRadius: vars.radius['6'] }}>
         <img src={image} alt={onPress ? '' : title} style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', borderRadius: vars.radius['6'] }} />
@@ -76,7 +76,7 @@ export function FrenzyProductCard({
       <div style={{ position: 'relative', minWidth: 0, flexGrow: 0,
         display: 'flex', flexDirection: 'column', gap: vars.space['3'],
         marginTop: vars.frenzyProductCard.imageOverlap,
-        padding: `${vars.space['3']} ${vars.space['6']} ${vars.space['6']}`,
+        padding: `${vars.space['3']} ${vars.space['6']} var(--frenzy-compact-bottom-padding, ${vars.space['6']})`,
         backgroundImage: vars.frenzyProductCard.compactInfoGradient,
         borderBottomLeftRadius: vars.radius['6'], borderBottomRightRadius: vars.radius['6'],
         // 信息视觉层透传到商卡导航；购买入口单独接收指针。
@@ -91,7 +91,7 @@ export function FrenzyProductCard({
         {(compactPriceStyle === 'frenzy' || benefit || tags.length > 0) && <span style={{ display: 'flex', height: vars.size['14'], flexShrink: 0, overflow: 'hidden', alignItems: 'center', gap: vars.space['3'], font: vars.text.standard['11'], color: vars.color.price.default, whiteSpace: 'nowrap' }}>
           {[benefit, ...tags].filter((text): text is string => Boolean(text)).map((text, i) => <span key={`${text}-${i}`} style={{ display: 'inline-flex', alignItems: 'center', gap: vars.space['1'], flexShrink: 0 }}>{/^近\s*\d+\s*天低价$/.test(text) && <img src={lowPriceIcon} alt="" style={{ display: 'block', width: vars.size['8'], height: vars.size['12'], flexShrink: 0 }} />}{text}</span>)}
         </span>}
-        {compactPriceStyle !== 'frenzy' ? <div style={{ height: vars.size['32'], display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: compactPriceStyle === 'member' ? vars.color.brand.pressed : vars.color.price.default }}><span style={{ display: 'flex', alignItems: 'baseline', font: vars.text.price['14'] }}>¥{price}{compactPriceStyle === 'member' && <img src={memberLeaf} alt="会员价" />}<span style={{ font: vars.text.standard['10'], color: vars.color.text.tertiary }}>{unit}</span></span><OptionalPressable aria-label={`加购${title}`} onPress={onBuyPress && (() => onBuyPress(payload))} className="hit-area-min-s text-center" style={{ pointerEvents: 'auto', position: 'relative', display: 'inline-flex', flexShrink: 0, textAlign: 'center' }}><span style={{ pointerEvents: 'none', display: 'inline-flex' }}><CartButton size="medium" /></span></OptionalPressable></div> : <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        {compactPriceStyle !== 'frenzy' ? <div style={{ height: `var(--frenzy-compact-price-height, ${vars.size['32']})`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: compactPriceStyle === 'member' ? vars.color.brand.pressed : vars.color.price.default }}><span style={{ display: 'flex', alignItems: 'baseline', font: vars.text.price['14'] }}>¥{price}{compactPriceStyle === 'member' && <img src={memberLeaf} alt="会员价" />}<span style={{ font: vars.text.standard['10'], color: vars.color.text.tertiary }}>{unit}</span></span><OptionalPressable aria-label={`加购${title}`} onPress={onBuyPress && (() => onBuyPress(payload))} className="hit-area-min-s text-center" style={{ pointerEvents: 'auto', position: 'relative', display: 'inline-flex', flexShrink: 0, textAlign: 'center' }}><span style={{ pointerEvents: 'none', display: 'inline-flex' }}><CartButton size="medium" /></span></OptionalPressable></div> : <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           position: 'relative', marginTop: 0,
           height: vars.size['32'],
           borderRadius: vars.radius.full, background: vars.color.price.default,

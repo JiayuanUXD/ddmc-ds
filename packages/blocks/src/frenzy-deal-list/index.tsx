@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { type CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { FrenzyCategoryTabs, FrenzyProductCard } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
@@ -21,7 +21,7 @@ export const frenzyDealListBlock = defineBlock({
       <div className="bg-card flex flex-col" style={{ paddingBottom: vars.space['16'] }}>
         {props.tabs.length > 0 && <FrenzyCategoryTabs items={props.tabs} value={props.activeTab} onChange={onTabChange} />}
 
-        <div className="flex flex-col" style={{ padding: vars.space['9'], gap: vars.space['12'] }}>
+        <div className="flex flex-col" style={{ paddingInline: vars.space['9'], gap: vars.space['9'], '--frenzy-list-width': '100%' } as CSSProperties}>
           {displayDeals.map(({ id, tab: _tab, sellingPoint, discountLabel, originPrice, ...product }) => (
             <FrenzyProductCard
               key={id}

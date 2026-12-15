@@ -18,10 +18,10 @@ export function FrenzyCountdown({ remainingMilliseconds }: FrenzyCountdownProps)
     {parts.map((part, index) => {
       const last = index === parts.length - 1
       return <span key={index} aria-hidden style={{ display: 'inline-flex', alignItems: 'center' }}>
-      {index > 0 && <span style={{ width: vars.size['9'], color: vars.color.price.default, textAlign: 'center' }}>:</span>}
+      {index > 0 && <span style={{ width: vars.size['9'], color: `var(--frenzy-countdown-separator, ${vars.color.price.default})`, textAlign: 'center' }}>:</span>}
       <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
         width: last ? vars.size['24'] : vars.size['16'], height: vars.size['14'],
-        borderRadius: vars.radius['3'], background: vars.color.price.default,
+        borderRadius: vars.radius['3'], background: `var(--frenzy-countdown-bg, ${vars.color.price.default})`,
         color: vars.color.text.inverse, fontVariantNumeric: 'tabular-nums' }}>{part}</span>
     </span>})}
   </span>

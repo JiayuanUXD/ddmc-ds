@@ -356,6 +356,18 @@
   --frenzy-section-chip-text: #CC3637;
   --frenzy-section-expand-width: 36px;
   --frenzy-section-header-height: 46px;
+  --frenzy-section-navigation-height: 128px;
+  --frenzy-section-page-background: linear-gradient(180deg, #E71113 40.536%, #FFEBEB 71.161%);
+  --frenzy-section-page-background-height: 560px;
+  --frenzy-section-panel-blue: #ADE1F3;
+  --frenzy-section-panel-countdown-bg: rgba(255,255,255,0.3);
+  --frenzy-section-panel-header-blue: #00AAFF;
+  --frenzy-section-panel-header-blur: 4.85px;
+  --frenzy-section-panel-header-fade: linear-gradient(0deg, #01B0FF 0%, rgba(1,165,255,0) 93.878%);
+  --frenzy-section-panel-header-wash: linear-gradient(90deg, #00A7FF 0%, #0096FF 56.712%, #00A7FF 100%);
+  --frenzy-section-panel-intro-text-width: 270px;
+  --frenzy-section-panel-radish-height: 51px;
+  --frenzy-section-panel-radish-width: 66px;
   --frenzy-section-panel-radius: 18px;
   --frenzy-section-tab-height: 48px;
   --frenzy-section-tab-width: 375px;
