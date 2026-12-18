@@ -1302,13 +1302,13 @@
       "baselineHash": "9d53e19e6e1002e9b54ad0907594b9b5f6f5de87de8b1126b22d56d8e4b01dd5",
       "pixelWidth": 1170,
       "pixelHeight": 132,
-      "webpHash": "21e91b646602e2f72512925c93135849a92caeb85586bb2f2b6109eea3aee1fc",
+      "webpHash": "dde77381bec592fc637efbb1c3828e2d953749a36fefed0aed4f23a80b2815ef",
       "dark": {
         "baseline": "packages/ui/test/browser/__screenshots__/components.test.tsx/nav-bar-standard-dark-chromium-darwin.png",
         "baselineHash": "22d674d62fce7e48b4e11128d76e71c8b7c62c6016eb4f216494821488e3601d",
         "pixelWidth": 1170,
         "pixelHeight": 132,
-        "webpHash": "0175ca2f6e2b6402f95192db6b075de3815859ee32cd66e361b63a495f7e1832"
+        "webpHash": "b38767afd4ec5c15916c945b57ac64dc9245c987804db6e643523f940ccf5aad"
       }
     },
     "NewArrivalsHeader": {
@@ -1597,6 +1597,22 @@
         "pixelWidth": 849,
         "pixelHeight": 594,
         "webpHash": "3565d2343e40a3d52da2b5ded338a67bd1c18fd394274f0dae55392aa03453f3"
+      }
+    },
+    "PaymentResultContent": {
+      "demo": "guest",
+      "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/payment-result-content-guest-chromium-darwin.png",
+      "demoHash": "2a18e8d900391bd026ecb02b254aa846ef89c389ba707fa5c30b6dc4437444ef",
+      "baselineHash": "83ee20557255609121eb829acb50176c8093685f23a477ac5d6de1b1e14f36aa",
+      "pixelWidth": 344,
+      "pixelHeight": 594,
+      "webpHash": "0541295846f04af5f4504d84e00ba0ac300812452ad925e3515b533b301003ab",
+      "dark": {
+        "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/payment-result-content-guest-dark-chromium-darwin.png",
+        "baselineHash": "83ee20557255609121eb829acb50176c8093685f23a477ac5d6de1b1e14f36aa",
+        "pixelWidth": 344,
+        "pixelHeight": 594,
+        "webpHash": "0541295846f04af5f4504d84e00ba0ac300812452ad925e3515b533b301003ab"
       }
     },
     "Pressable": {
@@ -2246,13 +2262,13 @@
       "baselineHash": "a740b6da0a7b32eeb4ef2b48069ee3336e4f59e765bc1e47c169d31f629e6b6a",
       "pixelWidth": 274,
       "pixelHeight": 594,
-      "webpHash": "2a618c2391b4b1ffc4c2b07254c8e10b068d37dd9e993a4643a543414d0a468e",
+      "webpHash": "838ff7fe482bf6d23f203b16ee9ae507485feccae8c3f097dc931d9ef52b6b27",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/template-secondary-default-dark-chromium-darwin.png",
         "baselineHash": "b2b2d6e046133881077547060d4c807416442b7c42d46c7ebfe8bbdd3afaeca7",
         "pixelWidth": 274,
         "pixelHeight": 594,
-        "webpHash": "d35c1ce2b198f58e7905b4cef175c5f9409f163ed50e4cd32b7d4ea603382cf5"
+        "webpHash": "48c5713bab19afb0e6b60d557a085015c77c715e652c4a84b5f2af9526444ea4"
       }
     },
     "SegmentedFilter": {

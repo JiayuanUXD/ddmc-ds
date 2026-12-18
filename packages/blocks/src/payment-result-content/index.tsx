@@ -28,7 +28,7 @@ export const paymentResultContentBlock = defineBlock({
     const layout = props.actions?.layout ?? 'points-append'
     return (
       // 原稿屏蔽暗黑模式；同既有支付组件预览，内容始终引用浅色设计变量。
-      <div data-theme="light" data-part="payment-result-content" className="relative isolate bg-page" style={{ width: vars.layout.screen.width }}>
+      <div data-theme="light" data-ddmc-theme-support="light-only" data-part="payment-result-content" className="relative isolate bg-page" style={{ width: vars.layout.screen.width }}>
         <div className="absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true">
           <PaymentSceneBackground variant={props.appearance} />
         </div>

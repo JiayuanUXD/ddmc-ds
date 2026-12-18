@@ -141,10 +141,11 @@ function sourceAt(clientX: number, clientY: number): { kind: 'image' | 'css' | '
       if (element instanceof HTMLImageElement || element instanceof HTMLCanvasElement || element instanceof HTMLVideoElement || element instanceof SVGElement) {
         return { kind: 'image', element }
       }
-      // 用户已确认只保留浅色的搜索促销卡、新品标签与榜单商品图补白；其余白色CSS仍判残留。
+      // 用户已确认只保留浅色的搜索促销卡、新品标签、榜单商品图补白与支付结果内容；其余白色CSS仍判残留。
       const fixedLight = element.closest('[data-ddmc-theme-support="light-only"][data-theme="light"]')
       const component = fixedLight?.closest('[data-ddmc-component]')?.getAttribute('data-ddmc-component')
-      if (fixedLight && ['SearchPromotionCard','TitleTag','SearchRankingCard'].includes(component ?? '')) return {kind:'business',element}
+      const block = fixedLight?.closest('[data-ddmc-block]')?.getAttribute('data-ddmc-block')
+      if (fixedLight && (['SearchPromotionCard', 'TitleTag', 'SearchRankingCard'].includes(component ?? '') || block === 'PaymentResultContent')) return { kind: 'business', element }
       const computed = getComputedStyle(element)
       // 正片叠底是商品图的乘色蒙层，不是不透明的界面底色；仍要向下找到实际加载的图片。
       if (computed.mixBlendMode === 'multiply' && [...(element.parentElement?.querySelectorAll('img') ?? [])].some(img => {
