@@ -1067,13 +1067,13 @@
       "demo": "single",
       "baseline": "packages/ui/test/browser/__screenshots__/overlays.test.tsx/image-viewer-single-chromium-darwin.png",
       "demoHash": "e2f873f5970468d49eec42c0629333f91b81977fbf653c22f232bc930ae2dbc4",
-      "baselineHash": "ca2ac3e221591109fc5841fe5548164fe0cf59aba89f691f689b4187135f460e",
+      "baselineHash": "c47939e5f5cd8cdeb7e73b1a51cbfcf18f630b82399d071f3f81db0f58362c45",
       "pixelWidth": 274,
       "pixelHeight": 594,
       "webpHash": "6e945c39856331197d07fe86f5c53c96698b042b7b0b852b39012830fa883661",
       "dark": {
         "baseline": "packages/ui/test/browser/__screenshots__/overlays.test.tsx/image-viewer-single-dark-chromium-darwin.png",
-        "baselineHash": "ca2ac3e221591109fc5841fe5548164fe0cf59aba89f691f689b4187135f460e",
+        "baselineHash": "c47939e5f5cd8cdeb7e73b1a51cbfcf18f630b82399d071f3f81db0f58362c45",
         "pixelWidth": 274,
         "pixelHeight": 594,
         "webpHash": "6e945c39856331197d07fe86f5c53c96698b042b7b0b852b39012830fa883661"
@@ -1195,13 +1195,13 @@
       "demo": "default",
       "baseline": "packages/ui/test/browser/__screenshots__/overlays.test.tsx/menu-default-chromium-darwin.png",
       "demoHash": "943b969e6297be5eb8deec2e7d841495974075c610e2b5079288758ecfa9990e",
-      "baselineHash": "7e2abc82c1f8f32c036352cbc597d79843faf0a4de1e9ab3d623a60a8c56283e",
+      "baselineHash": "1747f1b0ab0a441ce134c5bad772749869ee671077a89f573a7579bfff69f718",
       "pixelWidth": 396,
       "pixelHeight": 384,
       "webpHash": "a4b19d5a5d5495730e62c8ebbe290075d2757548de00fa4a6032c2695e2c73db",
       "dark": {
         "baseline": "packages/ui/test/browser/__screenshots__/overlays.test.tsx/menu-default-dark-chromium-darwin.png",
-        "baselineHash": "90c46d23c7a5d5e972bab86cef5dcdb971b94a476f7807981a6378d4350f7b0d",
+        "baselineHash": "aa99bc6aee0624c5e22e8f0fb35815e0b4d5a80365ba710c28052790f848ce09",
         "pixelWidth": 396,
         "pixelHeight": 384,
         "webpHash": "fca3bf62b909c09eb0c8b1d4346d875ff40514b83c4cc30e622012a5def6e05e"
