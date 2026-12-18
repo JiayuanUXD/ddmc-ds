@@ -2,7 +2,7 @@
 // 外壳写的 <html data-theme> 同样决定组件变量的取值（组件暗黑模式 D1 起 tokens.css 的组件与语义深色块按 [data-theme="dark"] 生效）：
 // 深色外壳里读到的是夜间值，所以外壳切换深浅色后要重新读一次（D5）。
 import { useEffect, useState } from 'react'
-import { manifestAvailable, usedTokensFor } from '../../data/manifest.js'
+import { usedTokensIn, useManifest } from '../../data/manifest.js'
 import type { ManifestTokenRef } from '../../data/manifest.js'
 import { useDocsTheme } from '../../theme/useDocsTheme.js'
 
@@ -32,14 +32,16 @@ function TokenValueRow({ token }: { token: ManifestTokenRef }) {
 }
 
 export function TokensTable({ contractName }: { contractName: string }) {
-  if (!manifestAvailable) {
+  const manifest = useManifest()
+  if (!manifest) return <p className="docs-text-body docs-fg-muted">加载中…</p>
+  if (!manifest.available) {
     return (
       <p className="docs-text-body docs-fg-muted">
         尚未生成设计变量使用清单，请先运行 <code className="docs-inline-code">pnpm manifest</code>。
       </p>
     )
   }
-  const tokens = usedTokensFor(contractName)
+  const tokens = usedTokensIn(manifest.entries, contractName)
   if (!tokens || tokens.length === 0) return <p className="docs-text-body docs-fg-muted">未检测到用到的设计变量。</p>
   return (
     <div className="docs-table-wrap">
