@@ -14,18 +14,28 @@ import { Suspense, lazy } from 'react'
 import type { ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { LoadErrorBoundary } from './layout/LoadErrorBoundary.js'
+import {
+  loadComponentPage,
+  loadComponentsOverview,
+  loadCoveragePage,
+  loadGuidePage,
+  loadPagePreview,
+  loadPagesOverview,
+  loadStartPage,
+  loadTokensPage,
+} from './layout/route-loaders.js'
 import { SECTIONS } from './layout/sections.js'
 import type { SectionKey } from './layout/sections.js'
 import { Shell } from './layout/Shell.js'
 
-const ComponentPage = lazy(() => import('./pages/components/ComponentPage.js').then((m) => ({ default: m.ComponentPage })))
-const ComponentsOverview = lazy(() => import('./pages/components/ComponentsOverview.js').then((m) => ({ default: m.ComponentsOverview })))
-const PagePreview = lazy(() => import('./pages/pages/PagePreview.js').then((m) => ({ default: m.PagePreview })))
-const PagesOverview = lazy(() => import('./pages/pages/PagesOverview.js').then((m) => ({ default: m.PagesOverview })))
-const TokensPage = lazy(() => import('./pages/tokens/TokensPage.js').then((m) => ({ default: m.TokensPage })))
-const CoveragePage = lazy(() => import('./pages/coverage/CoveragePage.js').then((m) => ({ default: m.CoveragePage })))
-const GuidePage = lazy(() => import('./pages/guides/GuidePage.js').then((m) => ({ default: m.GuidePage })))
-const StartPage = lazy(() => import('./pages/start/StartPage.js').then((m) => ({ default: m.StartPage })))
+const ComponentPage = lazy(loadComponentPage)
+const ComponentsOverview = lazy(loadComponentsOverview)
+const PagePreview = lazy(loadPagePreview)
+const PagesOverview = lazy(loadPagesOverview)
+const TokensPage = lazy(loadTokensPage)
+const CoveragePage = lazy(loadCoveragePage)
+const GuidePage = lazy(loadGuidePage)
+const StartPage = lazy(loadStartPage)
 
 function RouteFallback() {
   return <p className="docs-text-body docs-fg-muted">加载中…</p>

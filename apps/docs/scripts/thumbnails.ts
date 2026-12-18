@@ -44,6 +44,8 @@ export const THUMBNAIL_MANIFEST_FILE = 'manifest.json'
 export const THUMBNAIL_SOURCES_FILE = 'sources.json'
 /** 缩略图文件的扩展名：<契约名>.webp（无损 WebP） */
 export const THUMBNAIL_EXTENSION = '.webp'
+/** 缩略图的 WebP 编码参数 */
+export const THUMBNAIL_WEBP_OPTIONS = { quality: 85, alphaQuality: 100, smartSubsample: true, effort: 6 } as const
 const SCREENSHOT_SUFFIX = '-chromium-darwin.png'
 /** 暗色截图基准图：浅色名后加 -dark（组件暗黑模式 D4 的 286 张） */
 const DARK_SCREENSHOT_SUFFIX = '-dark-chromium-darwin.png'
@@ -57,10 +59,10 @@ export function thumbnailDir(theme: ThumbnailTheme): string {
   return theme === 'dark' ? `${THUMBNAILS_DIR}/dark` : THUMBNAILS_DIR
 }
 
-/** 只在 macOS 上生成：截图基准图是 macOS 上的 Chromium 截的，字体与抗锯齿随平台变（见顶部「过期判断的局限」后一段） */
+/** 建议在 macOS 上生成（其他平台只警告、不再拒绝）：截图基准图是 macOS 上的 Chromium 截的，字体与抗锯齿随平台变（见顶部「过期判断的局限」后一段） */
 export function assertThumbnailPlatform(platform: string): void {
   if (platform !== 'darwin') {
-    throw new Error(`缩略图只在 macOS 上生成（当前平台 ${platform}）：截图基准图是 macOS 上的 Chromium 截的（-chromium-darwin），别的平台字体与抗锯齿不同，生成的缩略图与基准图对不上`)
+    console.warn(`缩略图建议在 macOS 上生成（当前平台 ${platform}）：截图基准图是 macOS 上的 Chromium 截的（-chromium-darwin），别的平台字体与抗锯齿略有不同，生成的缩略图与基准图可能有细微差别；实际平台记在 sources.json 的 environment 里`)
   }
 }
 
@@ -254,7 +256,7 @@ export async function cropThumbnail(screenshot: Buffer, settings: ThumbnailSetti
       fit: 'fill',
     })
   }
-  // 无损 WebP（lossless）：像素原样保留；effort 只影响压缩耗时与体积，不影响像素
-  const webp = await image.webp({ lossless: true, effort: 6 }).toBuffer()
+  // 有损 WebP 画面（quality 85）+ 无损透明通道（alphaQuality 100）：透明边界与裁切判断不受影响，体积约为无损的一半
+  const webp = await image.webp(THUMBNAIL_WEBP_OPTIONS).toBuffer()
   return { webp, entry: { width: cssWidth, height: cssHeight, fillsScreen }, pixelWidth, pixelHeight }
 }
