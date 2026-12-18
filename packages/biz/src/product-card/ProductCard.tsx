@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { CartButton, OptionalPressable, type BadgeData, type TitleTagType } from '@ddmc-ds/ui'
+import { Button, CartButton, OptionalPressable, type BadgeData, type TitleTagType } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { productCardMeta } from './product-card.meta.js'
 import { MarketingTagRow, OutOfStockMask, PriceWithOrigin, RankBanner, RankTag, SmallPrice, LargePrice, StarBadge, TitleRow, type MarketingTag } from './parts.js'
@@ -38,6 +38,8 @@ export interface ProductCardProps {
   imageBadges?:{topImage?:string;topText?:string;bottomImage?:string;bottomValue?:string;bottomUnit?:string}
   /** 推荐理由，如 "免费宰杀｜高蛋白｜干净无沙" */
   recommendReason?: string
+  /** 购买入口：常规加购或凑单抢购 */
+  cartAction?: 'cart' | 'grab'
   /** 标题前业务标签，取值与 TitleTag 的 type 一致 */
   titleTags?: TitleTagType[]
   /** 是否显示品质五星徽标 */
@@ -79,6 +81,7 @@ export function ProductCard({
   badge,
   onPress,
   onCartPress,
+  cartAction = 'cart',
   className = '',
   style,
 }: ProductCardProps) {
@@ -159,15 +162,15 @@ export function ProductCard({
           {/* 价格与加购 */}
           <div className="mt-auto flex flex-col" style={{ gap: vars.space['3'] }}>
             <div className="flex items-center justify-between">
-              <LargePrice value={price} unit={unit} />
+              <div className="flex min-w-0 items-baseline gap-3"><LargePrice value={price} unit={unit} />{originPrice && <s className="type-standard-11 text-tertiary">¥{originPrice}</s>}</div>
               <div className="relative z-sticky">
-                <CartButton
+                {cartAction === 'grab' ? <Button size="medium" gradient="gradient.promo-red" aria-label="抢购" disabled={outOfStock} onPress={onCartPress && handleCartClick}>抢</Button> : <CartButton
                   size="large"
                   state={outOfStock ? 'out-of-stock' : 'default'}
                   disabled={outOfStock}
                   badge={badge}
                   onPress={!outOfStock && onCartPress ? handleCartClick : undefined}
-                />
+                />}
               </div>
             </div>
             {rankBanner && <RankBanner text={rankBanner} />}
@@ -255,15 +258,15 @@ export function ProductCard({
 
           <div className="flex flex-col" style={{ gap: vars.space['3'] }}>
             <div className="flex items-center justify-between">
-              <LargePrice value={price} unit={unit} />
+              <div className="flex min-w-0 items-baseline gap-3"><LargePrice value={price} unit={unit} />{originPrice && <s className="type-standard-11 text-tertiary">¥{originPrice}</s>}</div>
               <div className="relative z-sticky">
-                <CartButton
+                {cartAction === 'grab' ? <Button size="medium" gradient="gradient.promo-red" aria-label="抢购" disabled={outOfStock} onPress={onCartPress && handleCartClick}>抢</Button> : <CartButton
                   size="large"
                   state={outOfStock ? 'out-of-stock' : 'default'}
                   disabled={outOfStock}
                   badge={badge}
                   onPress={!outOfStock && onCartPress ? handleCartClick : undefined}
-                />
+                />}
               </div>
             </div>
             {rankBanner && <RankBanner text={rankBanner} />}

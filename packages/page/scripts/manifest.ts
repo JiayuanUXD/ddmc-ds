@@ -66,7 +66,7 @@ import { contracts as uiContracts } from '@ddmc-ds/ui/contracts'
 import type { Contract, ContractCallback, ContractEvent, ContractFigmaRef, ContractState, ContractVariant } from '@ddmc-ds/ui/contracts'
 import { pathToAccessor } from '@ddmc-ds/tokens/path-utils'
 import ts from 'typescript'
-import { buildComponentDirIndex, componentsUsedBy, extractStringLiterals, isImplementationSourceFile, readImplementationSourceText } from './component-scan.js'
+import { buildComponentDirIndex, componentsUsedBy, extractStringLiterals, isImplementationSourceFile, readImplementationSourceText, walkDirFiles } from './component-scan.js'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 
@@ -130,17 +130,9 @@ function extractVarsAccessors(source: string): string[] {
 /** 目录下「实现代码」（与 readImplementationSourceText 同一个过滤器）里每个字符串字面量的值：普通字符串（含 JSX 属性值）与不带插值的
  * 模板字符串。用 TypeScript 解析而不是正则——注释里举例写的路径（如 Tag.tsx 的 JSDoc）不算用到。目录不存在时返回空数组。 */
 function implementationStringValues(dir: string): string[] {
-  let entries
-  try {
-    entries = readdirSync(dir, { withFileTypes: true })
-  } catch {
-    return []
-  }
   const values: string[] = []
-  for (const entry of entries) {
-    if (!entry.isFile() || !isImplementationSourceFile(entry.name)) continue
-    const file = join(dir, entry.name)
-    const kind = entry.name.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
+  for (const file of walkDirFiles(dir, isImplementationSourceFile)) {
+    const kind = file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
     const sourceFile = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, false, kind)
     const visit = (node: ts.Node): void => {
       if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) values.push(node.text)
@@ -151,18 +143,11 @@ function implementationStringValues(dir: string): string[] {
   return values
 }
 
-/** 目录下（只看这一层，与实现代码的读取范围一致）.css 文件里 `var(--name…)` 引用的 CSS 变量名；块注释先去掉，注释里提到的变量不算。 */
+/** 目录及内部零件子目录下 .css 文件里 `var(--name…)` 引用的 CSS 变量名；块注释先去掉，注释里提到的变量不算。 */
 function cssVarReferences(dir: string): string[] {
-  let entries
-  try {
-    entries = readdirSync(dir, { withFileTypes: true })
-  } catch {
-    return []
-  }
   const names: string[] = []
-  for (const entry of entries) {
-    if (!entry.isFile() || !entry.name.endsWith('.css')) continue
-    const css = readFileSync(join(dir, entry.name), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  for (const file of walkDirFiles(dir, (name) => name.endsWith('.css'))) {
+    const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
     for (const m of css.matchAll(/var\(\s*(--[A-Za-z0-9_-]+)/g)) names.push(m[1]!)
   }
   return names

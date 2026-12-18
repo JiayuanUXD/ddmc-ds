@@ -20,7 +20,8 @@ const ASSETS_DIR = join(CONTENT_ROOT, 'assets')
 const PAGES_DIR = join(CONTENT_ROOT, 'pages')
 const PROVENANCE_FILE = join(ASSETS_DIR, 'PROVENANCE.json')
 const IMAGE = /\.(png|jpe?g|svg|webp)$/i
-const FIGMA_NODE = /^Figma (?:AJikPirZmrpaP59L6Gqhnn|An7YbG0EWIpL2ha3r1Wd0B|Bn9R2vKLyTWAeYNxGyODhq|fucM4mOhsEJgHxHLEqcnhd|SqyZjJ4dOJ6cPnzsD5iDFP) I?\d+:\d+/
+// 疯抢文件及本次复用素材节点已登记在 tools/structure/test/fixtures/figma-verified-nodes.json。
+const FIGMA_NODE = /^Figma (?:AJikPirZmrpaP59L6Gqhnn|An7YbG0EWIpL2ha3r1Wd0B|Bn9R2vKLyTWAeYNxGyODhq|fucM4mOhsEJgHxHLEqcnhd|SqyZjJ4dOJ6cPnzsD5iDFP|qnVwwUMzep6qH9JTRcfC4m|usBvCSYldbv2uJ3lINQbgm) I?\d+:\d+/
 
 interface Provenance {
   source: string | null

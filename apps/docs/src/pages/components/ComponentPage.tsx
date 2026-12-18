@@ -4,8 +4,8 @@
 // 头部只用导航索引，立刻可用。
 import type { Contract, Demo } from '@ddmc-ds/ui/contracts'
 import type { BlockUsage } from 'virtual:ddmc-block-usage'
-import { useEffect, useMemo, useState } from 'react'
-import { useParams } from 'react-router'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { Link, useParams, useSearchParams } from 'react-router'
 import type { ZodRawShape } from 'zod'
 import { loadBlockUsage, loadContractDetail, loadDemoSources, loadDemos, loadRulesMd } from '../../data/component-loaders.js'
 import { findContract, isTemplateContract } from '../../data/contracts.js'
@@ -19,6 +19,10 @@ import { renderRulesMarkdown } from './rules-markdown.js'
 import { RulesProse } from './RulesProse.js'
 import { TokensTable } from './TokensTable.js'
 import { UsageSection } from './UsageSection.js'
+
+const FrenzyReviewPanel = lazy(() => import('./FrenzyReviewPanel.js'))
+
+const FrenzyStateMatrix = lazy(() => import('./FrenzyStateMatrix.js'))
 
 export interface ComponentDetail {
   contract: Contract<ZodRawShape> | undefined
@@ -79,6 +83,8 @@ function useComponentDetail(nav: NavIndexEntry | undefined, load: ComponentDetai
 /** `load` 只给测试换掉加载函数用（模拟加载失败）；路由里渲染的 <ComponentPage /> 不传，走真实的按需加载 */
 export function ComponentPage({ load = loadComponentDetail }: { load?: ComponentDetailLoader } = {}) {
   const { name } = useParams<{ name: string }>()
+  const [params] = useSearchParams()
+  const others = name === 'FrenzyProductCard' && params.get('tab') === 'others'
   const nav = name ? findContract(name) : undefined
   const { detail, failed } = useComponentDetail(nav, load)
   const rulesHtml = useMemo(() => (detail?.rulesMd ? renderRulesMarkdown(detail.rulesMd) : undefined), [detail?.rulesMd])
@@ -90,7 +96,11 @@ export function ComponentPage({ load = loadComponentDetail }: { load?: Component
     <article>
       {/* 头部里两个复制按钮的「已复制」要在换组件时立刻清掉（不等它自己回到初始状态）：按组件名重置 */}
       <ComponentHeader key={nav.name} nav={nav} detail={detail} />
-      {!detail ? (
+      {nav.name === 'FrenzyProductCard' && <nav aria-label="疯抢模块页签" className="docs-link-chips docs-section">
+        <Link className="docs-link-chip docs-text-label" aria-current={!others ? 'page' : undefined} to="?tab=cards#state-matrix">商卡状态</Link>
+        <Link className="docs-link-chip docs-text-label" aria-current={others ? 'page' : undefined} to="?tab=others#frenzy-review">其他组件与楼层</Link>
+      </nav>}
+      {others ? <Suspense fallback={<p>加载组件与楼层…</p>}><FrenzyReviewPanel /></Suspense> : !detail ? (
         failed ? (
           <p className="docs-section docs-text-body docs-fg-muted" role="alert">
             加载失败，请刷新页面重试。
@@ -110,7 +120,8 @@ export function ComponentPage({ load = loadComponentDetail }: { load?: Component
             <DocsHeading level={2} id="examples" className="docs-text-h2 docs-fg">
               示例
             </DocsHeading>
-            {detail.demos.length === 0 ? (
+            {nav.name === 'FrenzyProductCard' && <><DocsHeading level={3} id="state-matrix" className="docs-text-h3 docs-fg">商卡状态对照</DocsHeading><Suspense fallback={<p>加载状态对照…</p>}><FrenzyStateMatrix /></Suspense></>}
+            {nav.name === 'FrenzyProductCard' ? <details><summary className="docs-text-h3 docs-fg">详细用法与单项示例</summary>{detail.demos.map(demo => <div key={demo.name}><div id={`example-${demo.name}`} className="docs-text-h3 docs-fg">{demo.label}</div><ExampleCard contractName={nav.name} demo={demo} code={detail.demoSources[demo.name] ?? ''} isTemplate={isTemplate} /></div>)}</details> : detail.demos.length === 0 ? (
               <p className="docs-text-body docs-fg-muted">该组件暂无示例。</p>
             ) : (
               detail.demos.map((demo) => (

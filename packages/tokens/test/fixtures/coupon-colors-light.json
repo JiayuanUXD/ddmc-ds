@@ -1,0 +1,36 @@
+{
+  "coupon-card.best-offer-bg": [
+    {
+      "color": "#FF8D8E",
+      "position": 0.12274
+    },
+    {
+      "color": "#FF3133",
+      "position": 0.93019
+    }
+  ],
+  "coupon-card.checkout-best-offer-bg": [
+    {
+      "color": "#FF332C",
+      "position": 0
+    },
+    {
+      "color": "#FF175C",
+      "position": 1
+    }
+  ],
+  "coupon-card.checkout-member-divider": "#FFF4CB",
+  "coupon-card.checkout-unavailable-bg": "#FFF5F5",
+  "coupon-card.detail-bg": "#F2F2F2",
+  "coupon-card.inactive-bg": "#E6E6E6",
+  "coupon-card.inactive-border": "#CCCCCC",
+  "coupon-card.regular-corner-bg": "#FFF0F0",
+  "coupon-card.stack-bg": "#F0F0F0",
+  "coupon-card.stack-shadow": {
+    "color": "rgba(0,0,0,0.08)",
+    "offsetX": "0px",
+    "offsetY": "1px",
+    "blur": "2px",
+    "spread": "0px"
+  }
+}

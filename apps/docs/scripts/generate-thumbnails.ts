@@ -4,9 +4,9 @@
 // 浏览器测试同一份依赖；不在这里安装浏览器）按设备框视口（layout.screen）、docs.overview-thumbnail-density 的设备像素比逐个打开取景页
 // （scripts/thumbnail-capture/），对 #root 截透明背景的图（omitBackground）。连续两次截图一模一样才算画稳了（浮层的弹出动画是 JS 驱动的，
 // 要等它停下）；动画关掉（animations: 'disabled'：有限的 CSS 动画直接跳到结束，无限循环的停在开头）。截好的图用 cropThumbnail 裁到组件内容，
-// 写成 <契约名>.webp（无损），最后写 manifest.json（总览页用）与 sources.json（生成记录），删掉不再对应任何契约的图。
+// 写成 <契约名>.webp（有损画面 + 无损透明通道），最后写 manifest.json（总览页用）与 sources.json（生成记录），删掉不再对应任何契约的图。
 // 组件暗黑模式 D5：每个示例再按 data-theme="dark" 截一张，同样裁切、写进 dark/（dark/manifest.json）；生成记录里记每张图的哈希与生成环境。
-// 只在 macOS 上生成（见 thumbnails.ts 的 assertThumbnailPlatform）。
+// 建议在 macOS 上生成（其他平台只警告，见 thumbnails.ts 的 assertThumbnailPlatform）。
 //
 // 示例或组件外观改了（各包的截图基准图跟着更新）之后要重跑，否则 test/thumbnails.test.ts 报缩略图过期；就地展示的浮层改了就地展示相关的文件也要重跑。
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'

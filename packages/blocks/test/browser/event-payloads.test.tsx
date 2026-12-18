@@ -167,7 +167,7 @@ const LISTED_CASES: PayloadCase[] = [
   { block: 'IngredientNutrition', target: { role: 'button', name: '配料干净' }, event: 'cleanBadgePress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '营养特征说明' }, event: 'infoPress' },
   { block: 'IngredientNutrition', target: { role: 'button', name: '干酵母' }, event: 'ingredientPress', payload: { ingredient: '干酵母' } },
-]; const CASES: PayloadCase[] = [...LISTED_CASES, ...couponListCases(), ...t8FollowupCases(), ...t12Cases(), ...t13Cases(), ...reviewFixCases(), ...cartUpdateCases()] // 接手 T7/T8/T12/T13：追加的用例在文件末尾（函数声明会提升），写在这一行，不挪动下面各行的行号
+]; const CASES: PayloadCase[] = [...LISTED_CASES, ...couponListCases(), ...t8FollowupCases(), ...t12Cases(), ...t13Cases(), ...reviewFixCases(), ...cartUpdateCases(), ...couponUpdateCases()] // 接手 T7/T8/T12/T13：追加的用例在文件末尾（函数声明会提升），写在这一行，不挪动下面各行的行号
 
 function contractOf(name: string) {
   const contract = contracts.find((c) => c.name === name)
@@ -341,4 +341,40 @@ function cartUpdateCases(): PayloadCase[] {
   {block:'CartSettleBar',props:{giftBar:{options:[{key:'scallion',label:'小葱'}]}},target:{role:'button',name:'小葱'},event:'giftOptionSelect',payload:{key:'scallion'}},
   {block:'CartSettleBar',props:{assistant:{lead:'还差',quantity:'10',tail:'元',benefit:''}},target:{role:'button',name:'去凑单'},event:'assistantPress'},
  ]
+}
+
+/** 优惠券列表新增事件（recommendedSelect / select / scopeChange）的真实点击与载荷核对。 */
+function couponUpdateCases(): PayloadCase[] {
+  const availableFirst = variantList('CouponList', 'available', 'coupons')[0] as Record<string, unknown>
+  return [
+    {
+      block: 'CouponList',
+      variant: 'available',
+      props: { scene: 'checkout', grouped: true, recommendedIds: ['available-6'], selectedIds: [] },
+      target: { role: 'button', name: '使用最大优惠' },
+      event: 'recommendedSelect',
+      payload: { selectedIds: ['available-6'], discount: '-¥0.00', payable: undefined, summary: '已选1张优惠券，共抵扣¥0.00' },
+    },
+    {
+      block: 'CouponList',
+      variant: 'available',
+      props: { scene: 'checkout', selectedIds: [] },
+      target: { role: 'checkbox', name: '选择优惠券名称' },
+      event: 'select',
+      payload: { couponId: 'available-6', checked: true, selectedIds: ['available-6'], discount: '-¥0.00', payable: undefined, summary: '已选1张优惠券，共抵扣¥0.00' },
+    },
+    {
+      block: 'CouponList',
+      variant: 'available',
+      props: { coupons: [{ ...availableFirst, scopeDetails: '限指定商品详情' }] },
+      target: { role: 'button', name: '限指定商品可用' },
+      event: 'scopeChange',
+      payload: { couponId: 'available-6', expanded: true, expandedScopeIds: ['available-6'] },
+    },
+    {
+      block: 'CheckoutPriceDetail',
+      target: { role: 'button', name: /^优惠券/ },
+      event: 'couponPress',
+    },
+  ]
 }

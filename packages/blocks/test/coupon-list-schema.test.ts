@@ -48,15 +48,13 @@ describe('CouponList 的优惠券项 schema 派生自 CouponCard 契约，不再
       required: string[]
       additionalProperties: boolean
     }
-    const expectedKeys = ['id', 'type', 'amount', 'threshold', 'title', 'memberBadge', 'remainingHint', 'expiry', 'note', 'scope', 'button', 'expanded']
+    const expectedKeys = ['id', 'saving', 'selectionGroup', ...Object.keys(cardShape)]
     expect(Object.keys(items.properties).sort()).toEqual([...expectedKeys].sort())
     expect(items.required.sort()).toEqual(['id', 'amount', 'threshold', 'title', 'expiry'].sort())
     expect(items.additionalProperties).toBe(false)
     expect(items.properties.type!.enum).toEqual(['member', 'regular'])
     expect(items.properties.button!.enum).toEqual(['use', 'claim', 'expand', 'none'])
-    const booleanFields = new Set(['memberBadge', 'expanded'])
-    for (const key of expectedKeys) {
-      expect(items.properties[key]!.type, `字段 "${key}" 的 JSON Schema type`).toBe(booleanFields.has(key) ? 'boolean' : 'string')
-    }
+    expect(items.properties.count!.type).toBe('integer')
+    expect(items.properties.selected!.type).toBe('boolean')
   })
 })

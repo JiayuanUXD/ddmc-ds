@@ -94,4 +94,5 @@ export const demos: Demo[] = [
       </Tag>
     ),
   },
+  { name: 'coupon-payment', label: '支付代金券20', render: () => <Tag size="20" tone={{ bg: 'color.status.info-subtle', text: 'color.status.info', border: 'color.status.info-border' }}>支付宝代金券</Tag> },
 ]

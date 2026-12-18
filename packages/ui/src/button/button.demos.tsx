@@ -93,4 +93,7 @@ export const demos: Demo[] = [
     label: '默认状态',
     render: () => <Button onPress={() => {}}>确认</Button>,
   },
+  { name: 'coupon', label: '优惠券操作 · 标准', render: () => <Button size="coupon" gradient="coupon-card.cta-bg">去使用</Button> },
+  { name: 'coupon-large', label: '优惠券操作 · 大字', render: () => <Button size="coupon-large" gradient="coupon-card.cta-bg">去使用</Button> },
+  { name: 'inline-small', label: '行内小字操作', render: () => <Button size="inline-small" gradient="gradient.promo-red" onPress={() => {}}>使用最大优惠</Button> },
 ]

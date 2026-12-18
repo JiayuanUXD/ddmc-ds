@@ -63,7 +63,7 @@
 
    ```text
    我想做一个「会员日专题页」的高保真原型，页面 id 用 member-day。
-   请照 .claude/skills/ddmc-prototype/SKILL.md 的流程做：
+   请按 AGENTS.md 里的页面规则和「写页面配置」指南来做：
    只用仓库里已有的楼层和设计变量；
    做完运行 pnpm check:pages 校验，
    通过后告诉我在文档站哪里看。

@@ -618,6 +618,45 @@
     }
   },
   "coupon-card": {
+    "amount-text-medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.32}",
+        "lineHeight": "{font.line-height.44}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$description": "用户2026-12-10明确：金额默认36，不按位数缩小；实际宽度不足时依次尝试32、28。本值补齐价格字32档，保留默认金额44行高；夜间沿用相同字体排版。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·金额溢出中档文字",
+          "provisional": true,
+          "figmaPath": "coupon-card/amount-text-medium"
+        }
+      }
+    },
+    "best-offer-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF8D8E",
+          "position": 0.12274
+        },
+        {
+          "color": "#FF3133",
+          "position": 0.93019
+        }
+      ],
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6009:17136 / 5716:118391，154.726度，粉红至价格红。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·最优惠角标渐变",
+          "provisional": true,
+          "figmaPath": "coupon-card/best-offer-bg",
+          "angle": 154.726
+        }
+      }
+    },
     "button-text": {
       "$type": "typography",
       "$value": {
@@ -632,6 +671,28 @@
           "label": "优惠券卡片·按钮文字",
           "provisional": true,
           "figmaPath": "coupon-card/button-text"
+        }
+      }
+    },
+    "checkout-best-offer-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF332C",
+          "position": 0
+        },
+        {
+          "color": "#FF175C",
+          "position": 1
+        }
+      ],
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5927:33129，折角中段#FF332C→#FF175C；两侧复用原稿SVG。夜间暂保留彩色渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·本单最优折角渐变",
+          "provisional": true,
+          "figmaPath": "coupon-card/checkout-best-offer-bg",
+          "angle": 90
         }
       }
     },
@@ -825,6 +886,41 @@
               }
             ]
           }
+        }
+      }
+    },
+    "stack-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.08)",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px"
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 4119:15419，叠层阴影 0 1 2 0、黑色8%；已有level-1的2/8不能表达此阴影。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·多张叠层阴影",
+          "provisional": true,
+          "figmaPath": "coupon-card/stack-shadow"
+        }
+      }
+    },
+    "stackable-corner-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "9px",
+        "lineHeight": "10px",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5787:123264 / 5787:123268，9/10px Regular。现有10/12字行高差2px，不能归并。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·提单可叠加角标字",
+          "provisional": true,
+          "figmaPath": "coupon-card/stackable-corner-text"
         }
       }
     }
@@ -1038,6 +1134,49 @@
       }
     }
   },
+  "frenzy-chrome": {
+    "button-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF8B4A",
+          "position": 0.071429
+        },
+        {
+          "color": "#FF2E2E",
+          "position": 0.93862
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4371:33730 211.187242deg橙红渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·按钮渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/button-bg",
+          "angle": 211.187242
+        }
+      }
+    }
+  },
+  "frenzy-countdown": {
+    "digit-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "SF Pro, -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": 510
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:30702：新版数字块为 #FF3133，精确复用 color.price.default；数字样式维持 10px/12px SF Pro Medium。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新版疯抢倒计时·数字文字",
+          "provisional": true,
+          "figmaPath": "frenzy-countdown/digit-text"
+        }
+      }
+    }
+  },
   "frenzy-price-tag": {
     "badge-gradient": {
       "$type": "gradient",
@@ -1075,6 +1214,229 @@
           "label": "疯抢价标签·抢角标文字",
           "provisional": true,
           "figmaPath": "frenzy-price-tag/badge-text"
+        }
+      }
+    }
+  },
+  "frenzy-product-card": {
+    "channel-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.10}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366：频道专享价文字为 10px/10px Regular；现有 text.standard.10 为 10px/12px，超过 1px 容差，登记专属组件文字样式。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·频道角标文字",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/channel-text"
+        }
+      }
+    },
+    "compact-info-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(255,255,255,0.5)",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 0.28736
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿从白色 50% 至白色 100%，末色标 28.736%，渐变方向向下。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀信息底色渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/compact-info-gradient",
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "rgba(255,255,255,0.5)",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 0.28736
+              }
+            ],
+            "dark": [
+              {
+                "color": "rgba(255,255,255,0.5)",
+                "position": 0
+              },
+              {
+                "color": "#1F1F1F",
+                "position": 0.28736
+              }
+            ]
+          }
+        }
+      }
+    },
+    "list-price-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.price.default}",
+          "position": 0
+        },
+        {
+          "color": "#FF6030",
+          "position": 1
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133088、4110:133172 价格底原始导出：#FF3133 至 #FF6030，渐变向右略向下。按用户要求由代码绘制红色底，抢字与闪电仍用原始切图。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表价格底渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-price-gradient",
+          "angle": 91.545
+        }
+      }
+    }
+  },
+  "frenzy-section": {
+    "page-background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#E71113",
+          "position": 0.40536
+        },
+        {
+          "color": "#FFEBEB",
+          "position": 0.71161
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:24319 默认整页 / 4110:24321 背景；姚映映 2026-12-10 指定以默认稿为准。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢会场·默认会场连续渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-section/page-background",
+          "angle": 180
+        }
+      }
+    },
+    "panel-header-fade": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#01B0FF",
+          "position": 0
+        },
+        {
+          "color": "rgba(1,165,255,0)",
+          "position": 0.93878
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:8980 原稿翻转渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢弹窗标题底部渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-header-fade",
+          "angle": 0
+        }
+      }
+    },
+    "panel-header-wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#00A7FF",
+          "position": 0
+        },
+        {
+          "color": "#0096FF",
+          "position": 0.56712
+        },
+        {
+          "color": "#00A7FF",
+          "position": 1
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:8977 原稿渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢弹窗标题遮盖渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-header-wash",
+          "angle": 90
+        }
+      }
+    },
+    "warm-wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF8EF",
+          "position": 0.050576
+        },
+        {
+          "color": "rgba(255,255,255,0)",
+          "position": 0.68323
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31139 上层渐变 219.129493deg，叠在 wash 上。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·省心价暖色叠层",
+          "provisional": true,
+          "figmaPath": "frenzy-section/warm-wash",
+          "angle": 219.129493
+        }
+      }
+    },
+    "wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFEFEC",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 1
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31139 下层渐变 180deg #FFEFEC 至白色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·省心价渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-section/wash",
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFEFEC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#FFEFEC",
+                "position": 0
+              },
+              {
+                "color": "#1F1F1F",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     }
@@ -1787,6 +2149,109 @@
           "label": "小哥面板·安心配送头部说明文字",
           "provisional": true,
           "figmaPath": "order-rider-panel/safety-text-font"
+        }
+      }
+    }
+  },
+  "payment-campaign-card": {
+    "product-price-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.15}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353。仅用于专题商卡，组合已有字族、字号、行高和字重，不改变通用组件默认样式。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题商品价格",
+          "provisional": true,
+          "figmaPath": "payment-campaign-card/product-price-text"
+        }
+      }
+    },
+    "product-symbol-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353。仅用于专题商卡，组合已有字族、字号、行高和字重，不改变通用组件默认样式。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题商品货币符号",
+          "provisional": true,
+          "figmaPath": "payment-campaign-card/product-symbol-text"
+        }
+      }
+    },
+    "product-title-text": {
+      "$type": "typography",
+      "$value": "{location-bar.site-text}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61344。13/14 Regular，复用现有同值排版组合。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题商品标题",
+          "provisional": true,
+          "figmaPath": "payment-campaign-card/product-title-text"
+        }
+      }
+    },
+    "product-unit-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353。仅用于专题商卡，组合已有字族、字号、行高和字重，不改变通用组件默认样式。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题商品单位",
+          "provisional": true,
+          "figmaPath": "payment-campaign-card/product-unit-text"
+        }
+      }
+    }
+  },
+  "payment-flip-reward": {
+    "title-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.18}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "25px"
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61321。原稿PingFang SC Semibold 18，AUTO行框25px；复用已有字号、字重和字族，不借Medium或Bold替代。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌标题·Semibold",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/title-text"
+        }
+      }
+    }
+  },
+  "payment-result-header": {
+    "pickup-number-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.36}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.line-height.44}"
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61185。原稿DdmcSans Medium 36/44；使用项目已有Medium字库，不能套用价格Bold字重。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "自提码数字·Medium",
+          "provisional": true,
+          "figmaPath": "payment-result-header/pickup-number-text"
         }
       }
     }

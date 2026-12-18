@@ -47,8 +47,14 @@
     "member-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FFF4D9", "position": 0.096 },
-        { "color": "#FFFAED", "position": 0.635 }
+        {
+          "color": "#FFF4D9",
+          "position": 0.096
+        },
+        {
+          "color": "#FFFAED",
+          "position": 0.635
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -62,8 +68,14 @@
     "member-button-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FFECBE", "position": 0.0079 },
-        { "color": "#F1CE7C", "position": 0.9918 }
+        {
+          "color": "#FFECBE",
+          "position": 0.0079
+        },
+        {
+          "color": "#F1CE7C",
+          "position": 0.9918
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -88,8 +100,14 @@
     "regular-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FFEDED", "position": 0.096 },
-        { "color": "#FFF0F0", "position": 0.635 }
+        {
+          "color": "#FFEDED",
+          "position": 0.096
+        },
+        {
+          "color": "#FFF0F0",
+          "position": 0.635
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -103,8 +121,14 @@
     "cta-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FF0D01", "position": 0 },
-        { "color": "#FFA439", "position": 1.1095 }
+        {
+          "color": "#FF0D01",
+          "position": 0
+        },
+        {
+          "color": "#FFA439",
+          "position": 1.1095
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -118,8 +142,14 @@
     "expand-bg": {
       "$type": "gradient",
       "$value": [
-        { "color": "#FF3133", "position": 0 },
-        { "color": "#FFA439", "position": 1 }
+        {
+          "color": "#FF3133",
+          "position": 0
+        },
+        {
+          "color": "#FFA439",
+          "position": 1
+        }
       ],
       "$extensions": {
         "com.ddmc": {
@@ -293,6 +323,240 @@
         }
       },
       "$description": "阶段 2 任务 5：按代理普查补充（右内边距 78px，仅在卡片带按钮时给标题/说明行让出按钮位置；不带按钮时无此内边距），不在通用 dimension 阶梯里"
+    },
+    "action-width": {
+      "$type": "dimension",
+      "$value": "69px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·操作区宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 5982:37550 / 4107:22635，操作区宽度 69px"
+    },
+    "popup-height": {
+      "$type": "dimension",
+      "$value": "74px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·弹窗券最小高度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 5982:37550 / 4107:22635，弹窗券最小高度 74px"
+    },
+    "logo-height": {
+      "$type": "dimension",
+      "$value": "20.429px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·隐藏面额标志高度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 5982:37550 / 4107:22635，隐藏面额标志高度 20.429px"
+    },
+    "stamp-frame-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·信息戳及提单角标尺寸",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4109:22971 / 5716:118394, 48px."
+    },
+    "inactive-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.100}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·失效面额区底色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4106:22590，失效面额区 #E6E6E6，复用中性色100。"
+    },
+    "detail-bg": {
+      "$type": "color",
+      "$value": "#F2F2F2",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·展开详情底色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:16013 / 4113:14880，券下详情 #F2F2F2。"
+    },
+    "stack-bg": {
+      "$type": "color",
+      "$value": "#F0F0F0",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·多张叠层底色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 4119:15419，多张券叠层 #F0F0F0。"
+    },
+    "stack-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.08)",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·多张叠层阴影",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 4119:15419，叠层阴影 0 1 2 0、黑色8%；已有level-1的2/8不能表达此阴影。"
+    },
+    "regular-corner-bg": {
+      "$type": "color",
+      "$value": "#FFF0F0",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·普通券数量角标底色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 4132:15936，右上数量角标 #FFF0F0。"
+    },
+    "best-offer-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF8D8E",
+          "position": 0.12274
+        },
+        {
+          "color": "#FF3133",
+          "position": 0.93019
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·最优惠角标渐变",
+          "provisional": true,
+          "angle": 154.726
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6009:17136 / 5716:118391，154.726度，粉红至价格红。"
+    },
+    "stackable-corner-rotation": {
+      "$type": "number",
+      "$value": -45,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·提单可叠加角标文字角度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6009:17136 / 5787:123264，右下可叠加文字旋转 -45 度。"
+    },
+    "inactive-border": {
+      "$type": "color",
+      "$value": "{color.neutral.200}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·失效整券描边",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4106:22590 / 4133:15636，失效券 #CCCCCC 描边。"
+    },
+    "stackable-corner-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "9px",
+        "lineHeight": "10px",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·提单可叠加角标字",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5787:123264 / 5787:123268，9/10px Regular。现有10/12字行高差2px，不能归并。"
+    },
+    "checkout-member-divider": {
+      "$type": "color",
+      "$value": "#FFF4CB",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·提单会员券分隔线",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5927:33122，浅色原值#FFF4CB直接登记为组件值；同色的rank-gold.125仅供暗色使用，不从浅色引用。夜间按库分割线规则映射。"
+    },
+    "checkout-unavailable-bg": {
+      "$type": "color",
+      "$value": "{color.status.error-subtle}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·提单不可用原因底色",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5927:33137，原值#FFF9F9；按吸附规则复用错误浅底#FFF5F5，deltaEHex实测ΔE2000=1.8624，小于2。夜间跟随该语义值。"
+    },
+    "checkout-best-offer-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF332C",
+          "position": 0
+        },
+        {
+          "color": "#FF175C",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·本单最优折角渐变",
+          "provisional": true,
+          "angle": 90
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5927:33129，折角中段#FF332C→#FF175C；两侧复用原稿SVG。夜间暂保留彩色渐变。"
+    },
+    "amount-text-medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.32}",
+        "lineHeight": "{font.line-height.44}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·金额溢出中档文字",
+          "provisional": true
+        }
+      },
+      "$description": "用户2026-12-10明确：金额默认36，不按位数缩小；实际宽度不足时依次尝试32、28。本值补齐价格字32档，保留默认金额44行高；夜间沿用相同字体排版。"
+    },
+    "gather-height": {
+      "$type": "dimension",
+      "$value": "85px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5214:41752，优惠券入口凑单页紧凑券卡高度85px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·凑单券卡高度",
+          "provisional": true
+        }
+      }
     }
   }
 }
