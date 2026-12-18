@@ -78,6 +78,14 @@ const claim = ctx.handler('claim')
 `window.history.back()`）冒充"这是一个真的接了线的按钮"。规则 (a) 的写法与判断依据见
 `packages/ui/src/pressable/rules.md`。
 
+### 疯抢频道（2026-11-12，draft）
+
+| 楼层 | 组合 |
+| --- | --- |
+| FrenzyFlashSale | 限时抢特价标题、受控倒计时、可选活动横幅、横滑秒杀卡 |
+| FrenzyMindPrice | 省心价标题、营销标签、横滑普通价/会员价商品卡 |
+
+复用业务组件 FrenzySectionTitle、FrenzyProductCard（`FrenzyCategoryTabs` 为 `frenzy-deal-list` 内部零件）。新版频道楼层不替换首页 HomeTodayFrenzy。
 CartExchange：购物车全场换购业务楼层，候选横滑、未达加购、达标勾选及数量上限；draft，来源与限制见同目录rules.md。
 
 CartItemGroup 的 activity 配置现覆盖满减、满折、返券、满赠、M元N件、组合随心配与第N件活动，沿用业务楼层分类；换购继续使用CartExchange。预设状态及源稿差异见cart-item-group/rules.md。

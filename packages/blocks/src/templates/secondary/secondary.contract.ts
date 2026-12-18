@@ -18,6 +18,7 @@ export const secondaryProps = z.object({
     label: '状态栏配色',
     description: '仅 header=none 时生效：light=白色图标（深色/彩色顶栏，默认），dark=深色自适应图标（白底/浅色顶栏，自动随深色模式反色）',
   }),
+  homeIndicatorOverlay: z.boolean().optional().meta({ label: '透明悬浮底部横条', description: '横条叠在滚动内容上，内容可从下方经过；不传保持原布局' }),
   title: z.string().optional().meta({ label: '标题', description: '透传给内部 NavBar 的 title' }),
   showCart: z.boolean().optional().meta({ label: '显示购物车入口' }),
   badge: badgeDataSchema.optional().meta({

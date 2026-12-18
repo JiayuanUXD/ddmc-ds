@@ -244,18 +244,43 @@
     "height": 44,
     "fillsScreen": false
   },
+  "FrenzyCountdown": {
+    "width": 74,
+    "height": 14,
+    "fillsScreen": false
+  },
   "FrenzyDealList": {
     "width": 390,
-    "height": 303,
+    "height": 313,
+    "fillsScreen": false
+  },
+  "FrenzyFlashSale": {
+    "width": 372,
+    "height": 213,
     "fillsScreen": false
   },
   "FrenzyHeroHeader": {
     "width": 390,
-    "height": 412,
+    "height": 347,
+    "fillsScreen": false
+  },
+  "FrenzyMindPrice": {
+    "width": 372,
+    "height": 168,
     "fillsScreen": false
   },
   "FrenzyPriceTag": {
     "width": 241,
+    "height": 16,
+    "fillsScreen": false
+  },
+  "FrenzyProductCard": {
+    "width": 357,
+    "height": 118,
+    "fillsScreen": false
+  },
+  "FrenzySectionTitle": {
+    "width": 371,
     "height": 16,
     "fillsScreen": false
   },

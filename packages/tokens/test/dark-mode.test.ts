@@ -588,10 +588,10 @@ describe('设计负责人 2026-10-14 的决定：分割线、金色标签描边�
     expect(darkOf(byPath.get('color.border.default')!)).toBe('#2D2D2D')
   })
 
-  it('分割线：组件值里夜间仍是 #2D2D2D 的共这10个（含优惠券填充底与搜索输入填充底，不是分割线），都不是分割线（缺货描边、标签底、规格占位图标、不可选勾选按钮底、步进器分段格描边）', () => {
+  it('分割线：组件值里夜间仍是 #2D2D2D 的共这11个（含优惠券填充底、翻牌任务进度底与搜索输入填充底，均不是分割线），都不是分割线（缺货描边、标签底、规格占位图标、不可选勾选按钮底、步进器分段格描边）', () => {
     const still = manifest.tokens.filter((t) => t.tier === 'component' && String(darkOf(t)).toUpperCase() === '#2D2D2D').map((t) => t.path).sort()
     expect(still).toEqual([
-      'cart-button.oos-stroke', 'coupon-card.inactive-bg', 'coupon-card.regular-corner-bg', 'coupon-card.stack-bg', 'notification.tag-bg', 'product-summary.spec-avatar-icon-color', 'search-field.input-bg', 'select-button.disabled-fill', 'stepper.cell-border', 'tag.bg-neutral-subtle',
+      'cart-button.oos-stroke', 'coupon-card.inactive-bg', 'coupon-card.regular-corner-bg', 'coupon-card.stack-bg', 'frenzy-chrome.task-track', 'notification.tag-bg', 'product-summary.spec-avatar-icon-color', 'search-field.input-bg', 'select-button.disabled-fill', 'stepper.cell-border', 'tag.bg-neutral-subtle',
     ])
   })
 

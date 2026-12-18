@@ -431,10 +431,69 @@ export const vars = {
     "arrowColor": "var(--floating-action-arrow-color)",
     "closeFill": "var(--floating-action-close-fill)"
   },
+  "frenzyChrome": {
+    "buttonBg": "var(--frenzy-chrome-button-bg)",
+    "entryBg": "var(--frenzy-chrome-entry-bg)",
+    "taskHighlight": "var(--frenzy-chrome-task-highlight)",
+    "taskText": "var(--frenzy-chrome-task-text)",
+    "taskTrack": "var(--frenzy-chrome-task-track)",
+    "taskWidth": "var(--frenzy-chrome-task-width)"
+  },
+  "frenzyCountdown": {
+    "digitBg": "var(--frenzy-countdown-digit-bg)",
+    "digitText": "var(--frenzy-countdown-digit-text)"
+  },
   "frenzyPriceTag": {
     "badgeGradient": "var(--frenzy-price-tag-badge-gradient)",
     "badgeText": "var(--frenzy-price-tag-badge-text)",
     "badgeWidth": "var(--frenzy-price-tag-badge-width)"
+  },
+  "frenzyProductCard": {
+    "channelText": "var(--frenzy-product-card-channel-text)",
+    "compactBuySize": "var(--frenzy-product-card-compact-buy-size)",
+    "compactInfoGradient": "var(--frenzy-product-card-compact-info-gradient)",
+    "compactWidth": "var(--frenzy-product-card-compact-width)",
+    "imageMutedOpacity": "var(--frenzy-product-card-image-muted-opacity)",
+    "imageOverlap": "var(--frenzy-product-card-image-overlap)",
+    "listBuyWidth": "var(--frenzy-product-card-list-buy-width)",
+    "listImageSize": "var(--frenzy-product-card-list-image-size)",
+    "listPriceGradient": "var(--frenzy-product-card-list-price-gradient)",
+    "listSecondaryOpacity": "var(--frenzy-product-card-list-secondary-opacity)",
+    "listWidth": "var(--frenzy-product-card-list-width)",
+    "originalOpacity": "var(--frenzy-product-card-original-opacity)",
+    "priceAreaHeight": "var(--frenzy-product-card-price-area-height)",
+    "priceOverlap": "var(--frenzy-product-card-price-overlap)",
+    "progressWidth": "var(--frenzy-product-card-progress-width)",
+    "regularImageSize": "var(--frenzy-product-card-regular-image-size)",
+    "reminderHeight": "var(--frenzy-product-card-reminder-height)",
+    "reminderWidth": "var(--frenzy-product-card-reminder-width)"
+  },
+  "frenzySection": {
+    "bannerHeight": "var(--frenzy-section-banner-height)",
+    "bannerWidth": "var(--frenzy-section-banner-width)",
+    "chipBg": "var(--frenzy-section-chip-bg)",
+    "chipText": "var(--frenzy-section-chip-text)",
+    "expandWidth": "var(--frenzy-section-expand-width)",
+    "headerHeight": "var(--frenzy-section-header-height)",
+    "navigationHeight": "var(--frenzy-section-navigation-height)",
+    "pageBackground": "var(--frenzy-section-page-background)",
+    "pageBackgroundHeight": "var(--frenzy-section-page-background-height)",
+    "panelBlue": "var(--frenzy-section-panel-blue)",
+    "panelCountdownBg": "var(--frenzy-section-panel-countdown-bg)",
+    "panelHeaderBlue": "var(--frenzy-section-panel-header-blue)",
+    "panelHeaderBlur": "var(--frenzy-section-panel-header-blur)",
+    "panelHeaderFade": "var(--frenzy-section-panel-header-fade)",
+    "panelHeaderWash": "var(--frenzy-section-panel-header-wash)",
+    "panelIntroTextWidth": "var(--frenzy-section-panel-intro-text-width)",
+    "panelRadishHeight": "var(--frenzy-section-panel-radish-height)",
+    "panelRadishWidth": "var(--frenzy-section-panel-radish-width)",
+    "panelRadius": "var(--frenzy-section-panel-radius)",
+    "tabHeight": "var(--frenzy-section-tab-height)",
+    "tabWidth": "var(--frenzy-section-tab-width)",
+    "titleBadgeBg": "var(--frenzy-section-title-badge-bg)",
+    "warmWash": "var(--frenzy-section-warm-wash)",
+    "wash": "var(--frenzy-section-wash)",
+    "width": "var(--frenzy-section-width)"
   },
   "gradient": {
     "brand": "var(--gradient-brand)",
@@ -2302,6 +2361,32 @@ export const values = {
       "semibold": 600
     }
   },
+  "frenzyChrome": {
+    "buttonBg": [
+      {
+        "color": "#FF8B4A",
+        "position": 0.071429
+      },
+      {
+        "color": "#FF2E2E",
+        "position": 0.93862
+      }
+    ],
+    "entryBg": "rgba(255,255,255,0.9)",
+    "taskHighlight": "#FF2318",
+    "taskText": "#333333",
+    "taskTrack": "#EBEBEB",
+    "taskWidth": "154px"
+  },
+  "frenzyCountdown": {
+    "digitBg": "#FF3133",
+    "digitText": {
+      "fontFamily": "SF Pro, -apple-system, BlinkMacSystemFont, sans-serif",
+      "fontSize": "10px",
+      "lineHeight": "12px",
+      "fontWeight": 510
+    }
+  },
   "frenzyPriceTag": {
     "badgeGradient": [
       {
@@ -2320,6 +2405,125 @@ export const values = {
       "fontWeight": 500
     },
     "badgeWidth": "31px"
+  },
+  "frenzyProductCard": {
+    "channelText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "10px",
+      "lineHeight": "10px",
+      "fontWeight": 400
+    },
+    "compactBuySize": "26px",
+    "compactInfoGradient": [
+      {
+        "color": "rgba(255,255,255,0.5)",
+        "position": 0
+      },
+      {
+        "color": "#FFFFFF",
+        "position": 0.28736
+      }
+    ],
+    "compactWidth": "107px",
+    "imageMutedOpacity": 0.5,
+    "imageOverlap": "-28px",
+    "listBuyWidth": "55px",
+    "listImageSize": "118px",
+    "listPriceGradient": [
+      {
+        "color": "#FF3133",
+        "position": 0
+      },
+      {
+        "color": "#FF6030",
+        "position": 1
+      }
+    ],
+    "listSecondaryOpacity": 0.93,
+    "listWidth": "357px",
+    "originalOpacity": 0.7,
+    "priceAreaHeight": "45px",
+    "priceOverlap": "-2px",
+    "progressWidth": "82px",
+    "regularImageSize": "120px",
+    "reminderHeight": "22px",
+    "reminderWidth": "73px"
+  },
+  "frenzySection": {
+    "bannerHeight": "40px",
+    "bannerWidth": "253px",
+    "chipBg": "#FFE872",
+    "chipText": "#CC3637",
+    "expandWidth": "36px",
+    "headerHeight": "46px",
+    "navigationHeight": "128px",
+    "pageBackground": [
+      {
+        "color": "#E71113",
+        "position": 0.40536
+      },
+      {
+        "color": "#FFEBEB",
+        "position": 0.71161
+      }
+    ],
+    "pageBackgroundHeight": "560px",
+    "panelBlue": "#ADE1F3",
+    "panelCountdownBg": "rgba(255,255,255,0.3)",
+    "panelHeaderBlue": "#00AAFF",
+    "panelHeaderBlur": "4.85px",
+    "panelHeaderFade": [
+      {
+        "color": "#01B0FF",
+        "position": 0
+      },
+      {
+        "color": "rgba(1,165,255,0)",
+        "position": 0.93878
+      }
+    ],
+    "panelHeaderWash": [
+      {
+        "color": "#00A7FF",
+        "position": 0
+      },
+      {
+        "color": "#0096FF",
+        "position": 0.56712
+      },
+      {
+        "color": "#00A7FF",
+        "position": 1
+      }
+    ],
+    "panelIntroTextWidth": "270px",
+    "panelRadishHeight": "51px",
+    "panelRadishWidth": "66px",
+    "panelRadius": "18px",
+    "tabHeight": "48px",
+    "tabWidth": "375px",
+    "titleBadgeBg": "#FFE4E4",
+    "warmWash": [
+      {
+        "color": "#FFF8EF",
+        "position": 0.050576
+      },
+      {
+        "color": "rgba(255,255,255,0)",
+        "position": 0.68323
+      }
+    ],
+    "wash": [
+      {
+        "color": "#FFEFEC",
+        "position": 0
+      },
+      {
+        "color": "#FFFFFF",
+        "position": 1
+      }
+    ],
+    "width": "357px"
   },
   "gradient": {
     "brand": [
@@ -5361,6 +5565,32 @@ export const values = {
       "arrowColor": "#1A1A1A",
       "closeFill": "#CCCCCC"
     },
+    "frenzyChrome": {
+      "buttonBg": [
+        {
+          "color": "#FF8B4A",
+          "position": 0.071429
+        },
+        {
+          "color": "#FF2E2E",
+          "position": 0.93862
+        }
+      ],
+      "entryBg": "rgba(255,255,255,0.9)",
+      "taskHighlight": "#FF2318",
+      "taskText": "#333333",
+      "taskTrack": "#EBEBEB",
+      "taskWidth": "154px"
+    },
+    "frenzyCountdown": {
+      "digitBg": "#FF3133",
+      "digitText": {
+        "fontFamily": "SF Pro, -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "12px",
+        "fontWeight": 510
+      }
+    },
     "frenzyPriceTag": {
       "badgeGradient": [
         {
@@ -5379,6 +5609,125 @@ export const values = {
         "fontWeight": 500
       },
       "badgeWidth": "31px"
+    },
+    "frenzyProductCard": {
+      "channelText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "10px",
+        "fontWeight": 400
+      },
+      "compactBuySize": "26px",
+      "compactInfoGradient": [
+        {
+          "color": "rgba(255,255,255,0.5)",
+          "position": 0
+        },
+        {
+          "color": "#FFFFFF",
+          "position": 0.28736
+        }
+      ],
+      "compactWidth": "107px",
+      "imageMutedOpacity": 0.5,
+      "imageOverlap": "-28px",
+      "listBuyWidth": "55px",
+      "listImageSize": "118px",
+      "listPriceGradient": [
+        {
+          "color": "#FF3133",
+          "position": 0
+        },
+        {
+          "color": "#FF6030",
+          "position": 1
+        }
+      ],
+      "listSecondaryOpacity": 0.93,
+      "listWidth": "357px",
+      "originalOpacity": 0.7,
+      "priceAreaHeight": "45px",
+      "priceOverlap": "-2px",
+      "progressWidth": "82px",
+      "regularImageSize": "120px",
+      "reminderHeight": "22px",
+      "reminderWidth": "73px"
+    },
+    "frenzySection": {
+      "bannerHeight": "40px",
+      "bannerWidth": "253px",
+      "chipBg": "#FFE872",
+      "chipText": "#CC3637",
+      "expandWidth": "36px",
+      "headerHeight": "46px",
+      "navigationHeight": "128px",
+      "pageBackground": [
+        {
+          "color": "#E71113",
+          "position": 0.40536
+        },
+        {
+          "color": "#FFEBEB",
+          "position": 0.71161
+        }
+      ],
+      "pageBackgroundHeight": "560px",
+      "panelBlue": "#ADE1F3",
+      "panelCountdownBg": "rgba(255,255,255,0.3)",
+      "panelHeaderBlue": "#00AAFF",
+      "panelHeaderBlur": "4.85px",
+      "panelHeaderFade": [
+        {
+          "color": "#01B0FF",
+          "position": 0
+        },
+        {
+          "color": "rgba(1,165,255,0)",
+          "position": 0.93878
+        }
+      ],
+      "panelHeaderWash": [
+        {
+          "color": "#00A7FF",
+          "position": 0
+        },
+        {
+          "color": "#0096FF",
+          "position": 0.56712
+        },
+        {
+          "color": "#00A7FF",
+          "position": 1
+        }
+      ],
+      "panelIntroTextWidth": "270px",
+      "panelRadishHeight": "51px",
+      "panelRadishWidth": "66px",
+      "panelRadius": "18px",
+      "tabHeight": "48px",
+      "tabWidth": "375px",
+      "titleBadgeBg": "#FFE4E4",
+      "warmWash": [
+        {
+          "color": "#FFF8EF",
+          "position": 0.050576
+        },
+        {
+          "color": "rgba(255,255,255,0)",
+          "position": 0.68323
+        }
+      ],
+      "wash": [
+        {
+          "color": "#FFEFEC",
+          "position": 0
+        },
+        {
+          "color": "#FFFFFF",
+          "position": 1
+        }
+      ],
+      "width": "357px"
     },
     "guideBubble": {
       "background": "rgba(0,0,0,0.5)"

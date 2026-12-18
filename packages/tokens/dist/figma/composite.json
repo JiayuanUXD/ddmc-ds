@@ -1117,6 +1117,49 @@
       }
     }
   },
+  "frenzy-chrome": {
+    "button-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF8B4A",
+          "position": 0.071429
+        },
+        {
+          "color": "#FF2E2E",
+          "position": 0.93862
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4371:33730 211.187242deg橙红渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·按钮渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/button-bg",
+          "angle": 211.187242
+        }
+      }
+    }
+  },
+  "frenzy-countdown": {
+    "digit-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "SF Pro, -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": 510
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:30702：新版数字块为 #FF3133，精确复用 color.price.default；数字样式维持 10px/12px SF Pro Medium。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新版疯抢倒计时·数字文字",
+          "provisional": true,
+          "figmaPath": "frenzy-countdown/digit-text"
+        }
+      }
+    }
+  },
   "frenzy-price-tag": {
     "badge-gradient": {
       "$type": "gradient",
@@ -1154,6 +1197,229 @@
           "label": "疯抢价标签·抢角标文字",
           "provisional": true,
           "figmaPath": "frenzy-price-tag/badge-text"
+        }
+      }
+    }
+  },
+  "frenzy-product-card": {
+    "channel-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.10}",
+        "lineHeight": "{font.line-height.10}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366：频道专享价文字为 10px/10px Regular；现有 text.standard.10 为 10px/12px，超过 1px 容差，登记专属组件文字样式。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·频道角标文字",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/channel-text"
+        }
+      }
+    },
+    "compact-info-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "rgba(255,255,255,0.5)",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 0.28736
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿从白色 50% 至白色 100%，末色标 28.736%，渐变方向向下。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀信息底色渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/compact-info-gradient",
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "rgba(255,255,255,0.5)",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 0.28736
+              }
+            ],
+            "dark": [
+              {
+                "color": "rgba(255,255,255,0.5)",
+                "position": 0
+              },
+              {
+                "color": "#1F1F1F",
+                "position": 0.28736
+              }
+            ]
+          }
+        }
+      }
+    },
+    "list-price-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.price.default}",
+          "position": 0
+        },
+        {
+          "color": "#FF6030",
+          "position": 1
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133088、4110:133172 价格底原始导出：#FF3133 至 #FF6030，渐变向右略向下。按用户要求由代码绘制红色底，抢字与闪电仍用原始切图。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表价格底渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-price-gradient",
+          "angle": 91.545
+        }
+      }
+    }
+  },
+  "frenzy-section": {
+    "page-background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#E71113",
+          "position": 0.40536
+        },
+        {
+          "color": "#FFEBEB",
+          "position": 0.71161
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:24319 默认整页 / 4110:24321 背景；姚映映 2026-12-10 指定以默认稿为准。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢会场·默认会场连续渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-section/page-background",
+          "angle": 180
+        }
+      }
+    },
+    "panel-header-fade": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#01B0FF",
+          "position": 0
+        },
+        {
+          "color": "rgba(1,165,255,0)",
+          "position": 0.93878
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:8980 原稿翻转渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢弹窗标题底部渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-header-fade",
+          "angle": 0
+        }
+      }
+    },
+    "panel-header-wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#00A7FF",
+          "position": 0
+        },
+        {
+          "color": "#0096FF",
+          "position": 0.56712
+        },
+        {
+          "color": "#00A7FF",
+          "position": 1
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:8977 原稿渐变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢弹窗标题遮盖渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-header-wash",
+          "angle": 90
+        }
+      }
+    },
+    "warm-wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF8EF",
+          "position": 0.050576
+        },
+        {
+          "color": "rgba(255,255,255,0)",
+          "position": 0.68323
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31139 上层渐变 219.129493deg，叠在 wash 上。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·省心价暖色叠层",
+          "provisional": true,
+          "figmaPath": "frenzy-section/warm-wash",
+          "angle": 219.129493
+        }
+      }
+    },
+    "wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFEFEC",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 1
+        }
+      ],
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31139 下层渐变 180deg #FFEFEC 至白色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·省心价渐变",
+          "provisional": true,
+          "figmaPath": "frenzy-section/wash",
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFEFEC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#FFEFEC",
+                "position": 0
+              },
+              {
+                "color": "#1F1F1F",
+                "position": 1
+              }
+            ]
+          }
         }
       }
     }

@@ -1937,6 +1937,94 @@
       }
     }
   },
+  "frenzy-chrome": {
+    "entry-bg": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.9)",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4371:33717 原值白色90%；无匹配现有组件色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·背景",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/entry-bg",
+          "modes": {
+            "light": "rgba(255,255,255,0.9)",
+            "dark": "#1F1F1F"
+          }
+        }
+      }
+    },
+    "task-highlight": {
+      "$type": "color",
+      "$value": "#FF2318",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；原稿任务进度154×3，文字#333333、秒数#FF2318、进度底#EBEBEB；组件内持有。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·任务秒数",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/task-highlight"
+        }
+      }
+    },
+    "task-text": {
+      "$type": "color",
+      "$value": "#333333",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；原稿任务进度154×3，文字#333333、秒数#FF2318、进度底#EBEBEB；组件内持有。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·任务文案",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/task-text",
+          "modes": {
+            "light": "#333333",
+            "dark": "#F9F9F9"
+          }
+        }
+      }
+    },
+    "task-track": {
+      "$type": "color",
+      "$value": "#EBEBEB",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；原稿任务进度154×3，文字#333333、秒数#FF2318、进度底#EBEBEB；组件内持有。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·任务进度底色",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/task-track",
+          "modes": {
+            "light": "#EBEBEB",
+            "dark": "#2D2D2D"
+          }
+        }
+      }
+    },
+    "task-width": {
+      "$type": "dimension",
+      "$value": "154px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；原稿任务进度154×3，文字#333333、秒数#FF2318、进度底#EBEBEB；组件内持有。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·任务进度宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/task-width"
+        }
+      }
+    }
+  },
+  "frenzy-countdown": {
+    "digit-bg": {
+      "$type": "color",
+      "$value": "{color.price.default}",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:30702：新版数字块为 #FF3133，精确复用 color.price.default；数字样式维持 10px/12px SF Pro Medium。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新版疯抢倒计时·数字块底色",
+          "provisional": true,
+          "figmaPath": "frenzy-countdown/digit-bg"
+        }
+      }
+    }
+  },
   "frenzy-price-tag": {
     "badge-width": {
       "$type": "dimension",
@@ -1947,6 +2035,430 @@
           "label": "疯抢价标签·抢角标宽度",
           "provisional": true,
           "figmaPath": "frenzy-price-tag/badge-width"
+        }
+      }
+    }
+  },
+  "frenzy-product-card": {
+    "compact-buy-size": {
+      "$type": "dimension",
+      "$value": "26px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 26px；保持专属商卡尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀抢按钮尺寸",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/compact-buy-size"
+        }
+      }
+    },
+    "compact-width": {
+      "$type": "dimension",
+      "$value": "107px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 107px；保持专属商卡尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀卡宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/compact-width"
+        }
+      }
+    },
+    "image-muted-opacity": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133225、4119:134216，商品图叠白 50%，以图透明度实现。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·售罄商品图透明度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/image-muted-opacity"
+        }
+      }
+    },
+    "image-overlap": {
+      "$type": "dimension",
+      "$value": "-28px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿商品信息覆盖商品图底部 28px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀信息上移量",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/image-overlap"
+        }
+      }
+    },
+    "list-buy-width": {
+      "$type": "dimension",
+      "$value": "55px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163 新版抢按钮宽 55px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表抢按钮宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-buy-width"
+        }
+      }
+    },
+    "list-image-size": {
+      "$type": "dimension",
+      "$value": "118px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 118px；保持专属商卡尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表商品图尺寸",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-image-size"
+        }
+      }
+    },
+    "list-secondary-opacity": {
+      "$type": "number",
+      "$value": 0.93,
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿单位及划线价白色不透明度 93%。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表副价格透明度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-secondary-opacity"
+        }
+      }
+    },
+    "list-width": {
+      "$type": "dimension",
+      "$value": "357px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 357px；保持专属商卡尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表卡参考宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-width"
+        }
+      }
+    },
+    "original-opacity": {
+      "$type": "number",
+      "$value": 0.7,
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿白色原价不透明度 70%。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀原价透明度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/original-opacity"
+        }
+      }
+    },
+    "price-area-height": {
+      "$type": "dimension",
+      "$value": "45px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·price-area-height",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/price-area-height"
+        }
+      }
+    },
+    "price-overlap": {
+      "$type": "dimension",
+      "$value": "-2px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿主副价格垂直间隔 -2px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀主副价格重叠量",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/price-overlap"
+        }
+      }
+    },
+    "progress-width": {
+      "$type": "dimension",
+      "$value": "82px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·progress-width",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/progress-width"
+        }
+      }
+    },
+    "regular-image-size": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·regular-image-size",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/regular-image-size"
+        }
+      }
+    },
+    "reminder-height": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·reminder-height",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/reminder-height"
+        }
+      }
+    },
+    "reminder-width": {
+      "$type": "dimension",
+      "$value": "73px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·reminder-width",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/reminder-width"
+        }
+      }
+    }
+  },
+  "frenzy-section": {
+    "banner-height": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·banner-height",
+          "provisional": true,
+          "figmaPath": "frenzy-section/banner-height"
+        }
+      }
+    },
+    "banner-width": {
+      "$type": "dimension",
+      "$value": "253px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·banner-width",
+          "provisional": true,
+          "figmaPath": "frenzy-section/banner-width"
+        }
+      }
+    },
+    "chip-bg": {
+      "$type": "color",
+      "$value": "#FFE872",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:31335 原值；无现有语义值可直接复用，暂定组件值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·chip-bg",
+          "provisional": true,
+          "figmaPath": "frenzy-section/chip-bg"
+        }
+      }
+    },
+    "chip-text": {
+      "$type": "color",
+      "$value": "#CC3637",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:31335 原值；无现有语义值可直接复用，暂定组件值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·chip-text",
+          "provisional": true,
+          "figmaPath": "frenzy-section/chip-text"
+        }
+      }
+    },
+    "expand-width": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·expand-width",
+          "provisional": true,
+          "figmaPath": "frenzy-section/expand-width"
+        }
+      }
+    },
+    "header-height": {
+      "$type": "dimension",
+      "$value": "46px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·header-height",
+          "provisional": true,
+          "figmaPath": "frenzy-section/header-height"
+        }
+      }
+    },
+    "navigation-height": {
+      "$type": "dimension",
+      "$value": "128px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:24319，顶部44+导航44+翻牌34+底部6；姚映映2026-12-15要求固定头部。用于滚动楼层背景与固定头部对齐。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢会场·固定头部高度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/navigation-height"
+        }
+      }
+    },
+    "page-background-height": {
+      "$type": "dimension",
+      "$value": "560px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:24319 默认整页 / 4110:24321 背景；姚映映 2026-12-10 指定以默认稿为准。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢会场·默认会场背景高度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/page-background-height"
+        }
+      }
+    },
+    "panel-blue": {
+      "$type": "color",
+      "$value": "#ADE1F3",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·秒杀弹窗底色",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-blue"
+        }
+      }
+    },
+    "panel-countdown-bg": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.3)",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·弹窗倒计时底色",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-countdown-bg"
+        }
+      }
+    },
+    "panel-header-blue": {
+      "$type": "color",
+      "$value": "#00AAFF",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:8976、3288:8977。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·弹窗标题遮盖蓝",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-header-blue"
+        }
+      }
+    },
+    "panel-header-blur": {
+      "$type": "dimension",
+      "$value": "4.85px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:8976、3288:8977。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·弹窗标题遮盖模糊",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-header-blur"
+        }
+      }
+    },
+    "panel-intro-text-width": {
+      "$type": "dimension",
+      "$value": "270px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·省心价说明文字宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-intro-text-width"
+        }
+      }
+    },
+    "panel-radish-height": {
+      "$type": "dimension",
+      "$value": "51px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·省心价萝卜高度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-radish-height"
+        }
+      }
+    },
+    "panel-radish-width": {
+      "$type": "dimension",
+      "$value": "66px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·省心价萝卜宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-radish-width"
+        }
+      }
+    },
+    "panel-radius": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:132536，原稿圆角18px，阶梯无相近值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢分类·展开面板圆角",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-radius"
+        }
+      }
+    },
+    "tab-height": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·tab-height",
+          "provisional": true,
+          "figmaPath": "frenzy-section/tab-height"
+        }
+      }
+    },
+    "tab-width": {
+      "$type": "dimension",
+      "$value": "375px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·tab-width",
+          "provisional": true,
+          "figmaPath": "frenzy-section/tab-width"
+        }
+      }
+    },
+    "title-badge-bg": {
+      "$type": "color",
+      "$value": "#FFE4E4",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:31335 原值；无现有语义值可直接复用，暂定组件值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·title-badge-bg",
+          "provisional": true,
+          "figmaPath": "frenzy-section/title-badge-bg"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "357px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·width",
+          "provisional": true,
+          "figmaPath": "frenzy-section/width"
         }
       }
     }

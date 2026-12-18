@@ -32,6 +32,7 @@ const BLOCK_NAMES = [
   'HomeHeader',
   'HomeBanner',
   'HomeIconGrid',
+  'FrenzyFlashSale', 'FrenzyMindPrice',
   'HomeTodayFrenzy',
   'HomeFeatures',
   'ProductWaterfall',
@@ -98,9 +99,9 @@ const BLOCK_NAMES = [
   'DraftBlock',
 ] as const
 
-describe('契约：全部 93 个楼层 + 5 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 98 个契约', () => {
-    expect(contracts).toHaveLength(98)
+describe('契约：全部 95 个楼层 + 5 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 100 个契约', () => {
+    expect(contracts).toHaveLength(100)
   })
 
   it('每个契约都带 jsonSchema', () => {

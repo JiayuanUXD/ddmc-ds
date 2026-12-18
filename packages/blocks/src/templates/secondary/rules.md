@@ -132,6 +132,10 @@ templates.secondary.render(
 )
 ```
 
+## 2026-12-15 固定会场导航与透明底部
+
+header=none时可使用header插槽，放在滚动容器外，供会场固定标题栏与翻牌。homeIndicatorOverlay=true时横条透明悬浮，内容从下方经过；滚动区保留底部安全区，最后一件商品可完整滚出。未传该配置的现有页面保持原布局。
+
 ## 固定页头与吸底操作
 
 header插槽承载自定义页头，与footer同在滚动内容区外。优惠券页与凑单页复用已有页头楼层放在header；内容独立滚动。渐变页头可由pinHeader开启导航吸顶，默认行为保留。footer始终在屏幕底部安全区上方，内容区min-height为0。

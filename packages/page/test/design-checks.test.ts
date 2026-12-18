@@ -189,3 +189,11 @@ describe('现有页面配置：开了 designChecks 也不应该满屏报警', ()
     expect(found).toEqual(['cart W_DESIGN_AMOUNT /overlays/amountDetail/slots/content/0/props'])
   })
 })
+
+it('会场仅商品区域不算重复页头，整块和固定导航仍检查重复', () => {
+ expect(isSingletonBlock('FrenzyHeroHeader', { region: 'floors' })).toBe(false)
+ expect(isSingletonBlock('FrenzyHeroHeader', { region: 'navigation' })).toBe(true)
+ expect(isSingletonBlock('FrenzyHeroHeader', { region: 'all' })).toBe(true)
+ const duplicate = pageWith([{ id: 'nav1', type: 'FrenzyHeroHeader', props: { region: 'navigation', flashItems: [] } }, { id: 'nav2', type: 'FrenzyHeroHeader', props: { region: 'navigation', flashItems: [] } }])
+ expect(designCodes(validatePage(duplicate, registry, content, { designChecks: true })).filter(i => i.code === 'W_DESIGN_DUPLICATE')).toHaveLength(1)
+})

@@ -1,14 +1,16 @@
 # @ddmc-ds/biz
 
-DDMC 设计系统的业务组件包，共 30 个业务组件，完整清单以 `src/contracts.ts` 为准。两个入口：
+DDMC 设计系统的业务组件包，共 33 个业务组件，完整清单以 `src/contracts.ts` 为准。两个入口：
 
 - `@ddmc-ds/biz`（`src/index.ts`）：主入口，导出全部组件、契约（`contracts`）与示例（`demos`）。本包自身不依赖 antd-mobile，但主入口经由 `@ddmc-ds/ui` 间接引入它，浏览器/Vite 环境（应用代码、`*.demos.tsx`、Vitest 浏览器模式测试）用这个入口。
 - `@ddmc-ds/biz/contracts`（`src/contracts.ts`）：不依赖 antd-mobile/CSS 的 node 安全入口，只导出组件契约（`contracts`）；只从各组件的 `*.contract.ts`、`zod`、`@ddmc-ds/ui/contracts` 导入。纯 node/tsx 脚本（清单生成脚本 `pnpm manifest`、页面校验器 `pnpm check:pages` 等，没有 Vite 的转换管线）必须用这个入口而不是主入口，原理见 `packages/ui/README.md`。
 - Vitest 的 "unit" project 展开 `@ddmc-ds/ui/vitest-preset`（原理同上，`packages/ui/README.md` 有完整说明），否则 node 环境下 import 主入口会在 antd-mobile 的 CJS CSS `require` 上抛 `SyntaxError`。
 
+疯抢频道内部零件 `FrenzyHeader`（标题栏）、`FrenzyFlipEntry`（翻牌入口）、`FrenzyCategoryTabs`（可展开分类）按 2026-12-05 规则收拢至对应楼层目录 `parts/`，区块标题与倒计时继续作为共享业务组件在文档站「其他组件与楼层」查看。
+
 ## 业务组件的归属（优化清单 3.8）
 
-30 个业务组件按「谁直接用它」分三种。**只是标注，没有搬动任何文件，也没有改任何组件的接口**：
+33 个业务组件按「谁直接用它」分三种。**只是标注，没有搬动任何文件，也没有改任何组件的接口**：
 
 - **共享**：被 2 个或更多楼层直接用。改它会影响多个楼层，改之前先看下面「谁在用」那一列。
 - **楼层专用**：只被 1 个楼层直接用。它实际是那个楼层的私有零件，放在业务组件层是历史原因；改它只影响那一个楼层。
@@ -19,6 +21,9 @@ DDMC 设计系统的业务组件包，共 30 个业务组件，完整清单以 `
 
 | 组件目录 | 归属 | 谁在用 |
 |---|---|---|
+| `frenzy-countdown` | 共享 | 楼层 `frenzy-flash-sale`、`frenzy-mind-price`、`frenzy-hero-header`（经公共布局 `frenzy-floor.tsx`） |
+| `frenzy-product-card` | 共享 | 楼层 `frenzy-deal-list`、`frenzy-flash-sale`、`frenzy-mind-price`、`frenzy-hero-header`（经公共布局 `frenzy-floor.tsx`） |
+| `frenzy-section-title` | 共享 | 楼层 `frenzy-flash-sale`、`frenzy-mind-price`、`frenzy-hero-header`（经公共布局 `frenzy-floor.tsx`） |
 | `cart-gift-card` | 共享 | 楼层 `cart-exchange`、`cart-frequent-purchase`、`cart-item-group`、`cart-settle-bar` |
 | `cart-product-card` | 共享 | 楼层 `cart-exchange`、`cart-frequent-purchase`、`cart-item-group`、`cart-settle-bar`；业务组件 `cart-benefit-card`、`cart-gift-card` |
 | `cart-recommendations` | 共享 | 楼层 `cart-frequent-purchase`、`cart-item-group` |
@@ -50,7 +55,9 @@ DDMC 设计系统的业务组件包，共 30 个业务组件，完整清单以 `
 | `price-text-tag` | 内部零件 | 业务组件 `today-frenzy` |
 | `search-product-card` | 楼层专用 | 楼层 `payment-result-content`；业务组件 `search-promotion-card` |
 
-合计：共享 7、楼层专用 20、内部零件 3。
+合计：共享 10、楼层专用 20、内部零件 3。
+
+疯抢标题栏与翻牌入口作为 `frenzy-hero-header` 内部零件、分类组件作为 `frenzy-deal-list` 内部零件接入会场，复用已确认样式，订阅操作保留在标题栏“更多”菜单内。
 
 **新增业务组件的规则**（设计负责人 2026-12-05 定，同写在 AGENTS.md）：只有一个楼层要用的零件，放在那个楼层的目录里，不放进业务组件层；等第二个楼层要用它，再搬进业务组件层，并在上表加一行。这样业务组件层里的组件都是真正被共享的。已有的「楼层专用」组件不搬：搬动会改包的导出路径、截图基准和 museai 的引用，收益很小，等有明确需要再说。
 

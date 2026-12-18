@@ -1,3 +1,7 @@
+import { frenzyMindPriceBlock } from './frenzy-mind-price/index.js'
+import { demos as frenzyMindPriceDemos } from './frenzy-mind-price/frenzy-mind-price.demos.js'
+import { frenzyFlashSaleBlock } from './frenzy-flash-sale/index.js'
+import { demos as frenzyFlashSaleDemos } from './frenzy-flash-sale/frenzy-flash-sale.demos.js'
 import { cartFrequentPurchaseBlock } from './cart-frequent-purchase/index.js'
 import { paymentResultContentBlock } from './payment-result-content/index.js'
 import { demos as paymentResultContentDemos } from './payment-result-content/payment-result-content.demos.js'
@@ -201,6 +205,8 @@ import { demos as dialogTemplateDemos } from './templates/dialog/dialog.demos.js
 export * from './contracts.js'
 
 export {
+  frenzyMindPriceBlock,
+  frenzyFlashSaleBlock,
   cartFrequentPurchaseBlock,
   productGalleryBlock,
   productSummaryBlock,
@@ -308,6 +314,8 @@ export const blocks: Record<string, Block<any>> = {
   HomeHeader: homeHeaderBlock,
   HomeBanner: homeBannerBlock,
   HomeIconGrid: homeIconGridBlock,
+  FrenzyFlashSale: frenzyFlashSaleBlock,
+  FrenzyMindPrice: frenzyMindPriceBlock,
   HomeTodayFrenzy: homeTodayFrenzyBlock,
   HomeFeatures: homeFeaturesBlock,
   ProductWaterfall: productWaterfallBlock,
@@ -415,6 +423,8 @@ export const demos: Record<string, Demo[]> = {
   HomeHeader: homeHeaderDemos,
   HomeBanner: homeBannerDemos,
   HomeIconGrid: homeIconGridDemos,
+  FrenzyFlashSale: frenzyFlashSaleDemos,
+  FrenzyMindPrice: frenzyMindPriceDemos,
   HomeTodayFrenzy: homeTodayFrenzyDemos,
   HomeFeatures: homeFeaturesDemos,
   ProductWaterfall: productWaterfallDemos,

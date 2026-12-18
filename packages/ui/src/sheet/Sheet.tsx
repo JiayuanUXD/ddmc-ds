@@ -39,6 +39,8 @@ export interface SheetProps extends SheetDataAttributes {
   closeLabel?: string
   /** 点遮罩、关闭图标、Escape 或下拉达到阈值时触发，由调用方把 visible 置为 false */
   onClose: () => void
+  headerContent?: ReactNode
+  className?: string
   headerVariant?: 'default' | 'compact'
   leadingLabel?: string
   onLeadingPress?: () => void
@@ -73,7 +75,7 @@ const markers = componentMarkers(sheetMeta)
  * `ddmc-sheet-in-place` 类，`device/overlay-in-place.css`（只随文档画布的 Provider 引入）据此把面板从「贴设备容器底边的绝对定位」改成普通文档流，宽度仍是设备宽、高度上限仍按整屏高算；
  * 焦点、Escape、设备容器的滚动锁都不做。面板（`.ddmc-sheet-body`）的 DOM 与真实面板逐字相同。不在上下文里时 `floating` 就是 `visible`，行为不变。
  */
-export function Sheet({ visible, title, subtitle, initialFocus = 'default', height = 'auto', closeLabel = '关闭', onClose, children, footer, headerVariant = 'default', leadingLabel, onLeadingPress, ...dataAttrs }: SheetProps) {
+export function Sheet({ visible, title, subtitle, initialFocus = 'default', height = 'auto', closeLabel = '关闭', onClose, children, footer, headerVariant = 'default', leadingLabel, onLeadingPress, headerContent, className, ...dataAttrs }: SheetProps) {
   const inPlace = useOverlayInPlace()
   // 作为真浮层打开：可见且不在「浮层就地展示」里。焦点、Escape、滚动锁都只在这时生效
   const floating = visible && !inPlace
@@ -137,18 +139,18 @@ export function Sheet({ visible, title, subtitle, initialFocus = 'default', heig
       {...inPlaceProps}
       visible={present}
       position="bottom"
-      className={inPlace ? 'ddmc-sheet ddmc-sheet-in-place' : 'ddmc-sheet'}
+      className={[inPlace ? 'ddmc-sheet ddmc-sheet-in-place' : 'ddmc-sheet', className].filter(Boolean).join(' ')}
       bodyClassName="ddmc-sheet-body flex flex-col overflow-hidden"
       getContainer={inPlace ? null : () => container}
       onMaskClick={onClose}
       showCloseButton={false}
     >
-      <div ref={panelRef} className="contents">
+      <div ref={panelRef} className="contents" role="dialog" aria-label={title}>
         <div className={'ddmc-sheet-header' + (subtitle ? ' ddmc-sheet-header-with-subtitle' : '')}>
           {leadingLabel && <OptionalPressable onPress={onLeadingPress} className="ddmc-sheet-leading type-paragraph-12 text-secondary">{leadingLabel}</OptionalPressable>}
-          {title != null && (
+          {(title != null || headerContent != null) && (
             <span ref={titleRef} tabIndex={-1} className={(headerVariant === 'compact' ? 'type-header-18' : 'type-header-16') + ' text-primary outline-none'}>
-              {title}
+              {headerContent ?? title}
             </span>
           )}
           {subtitle && <p className="type-standard-12 text-tertiary text-center">{subtitle}</p>}
