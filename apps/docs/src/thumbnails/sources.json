@@ -807,36 +807,84 @@
         "webpHash": "3ea36eb7541986f5bda7b81e5414dcef14489c8c3ecf29708bd93bed4c1ebf8d"
       }
     },
+    "FrenzyCountdown": {
+      "demo": "default",
+      "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-countdown-default-chromium-darwin.png",
+      "demoHash": "2ffc9e030d7f401db2b5368bcbddb547c2f50f8b1e3fe23a198a194fc2764d0d",
+      "baselineHash": "a37b373e0f83c36b5296ffc16bfbea0d36adfe121e73f7589d0ae3a025b56928",
+      "pixelWidth": 222,
+      "pixelHeight": 42,
+      "webpHash": "0b6822358fee84d75731c8c6e6b0cda6cb578a9c3413297be192493664767e15",
+      "dark": {
+        "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-countdown-default-dark-chromium-darwin.png",
+        "baselineHash": "f1d07be344c8d2dede530ec1bd297656ce5e702d97676295dcb6b7387c0285ef",
+        "pixelWidth": 222,
+        "pixelHeight": 42,
+        "webpHash": "0b6822358fee84d75731c8c6e6b0cda6cb578a9c3413297be192493664767e15"
+      }
+    },
     "FrenzyDealList": {
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-deal-list-default-chromium-darwin.png",
       "demoHash": "970bca5d3811ae3955e67482143421026f098df7a3bcc99286fcdd84cf00eb61",
-      "baselineHash": "8c5fe45714457026822520c020907a435cb94b88a3f2d6b270114f3f3a0e68b4",
-      "pixelWidth": 765,
+      "baselineHash": "fedbbeb9c69c1c6d03caf03250d2620ab859fe7d7b0b41905ebeb9c04ca9b93f",
+      "pixelWidth": 740,
       "pixelHeight": 594,
-      "webpHash": "84a2d6c02815c56c1c40b86a375207643d4e94e7d2fdbded87ddc08aa08286ab",
+      "webpHash": "663552905b7b9ecce7deffa84483394c2a60e8adce060e5747c177d10d3f092a",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-deal-list-default-dark-chromium-darwin.png",
-        "baselineHash": "74173f73258c6ad19517ccb88de45a66c64396c5d3d0b2f4ff6bb791403929ae",
-        "pixelWidth": 765,
+        "baselineHash": "08cf29809d6f97bb5a422fc6aebd67be04d0dd794c2f079c1ad5762d2d5d95ad",
+        "pixelWidth": 740,
         "pixelHeight": 594,
-        "webpHash": "1164a2dcadeb34f6cc404016931be6a3c3d52782c7f42dc370881d1b8146f1cd"
+        "webpHash": "1bc8807222d20b82647cdc3d23b21d8678e2823ff169f9dde907d4796f2035d9"
+      }
+    },
+    "FrenzyFlashSale": {
+      "demo": "default",
+      "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-flash-sale-default-chromium-darwin.png",
+      "demoHash": "2e3807f5b5f54ec02f3b44dd72bd73853692be11af733cbaa0a5b8a8fdd4eb79",
+      "baselineHash": "2b343fc55c24ff7708bc4bbcb00b9fcf8b7ce5871b9193459b6b653c76ef094f",
+      "pixelWidth": 1037,
+      "pixelHeight": 594,
+      "webpHash": "bf550c9c8074a74b7bf3b823d9e95ec9f43629037123fb74a1d094fa8526bd3f",
+      "dark": {
+        "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-flash-sale-default-dark-chromium-darwin.png",
+        "baselineHash": "fbf728824261c83bb97ba50226568d124b0f8534f788029728da9e2fa8453735",
+        "pixelWidth": 1037,
+        "pixelHeight": 594,
+        "webpHash": "5e372f8ed73dbe93d00eec98ce264280e8b1428f75d4e1271e1e2a491c4ebb01"
       }
     },
     "FrenzyHeroHeader": {
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-hero-header-default-chromium-darwin.png",
       "demoHash": "71a7e34fa52c92178239f150357e9729de4467640c4790559122788af0db5a0d",
-      "baselineHash": "3b3868c21d186cb00f4d5767042c1149f28ac76898f2ccf0cf3e26228bc58edd",
-      "pixelWidth": 562,
+      "baselineHash": "303653318edac05a96058232323d61af351ad510932396e9ae492786a40a5bf4",
+      "pixelWidth": 668,
       "pixelHeight": 594,
-      "webpHash": "5d5e3cecd0a45ed9c90c3345a661b12e384507caf284604ed0548e2d7844e9ea",
+      "webpHash": "676cf00e9df029fedb1a791648864a12314c3032858190fb55bacb56afd1e746",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-hero-header-default-dark-chromium-darwin.png",
-        "baselineHash": "59cba90305cc8abc20c0bbbadb7418972e8b266f4c7f8a93cc189f69d0f87021",
-        "pixelWidth": 562,
+        "baselineHash": "df910a575ad809e6e747174a0f7bbe109c79d113b0966f4e6d19e03cae9a9e26",
+        "pixelWidth": 668,
         "pixelHeight": 594,
-        "webpHash": "efad1816555caa9329045bfc6eebaad8b78b2aa312dae0b2faa8c88915c3ed1a"
+        "webpHash": "e4efb2a198c20f204b02c22714d42be198ccd463407f064ba4c4a315ff42aa4e"
+      }
+    },
+    "FrenzyMindPrice": {
+      "demo": "default",
+      "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-mind-price-default-chromium-darwin.png",
+      "demoHash": "2e3807f5b5f54ec02f3b44dd72bd73853692be11af733cbaa0a5b8a8fdd4eb79",
+      "baselineHash": "654b0bb08c96c4be3f75323f61057a92d55abc2211403fc35f5100e057bdc882",
+      "pixelWidth": 1116,
+      "pixelHeight": 504,
+      "webpHash": "436fdafbbfdb35491e5fedaab332992ea4de3826354ae826ec278c70bb203c66",
+      "dark": {
+        "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/frenzy-mind-price-default-dark-chromium-darwin.png",
+        "baselineHash": "c68ddd63c4b620c39571f0ba61420fda297f5a6eaf910196756103e37ea9d47b",
+        "pixelWidth": 1116,
+        "pixelHeight": 504,
+        "webpHash": "6c84dfb56ba901e0a04ad269d44c5276f4f3fb5cb481bc0a9933fbe133a8c499"
       }
     },
     "FrenzyPriceTag": {
@@ -853,6 +901,38 @@
         "pixelWidth": 723,
         "pixelHeight": 48,
         "webpHash": "90f5c5e9948e8e061aa20fac2e3d03fe1db730dd24cf309abce2873c3833dabe"
+      }
+    },
+    "FrenzyProductCard": {
+      "demo": "mind",
+      "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-product-card-mind-chromium-darwin.png",
+      "demoHash": "936ff023f137028bc0ff6b0939eb9605029f8418bb2d037629d0b928975a7fb4",
+      "baselineHash": "518a53a7fab8e160a8572d31594212b927b40d5e187f0394f9a67632a896738f",
+      "pixelWidth": 1071,
+      "pixelHeight": 354,
+      "webpHash": "597c01480dc85af2e84211bfa8c2f9b4b049bc2394f35fa33e8b99f48be66c85",
+      "dark": {
+        "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-product-card-mind-dark-chromium-darwin.png",
+        "baselineHash": "a7fbeb7c49b17b15a0b499ea885bf81beda3d7ac7e89b10dbb8cc386d12f411a",
+        "pixelWidth": 1071,
+        "pixelHeight": 354,
+        "webpHash": "631a7691447e165b993fffb7006c398dc52e7f6687cb46a3d72dbf7d1312e2b4"
+      }
+    },
+    "FrenzySectionTitle": {
+      "demo": "default",
+      "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-section-title-default-chromium-darwin.png",
+      "demoHash": "5821e7608477f9b774bc720115aea875999c45021b9b2feadde8a0d80da18c88",
+      "baselineHash": "4102e06b5a4e87c7cac1e1d67426183e8dc5c8a0868b7a391d14e3a512e27d10",
+      "pixelWidth": 1113,
+      "pixelHeight": 48,
+      "webpHash": "225bef9899b6a68a8d07a80d2a595d9344f0c212326d8d95b892b7ddc917c3b9",
+      "dark": {
+        "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/frenzy-section-title-default-dark-chromium-darwin.png",
+        "baselineHash": "8e447ccf5336318d8a0823c02f863e6d19d9b3846065f662548357d98f6fc14f",
+        "pixelWidth": 1113,
+        "pixelHeight": 48,
+        "webpHash": "dce15da6603c5a48fa112f03b6f4884f5f7dff5960cec51326c3820e370dc5af"
       }
     },
     "GreenCardBenefits": {
@@ -2388,7 +2468,7 @@
         "packages/ui/src/device/overlay-in-place.tsx": "5fdda7422abb3fd6b964bada50be1fa597a8479a106b53c4e26fdf3caa4ef894",
         "packages/ui/src/device/overlay-in-place.css": "957acaefcfcb3f4ca060fe3f5d7a913aa3a1fc91fcad70b754537080bf986a4a",
         "packages/ui/src/device/DeviceProvider.tsx": "2c94165ae52539a30581d02ea96f20bae1b7624d0b356454b96c7271ff54404b",
-        "packages/ui/src/sheet/Sheet.tsx": "8e1ae20c0c10713b64df677b1e7fbe580bcef5f727d0d7ea6f824cfefe196f46"
+        "packages/ui/src/sheet/Sheet.tsx": "2cc130771350690dd5d1a9ece7151d194af80a163c25bb4826d13f30132f7294"
       }
     },
     "SheetTemplate": {
