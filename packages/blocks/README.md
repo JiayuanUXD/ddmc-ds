@@ -127,3 +127,7 @@ CartFrequentPurchase：购物车我常买楼层，list筛选列表/grouped分组
 | `search` / `SearchTemplate` | 44px状态栏、固定头部、独立内容滚动、系统横条 | draft |
 
 页面配置：`content/pages/search/page.json`。组合现有搜索、页签、商品、榜单和促销组件；支持搜索发现/联想、单双列、混排、少结果、无结果、胶囊词和拼音纠错。交互使用本地模拟数据。
+
+## 支付结果页
+
+`PaymentResultContent`（draft）组合已有支付业务组件与通用猜你喜欢，使用二级页骨架。页面配置 `content/pages/payment-result/page.json` 默认普通用户，可通过页面状态切换为会员用户；积分、会员权益和翻牌券为审查示例数据。专题和入群复用原切图，不另行压缩。配置与交互限制见 `src/payment-result-content/rules.md`。

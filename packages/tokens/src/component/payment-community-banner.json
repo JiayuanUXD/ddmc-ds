@@ -1,0 +1,15 @@
+{
+  "payment-community-banner": {
+    "height": {
+      "$type": "dimension",
+      "$value": "94px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61377，原始取值 94px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "社群横幅高",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

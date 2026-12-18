@@ -489,6 +489,11 @@
     "height": 273,
     "fillsScreen": false
   },
+  "PaymentResultContent": {
+    "width": 390,
+    "height": 674,
+    "fillsScreen": false
+  },
   "Pressable": {
     "width": 23,
     "height": 20,

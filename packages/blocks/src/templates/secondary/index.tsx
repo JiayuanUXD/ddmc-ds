@@ -123,7 +123,7 @@ export const secondaryTemplate = defineTemplate({
             {navBar}
           </div>
         )}
-        {none && (
+        {none && props.showStatusBar !== false && (
           <div className="absolute inset-x-0 top-0 z-sticky pointer-events-none">
             <StatusBar theme={props.statusBarTheme ?? 'light'} />
           </div>
