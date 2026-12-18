@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "address-select",
+  "title": "选择收货地址",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:55933（首页选择地址）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "dark"
+    }
+  },
+  "vars": {
+    "selectedId": "addr-1"
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "addressHeader",
+        "type": "AddressHeader",
+        "props": { "$mock": "address-select.header" },
+        "on": {
+          "back": [{ "action": "navigate", "to": "home" }],
+          "addPress": [{ "action": "navigate", "to": "新增收货地址" }],
+          "cityPress": [{ "action": "navigate", "to": "选择城市" }],
+          "searchPress": [{ "action": "navigate", "to": "搜索收货地址" }]
+        }
+      },
+      {
+        "id": "addressSectionList",
+        "type": "AddressSectionList",
+        "props": {
+          "selectedId": { "$var": "selectedId" },
+          "savedAddresses": { "$mock": "address-select.savedAddresses" },
+          "currentAddress": { "$mock": "address-select.currentAddress" },
+          "nearbyAddresses": { "$mock": "address-select.nearbyAddresses" }
+        },
+        "on": {
+          "select": [
+            { "action": "set", "var": "selectedId", "value": { "$event": "id" } },
+            { "action": "toast", "text": "已切换收货地址" }
+          ],
+          "managePress": [{ "action": "navigate", "to": "地址管理" }],
+          "relocatePress": [
+            { "action": "set", "var": "selectedId", "value": "cur-1" },
+            { "action": "toast", "text": "已重新定位到张江科学之门" }
+          ]
+        }
+      }
+    ]
+  },
+  "states": {
+    "homeSelected": {
+      "label": "选中住宅地址",
+      "vars": {
+        "selectedId": "addr-2"
+      }
+    }
+  }
+}

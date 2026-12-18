@@ -3,45 +3,36 @@
     "title": {
       "$type": "color",
       "$value": "#B31D2C",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61321。用户2026-12-04要求按稿自定义配色，浅深同值。",
+      "$description": "推不出，暂保留浅色取值（Figma 6dksV464M6HmGrNFG2Q52m 4404:61321，活动屏蔽暗黑模式，待设计负责人确认）。",
       "$extensions": {
         "com.ddmc": {
           "label": "翻牌标题",
-          "provisional": true
+          "provisional": true,
+          "darkBasis": "unresolved"
         }
       }
     },
     "caption": {
       "$type": "color",
       "$value": "#BE3F4C",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61323。用户2026-12-04要求按稿自定义配色，规则4404:61327同值。",
+      "$description": "推不出，暂保留浅色取值（Figma 6dksV464M6HmGrNFG2Q52m 4404:61323，活动屏蔽暗黑模式，待设计负责人确认）。",
       "$extensions": {
         "com.ddmc": {
           "label": "翻牌副标题与规则",
-          "provisional": true
-        }
-      }
-    },
-    "panel": {
-      "$type": "color",
-      "$value": "{color.bg.card}",
-      "$description": "按用户要求复用项目已有变量 color.bg.card，不保留独立营销色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "翻牌卡区底色",
           "provisional": true,
-          "darkBasis": "rule"
+          "darkBasis": "unresolved"
         }
       }
     },
     "reward-threshold": {
       "$type": "color",
       "$value": "{color.red.400}",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4436:28180。活动屏蔽夜间，沿用已有红400。",
+      "$description": "按规则推出（Figma 6dksV464M6HmGrNFG2Q52m 4436:28180，活动屏蔽暗黑模式沿用红 400），夜间不变。",
       "$extensions": {
         "com.ddmc": {
           "label": "券门槛说明",
-          "provisional": true
+          "provisional": true,
+          "darkBasis": "rule"
         }
       }
     }

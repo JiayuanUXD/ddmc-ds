@@ -616,52 +616,37 @@ export const vars = {
   },
   "paymentActionGroup": {
     "badgeWidth": "var(--payment-action-group-badge-width)",
-    "buttonWidth": "var(--payment-action-group-button-width)",
-    "memberText": "var(--payment-action-group-member-text)"
+    "buttonWidth": "var(--payment-action-group-button-width)"
   },
   "paymentBenefitBar": {
     "background": "var(--payment-benefit-bar-background)",
     "border": "var(--payment-benefit-bar-border)",
     "height": "var(--payment-benefit-bar-height)",
     "noticeAmount": "var(--payment-benefit-bar-notice-amount)",
-    "noticeText": "var(--payment-benefit-bar-notice-text)",
-    "text": "var(--payment-benefit-bar-text)"
+    "noticeText": "var(--payment-benefit-bar-notice-text)"
   },
   "paymentCampaignCard": {
-    "actionBg": "var(--payment-campaign-card-action-bg)",
     "auxiliaryText": "var(--payment-campaign-card-auxiliary-text)",
     "backdropBlur": "var(--payment-campaign-card-backdrop-blur)",
-    "card": "var(--payment-campaign-card-card)",
-    "height": "var(--payment-campaign-card-height)",
     "heroHeight": "var(--payment-campaign-card-hero-height)",
-    "imageSize": "var(--payment-campaign-card-image-size)",
     "productHeight": "var(--payment-campaign-card-product-height)",
     "productPriceText": "var(--payment-campaign-card-product-price-text)",
     "productSymbolText": "var(--payment-campaign-card-product-symbol-text)",
     "productTitleText": "var(--payment-campaign-card-product-title-text)",
-    "productUnitText": "var(--payment-campaign-card-product-unit-text)",
-    "title": "var(--payment-campaign-card-title)"
+    "productUnitText": "var(--payment-campaign-card-product-unit-text)"
   },
   "paymentCommunityBanner": {
-    "accent": "var(--payment-community-banner-accent)",
-    "artSize": "var(--payment-community-banner-art-size)",
-    "background": "var(--payment-community-banner-background)",
-    "caption": "var(--payment-community-banner-caption)",
-    "height": "var(--payment-community-banner-height)",
-    "text": "var(--payment-community-banner-text)"
+    "height": "var(--payment-community-banner-height)"
   },
   "paymentFlipReward": {
     "caption": "var(--payment-flip-reward-caption)",
     "cardHeight": "var(--payment-flip-reward-card-height)",
     "cardWidth": "var(--payment-flip-reward-card-width)",
-    "decorationHeight": "var(--payment-flip-reward-decoration-height)",
-    "decorationWidth": "var(--payment-flip-reward-decoration-width)",
     "guideDuration": "var(--payment-flip-reward-guide-duration)",
     "guideOpacity": "var(--payment-flip-reward-guide-opacity)",
     "guideRotation": "var(--payment-flip-reward-guide-rotation)",
     "headerHeight": "var(--payment-flip-reward-header-height)",
     "height": "var(--payment-flip-reward-height)",
-    "panel": "var(--payment-flip-reward-panel)",
     "rewardButtonWidth": "var(--payment-flip-reward-reward-button-width)",
     "rewardThreshold": "var(--payment-flip-reward-reward-threshold)",
     "rowHeight": "var(--payment-flip-reward-row-height)",
@@ -676,18 +661,12 @@ export const vars = {
     "rules": "var(--payment-order-gift-rules)"
   },
   "paymentResultHeader": {
-    "actionWidth": "var(--payment-result-header-action-width)",
     "backWidth": "var(--payment-result-header-back-width)",
-    "backgroundHeight": "var(--payment-result-header-background-height)",
-    "gold": "var(--payment-result-header-gold)",
-    "goldText": "var(--payment-result-header-gold-text)",
     "memberText": "var(--payment-result-header-member-text)",
     "pickupHeight": "var(--payment-result-header-pickup-height)",
     "pickupLabelLift": "var(--payment-result-header-pickup-label-lift)",
     "pickupNumberText": "var(--payment-result-header-pickup-number-text)",
-    "pickupOpacity": "var(--payment-result-header-pickup-opacity)",
-    "secondary": "var(--payment-result-header-secondary)",
-    "text": "var(--payment-result-header-text)"
+    "pickupOpacity": "var(--payment-result-header-pickup-opacity)"
   },
   "priceEstimate": {
     "border": "var(--price-estimate-border)",
@@ -2649,25 +2628,19 @@ export const values = {
   },
   "paymentActionGroup": {
     "badgeWidth": "51px",
-    "buttonWidth": "124px",
-    "memberText": "rgba(255,255,255,0.93)"
+    "buttonWidth": "124px"
   },
   "paymentBenefitBar": {
     "background": "rgba(254,247,242,0.1)",
     "border": "rgba(255,255,255,0.18)",
     "height": "34px",
     "noticeAmount": "#E3CA9E",
-    "noticeText": "#955931",
-    "text": "#FFFFFF"
+    "noticeText": "#955931"
   },
   "paymentCampaignCard": {
-    "actionBg": "#00B740",
     "auxiliaryText": "#999999",
     "backdropBlur": "30px",
-    "card": "rgba(255,255,255,0.8)",
-    "height": "186px",
     "heroHeight": "88px",
-    "imageSize": "54px",
     "productHeight": "86px",
     "productPriceText": {
       "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
@@ -2692,29 +2665,20 @@ export const values = {
       "fontSize": "11px",
       "lineHeight": "12px",
       "fontWeight": 400
-    },
-    "title": "#FFFFFF"
+    }
   },
   "paymentCommunityBanner": {
-    "accent": "#FF3133",
-    "artSize": "94px",
-    "background": "#FFF5F5",
-    "caption": "#4D4D4D",
-    "height": "94px",
-    "text": "#1A1A1A"
+    "height": "94px"
   },
   "paymentFlipReward": {
     "caption": "#BE3F4C",
     "cardHeight": "110px",
     "cardWidth": "88px",
-    "decorationHeight": "59px",
-    "decorationWidth": "129px",
     "guideDuration": "2600ms",
     "guideOpacity": 0.88,
     "guideRotation": "0.15708rad",
     "headerHeight": "37px",
     "height": "179px",
-    "panel": "#FFFFFF",
     "rewardButtonWidth": "60px",
     "rewardThreshold": "#FF5F5F",
     "rowHeight": "142px",
@@ -2734,11 +2698,7 @@ export const values = {
     "rules": "#FF5F5F"
   },
   "paymentResultHeader": {
-    "actionWidth": "124px",
     "backWidth": "56px",
-    "backgroundHeight": "364px",
-    "gold": "#E3CA9E",
-    "goldText": "#955931",
     "memberText": "rgba(255,255,255,0.93)",
     "pickupHeight": "44px",
     "pickupLabelLift": "7px",
@@ -2748,9 +2708,7 @@ export const values = {
       "fontWeight": 500,
       "lineHeight": "44px"
     },
-    "pickupOpacity": 0.9,
-    "secondary": "#4D4D4D",
-    "text": "#1A1A1A"
+    "pickupOpacity": 0.9
   },
   "priceEstimate": {
     "border": "#FFD6D6",
@@ -5564,25 +5522,19 @@ export const values = {
     },
     "paymentActionGroup": {
       "badgeWidth": "51px",
-      "buttonWidth": "124px",
-      "memberText": "rgba(255,255,255,0.93)"
+      "buttonWidth": "124px"
     },
     "paymentBenefitBar": {
       "background": "rgba(254,247,242,0.1)",
       "border": "rgba(255,255,255,0.18)",
       "height": "34px",
       "noticeAmount": "#E3CA9E",
-      "noticeText": "#955931",
-      "text": "#FFFFFF"
+      "noticeText": "#955931"
     },
     "paymentCampaignCard": {
-      "actionBg": "#00B740",
       "auxiliaryText": "#999999",
       "backdropBlur": "30px",
-      "card": "rgba(255,255,255,0.8)",
-      "height": "186px",
       "heroHeight": "88px",
-      "imageSize": "54px",
       "productHeight": "86px",
       "productPriceText": {
         "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
@@ -5607,29 +5559,20 @@ export const values = {
         "fontSize": "11px",
         "lineHeight": "12px",
         "fontWeight": 400
-      },
-      "title": "#FFFFFF"
+      }
     },
     "paymentCommunityBanner": {
-      "accent": "#FF3133",
-      "artSize": "94px",
-      "background": "#FFF5F5",
-      "caption": "#4D4D4D",
-      "height": "94px",
-      "text": "#1A1A1A"
+      "height": "94px"
     },
     "paymentFlipReward": {
       "caption": "#BE3F4C",
       "cardHeight": "110px",
       "cardWidth": "88px",
-      "decorationHeight": "59px",
-      "decorationWidth": "129px",
       "guideDuration": "2600ms",
       "guideOpacity": 0.88,
       "guideRotation": "0.15708rad",
       "headerHeight": "37px",
       "height": "179px",
-      "panel": "#FFFFFF",
       "rewardButtonWidth": "60px",
       "rewardThreshold": "#FF5F5F",
       "rowHeight": "142px",
@@ -5649,11 +5592,7 @@ export const values = {
       "rules": "#FF5F5F"
     },
     "paymentResultHeader": {
-      "actionWidth": "124px",
       "backWidth": "56px",
-      "backgroundHeight": "364px",
-      "gold": "#E3CA9E",
-      "goldText": "#955931",
       "memberText": "rgba(255,255,255,0.93)",
       "pickupHeight": "44px",
       "pickupLabelLift": "7px",
@@ -5663,9 +5602,7 @@ export const values = {
         "fontWeight": 500,
         "lineHeight": "44px"
       },
-      "pickupOpacity": 0.9,
-      "secondary": "#4D4D4D",
-      "text": "#1A1A1A"
+      "pickupOpacity": 0.9
     },
     "priceEstimate": {
       "border": "#FFD6D6",

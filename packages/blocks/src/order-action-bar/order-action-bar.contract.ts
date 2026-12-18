@@ -73,6 +73,26 @@ export const orderActionBarDef = blockDef({
         showAddItems: true,
       },
     },
+    {
+      // 多状态：待分拣（订单详情页真实状态 `pendingSorting` 的 `order-detail.actionBarPendingSort`）
+      name: 'pending-sorting',
+      label: '待分拣',
+      props: {
+        state: 'delivering',
+        statusTitle: '等待商品分拣打包',
+      },
+    },
+    {
+      // 多状态：不传 compensationLabel（可选），不显示超时补偿入口
+      name: 'no-compensation',
+      label: '无超时补偿',
+      props: {
+        state: 'delivering',
+        statusTitle: '尽快送达（预计16:30前）',
+        statusNote: '因特殊时期配送量大，暂时取消超时补偿，敬请谅解',
+      },
+    },
+    // 待支付但不传 tip 的变体没有补：不传 tip 时「超时补偿」的热区与相邻「更多」按钮重叠（1 个探针落在「更多」上），待设计负责人决定
   ],
 })
 

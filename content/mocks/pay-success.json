@@ -1,0 +1,78 @@
+{
+  "coupons": [
+    {
+      "id": "ps-c1",
+      "amountInt": "2",
+      "amountDec": ".66",
+      "countdown": "40:30:12",
+      "title": "华东区域鲜花满减券",
+      "actionText": "去使用"
+    },
+    {
+      "id": "ps-c2",
+      "amountInt": "2",
+      "amountDec": ".66",
+      "countdown": "40:30:12",
+      "title": "华东区域鲜花满减券",
+      "actionText": "去使用"
+    }
+  ],
+  "activity": {
+    "id": "fish-pond",
+    "image": { "$asset": "pay-success/activity-fish.webp" },
+    "title": "0元领新鲜活鱼",
+    "subtitle": "快来鱼塘养鱼吧",
+    "actionText": "去领取"
+  },
+  "products": [
+    {
+      "id": "ps-p1",
+      "title": "元气森林气泡水 无糖乳酸菌味 480ml",
+      "price": "5.50",
+      "unit": "/瓶",
+      "benefitPoint": "0糖0脂｜爽口解腻",
+      "image": { "$asset": "checkout/product-yuanqi-qipaoshui.png" },
+      "originPrice": "6.50",
+      "star": true,
+      "mktTags": [
+        { "type": "green", "text": "明日送达" },
+        { "type": "pink", "text": "特惠" }
+      ]
+    },
+    {
+      "id": "ps-p2",
+      "title": "简爱0蔗糖发酵乳 高钙原味 135g*4杯",
+      "price": "26.90",
+      "unit": "/组",
+      "benefitPoint": "生牛乳发酵｜纯净配方",
+      "image": { "$asset": "search/product-jianai0.png" },
+      "originPrice": "31.90",
+      "star": true,
+      "mktTags": [
+        { "type": "green", "text": "今日达" },
+        { "type": "low-price", "text": "近14天低价" }
+      ]
+    },
+    {
+      "id": "ps-p3",
+      "title": "简爱父爱配方酸奶 儿童吸吸装 100g*4袋",
+      "price": "19.90",
+      "unit": "/组",
+      "benefitPoint": "0添加蔗糖｜控糖配方",
+      "image": { "$asset": "search/product-fuaipf.jpg" },
+      "originPrice": "23.90",
+      "mktTags": [{ "type": "pink", "text": "特惠" }]
+    },
+    {
+      "id": "ps-p4",
+      "title": "光明如实酸奶 纯净发酵乳 135g*3杯",
+      "price": "21.90",
+      "unit": "/组",
+      "benefitPoint": "绵密拉丝｜100%生牛乳",
+      "image": { "$asset": "search/product-rushi.jpg" },
+      "originPrice": "25.90",
+      "star": true,
+      "mktTags": [{ "type": "green", "text": "低温直达" }]
+    }
+  ]
+}

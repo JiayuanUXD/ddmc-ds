@@ -102,5 +102,50 @@
         "mktTags": [{ "type": "discount", "text": "8折" }]
       }
     ]
+  },
+  "iconGridSwiped": {
+    "items": [
+      { "id": "1", "label": "清凉一夏", "icon": { "$asset": "category/normal/水果鲜花.png" } },
+      { "id": "2", "label": "熟食卤味", "icon": { "$asset": "category/normal/熟食卤味.png" } },
+      { "id": "3", "label": "冰品酒饮", "icon": { "$asset": "category/normal/乳品烘焙.png" } },
+      { "id": "4", "label": "一周一花", "icon": { "$asset": "category/normal/水果鲜花.png" } },
+      { "id": "5", "label": "营养早餐", "icon": { "$asset": "category/normal/速食冻品.png" } },
+      { "id": "6", "label": "澳洲直达", "icon": { "$asset": "category/normal/肉禽蛋.png" } },
+      { "id": "7", "label": "有机生活", "icon": { "$asset": "category/normal/蔬菜豆制品.png" } },
+      { "id": "8", "label": "品质之爱", "icon": { "$asset": "category/normal/水产海鲜.png" } },
+      { "id": "9", "label": "日用百货", "icon": { "$asset": "category/normal/个护清洁.png" } },
+      { "id": "0", "label": "方便食品", "icon": { "$asset": "category/normal/快手菜.png" } }
+    ],
+    "activePage": 1,
+    "totalPages": 2
+  },
+  "promoModal": {
+    "variant": "campaign",
+    "title": "超级品牌周",
+    "subtitle": "爆款买一赠一",
+    "products": [
+      { "id": "p1", "title": "鲜嫩茼蒿", "image": { "$asset": "goods/信息流商品图/1.png" }, "price": "5.90" },
+      { "id": "p2", "title": "白馒头", "image": { "$asset": "goods/自有品牌/良芯匠人/01.jpg" }, "price": "12.80" },
+      { "id": "p3", "title": "车厘子", "image": { "$asset": "goods/紫/车厘子01.jpg" }, "price": "38.80" }
+    ]
+  },
+  "springGridModal": {
+    "variant": "grid",
+    "title": "春游趣野！",
+    "products": [
+      { "id": "s1", "title": "白馒头", "image": { "$asset": "goods/自有品牌/良芯匠人/01.jpg" }, "badge": "8.3折", "price": "12.80" },
+      { "id": "s2", "title": "麻酱凉皮", "image": { "$asset": "goods/自有品牌/叮咚好食光/02.jpg" }, "badge": "2件惠", "price": "9.90" },
+      { "id": "s3", "title": "奶酪条", "image": { "$asset": "goods/宝妈严选/01.png" }, "badge": "8.3折", "price": "19.90" },
+      { "id": "s4", "title": "车厘子", "image": { "$asset": "goods/紫/车厘子01.jpg" }, "badge": "叠券", "price": "38.80" }
+    ]
+  },
+  "noticeModal": {
+    "variant": "notice",
+    "title": "包装费通知",
+    "subtitle": "尊敬的用户：",
+    "paragraphs": [
+      "7月20日起升级冷链包装，按0.5元/单收取包装费，仅用于覆盖材料成本，感谢理解。"
+    ],
+    "ctaText": "知道了"
   }
 }

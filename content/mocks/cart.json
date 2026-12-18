@@ -9,5 +9,112 @@
     "items": [],
     "expiredItems": [],
     "title": "购物车"
+  },
+  "amountDetail": {
+    "thumbs": [
+      { "image": { "$asset": "cart/product-yuanqi.png" }, "qtyText": "x1", "isGift": false },
+      { "image": { "$asset": "cart/gift-hammer.jpg" }, "qtyText": "x1", "isGift": true },
+      { "image": { "$asset": "cart/new-hotpot.png" }, "qtyText": "x1", "isGift": false },
+      { "image": { "$asset": "cart/product-haoxian.jpg" }, "qtyText": "x1", "isGift": false }
+    ],
+    "totalCountText": "共10件",
+    "goodsOrigin": "112",
+    "goodsAmount": "44",
+    "discountTotal": "6",
+    "promoDiscount": "1",
+    "couponDiscount": "3",
+    "selectedCoupons": ["满20减1(限品类)", "满100享7.5折"],
+    "subtotal": "38",
+    "deliveryOrigin": "8",
+    "deliveryFee": "3",
+    "deliveryNote": "基础配送费¥0+超重配送费¥0+春节服务费¥3"
+  },
+  "gatherPanel": {
+    "activeTabId": "shipping",
+    "tabs": [
+      { "id": "shipping", "title": "配送费", "subtitle": "已免基础配送费" },
+      { "id": "discount", "title": "7件8.8折", "subtitle": "还差3件" },
+      { "id": "coupon", "title": "满50减50", "subtitle": "还差3件" }
+    ],
+    "items": [
+      { "id": "cg1", "title": "元气森林气泡水乳酸菌味 1瓶", "image": { "$asset": "cart/product-yuanqi.png" }, "benefit": "五星｜0糖0脂气泡绵密", "tags": ["明日送达", "2件8.5折"], "price": "8.90", "unit": "/份" },
+      { "id": "cg2", "title": "崇明小葱 200g 现摘", "image": { "$asset": "cart/product-xiaocong.webp" }, "benefit": "五星｜当日鲜采", "tags": ["特惠"], "price": "3.90", "unit": "/把" },
+      { "id": "cg3", "title": "海鲜捞汁（升级版本）500ml", "image": { "$asset": "cart/product-haoxian.jpg" }, "benefit": "五星｜鲜香入味", "tags": ["2件8.5折"], "price": "19.90", "unit": "/瓶" }
+    ]
+  },
+  "couponSheet": {
+    "activeTab": "unused",
+    "items": [
+      {
+        "id": "cc1",
+        "status": "unused",
+        "faceType": "amount",
+        "faceValue": "8",
+        "threshold": "满 109 元使用",
+        "title": "8元连续包年续费抵扣券",
+        "memberBadge": false,
+        "expiry": "今日 23:59 到期",
+        "urgent": true,
+        "scope": "仅限连续包年抵扣首期会费使用",
+        "actionMode": "use"
+      },
+      {
+        "id": "cc2",
+        "status": "unused",
+        "faceType": "discount",
+        "faceValue": "8.8",
+        "faceUnit": "折",
+        "threshold": "满 999 元使用",
+        "title": "折扣券",
+        "memberBadge": false,
+        "expiry": "有效期至 2023-03-13 23:59",
+        "scope": "仅限连续包年抵扣首期会费使用",
+        "actionMode": "use"
+      },
+      {
+        "id": "cc3",
+        "status": "unused",
+        "faceType": "amount",
+        "faceValue": "4",
+        "threshold": "满 55 元使用",
+        "title": "膨胀后的会员券",
+        "memberBadge": true,
+        "expiry": "今日 23:59 到期",
+        "urgent": true,
+        "expandHint": "最高可膨胀至 12 元",
+        "scope": "仅限连续包年抵扣首期会费使用",
+        "actionMode": "use",
+        "expanded": true
+      }
+    ]
+  },
+  "addressSheet": {
+    "selectedId": "addr1",
+    "items": [
+      {
+        "id": "addr1",
+        "tags": ["默认", "常用", "公司"],
+        "address": "叮咚买菜总部外卖架上",
+        "contact": "王先生 18888888888",
+        "remarks": ["不允许打电话", "不允许敲门或按门铃", "无需联系放家门口"],
+        "inRange": true
+      },
+      {
+        "id": "addr2",
+        "tags": ["家"],
+        "address": "张江科学之门公寓88号楼808",
+        "contact": "王先生 18888888888",
+        "remarks": [],
+        "inRange": true
+      },
+      {
+        "id": "addr3",
+        "tags": ["默认", "常用", "公司", "暂未开通"],
+        "address": "上海迪士尼度假区88号楼808",
+        "contact": "王先生 18888888888",
+        "remarks": ["不允许打电话"],
+        "inRange": false
+      }
+    ]
   }
 }

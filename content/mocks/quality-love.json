@@ -1,0 +1,60 @@
+{
+  "topics": [
+    { "id": "rec", "label": "推荐", "image": { "$asset": "quality-love/tab-buns.webp" } },
+    { "id": "china", "label": "寻味中国", "image": { "$asset": "quality-love/tab-lowgi.webp" } },
+    { "id": "organic", "label": "有机汇", "image": { "$asset": "quality-love/tab-organic.webp" } },
+    { "id": "lowgi", "label": "低GI", "image": { "$asset": "quality-love/tab-lowgi.webp" } },
+    { "id": "clean", "label": "配料干净", "image": { "$asset": "quality-love/tab-yogurt.webp" } },
+    { "id": "slim", "label": "减脂", "image": { "$asset": "quality-love/tab-organic.webp" } }
+  ],
+  "categories": [
+    { "id": "rec", "label": "推荐" },
+    { "id": "organic", "label": "有机/0系列" },
+    { "id": "breakfast", "label": "儿童早餐" },
+    { "id": "meat", "label": "安心肉蛋" },
+    { "id": "seafood", "label": "水产海鲜" },
+    { "id": "produce", "label": "严选果蔬" },
+    { "id": "snack", "label": "放心零嘴" },
+    { "id": "staple", "label": "主食面点" }
+  ],
+  "products": [
+    {
+      "id": "ql-milk",
+      "categoryId": "organic",
+      "image": { "$asset": "quality-love/hero-milk.jpg" },
+      "channelTag": "有机汇",
+      "highlightTitle": "4.0 优质蛋白",
+      "bulletPoints": ["原生高钙", "性价比高", "A2蛋白易吸收"],
+      "rankBadge": "TOP 牛奶人气榜第1名",
+      "title": "叮咚V5有机A2β-酪蛋白4.0鲜牛奶 950mL/盒",
+      "price": "12.8",
+      "unit": "/份",
+      "originPrice": "14.76"
+    },
+    {
+      "id": "ql-oyster",
+      "categoryId": "seafood",
+      "image": { "$asset": "quality-love/hero-oyster.jpg" },
+      "channelTag": "有机汇",
+      "highlightTitle": "比手掌大",
+      "bulletPoints": ["蒸10分钟", "加量不加价", "鲜活有机"],
+      "rankBadge": "好评率超96%",
+      "title": "鲜活有机乳山净化生蚝1只 280g",
+      "price": "12.8",
+      "unit": "/份"
+    },
+    {
+      "id": "ql-beef",
+      "categoryId": "meat",
+      "image": { "$asset": "customer-service/order-beef.jpg" },
+      "channelTag": "配料干净",
+      "highlightTitle": "谷饲原切",
+      "bulletPoints": ["0添加嫩肉粉", "雪花纹理清晰", "煎烤爆汁"],
+      "rankBadge": "安心肉蛋复购榜第2名",
+      "title": "澳洲谷饲原切和牛牛肉粒 200g",
+      "price": "36.9",
+      "unit": "/份",
+      "originPrice": "42.9"
+    }
+  ]
+}

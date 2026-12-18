@@ -1,0 +1,87 @@
+{
+  "filters": [
+    { "id": "all", "label": "综合" },
+    { "id": "with-photo", "label": "有图" },
+    { "id": "latest", "label": "最新" },
+    { "id": "good", "label": "好评" },
+    { "id": "mine", "label": "我的" },
+    { "id": "tasty", "label": "味道不错", "count": "2" },
+    { "id": "size", "label": "大小适宜", "count": "200" },
+    { "id": "clean", "label": "干净整洁", "count": "5000+" },
+    { "id": "flavor", "label": "口味满意", "count": "20" }
+  ],
+  "reviews": [
+    {
+      "id": "rv-1",
+      "avatar": { "$asset": "product-reviews/avatar-strawberry.jpg" },
+      "userName": "豆芽儿",
+      "isVip": true,
+      "date": "2023-05-12",
+      "stars": 5,
+      "repurchaseTag": "已购10次以上",
+      "tasterTag": "品鉴官心得",
+      "isQuality": true,
+      "dimensions": [
+        { "label": "口味", "value": "很满意" },
+        { "label": "服务", "value": "很满意" },
+        { "label": "包装", "value": "很满意" }
+      ],
+      "content": "用空气炸锅做非常方便，温度开到180度15分钟左右或者190度，微波炉也可以，囤起来！",
+      "photos": [
+        { "$asset": "product/评价图1.jpg" },
+        { "$asset": "product/评价图2.jpg" },
+        { "$asset": "product/评价图3.jpg" }
+      ],
+      "replyText": "丁小咚回复：亲爱的咚友，很抱歉给您带来不好的体验，还请您原谅，祝您生活愉快~",
+      "replyTime": "2025-01-01 18:00",
+      "likeText": "1万+",
+      "liked": true
+    },
+    {
+      "id": "rv-2",
+      "avatar": { "$asset": "product-reviews/avatar-strawberry.jpg" },
+      "userName": "豆芽儿",
+      "isVip": true,
+      "tenureTag": "3年",
+      "date": "2023-05-12",
+      "stars": 5,
+      "repurchaseTag": "已购10次以上",
+      "tasterTag": "品鉴官心得",
+      "dimensions": [
+        { "label": "口味", "value": "很满意" },
+        { "label": "服务", "value": "很满意" },
+        { "label": "包装", "value": "很满意" }
+      ],
+      "content": "用空气炸锅做非常方便，温度开到180度15分钟左右或者190度，微波炉也可以，囤起来！",
+      "photos": [
+        { "$asset": "product/评价图2.jpg" },
+        { "$asset": "product/评价图3.jpg" },
+        { "$asset": "product/评价图4.jpg" }
+      ],
+      "replyText": "丁小咚回复：亲爱的咚友，很抱歉给您带来不好的体验，还请您原谅，祝您生活愉快~",
+      "replyTime": "2025-01-01 18:00",
+      "likeText": "抢首赞",
+      "liked": false
+    },
+    {
+      "id": "rv-3",
+      "avatar": { "$asset": "product-reviews/avatar-strawberry.jpg" },
+      "userName": "豆芽儿",
+      "isVip": true,
+      "tenureTag": "10年",
+      "date": "2023-05-12",
+      "stars": 5,
+      "repurchaseTag": "已购10次以上",
+      "tasterTag": "品鉴官心得",
+      "dimensions": [
+        { "label": "口味", "value": "很满意" },
+        { "label": "服务", "value": "很满意" },
+        { "label": "包装", "value": "很满意" }
+      ],
+      "content": "用空气炸锅做非常方便，温度开到180度15分钟左右或者190度，微波炉也可以，囤起来！",
+      "photos": [],
+      "likeText": "32",
+      "liked": false
+    }
+  ]
+}

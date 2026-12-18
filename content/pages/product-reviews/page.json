@@ -1,0 +1,86 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "product-reviews",
+  "title": "商品评价",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:150505（商品评价页）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "dark"
+    }
+  },
+  "vars": {
+    "activeFilter": "all",
+    "likedId": "",
+    "cartCount": 2,
+    "favorited": false
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "reviewFilterHeader",
+        "type": "ReviewFilterHeader",
+        "props": {
+          "title": "商品评价",
+          "activeFilter": { "$var": "activeFilter" },
+          "filters": { "$mock": "product-reviews.filters" }
+        },
+        "on": {
+          "back": [{ "action": "navigate", "to": "product-detail" }],
+          "filterChange": [{ "action": "set", "var": "activeFilter", "value": { "$event": "id" } }]
+        }
+      },
+      {
+        "id": "reviewFeedList",
+        "type": "ReviewFeedList",
+        "props": {
+          "activeFilter": { "$var": "activeFilter" },
+          "likedId": { "$var": "likedId" },
+          "reviews": { "$mock": "product-reviews.reviews" }
+        },
+        "on": {
+          "likePress": [
+            { "action": "set", "var": "likedId", "value": { "$event": "id" } },
+            { "action": "toast", "text": "已点赞这条评价" }
+          ]
+        }
+      }
+    ],
+    "footer": [
+      {
+        "id": "reviewBottomBar",
+        "type": "BottomActionBar",
+        "props": {
+          "badge": { "count": { "$var": "cartCount" } },
+          "favorited": { "$var": "favorited" }
+        },
+        "on": {
+          "add": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已加入购物车" }
+          ],
+          "cart": [{ "action": "navigate", "to": "cart" }],
+          "favorite": [{ "action": "toggle", "var": "favorited" }],
+          "assistant": [{ "action": "navigate", "to": "customer-service" }]
+        }
+      }
+    ]
+  },
+  "states": {
+    "all": {
+      "label": "综合评价",
+      "vars": {
+        "activeFilter": "all"
+      }
+    },
+    "withPhoto": {
+      "label": "只看有图",
+      "vars": {
+        "activeFilter": "with-photo"
+      }
+    }
+  },
+  "defaultState": "all"
+}

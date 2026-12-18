@@ -1,0 +1,91 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "pay-success",
+  "title": "支付成功",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25720:191897（支付成功-普通用户）、25720:191939（支付成功-会员用户）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": { "$var": "statusBarTheme" }
+    }
+  },
+  "vars": {
+    "statusBarTheme": "dark",
+    "headerTheme": "regular",
+    "deliveryText": "预计12:30-13:00送达",
+    "savingsText": "",
+    "cartCount": 2
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "paySuccessHeader",
+        "type": "PaySuccessHeader",
+        "props": {
+          "theme": { "$var": "headerTheme" },
+          "title": "支付成功",
+          "deliveryText": { "$var": "deliveryText" },
+          "savingsText": { "$var": "savingsText" },
+          "tipText": "夏天的榴莲放多久才可以拿出来?"
+        },
+        "on": {
+          "done": [{ "action": "navigate", "to": "home" }],
+          "viewOrder": [{ "action": "navigate", "to": "order-detail" }],
+          "addMore": [{ "action": "navigate", "to": "home" }],
+          "tipPress": [{ "action": "navigate", "to": "customer-service" }]
+        }
+      },
+      {
+        "id": "paySuccessBenefits",
+        "type": "PaySuccessBenefits",
+        "props": {
+          "coupons": { "$mock": "pay-success.coupons" },
+          "activity": { "$mock": "pay-success.activity" },
+          "recommendTitle": "猜你喜欢"
+        },
+        "on": {
+          "rulePress": [{ "action": "navigate", "to": "coupons" }],
+          "couponPress": [{ "action": "navigate", "to": "coupons" }],
+          "activityPress": [{ "action": "navigate", "to": "home" }]
+        }
+      },
+      {
+        "id": "paySuccessRecommend",
+        "type": "ProductWaterfall",
+        "props": {
+          "products": { "$mock": "pay-success.products" }
+        },
+        "on": {
+          "cardPress": [{ "action": "navigate", "to": "product-detail" }],
+          "add": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已加入购物车" }
+          ]
+        }
+      }
+    ]
+  },
+  "states": {
+    "regular": {
+      "label": "普通用户",
+      "vars": {
+        "statusBarTheme": "dark",
+        "headerTheme": "regular",
+        "deliveryText": "预计12:30-13:00送达",
+        "savingsText": ""
+      }
+    },
+    "member": {
+      "label": "绿卡会员",
+      "vars": {
+        "statusBarTheme": "light",
+        "headerTheme": "member",
+        "deliveryText": "预计12:30-13:00送达，可节省1小时30分钟",
+        "savingsText": "本单为您节省了5.31元"
+      }
+    }
+  },
+  "defaultState": "regular"
+}

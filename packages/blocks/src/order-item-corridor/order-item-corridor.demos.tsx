@@ -51,6 +51,60 @@ export const demos: Demo[] = [
         baseCtx('with-tags'),
       ),
   },
+  {
+    // 空态：没有商品（`items` 允许为空数组）
+    name: 'empty',
+    label: '空商品甬道（空态）',
+    render: () =>
+      orderItemCorridorBlock.render(
+        {
+          title: '送达时间',
+          deliveryText: '尽快送达（预计18:30）',
+          totalText: '共0件',
+          items: [],
+        },
+        baseCtx('empty'),
+      ),
+  },
+  {
+    // 边界：只有一个商品（真实数据 `checkout.items` 的第一项）
+    name: 'single-item',
+    label: '单个商品',
+    render: () =>
+      orderItemCorridorBlock.render(
+        {
+          title: '送达时间',
+          deliveryText: '尽快送达（预计18:30）',
+          totalText: '共1件',
+          items: [{ id: 'ck1', title: '元气森林气泡水', image: placeholderImage('气泡水', 162, 162) }],
+        },
+        baseCtx('single-item'),
+      ),
+  },
+  {
+    // 多状态：不传 note（可选），不显示说明行（真实数据 `checkout.items` 的八项）
+    name: 'no-note',
+    label: '无说明行',
+    render: () =>
+      orderItemCorridorBlock.render(
+        {
+          title: '送达时间',
+          deliveryText: '尽快送达（预计18:30）',
+          totalText: '共10件',
+          items: [
+            { id: 'ck1', title: '元气森林气泡水', image: placeholderImage('气泡水', 162, 162) },
+            { id: 'ck2', title: '元气森林气泡水', image: placeholderImage('气泡水', 162, 162) },
+            { id: 'ck3', title: '元气森林气泡水', image: placeholderImage('气泡水', 162, 162) },
+            { id: 'ck4', title: '元气森林气泡水', image: placeholderImage('气泡水', 162, 162) },
+            { id: 'ck5', title: '元气森林气泡水', image: placeholderImage('气泡水', 162, 162) },
+            { id: 'ck6', title: '元气森林气泡水', image: placeholderImage('气泡水', 162, 162) },
+            { id: 'ck7', title: '元气森林气泡水', image: placeholderImage('气泡水', 162, 162) },
+            { id: 'ck8', title: '元气森林气泡水', image: placeholderImage('气泡水', 162, 162), temperatureTag: '冰鲜' },
+          ],
+        },
+        baseCtx('no-note'),
+      ),
+  },
 ]
 
 export default demos

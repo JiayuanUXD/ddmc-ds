@@ -22,17 +22,6 @@
         }
       }
     },
-    "text": {
-      "$type": "color",
-      "$value": "{color.text.inverse}",
-      "$description": "复用设计系统现有变量 color.text.inverse，不新增同值颜色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "买返文案",
-          "provisional": true
-        }
-      }
-    },
     "height": {
       "$type": "dimension",
       "$value": "34px",
@@ -58,10 +47,10 @@
     "notice-text": {
       "$type": "color",
       "$value": "{color.rank-gold.800}",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61243，去看看为棕色，复用现有金色800，不借会员绿色文字色。",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61243，去看看为棕色，复用现有金色800。",
       "$extensions": {
         "com.ddmc": {
-          "label": "开卡提示按钮文字",
+          "label": "去看看按钮文字",
           "provisional": true
         }
       }

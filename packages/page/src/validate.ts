@@ -11,6 +11,7 @@ import type { ContentSource } from './refs.js'
 import type { ContractRegistry } from './registry.js'
 import { applyPatch } from './state.js'
 import { toastOnlyBindings } from './bindings.js'
+import { amountFindings, isSingletonBlock } from './design-checks.js'
 
 export interface Issue {
   code: string
@@ -18,6 +19,19 @@ export interface Issue {
   path: string
   message: string
   hint?: string
+}
+
+export interface ValidatePageOptions {
+  /** 允许的远程图片 URL 白名单判断函数（默认全部拒绝，用于宿主工作台放行受控上传图） */
+  allowImageUrl?: (url: string) => boolean
+  /** 页面级设计检查（优化清单 3.3，规则见 design-checks.ts）：金额合计 `W_DESIGN_AMOUNT`、页头页脚操作栏不重复
+   * `W_DESIGN_DUPLICATE`，都是警告、不挡渲染。默认关：现有页面用的是设计稿示例数据，示例金额本身对不上；
+   * 只给 agent 生成的页面开（`ai/generator.ts` 传 true）。 */
+  designChecks?: boolean
+}
+
+function isTokenManifest(value: LiteTokenManifest | ValidatePageOptions | undefined): value is LiteTokenManifest {
+  return value !== undefined && 'byType' in value
 }
 
 export type PathSegment = string | number
@@ -65,7 +79,29 @@ function surfacesOf(page: PageConfig): Surface[] {
  * `packages/page/test/node-safe-core.test.ts` 的三参调用（按要求原样保留，未曾改动）因此不受影响：
  * 省略第 4 个参数等价于"这次调用不需要 token 路径校验"。
  */
-export function validatePage(config: unknown, registry: ContractRegistry, content: ContentSource, tokenManifest?: LiteTokenManifest): Issue[] {
+export function validatePage(
+  config: unknown,
+  registry: ContractRegistry,
+  content: ContentSource,
+  tokenManifest?: LiteTokenManifest,
+  options?: ValidatePageOptions,
+): Issue[]
+export function validatePage(
+  config: unknown,
+  registry: ContractRegistry,
+  content: ContentSource,
+  options?: ValidatePageOptions,
+): Issue[]
+export function validatePage(
+  config: unknown,
+  registry: ContractRegistry,
+  content: ContentSource,
+  tokenManifestOrOptions?: LiteTokenManifest | ValidatePageOptions,
+  maybeOptions?: ValidatePageOptions,
+): Issue[] {
+  const hasManifest = isTokenManifest(tokenManifestOrOptions)
+  const tokenManifest = hasManifest ? tokenManifestOrOptions : undefined
+  const options = hasManifest ? maybeOptions : (tokenManifestOrOptions ?? maybeOptions)
   const issues: Issue[] = []
   const err = (code: string, path: readonly PathSegment[], message: string, hint?: string) => {
     issues.push(hint ? { code, level: 'error', path: pointer(path), message, hint } : { code, level: 'error', path: pointer(path), message })
@@ -100,7 +136,7 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
   // 循环检测——校验器与运行时对"什么算循环"必须给出一致的判断。
   const scanRefs = (value: unknown, path: PathSegment[], inAction = false, resolving: ReadonlySet<string> = new Set()): boolean => {
     if (typeof value === 'string') {
-      if (value.startsWith('http://') || value.startsWith('https://')) {
+      if (/^https?:\/\//i.test(value) && !options?.allowImageUrl?.(value)) {
         err('E_REMOTE_ASSET', path, `禁止引用远程资产：${value}`, '页面与区块必须 100% 离线自闭环，请使用 content/assets 下的本地资产或 $asset 引用')
         return false
       }
@@ -261,6 +297,13 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
       const ctx: PageCheckContext = { page, entry, props: result.data, path: pointer(basePath) }
       if (!check.run(ctx)) {
         issues.push({ code: check.id, level: check.level, path: pointer(basePath), message: check.message })
+      }
+    }
+    // W_DESIGN_AMOUNT（3.3）：只在 designChecks 开着时查；用通过契约校验后的 props（含默认值），
+    // 所以 agent 省略金额字段、落到示例默认值上也会被发现。状态 patch 复核（runChecks=false）已在上面返回，不重复查。
+    if (options?.designChecks && isPlainObject(entry) && typeof entry.type === 'string') {
+      for (const finding of amountFindings(entry.type, result.data as Record<string, unknown>)) {
+        warn('W_DESIGN_AMOUNT', basePath, finding.message, finding.hint)
       }
     }
   }
@@ -535,6 +578,31 @@ export function validatePage(config: unknown, registry: ContractRegistry, conten
       `事件「${binding.event}」的动作全部是 toast（或为空），没有任何真实动作：只弹 toast 会冒充没有发生的结果（P9）`,
       '加一个真实动作：navigate（真实页面 id，没有对应页面时写中文页名）、openOverlay、set/increment/toggle 页面变量或 setState，toast 只作为它的附带提示；没有去向的事件就删掉这条绑定（楼层会渲染成不可交互）',
     )
+  }
+
+  // W_DESIGN_DUPLICATE（3.3）：同一块面板（页面本身或某个浮层）里，页头、页脚、操作栏这类楼层只放一个。
+  // 放在最后，不改变既有问题的先后顺序；只在 designChecks 开着时查。
+  if (options?.designChecks) {
+    for (const surface of surfacesOf(page)) {
+      const seen = new Map<string, string>()
+      for (const [slotName, entries] of Object.entries(surface.slots)) {
+        entries.forEach((entry, index) => {
+          if (!isSingletonBlock(entry.type)) return
+          const first = seen.get(entry.type)
+          if (first === undefined) {
+            seen.set(entry.type, entry.id)
+            return
+          }
+          const where = surface.basePath.length === 0 ? '页面' : `浮层「${String(surface.basePath[1])}」`
+          warn(
+            'W_DESIGN_DUPLICATE',
+            [...surface.basePath, 'slots', slotName, index],
+            `${where}里重复放了「${entry.type}」（第一个是 ${first}）：页头、页脚、操作栏这类楼层同一块面板只放一个`,
+            '合并成一个，或者换成别的楼层；购物车商品分组这类本来就可以重复的楼层不受这条限制',
+          )
+        })
+      }
+    }
   }
 
   return issues

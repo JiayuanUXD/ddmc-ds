@@ -139,8 +139,9 @@ function CartSettleContent({props:input,ctx}:{props:SettleBarProps;ctx:BlockCont
           </div>
 
           {/* 结算按钮（Figma AJikPirZmrpaP59L6Gqhnn 21895:86322）：宽 105、红色渐变 #ff5758→#ef3d3e 向右（gradient.promo-red）、全圆角、
-              上下 12 左右 14、文字 16/18 白，高 42。ui Button 的 primary 固定是绿色 gradient.brand、没有红色类型（同 checkout-pay-bar 的「去支付」），
-              所以在楼层里用 Pressable 画。没有已选商品时是原生 disabled 按钮并置灰（与原来 ui Button 的 disabled 一致）；没接 settle 时渲染成不可交互的 span（G8） */}
+              上下 12 左右 14、文字 16/18 白，高 42。ui Button 已有 gradient 参数（checkout-pay-bar 的「立即支付」就是 Button xlarge + gradient.promo-red），
+              但这里宽 105、左右内边距 14（Button xlarge 是 24）、字是 type-standard-16（Button 是 type-header-16），换过去会变像素，
+              设计负责人 2026-12-04 确认保持现状，所以仍在楼层里用 Pressable 画。没有已选商品时是原生 disabled 按钮并置灰（与原来 ui Button 的 disabled 一致）；没接 settle 时渲染成不可交互的 span（G8） */}
           {(() => {
             const label = `去结算(${summary.selectedCount})`
             const className = `relative hit-area-min-y flex shrink-0 items-center justify-center rounded-full whitespace-nowrap text-center${isSettleDisabled ? ' cursor-not-allowed opacity-disabled' : ' cursor-pointer'}`

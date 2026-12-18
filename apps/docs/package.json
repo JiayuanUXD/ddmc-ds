@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "thumbnails": "tsx scripts/generate-thumbnails.ts",
-    "test": "vitest run",
+    "test": "tsx scripts/run-tests.ts",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {

@@ -3,22 +3,24 @@
     "received": {
       "$type": "color",
       "$value": "{color.red.300}",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:59130。复用已有红300。",
+      "$description": "按规则推出（Figma 6dksV464M6HmGrNFG2Q52m 4404:59130，活动屏蔽暗黑模式沿用红 300），夜间不变。",
       "$extensions": {
         "com.ddmc": {
-          "label": "已到账金额淡红",
-          "provisional": true
+          "label": "已到账标识",
+          "provisional": true,
+          "darkBasis": "rule"
         }
       }
     },
     "rules": {
       "$type": "color",
       "$value": "{color.red.400}",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:59096。复用已有红400。",
+      "$description": "按规则推出（Figma 6dksV464M6HmGrNFG2Q52m 4404:59096，活动屏蔽暗黑模式沿用红 400），夜间不变。",
       "$extensions": {
         "com.ddmc": {
-          "label": "活动倒计时与规则",
-          "provisional": true
+          "label": "规则说明",
+          "provisional": true,
+          "darkBasis": "rule"
         }
       }
     }

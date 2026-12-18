@@ -1,16 +1,5 @@
 {
   "payment-campaign-card": {
-    "height": {
-      "$type": "dimension",
-      "$value": "186px",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61332，原始取值 186px；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "专题高",
-          "provisional": true
-        }
-      }
-    },
     "hero-height": {
       "$type": "dimension",
       "$value": "88px",
@@ -29,50 +18,6 @@
       "$extensions": {
         "com.ddmc": {
           "label": "推荐商品卡高",
-          "provisional": true
-        }
-      }
-    },
-    "image-size": {
-      "$type": "dimension",
-      "$value": "54px",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61332，原始取值 54px；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "推荐商品图尺寸",
-          "provisional": true
-        }
-      }
-    },
-    "title": {
-      "$type": "color",
-      "$value": "{color.text.inverse}",
-      "$description": "复用设计系统现有变量 color.text.inverse，不新增同值颜色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "专题标题",
-          "provisional": true
-        }
-      }
-    },
-    "card": {
-      "$type": "color",
-      "$value": "rgba(255,255,255,0.8)",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61332，原始取值 rgba(255,255,255,0.8)；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "专题商卡底色",
-          "provisional": true
-        }
-      }
-    },
-    "action-bg": {
-      "$type": "color",
-      "$value": "{color.brand.default}",
-      "$description": "按用户要求复用项目已有变量 color.brand.default，不保留独立营销色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "专题操作底色",
           "provisional": true
         }
       }
@@ -149,8 +94,8 @@
     },
     "auxiliary-text": {
       "$type": "color",
-      "$value": "{color.neutral.400}",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353，单位和划线价为#999999；复用已有中性400，不误用正文辅助色#808080。",
+      "$value": "#999999",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353，单位和划线价为#999999；保留浅色字面值，不误用正文辅助色#808080。",
       "$extensions": {
         "com.ddmc": {
           "label": "专题单位及原价文字",

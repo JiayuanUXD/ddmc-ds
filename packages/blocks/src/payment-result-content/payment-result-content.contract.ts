@@ -1,14 +1,12 @@
 import { z } from 'zod'
-import {
-  cartRecommendationsContract,
-  paymentActionGroupContract,
-  paymentBenefitBarContract,
-  paymentCampaignCardContract,
-  paymentFlipRewardContract,
-  paymentOrderGiftContract,
-  paymentResultHeaderContract,
-} from '@ddmc-ds/biz/contracts'
+import { cartRecommendationsContract } from '@ddmc-ds/biz/contracts'
 import { blockDef } from '../define.js'
+import { paymentActionGroupContract } from './parts/payment-action-group/payment-action-group.schema.js'
+import { paymentBenefitBarContract } from './parts/payment-benefit-bar/payment-benefit-bar.schema.js'
+import { paymentCampaignCardContract } from './parts/payment-campaign-card/payment-campaign-card.schema.js'
+import { paymentFlipRewardContract } from './parts/payment-flip-reward/payment-flip-reward.schema.js'
+import { paymentOrderGiftContract } from './parts/payment-order-gift/payment-order-gift.schema.js'
+import { paymentResultHeaderContract } from './parts/payment-result-header/payment-result-header.schema.js'
 
 export const paymentResultContentProps = z.object({
   appearance: z.enum(['guest', 'member']).default('guest').meta({ label: '用户身份' }),

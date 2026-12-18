@@ -1831,6 +1831,164 @@
         "cartInitiallyEmpty": false
       },
       "patch": {}
+    },
+    "amountDetail": {
+      "label": "金额明细弹窗",
+      "vars": {
+        "showActivityFloors": true,
+        "showEmptyCart": false,
+        "cartCount": 3,
+        "cartHasInitialProducts": true,
+        "cartInitiallyEmpty": false
+      },
+      "overlay": "amountDetail"
+    },
+    "gatherItems": {
+      "label": "凑单弹窗",
+      "vars": {
+        "showActivityFloors": true,
+        "showEmptyCart": false,
+        "cartCount": 3,
+        "cartHasInitialProducts": true,
+        "cartInitiallyEmpty": false
+      },
+      "overlay": "gatherItems"
+    },
+    "couponSheet": {
+      "label": "优惠券弹窗",
+      "vars": {
+        "showActivityFloors": true,
+        "showEmptyCart": false,
+        "cartCount": 3,
+        "cartHasInitialProducts": true,
+        "cartInitiallyEmpty": false
+      },
+      "overlay": "couponSheet"
+    },
+    "addressSelector": {
+      "label": "选择收货地址弹窗",
+      "vars": {
+        "showActivityFloors": true,
+        "showEmptyCart": false,
+        "cartCount": 3,
+        "cartHasInitialProducts": true,
+        "cartInitiallyEmpty": false
+      },
+      "overlay": "addressSelector"
+    }
+  },
+  "overlays": {
+    "amountDetail": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "金额明细",
+          "height": "auto"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "cartAmountDetail",
+            "type": "CartAmountDetail",
+            "props": {
+              "$mock": "cart.amountDetail"
+            }
+          }
+        ]
+      }
+    },
+    "gatherItems": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "去凑单",
+          "height": "max85"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "cartGatherPanel",
+            "type": "CartGatherPanel",
+            "props": {
+              "$mock": "cart.gatherPanel"
+            },
+            "on": {
+              "addProduct": [
+                {
+                  "action": "increment",
+                  "var": "cartCount"
+                },
+                {
+                  "action": "toast",
+                  "text": "已加入购物车"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "couponSheet": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "优惠券",
+          "height": "max85"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "cartCouponList",
+            "type": "CouponCenterList",
+            "props": {
+              "$mock": "cart.couponSheet"
+            },
+            "on": {
+              "usePress": [
+                {
+                  "action": "closeOverlay"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "addressSelector": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "选择收货地址",
+          "height": "max85"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "cartAddressSheet",
+            "type": "AddressSelectSheet",
+            "props": {
+              "$mock": "cart.addressSheet"
+            },
+            "on": {
+              "select": [
+                {
+                  "action": "closeOverlay"
+                }
+              ],
+              "addPress": [
+                {
+                  "action": "navigate",
+                  "to": "address-select"
+                }
+              ]
+            }
+          }
+        ]
+      }
     }
   },
   "defaultState": "all-states"

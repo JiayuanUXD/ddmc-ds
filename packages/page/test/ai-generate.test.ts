@@ -9,7 +9,7 @@ import { loadLiteTokenManifest } from '@ddmc-ds/tokens/manifest'
 import { loadContent } from '../src/node.js'
 import { validatePage } from '../src/core.js'
 import { BLOCK_RULES_EXCERPT_LIMIT, loadAIContext, rulesExcerpt } from '../src/ai/context.js'
-import { SYSTEM_PROMPT_MAX_CHARS, buildSystemPrompt, buildUserPrompt } from '../src/ai/prompt.js'
+import { SYSTEM_PROMPT_MAX_CHARS, buildSystemPrompt, buildUserPrompt, dropDefaultedRequired } from '../src/ai/prompt.js'
 import { OFFLINE_KEYWORDS, generatePage, generatePageByIntent, healPageConfig, parseModelJson, repairPageConfig, toCamelCase, toKebabCase } from '../src/ai/generator.js'
 import { main as generateMain, parseArgs, writeGeneratedPage } from '../scripts/generate-page.js'
 import { main as manifestMain } from '../scripts/manifest.js'
@@ -544,15 +544,17 @@ describe('生成上下文：使用规则与组件清单进系统提示词（评�
     }
     expect(checked).toBeGreaterThan(0)
 
-    // CartItemGroup（计划点名）：rules.md 没有「什么时候用」「常见误用」两节，按兜底取一级标题后第一段；
-    // 跳过「组件状态」段（那是治理状态记录，不是使用规则）
+    // CartItemGroup（计划点名）：原来没有「什么时候用」，摘要只能按兜底取一级标题后第一段；现在补了这一节，
+    // 摘要以它开头，不含「组件状态」段（那是治理状态记录，不是使用规则）。兜底路径由上面的合成数据测试覆盖，
+    // 真实清单里每个楼层现在都有这一节，没有真实楼层可以再拿来验证兜底。
     const cartMd = readFileSync(join(REPO_ROOT, blockContracts.CartItemGroup!.source, 'rules.md'), 'utf8')
-    expect(firstSentenceOf(cartMd)).toBeUndefined()
+    const cartSentence = firstSentenceOf(cartMd)
+    expect(cartSentence).toBeDefined()
     const cartExcerpt = context.blocks.CartItemGroup!.rulesExcerpt
-    expect(cartExcerpt.length).toBeGreaterThan(0)
-    expect(cartMd).toContain(cartExcerpt.split('\n')[0]!)
+    expect(cartExcerpt.startsWith('什么时候用：')).toBe(true)
+    expect(cartExcerpt).toContain(cartSentence!)
     expect(cartExcerpt).not.toContain('P3-R25')
-    expect(prompt).toContain(cartExcerpt.split('\n')[0]!)
+    expect(prompt).toContain(cartSentence!)
 
     // 组件清单：components.json 里每个组件的名字都在「可用组件」一节
     const components = JSON.parse(readFileSync(join(dir, 'components.json'), 'utf8')) as { name: string }[]
@@ -610,5 +612,57 @@ describe('压缩第 ④ 步：示例入参里的图片（接手 T9 修复轮 1�
     expect(page.slots.content?.map((e) => e.type)).toEqual(['ProfileHeader', 'ProfileBenefitBar', 'ProfileOrderBelt', 'ProfileAdRow', 'ProfileServiceGrid'])
     expect(images, '至少扫到头像、订单、广告、服务的图片').toBeGreaterThanOrEqual(21)
     expect(bad).toEqual([])
+  })
+})
+
+describe('dropDefaultedRequired：带默认值的参数不算必填', () => {
+  it('从 required 里拿掉带 default 的字段，其余原样；required 变空就去掉这个键；不改动传入对象', () => {
+    const schema = {
+      type: 'object',
+      properties: { a: { type: 'string' }, b: { type: 'string', default: 'x' }, c: { type: 'number', default: 0 } },
+      required: ['a', 'b', 'c'],
+    }
+    const frozen = JSON.stringify(schema)
+    expect(dropDefaultedRequired(schema)).toEqual({
+      type: 'object',
+      properties: { a: { type: 'string' }, b: { type: 'string', default: 'x' }, c: { type: 'number', default: 0 } },
+      required: ['a'],
+    })
+    expect(JSON.stringify(schema)).toBe(frozen)
+    expect(dropDefaultedRequired({ type: 'object', properties: { b: { default: 1 } }, required: ['b'] })).toEqual({ type: 'object', properties: { b: { default: 1 } } })
+  })
+
+  it('递归处理数组元素、嵌套对象和 anyOf；名叫 required 的属性不受影响', () => {
+    const schema = {
+      type: 'object',
+      properties: {
+        items: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, on: { type: 'boolean', default: false } }, required: ['id', 'on'] } },
+        required: { type: 'string', default: 'keep' },
+        either: { anyOf: [{ type: 'object', properties: { k: { default: 1 }, m: {} }, required: ['k', 'm'] }] },
+      },
+      required: ['items', 'required'],
+    } as const
+    const out = dropDefaultedRequired(schema) as typeof schema
+    expect(out.properties.items.items.required).toEqual(['id'])
+    expect((out.properties.either.anyOf[0] as unknown as { required: string[] }).required).toEqual(['m'])
+    expect(out.required).toEqual(['items'])
+    expect(out.properties.required).toEqual({ type: 'string', default: 'keep' })
+  })
+
+  it('真实楼层：CartAmountDetail 的必填只剩没有默认值的 thumbs；每个楼层拿掉后，required 里没有任何带默认值的字段', () => {
+    const manifest = JSON.parse(readFileSync(join(CONTENT_ROOT, '../dist-manifest/blocks.json'), 'utf8')) as Array<{ name: string; propsSchema?: unknown }>
+    const cart = manifest.find((b) => b.name === 'CartAmountDetail')!
+    expect((dropDefaultedRequired(cart.propsSchema) as { required: string[] }).required).toEqual(['thumbs'])
+    let before = 0
+    let after = 0
+    for (const b of manifest) {
+      const schema = b.propsSchema as { required?: string[]; properties?: Record<string, { default?: unknown }> } | undefined
+      if (!schema) continue
+      before += schema.required?.length ?? 0
+      const cleaned = dropDefaultedRequired(schema) as { required?: string[]; properties?: Record<string, { default?: unknown }> }
+      after += cleaned.required?.length ?? 0
+      for (const key of cleaned.required ?? []) expect(cleaned.properties?.[key], `${b.name}.${key}`).not.toHaveProperty('default')
+    }
+    expect(after).toBeLessThan(before)
   })
 })

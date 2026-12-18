@@ -1,10 +1,59 @@
 # @ddmc-ds/biz
 
-DDMC 设计系统的业务组件包（`PriceTextTag`、`LocationBar`、`FrenzyPriceTag`、`Price`、`MindBelt`、`CouponCard`、`AddToCartBar`）。两个入口：
+DDMC 设计系统的业务组件包，共 30 个业务组件，完整清单以 `src/contracts.ts` 为准。两个入口：
 
 - `@ddmc-ds/biz`（`src/index.ts`）：主入口，导出全部组件、契约（`contracts`）与示例（`demos`）。本包自身不依赖 antd-mobile，但主入口经由 `@ddmc-ds/ui` 间接引入它，浏览器/Vite 环境（应用代码、`*.demos.tsx`、Vitest 浏览器模式测试）用这个入口。
 - `@ddmc-ds/biz/contracts`（`src/contracts.ts`）：不依赖 antd-mobile/CSS 的 node 安全入口，只导出组件契约（`contracts`）；只从各组件的 `*.contract.ts`、`zod`、`@ddmc-ds/ui/contracts` 导入。纯 node/tsx 脚本（清单生成脚本 `pnpm manifest`、页面校验器 `pnpm check:pages` 等，没有 Vite 的转换管线）必须用这个入口而不是主入口，原理见 `packages/ui/README.md`。
 - Vitest 的 "unit" project 展开 `@ddmc-ds/ui/vitest-preset`（原理同上，`packages/ui/README.md` 有完整说明），否则 node 环境下 import 主入口会在 antd-mobile 的 CJS CSS `require` 上抛 `SyntaxError`。
+
+## 业务组件的归属（优化清单 3.8）
+
+30 个业务组件按「谁直接用它」分三种。**只是标注，没有搬动任何文件，也没有改任何组件的接口**：
+
+- **共享**：被 2 个或更多楼层直接用。改它会影响多个楼层，改之前先看下面「谁在用」那一列。
+- **楼层专用**：只被 1 个楼层直接用。它实际是那个楼层的私有零件，放在业务组件层是历史原因；改它只影响那一个楼层。
+- **内部零件**：没有楼层直接用，只被别的业务组件用。页面和楼层不应该直接引用它。
+
+统计口径：楼层源码里 `import … from '@ddmc-ds/biz'` 到的组件；`packages/blocks/src` 根目录的公共代码（目前只有 `cart-session.tsx`，用到 `cart-product-card`、`cart-gift-card`）算到引入它的那些楼层头上；示例、测试、契约不算。
+`tools/structure/test/biz-ownership.test.ts` 会拿这张表和代码核对，谁用谁变了、归属跟着变，测试会指出哪一行要改。
+
+| 组件目录 | 归属 | 谁在用 |
+|---|---|---|
+| `cart-gift-card` | 共享 | 楼层 `cart-exchange`、`cart-frequent-purchase`、`cart-item-group`、`cart-settle-bar` |
+| `cart-product-card` | 共享 | 楼层 `cart-exchange`、`cart-frequent-purchase`、`cart-item-group`、`cart-settle-bar`；业务组件 `cart-benefit-card`、`cart-gift-card` |
+| `cart-recommendations` | 共享 | 楼层 `cart-frequent-purchase`、`cart-item-group` |
+| `divider-title` | 共享 | 楼层 `pay-success-benefits`、`search-content` |
+| `location-bar` | 共享 | 楼层 `cart-header`、`home-header`；业务组件 `cart-navigation` |
+| `price` | 共享 | 楼层 `cart-exchange`、`cart-item-group`、`cart-settle-bar`、`product-summary`、`search-content`；业务组件 `cart-gift-card`、`cart-product-card`、`product-card`、`search-product-card` |
+| `product-card` | 共享 | 楼层 `cart-frequent-purchase`、`category-view`、`product-waterfall`、`search-content`；业务组件 `cart-recommendations` |
+| `add-to-cart-bar` | 楼层专用 | 楼层 `bottom-action-bar` |
+| `cart-benefit-card` | 楼层专用 | 楼层 `cart-header` |
+| `cart-floating-actions` | 楼层专用 | 楼层 `cart-settle-bar` |
+| `cart-gift-bar` | 楼层专用 | 楼层 `cart-settle-bar` |
+| `cart-navigation` | 楼层专用 | 楼层 `cart-header` |
+| `coupon-card` | 楼层专用 | 楼层 `coupon-list` |
+| `dingdong-features` | 楼层专用 | 楼层 `home-features` |
+| `icon-grid` | 楼层专用 | 楼层 `home-icon-grid` |
+| `ingredient-badge` | 楼层专用 | 楼层 `ingredient-nutrition` |
+| `member-badge` | 楼层专用 | 楼层 `review-area` |
+| `mind-belt` | 楼层专用 | 楼层 `product-summary` |
+| `product-info-list` | 楼层专用 | 楼层 `rich-text-detail` |
+| `search-bar` | 楼层专用 | 楼层 `home-header` |
+| `search-field` | 楼层专用 | 楼层 `search-header` |
+| `search-promotion-card` | 楼层专用 | 楼层 `search-content` |
+| `search-quick-filter` | 楼层专用 | 楼层 `search-header` |
+| `search-ranking-card` | 楼层专用 | 楼层 `search-content` |
+| `search-suggestion-item` | 楼层专用 | 楼层 `search-content` |
+| `today-frenzy` | 楼层专用 | 楼层 `home-today-frenzy` |
+| `frenzy-price-tag` | 内部零件 | 业务组件 `today-frenzy` |
+| `module-title` | 内部零件 | 业务组件 `today-frenzy` |
+| `price-text-tag` | 内部零件 | 业务组件 `today-frenzy` |
+| `search-product-card` | 楼层专用 | 楼层 `payment-result-content`；业务组件 `search-promotion-card` |
+
+合计：共享 7、楼层专用 20、内部零件 3。
+
+**新增业务组件的规则**（设计负责人 2026-12-05 定，同写在 AGENTS.md）：只有一个楼层要用的零件，放在那个楼层的目录里，不放进业务组件层；等第二个楼层要用它，再搬进业务组件层，并在上表加一行。这样业务组件层里的组件都是真正被共享的。已有的「楼层专用」组件不搬：搬动会改包的导出路径、截图基准和 museai 的引用，收益很小，等有明确需要再说。
+
 
 ## 购物车顶部导航（CartNavigation）
 
@@ -36,9 +85,3 @@ SearchSuggestionItem（query/category）、SearchQuickFilter、SearchField（idl
 SearchField与SearchProductCard独立组合Input、Button、Tag、Price、CartButton，原有SearchBar保持原样；ProductCard可选textSize扩展不改变默认字号。Tabs/SegmentedFilter提供可选search外观，默认样式不变。
 
 SearchField夜间输入底#2D2D2D与结果词底#515151分别引用库已有color.neutral.800、color.neutral.675。
-
-## 支付结果组件草稿
-
-按场景背景、支付成功头部、按钮区域、绿卡权益、惊喜翻翻乐、N单有礼、植愈世界专题、入群资源位拆分为八类。按钮区仅提供领积分＋追加、订单＋追加、仅积分、仅追加、仅订单五种组合；含会员返白共10种。
-专题完整复用 SearchProductCard；其余文字、颜色、按钮、图标引用设计系统已有实现。猜你喜欢信息流继续使用现有能力，本轮不新增。
-业务组件总览可用 collection=payment 筛选，点卡片查看同名独立示例及规则。组合审查位于支付成功头部的 composition 示例。正式切图待提供清单；本轮仅本地审查。

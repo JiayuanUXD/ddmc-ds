@@ -2991,18 +2991,6 @@
           "figmaPath": "payment-action-group/button-width"
         }
       }
-    },
-    "member-text": {
-      "$type": "color",
-      "$value": "{color.white.1000-a93}",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61257。积分按钮文案为白色93%，追加和订单按钮为纯白。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "会员积分文字·白93%",
-          "provisional": true,
-          "figmaPath": "payment-action-group/member-text"
-        }
-      }
     }
   },
   "payment-benefit-bar": {
@@ -3057,45 +3045,21 @@
     "notice-text": {
       "$type": "color",
       "$value": "{color.rank-gold.800}",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61243，去看看为棕色，复用现有金色800，不借会员绿色文字色。",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61243，去看看为棕色，复用现有金色800。",
       "$extensions": {
         "com.ddmc": {
-          "label": "开卡提示按钮文字",
+          "label": "去看看按钮文字",
           "provisional": true,
           "figmaPath": "payment-benefit-bar/notice-text"
-        }
-      }
-    },
-    "text": {
-      "$type": "color",
-      "$value": "{color.text.inverse}",
-      "$description": "复用设计系统现有变量 color.text.inverse，不新增同值颜色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "买返文案",
-          "provisional": true,
-          "figmaPath": "payment-benefit-bar/text"
         }
       }
     }
   },
   "payment-campaign-card": {
-    "action-bg": {
-      "$type": "color",
-      "$value": "{color.brand.default}",
-      "$description": "按用户要求复用项目已有变量 color.brand.default，不保留独立营销色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "专题操作底色",
-          "provisional": true,
-          "figmaPath": "payment-campaign-card/action-bg"
-        }
-      }
-    },
     "auxiliary-text": {
       "$type": "color",
-      "$value": "{color.neutral.400}",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353，单位和划线价为#999999；复用已有中性400，不误用正文辅助色#808080。",
+      "$value": "#999999",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353，单位和划线价为#999999；保留浅色字面值，不误用正文辅助色#808080。",
       "$extensions": {
         "com.ddmc": {
           "label": "专题单位及原价文字",
@@ -3116,30 +3080,6 @@
         }
       }
     },
-    "card": {
-      "$type": "color",
-      "$value": "rgba(255,255,255,0.8)",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61332，原始取值 rgba(255,255,255,0.8)；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "专题商卡底色",
-          "provisional": true,
-          "figmaPath": "payment-campaign-card/card"
-        }
-      }
-    },
-    "height": {
-      "$type": "dimension",
-      "$value": "186px",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61332，原始取值 186px；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "专题高",
-          "provisional": true,
-          "figmaPath": "payment-campaign-card/height"
-        }
-      }
-    },
     "hero-height": {
       "$type": "dimension",
       "$value": "88px",
@@ -3149,18 +3089,6 @@
           "label": "专题图文区域高",
           "provisional": true,
           "figmaPath": "payment-campaign-card/hero-height"
-        }
-      }
-    },
-    "image-size": {
-      "$type": "dimension",
-      "$value": "54px",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61332，原始取值 54px；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "推荐商品图尺寸",
-          "provisional": true,
-          "figmaPath": "payment-campaign-card/image-size"
         }
       }
     },
@@ -3175,77 +3103,9 @@
           "figmaPath": "payment-campaign-card/product-height"
         }
       }
-    },
-    "title": {
-      "$type": "color",
-      "$value": "{color.text.inverse}",
-      "$description": "复用设计系统现有变量 color.text.inverse，不新增同值颜色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "专题标题",
-          "provisional": true,
-          "figmaPath": "payment-campaign-card/title"
-        }
-      }
     }
   },
   "payment-community-banner": {
-    "accent": {
-      "$type": "color",
-      "$value": "{color.price.default}",
-      "$description": "复用设计系统现有变量 color.price.default，不新增同值颜色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "社群券利益点",
-          "provisional": true,
-          "figmaPath": "payment-community-banner/accent"
-        }
-      }
-    },
-    "art-size": {
-      "$type": "dimension",
-      "$value": "94px",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61377，原始取值 94px；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "券插画尺寸",
-          "provisional": true,
-          "figmaPath": "payment-community-banner/art-size"
-        }
-      }
-    },
-    "background": {
-      "$type": "color",
-      "$value": "{color.status.error-subtle}",
-      "$description": "按用户要求复用项目已有变量 color.status.errorSubtle，不保留独立营销色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "社群横幅底色",
-          "provisional": true,
-          "figmaPath": "payment-community-banner/background",
-          "modes": {
-            "light": "#FFF5F5",
-            "dark": "#352020"
-          }
-        }
-      }
-    },
-    "caption": {
-      "$type": "color",
-      "$value": "{color.text.secondary}",
-      "$description": "按用户要求复用项目已有变量 color.text.secondary，不保留独立营销色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "社群说明",
-          "provisional": true,
-          "figmaPath": "payment-community-banner/caption",
-          "modes": {
-            "light": "#4D4D4D",
-            "dark": "#999999"
-          }
-        }
-      }
-    },
     "height": {
       "$type": "dimension",
       "$value": "94px",
@@ -3255,22 +3115,6 @@
           "label": "社群横幅高",
           "provisional": true,
           "figmaPath": "payment-community-banner/height"
-        }
-      }
-    },
-    "text": {
-      "$type": "color",
-      "$value": "{color.text.primary}",
-      "$description": "按用户要求复用项目已有变量 color.text.primary，不保留独立营销色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "社群标题",
-          "provisional": true,
-          "figmaPath": "payment-community-banner/text",
-          "modes": {
-            "light": "#1A1A1A",
-            "dark": "#F9F9F9"
-          }
         }
       }
     }
@@ -3309,30 +3153,6 @@
           "label": "牌面宽",
           "provisional": true,
           "figmaPath": "payment-flip-reward/card-width"
-        }
-      }
-    },
-    "decoration-height": {
-      "$type": "dimension",
-      "$value": "59px",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61300，原始取值 59px；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "红包装饰高",
-          "provisional": true,
-          "figmaPath": "payment-flip-reward/decoration-height"
-        }
-      }
-    },
-    "decoration-width": {
-      "$type": "dimension",
-      "$value": "129px",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61300，原始取值 129px；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "红包装饰宽",
-          "provisional": true,
-          "figmaPath": "payment-flip-reward/decoration-width"
         }
       }
     },
@@ -3393,22 +3213,6 @@
           "label": "翻牌模块高",
           "provisional": true,
           "figmaPath": "payment-flip-reward/height"
-        }
-      }
-    },
-    "panel": {
-      "$type": "color",
-      "$value": "{color.bg.card}",
-      "$description": "按用户要求复用项目已有变量 color.bg.card，不保留独立营销色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "翻牌卡区底色",
-          "provisional": true,
-          "figmaPath": "payment-flip-reward/panel",
-          "modes": {
-            "light": "#FFFFFF",
-            "dark": "#1F1F1F"
-          }
         }
       }
     },
@@ -3524,18 +3328,6 @@
     }
   },
   "payment-result-header": {
-    "action-width": {
-      "$type": "dimension",
-      "$value": "124px",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61224，原始取值 124px；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "追加商品宽",
-          "provisional": true,
-          "figmaPath": "payment-result-header/action-width"
-        }
-      }
-    },
     "back-width": {
       "$type": "dimension",
       "$value": "56px",
@@ -3545,42 +3337,6 @@
           "label": "返回区域宽",
           "provisional": true,
           "figmaPath": "payment-result-header/back-width"
-        }
-      }
-    },
-    "background-height": {
-      "$type": "dimension",
-      "$value": "364px",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61224，原始取值 364px；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "页面头部装饰高",
-          "provisional": true,
-          "figmaPath": "payment-result-header/background-height"
-        }
-      }
-    },
-    "gold": {
-      "$type": "color",
-      "$value": "{color.rank-gold.300}",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61240，复用已有变量color.rank-gold.300。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "会员礼操作底色",
-          "provisional": true,
-          "figmaPath": "payment-result-header/gold"
-        }
-      }
-    },
-    "gold-text": {
-      "$type": "color",
-      "$value": "{color.rank-gold.800}",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61243，复用已有变量color.rank-gold.800。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "会员礼操作文字",
-          "provisional": true,
-          "figmaPath": "payment-result-header/gold-text"
         }
       }
     },
@@ -3629,38 +3385,6 @@
           "label": "自提信息不透明度",
           "provisional": true,
           "figmaPath": "payment-result-header/pickup-opacity"
-        }
-      }
-    },
-    "secondary": {
-      "$type": "color",
-      "$value": "{color.text.secondary}",
-      "$description": "复用设计系统现有变量 color.text.secondary，不新增同值颜色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "送达说明",
-          "provisional": true,
-          "figmaPath": "payment-result-header/secondary",
-          "modes": {
-            "light": "#4D4D4D",
-            "dark": "#999999"
-          }
-        }
-      }
-    },
-    "text": {
-      "$type": "color",
-      "$value": "{color.text.primary}",
-      "$description": "复用设计系统现有变量 color.text.primary，不新增同值颜色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "普通头部文字",
-          "provisional": true,
-          "figmaPath": "payment-result-header/text",
-          "modes": {
-            "light": "#1A1A1A",
-            "dark": "#F9F9F9"
-          }
         }
       }
     }

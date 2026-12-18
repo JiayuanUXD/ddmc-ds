@@ -4,6 +4,18 @@
 
 搜索页面组装草稿，复用已确认的业务组件。可先提交草稿供审阅；合并前完成页面外观审核、Apple芯片Mac正式截图基准与完整门禁，不自行转stable。
 
+## 什么时候用
+
+搜索页的页头：类别页签、输入框、排序和图片快筛。放在 `search` 骨架的 `header` 插槽，与 `SearchContent`（`content` 插槽）配套使用；回调由页面配置接真实动作。
+
+## 常见误用
+
+> AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
+
+- 按「什么时候用」放在 `search` 骨架的 `header` 插槽，内容区是 SearchContent；两个楼层的 `view`、`keyword`、`layout`、`sort`、`selectedFilters`、`promotionOnly` 要绑到同一批页面变量
+- 以为点快筛、排序后选中态会自己切 → 只发 `filterChange`、`sortChange`、`layoutChange`、`promotionChange`，选中态由页面改对应的 prop
+- `cartCount` 默认 0；输入变化发 `keywordChange`，提交搜索发 `search`
+
 ## 来源与规则
 
 Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:216970 / 11840:220098，本次已读取上下文。搜索页入口、联想、商品结果和混排按现有组件组合；业务色沿用用户本会话确认结论。

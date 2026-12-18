@@ -1,27 +1,5 @@
 {
   "payment-result-header": {
-    "text": {
-      "$type": "color",
-      "$value": "{color.text.primary}",
-      "$description": "复用设计系统现有变量 color.text.primary，不新增同值颜色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "普通头部文字",
-          "provisional": true
-        }
-      }
-    },
-    "secondary": {
-      "$type": "color",
-      "$value": "{color.text.secondary}",
-      "$description": "复用设计系统现有变量 color.text.secondary，不新增同值颜色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "送达说明",
-          "provisional": true
-        }
-      }
-    },
     "member-text": {
       "$type": "color",
       "$value": "{color.white.1000-a93}",
@@ -29,39 +7,6 @@
       "$extensions": {
         "com.ddmc": {
           "label": "会员头部文字·白93%",
-          "provisional": true
-        }
-      }
-    },
-    "gold": {
-      "$type": "color",
-      "$value": "{color.rank-gold.300}",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61240，复用已有变量color.rank-gold.300。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "会员礼操作底色",
-          "provisional": true
-        }
-      }
-    },
-    "gold-text": {
-      "$type": "color",
-      "$value": "{color.rank-gold.800}",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61243，复用已有变量color.rank-gold.800。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "会员礼操作文字",
-          "provisional": true
-        }
-      }
-    },
-    "action-width": {
-      "$type": "dimension",
-      "$value": "124px",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61224，原始取值 124px；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "追加商品宽",
           "provisional": true
         }
       }
@@ -84,17 +29,6 @@
       "$extensions": {
         "com.ddmc": {
           "label": "自提码行高",
-          "provisional": true
-        }
-      }
-    },
-    "background-height": {
-      "$type": "dimension",
-      "$value": "364px",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61224，原始取值 364px；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "页面头部装饰高",
           "provisional": true
         }
       }

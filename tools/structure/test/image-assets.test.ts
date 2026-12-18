@@ -14,9 +14,7 @@ import { listFiles, REPO_ROOT } from './current-files.js'
  * 登记在案的例外：路径 → 理由与文件内容的 sha256。文件一改，sha256 对不上，例外就不再生效。
  * 新增例外要写清为什么不能压缩、由谁决定。
  */
-const EXCEPTIONS: Record<string, { reason: string; sha256: string }> = {
-  'packages/biz/src/payment-result-header/assets/campaign-original.png': {reason: '用户2026-12-04明确要求支付购后专题原图不压缩。保留用户提供的原始PNG，按内容哈希限定此例外；合并前由设计负责人复核。',sha256: '9464ffcf852d61cfa5656d223d811c78c51c4860a3e4df5fec46c771b5a8d2cf'},
-}
+const EXCEPTIONS: Record<string, { reason: string; sha256: string }> = {}
 
 const sha256 = (file: string): string => createHash('sha256').update(readFileSync(file)).digest('hex')
 

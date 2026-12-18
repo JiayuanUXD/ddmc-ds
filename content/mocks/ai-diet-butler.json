@@ -1,0 +1,22 @@
+{
+  "chat": {
+    "title": "AI饮食管家",
+    "dailyTitle": "每日小知识",
+    "dateText": "3月20日  农历 2月20",
+    "weatherMain": "晴 34°",
+    "weatherRange": "最低27° 最高 33°",
+    "alertLead": "高温天气提醒，",
+    "alertBody": "夏日高温，多补水防中暑",
+    "tipHeading": "健康饮食小知识：清爽饮食更轻松",
+    "tips": [
+      { "lead": "优先选择清淡食材，", "detail": "工作日午餐可选蔬菜汤、凉拌菜，减少油腻，帮助身体减负。" },
+      { "lead": "避免过量冷饮降温，", "detail": "天气炎热，建议饮用常温水或绿豆汤，保护肠胃不受伤。" }
+    ]
+  },
+  "prompts": [
+    { "id": "eat", "label": "今天吃什么" },
+    { "id": "lucky", "label": "今日开运菜", "badge": "新" },
+    { "id": "pk", "label": "商品pk" },
+    { "id": "diet", "label": "减脂食谱" }
+  ]
+}

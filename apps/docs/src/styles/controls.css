@@ -21,7 +21,13 @@
   border-radius: var(--radius-12);
   background-color: var(--docs-color-surface);
   color: var(--docs-color-fg);
+  /* 兼顾仅认前缀或启用了可定制 <select>（::picker-icon）的内置浏览器内核，避免出现原生 ▼ 与自绘箭头并存 */
+  -webkit-appearance: none;
   appearance: none;
+}
+
+.docs-select-input::picker-icon {
+  display: none;
 }
 
 .docs-select-icon {

@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "frenzy-landing",
+  "title": "今日疯抢",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:78288（今日疯抢会场）",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "light"
+    }
+  },
+  "vars": {
+    "subscribed": false,
+    "activeTab": "rec",
+    "cartCount": 2
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "frenzyHeroHeader",
+        "type": "FrenzyHeroHeader",
+        "props": {
+          "title": "今日疯抢",
+          "subscribed": { "$var": "subscribed" },
+          "flashItems": { "$mock": "frenzy-landing.flashItems" }
+        },
+        "on": {
+          "back": [{ "action": "navigate", "to": "home" }],
+          "subscribeToggle": [
+            { "action": "toggle", "var": "subscribed" },
+            { "action": "toast", "text": "已更新疯抢开抢提醒" }
+          ],
+          "sharePress": [{ "action": "navigate", "to": "home" }],
+          "cartPress": [{ "action": "navigate", "to": "cart" }],
+          "noticeAction": [{ "action": "navigate", "to": "coupons" }],
+          "flashItemPress": [{ "action": "navigate", "to": "product-detail" }]
+        }
+      },
+      {
+        "id": "frenzyDealList",
+        "type": "FrenzyDealList",
+        "props": {
+          "activeTab": { "$var": "activeTab" },
+          "tabs": { "$mock": "frenzy-landing.tabs" },
+          "deals": { "$mock": "frenzy-landing.deals" }
+        },
+        "on": {
+          "tabChange": [{ "action": "set", "var": "activeTab", "value": { "$event": "key" } }],
+          "cardPress": [{ "action": "navigate", "to": "product-detail" }],
+          "grabPress": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已抢购并加入购物车" }
+          ]
+        }
+      }
+    ]
+  },
+  "states": {
+    "default": {
+      "label": "推荐场",
+      "vars": { "activeTab": "rec", "subscribed": false }
+    },
+    "fruit": {
+      "label": "水果鲜花（已订阅）",
+      "vars": { "activeTab": "fruit", "subscribed": true }
+    }
+  },
+  "defaultState": "default"
+}

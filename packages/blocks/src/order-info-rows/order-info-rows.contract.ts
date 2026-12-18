@@ -32,6 +32,18 @@ export const orderInfoRowsDef = blockDef({
         ],
       },
     },
+    {
+      // 边界：只有一行（真实数据 `order-detail.infoRows.rows` 的第一行）
+      name: 'single-row',
+      label: '单行信息',
+      props: { rows: [{ label: '预约时间', value: '11月28日 16:00-16:30' }] },
+    },
+    {
+      // 多状态：只有收货地址行（值里带换行，真实数据的第二行）
+      name: 'address-only',
+      label: '仅收货地址（多行值）',
+      props: { rows: [{ label: '收货地址', value: '鑫智汇科技产业园2号楼6楼\n叮小咚 12388889999' }] },
+    },
   ],
 })
 

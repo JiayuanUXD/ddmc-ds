@@ -222,3 +222,27 @@ describe('runActions：按顺序执行', () => {
     expect(result.vars.count).toBe(100)
   })
 })
+
+describe('runActions：navigate 回调', () => {
+  it('传入 onNavigate 时调用回调且不弹默认 toast', () => {
+    vi.mocked(showToast).mockClear()
+    const onNavigate = vi.fn()
+    const result = runActions(
+      [{ action: 'navigate', to: 'product-detail' }],
+      { config, vars: {}, content, onNavigate },
+    )
+    expect(result.error).toBeUndefined()
+    expect(onNavigate).toHaveBeenCalledWith('product-detail')
+    expect(showToast).not.toHaveBeenCalled()
+  })
+
+  it('未传 onNavigate 时保持原有 showToast 行为', () => {
+    vi.mocked(showToast).mockClear()
+    const result = runActions(
+      [{ action: 'navigate', to: 'cart' }],
+      { config, vars: {}, content },
+    )
+    expect(result.error).toBeUndefined()
+    expect(showToast).toHaveBeenCalledWith('将跳转到 cart')
+  })
+})

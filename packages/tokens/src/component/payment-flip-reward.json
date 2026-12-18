@@ -44,28 +44,6 @@
         }
       }
     },
-    "decoration-width": {
-      "$type": "dimension",
-      "$value": "129px",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61300，原始取值 129px；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "红包装饰宽",
-          "provisional": true
-        }
-      }
-    },
-    "decoration-height": {
-      "$type": "dimension",
-      "$value": "59px",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61300，原始取值 59px；支付结果组件草稿。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "红包装饰高",
-          "provisional": true
-        }
-      }
-    },
     "title": {
       "$type": "color",
       "$value": "#B31D2C",
@@ -84,17 +62,6 @@
       "$extensions": {
         "com.ddmc": {
           "label": "翻牌副标题与规则",
-          "provisional": true
-        }
-      }
-    },
-    "panel": {
-      "$type": "color",
-      "$value": "{color.bg.card}",
-      "$description": "按用户要求复用项目已有变量 color.bg.card，不保留独立营销色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "翻牌卡区底色",
           "provisional": true
         }
       }

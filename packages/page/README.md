@@ -169,6 +169,8 @@ DDMC 设计系统的页面引擎：页面配置格式（`content/pages/<id>/page
 | `E_STATE_UNKNOWN` | `setState` 或 `PageView` 的 `state` prop 指向不存在的状态 | `PageView`（运行时新增，无对应静态场景） |
 | `E_TOAST_ONLY` | 事件绑定的动作全部是 `toast`（或为空：`"on": { "x": [] }` 这种空数组同样报出——没有真实动作，与只弹 toast 一样），没有任何真实动作：只弹 toast 冒充没有发生的结果（P9）。骨架、楼层、浮层骨架、浮层楼层的 `on` 都查；判定是 `src/bindings.ts` 的 `toastOnlyBindings`，`test/no-toast-only.test.ts` 用同一个函数扫仓库页面（接手整修 B） | 校验器（`check:pages`、AI 生成器的回传、导出都经过它） |
 | `W_EVENT_REF` | `$event` 出现在动作之外（警告）；`set.value` 内部是唯一合法的位置，不会触发这条警告（final-fix D1） | 校验器 |
+| `W_DESIGN_AMOUNT` | 同一个楼层里有算术关系的金额字段加不平（警告，优化清单 3.3）：购物车金额明细要「商品合计 = 商品现价 − 优惠共减」「优惠共减 = 活动立减 + 优惠券立减」；提单价格明细没有余额行时「各明细行相加 = 小计」。用的是通过契约校验后的 props（含默认值），所以省略金额字段、落到示例默认值上也会报。**只有 `designChecks: true` 才查** | 校验器 |
+| `W_DESIGN_DUPLICATE` | 同一块面板（页面本身或某个浮层）里，页头、页脚、操作栏这类楼层（名字以 `Header`、`Footer`、`SettleBar`、`PayBar`、`ActionBar`、`TabBar`、`InputBar` 结尾）放了不止一个（警告，优化清单 3.3）。**只有 `designChecks: true` 才查** | 校验器 |
 | 契约自定义 `checks[].id` | 契约声明的页面级规则未通过；`code` 就是这条 check 自己的 `id`，`level`/`message` 取自声明（最小 runner，final-fix D1） | 校验器 |
 
 `E_ACTION_TARGET` 与 `E_STATE_OVERLAY` 的区分：前者专指*动作*（`{action:'openOverlay',…}` 等）
@@ -249,6 +251,35 @@ DeepSeek（OpenAI 兼容协议，`POST <DEEPSEEK_BASE_URL>/chat/completions`）�
   （`loadPageCatalog`）。只弹 toast 的绑定由 `validatePage` 报 `E_TOAST_ONLY`，和其它校验错误一样逐条回传给模型；修复轮里这一种错误允许只删掉
   那一个事件（确实没有去向时）。
 - 离线兜底只按 `OFFLINE_KEYWORDS`（`src/ai/generator.ts`）里的关键词拼页面，不是大模型生成；不绑定任何事件（不知道去向，P9）。
+
+## 页面生成评测（`pnpm eval:pages`）
+
+改了使用规则、SDK 目录或楼层契约之后，生成页面的质量是变好还是变差，靠这组评测来量。`eval/cases.json` 里有 24 条典型需求
+（21 条复刻现有页面、3 条是仓库里没有的新页面），每条写明骨架、必须出现的楼层、不该出现的楼层、顶层楼层数范围；
+`scripts/eval-pages.ts` 对页面逐项打分：校验通过、骨架符合、每个必须楼层各一项、没有禁用楼层、楼层数在范围内。
+
+- `pnpm eval:pages`：**自检**，离线、不花钱。复刻类用例用仓库里对应的页面打分，21 条应当全部通过；改了 `cases.json` 先跑这个，确认用例本身成立。
+- `pnpm eval:pages --generate`：让生成管道（同 `pnpm page:generate`）按每条需求真的生成一遍再打分，需要 DeepSeek 配置。没有配置时走离线关键词兜底，
+  每条都会标出「离线关键词兜底」，分数不能当大模型的水平。可加 `--case <id>`（可重复）、`--limit <n>`、`--json <文件>`（改动前后各存一份来比较）、
+  `--min-pass <0~1>`（通过率低于该值时以非 0 退出）。
+- 用例怎么写：`mustUse` 只写「定义这个页面」的楼层，不写可选的点缀；`mustNotUse` 写最容易混用的邻居楼层（如收银页里的购物车结算栏）。
+  新增页面时顺手补一条用例，把页面 id 填进 `reference`。
+- 评测目前只量结构（能不能渲染、选对了骨架和楼层），不量视觉和文案；页面级设计规则见下一节「页面级设计检查」。
+
+## 页面级设计检查
+
+校验器原来只查「能不能渲染」。`validatePage(config, registry, content, tokenManifest, { designChecks: true })` 多查两类「设计上说不说得通」的问题，结果都是警告（`W_DESIGN_*`），不挡渲染，规则与取舍写在 `src/design-checks.ts` 开头：
+
+- `W_DESIGN_AMOUNT`：金额合计对不上（购物车金额明细、提单价格明细）。
+- `W_DESIGN_DUPLICATE`：同一块面板里重复放页头、页脚、操作栏。
+
+**默认关。** 现有的 21 个页面配置用的是设计稿示例数据，示例金额本身对不上（购物车的金额明细浮层「优惠共减 6」≠「活动立减 1 + 优惠券立减 3」），对它们开检查只会报警。所以只对 AI 生成的页面开：`src/ai/generator.ts` 的三处调用都传了 `designChecks: true`，结果出现在返回的 `issues` 里，**不会触发生成器的修复回合**（回传给模型的只有错误）。`pnpm check:pages`、导出、评测不传，行为不变。
+
+`test/design-checks.test.ts` 钉住两件事：规则本身（含「认不出的金额不猜」）；开了检查之后，现有 21 个页面只在购物车的金额明细浮层出现这一条已知的警告、没有任何重复。示例数据改成自洽之后，把那一条从测试里去掉。
+
+**没做的规则：**
+- 「各类页面必须有的楼层」：要先定页面类型（首页、列表页、详情页……）和每类的必备楼层，是设计负责人和页面负责人的决定。
+- 「任何楼层都不许重复」：不成立，购物车有 14 个商品分组，商品详情的优惠券浮层有 2 个优惠券列表。
 
 ## Schema 生成
 

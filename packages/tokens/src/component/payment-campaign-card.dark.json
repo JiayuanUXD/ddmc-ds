@@ -1,45 +1,9 @@
 {
   "payment-campaign-card": {
-    "title": {
-      "$type": "color",
-      "$value": "{color.text.inverse}",
-      "$description": "复用设计系统现有变量 color.text.inverse，不新增同值颜色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "专题标题",
-          "provisional": true,
-          "darkBasis": "rule"
-        }
-      }
-    },
-    "card": {
-      "$type": "color",
-      "$value": "rgba(255,255,255,0.8)",
-      "$description": "源稿 4404:61216 标注屏蔽暗黑模式，活动保持品牌原色；待设计负责人审核。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "专题商卡底色",
-          "provisional": true,
-          "darkBasis": "rule"
-        }
-      }
-    },
-    "action-bg": {
-      "$type": "color",
-      "$value": "{color.brand.default}",
-      "$description": "按用户要求复用项目已有变量 color.brand.default，不保留独立营销色。",
-      "$extensions": {
-        "com.ddmc": {
-          "label": "专题操作底色",
-          "provisional": true,
-          "darkBasis": "rule"
-        }
-      }
-    },
     "auxiliary-text": {
       "$type": "color",
-      "$value": "{color.neutral.400}",
-      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353，单位和划线价为#999999；复用已有中性400，不误用正文辅助色#808080。",
+      "$value": "#999999",
+      "$description": "按规则推出（Figma 6dksV464M6HmGrNFG2Q52m 4404:61353，活动屏蔽暗黑模式维持原价/单位文字），夜间不变。",
       "$extensions": {
         "com.ddmc": {
           "label": "专题单位及原价文字",

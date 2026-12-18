@@ -1,17 +1,15 @@
 import { vars } from '@ddmc-ds/tokens'
 import { StatusBar } from '@ddmc-ds/ui'
-import {
-  CartRecommendations,
-  PaymentActionGroup,
-  PaymentBenefitBar,
-  PaymentCampaignCard,
-  PaymentCommunityBanner,
-  PaymentFlipReward,
-  PaymentOrderGift,
-  PaymentResultHeader,
-  PaymentSceneBackground,
-  paymentResultArtwork,
-} from '@ddmc-ds/biz'
+import { CartRecommendations } from '@ddmc-ds/biz'
+import { PaymentActionGroup } from './parts/payment-action-group/PaymentActionGroup.js'
+import { PaymentBenefitBar } from './parts/payment-benefit-bar/PaymentBenefitBar.js'
+import { PaymentCampaignCard } from './parts/payment-campaign-card/PaymentCampaignCard.js'
+import { PaymentCommunityBanner } from './parts/payment-community-banner/PaymentCommunityBanner.js'
+import { PaymentFlipReward } from './parts/payment-flip-reward/PaymentFlipReward.js'
+import { PaymentOrderGift } from './parts/payment-order-gift/PaymentOrderGift.js'
+import { PaymentResultHeader } from './parts/payment-result-header/PaymentResultHeader.js'
+import { paymentResultArtwork } from './parts/payment-result-header/artwork.js'
+import { PaymentSceneBackground } from './parts/payment-scene-background/PaymentSceneBackground.js'
 import { defineBlock } from '../define.js'
 import { paymentResultContentDef } from './payment-result-content.contract.js'
 

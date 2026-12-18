@@ -519,8 +519,8 @@ describe('桌面宽度下的版面', () => {
   })
 
   // 评审 N1：SheetTemplate 只在浮层里用到，复制出去的说明要写 overlays.<名>.template，不能说成页面顶层的 template。
-  // 第一处用例是分类页的「全部分类」浮层（main 修复波 §4.5 加的；原来是商详页的优惠浮层 coupons）
-  it('复制浮层骨架（SheetTemplate）：说明写在 overlays.allCategories.template 里，不说页面顶层的 template', async () => {
+  // 第一处用例是购物车页的「金额明细」浮层（overlays.amountDetail.template）
+  it('复制浮层骨架（SheetTemplate）：说明写在 overlays.amountDetail.template 里，不说页面顶层的 template', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await renderWithoutDemos('/components/SheetTemplate')
     await expect.element(screen.getByRole('heading', { level: 2, name: '设计变量' })).toBeInTheDocument()
@@ -528,9 +528,9 @@ describe('桌面宽度下的版面', () => {
     await screen.getByRole('button', { name: '复制为 Markdown' }).click()
     await expect.element(screen.getByRole('button', { name: '已复制', exact: true })).toBeInTheDocument()
     const text = writeText.mock.calls[0]![0]
-    expect(text).toContain('在页面配置的 `overlays.allCategories.template` 字段（浮层自己的骨架）里这样写：')
+    expect(text).toContain('在页面配置的 `overlays.amountDetail.template` 字段（浮层自己的骨架）里这样写：')
     expect(text).not.toContain('在页面配置顶层的 `template` 字段里这样写')
-    expect(text).toContain('出处：`content/pages/category/page.json`')
+    expect(text).toContain('出处：`content/pages/cart/page.json`')
     expect(text).toContain('"type": "sheet"')
     expect(text).not.toContain('"type": "SheetTemplate"')
   })

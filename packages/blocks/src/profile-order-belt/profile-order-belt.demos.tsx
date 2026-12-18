@@ -28,4 +28,16 @@ export const demos: Demo[] = [
         demoBlockContext('profile-order-belt-demo-empty-badge'),
       ),
   },
+  {
+    // 空态：没有订单入口（`items` 允许为空数组）
+    name: 'empty',
+    label: '空订单入口（空态）',
+    render: () => profileOrderBeltBlock.render({ items: [] }, demoBlockContext('profile-order-belt-demo-empty')),
+  },
+  {
+    // 多状态：不传 tracking（可选），不显示订单跟踪卡
+    name: 'no-tracking',
+    label: '无订单跟踪卡',
+    render: () => profileOrderBeltBlock.render({ items: ITEMS }, demoBlockContext('profile-order-belt-demo-no-tracking')),
+  },
 ]

@@ -58,6 +58,35 @@ export function demoteHeadings(markdown: string): string {
     .join('\n')
 }
 
+/**
+ * 去掉使用规则里的「## 组件状态…」一节。这一节是给人和审核用的过程记录（为什么还是草稿、哪些证据核对过、满足什么条件转稳定，
+ * 常带接手轮次、评审编号和不入库的报告路径），贴给 AI 只会挤占篇幅、还会被当成设计要求；
+ * 组件是不是草稿，上面「状态：…」一行已经说了。文档站页面上的使用规则不走这里，仍然完整显示。
+ * 只认二级标题（`## 组件状态`），到下一个一级或二级标题为止；围栏代码块里的 # 行是代码，不当标题。
+ */
+export function stripStatusSection(markdown: string): string {
+  const out: string[] = []
+  let fence: string | undefined
+  let skipping = false
+  for (const line of markdown.split('\n')) {
+    const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1]
+    if (fence !== undefined) {
+      if (marker && marker[0] === fence[0] && marker.length >= fence.length && /^ {0,3}(?:`+|~+)\s*$/.test(line)) fence = undefined
+      if (!skipping) out.push(line)
+      continue
+    }
+    if (marker) {
+      fence = marker
+      if (!skipping) out.push(line)
+      continue
+    }
+    const heading = /^(#{1,2})(?=[ \t]|$)[ \t]*(.*)$/.exec(line)
+    if (heading) skipping = heading[1] === '##' && heading[2]!.startsWith('组件状态')
+    if (!skipping) out.push(line)
+  }
+  return out.join('\n')
+}
+
 function cell(text: string): string {
   return text.replace(/\|/g, '\\|').replace(/\n/g, ' ')
 }
@@ -114,7 +143,7 @@ export function buildComponentMarkdown(input: ComponentMarkdownInput): string {
     lines.push('')
   }
 
-  if (input.rulesMd) lines.push('## 使用规则', '', demoteHeadings(input.rulesMd).trim(), '')
+  if (input.rulesMd) lines.push('## 使用规则', '', demoteHeadings(stripStatusSection(input.rulesMd)).trim(), '')
   return lines.join('\n')
 }
 

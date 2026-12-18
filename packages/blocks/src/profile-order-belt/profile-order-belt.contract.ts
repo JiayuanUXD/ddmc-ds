@@ -63,6 +63,18 @@ export const profileOrderBeltDef = blockDef({
       label: '入口无角标',
       props: { items: ITEMS.map(({ badge: _badge, ...item }) => item), tracking: TRACKING },
     },
+    {
+      // 空态：没有订单入口（`items` 允许为空数组）
+      name: 'empty',
+      label: '空订单入口（空态）',
+      props: { items: [] },
+    },
+    {
+      // 多状态：不传 tracking（可选），不显示订单跟踪卡
+      name: 'no-tracking',
+      label: '无订单跟踪卡',
+      props: { items: ITEMS },
+    },
   ],
 })
 

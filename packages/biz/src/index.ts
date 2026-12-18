@@ -1,19 +1,3 @@
-import {paymentOrderGiftDemos} from './payment-order-gift/index.js'
-export * from './payment-order-gift/index.js'
-import {paymentActionGroupDemos} from './payment-action-group/index.js'
-export * from './payment-action-group/index.js'
-import {paymentSceneBackgroundDemos} from './payment-scene-background/index.js'
-export * from './payment-scene-background/index.js'
-import {paymentResultHeaderDemos} from './payment-result-header/index.js'
-export * from './payment-result-header/index.js'
-import {paymentBenefitBarDemos} from './payment-benefit-bar/index.js'
-export * from './payment-benefit-bar/index.js'
-import {paymentFlipRewardDemos} from './payment-flip-reward/index.js'
-export * from './payment-flip-reward/index.js'
-import {paymentCampaignCardDemos} from './payment-campaign-card/index.js'
-export * from './payment-campaign-card/index.js'
-import {paymentCommunityBannerDemos} from './payment-community-banner/index.js'
-export * from './payment-community-banner/index.js'
 import {cartFloatingActionsDemos} from './cart-floating-actions/index.js'
 export * from './cart-floating-actions/index.js'
 import {cartGiftBarDemos} from './cart-gift-bar/index.js'
@@ -82,15 +66,6 @@ export { contracts } from './contracts.js'
 
 /** 组件英文名 → 该组件的示例列表 */
 export const demos: Record<string, Demo[]> = {
-  PaymentOrderGift: paymentOrderGiftDemos,
-  PaymentActionGroup: paymentActionGroupDemos,
-  PaymentSceneBackground: paymentSceneBackgroundDemos,
-  PaymentResultHeader: paymentResultHeaderDemos,
-  PaymentBenefitBar: paymentBenefitBarDemos,
-  PaymentFlipReward: paymentFlipRewardDemos,
-  PaymentCampaignCard: paymentCampaignCardDemos,
-  PaymentCommunityBanner: paymentCommunityBannerDemos,
-
  CartFloatingActions:cartFloatingActionsDemos,
   CartGiftBar:cartGiftBarDemos,
   CartRecommendations:cartRecommendationsDemos,

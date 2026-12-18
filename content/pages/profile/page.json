@@ -41,6 +41,9 @@
       {
         "id": "profileHeader",
         "type": "ProfileHeader",
+        "visible": {
+          "$var": "isGuest"
+        },
         "props": {
           "$mock": "profile.header"
         },
@@ -61,6 +64,42 @@
             {
               "action": "openOverlay",
               "overlay": "memberUpgrade"
+            }
+          ]
+        }
+      },
+      {
+        "id": "profileMemberHeader",
+        "type": "ProfileMemberHeader",
+        "visible": {
+          "$var": "isMember"
+        },
+        "props": {
+          "$mock": "profile.memberHeader"
+        },
+        "on": {
+          "servicePress": [
+            {
+              "action": "navigate",
+              "to": "customer-service"
+            }
+          ],
+          "settingsPress": [
+            {
+              "action": "openOverlay",
+              "overlay": "settingsPanel"
+            }
+          ],
+          "noticePress": [
+            {
+              "action": "navigate",
+              "to": "message-center"
+            }
+          ],
+          "renewPress": [
+            {
+              "action": "navigate",
+              "to": "green-card"
             }
           ]
         }
@@ -127,7 +166,9 @@
   },
   "vars": {
     "activeTab": "mine",
-    "cartCount": 3
+    "cartCount": 3,
+    "isGuest": true,
+    "isMember": false
   },
   "states": {
     "noOrderBadge": {
@@ -136,6 +177,13 @@
         "profileOrderBelt": {
           "$mock": "profile.orderBeltNoBadge"
         }
+      }
+    },
+    "member": {
+      "label": "绿卡会员态",
+      "vars": {
+        "isGuest": false,
+        "isMember": true
       }
     }
   },

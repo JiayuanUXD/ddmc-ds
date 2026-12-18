@@ -1,0 +1,130 @@
+{
+  "items": [
+    {
+      "id": "cp-1",
+      "status": "unused",
+      "faceType": "amount",
+      "faceValue": "4",
+      "threshold": "满 55 元使用",
+      "title": "4元绿卡会员专享券",
+      "memberBadge": true,
+      "expiry": "今日 23:59 到期",
+      "urgent": true,
+      "expandHint": "最高可膨胀至 12 元",
+      "scope": "仅限连续包年抵扣首期会费使用",
+      "actionMode": "expand"
+    },
+    {
+      "id": "cp-2",
+      "status": "unused",
+      "faceType": "amount",
+      "faceValue": "5",
+      "threshold": "满 69 元使用",
+      "title": "5元绿卡会员专享券",
+      "memberBadge": true,
+      "expiry": "今日 23:59 到期",
+      "urgent": true,
+      "expandHint": "最高可膨胀至 12 元",
+      "scope": "仅限连续包年抵扣首期会费使用",
+      "actionMode": "expand"
+    },
+    {
+      "id": "cp-3",
+      "status": "unused",
+      "faceType": "amount",
+      "faceValue": "12",
+      "threshold": "满 55 元使用",
+      "title": "膨胀后的券",
+      "memberBadge": true,
+      "expiry": "有效期至 2023-03-13 23:59",
+      "scope": "仅限连续包年抵扣首期会费使用",
+      "actionMode": "use",
+      "expanded": true
+    },
+    {
+      "id": "cp-4",
+      "status": "unused",
+      "faceType": "brand",
+      "faceValue": "叮咚买菜",
+      "title": "满减券隐藏面额",
+      "memberBadge": true,
+      "expiry": "有效期至 2023-03-13 23:59",
+      "scope": "仅限连续包年抵扣首期会费使用",
+      "actionMode": "use"
+    },
+    {
+      "id": "cp-5",
+      "status": "unused",
+      "faceType": "discount",
+      "faceValue": "8.8",
+      "faceUnit": "折",
+      "threshold": "满 999 元使用",
+      "title": "折扣券",
+      "memberBadge": true,
+      "expiry": "有效期至 2023-03-13 23:59",
+      "scope": "仅限连续包年抵扣首期会费使用",
+      "actionMode": "use"
+    },
+    {
+      "id": "cp-6",
+      "status": "unused",
+      "faceType": "text",
+      "faceValue": "兑换券",
+      "threshold": "满 0 元使用",
+      "title": "兑换券",
+      "memberBadge": true,
+      "expiry": "有效期至 2023-03-13 23:59",
+      "scope": "仅限连续包年抵扣首期会费使用",
+      "actionMode": "use",
+      "cornerTag": "6 张"
+    },
+    {
+      "id": "cp-7",
+      "status": "unused",
+      "faceType": "text",
+      "faceValue": "赠品券",
+      "threshold": "满 55 元使用",
+      "title": "赠品券",
+      "memberBadge": true,
+      "expiry": "有效期至 2023-03-13 23:59",
+      "scope": "仅限连续包年抵扣首期会费使用",
+      "actionMode": "use"
+    },
+    {
+      "id": "cp-8",
+      "status": "unused",
+      "faceType": "text",
+      "faceValue": "配送券",
+      "title": "配送券",
+      "memberBadge": true,
+      "expiry": "有效期至 2023-03-13 23:59",
+      "scope": "仅限连续包年抵扣首期会费使用",
+      "actionMode": "use",
+      "cornerTag": "可叠加"
+    },
+    {
+      "id": "cp-h1",
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "10",
+      "threshold": "满 79 元使用",
+      "title": "全场生鲜满减券",
+      "memberBadge": true,
+      "expiry": "有效期至 2023-02-28 23:59",
+      "scope": "仅限生鲜品类下单使用",
+      "actionMode": "used"
+    },
+    {
+      "id": "cp-h2",
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "6",
+      "threshold": "满 49 元使用",
+      "title": "乳品烘焙专享券",
+      "memberBadge": false,
+      "expiry": "有效期至 2023-02-20 23:59",
+      "scope": "限低温乳品与现烤烘焙使用",
+      "actionMode": "expired"
+    }
+  ]
+}

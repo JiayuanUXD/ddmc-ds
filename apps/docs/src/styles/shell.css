@@ -112,7 +112,7 @@
   color: var(--docs-color-fg);
 }
 
-/* 左侧目录：HeroUI 实测宽 220、内边距上 16 左 12；分组标题左内边距 8、上间距 16；条目高 36、内边距 8、圆角 12、条目间距 2 */
+/* 左侧目录：HeroUI 实测宽 220、内边距上 16 左 12；分组标题左内边距 8、下间距 9（首个分组上间距 16，组间上间距 24）；条目高 36、内边距 8、圆角 12、条目间距 2 */
 .docs-sidebar {
   position: sticky;
   top: var(--docs-top-nav-height);
@@ -124,9 +124,15 @@
 }
 
 .docs-sidebar-group-title {
-  margin-top: var(--space-16);
+  margin-top: var(--space-24);
+  margin-bottom: var(--space-9);
   padding-left: var(--space-8);
   color: var(--docs-color-fg);
+}
+
+.docs-sidebar nav > :first-child > .docs-sidebar-group-title,
+.docs-drawer nav > :first-child > .docs-sidebar-group-title {
+  margin-top: var(--space-16);
 }
 
 .docs-sidebar-list {
