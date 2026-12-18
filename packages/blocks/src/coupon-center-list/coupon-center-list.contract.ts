@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { couponCardContract } from '@ddmc-ds/biz/contracts'
 import { blockDef } from '../define.js'
 
 const couponItemSchema = z.object({
@@ -17,12 +18,19 @@ const couponItemSchema = z.object({
   urgent: z.boolean().default(false).meta({ label: '是否临期标红' }),
   expandHint: z.string().optional().meta({ label: '膨胀提示文案' }),
   scope: z.string().meta({ label: '底部使用范围说明' }),
+  scopeDetails: z.string().optional().meta({ label: '展开后的详细使用规则' }),
   actionMode: z.enum(['use', 'expand', 'used', 'expired']).default('use').meta({ label: '操作按钮类型' }),
   expanded: z.boolean().default(false).meta({ label: '已膨胀状态' }),
+  count: couponCardContract.props.shape.count,
+  stackable: couponCardContract.props.shape.stackable,
   cornerTag: z.string().optional().meta({ label: '右上角角标（如 6 张 / 可叠加）' }),
 })
 
 export const couponCenterListProps = z.object({
+  historyTab: z.enum(['used', 'expired']).optional().meta({ label: '历史券筛选状态' }),
+  endLogo: z.string().optional().meta({ label: '列表底部品牌标识' }),
+  grouped: z.boolean().optional().meta({ label: '按券型分组' }),
+  expandedScopeIds: z.array(z.string()).optional().meta({ label: '已展开范围的券ID（受控）' }),
   activeTab: z.enum(['unused', 'history']).default('unused').meta({ label: '当前筛选页签' }),
   items: z.array(couponItemSchema).meta({ label: '优惠券列表' }),
 })
@@ -38,6 +46,7 @@ export const couponCenterListDef = blockDef({
   props: couponCenterListProps,
   slots: ['content'],
   events: [
+    { name: 'scopeChange', label: '展开使用范围', payload: z.object({ id: z.string().meta({ label: '券ID' }), expanded: z.boolean().meta({ label: '是否展开' }), expandedScopeIds: z.array(z.string()).meta({ label: '展开后的券ID' }) }) },
     { name: 'usePress', label: '点击去使用', payload: z.object({ id: z.string() }) },
     { name: 'expandPress', label: '点击立即膨胀', payload: z.object({ id: z.string() }) },
   ],
@@ -69,6 +78,7 @@ export const couponCenterListDef = blockDef({
             faceValue: '12',
             threshold: '满 55 元使用',
             title: '膨胀后的券',
+            count: 6,
             memberBadge: true,
             expiry: '有效期至 2023-03-13 23:59',
             scope: '仅限连续包年抵扣首期会费使用',

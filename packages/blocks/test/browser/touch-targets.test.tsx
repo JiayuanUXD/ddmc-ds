@@ -191,6 +191,12 @@ interface Measured {
   probe: boolean
 }
 
+function parseCssTranslate(value: string): [number, number] {
+  if (!value || value === 'none') return [0, 0]
+  const parts = value.split(/\s+/).map((token) => Number.parseFloat(token))
+  return [Number.isFinite(parts[0]) ? parts[0]! : 0, Number.isFinite(parts[1]) ? parts[1]! : 0]
+}
+
 /** 期望命中盒：按宿主实际挂的类 + `::before` 的计算宽高算出来（与 styles.css 的几何一致）。 */
 function measure(el: Element): Measured {
   const rect = el.getBoundingClientRect()
@@ -200,6 +206,17 @@ function measure(el: Element): Measured {
   const pseudoSize = `${Math.round(Number.parseFloat(before.width))}×${Math.round(Number.parseFloat(before.height))}`
   const staticHost = hitClass !== undefined && getComputedStyle(el).position === 'static'
   if (!hitClass || !hasPseudo) {
+    const hitPart = el.querySelector<HTMLElement>('[data-part="coupon-scope-hit-label"]')
+    if (hitPart) {
+      const hRect = hitPart.getBoundingClientRect()
+      return {
+        box: { left: hRect.left, top: hRect.top, right: hRect.right, bottom: hRect.bottom },
+        hitClass: 'data-part="coupon-scope-hit-label"',
+        pseudoSize: `${Math.round(hRect.width)}×${Math.round(hRect.height)}`,
+        staticHost,
+        probe: true,
+      }
+    }
     return {
       box: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom },
       hitClass,
@@ -210,18 +227,19 @@ function measure(el: Element): Measured {
   }
   const w = Number.parseFloat(before.width)
   const h = Number.parseFloat(before.height)
+  const [tx, ty] = parseCssTranslate(before.translate)
   const cx = rect.left + rect.width / 2
   const cy = rect.top + rect.height / 2
   if (hitClass === 'hit-area-min-y') {
-    return { box: { left: rect.left, top: cy - h / 2, right: rect.right, bottom: cy + h / 2 }, hitClass, pseudoSize, staticHost, probe: true }
+    return { box: { left: rect.left + tx, top: cy + ty - h / 2, right: rect.right + tx, bottom: cy + ty + h / 2 }, hitClass, pseudoSize, staticHost, probe: true }
   }
   if (hitClass === 'hit-area-min-e') {
-    return { box: { left: rect.left, top: cy - h / 2, right: rect.left + w, bottom: cy + h / 2 }, hitClass, pseudoSize, staticHost, probe: true }
+    return { box: { left: rect.left + tx, top: cy + ty - h / 2, right: rect.left + tx + w, bottom: cy + ty + h / 2 }, hitClass, pseudoSize, staticHost, probe: true }
   }
   if (hitClass === 'hit-area-min-s') {
-    return { box: { left: rect.right - w, top: cy - h / 2, right: rect.right, bottom: cy + h / 2 }, hitClass, pseudoSize, staticHost, probe: true }
+    return { box: { left: rect.right + tx - w, top: cy + ty - h / 2, right: rect.right + tx, bottom: cy + ty + h / 2 }, hitClass, pseudoSize, staticHost, probe: true }
   }
-  return { box: { left: cx - w / 2, top: cy - h / 2, right: cx + w / 2, bottom: cy + h / 2 }, hitClass, pseudoSize, staticHost, probe: true }
+  return { box: { left: cx + tx - w / 2, top: cy + ty - h / 2, right: cx + tx + w / 2, bottom: cy + ty + h / 2 }, hitClass, pseudoSize, staticHost, probe: true }
 }
 
 function probesOf(box: Box): Array<[number, number]> {

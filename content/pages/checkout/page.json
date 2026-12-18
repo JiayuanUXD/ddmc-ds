@@ -11,7 +11,8 @@
       "title": "确认订单",
       "headerBackdrop": true,
       "showCart": false,
-      "showShare": false
+      "showShare": false,
+      "pinHeader": true
     },
     "on": {
       "back": [
@@ -25,7 +26,29 @@
   "vars": {
     "noticeVisible": true,
     "greenCardChecked": true,
-    "useBalance": true
+    "useBalance": true,
+    "selectedIds": [
+      "g1",
+      "g2",
+      "d1",
+      "p1"
+    ],
+    "selectionSummary": "已选4张优惠券，共抵扣¥3.20",
+    "couponDiscount": "-¥3.20",
+    "payable": "93.80",
+    "showAvailableCoupons": true,
+    "showUnavailableCoupons": true,
+    "showEmptyCoupons": false,
+    "expandedScopeIds": [],
+    "draftCouponIds": [
+      "g1",
+      "g2",
+      "d1",
+      "p1"
+    ],
+    "draftCouponSummary": "已选4张优惠券，共抵扣¥3.20",
+    "draftCouponDiscount": "-¥3.20",
+    "draftCouponPayable": "93.80"
   },
   "slots": {
     "content": [
@@ -141,19 +164,58 @@
         "type": "CheckoutPriceDetail",
         "props": {
           "rows": {
-            "$mock": "checkout.priceDetail.rows"
-          },
-          "balance": {
-            "$mock": "checkout.priceDetail.balance"
+            "$mock": "coupon-scenes.checkoutPriceRows"
           },
           "subtotal": {
-            "$mock": "checkout.priceDetail.subtotal"
+            "amount": {
+              "$var": "payable"
+            }
           },
           "balanceChecked": {
             "$var": "useBalance"
+          },
+          "couponSummary": {
+            "$var": "selectionSummary"
+          },
+          "balance": {
+            "$mock": "checkout.priceDetail.balance"
           }
         },
         "on": {
+          "couponPress": [
+            {
+              "action": "set",
+              "var": "draftCouponIds",
+              "value": {
+                "$var": "selectedIds"
+              }
+            },
+            {
+              "action": "set",
+              "var": "draftCouponSummary",
+              "value": {
+                "$var": "selectionSummary"
+              }
+            },
+            {
+              "action": "set",
+              "var": "draftCouponDiscount",
+              "value": {
+                "$var": "couponDiscount"
+              }
+            },
+            {
+              "action": "set",
+              "var": "draftCouponPayable",
+              "value": {
+                "$var": "payable"
+              }
+            },
+            {
+              "action": "openOverlay",
+              "overlay": "couponSelector"
+            }
+          ],
           "balanceChange": [
             {
               "action": "set",
@@ -171,7 +233,12 @@
         "id": "checkoutPayBar",
         "type": "CheckoutPayBar",
         "props": {
-          "$mock": "checkout.payBar"
+          "amount": {
+            "$var": "payable"
+          },
+          "discountText": {
+            "$var": "selectionSummary"
+          }
         },
         "on": {
           "payPress": [
@@ -289,6 +356,269 @@
           }
         ]
       }
+    },
+    "couponSelector": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "优惠券",
+          "height": "max70",
+          "headerVariant": "compact",
+          "leadingLabel": "优惠说明"
+        },
+        "on": {
+          "leadingPress": [
+            {
+              "action": "openOverlay",
+              "overlay": "couponRules"
+            }
+          ]
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "selectList",
+            "type": "CouponList",
+            "props": {
+              "title": "可用优惠券",
+              "coupons": {
+                "$mock": "coupon-scenes.checkout"
+              },
+              "selectedIds": {
+                "$var": "draftCouponIds"
+              },
+              "grouped": true,
+              "subtotalBeforeCoupons": 97,
+              "scene": "checkout",
+              "recommendedIds": [
+                "g1",
+                "g2",
+                "d1",
+                "p1"
+              ],
+              "expandedScopeIds": {
+                "$var": "expandedScopeIds"
+              }
+            },
+            "on": {
+              "select": [
+                {
+                  "action": "set",
+                  "var": "draftCouponIds",
+                  "value": {
+                    "$event": "selectedIds"
+                  }
+                },
+                {
+                  "action": "set",
+                  "var": "draftCouponSummary",
+                  "value": {
+                    "$event": "summary"
+                  }
+                },
+                {
+                  "action": "set",
+                  "var": "draftCouponDiscount",
+                  "value": {
+                    "$event": "discount"
+                  }
+                },
+                {
+                  "action": "set",
+                  "var": "draftCouponPayable",
+                  "value": {
+                    "$event": "payable"
+                  }
+                }
+              ],
+              "scopeChange": [
+                {
+                  "action": "set",
+                  "var": "expandedScopeIds",
+                  "value": {
+                    "$event": "expandedScopeIds"
+                  }
+                }
+              ],
+              "recommendedSelect": [
+                {
+                  "action": "set",
+                  "var": "draftCouponIds",
+                  "value": {
+                    "$event": "selectedIds"
+                  }
+                },
+                {
+                  "action": "set",
+                  "var": "draftCouponSummary",
+                  "value": {
+                    "$event": "summary"
+                  }
+                },
+                {
+                  "action": "set",
+                  "var": "draftCouponDiscount",
+                  "value": {
+                    "$event": "discount"
+                  }
+                },
+                {
+                  "action": "set",
+                  "var": "draftCouponPayable",
+                  "value": {
+                    "$event": "payable"
+                  }
+                }
+              ]
+            },
+            "visible": {
+              "$var": "showAvailableCoupons"
+            }
+          },
+          {
+            "id": "unavailableList",
+            "type": "CouponList",
+            "props": {
+              "title": "不可用优惠券",
+              "coupons": {
+                "$mock": "coupon-scenes.unavailable"
+              },
+              "scene": "checkout",
+              "expandedScopeIds": {
+                "$var": "expandedScopeIds"
+              }
+            },
+            "visible": {
+              "$var": "showUnavailableCoupons"
+            },
+            "on": {
+              "scopeChange": [
+                {
+                  "action": "set",
+                  "var": "expandedScopeIds",
+                  "value": {
+                    "$event": "expandedScopeIds"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "emptyCoupons",
+            "type": "CouponList",
+            "visible": {
+              "$var": "showEmptyCoupons"
+            },
+            "props": {
+              "title": "暂无可用优惠券",
+              "subtitle": "当前没有可用的优惠券",
+              "coupons": [],
+              "scene": "checkout"
+            }
+          }
+        ],
+        "footer": [
+          {
+            "id": "confirmCoupons",
+            "type": "CouponCenterFooter",
+            "props": {
+              "buttonText": "确定",
+              "scene": "checkout"
+            },
+            "on": {
+              "actionPress": [
+                {
+                  "action": "set",
+                  "var": "selectedIds",
+                  "value": {
+                    "$var": "draftCouponIds"
+                  }
+                },
+                {
+                  "action": "set",
+                  "var": "selectionSummary",
+                  "value": {
+                    "$var": "draftCouponSummary"
+                  }
+                },
+                {
+                  "action": "set",
+                  "var": "couponDiscount",
+                  "value": {
+                    "$var": "draftCouponDiscount"
+                  }
+                },
+                {
+                  "action": "set",
+                  "var": "payable",
+                  "value": {
+                    "$var": "draftCouponPayable"
+                  }
+                },
+                {
+                  "action": "closeOverlay"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "couponRules": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "优惠说明",
+          "height": "auto",
+          "headerVariant": "compact"
+        },
+        "on": {
+          "close": [
+            {
+              "action": "openOverlay",
+              "overlay": "couponSelector"
+            }
+          ]
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "couponRulesContent",
+            "type": "RichTextDetail",
+            "props": {
+              "title": "优惠券使用说明",
+              "rows": [
+                {
+                  "name": "使用范围",
+                  "values": [
+                    {
+                      "text": "每张券的门槛、有效期与适用商品以券面和结算页为准，可点击券下范围查看详情。"
+                    }
+                  ]
+                },
+                {
+                  "name": "选择规则",
+                  "values": [
+                    {
+                      "text": "商品券、配送券、包装券分别选择；每组普通券与可叠加券各最多选1张。"
+                    }
+                  ]
+                },
+                {
+                  "name": "抵扣金额",
+                  "values": [
+                    {
+                      "text": "仅商品券展示抵扣金额，配送券与包装券展示已选张数；点击确定后保存选择。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
     }
   },
   "states": {
@@ -307,6 +637,44 @@
     "viewItems": {
       "label": "查看商品",
       "overlay": "viewItems"
+    },
+    "coupon-select": {
+      "label": "选择优惠券",
+      "overlay": "couponSelector"
+    },
+    "coupon-unavailable": {
+      "label": "不可用券",
+      "overlay": "couponSelector",
+      "vars": {
+        "selectedIds": [],
+        "selectionSummary": "未选择优惠券",
+        "couponDiscount": "",
+        "payable": "97.00",
+        "showAvailableCoupons": false,
+        "showUnavailableCoupons": true,
+        "showEmptyCoupons": false,
+        "draftCouponIds": [],
+        "draftCouponSummary": "未选择优惠券",
+        "draftCouponDiscount": "",
+        "draftCouponPayable": "97.00"
+      }
+    },
+    "coupon-empty": {
+      "label": "无可用券",
+      "overlay": "couponSelector",
+      "vars": {
+        "selectedIds": [],
+        "selectionSummary": "未选择优惠券",
+        "couponDiscount": "",
+        "payable": "97.00",
+        "showAvailableCoupons": false,
+        "showUnavailableCoupons": false,
+        "showEmptyCoupons": true,
+        "draftCouponIds": [],
+        "draftCouponSummary": "未选择优惠券",
+        "draftCouponDiscount": "",
+        "draftCouponPayable": "97.00"
+      }
     }
   }
 }

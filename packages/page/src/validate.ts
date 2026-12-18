@@ -587,7 +587,7 @@ export function validatePage(
       const seen = new Map<string, string>()
       for (const [slotName, entries] of Object.entries(surface.slots)) {
         entries.forEach((entry, index) => {
-          if (!isSingletonBlock(entry.type)) return
+          if (!isSingletonBlock(entry.type, entry.props)) return
           const first = seen.get(entry.type)
           if (first === undefined) {
             seen.set(entry.type, entry.id)

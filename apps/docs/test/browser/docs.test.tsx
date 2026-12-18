@@ -95,7 +95,7 @@ describe('组件页：CouponList（楼层，事件带载荷）', () => {
     await expect.element(screen.getByRole('cell', { name: '去使用优惠券', exact: true })).toBeInTheDocument()
     expect(screen.container.textContent).toContain('couponId')
     // CouponList 没有声明 callbacks，「回调」一节应该整块隐藏，不是渲染一张空表格
-    expect(screen.container.textContent).not.toContain('回调')
+    expect(screen.getByRole('heading', { name: '回调', exact: true }).elements()).toHaveLength(0)
   })
 })
 

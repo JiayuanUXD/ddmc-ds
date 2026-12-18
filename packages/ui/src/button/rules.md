@@ -145,3 +145,12 @@ Enter/Space 键盘测试——`Button` 内部直接渲染原生 `<button>`（与
 ## 搜索榜单按钮精确尺寸（2026-11-23）
 
 ranking为搜索榜单专用组合。根据已核对390px标准稿，宽62px、高21px，文字复用text.header.11（11/14px Medium），左右内边距均为5px，文字在固定62×21px按钮中水平、垂直居中（2026-11-23用户批注修订）；复用radius.6。尺寸由既有size.20+size.1、size.44+space.18表达，不新增尺寸变量。内高光使用button.ranking-inset-shadow组件值并加inset；其它尺寸与默认按钮保持原有实现。
+
+
+## 优惠券操作尺寸
+
+`coupon` 用于整券内操作：12/14px Medium 文字、上下6px、左右9px，高26px。`coupon-large` 用于大字券：14/16px Medium 文字，相同内边距，高28px。两者沿用 Button 的胶囊圆角、可选回调、图标及最小44px热区；调用方负责与范围行保持热区间隔。渐变与文字颜色通过已有 `gradient`、`textColor` 参数引用登记过的变量，不改变 Button 默认样式。
+
+## 行内小字操作
+
+inline-small用于说明行内的紧凑操作：24px高、左右6px、上下5px，文字复用type-standard-11（11/14px Regular）。来源Figma usBvCSYldbv2uJ3lINQbgm 5721:119135 的「使用最大优惠」。沿用胶囊、热区、回调与已有渐变变量，不改变其他尺寸。

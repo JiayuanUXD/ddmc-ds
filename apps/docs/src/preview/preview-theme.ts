@@ -80,6 +80,14 @@ function observeHost(win: Window, root: HTMLElement): () => void {
   applyPreviewTheme(root, host)
   if (!host) return () => {}
   const observer = new MutationObserver(() => applyPreviewTheme(root, host))
-  observer.observe(host, { attributes: true, attributeFilter: ['data-theme', 'data-theme-mode'] })
+  try {
+    observer.observe(host, { attributes: true, attributeFilter: ['data-theme', 'data-theme-mode'] })
+  } catch {
+    // 部分内嵌浏览器把父文档暴露为代理对象，可以读主题，但不能作为原生观察目标。
+    // 主题同步不能阻止预览入口挂载；此时轮询属性，仍在 pagehide 时清理。
+    observer.disconnect()
+    const timer = win.setInterval(() => applyPreviewTheme(root, host), 250)
+    return () => win.clearInterval(timer)
+  }
   return () => observer.disconnect()
 }

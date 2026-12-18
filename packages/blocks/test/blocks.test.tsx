@@ -12,6 +12,7 @@ function noHandlerCtx(id: string): BlockContext {
 }
 
 const BLOCK_NAMES = [
+  'PaymentResultContent',
   'SearchHeader',
   'SearchContent',
   'ProductGallery',
@@ -31,6 +32,7 @@ const BLOCK_NAMES = [
   'HomeHeader',
   'HomeBanner',
   'HomeIconGrid',
+  'FrenzyFlashSale', 'FrenzyMindPrice',
   'HomeTodayFrenzy',
   'HomeFeatures',
   'ProductWaterfall',
@@ -98,9 +100,9 @@ const BLOCK_NAMES = [
   'DraftBlock',
 ] as const
 
-describe('契约：全部 97 个楼层 + 5 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 102 个契约', () => {
-    expect(contracts).toHaveLength(102)
+describe('契约：全部 100 个楼层 + 5 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 105 个契约', () => {
+    expect(contracts).toHaveLength(105)
   })
 
   it('每个契约都带 jsonSchema', () => {
@@ -310,8 +312,8 @@ describe('骨架：示例数据渲染，带 data-ddmc-template 观测标记', ()
   // 在本文件所在的 node 环境 project 里 `document` 未定义，SSR 会直接抛错。data-ddmc-template="sheet"
   // 落在真正渲染面板内容的节点上（而不是一个空壳 div）这件事，放在 test/browser/blocks.test.tsx
   // 验证（有真实 DOM，且需要确认 Sheet 的 portal 根节点收到了标记）；这里只检查契约结构。
-  it('SheetTemplate 只提供 content 插槽', () => {
-    expect(templates.sheet?.slots).toEqual(['content'])
+  it('SheetTemplate 提供滚动内容及固定操作栏插槽', () => {
+    expect(templates.sheet?.slots).toEqual(['content', 'footer'])
   })
 
   // 接手 T6 先做的 T5 遗留小项：placeholder 为空字符串时骨架会渲染一个空 <p>（index.tsx 只判 undefined），
@@ -955,6 +957,9 @@ describe('楼层：事件全部未绑定时不渲染任何可交互控件（C4�
         }
         const offenders = (html.match(/<button[^>]*>/g) ?? []).filter(
           (tag) =>
+            // 兑换入口有自身的抽屉状态；仅豁免这个入口，返回等其他按钮仍由同一守卫检查。
+            // 真实无事件绑定的打开/输入/错误反馈见coupon-redemption.test.tsx。
+            !(contract.name === 'CouponCenterHeader' && tag.includes('data-part="coupon-redeem-entry"')) &&
             !tag.includes('role="tab"') &&
             !tag.includes('role="radio"') &&
             !tag.includes('disabled') &&

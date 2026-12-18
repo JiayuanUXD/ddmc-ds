@@ -16,11 +16,20 @@ import { couponCardContract } from '@ddmc-ds/biz/contracts'
 import { blockDef } from '../define.js'
 
 const couponItemSchema = z.object({
+  selectionGroup: z.string().optional().meta({ label: '互斥选择分组', description: '同组普通券最多一张、叠加券最多一张；提单未传时按商品、配送、包装分组' }),
+  saving: z.number().nonnegative().optional().meta({ label: '本单抵扣金额', description: '由业务提供，不从券面额推断；提单仅商品券累计金额，配送与包装不显示金额' }),
   id: z.string().meta({ label: '优惠券 id', description: '事件载荷 { couponId } 使用此值，页面内建议保持唯一' }),
   ...couponCardContract.props.shape,
 })
 
 export const couponListProps = z.object({
+  subtotalBeforeCoupons: z.number().nonnegative().optional().meta({ label: '用券前订单金额', description: '调用方提供，用于原型同步支付金额' }),
+  scene: z.enum(['standard', 'checkout', 'details']).optional().meta({ label: '列表场景' }),
+  recommendedIds: z.array(z.string()).optional().meta({ label: '业务推荐的最大优惠组合', description: '由调用方提供；楼层只比较选择集合，不推算优惠资格' }),
+  grouped: z.boolean().optional().meta({ label: '选券按商品配送包装分组' }),
+  selectedIds: z.array(z.string()).optional().meta({ label: '已选券ID' }),
+  expandedScopeIds: z.array(z.string()).optional().meta({ label: '已展开使用范围的券ID（受控）' }),
+  subtitle: z.string().optional().meta({ label: '列表说明' }),
   title: z.string().meta({ label: '标题', description: '如"会员专享品牌券""可用优惠券（4张）"' }),
   coupons: z.array(couponItemSchema).meta({ label: '优惠券列表' }),
   // 接手 T7（商详「领取成功」只弹 toast）：已领的券 id；在其中的券按钮显示为「去使用」（CouponCard 已有的 button: 'use'）
@@ -47,6 +56,9 @@ export const couponListDef = blockDef({
   props: couponListProps,
   slots: ['content'],
   events: [
+    { name: 'recommendedSelect', label: '使用最大优惠组合', payload: z.object({ selectedIds: z.array(z.string()).meta({ label: '最大优惠组合券ID' }), summary: z.string().meta({ label: '选券摘要' }), discount: z.string().optional().meta({ label: '优惠券抵扣展示' }), payable: z.string().optional().meta({ label: '用券后金额' }) }) },
+    { name: 'select', label: '选择优惠券', payload: z.object({ couponId: z.string().meta({ label: '优惠券 id' }), checked: z.boolean().meta({ label: '是否选中' }), selectedIds: z.array(z.string()).meta({ label: '选择后的券ID' }), summary: z.string().meta({ label: '选券摘要' }), discount: z.string().optional().meta({ label: '优惠券抵扣展示' }), payable: z.string().optional().meta({ label: '用券后金额' }) }) },
+    { name: 'scopeChange', label: '使用范围展开变化', payload: z.object({ couponId: z.string().meta({ label: '优惠券 id' }), expanded: z.boolean().meta({ label: '是否展开' }), expandedScopeIds: z.array(z.string()).meta({ label: '展开后的券ID' }) }) },
     { name: 'claim', label: '领取优惠券', description: '按钮为「立即领取」「立即膨胀」时发出；couponId 为该券的 id', payload: claimPayload },
     // 接手 T8（T7 评审 Minor 2：「去使用」仍发 claim、点了没反应）：按钮处于「去使用」（没写 button、button: 'use' 或已领取）时发出
     { name: 'use', label: '去使用优惠券', description: '按钮为「去使用」时发出（含领取之后变成「去使用」的券）；couponId 为该券的 id', payload: couponIdPayload },

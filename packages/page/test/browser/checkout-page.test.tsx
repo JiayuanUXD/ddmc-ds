@@ -97,6 +97,6 @@ describe('真实提单页（content/pages/checkout）按帧 25720:188895 补齐'
   it('命名状态覆盖 4 个提单浮层画板（25720:191016 / 25720:189849 / 25720:189272 / 25720:191187）', async () => {
     const { pageConfigSchema } = await import('../../src/schema.js')
     const raw = (await import('../../../../content/pages/checkout/page.json')).default
-    expect(Object.keys(pageConfigSchema.parse(raw).states ?? {})).toEqual(['selectDeliveryTime', 'selectAddress', 'orderRemark', 'viewItems'])
+    expect(Object.keys(pageConfigSchema.parse(raw).states ?? {})).toEqual(['selectDeliveryTime', 'selectAddress', 'orderRemark', 'viewItems', 'coupon-select', 'coupon-unavailable', 'coupon-empty'])
   })
 })

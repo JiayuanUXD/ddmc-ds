@@ -1,0 +1,15 @@
+{
+  "coupon-center-header": {
+    "redeem-input-height": {
+      "$type": "dimension",
+      "$value": "54px",
+      "$description": "Figma kBnCmJtYP9Z5XeuHcjljPt 888:112404，优惠券兑换抽屉输入框高度54px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券页头·兑换输入框高度",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

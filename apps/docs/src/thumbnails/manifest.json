@@ -45,7 +45,7 @@
     "fillsScreen": false
   },
   "Button": {
-    "width": 52,
+    "width": 53,
     "height": 26,
     "fillsScreen": false
   },
@@ -66,7 +66,7 @@
   },
   "CartExchange": {
     "width": 372,
-    "height": 166,
+    "height": 176,
     "fillsScreen": false
   },
   "CartFloatingActions": {
@@ -90,7 +90,7 @@
     "fillsScreen": false
   },
   "CartGiftCard": {
-    "width": 317,
+    "width": 322,
     "height": 40,
     "fillsScreen": false
   },
@@ -176,27 +176,27 @@
   },
   "CouponCard": {
     "width": 372,
-    "height": 111,
+    "height": 99,
     "fillsScreen": false
   },
   "CouponCenterFooter": {
     "width": 390,
-    "height": 60,
+    "height": 58,
     "fillsScreen": false
   },
   "CouponCenterHeader": {
     "width": 390,
-    "height": 147,
+    "height": 132,
     "fillsScreen": false
   },
   "CouponCenterList": {
     "width": 390,
-    "height": 401,
+    "height": 486,
     "fillsScreen": false
   },
   "CouponList": {
     "width": 372,
-    "height": 123,
+    "height": 120,
     "fillsScreen": false
   },
   "DeliveryTimeSheet": {
@@ -244,18 +244,43 @@
     "height": 44,
     "fillsScreen": false
   },
+  "FrenzyCountdown": {
+    "width": 74,
+    "height": 14,
+    "fillsScreen": false
+  },
   "FrenzyDealList": {
     "width": 390,
-    "height": 303,
+    "height": 313,
+    "fillsScreen": false
+  },
+  "FrenzyFlashSale": {
+    "width": 372,
+    "height": 213,
     "fillsScreen": false
   },
   "FrenzyHeroHeader": {
     "width": 390,
-    "height": 412,
+    "height": 347,
+    "fillsScreen": false
+  },
+  "FrenzyMindPrice": {
+    "width": 372,
+    "height": 168,
     "fillsScreen": false
   },
   "FrenzyPriceTag": {
     "width": 241,
+    "height": 16,
+    "fillsScreen": false
+  },
+  "FrenzyProductCard": {
+    "width": 357,
+    "height": 118,
+    "fillsScreen": false
+  },
+  "FrenzySectionTitle": {
+    "width": 371,
     "height": 16,
     "fillsScreen": false
   },
@@ -275,7 +300,7 @@
     "fillsScreen": false
   },
   "GuideBubble": {
-    "width": 93,
+    "width": 94,
     "height": 23,
     "fillsScreen": false
   },
@@ -330,12 +355,12 @@
     "fillsScreen": true
   },
   "InfiniteScroll": {
-    "width": 47,
-    "height": 13,
+    "width": 49,
+    "height": 12,
     "fillsScreen": false
   },
   "IngredientBadge": {
-    "width": 82,
+    "width": 83,
     "height": 18,
     "fillsScreen": false
   },
@@ -365,7 +390,7 @@
     "fillsScreen": false
   },
   "Menu": {
-    "width": 130,
+    "width": 132,
     "height": 128,
     "fillsScreen": false
   },
@@ -481,12 +506,17 @@
   },
   "PaySuccessBenefits": {
     "width": 390,
-    "height": 295,
+    "height": 309,
     "fillsScreen": false
   },
   "PaySuccessHeader": {
     "width": 390,
     "height": 273,
+    "fillsScreen": false
+  },
+  "PaymentResultContent": {
+    "width": 390,
+    "height": 674,
     "fillsScreen": false
   },
   "Pressable": {
@@ -505,7 +535,7 @@
     "fillsScreen": false
   },
   "PriceTextTag": {
-    "width": 227,
+    "width": 232,
     "height": 16,
     "fillsScreen": false
   },
@@ -596,7 +626,7 @@
   },
   "PromoGatherHeader": {
     "width": 390,
-    "height": 229,
+    "height": 199,
     "fillsScreen": false
   },
   "QualityChannelFeed": {
@@ -631,7 +661,7 @@
   },
   "ReviewFilterHeader": {
     "width": 390,
-    "height": 193,
+    "height": 237,
     "fillsScreen": false
   },
   "RichTextDetail": {
@@ -750,7 +780,7 @@
     "fillsScreen": false
   },
   "StatusBar": {
-    "width": 314,
+    "width": 313,
     "height": 14,
     "fillsScreen": false
   },
@@ -805,7 +835,7 @@
     "fillsScreen": false
   },
   "Tag": {
-    "width": 42,
+    "width": 43,
     "height": 28,
     "fillsScreen": false
   },
@@ -815,7 +845,7 @@
     "fillsScreen": false
   },
   "TitleTag": {
-    "width": 268,
+    "width": 272,
     "height": 13,
     "fillsScreen": false
   },

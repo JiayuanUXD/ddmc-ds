@@ -16,7 +16,9 @@
 /** 页头、页脚、操作栏：按楼层名的结尾判断。现有 21 个页面里 28 个这类楼层，没有一个在同一块面板里出现超过一次。 */
 const SINGLETON_SUFFIX = /(Header|Footer|SettleBar|PayBar|ActionBar|TabBar|InputBar)$/
 
-export function isSingletonBlock(blockType: string): boolean {
+export function isSingletonBlock(blockType: string, props?: Record<string, unknown>): boolean {
+  // 会场region=floors仅输出商品楼层，没有导航；固定导航仍按页头检查重复。
+  if (blockType === 'FrenzyHeroHeader' && props?.region === 'floors') return false
   return SINGLETON_SUFFIX.test(blockType)
 }
 

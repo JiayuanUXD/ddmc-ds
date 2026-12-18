@@ -16,6 +16,7 @@ export const searchProductCardContract = defineContract({
     unit: z.string().optional().meta({ label: '单位' }),
     originPrice: z.string().optional().meta({ label: '原价' }),
     priceTone: z.enum(['default', 'member']).optional().meta({ label: '价格类型' }),
+    promotionLabel: z.string().optional().meta({label:'促销标签，复用Tag'}),
     orderCount: z.string().optional().meta({ label: '购买人数' }),
     badge: badgeDataSchema.optional().meta({ label: '加购角标' }),
   }),

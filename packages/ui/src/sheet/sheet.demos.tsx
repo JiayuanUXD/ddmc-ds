@@ -59,4 +59,12 @@ export const demos: Demo[] = [
       </DeviceProvider>
     ),
   },
+  { name: 'compact', label: '紧凑选券面板·定位说明', render: () => <DeviceProvider>
+    <Sheet visible title="优惠券" height="max70" headerVariant="compact" leadingLabel="优惠说明" onLeadingPress={() => document.getElementById('compact-sheet-guidance')?.scrollIntoView({ block: 'start', behavior: 'smooth' })} onClose={() => {}}>
+      <div className="flex flex-col gap-12 p-12">
+        {Array.from({ length: 20 }, (_, index) => <p key={index} className="type-standard-14">优惠券 · 第 {index + 1} 张</p>)}
+        <p id="compact-sheet-guidance" className="type-standard-14 text-secondary">优惠说明：每张券的门槛、有效期与适用商品以券面说明为准。</p>
+      </div>
+    </Sheet>
+  </DeviceProvider> },
 ]

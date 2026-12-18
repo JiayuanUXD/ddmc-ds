@@ -1,0 +1,53 @@
+{
+  "payment-benefit-bar": {
+    "background": {
+      "$type": "color",
+      "$value": "rgba(254,247,242,0.1)",
+      "$description": "按规则推出（源稿 Figma 6dksV464M6HmGrNFG2Q52m 4404:61216 标注活动屏蔽暗黑模式，保持浅色半透明底色），夜间不变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "买返背景",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.18)",
+      "$description": "按规则推出（源稿 Figma 6dksV464M6HmGrNFG2Q52m 4404:61216 标注活动屏蔽暗黑模式，保持浅色半透明描边），夜间不变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "买返描边",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "notice-amount": {
+      "$type": "color",
+      "$value": "{color.rank-gold.300}",
+      "$description": "按规则推出（Figma 6dksV464M6HmGrNFG2Q52m 4404:61240，复用现有金色 300 且活动屏蔽暗黑模式），夜间不变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开卡返现金额",
+          "provisional": true,
+          "darkBasis": "rule",
+          "darkSpecOverride": "#E3CA9E → #735520"
+        }
+      }
+    },
+    "notice-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$description": "按规则推出（Figma 6dksV464M6HmGrNFG2Q52m 4404:61243，活动屏蔽暗黑模式沿用金色 800），夜间不变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "去看看按钮文字",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    }
+  }
+}

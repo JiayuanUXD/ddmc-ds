@@ -1,110 +1,79 @@
-# 优惠券卡片（CouponCard）使用规则
+# 优惠券卡片（CouponCard）
 
 ## 组件状态：draft
 
-按 P3-R25 四条逐条列事实（接手 T3，2026-10-01；只写仓库里能核实的内容）：
-- (a) API：符合。回调 `onButtonPress`、`onScopePress` 可选、没有载荷（`CouponCard.tsx:34`–`:35`），是 CONVENTIONS §2 列举的写法；枚举 `type`（member/regular）、`button`（use/claim/expand/none）都是英文键；
-- (b) 视觉证据：没有逐项对照表（`docs/superpowers/reports/` 下没有本组件的「属性｜设计取值｜设计变量｜解析值｜是否一致」表）；本文件「决策：两处布局细节做了简化」「视觉规范」写了两处简化与已还原的取值；阶段 1 验收记录 `docs/superpowers/reports/2026-09-25-phase1-acceptance.md:185` 把「去掉按钮列负外边距叠压」列为已知视觉差异；
-- (c) 示例：契约变体 4 个（regular-use、regular-claim、member-use、member-expanded），示例 4 个（`coupon-card.demos.tsx:9`、`:27`、`:43`、`:62`），一一对应；`button="none"` 没有变体也没有示例；
-- (d) 测试：点击——本组件自身没有（`onButtonPress` 只有 `packages/biz/test/components.test.tsx:108` 的静态渲染检查；CouponList 的 `packages/blocks/test/browser/blocks.test.tsx:376`、`:393` 经由本组件点到「去使用」与「使用范围」）；键盘——`packages/biz/test/browser/components.test.tsx:95`（Tab + Enter 触发 `onScopePress`），`onButtonPress` 没有键盘测试；
-- 转为 stable 的条件：补逐项对照表；补 `onButtonPress` 在本组件层面的点击与键盘测试。
+保留草稿，等待设计负责人外观审核；正式截图只能在 Apple 芯片 Mac 生成。本轮在 Intel Mac 做本地浏览器检查，不替代正式截图验收。转 stable 需要负责人批准。
 
 ## 什么时候用
 
-优惠面板、优惠券列表等展示一张可领取/可使用的优惠券时使用。
+复用一张完整优惠券：我的优惠券、领券列表、首页优惠券弹窗、提单选券。列表组合使用 CouponList。商品促销小标签使用 Tag。
 
-## 什么时候不用
+本轮核对来源：Figma usBvCSYldbv2uJ3lINQbgm 4132:15965、4132:16013（通用券收起/展开）、4409:19535（大字）、4106:22590（七种价值区）、4109:22971（信息戳）、5982:37550（紧凑弹窗）、5927:33095（新提单页，替代早前6009:17136样式）。
 
-- 商品卡片上的"满30减2"小标签 → 用 `标签`（尚未迁移）
-- 结算页的优惠抵扣行 → 用价格明细行
+## 结构与复用
 
-## 变体选择
+- 保留既有 CouponCard API，新增 kind、scene、status 等可选字段；默认仍是普通满减券。
+- kind：reduction 满减、discount 折扣、gift 赠品、delivery 配送、exchange 兑换、packaging 包装、hidden 隐藏面额。
+- type 为会员身份，与券型独立。memberBadge 只在会员券显示。
+- scene：standard 通用券；popup 紧凑券，省略范围行与去使用箭头；checkout 提单券，复用 SelectButtonOption，使用 checkbox 多选语义。所有券型（含会员券）统一使用默认绿色选中图标，不按会员身份切换为金色。
+- 复用 Button、Icon、OptionalPressable、SelectButtonOption；示例通过 DeviceProvider 提供设备环境。所有颜色、尺寸和文字样式使用变量。券卡根节点固定 `data-theme="light"`，复用库内嵌套浅色主题：券面、文字、按钮、角标、信息戳、叠层及展开详情均保持浅色外观，外层页面背景继续跟随页面主题，不在组件中判断主题。
+- 金额不带货币符号；折扣不带“折”。金额默认36号，不按三位数触发缩小；含货币符号或折字的整行超过可用宽度时，依次尝试32、28，最低28。字体加载、金额或容器宽度变化后从36重新测量；文本券用24号标题字。长标题自然换行，不省略、不限制行数。
+- 面额区102；紧凑弹窗的面额区88（隐藏面额保留102）；标准券最小高99；紧凑券最小高74；提单复用标准券面最小高99（支付标签额外增加26）。内容可自然增高，不截断使用条件。范围分隔线贯穿右侧区域；说明区为操作预留宽度，操作垂直居中于整个券面。范围文字和箭头共用一个按钮的44热区，避开操作按钮，券面不裁切热区。
+- count 大于1显示张数和底部叠层；stackable 优先显示“可叠加”。两者不改变实际可选数量。
+- 已膨胀及历史状态使用从设计稿导出的完整信息戳；隐藏面额使用原稿标志。装饰图不替代动态文案。
 
-| 场景 | type | button |
-|------|------|--------|
-| 绿卡会员专享券，已领取 | `member`（金色） | `use`；可膨胀时 `expand` |
-| 普通券已领取 | `regular`（红色，默认） | `use`（默认） |
-| 普通券待领取 | `regular` | `claim` |
+内部子元素位于 `parts.tsx`：CouponValue、CouponInfo、CouponAction、CouponScope、CouponDetails、CouponCorner、CouponStatusStamp、CouponStack、CouponCheckoutCorners。它们不作为新业务组件注册；整券组合这些内部零件。审阅入口 `/coupon-review.html` 仅展示注册组件示例和四个正式页面配置，不进入文档站生产入口。
 
-## 关键 Props
+提单沿用普通红色、会员金色券面及白色说明区；选择控件始终使用绿色。支付标签复用 Tag 的20档与信息蓝语义色；最优券使用原稿两侧SVG折角，中间文案为“本单最优”。不可用原因单独排在券下，浅红底原稿#FFF9F9按ΔE2000=1.8624吸附到既有错误浅底#FFF5F5。旧 shippingOnly 参数仅保留显式兼容，最新提单页通过门槛文字表达免配送费，不传该旧角标。
 
-- `amount`：面额数字，不要自己带 ¥（组件已渲染）
-- `remainingHint`：临期提醒（如 "剩 3 天"），红色显示在有效期前
-- `expanded`：左上角"已膨胀"印章，仅会员券使用
-- `scope`：传入时该行可点击，触发 `onScopePress`；不传则不渲染这一行
-- "使用范围"行与右侧按钮都用 `Pressable`（原生 `<button>`），键盘 Tab 能聚焦、Enter/Space 能触发，
-  不是手写 `role="button"` 的 div
+## 交互
 
-## 决策：两处布局细节做了简化（fix round 1 复核后维持）
+scopeDetails 与 onScopeChange 同时提供时，非受控范围行可自行展开/收起；scopeExpanded 为受控值时通过 onScopeChange({ expanded }) 更新。onScopePress 保留原有外部详情入口。有内联详情时只触发 onScopeChange，不同时触发外部入口；示例必须提供真实 scopeDetails，不用范围文案补作详情。提单支持同一范围行展开/收起券下详情；弹窗不展示券下详情。不提供回调时为不可交互文本。
 
-以下两处细节是有意简化，均非任何已知测试覆盖的行为，评审已确认可以接受：
+onButtonPress 可选；缺席时显示相同外观但不进入键盘顺序。status 为 used/expired/voided 时隐藏操作，展示对应信息戳。unavailableReason 隐藏操作及勾选，保留不可用原因。selected 由调用方控制，onSelect({ checked }) 上报变化。
 
-1. **"使用范围"分隔线不延伸到按钮下方**：要让分隔线视觉上延伸到按钮列下面，得用负外边距
-   （右 -69px + 右内边距 78px）；`69`/`78` 都不在 `dimension` 阶梯里，且这只影响分隔线右端在按钮下方
-   露出的几像素。本组件用信息列（`flex-1`）与按钮列（`shrink-0`）两个普通 flex 兄弟节点，分隔线
-   在信息列边界处结束。
-2. **"立即领取"按钮不固定 `w-[69px]`**：同样是因为不需要跟第 1 条的负外边距布局对齐，
-   改为跟"去使用""立即膨胀"一样按内容撑开宽度。
+29 个契约变体与示例一一对应；示例中的领取会变为去使用，膨胀后显示信息戳，去使用展示适用商品区域，范围行能展开，提单可勾选。示例商品为演示数据，不代表真实适用清单。
 
-如果后续设计明确要求这两处必须像素级还原，应先在 `packages/tokens/src/component/coupon-card.json`
-补充对应的组件值，而不是在组件里写死数值。
+## 使用边界
 
-## 视觉规范（含 fix round 1 补齐的三处还原）
+组件展示调用方传入的有效期和剩余提示，不自行推算优惠资格、最优券、限选张数、业务倒计时或排序。包装费券出现位置与叠加规则由页面/业务配置决定。独立凑单活动说明与整页业务流程不属于整券组件。
 
-- 会员券（金色系）与普通券（红色系）的描边、分隔线、背景渐变、按钮渐变全部来自
-  `packages/tokens/src/component/coupon-card.json` 登记的组件值，具体取值与登记理由见该文件
-- 渐变已还原设计稿原始的斜向角度与真实色标位置（`member-bg`/`regular-bg` 的 -1.07deg/-0.91deg、
-  `member-button-bg` 的 92.53deg、`cta-bg`/`expand-bg` 的 -70.14deg/-70.66deg），
-  不再统一按构建默认的 90deg 简化，具体取值见 `packages/tokens/src/component/coupon-card.json`
-- 面额区固定宽度 102px（`coupon-card.amount-width`），是卡片核心的分栏结构尺寸
-- **卡片/信息区最小高度**：面额区与信息区外层都引用 `coupon-card.panel-min-height`（99px），信息区
-  里标题/剩余提示/说明这一段（不含"使用范围"）引用 `coupon-card.content-min-height`（71px），
-  两层嵌套结构保证有无"使用范围"/"说明"的卡片在列表里高度一致
-- **"已膨胀"印章旋转**：`coupon-card.stamp-rotation` 登记为不带单位的 `number`（-18.5，DTCG 没有
-  角度 `$type`），组件里用 `rotate(calc(var(--coupon-card-stamp-rotation) * 1deg))` 换算成角度，
-  参照 `sheet.max-height`（`packages/tokens/src/component/sheet.json`）的先例
-- **"立即膨胀"按钮的箭头贴图**：`assets/expand-arrow.svg`（来自设计导出的「膨胀箭头」），
-  尺寸/偏移登记为 `coupon-card.expand-arrow-{width,height,left}`，按钮固定高度
-  `coupon-card.expand-height`（26px，其余两个按钮由内边距撑开）
+## 维护约束
 
-## 常见误用
-
-- 普通券传 `memberBadge` → 绿卡角标只用于会员券
-- `amount` 里带 "¥" → 组件已经渲染 ¥
-- 需要"去使用"以外的按钮态时忘记传 `button` → 默认是 `use`
-
-## 可替代组件
-
-无
-
-## 示例
-
-```tsx
-import { CouponCard } from '@ddmc-ds/biz'
-
-<CouponCard
-  type="member"
-  amount="8"
-  threshold="满 55 元使用"
-  title="正大品牌会员券"
-  memberBadge
-  expiry="有效期至 2026-08-31 23:59"
-  note="已膨胀"
-  expanded
-  scope="限指定商品可用"
-  onButtonPress={useCoupon}
-  onScopePress={showScope}
-/>
-```
+修正已膨胀示例仍显示立即膨胀的状态矛盾；恢复贯穿右区的范围分隔线；补齐长标题换行、三位金额、历史状态、无按钮和提单勾选示例。操作按钮使用公共 Button 的 coupon / coupon-large 尺寸，不在券卡中重画按钮。契约示例数据与数据类型放在纯 .ts 文件中，避免工具包引入 React 渲染模块。新登记的尺寸均为组件变量，未修改原始色板和语义值。既有暂未使用变量保留，以免降低普查覆盖率。
 
 ## 已登记、尚未使用的设计变量
 
-下面这条组件值登记在 `packages/tokens/src/component/coupon-card.json`，本组件按上面「决策：两处布局细节做了简化」没有还原它对应的布局，实现里没有用到，所以本页「设计变量」一节（只列实现真正用到的）里没有它。保留是因为最新代理普查（`governance/census/2026-09-26-proxy-5/`）里间距 78 只靠它精确命中，删掉设计变量覆盖率就会下降；以后要像素级还原时直接引用。2026-10-09 舍弃文档站「设计变量 · 组件值」页时整理（原来只有那个页面列得出它）。
+这些是此次复用公共按钮、原稿信息戳之后不再直接消费的原有组件值。保留登记并说明用途，未擅自降低普查覆盖率；正式清理须按变量替代与覆盖率规则处理。
 
-| 设计变量 | 取值 | 出处 | 为什么保留 |
-|---|---|---|---|
-| `coupon-card.content-padding-right-with-button` | `78px` | 优惠券卡片带按钮时信息区的右内边距 78px（Figma AJikPirZmrpaP59L6Gqhnn 25708:144224） | 普查间距 78（1 次）只靠它覆盖 |
+| 设计变量 | 取值 | 当前用途与保留原因 |
+|---|---|---|
+| `coupon-card.button-text` | `12px/14px · 字重 500` | 按钮已复用 Button 的 label-md；该值保留为原有组件变量。 |
+| `coupon-card.content-padding-right-with-button` | `78px` | 改为弹性说明区与独立操作区；普查间距78仅由本值覆盖。 |
+| `coupon-card.expand-height` | `26px` | 公共 Button coupon 尺寸高26；保留原膨胀按钮的登记值。 |
+| `coupon-card.stamp-color` | `#F0CB72` | 信息戳改用原稿完整切图，本值保留原有印章颜色记录。 |
+| `coupon-card.stamp-rotation` | `-18.5` | 信息戳切图已包含旋转，本值保留原有角度记录。 |
+| `coupon-card.stamp-size` | `40px` | 使用原稿切图画框尺寸，保留原绘制印章的直径记录。 |
+| `coupon-card.best-offer-bg` | `#FF8D8E 12.274% → #FF3133 93.019%` | 旧提单角标渐变已由新折角渐变替代，保留原有取值覆盖记录。 |
+| `coupon-card.stackable-corner-rotation` | `-45` | 新提单可叠加回归券内右上角标，保留旧斜角登记值。 |
+| `coupon-card.stackable-corner-text` | `9px/10px · 字重 400` | 新提单不使用旧斜角文字，保留原登记值。 |
 
-## 全圆角统一（2026-10-19）
+## 待膨胀券双操作
 
-固定尺寸的胶囊/圆形位置统一使用 `radius.full`，保持其尺寸、颜色、布局与非对称圆角不变。具体适用位置见组件实现。
+`button="expand"` 同时展示上方「立即膨胀」与下方「去使用」，均复用库内 Button。上方发 `onButtonPress`，下方独立发 `onUsePress`，直接使用不代表已膨胀。双按钮视觉间距按 Figma 为6px，整体在99px券身内居中；标准按钮各69×26px。上按钮44px热区向上扩展，下按钮向下扩展，不以增加视觉间距解决热区问题；范围行与虚线贯穿右侧，箭头留在最右；下方使用按钮的扩展热区宽44px，为右侧详情箭头留出可点击区域。膨胀结果由调用方写回 `expanded` 与 `button="use"`；未绑定的操作按库规范只展示。设计来源：4127:40773 双按钮功能区。
+
+范围虚线独立于功能区，不因膨胀双按钮或状态戳截短。历史状态戳使用原始Figma节点透明导出，保留线条在透明区域可见；不使用带白底的截图充当切图。
+
+数量与可叠加角标均具备常规粉与会员金，契约示例分别展示。信息戳零件提供已膨胀、已使用、已失效、已作废四种；券面已膨胀仍沿用左侧裁切位置，复用同一素材与零件。
+
+会员角标为纯浅金底，复用已有promo-bar.gold-chip-bg的浅色取值，不使用面额渐变。颜色核对：Figma usBvCSYldbv2uJ3lINQbgm 4111:23181、4111:23179（常规粉），4113:15180、4113:15182（会员金）。
+
+金额排版由内部CouponAmount测量整行（含货币符号/折）的实际宽度。候选字号为36、32、28，32档使用专属排版变量；不按位数判断，不使用24或CSS缩放。ResizeObserver与字体加载事件会重新从36档检查，容器变宽能恢复默认。
+
+32档金额字体为无颜色的排版值，浅深色共用；dark文件按库规则只登记颜色类值。
+
+金额行先用满面额区（不受门槛文字9px左右边距挤压），再判断是否溢出。标准102px面额区下，三位、能放下的四位金额均保持36；示例10000在32可放下、88888在28可放下。门槛与图形内容沿用原边距。
+
+主题边界（用户 2026-12-14 确认）：优惠券本体没有暗黑模式；页面背景跟随主题，整张券包括详情、不可用原因、角标与叠层固定浅色。沿用库内嵌套主题能力，不改全局语义值、不删除既有夜间变量，也不影响其他组件对这些变量的引用。
+
+`scene="gather"` 是优惠券入口凑单页的紧凑券，复用面额和说明子元素，最小高度85px（`Figma usBvCSYldbv2uJ3lINQbgm 5214:41752`）；长标题和有效期仍自然撑高。不会改变standard、popup或checkout场景。历史券的面额、标题、有效期与范围均使用禁用文字色，会员标识使用库内灰色素材；失效戳不遮断详情虚线。

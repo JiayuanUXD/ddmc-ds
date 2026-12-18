@@ -1,13 +1,17 @@
-import React from 'react'
+import React, { useState } from 'react'
+import type { z } from 'zod'
+import type { BlockContext } from '../define.js'
+import { CouponRedeemSheet } from './CouponRedeemSheet.js'
 import { vars } from '@ddmc-ds/tokens'
 import { OptionalPressable } from '@ddmc-ds/ui'
 import { HeaderIconButton } from '../header-parts.js'
 import { defineBlock } from '../define.js'
-import { couponCenterHeaderDef } from './coupon-center-header.contract.js'
+import { couponCenterHeaderDef, couponCenterHeaderProps } from './coupon-center-header.contract.js'
 
-export const couponCenterHeaderBlock = defineBlock({
-  ...couponCenterHeaderDef,
-  render: (props, ctx) => {
+function CouponCenterHeaderView({ props, ctx }: { props: z.infer<typeof couponCenterHeaderProps>; ctx: BlockContext<NonNullable<typeof couponCenterHeaderDef.events>> }) {
+    const [redeemOpen, setRedeemOpen] = useState(props.defaultRedeemOpen ?? false)
+    const redeemSubmit = ctx.handler('redeemSubmit')
+    const onHistoryTabChange = ctx.handler('historyTabChange')
     const onBack = ctx.handler('back')
     const onRedeemPress = ctx.handler('redeemPress')
     const onTabChange = ctx.handler('tabChange')
@@ -15,9 +19,9 @@ export const couponCenterHeaderBlock = defineBlock({
 
     return (
       <div className="flex flex-col bg-page">
-        <div className="bg-card flex flex-col" style={{ paddingTop: vars.statusBar.height }}>
+        <div className="bg-card flex flex-col" style={{ paddingTop: vars.size['44'] }}>
           <div
-            className="flex items-center justify-between"
+            className="relative flex items-center justify-between"
             style={{
               height: vars.size['44'],
               paddingLeft: vars.space['3'],
@@ -26,18 +30,23 @@ export const couponCenterHeaderBlock = defineBlock({
           >
             <HeaderIconButton label="返回" icon="Left 2" onPress={onBack && (() => onBack())} />
 
-            <span className="type-header-16 text-primary">{props.title}</span>
+            <span className="pointer-events-none absolute inset-x-0 text-center type-header-16 text-primary">{props.title}</span>
 
-            <OptionalPressable
-              onPress={onRedeemPress && (() => onRedeemPress())}
+            {props.mode !== 'history' && <OptionalPressable data-part="coupon-redeem-entry"
+              onPress={() => { setRedeemOpen(true); onRedeemPress?.() }}
               className="hit-area-min-s relative flex shrink-0 items-center justify-center text-center type-standard-14 text-brand cursor-pointer"
             >
               {props.redeemText}
-            </OptionalPressable>
+            </OptionalPressable>}
           </div>
         </div>
 
-        <div
+        {props.mode === 'history' ? <div role="tablist" aria-label="历史优惠券" className="flex justify-between bg-card" style={{ paddingLeft: vars.tabs.paddingXTwoCol, paddingRight: vars.tabs.paddingXTwoCol }}>
+          {(['used', 'expired'] as const).map(tab => <OptionalPressable key={tab} role="tab" aria-selected={props.historyTab === tab} onPress={onHistoryTabChange && (() => onHistoryTabChange({ tab }))} className={'relative flex h-44 min-w-44 items-center justify-center type-standard-14 ' + (props.historyTab === tab ? 'text-brand' : 'text-primary')}>
+            {tab === 'used' ? '已使用' : '已失效'}
+            {props.historyTab === tab && <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-brand" />}
+          </OptionalPressable>)}
+        </div> : <div
           className="flex items-center justify-between"
           style={{
             paddingLeft: vars.space['12'],
@@ -47,7 +56,7 @@ export const couponCenterHeaderBlock = defineBlock({
         >
           <div className="flex items-center" style={{ gap: vars.space['18'] }}>
             <OptionalPressable
-              onPress={onTabChange && (() => onTabChange({ tab: 'unused' }))}
+              onPress={props.activeTab !== 'unused' && onTabChange ? (() => onTabChange({ tab: 'unused' })) : undefined}
               className={`flex items-center justify-center text-center cursor-pointer ${
                 props.activeTab === 'unused' ? 'type-header-14 text-primary' : 'type-standard-14 text-tertiary'
               }`}
@@ -57,7 +66,7 @@ export const couponCenterHeaderBlock = defineBlock({
             </OptionalPressable>
 
             <OptionalPressable
-              onPress={onTabChange && (() => onTabChange({ tab: 'history' }))}
+              onPress={props.activeTab !== 'history' && onTabChange ? (() => onTabChange({ tab: 'history' })) : undefined}
               className={`flex items-center justify-center text-center cursor-pointer ${
                 props.activeTab === 'history' ? 'type-header-14 text-primary' : 'type-standard-14 text-tertiary'
               }`}
@@ -73,10 +82,16 @@ export const couponCenterHeaderBlock = defineBlock({
           >
             {props.helpText}
           </OptionalPressable>
-        </div>
+        </div>}
+        {props.mode !== 'history' && <CouponRedeemSheet visible={redeemOpen} onClose={() => setRedeemOpen(false)} onSubmit={redeemSubmit}
+          status={props.redemptionStatus} message={props.redemptionMessage} responseVersion={props.redemptionVersion} />}
       </div>
     )
-  },
+}
+
+export const couponCenterHeaderBlock = defineBlock({
+  ...couponCenterHeaderDef,
+  render: (props, ctx) => <CouponCenterHeaderView props={props} ctx={ctx} />,
 })
 
 export default couponCenterHeaderBlock
