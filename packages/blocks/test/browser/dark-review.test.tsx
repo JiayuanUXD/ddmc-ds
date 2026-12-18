@@ -146,7 +146,12 @@ describe('购物车商品行与结算栏（Figma J8ggVhfJYKHceGctw21hOo 505:2879
     expect(colorOf(byText(block, '崇明生态草莓 500g 精装盒'))).toBe(rgb('#F9F9F9'))
     expect(colorOf(byText(block, '500g/盒'))).toBe(rgb('#999999'))
     expect(colorOf(byText(block, '29.9'))).toBe(rgb('#FF3133'))
-    expect(bgOf(block.querySelector('[role="checkbox"][aria-checked="true"] span.rounded-full, [aria-checked="true"] span.rounded-full')!)).toBe(rgb('#00B740'))
+    const markImg = block.querySelector<HTMLImageElement>('[role="checkbox"][aria-checked="true"] img, [aria-checked="true"] img')!
+    await expect.poll(() => markImg.complete && markImg.naturalWidth > 0).toBe(true)
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 24
+    canvas.getContext('2d')!.drawImage(markImg, 0, 0)
+    expect(`rgb(${canvas.getContext('2d')!.getImageData(6, 12, 1, 1).data.slice(0, 3).join(', ')})`).toBe(rgb('#00B740'))
   })
 
   it('505:29191 结算栏底 #1F1F1F；505:29194「全选」#F9F9F9；510:29814 未选中的全选按钮描边 #999999（checkbox 规则）；505:29216 去结算按钮的红色渐变不变', async () => {

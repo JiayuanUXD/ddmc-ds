@@ -23,13 +23,13 @@ function PromoGatherHeaderView({ props, ctx }: { props: z.infer<typeof promoGath
     const details = ctx.handler('detailsPress'), gift = ctx.handler('giftPress')
     return <div ref={motion.root} className="flex flex-col bg-card" data-part="gather-header" data-collapsed={motion.collapsed}>
       <div style={{ paddingTop: vars.size['44'] }}>
-        <div data-part="gather-search" className="flex items-center gap-9 px-9 pt-3 pb-6">
-          <OptionalPressable aria-label="返回" onPress={back && (() => back())} className="hit-area-min-s relative flex size-24 shrink-0 items-center justify-center text-primary"><Icon name="Left 2" size={24} /></OptionalPressable>
+        <div data-part="gather-search" className="flex items-center gap-9 pl-9 pr-12 pt-3 pb-6">
+          <OptionalPressable aria-label="返回" onPress={back && (() => back())} className="hit-area-min-s relative flex size-24 shrink-0 items-center justify-center text-center text-primary"><Icon name="Left 2" size={24} /></OptionalPressable>
           <OptionalPressable aria-label={props.searchPlaceholder} onPress={search && (() => search())} className="hit-area-min-y relative flex h-32 min-w-0 flex-1 items-center gap-6 rounded-full bg-card px-9 text-left" style={{ boxShadow: 'inset 0 0 0 ' + vars.size['1'] + ' ' + vars.color.brand.default }}>
             <Icon name="Search" size={16} className="icon-tertiary" /><span className="truncate type-standard-14 text-tertiary">{props.searchPlaceholder}</span>
           </OptionalPressable>
-          <div className="flex shrink-0 items-center">
-            <OptionalPressable aria-label="购物车" onPress={cart && (() => cart())} className="hit-area-min-y relative flex size-24 shrink-0 items-center justify-center text-primary"><Icon name="Cart2" size={24} />{props.cartBadge && <Badge {...props.cartBadge} size="small" className="absolute bottom-12 left-10" />}</OptionalPressable>
+          <div className="ml-3 flex shrink-0 items-center">
+            <OptionalPressable aria-label="购物车" onPress={cart && (() => cart())} className="hit-area-min relative flex size-24 shrink-0 items-center justify-center text-center text-primary"><Icon name="Cart2" size={24} />{props.cartBadge && <Badge {...props.cartBadge} size="small" className="absolute bottom-12 left-10" />}</OptionalPressable>
             <GatherSummary shown={motion.collapsed} part={props.coupon ? 'gather-coupon-summary' : 'gather-promotion-summary'} onPress={motion.restore}
               label={props.coupon ? props.couponUnavailable || props.coupon.status && props.coupon.status !== 'available' ? '不可用券' : '优惠券' : props.promotionExpired ? '活动结束' : props.promoTag}
               background={!props.coupon && props.promotionExpired ? vars.color.bg.page : props.coupon?.type === 'member' && !props.couponUnavailable ? vars.promoBar.goldChipBg : vars.color.status.errorSubtle}
@@ -61,14 +61,14 @@ function PromoGatherHeaderView({ props, ctx }: { props: z.infer<typeof promoGath
       </div>
       {!props.coupon && <div className="px-9">
         {props.categoriesExpanded ? <div className="flex flex-col gap-9 pb-12">
-          <div className="flex h-44 items-center justify-between"><span className="type-header-14 text-primary">全部分类</span><OptionalPressable aria-label="收起全部分类" onPress={expand && (() => expand())} className="flex size-44 items-center justify-center"><Icon name="Close" size={16} /></OptionalPressable></div>
+          <div className="flex h-44 items-center justify-between"><span className="type-header-14 text-primary">全部分类</span><OptionalPressable aria-label="收起全部分类" onPress={expand && (() => expand())} className="flex size-44 items-center justify-center text-center"><Icon name="Close" size={16} /></OptionalPressable></div>
           <div className="grid grid-cols-3 gap-9">{props.categories.map(item => <OptionalPressable key={item.id} onPress={category && (() => category({ id: item.id }))} className={'flex min-h-44 items-center justify-center rounded-6 px-6 ' + (item.id === props.activeCategoryId ? 'bg-brand-subtle type-header-12 text-brand' : 'bg-page type-standard-12 text-primary')}>{item.label}</OptionalPressable>)}</div>
         </div> : <div className="flex h-32 items-center gap-9">
-          <div className="flex min-w-0 flex-1 items-center gap-24 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>{props.categories.map(item => <OptionalPressable key={item.id} onPress={category && (() => category({ id: item.id }))} className={'hit-area-min-y relative shrink-0 ' + (item.id === props.activeCategoryId ? 'type-header-12 text-brand' : 'type-standard-12 text-primary')}>{item.label}</OptionalPressable>)}</div>
-          <OptionalPressable aria-label="展开全部分类" onPress={expand && (() => expand())} className="hit-area-min-e relative flex size-24 shrink-0 items-center justify-center border-l border-divider"><Icon name="Category2" size={16} /></OptionalPressable>
+          <div className="-my-6 flex h-44 min-w-0 flex-1 items-center gap-24 overflow-x-auto py-6" style={{ scrollbarWidth: 'none' }}>{props.categories.map(item => <OptionalPressable key={item.id} onPress={category && (() => category({ id: item.id }))} className={'hit-area-min-e relative shrink-0 ' + (item.id === props.activeCategoryId ? 'type-header-12 text-brand' : 'type-standard-12 text-primary')}>{item.label}</OptionalPressable>)}</div>
+          <OptionalPressable aria-label="展开全部分类" onPress={expand && (() => expand())} className="hit-area-min-e relative flex size-24 shrink-0 items-center justify-center border-l border-divider text-center"><Icon name="Category2" size={16} /></OptionalPressable>
         </div>}
       </div>}
-      <div data-part="gather-sort" className="grid grid-cols-3 gap-9 px-9 py-6">{SORTS.map(item => <OptionalPressable key={item.key} aria-pressed={props.activeSort === item.key} onPress={sort && (() => sort({ sort: item.key }))} className={'hit-area-min-y relative flex h-24 items-center justify-center gap-3 rounded-6 type-standard-12 ' + (props.activeSort === item.key ? 'bg-brand-subtle text-brand' : 'bg-page text-primary')}><span>{item.label}</span><Icon name="Down 2" size={12} /></OptionalPressable>)}</div>
+      <div data-part="gather-sort" className="grid grid-cols-3 gap-9 px-9 py-6">{SORTS.map(item => <OptionalPressable key={item.key} aria-pressed={props.activeSort === item.key} onPress={sort && (() => sort({ sort: item.key }))} className={'hit-area-min-y before:translate-y-10 relative flex h-24 items-center justify-center gap-3 rounded-6 type-standard-12 text-center ' + (props.activeSort === item.key ? 'bg-brand-subtle text-brand' : 'bg-page text-primary')}><span>{item.label}</span><Icon name="Down 2" size={12} /></OptionalPressable>)}</div>
     </div>
 }
 export const promoGatherHeaderBlock = defineBlock({

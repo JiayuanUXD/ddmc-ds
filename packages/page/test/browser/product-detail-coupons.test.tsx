@@ -9,10 +9,12 @@ describe('真实商详页（content/pages/product-detail）：领券后按钮变
     const expand = screen.getByRole('button', { name: '立即膨胀' })
     await expect.poll(() => expand.elements().length).toBe(2)
     const useBefore = screen.getByRole('button', { name: '去使用' }).elements().length
+    const stampsBefore = screen.container.querySelectorAll('img[alt="已膨胀"]').length
 
     await expand.first().click()
     await expect.poll(() => expand.elements().length).toBe(1)
-    expect(screen.getByRole('button', { name: '去使用' }).elements().length).toBe(useBefore + 1)
+    expect(screen.container.querySelectorAll('img[alt="已膨胀"]').length).toBe(stampsBefore + 1)
+    expect(screen.getByRole('button', { name: '去使用' }).elements().length).toBe(useBefore)
   })
 })
 
@@ -33,8 +35,9 @@ describe('真实商详页：「去使用」跳转到分类页', () => {
     await expect.poll(() => expand.elements().length).toBe(2)
     const before = screen.getByRole('button', { name: '去使用' }).elements().length
     await expand.first().click()
+    await expect.poll(() => expand.elements().length).toBe(1)
     const use = screen.getByRole('button', { name: '去使用' })
-    await expect.poll(() => use.elements().length).toBe(before + 1)
+    expect(use.elements().length).toBe(before)
     await use.first().click()
     await expect.poll(() => screen.container.ownerDocument.body.textContent?.includes('将跳转到 category')).toBe(true)
   })

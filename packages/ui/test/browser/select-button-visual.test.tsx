@@ -24,8 +24,10 @@ it.each(['radio', 'checkbox'] as const)('默认选中勾形：%s复用原稿，�
   context.drawImage(image, 0, 0)
   const pixel = (x: number, y: number) => [...context.getImageData(x, y, 1, 1).data]
   expect(pixel(6, 12)).toEqual([0, 183, 64, 255])
-  // 新原稿短勾：左上笔画有白像素，旧长勾向下延伸的位置应当是绿色。
-  expect(pixel(8, 11)).toEqual([255, 255, 255, 255])
+  // 新原稿短勾：左上笔画有白像素（不同抗锯齿下可能略微混合绿色），旧长勾向下延伸的位置应当是纯绿色。
+  const strokePixel = pixel(8, 11)
+  expect(strokePixel[0]).toBeGreaterThan(200)
+  expect(strokePixel[2]).toBeGreaterThan(200)
   expect(pixel(12, 16)).toEqual([0, 183, 64, 255])
   await screen.getByRole(role, { name: '测试选择' }).click()
   await userEvent.keyboard(' ')

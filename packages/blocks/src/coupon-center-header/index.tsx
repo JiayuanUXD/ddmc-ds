@@ -42,7 +42,7 @@ function CouponCenterHeaderView({ props, ctx }: { props: z.infer<typeof couponCe
         </div>
 
         {props.mode === 'history' ? <div role="tablist" aria-label="历史优惠券" className="flex justify-between bg-card" style={{ paddingLeft: vars.tabs.paddingXTwoCol, paddingRight: vars.tabs.paddingXTwoCol }}>
-          {(['used', 'expired'] as const).map(tab => <OptionalPressable key={tab} role="tab" aria-selected={props.historyTab === tab} onPress={onHistoryTabChange && (() => onHistoryTabChange({ tab }))} className={'relative flex h-44 items-center type-standard-14 ' + (props.historyTab === tab ? 'text-brand' : 'text-primary')}>
+          {(['used', 'expired'] as const).map(tab => <OptionalPressable key={tab} role="tab" aria-selected={props.historyTab === tab} onPress={onHistoryTabChange && (() => onHistoryTabChange({ tab }))} className={'relative flex h-44 min-w-44 items-center justify-center type-standard-14 ' + (props.historyTab === tab ? 'text-brand' : 'text-primary')}>
             {tab === 'used' ? '已使用' : '已失效'}
             {props.historyTab === tab && <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-brand" />}
           </OptionalPressable>)}

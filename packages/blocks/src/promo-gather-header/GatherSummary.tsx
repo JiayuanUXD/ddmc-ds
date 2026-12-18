@@ -23,7 +23,7 @@ export function GatherSummary({ shown, label, part, background, color, onPress }
   }, [])
   return <div data-part="gather-summary-slot" data-shown={shown} aria-hidden={!shown} inert={!shown} className="ddmc-gather-summary shrink-0" style={{ width: shown ? width : 0 }}>
     <div ref={content} className="ddmc-gather-summary-content pl-12">
-      <OptionalPressable data-part={part} aria-label={part === 'gather-coupon-summary' ? '查看优惠券' : '查看活动说明'} onPress={shown ? onPress : undefined} className="hit-area-min-e relative flex h-32 shrink-0 items-center justify-center whitespace-nowrap rounded-full p-9 type-header-11" style={{ backgroundColor: background, color }}>{label}</OptionalPressable>
+      <OptionalPressable data-part={part} aria-label={part === 'gather-coupon-summary' ? '查看优惠券' : '查看活动说明'} onPress={shown ? onPress : undefined} className="hit-area-min-e relative flex h-32 shrink-0 items-center justify-center whitespace-nowrap rounded-full p-9 text-center type-header-11" style={{ backgroundColor: background, color }}>{label}</OptionalPressable>
     </div>
   </div>
 }
