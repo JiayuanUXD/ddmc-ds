@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（112 个）
+## 文字样式（118 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -43,6 +43,12 @@
 | NoticeBar·CTA 按钮文案 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | notice-bar/action-text | 是 |
 | NoticeBar·文案 | 400 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | notice-bar/text | 是 |
 | 小哥面板·安心配送头部说明文字 | 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | order-rider-panel/safety-text-font | 是 |
+| 专题商品价格 | 700 15px/14px DdmcSans, 'PingFang SC', sans-serif | payment-campaign-card/product-price-text | 是 |
+| 专题商品货币符号 | 700 11px/12px DdmcSans, 'PingFang SC', sans-serif | payment-campaign-card/product-symbol-text | 是 |
+| 专题商品标题 | 400 13px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | payment-campaign-card/product-title-text | 是 |
+| 专题商品单位 | 400 11px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | payment-campaign-card/product-unit-text | 是 |
+| 翻牌标题·Semibold | 600 18px/25px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | payment-flip-reward/title-text | 是 |
+| 自提码数字·Medium | 500 36px/44px DdmcSans, 'PingFang SC', sans-serif | payment-result-header/pickup-number-text | 是 |
 | 价格文字标签·文字风格文案 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | price-text-tag/label-text | 是 |
 | 价格·紧凑划线价文字 | 400 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | price/compact-origin-text | 是 |
 | 价格·紧凑预估参考价文字 | 500 10px/10px DdmcSans, 'PingFang SC', sans-serif | price/compact-reference-text | 是 |

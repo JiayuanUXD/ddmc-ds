@@ -1870,6 +1870,109 @@
       }
     }
   },
+  "payment-campaign-card": {
+    "product-price-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.15}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353。仅用于专题商卡，组合已有字族、字号、行高和字重，不改变通用组件默认样式。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题商品价格",
+          "provisional": true,
+          "figmaPath": "payment-campaign-card/product-price-text"
+        }
+      }
+    },
+    "product-symbol-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353。仅用于专题商卡，组合已有字族、字号、行高和字重，不改变通用组件默认样式。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题商品货币符号",
+          "provisional": true,
+          "figmaPath": "payment-campaign-card/product-symbol-text"
+        }
+      }
+    },
+    "product-title-text": {
+      "$type": "typography",
+      "$value": "{location-bar.site-text}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61344。13/14 Regular，复用现有同值排版组合。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题商品标题",
+          "provisional": true,
+          "figmaPath": "payment-campaign-card/product-title-text"
+        }
+      }
+    },
+    "product-unit-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353。仅用于专题商卡，组合已有字族、字号、行高和字重，不改变通用组件默认样式。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题商品单位",
+          "provisional": true,
+          "figmaPath": "payment-campaign-card/product-unit-text"
+        }
+      }
+    }
+  },
+  "payment-flip-reward": {
+    "title-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.18}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "25px"
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61321。原稿PingFang SC Semibold 18，AUTO行框25px；复用已有字号、字重和字族，不借Medium或Bold替代。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌标题·Semibold",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/title-text"
+        }
+      }
+    }
+  },
+  "payment-result-header": {
+    "pickup-number-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.36}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.line-height.44}"
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61185。原稿DdmcSans Medium 36/44；使用项目已有Medium字库，不能套用价格Bold字重。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "自提码数字·Medium",
+          "provisional": true,
+          "figmaPath": "payment-result-header/pickup-number-text"
+        }
+      }
+    }
+  },
   "price-text-tag": {
     "label-text": {
       "$type": "typography",

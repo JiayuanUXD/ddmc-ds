@@ -12,9 +12,20 @@ import type { Plugin } from 'vite'
 
 const VAR_PREFIX = '__ddmc_var_'
 const ALL_TOP_LEVEL_KEYS = new Set(Object.keys(vars))
-// 保留给 `export.test.ts` 的「模拟摇树后重剪」守卫：把文档站专属 `docs`、搜索组件群 `search*` 与优惠券 `couponCard` 拆成按需摇树，
+// 保留给 `export.test.ts` 的「模拟摇树后重剪」守卫：把文档站专属 `docs`、搜索组件群 `search*` 与各业务组件群拆成按需摇树，
 // 既为首页导出留出充足体积余量，也让现有未改动的摇树守卫继续成立。
-const SPLIT_KEYS = new Set(Object.keys(vars).filter((key) => key === 'docs' || key === 'couponCard' || key.startsWith('search')))
+const SPLIT_KEYS = new Set(Object.keys(vars).filter((key) =>
+  key === 'docs' ||
+  key.startsWith('search') ||
+  key.startsWith('payment') ||
+  key.startsWith('coupon') ||
+  key.startsWith('frenzy') ||
+  key.startsWith('quality') ||
+  key.startsWith('soul') ||
+  key.startsWith('keyboard') ||
+  key.startsWith('ingredient') ||
+  key.startsWith('review') ||
+  key.startsWith('profile')))
 const TOKENS_ENTRY = resolve(fileURLToPath(new URL('../../../packages/tokens/dist/index.js', import.meta.url)))
 
 interface TextEdit {

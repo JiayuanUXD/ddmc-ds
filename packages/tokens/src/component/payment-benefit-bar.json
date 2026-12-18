@@ -1,0 +1,59 @@
+{
+  "payment-benefit-bar": {
+    "background": {
+      "$type": "color",
+      "$value": "rgba(254,247,242,0.1)",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61283，原始取值 rgba(254,247,242,0.1)；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "买返背景",
+          "provisional": true
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.18)",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61283，原始取值 rgba(255,255,255,0.18)；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "买返描边",
+          "provisional": true
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "34px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61283，原始取值 34px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "买返摘要高",
+          "provisional": true
+        }
+      }
+    },
+    "notice-amount": {
+      "$type": "color",
+      "$value": "{color.rank-gold.300}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61240。复用现有金色300。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开卡提示权益金额",
+          "provisional": true
+        }
+      }
+    },
+    "notice-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61243，去看看为棕色，复用现有金色800。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "去看看按钮文字",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

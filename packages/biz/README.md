@@ -48,9 +48,9 @@ DDMC 设计系统的业务组件包，共 30 个业务组件，完整清单以 `
 | `frenzy-price-tag` | 内部零件 | 业务组件 `today-frenzy` |
 | `module-title` | 内部零件 | 业务组件 `today-frenzy` |
 | `price-text-tag` | 内部零件 | 业务组件 `today-frenzy` |
-| `search-product-card` | 内部零件 | 业务组件 `search-promotion-card` |
+| `search-product-card` | 楼层专用 | 楼层 `payment-result-content`；业务组件 `search-promotion-card` |
 
-合计：共享 7、楼层专用 19、内部零件 4。
+合计：共享 7、楼层专用 20、内部零件 3。
 
 **新增业务组件的规则**（设计负责人 2026-12-05 定，同写在 AGENTS.md）：只有一个楼层要用的零件，放在那个楼层的目录里，不放进业务组件层；等第二个楼层要用它，再搬进业务组件层，并在上表加一行。这样业务组件层里的组件都是真正被共享的。已有的「楼层专用」组件不搬：搬动会改包的导出路径、截图基准和 museai 的引用，收益很小，等有明确需要再说。
 

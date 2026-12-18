@@ -38,17 +38,31 @@ export function buildComponentDirIndex(contracts: readonly ComponentSourceLike[]
  * 才会被收进索引；部分测试用临时目录搭一个不含全部组件目录的最小夹具时，缺失的目录应该按
  * "没有可展开的 JSX 标签"处理，而不是让 fs 异常冒出来（调用方 jsxTagsIn 本身已经不再靠
  * `dirIndex.get(name)` 是否为 undefined 来判断目录存不存在，因为现在它总有值）。 */
-export function readDirSourceText(dir: string): string {
-  let text = ''
+const IGNORED_SUBDIRS = new Set(['assets', 'dist', 'node_modules', 'test'])
+
+/** 递归收集组件/楼层目录及内部零件子目录下的匹配文件路径（跳过静态资源与测试目录）。 */
+export function walkDirFiles(dir: string, predicate: (fileName: string) => boolean): string[] {
   let entries
   try {
     entries = readdirSync(dir, { withFileTypes: true })
   } catch {
-    return text
+    return []
   }
+  const files: string[] = []
   for (const entry of entries) {
-    if (!entry.isFile() || !/\.(ts|tsx)$/.test(entry.name)) continue
-    text += readFileSync(join(dir, entry.name), 'utf8')
+    if (entry.isDirectory()) {
+      if (!IGNORED_SUBDIRS.has(entry.name)) files.push(...walkDirFiles(join(dir, entry.name), predicate))
+    } else if (entry.isFile() && predicate(entry.name)) {
+      files.push(join(dir, entry.name))
+    }
+  }
+  return files
+}
+
+export function readDirSourceText(dir: string): string {
+  let text = ''
+  for (const file of walkDirFiles(dir, (name) => /\.(ts|tsx)$/.test(name))) {
+    text += readFileSync(file, 'utf8')
     text += '\n'
   }
   return text
@@ -75,15 +89,8 @@ export function isImplementationSourceFile(fileName: string): boolean {
  * 目录不存在时返回空字符串而不是抛异常（组件目录结构允许缺失某些可选文件）。 */
 export function readImplementationSourceText(dir: string): string {
   let text = ''
-  let entries
-  try {
-    entries = readdirSync(dir, { withFileTypes: true })
-  } catch {
-    return text
-  }
-  for (const entry of entries) {
-    if (!entry.isFile() || !isImplementationSourceFile(entry.name)) continue
-    text += readFileSync(join(dir, entry.name), 'utf8')
+  for (const file of walkDirFiles(dir, isImplementationSourceFile)) {
+    text += readFileSync(file, 'utf8')
     text += '\n'
   }
   return text

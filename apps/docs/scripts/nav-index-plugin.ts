@@ -67,6 +67,7 @@ export interface NavIndexEntry {
 export interface PageNavEntry {
   id: string
   title: string
+  /** 除默认态之外的状态数；总览展示时加上默认态。defaultState 已命名时不要重复计数。 */
   stateCount: number
   templateType: string
 }
@@ -82,9 +83,10 @@ export function collectPageNav(repoRoot: string, onRead?: (file: string) => void
       const page = JSON.parse(readFileSync(file, 'utf8')) as {
         title?: string
         states?: Record<string, unknown>
+        defaultState?: string
         template?: { type?: string }
       }
-      return { id: d.name, title: page.title ?? d.name, stateCount: Object.keys(page.states ?? {}).length, templateType: page.template?.type ?? '' }
+      return { id: d.name, title: page.title ?? d.name, stateCount: Object.keys(page.states ?? {}).filter(name => name !== page.defaultState).length, templateType: page.template?.type ?? '' }
     })
     .sort((a, b) => a.id.localeCompare(b.id))
 }

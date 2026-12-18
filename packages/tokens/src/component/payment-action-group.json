@@ -1,0 +1,26 @@
+{
+  "payment-action-group": {
+    "button-width": {
+      "$type": "dimension",
+      "$value": "124px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:56731，原始取值 124px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "支付操作按钮宽",
+          "provisional": true
+        }
+      }
+    },
+    "badge-width": {
+      "$type": "dimension",
+      "$value": "51px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:56731，已核对原始取值 51px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "追加免配送费角标宽",
+          "provisional": true
+        }
+      }
+    }
+  }
+}
