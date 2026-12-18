@@ -22,6 +22,7 @@ DDMC 设计系统的业务组件包，共 30 个业务组件，完整清单以 `
 | `cart-gift-card` | 共享 | 楼层 `cart-exchange`、`cart-frequent-purchase`、`cart-item-group`、`cart-settle-bar` |
 | `cart-product-card` | 共享 | 楼层 `cart-exchange`、`cart-frequent-purchase`、`cart-item-group`、`cart-settle-bar`；业务组件 `cart-benefit-card`、`cart-gift-card` |
 | `cart-recommendations` | 共享 | 楼层 `cart-frequent-purchase`、`cart-item-group` |
+| `coupon-card` | 共享 | 楼层 `coupon-center-list`、`coupon-list`、`promo-gather-header` |
 | `divider-title` | 共享 | 楼层 `pay-success-benefits`、`search-content` |
 | `location-bar` | 共享 | 楼层 `cart-header`、`home-header`；业务组件 `cart-navigation` |
 | `price` | 共享 | 楼层 `cart-exchange`、`cart-item-group`、`cart-settle-bar`、`product-summary`、`search-content`；业务组件 `cart-gift-card`、`cart-product-card`、`product-card`、`search-product-card` |
@@ -31,7 +32,6 @@ DDMC 设计系统的业务组件包，共 30 个业务组件，完整清单以 `
 | `cart-floating-actions` | 楼层专用 | 楼层 `cart-settle-bar` |
 | `cart-gift-bar` | 楼层专用 | 楼层 `cart-settle-bar` |
 | `cart-navigation` | 楼层专用 | 楼层 `cart-header` |
-| `coupon-card` | 楼层专用 | 楼层 `coupon-list` |
 | `dingdong-features` | 楼层专用 | 楼层 `home-features` |
 | `icon-grid` | 楼层专用 | 楼层 `home-icon-grid` |
 | `ingredient-badge` | 楼层专用 | 楼层 `ingredient-nutrition` |

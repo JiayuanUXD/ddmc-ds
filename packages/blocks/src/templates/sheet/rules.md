@@ -104,3 +104,11 @@ templates.sheet.render(
   { closeOverlay: () => setOpen(false) },
 )
 ```
+
+2026-12-07：增加可选 footer 插槽，供提单选券放置固定确认按钮；content 继续独立滚动，未提供底栏时沿用原布局。
+
+## 新提单接入
+
+透传 max70、compact 与 leadingLabel；leadingPress 事件由页面绑定到实际优惠说明浮层。滚动内容与固定 footer 沿用原插槽。
+
+close 事件可覆盖默认关闭行为；新提单的说明面板通过该事件返回选券，保留当前选择和金额。未绑定时沿用关闭当前浮层。

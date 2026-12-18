@@ -1,4 +1,5 @@
-import { DeviceProvider } from '@ddmc-ds/ui'
+import { useState } from 'react'
+import { Button, DeviceProvider } from '@ddmc-ds/ui'
 import type { Demo } from '@ddmc-ds/ui'
 import { sheetTemplate } from './index.js'
 
@@ -104,4 +105,14 @@ export const demos: Demo[] = [
       </DeviceProvider>
     ),
   },
+  { name: 'compact', label: '紧凑选券面板', render: () => <CompactSheetDemo /> },
 ]
+
+function CompactSheetDemo() {
+  const [visible, setVisible] = useState(true)
+  const [details, setDetails] = useState(false)
+  return <DeviceProvider>
+    <Button onPress={() => setVisible(true)}>打开紧凑面板</Button>
+    {visible && sheetTemplate.render({ title: '优惠券', height: 'max70', headerVariant: 'compact', leadingLabel: details ? '返回选券' : '优惠说明' }, { content: <p className="p-9 type-standard-14">{details ? '每张券的门槛、有效期与适用商品以券面说明为准。' : '按券面说明选择优惠券'}</p> }, { closeOverlay: () => setVisible(false), handler: event => event === 'leadingPress' ? () => setDetails(!details) : () => setVisible(false) })}
+  </DeviceProvider>
+}

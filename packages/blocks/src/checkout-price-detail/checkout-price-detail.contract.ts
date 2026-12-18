@@ -38,6 +38,7 @@ export const checkoutPriceSubtotalSchema = z.object({
 })
 
 export const checkoutPriceDetailProps = z.object({
+  couponSummary: z.string().optional().meta({ label: '已确认的优惠券摘要' }),
   rows: z.array(checkoutPriceRowSchema).meta({ label: '金额行（余额与小计之前）' }),
   balance: checkoutPriceBalanceSchema.optional().meta({ label: '余额行（带开关）；不传不显示' }),
   balanceChecked: z.boolean().default(true).meta({ label: '余额开关是否打开（页面绑到页面变量，帧里是打开）' }),
@@ -67,7 +68,7 @@ export const checkoutPriceDetailDef = blockDef({
   source: 'packages/blocks/src/checkout-price-detail',
   props: checkoutPriceDetailProps,
   slots: ['content'],
-  events: [{ name: 'balanceChange', label: '点余额开关（载荷是点击之后的状态）', payload: checkoutPriceBalancePayload }] as const,
+  events: [{ name: 'couponPress', label: '选择优惠券' }, { name: 'balanceChange', label: '点余额开关（载荷是点击之后的状态）', payload: checkoutPriceBalancePayload }] as const,
   variants: [
     {
       name: 'default',

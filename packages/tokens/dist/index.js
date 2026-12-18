@@ -211,18 +211,29 @@ export const vars = {
     }
   },
   "couponCard": {
+    "actionWidth": "var(--coupon-card-action-width)",
+    "amountTextMedium": "var(--coupon-card-amount-text-medium)",
     "amountWidth": "var(--coupon-card-amount-width)",
+    "bestOfferBg": "var(--coupon-card-best-offer-bg)",
     "buttonText": "var(--coupon-card-button-text)",
+    "checkoutBestOfferBg": "var(--coupon-card-checkout-best-offer-bg)",
+    "checkoutMemberDivider": "var(--coupon-card-checkout-member-divider)",
+    "checkoutUnavailableBg": "var(--coupon-card-checkout-unavailable-bg)",
     "contentMinHeight": "var(--coupon-card-content-min-height)",
     "contentPaddingRightWithButton": "var(--coupon-card-content-padding-right-with-button)",
     "ctaBg": "var(--coupon-card-cta-bg)",
+    "detailBg": "var(--coupon-card-detail-bg)",
     "divider": "var(--coupon-card-divider)",
     "expandArrowHeight": "var(--coupon-card-expand-arrow-height)",
     "expandArrowLeft": "var(--coupon-card-expand-arrow-left)",
     "expandArrowWidth": "var(--coupon-card-expand-arrow-width)",
     "expandBg": "var(--coupon-card-expand-bg)",
     "expandHeight": "var(--coupon-card-expand-height)",
+    "gatherHeight": "var(--coupon-card-gather-height)",
     "hintText": "var(--coupon-card-hint-text)",
+    "inactiveBg": "var(--coupon-card-inactive-bg)",
+    "inactiveBorder": "var(--coupon-card-inactive-border)",
+    "logoHeight": "var(--coupon-card-logo-height)",
     "memberAccent": "var(--coupon-card-member-accent)",
     "memberBg": "var(--coupon-card-member-bg)",
     "memberBorder": "var(--coupon-card-member-border)",
@@ -230,11 +241,21 @@ export const vars = {
     "memberDivider": "var(--coupon-card-member-divider)",
     "memberUseText": "var(--coupon-card-member-use-text)",
     "panelMinHeight": "var(--coupon-card-panel-min-height)",
+    "popupHeight": "var(--coupon-card-popup-height)",
     "regularBg": "var(--coupon-card-regular-bg)",
     "regularBorder": "var(--coupon-card-regular-border)",
+    "regularCornerBg": "var(--coupon-card-regular-corner-bg)",
+    "stackBg": "var(--coupon-card-stack-bg)",
+    "stackShadow": "var(--coupon-card-stack-shadow)",
+    "stackableCornerRotation": "var(--coupon-card-stackable-corner-rotation)",
+    "stackableCornerText": "var(--coupon-card-stackable-corner-text)",
     "stampColor": "var(--coupon-card-stamp-color)",
+    "stampFrameSize": "var(--coupon-card-stamp-frame-size)",
     "stampRotation": "var(--coupon-card-stamp-rotation)",
     "stampSize": "var(--coupon-card-stamp-size)"
+  },
+  "couponCenterHeader": {
+    "redeemInputHeight": "var(--coupon-center-header-redeem-input-height)"
   },
   "deviceShell": {
     "actionButtonHeight": "var(--device-shell-action-button-height)",
@@ -971,6 +992,7 @@ export const vars = {
     "level4": "var(--shadow-level-4)"
   },
   "sheet": {
+    "compactMaxHeight": "var(--sheet-compact-max-height)",
     "dampingRatio": "var(--sheet-damping-ratio)",
     "dismissDistance": "var(--sheet-dismiss-distance)",
     "dismissVelocity": "var(--sheet-dismiss-velocity)",
@@ -1734,13 +1756,42 @@ export const values = {
     }
   },
   "couponCard": {
+    "actionWidth": "69px",
+    "amountTextMedium": {
+      "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+      "fontSize": "32px",
+      "lineHeight": "44px",
+      "fontWeight": 700
+    },
     "amountWidth": "102px",
+    "bestOfferBg": [
+      {
+        "color": "#FF8D8E",
+        "position": 0.12274
+      },
+      {
+        "color": "#FF3133",
+        "position": 0.93019
+      }
+    ],
     "buttonText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "12px",
       "lineHeight": "14px",
       "fontWeight": 500
     },
+    "checkoutBestOfferBg": [
+      {
+        "color": "#FF332C",
+        "position": 0
+      },
+      {
+        "color": "#FF175C",
+        "position": 1
+      }
+    ],
+    "checkoutMemberDivider": "#FFF4CB",
+    "checkoutUnavailableBg": "#FFF5F5",
     "contentMinHeight": "71px",
     "contentPaddingRightWithButton": "78px",
     "ctaBg": [
@@ -1753,6 +1804,7 @@ export const values = {
         "position": 1.1095
       }
     ],
+    "detailBg": "#F2F2F2",
     "divider": "#CCCCCC",
     "expandArrowHeight": "22px",
     "expandArrowLeft": "57px",
@@ -1768,12 +1820,16 @@ export const values = {
       }
     ],
     "expandHeight": "26px",
+    "gatherHeight": "85px",
     "hintText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
       "fontSize": "11px",
       "lineHeight": "14px",
       "fontWeight": 500
     },
+    "inactiveBg": "#E6E6E6",
+    "inactiveBorder": "#CCCCCC",
+    "logoHeight": "20.429px",
     "memberAccent": "#955931",
     "memberBg": [
       {
@@ -1799,6 +1855,7 @@ export const values = {
     "memberDivider": "#FFE796",
     "memberUseText": "#955931",
     "panelMinHeight": "99px",
+    "popupHeight": "74px",
     "regularBg": [
       {
         "color": "#FFEDED",
@@ -1810,9 +1867,29 @@ export const values = {
       }
     ],
     "regularBorder": "#FFD6D6",
+    "regularCornerBg": "#FFF0F0",
+    "stackBg": "#F0F0F0",
+    "stackShadow": {
+      "color": "rgba(0,0,0,0.08)",
+      "offsetX": "0px",
+      "offsetY": "1px",
+      "blur": "2px",
+      "spread": "0px"
+    },
+    "stackableCornerRotation": -45,
+    "stackableCornerText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "9px",
+      "lineHeight": "10px",
+      "fontWeight": 400
+    },
     "stampColor": "#F0CB72",
+    "stampFrameSize": "48px",
     "stampRotation": -18.5,
     "stampSize": "40px"
+  },
+  "couponCenterHeader": {
+    "redeemInputHeight": "54px"
   },
   "deviceShell": {
     "actionButtonHeight": "44px",
@@ -3403,6 +3480,7 @@ export const values = {
     }
   },
   "sheet": {
+    "compactMaxHeight": 0.697,
     "dampingRatio": 1,
     "dismissDistance": "150px",
     "dismissVelocity": 600,
@@ -5040,13 +5118,42 @@ export const values = {
       "valueDark": "#333333"
     },
     "couponCard": {
+      "actionWidth": "69px",
+      "amountTextMedium": {
+        "fontFamily": "DdmcSans, 'PingFang SC', sans-serif",
+        "fontSize": "32px",
+        "lineHeight": "44px",
+        "fontWeight": 700
+      },
       "amountWidth": "102px",
+      "bestOfferBg": [
+        {
+          "color": "#FF8D8E",
+          "position": 0.12274
+        },
+        {
+          "color": "#FF3133",
+          "position": 0.93019
+        }
+      ],
       "buttonText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "12px",
         "lineHeight": "14px",
         "fontWeight": 500
       },
+      "checkoutBestOfferBg": [
+        {
+          "color": "#FF332C",
+          "position": 0
+        },
+        {
+          "color": "#FF175C",
+          "position": 1
+        }
+      ],
+      "checkoutMemberDivider": "#FFF4CB",
+      "checkoutUnavailableBg": "#FFF5F5",
       "contentMinHeight": "71px",
       "contentPaddingRightWithButton": "78px",
       "ctaBg": [
@@ -5059,6 +5166,7 @@ export const values = {
           "position": 1.1095
         }
       ],
+      "detailBg": "#F2F2F2",
       "divider": "#CCCCCC",
       "expandArrowHeight": "22px",
       "expandArrowLeft": "57px",
@@ -5074,12 +5182,16 @@ export const values = {
         }
       ],
       "expandHeight": "26px",
+      "gatherHeight": "85px",
       "hintText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
         "fontSize": "11px",
         "lineHeight": "14px",
         "fontWeight": 500
       },
+      "inactiveBg": "#E6E6E6",
+      "inactiveBorder": "#CCCCCC",
+      "logoHeight": "20.429px",
       "memberAccent": "#955931",
       "memberBg": [
         {
@@ -5105,6 +5217,7 @@ export const values = {
       "memberDivider": "#FFE796",
       "memberUseText": "#955931",
       "panelMinHeight": "99px",
+      "popupHeight": "74px",
       "regularBg": [
         {
           "color": "#FFEDED",
@@ -5116,9 +5229,29 @@ export const values = {
         }
       ],
       "regularBorder": "#FFD6D6",
+      "regularCornerBg": "#FFF0F0",
+      "stackBg": "#F0F0F0",
+      "stackShadow": {
+        "color": "rgba(0,0,0,0.08)",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px"
+      },
+      "stackableCornerRotation": -45,
+      "stackableCornerText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "9px",
+        "lineHeight": "10px",
+        "fontWeight": 400
+      },
       "stampColor": "#F0CB72",
+      "stampFrameSize": "48px",
       "stampRotation": -18.5,
       "stampSize": "40px"
+    },
+    "couponCenterHeader": {
+      "redeemInputHeight": "54px"
     },
     "dialog": {
       "actionRowHeight": "56px",
@@ -6245,6 +6378,7 @@ export const values = {
       "deliveryBadgeText": "#33AFFF"
     },
     "sheet": {
+      "compactMaxHeight": 0.697,
       "dampingRatio": 1,
       "dismissDistance": "150px",
       "dismissVelocity": 600,

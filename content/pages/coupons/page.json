@@ -3,44 +3,60 @@
   "id": "coupons",
   "title": "我的优惠券",
   "dsVersion": "0.1.0",
-  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25721:192567（优惠券页）",
+  "source": "Figma usBvCSYldbv2uJ3lINQbgm 5695:94053",
   "template": {
     "type": "secondary",
     "props": {
       "header": "none",
-      "statusBarTheme": "dark"
+      "title": "我的优惠券",
+      "showCart": false,
+      "showShare": false,
+      "statusBarTheme": "dark",
+      "statusBarDensity": "compact"
     }
   },
   "vars": {
-    "activeTab": "unused"
+    "activeTab": "unused",
+    "expandedScopeIds": [],
+    "historyTab": "used",
+    "showCouponFooter": true,
+    "redemptionVersion": 0,
+    "redemptionStatus": "error",
+    "redemptionMessage": ""
   },
   "slots": {
     "content": [
       {
-        "id": "couponCenterHeader",
-        "type": "CouponCenterHeader",
-        "props": {
-          "title": "我的优惠券",
-          "activeTab": { "$var": "activeTab" },
-          "unusedCount": 8
-        },
-        "on": {
-          "back": [{ "action": "navigate", "to": "profile" }],
-          "redeemPress": [{ "action": "navigate", "to": "优惠券兑换" }],
-          "tabChange": [{ "action": "set", "var": "activeTab", "value": { "$event": "tab" } }],
-          "helpPress": [{ "action": "navigate", "to": "优惠券使用说明" }]
-        }
-      },
-      {
         "id": "couponCenterList",
         "type": "CouponCenterList",
         "props": {
-          "activeTab": { "$var": "activeTab" },
-          "items": { "$mock": "coupons.items" }
+          "activeTab": {
+            "$var": "activeTab"
+          },
+          "grouped": false,
+          "items": {
+            "$mock": "coupon-scenes.centerItems"
+          },
+          "expandedScopeIds": {
+            "$var": "expandedScopeIds"
+          }
         },
         "on": {
-          "usePress": [{ "action": "navigate", "to": "home" }],
-          "expandPress": [{ "action": "navigate", "to": "cart" }]
+          "usePress": [
+            {
+              "action": "navigate",
+              "to": "coupon-gather"
+            }
+          ],
+          "scopeChange": [
+            {
+              "action": "set",
+              "var": "expandedScopeIds",
+              "value": {
+                "$event": "expandedScopeIds"
+              }
+            }
+          ]
         }
       }
     ],
@@ -49,25 +65,140 @@
         "id": "couponCenterFooter",
         "type": "CouponCenterFooter",
         "props": {
-          "buttonText": "福利中心"
+          "buttonText": "领更多福利"
         },
         "on": {
-          "actionPress": [{ "action": "navigate", "to": "home" }]
+          "actionPress": [
+            {
+              "action": "navigate",
+              "to": "home"
+            }
+          ]
+        },
+        "visible": {
+          "$var": "showCouponFooter"
+        }
+      }
+    ],
+    "header": [
+      {
+        "id": "couponCenterHeader",
+        "type": "CouponCenterHeader",
+        "props": {
+          "title": "我的优惠券",
+          "activeTab": {
+            "$var": "activeTab"
+          },
+          "unusedCount": 13,
+          "redemptionStatus": {
+            "$var": "redemptionStatus"
+          },
+          "redemptionVersion": {
+            "$var": "redemptionVersion"
+          },
+          "redemptionMessage": {
+            "$var": "redemptionMessage"
+          }
+        },
+        "on": {
+          "tabChange": [
+            {
+              "action": "navigate",
+              "to": "coupons-history"
+            }
+          ],
+          "back": [
+            {
+              "action": "navigate",
+              "to": "profile"
+            }
+          ],
+          "helpPress": [
+            {
+              "action": "navigate",
+              "to": "优惠券使用说明"
+            }
+          ],
+          "historyTabChange": [
+            {
+              "action": "set",
+              "var": "historyTab",
+              "value": {
+                "$event": "tab"
+              }
+            }
+          ],
+          "redeemSubmit": [
+            {
+              "action": "increment",
+              "var": "redemptionVersion"
+            }
+          ]
         }
       }
     ]
   },
   "states": {
     "unused": {
-      "label": "未使用（8张）",
+      "label": "未使用",
       "vars": {
         "activeTab": "unused"
       }
     },
     "history": {
-      "label": "历史优惠券",
+      "label": "历史 · 已使用",
       "vars": {
-        "activeTab": "history"
+        "showCouponFooter": false
+      },
+      "patch": {
+        "couponCenterHeader": {
+          "mode": "history",
+          "historyTab": {
+            "$var": "historyTab"
+          }
+        },
+        "couponCenterList": {
+          "activeTab": "history",
+          "items": {
+            "$mock": "coupon-scenes.historyItems"
+          },
+          "historyTab": {
+            "$var": "historyTab"
+          },
+          "endLogo": {
+            "$asset": "coupons/history-logo.svg"
+          }
+        }
+      }
+    },
+    "redeem": {
+      "label": "兑换 · 错误兜底",
+      "patch": {
+        "couponCenterHeader": {
+          "defaultRedeemOpen": true
+        }
+      }
+    },
+    "redeemSuccess": {
+      "label": "兑换 · 成功响应",
+      "vars": {
+        "redemptionStatus": "success"
+      },
+      "patch": {
+        "couponCenterHeader": {
+          "defaultRedeemOpen": true
+        }
+      }
+    },
+    "redeemBackendError": {
+      "label": "兑换 · 后端错误文案",
+      "vars": {
+        "redemptionMessage": "兑换码已失效"
+      },
+      "patch": {
+        "couponCenterHeader": {
+          "defaultRedeemOpen": true
+        }
       }
     }
   },

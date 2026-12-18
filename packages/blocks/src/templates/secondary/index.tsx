@@ -22,7 +22,7 @@ import { secondaryDef } from './secondary.contract.js'
 function ScrollableContent({ children }: { children?: ReactNode }) {
   const scrollLocked = useDeviceScrollLocked()
   return (
-    <div className="flex-1 overflow-x-hidden overflow-y-auto" style={{ scrollbarWidth: 'none', overflowY: scrollLocked ? 'hidden' : 'auto' }}>
+    <div data-part="secondary-scroll-content" className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto" style={{ scrollbarWidth: 'none', overflowY: scrollLocked ? 'hidden' : 'auto' }}>
       {children}
     </div>
   )
@@ -38,7 +38,7 @@ function ScrollableContent({ children }: { children?: ReactNode }) {
  * 组件暗黑模式 D3：渐变页头是「背景图」，暗黑模式下在渐变上再叠一层 60% 黑（withImageDim，对照表规则「背景图叠加60%的黑色」），
  * 浅色下这一层全透明、像素不变。
  */
-function HeaderBackdrop({ header, children }: { header: ReactNode; children?: ReactNode }) {
+function HeaderBackdrop({ header, children, pinHeader }: { header: ReactNode; children?: ReactNode; pinHeader?: boolean }) {
   return (
     <div className="relative">
       <div
@@ -48,7 +48,7 @@ function HeaderBackdrop({ header, children }: { header: ReactNode; children?: Re
         style={{ height: vars.secondaryTemplate.headerBackdropHeight, backgroundImage: withImageDim(vars.secondaryTemplate.headerBackdrop) }}
       />
       <div className="relative">
-        {header}
+        <div data-part="secondary-backdrop-navigation" className={pinHeader ? 'sticky top-0 z-sticky' : undefined} style={pinHeader ? { backgroundImage: withImageDim(vars.secondaryTemplate.headerBackdrop), backgroundSize: '100% ' + vars.secondaryTemplate.headerBackdropHeight } : undefined}>{header}</div>
         {children}
       </div>
     </div>
@@ -92,9 +92,11 @@ export const secondaryTemplate = defineTemplate({
             {navBar}
           </div>
         )}
+        {slots.header && <div data-part="secondary-fixed-header" className="relative z-sticky shrink-0">{slots.header}</div>}
         <ScrollableContent>
           {backdrop ? (
             <HeaderBackdrop
+              pinHeader={props.pinHeader}
               header={
                 <>
                   <StatusBar theme="light" />
@@ -125,12 +127,12 @@ export const secondaryTemplate = defineTemplate({
         )}
         {none && props.showStatusBar !== false && (
           <div className="absolute inset-x-0 top-0 z-sticky pointer-events-none">
-            <StatusBar theme={props.statusBarTheme ?? 'light'} />
+            <StatusBar density={props.statusBarDensity} theme={props.statusBarTheme ?? 'light'} />
           </div>
         )}
-        {slots.footer && <div className="shrink-0 bg-card">{slots.footer}</div>}
+        {slots.footer && <div data-part="secondary-fixed-footer" className="shrink-0 bg-card">{slots.footer}</div>}
         {/* 横条不传 mode：跟随页面主题（浅色黑条、暗黑模式白条） */}
-        <HomeIndicator />
+        <HomeIndicator className={slots.footer ? 'shrink-0 bg-card' : 'shrink-0'} />
         {/* 组件暗黑模式 D3：整屏 16% 黑蒙层由页面骨架统一加（放在最后，盖住状态栏到横条）；在 DeviceProvider 里由设备容器统一画一层，浅色下不渲染 */}
         <NightDim />
       </div>

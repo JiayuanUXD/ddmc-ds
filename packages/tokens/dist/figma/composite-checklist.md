@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（116 个）
+## 文字样式（118 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -17,8 +17,10 @@
 | 分类页主视图·二级分类选中文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | category-view/sidebar-active-text | 是 |
 | 绿卡会员·角条文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | checkout-member-card/badge-label | 是 |
 | 价格明细·小计金额 | 700 22px/20px DdmcSans, 'PingFang SC', sans-serif | checkout-price-detail/subtotal-amount | 是 |
+| 优惠券卡片·金额溢出中档文字 | 700 32px/44px DdmcSans, 'PingFang SC', sans-serif | coupon-card/amount-text-medium | 是 |
 | 优惠券卡片·按钮文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | coupon-card/button-text | 是 |
 | 优惠券卡片·剩余提示文字 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | coupon-card/hint-text | 是 |
+| 优惠券·提单可叠加角标字 | 400 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | coupon-card/stackable-corner-text | 是 |
 | 弹窗·按钮文字 | 400 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dialog/button-text | 是 |
 | 弹窗·按钮文字（强调） | 600 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dialog/button-text-strong | 是 |
 | 弹窗·正文（无标题强调态） | 500 16px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dialog/description-strong | 是 |
@@ -125,13 +127,14 @@
 | 今日疯抢·倒计时冒号 | 700 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | today-frenzy/countdown-separator-text | 是 |
 | 今日疯抢·场次文字 | 500 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | today-frenzy/session-text | 是 |
 
-## 投影（12 个）
+## 投影（13 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
 | 按钮 · 搜索榜单内高光 | 0px 0px 1px 0px #FDF4E4 | button/ranking-inset-shadow | 是 |
 | 分类页主视图·二级分类选中行阴影 | -1px 5px 14px -14px rgba(0,0,0,0.38) | category-view/sidebar-active-shadow | 是 |
 | 提单地址·选中页签阴影 | 0px 0px 28px 0px rgba(0,0,0,0.06) | checkout-address-delivery/tab-shadow | 是 |
+| 优惠券·多张叠层阴影 | 0px 1px 2px 0px rgba(0,0,0,0.08) | coupon-card/stack-shadow | 是 |
 | 叮咚特色·活动入口按钮投影 | 0px 1px 4px 0px rgba(0,0,0,0.3) | dingdong-features/activity-button-shadow | 是 |
 | 商品卡片·图片角标投影 | 0px 0px 0.5px 0px rgba(39,95,237,0.5) | product-card/image-badge-shadow | 是 |
 | 搜索发现 · 榜单原稿内阴影 | 0px 0px 10px 0px #eaefff | search-content/ranking-inset-shadow | 是 |
@@ -142,7 +145,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（57 个）
+## 渐变（59 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -156,6 +159,8 @@
 | 换购·图片标题底渐变 | linear-gradient(180deg, rgba(248, 248, 248, 0.45) 0%, #FFFFFF 100%) | cart-exchange/caption-gradient | 是 |
 | 分类页头部·背景渐变 | linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%) | category-header/bg-gradient | 是 |
 | 绿卡会员·卡片底色 | linear-gradient(103.31deg, #F9FFFA 0%, #EFFFF1 50.2%) | checkout-member-card/bg | 是 |
+| 优惠券·最优惠角标渐变 | linear-gradient(154.726deg, #FF8D8E 12.274%, #FF3133 93.019%) | coupon-card/best-offer-bg | 是 |
+| 优惠券·本单最优折角渐变 | linear-gradient(90deg, #FF332C 0%, #FF175C 100%) | coupon-card/checkout-best-offer-bg | 是 |
 | 优惠券卡片·去使用/立即领取按钮背景渐变 | linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%) | coupon-card/cta-bg | 是 |
 | 优惠券卡片·立即膨胀按钮背景渐变 | linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%) | coupon-card/expand-bg | 是 |
 | 优惠券卡片·会员券左侧背景渐变 | linear-gradient(-1.07deg, #FFF4D9 9.6%, #FFFAED 63.5%) | coupon-card/member-bg | 是 |

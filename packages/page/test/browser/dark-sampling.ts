@@ -142,7 +142,7 @@ function sourceAt(clientX: number, clientY: number): { kind: 'image' | 'css' | '
       const fixedLight = element.closest('[data-ddmc-theme-support="light-only"][data-theme="light"]')
       const component = fixedLight?.closest('[data-ddmc-component]')?.getAttribute('data-ddmc-component')
       const block = fixedLight?.closest('[data-ddmc-block]')?.getAttribute('data-ddmc-block')
-      if (fixedLight && (['SearchPromotionCard', 'TitleTag', 'SearchRankingCard'].includes(component ?? '') || block === 'PaymentResultContent')) return { kind: 'business', element }
+      if (fixedLight && (['SearchPromotionCard', 'TitleTag', 'SearchRankingCard', 'CouponCard'].includes(component ?? '') || block === 'PaymentResultContent')) return { kind: 'business', element }
       if (element instanceof HTMLImageElement || element instanceof HTMLCanvasElement || element instanceof HTMLVideoElement || element instanceof SVGElement) {
         return { kind: 'image', element }
       }
@@ -153,7 +153,13 @@ function sourceAt(clientX: number, clientY: number): { kind: 'image' | 'css' | '
         return img.complete && img.naturalWidth > 0 && clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom
       })) continue
       if (computed.maskImage !== 'none' || /url\(/.test(computed.backgroundImage)) return { kind: 'image', element }
-      if (paintOf(computed) === 'opaque') return { kind: 'css', element }
+      if (paintOf(computed) === 'opaque') {
+        const r = element.getBoundingClientRect()
+        // 透明 ::before 触控热区（如 hit-area-min-*）可能超出宿主自身盒子：宿主底色并不画在溢出区，继续向下找实际绘出像素的元素。
+        if (clientX >= r.left - 0.5 && clientX <= r.right + 0.5 && clientY >= r.top - 0.5 && clientY <= r.bottom + 0.5) {
+          return { kind: 'css', element }
+        }
+      }
     }
     return { kind: 'none' }
   } finally {

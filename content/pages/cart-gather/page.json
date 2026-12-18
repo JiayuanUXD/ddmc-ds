@@ -1,0 +1,333 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "cart-gather",
+  "title": "购物车促销凑单",
+  "dsVersion": "0.1.0",
+  "source": "Figma usBvCSYldbv2uJ3lINQbgm 5663:63057、5544:95993",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "title": "促销凑单",
+      "showCart": false,
+      "showShare": false,
+      "statusBarTheme": "dark",
+      "statusBarDensity": "compact"
+    },
+    "on": {
+      "back": [
+        {
+          "action": "navigate",
+          "to": "cart"
+        }
+      ]
+    }
+  },
+  "vars": {
+    "count": 10,
+    "progress": "已享满 10 减 2",
+    "sort": "default",
+    "quantities": [],
+    "total": "¥0.00",
+    "activeCategoryId": "all",
+    "categoriesExpanded": false,
+    "promotionRemaining": "2天",
+    "promoGap": "39"
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "products",
+        "type": "ProductWaterfall",
+        "props": {
+          "products": {
+            "$mock": "coupon-scenes.products"
+          },
+          "activeSort": {
+            "$var": "sort"
+          },
+          "quantities": {
+            "$var": "quantities"
+          },
+          "spendThreshold": 39
+        },
+        "on": {
+          "cardPress": [
+            {
+              "action": "navigate",
+              "to": "product-detail"
+            }
+          ],
+          "add": [
+            {
+              "action": "increment",
+              "var": "count"
+            },
+            {
+              "action": "set",
+              "var": "total",
+              "value": {
+                "$event": "total"
+              }
+            },
+            {
+              "action": "set",
+              "var": "quantities",
+              "value": {
+                "$event": "quantities"
+              }
+            },
+            {
+              "action": "set",
+              "var": "promoGap",
+              "value": {
+                "$event": "remainingGap"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "header": [
+      {
+        "id": "gatherHeader",
+        "type": "PromoGatherHeader",
+        "props": {
+          "categories": [
+            {
+              "id": "all",
+              "label": "全部"
+            },
+            {
+              "id": "dairy",
+              "label": "乳品烘焙"
+            },
+            {
+              "id": "frozen",
+              "label": "冰淇淋面点"
+            },
+            {
+              "id": "oil",
+              "label": "粮油调味"
+            }
+          ],
+          "searchPlaceholder": "搜索促销商品",
+          "cartBadge": {
+            "count": {
+              "$var": "count"
+            }
+          },
+          "activeSort": {
+            "$var": "sort"
+          },
+          "promoTag": "满赠(组合)",
+          "promoText": "满39元，赠以下商品（赠完为止）",
+          "promoGap": {
+            "$var": "promoGap"
+          },
+          "promotionRemaining": {
+            "$var": "promotionRemaining"
+          },
+          "gift": {
+            "image": {
+              "$asset": "coupon-gather/gift.jpg"
+            },
+            "title": "【赠品】RIO强爽冷变玻璃杯",
+            "quantity": 1
+          },
+          "activeCategoryId": {
+            "$var": "activeCategoryId"
+          },
+          "categoriesExpanded": {
+            "$var": "categoriesExpanded"
+          }
+        },
+        "on": {
+          "searchPress": [
+            {
+              "action": "navigate",
+              "to": "search"
+            }
+          ],
+          "cartPress": [
+            {
+              "action": "navigate",
+              "to": "cart"
+            }
+          ],
+          "back": [
+            {
+              "action": "navigate",
+              "to": "cart"
+            }
+          ],
+          "sortChange": [
+            {
+              "action": "set",
+              "var": "sort",
+              "value": {
+                "$event": "sort"
+              }
+            }
+          ],
+          "giftPress": [
+            {
+              "action": "openOverlay",
+              "overlay": "giftDetails"
+            }
+          ],
+          "categorySelect": [
+            {
+              "action": "set",
+              "var": "activeCategoryId",
+              "value": {
+                "$event": "id"
+              }
+            },
+            {
+              "action": "set",
+              "var": "categoriesExpanded",
+              "value": false
+            }
+          ],
+          "expandToggle": [
+            {
+              "action": "toggle",
+              "var": "categoriesExpanded"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "states": {
+    "default": {
+      "label": "满赠 · 有效"
+    },
+    "discount": {
+      "label": "满减 · 金额",
+      "patch": {
+        "gatherHeader": {
+          "promoTag": "满减",
+          "promoText": "满39元立减10元",
+          "showGift": false
+        }
+      }
+    },
+    "expanded": {
+      "label": "全部分类",
+      "vars": {
+        "categoriesExpanded": true
+      }
+    },
+    "expired": {
+      "label": "活动已失效",
+      "patch": {
+        "gatherHeader": {
+          "promotionExpired": true
+        }
+      }
+    },
+    "quantityReduction": {
+      "label": "满减 · 件数",
+      "patch": {
+        "gatherHeader": {
+          "promoTag": "满减",
+          "promoText": "每满2件立减10元",
+          "promoGapUnit": "item",
+          "showGift": false
+        },
+        "products": {
+          "quantityThreshold": 2
+        }
+      },
+      "vars": {
+        "promoGap": "2"
+      }
+    },
+    "countDiscount": {
+      "label": "满折",
+      "patch": {
+        "gatherHeader": {
+          "promoTag": "满折",
+          "promoText": "满2件立享9.5折",
+          "promoGapUnit": "item",
+          "showGift": false
+        },
+        "products": {
+          "quantityThreshold": 2
+        }
+      },
+      "vars": {
+        "promoGap": "2"
+      }
+    },
+    "multiBuy": {
+      "label": "M件N元",
+      "patch": {
+        "gatherHeader": {
+          "promoTag": "2件15.8元",
+          "promoText": "仅需15.8元，可任选2件",
+          "promoGapUnit": "item",
+          "showGift": false
+        },
+        "products": {
+          "quantityThreshold": 2
+        }
+      },
+      "vars": {
+        "promoGap": "2"
+      }
+    },
+    "countdownHours": {
+      "label": "倒计时 · 不足24小时",
+      "patch": {
+        "gatherHeader": {
+          "promotionTimeLabel": "仅剩",
+          "promotionRemaining": "23:58:58"
+        }
+      }
+    },
+    "countdownLong": {
+      "label": "倒计时 · 大于3天",
+      "patch": {
+        "gatherHeader": {
+          "promotionRemaining": ""
+        }
+      }
+    }
+  },
+  "defaultState": "default",
+  "overlays": {
+    "giftDetails": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "赠品详情",
+          "height": "auto"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "gatherGiftDetails",
+            "type": "ProductWaterfall",
+            "props": {
+              "products": [
+                {
+                  "id": "rio-gift",
+                  "title": "【赠品】RIO强爽冷变玻璃杯，满39元赠送，赠完为止",
+                  "price": "0",
+                  "unit": "",
+                  "image": {
+                    "$asset": "coupon-gather/gift.jpg"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

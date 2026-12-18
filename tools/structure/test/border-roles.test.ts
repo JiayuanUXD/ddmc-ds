@@ -24,6 +24,7 @@ function stripComments(text: string): string {
 
 /** 使用描边·默认或按钮描边的地方：文件 → 次数与用途（都是外框描边或不是线的底色，不是分割线） */
 const OUTLINE_USES: Record<string, { count: number; use: string }> = {
+  'packages/biz/src/coupon-card/parts.tsx': { count: 1, use: '新版提单不可用券的外框描边，不是券内范围分割线' },
   'packages/blocks/src/payment-result-content/parts/payment-benefit-bar/PaymentBenefitBar.tsx': { count: 1, use: '普通审查外观的绿卡权益摘要外框，不是分割线' },
   'packages/biz/src/cart-gift-card/CartGiftCard.tsx': {count:1,use:'失效限量赠品标签的外框描边，非分割线'},
   'packages/tokens/src/component/cart-gift-card.dark.json': {count:1,use:'限量赠品标签夜间外框描边，非分割线'},

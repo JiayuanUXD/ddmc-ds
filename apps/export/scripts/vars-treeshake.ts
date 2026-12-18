@@ -1,5 +1,5 @@
 // 导出页用：把 `@ddmc-ds/tokens` 的整包 `vars` 拆成按顶层命名空间（`vars.<ns>`）独立导出，
-// 让 Rollup 在单文件构建时摇掉本页未用到的设计变量命名空间。
+// 让 Rollup 在单文件构建时摇掉本页未用到的设计变量命名空间。优惠券也按字段拆分，避免首页只用会员色却带上全部券面变量。
 //
 // 这样 `css-variables.ts` 才能进一步把未用到的 `--*` 自定义属性声明从 `<style>` 中剪掉
 // （此前因 JS 里保留整份 `vars` 映射，几乎所有 `--*` 都被判定为已引用）。
@@ -12,7 +12,7 @@ import type { Plugin } from 'vite'
 
 const VAR_PREFIX = '__ddmc_var_'
 const ALL_TOP_LEVEL_KEYS = new Set(Object.keys(vars))
-// 保留给 `export.test.ts` 的「模拟摇树后重剪」守卫：把文档站专属 `docs` 与搜索组件群 `search*` 拆成按需摇树，
+// 保留给 `export.test.ts` 的「模拟摇树后重剪」守卫：把文档站专属 `docs`、搜索组件群 `search*` 与各业务组件群拆成按需摇树，
 // 既为首页导出留出充足体积余量，也让现有未改动的摇树守卫继续成立。
 const SPLIT_KEYS = new Set(Object.keys(vars).filter((key) =>
   key === 'docs' ||
@@ -55,9 +55,16 @@ function rewriteTokensModule(): string {
         const restVars = Object.fromEntries(
           Object.entries(vars as Record<string, unknown>).filter(([key]) => !SPLIT_KEYS.has(key)),
         )
-        const lines = splitKeys.map(
-          (key) => `export const ${VAR_PREFIX}${key} = ${JSON.stringify((vars as Record<string, unknown>)[key])};`,
-        )
+        const lines = splitKeys.flatMap((key) => {
+          const value = (vars as Record<string, unknown>)[key]
+          if (key !== 'couponCard') return [`export const ${VAR_PREFIX}${key} = ${JSON.stringify(value)};`]
+          const fields = Object.entries(value as Record<string, unknown>)
+          return [
+            ...fields.map(([field, entry]) => `export const ${VAR_PREFIX}${key}__${field} = ${JSON.stringify(entry)};`),
+            // 整个命名空间与动态字段访问仍有完整对象；静态字段访问只保留对应导出。
+            `export const ${VAR_PREFIX}${key} = {${fields.map(([field]) => `${JSON.stringify(field)}:${VAR_PREFIX}${key}__${field}`).join(',')}};`,
+          ]
+        })
         const fallback = `export const vars = ${JSON.stringify(restVars)};`
         edits.push({
           start: stmt.getStart(sf),
@@ -145,8 +152,15 @@ export function rewriteVarsAccess(code: string, id: string): string | null {
       if (ts.isPropertyAccessExpression(parent) && parent.expression === node) {
         const key = parent.name.text
         if (SPLIT_KEYS.has(key)) {
-          usedKeys.add(key)
-          edits.push({ start: parent.getStart(sf), end: parent.getEnd(), replacement: `${VAR_PREFIX}${key}` })
+          const fieldAccess = parent.parent
+          if (key === 'couponCard' && ts.isPropertyAccessExpression(fieldAccess) && fieldAccess.expression === parent && Object.hasOwn(vars.couponCard, fieldAccess.name.text)) {
+            const fieldKey = `${key}__${fieldAccess.name.text}`
+            usedKeys.add(fieldKey)
+            edits.push({ start: fieldAccess.getStart(sf), end: fieldAccess.getEnd(), replacement: `${VAR_PREFIX}${fieldKey}` })
+          } else {
+            usedKeys.add(key)
+            edits.push({ start: parent.getStart(sf), end: parent.getEnd(), replacement: `${VAR_PREFIX}${key}` })
+          }
           return
         }
         if (ALL_TOP_LEVEL_KEYS.has(key)) {

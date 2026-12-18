@@ -12,6 +12,8 @@ export const secondaryProps = z.object({
     label: '头部样式',
     description: 'immersive=状态栏+标题栏叠在内容上、透明背景反白图标；standard=状态栏+标题栏正常占位；none=无标题栏（首页/一级页）',
   }),
+  statusBarDensity: z.enum(['default', 'compact']).optional().meta({ label: '状态栏密度' }),
+  pinHeader: z.boolean().optional().meta({ label: '渐变页头吸顶', description: '渐变页头的状态栏和导航栏保持在滚动区顶部；默认沿用随内容滚动' }),
   statusBarTheme: z.enum(['light', 'dark']).optional().meta({
     label: '状态栏配色',
     description: '仅 header=none 时生效：light=白色图标（深色/彩色顶栏，默认），dark=深色自适应图标（白底/浅色顶栏，自动随深色模式反色）',
@@ -46,7 +48,7 @@ export const secondaryDef = templateDef({
   source: 'packages/blocks/src/templates/secondary',
   figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:142893' },
   props: secondaryProps,
-  slots: ['content', 'footer'],
+  slots: ['header', 'content', 'footer'],
   events: [
     { name: 'back', label: '点击返回' },
     { name: 'cart', label: '点击购物车' },
