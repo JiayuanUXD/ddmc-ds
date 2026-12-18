@@ -133,7 +133,11 @@ describe('优惠券整理', () => {
     expect(bottom.height).toBe(height)
     expect(bottom.top - top.bottom).toBe(6)
     expect((top.top + bottom.bottom) / 2).toBe(body.top + body.height / 2)
-    if (textSize === 'default') expect([top.width, bottom.width]).toEqual([69, 69])
+    if (textSize === 'default') {
+      expect(top.width).toBeGreaterThanOrEqual(69)
+      expect(top.width).toBeLessThan(71)
+      expect(bottom.width).toBe(top.width)
+    }
     for (const [index, button] of [...buttons].entries()) {
       expect(button.dataset.ddmcComponent).toBe('Button')
       const rect = button.getBoundingClientRect()

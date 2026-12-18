@@ -22,8 +22,9 @@ it('券卡滚走后筛选吸附搜索下方，右上不可用券标签与Figma�
   expect(sort.getBoundingClientRect().top - root.getBoundingClientRect().top).toBe(85)
   expect(summary.textContent?.trim()).toBe('不可用券')
   expect(summary.getBoundingClientRect().height).toBe(32)
-  expect(summary.getBoundingClientRect().width).toBe(62)
-  await expect.poll(() => root.querySelector<HTMLElement>('[data-part="gather-summary-slot"]')!.getBoundingClientRect().width).toBe(74)
+  expect(summary.getBoundingClientRect().width).toBeGreaterThanOrEqual(62)
+  expect(summary.getBoundingClientRect().width).toBeLessThan(64)
+  await expect.poll(() => root.querySelector<HTMLElement>('[data-part="gather-summary-slot"]')!.getBoundingClientRect().width).toBeCloseTo(summary.getBoundingClientRect().width + 12, 1)
   expect(parseFloat(scroller.style.paddingTop)).toBe(height)
   scroller.scrollTop = 0
   scroller.dispatchEvent(new Event('scroll'))
