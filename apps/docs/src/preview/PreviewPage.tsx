@@ -23,7 +23,7 @@ function handleIssue(issue: Issue): void {
 }
 
 export function PreviewPage() {
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const id = searchParams.get('id')
   const state = searchParams.get('state') ?? undefined
   const inShell = isInShell(searchParams)
@@ -33,6 +33,11 @@ export function PreviewPage() {
     return <p className="p-16 type-standard-14 text-secondary">未找到页面「{id}」。</p>
   }
 
-  const view = <PageView config={config} registry={pageRegistry} content={contentSource} state={state} onIssue={handleIssue} />
+  const view = <PageView config={config} registry={pageRegistry} content={contentSource} state={state} onIssue={handleIssue} onNavigate={to => setSearchParams(previous => {
+    const next = new URLSearchParams(previous)
+    next.set('id', to)
+    next.delete('state')
+    return next
+  })} />
   return inShell ? <InDeviceShell>{view}</InDeviceShell> : view
 }

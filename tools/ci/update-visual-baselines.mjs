@@ -12,6 +12,7 @@ const scope=process.env.VISUAL_BASELINE_SCOPE??'all'
 if(!['all','cart-review'].includes(scope)) throw new Error('未知截图范围')
 for (const [pkg, file, pattern] of [
   ['ui', 'components.test.tsx', scope==='all'?'截图基准':'截图基准.*floating-action'],
+  ...(scope==='all'?[['ui', 'overlays.test.tsx', '截图基准']]:[]),
   ['biz', 'components.test.tsx', scope==='all'?'截图基准':'截图基准.*cart-(gift-card|floating-actions)'],
   ['blocks', 'blocks.test.tsx', scope==='all'?'截图基准':'截图基准.*cart-(item-group|exchange)'],
 ]) run('pnpm', ['--filter', `@ddmc-ds/${pkg}`, 'exec', 'vitest', 'run', `test/browser/${file}`, '--project', 'browser', '--update=true', '-t', pattern])

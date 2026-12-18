@@ -41,6 +41,7 @@ Figma AJikPirZmrpaP59L6Gqhnn 25708:142893（顶部操作）。
 | Prop | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | `header` | `'immersive' \| 'standard'` | `'immersive'` | 见下 |
+| `showStatusBar` | `boolean`（可选） | `true` | 仅 `header=none` 生效；内容楼层自行承接状态栏时设为 false，避免两份状态栏叠加，其他页面默认不变 |
 | `title` | `string`（可选） | — | 透传给内部 `NavBar` 的标题 |
 | `showCart` | `boolean`（可选） | — | 透传给内部 `NavBar` |
 | `badge` | Badge 数据形状（可选，`{ count?, type?, max?, showZero?, text? }`） | — | 透传给内部 `NavBar`（CONVENTIONS.md §7；原名 `cartBadge`，number） |
@@ -130,3 +131,15 @@ templates.secondary.render(
   {},
 )
 ```
+
+## 2026-12-15 固定会场导航与透明底部
+
+header=none时可使用header插槽，放在滚动容器外，供会场固定标题栏与翻牌。homeIndicatorOverlay=true时横条透明悬浮，内容从下方经过；滚动区保留底部安全区，最后一件商品可完整滚出。未传该配置的现有页面保持原布局。
+
+## 固定页头与吸底操作
+
+header插槽承载自定义页头，与footer同在滚动内容区外。优惠券页与凑单页复用已有页头楼层放在header；内容独立滚动。渐变页头可由pinHeader开启导航吸顶，默认行为保留。footer始终在屏幕底部安全区上方，内容区min-height为0。
+
+存在footer时，HomeIndicator安全区与底部操作容器同用bg-card，浅深色均连续衔接；安全区不压缩，横条颜色继续跟随主题。
+
+`statusBarDensity="compact"` 复用库内44px状态栏，供2026优惠券及凑单页参考稿使用；默认仍用59px，避免影响其他页面。

@@ -8,12 +8,12 @@ import type { GradientTokenPath, ColorTokenPath } from '@ddmc-ds/tokens'
 import { buttonMeta } from './button.meta.js'
 
 export type ButtonVariant = 'primary' | 'solid' | 'secondary' | 'neutral'
-export type ButtonSize = 'xxlarge' | 'xlarge' | 'large' | 'medium' | 'small' | 'search' | 'inline-large' | 'ranking'
+export type ButtonSize = 'xxlarge' | 'xlarge' | 'large' | 'medium' | 'small' | 'search' | 'inline-large' | 'inline-small' | 'ranking' | 'coupon' | 'coupon-large'
 
 export interface ButtonProps {
   /** 类型：primary=绿色渐变主操作，solid=品牌纯色主操作（半屏面板、弹层底部的确认），secondary=绿描边次操作，neutral=灰描边次操作。默认 primary */
   variant?: ButtonVariant
-  /** 尺寸：XXLarge(44)/XLarge(42)/Large(30)/Medium(24)/Small(20)。默认 large */
+  /** 尺寸：XXLarge(44)/XLarge(42)/Large(30)/Medium(24)/Small(20)；coupon(26)/coupon-large(28) 用于券卡。默认 large */
   size?: ButtonSize
   /** 撑满父容器宽度（底部固定操作栏用）。默认 false（内容宽度） */
   fullWidth?: boolean
@@ -41,8 +41,11 @@ interface SizeSpec {
 }
 
 const SIZE_SPEC: Record<ButtonSize, SizeSpec> = {
+  coupon: { wrapClass: 'gap-3 px-9 py-6', textStyle: { font: vars.button.labelMd }, iconSize: 12 },
+  'coupon-large': { wrapClass: 'gap-3 px-9 py-6', textClass: 'type-header-14', iconSize: 12 },
   ranking:{wrapClass:'px-5',textClass:'type-header-11',iconSize:12},
   'inline-large':{wrapClass:'h-24 gap-3 px-9',textClass:'type-header-14',iconSize:16},
+  'inline-small': { wrapClass: 'h-24 gap-3 px-6 py-5', textClass: 'type-standard-11', iconSize: 12 },
   search: {wrapClass:'px-12',textClass:'type-header-14',iconSize:16},
   // 44 高：半屏面板、弹层底部的确认/提交按钮（设计负责人 2026-12-03 确认以这些楼层原来手写的纯色 44 高为标准），搭配 variant="solid"
   xxlarge: { wrapClass: 'h-44 gap-4 px-16', textClass: 'type-header-16', iconSize: 16 },

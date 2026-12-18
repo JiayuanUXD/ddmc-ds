@@ -182,7 +182,7 @@ describe('勾选按钮 checkbox（Figma J8ggVhfJYKHceGctw21hOo「我的-收藏�
     const screen = await render(<div data-theme={theme}><SelectButton aria-label="勾选" options={OPTIONS} value="a" onChange={() => {}} /></div>)
     const radios = [...screen.container.querySelectorAll<HTMLElement>('[role="radio"]')]
     const circle = (i: number) => getComputedStyle(radios[i]!.querySelector('span.rounded-full')!)
-    return { screen, selected: circle(0), unselected: circle(1), disabled: circle(2) }
+    return { screen, selectedRadio: radios[0]!, unselected: circle(1), disabled: circle(2) }
   }
 
   it('7256:27926、7256:28098 规则「checkbox-描边色替换为3号色#999999」「checkbox-填充色反色」：未选中描边 #999999、填充 #1F1F1F（7256:28062 夜间实例同值）', async () => {
@@ -199,7 +199,18 @@ describe('勾选按钮 checkbox（Figma J8ggVhfJYKHceGctw21hOo「我的-收藏�
 
   it('7256:27825 选中：品牌绿 #00B740 不变；浅色三种状态的取值不变（#CCCCCC 描边、#F4F4F5/#EAEAEB 不可选）', async () => {
     const dark = await circles('dark')
-    expect(dark.selected.backgroundColor).toBe(rgb('#00B740'))
+    const selectedSpan = dark.selectedRadio.querySelector('span.rounded-full')
+    if (selectedSpan) {
+      expect(getComputedStyle(selectedSpan).backgroundColor).toBe(rgb('#00B740'))
+    } else {
+      const img = dark.selectedRadio.querySelector<HTMLImageElement>('img')!
+      await expect.poll(() => img.complete && img.naturalWidth > 0).toBe(true)
+      const canvas = document.createElement('canvas')
+      canvas.width = canvas.height = 24
+      const ctx = canvas.getContext('2d')!
+      ctx.drawImage(img, 0, 0)
+      expect(`rgb(${ctx.getImageData(6, 12, 1, 1).data.slice(0, 3).join(', ')})`).toBe(rgb('#00B740'))
+    }
     await dark.screen.unmount()
     const light = await circles('light')
     expect(light.unselected.borderTopColor).toBe(rgb('#CCCCCC'))

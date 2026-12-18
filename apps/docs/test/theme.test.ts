@@ -1,8 +1,8 @@
 // 深浅色取值规则（方案 §4）：读写本地存储、跟随系统、存储不可用时的回落；首绘前脚本与 theme.ts 一致。
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { describe, expect, it } from 'vitest'
-import { previewThemeFor } from '../src/preview/preview-theme.js'
+import { describe, expect, it, vi } from 'vitest'
+import { previewThemeFor, syncPreviewTheme } from '../src/preview/preview-theme.js'
 import { DARK_QUERY, readThemeMode, resolveTheme, THEME_STORAGE_KEY, writeThemeMode } from '../src/theme/theme.js'
 import type { ThemeEnvironment } from '../src/theme/theme.js'
 
@@ -67,6 +67,35 @@ describe('深浅色取值规则', () => {
 // 组件暗黑模式 D5（主会话补充说明 D5-notes.md 裁定 2）：预览 iframe（preview.html）的根节点按外壳的选择写 data-theme——
 // 外壳选浅色、深色就照写，跟随系统就不写（预览自己跟随系统，与外壳按系统解析的结果相同）；单独打开、没有外壳时不写。
 describe('预览 iframe 的主题', () => {
+  it('内嵌宿主节点不能被原生观察时仍能启动、同步主题并清理计时器', () => {
+    vi.useFakeTimers()
+    const disconnect = vi.fn()
+    vi.stubGlobal('MutationObserver', class {
+      observe() { throw new TypeError('parameter 1 is not of type Node') }
+      disconnect = disconnect
+    })
+    const root = { dataset: {} as Record<string, string> }
+    const host = { dataset: { theme: 'dark', themeMode: 'dark' } }
+    const win = {
+      document: { documentElement: root },
+      parent: { document: { documentElement: host } },
+      setInterval, clearInterval,
+      addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    } as unknown as Window
+    try {
+      const stop = syncPreviewTheme(win)
+      expect(root.dataset.theme).toBe('dark')
+      host.dataset.theme = 'light'
+      vi.advanceTimersByTime(250)
+      expect(root.dataset.theme).toBe('light')
+      stop()
+      expect(vi.getTimerCount()).toBe(0)
+      expect(disconnect).toHaveBeenCalledOnce()
+    } finally {
+      vi.unstubAllGlobals()
+      vi.useRealTimers()
+    }
+  })
   const HOSTS = [
     undefined,
     {},

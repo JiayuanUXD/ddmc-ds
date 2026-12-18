@@ -57,8 +57,8 @@ export function Price(props: PriceProps) {
   const contentGap = prefix ? (cardTextPrefix ? vars.space['1'] : detail || prefixStyle === 'badge' ? vars.space['3'] : undefined) : !detail && !compact && !cart && estimate ? vars.space['3'] : undefined
   const amount = <span data-part="amount" className="inline-flex shrink-0 items-baseline" style={{ color }}>
     {tone === 'member' && <span className="sr-only">绿卡价</span>}
-    <span className={detail ? 'type-price-16' : compact ? 'type-price-10' : cart ? 'type-price-16' : 'type-price-14 text-center'} style={{ width: size === 'card' ? vars.size['8'] : undefined, font: settle?vars.price.settleSymbolText:partFont }}>¥</span>
-    <span className={detail ? 'type-price-28' : compact ? (estimate ? 'type-price-12' : tone === 'member' ? undefined : 'type-price-14-tight') : cart ? 'type-price-16' : 'type-price-20'} style={compact && tone === 'member' && !estimate ? { font: vars.text.price['14Tight'] } : settle?{font:vars.price.settleText}:undefined}>{compact || cart || settle ? value : integer}</span>
+    <span data-part="symbol" className={detail ? 'type-price-16' : compact ? 'type-price-10' : cart ? 'type-price-16' : 'type-price-14 text-center'} style={{ width: size === 'card' ? vars.size['8'] : undefined, font: settle?vars.price.settleSymbolText:partFont }}>¥</span>
+    <span data-part="value" className={detail ? 'type-price-28' : compact ? (estimate ? 'type-price-12' : tone === 'member' ? undefined : 'type-price-14-tight') : cart ? 'type-price-16' : 'type-price-20'} style={compact && tone === 'member' && !estimate ? { font: vars.text.price['14Tight'] } : settle?{font:vars.price.settleText}:undefined}>{compact || cart || settle ? value : integer}</span>
     {!compact && !cart && !settle && <span className="inline-flex items-center"><span className="type-price-16" style={{ font: partFont }}>{decimal}</span>{tone === 'member' && <MemberMark size={size} estimated={Boolean(estimate)} />}</span>}
     {(compact || cart) && tone === 'member' && <MemberMark size={size} />}
   </span>

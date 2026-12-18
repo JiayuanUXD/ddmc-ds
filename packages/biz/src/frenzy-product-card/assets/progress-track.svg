@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="82" height="16" viewBox="0 0 82 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#232;&#191;&#155;&#229;&#186;&#166;&#230;&#157;&#161;bg">
+<rect width="82" height="16" rx="8" fill="#FFC1C2"/>
+<mask id="stroke0_0_25" fill="white">
+<path d="M0 8C0 3.58172 3.58172 0 8 0H74C78.4183 0 82 3.58172 82 8C82 12.4183 78.4183 16 74 16H8C3.58172 16 0 12.4183 0 8Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</mask>
+<path id="&#231;&#159;&#169;&#229;&#189;&#162;" d="M8 16H74C78.4183 16 82 12.4183 82 8C82 3.58172 78.4183 0 74 0H8C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16Z" stroke="#FFC1C2" mask="url(#stroke0_0_25)"/>
+</g>
+</svg>

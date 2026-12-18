@@ -1,0 +1,182 @@
+{
+  "frenzy-section": {
+    "chip-bg": {
+      "$type": "color",
+      "$value": "#FFE872",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：本次用户只提供浅色稿，暂保留浅色取值，等待设计负责人核对夜间节点与对比度。"
+    },
+    "chip-text": {
+      "$type": "color",
+      "$value": "#CC3637",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：本次用户只提供浅色稿，暂保留浅色取值，等待设计负责人核对夜间节点与对比度。"
+    },
+    "title-badge-bg": {
+      "$type": "color",
+      "$value": "#FFE4E4",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：本次用户只提供浅色稿，暂保留浅色取值，等待设计负责人核对夜间节点与对比度。"
+    },
+    "wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFEFEC",
+          "position": 0
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved",
+          "angle": 180
+        }
+      },
+      "$description": "推不出：本次用户只提供浅色稿，暂保留浅色取值，等待设计负责人核对夜间节点与对比度。"
+    },
+    "warm-wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF8EF",
+          "position": 0.050576
+        },
+        {
+          "color": "rgba(255,255,255,0)",
+          "position": 0.68323
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved",
+          "angle": 219.129493
+        }
+      },
+      "$description": "推不出：本次用户只提供浅色稿，暂保留浅色取值，等待设计负责人核对夜间节点与对比度。"
+    },
+    "page-background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#E71113",
+          "position": 0.40536
+        },
+        {
+          "color": "#FFEBEB",
+          "position": 0.71161
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved",
+          "angle": 180
+        }
+      },
+      "$description": "推不出：当前仅有已确认的浅色稿，暂保留浅色取值；等待设计负责人确认夜间营销配色，展示时配合共享夜间遮罩。"
+    },
+    "panel-blue": {
+      "$type": "color",
+      "$value": "#ADE1F3",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：当前仅有已确认的浅色稿，暂保留浅色取值；等待设计负责人确认夜间营销配色，展示时配合共享夜间遮罩。"
+    },
+    "panel-countdown-bg": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.3)",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：当前仅有已确认的浅色稿，暂保留浅色取值；等待设计负责人确认夜间营销配色，展示时配合共享夜间遮罩。"
+    },
+    "panel-header-blue": {
+      "$type": "color",
+      "$value": "#00AAFF",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·弹窗标题遮盖蓝",
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：当前仅有已确认的浅色稿，暂保留浅色取值；等待设计负责人确认夜间营销配色，展示时配合共享夜间遮罩。"
+    },
+    "panel-header-wash": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#00A7FF",
+          "position": 0
+        },
+        {
+          "color": "#0096FF",
+          "position": 0.56712
+        },
+        {
+          "color": "#00A7FF",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢弹窗标题遮盖渐变",
+          "angle": 90,
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：当前仅有已确认的浅色稿，暂保留浅色取值；等待设计负责人确认夜间营销配色，展示时配合共享夜间遮罩。"
+    },
+    "panel-header-fade": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#01B0FF",
+          "position": 0
+        },
+        {
+          "color": "rgba(1,165,255,0)",
+          "position": 0.93878
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢弹窗标题底部渐变",
+          "angle": 0,
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：当前仅有已确认的浅色稿，暂保留浅色取值；等待设计负责人确认夜间营销配色，展示时配合共享夜间遮罩。"
+    }
+  }
+}

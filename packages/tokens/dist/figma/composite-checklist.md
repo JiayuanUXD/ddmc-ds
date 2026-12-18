@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（110 个）
+## 文字样式（120 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -17,15 +17,19 @@
 | 分类页主视图·二级分类选中文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | category-view/sidebar-active-text | 是 |
 | 绿卡会员·角条文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | checkout-member-card/badge-label | 是 |
 | 价格明细·小计金额 | 700 22px/20px DdmcSans, 'PingFang SC', sans-serif | checkout-price-detail/subtotal-amount | 是 |
+| 优惠券卡片·金额溢出中档文字 | 700 32px/44px DdmcSans, 'PingFang SC', sans-serif | coupon-card/amount-text-medium | 是 |
 | 优惠券卡片·按钮文字 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | coupon-card/button-text | 是 |
 | 优惠券卡片·剩余提示文字 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | coupon-card/hint-text | 是 |
+| 优惠券·提单可叠加角标字 | 400 9px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | coupon-card/stackable-corner-text | 是 |
 | 弹窗·按钮文字 | 400 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dialog/button-text | 是 |
 | 弹窗·按钮文字（强调） | 600 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dialog/button-text-strong | 是 |
 | 弹窗·正文（无标题强调态） | 500 16px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dialog/description-strong | 是 |
 | 叮咚特色·活动入口按钮文字 | 400 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dingdong-features/activity-button-text | 是 |
 | 叮咚特色·功能磁贴文案 | 700 12px/14px "Source Han Serif CN", "Noto Serif CJK SC", serif | dingdong-features/tile-label-text | 是 |
 | 分隔标题·标题文字 | 400 16px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | divider-title/title-text | 是 |
+| 新版疯抢倒计时·数字文字 | 510 10px/12px SF Pro, -apple-system, BlinkMacSystemFont, sans-serif | frenzy-countdown/digit-text | 是 |
 | 疯抢价标签·抢角标文字 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | frenzy-price-tag/badge-text | 是 |
+| 疯抢商卡·频道角标文字 | 400 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | frenzy-product-card/channel-text | 是 |
 | 首屏信息区·关联规格胶囊文字 | 400 13px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | home-hero-info/spec-chip-text | 是 |
 | 配料标识·认证文字 | 600 12px/13px Roboto, sans-serif | ingredient-badge/text | 是 |
 | 营养成分·标题文字 | 600 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | ingredient-nutrition/title-text | 是 |
@@ -41,6 +45,12 @@
 | NoticeBar·CTA 按钮文案 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | notice-bar/action-text | 是 |
 | NoticeBar·文案 | 400 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | notice-bar/text | 是 |
 | 小哥面板·安心配送头部说明文字 | 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | order-rider-panel/safety-text-font | 是 |
+| 专题商品价格 | 700 15px/14px DdmcSans, 'PingFang SC', sans-serif | payment-campaign-card/product-price-text | 是 |
+| 专题商品货币符号 | 700 11px/12px DdmcSans, 'PingFang SC', sans-serif | payment-campaign-card/product-symbol-text | 是 |
+| 专题商品标题 | 400 13px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | payment-campaign-card/product-title-text | 是 |
+| 专题商品单位 | 400 11px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | payment-campaign-card/product-unit-text | 是 |
+| 翻牌标题·Semibold | 600 18px/25px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | payment-flip-reward/title-text | 是 |
+| 自提码数字·Medium | 500 36px/44px DdmcSans, 'PingFang SC', sans-serif | payment-result-header/pickup-number-text | 是 |
 | 价格文字标签·文字风格文案 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | price-text-tag/label-text | 是 |
 | 价格·紧凑划线价文字 | 400 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | price/compact-origin-text | 是 |
 | 价格·紧凑预估参考价文字 | 500 10px/10px DdmcSans, 'PingFang SC', sans-serif | price/compact-reference-text | 是 |
@@ -119,13 +129,14 @@
 | 今日疯抢·倒计时冒号 | 700 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | today-frenzy/countdown-separator-text | 是 |
 | 今日疯抢·场次文字 | 500 12px/12px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | today-frenzy/session-text | 是 |
 
-## 投影（12 个）
+## 投影（13 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
 | 按钮 · 搜索榜单内高光 | 0px 0px 1px 0px #FDF4E4 | button/ranking-inset-shadow | 是 |
 | 分类页主视图·二级分类选中行阴影 | -1px 5px 14px -14px rgba(0,0,0,0.38) | category-view/sidebar-active-shadow | 是 |
 | 提单地址·选中页签阴影 | 0px 0px 28px 0px rgba(0,0,0,0.06) | checkout-address-delivery/tab-shadow | 是 |
+| 优惠券·多张叠层阴影 | 0px 1px 2px 0px rgba(0,0,0,0.08) | coupon-card/stack-shadow | 是 |
 | 叮咚特色·活动入口按钮投影 | 0px 1px 4px 0px rgba(0,0,0,0.3) | dingdong-features/activity-button-shadow | 是 |
 | 商品卡片·图片角标投影 | 0px 0px 0.5px 0px rgba(39,95,237,0.5) | product-card/image-badge-shadow | 是 |
 | 搜索发现 · 榜单原稿内阴影 | 0px 0px 10px 0px #eaefff | search-content/ranking-inset-shadow | 是 |
@@ -136,7 +147,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（57 个）
+## 渐变（67 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -150,6 +161,8 @@
 | 换购·图片标题底渐变 | linear-gradient(180deg, rgba(248, 248, 248, 0.45) 0%, #FFFFFF 100%) | cart-exchange/caption-gradient | 是 |
 | 分类页头部·背景渐变 | linear-gradient(153deg, #E1FCEC 0%, #FFE9ED 102%) | category-header/bg-gradient | 是 |
 | 绿卡会员·卡片底色 | linear-gradient(103.31deg, #F9FFFA 0%, #EFFFF1 50.2%) | checkout-member-card/bg | 是 |
+| 优惠券·最优惠角标渐变 | linear-gradient(154.726deg, #FF8D8E 12.274%, #FF3133 93.019%) | coupon-card/best-offer-bg | 是 |
+| 优惠券·本单最优折角渐变 | linear-gradient(90deg, #FF332C 0%, #FF175C 100%) | coupon-card/checkout-best-offer-bg | 是 |
 | 优惠券卡片·去使用/立即领取按钮背景渐变 | linear-gradient(-70.14deg, #FF0D01 0%, #FFA439 110.95%) | coupon-card/cta-bg | 是 |
 | 优惠券卡片·立即膨胀按钮背景渐变 | linear-gradient(-70.66deg, #FF3133 0%, #FFA439 100%) | coupon-card/expand-bg | 是 |
 | 优惠券卡片·会员券左侧背景渐变 | linear-gradient(-1.07deg, #FFF4D9 9.6%, #FFFAED 63.5%) | coupon-card/member-bg | 是 |
@@ -157,7 +170,15 @@
 | 优惠券卡片·普通券左侧背景渐变 | linear-gradient(-0.91deg, #FFEDED 9.6%, #FFF0F0 63.5%) | coupon-card/regular-bg | 是 |
 | 叮咚特色·活动入口按钮底色渐变 | linear-gradient(90deg, rgba(255,49,51,0.9) 0%, rgba(236,18,18,0.9) 100%) | dingdong-features/activity-button-gradient | 是 |
 | 叮咚特色·卡片浅灰渐变底 | linear-gradient(180deg, #F5F5F5 0%, #FDFDFD 100%) | dingdong-features/card-gradient | 是 |
+| 疯抢翻牌入口·按钮渐变 | linear-gradient(211.187242deg, #FF8B4A 7.1429%, #FF2E2E 93.862%) | frenzy-chrome/button-bg | 是 |
 | 疯抢价标签·抢角标底色渐变 | linear-gradient(90deg, #FF8080 0%, #FF3133 100%) | frenzy-price-tag/badge-gradient | 是 |
+| 疯抢商卡·秒杀信息底色渐变 | linear-gradient(180deg, rgba(255,255,255,0.5) 0%, #FFFFFF 28.736%) | frenzy-product-card/compact-info-gradient | 是 |
+| 疯抢商卡·列表价格底渐变 | linear-gradient(91.545deg, #FF3133 0%, #FF6030 100%) | frenzy-product-card/list-price-gradient | 是 |
+| 疯抢会场·默认会场连续渐变 | linear-gradient(180deg, #E71113 40.536%, #FFEBEB 71.161%) | frenzy-section/page-background | 是 |
+| 疯抢弹窗标题底部渐变 | linear-gradient(0deg, #01B0FF 0%, rgba(1,165,255,0) 93.878%) | frenzy-section/panel-header-fade | 是 |
+| 疯抢弹窗标题遮盖渐变 | linear-gradient(90deg, #00A7FF 0%, #0096FF 56.712%, #00A7FF 100%) | frenzy-section/panel-header-wash | 是 |
+| 疯抢模块·省心价暖色叠层 | linear-gradient(219.129493deg, #FFF8EF 5.0576%, rgba(255,255,255,0) 68.323%) | frenzy-section/warm-wash | 是 |
+| 疯抢模块·省心价渐变 | linear-gradient(180deg, #FFEFEC 0%, #FFFFFF 100%) | frenzy-section/wash | 是 |
 | 渐变·品牌 | linear-gradient(90deg, #24D64E 0%, #2DBA59 100%) | gradient/brand | 是 |
 | 渐变·会员金 | linear-gradient(90deg, #FFE4A1 0%, #E9BF5D 100%) | gradient/member-gold | 是 |
 | 渐变·会员绿 | linear-gradient(90deg, #128840 0%, #128840 100%) | gradient/member-green | 是 |

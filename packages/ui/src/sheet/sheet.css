@@ -90,6 +90,14 @@
   cursor: pointer;
 }
 
+.ddmc-sheet-header-with-subtitle {
+  height: auto;
+  min-height: var(--sheet-header-height);
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block: var(--space-12);
+}
+
 .ddmc-sheet-content {
   flex: 1;
   overflow-y: auto;
@@ -142,4 +150,26 @@
 }
 .ddmc-sheet-header {
   touch-action: none;
+}
+
+/* 新提单选券紧凑模式（5927:33095），不改变默认面板。 */
+.ddmc-sheet[data-ddmc-sheet-height='max70'] {
+  --sheet-max-height: var(--sheet-compact-max-height);
+}
+.ddmc-sheet[data-ddmc-sheet-height='max70'] .ddmc-sheet-body {
+  height: calc(var(--sheet-max-height) * 100%);
+}
+.ddmc-sheet[data-ddmc-sheet-header='compact'] {
+  --sheet-header-height: calc(var(--size-44) + var(--size-2));
+  --sheet-radius: var(--radius-card);
+}
+.ddmc-sheet-leading {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: var(--sheet-header-height);
+  min-width: var(--size-44);
+  padding-inline: var(--space-9);
+  display: flex;
+  align-items: center;
 }

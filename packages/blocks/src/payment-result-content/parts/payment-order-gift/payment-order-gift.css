@@ -1,0 +1,1 @@
+.payment-order-gift__steps::before { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: var(--space-15); height: var(--size-6); background: var(--color-status-error-subtle); pointer-events: none; }

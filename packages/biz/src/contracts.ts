@@ -1,3 +1,6 @@
+import { frenzySectionTitleContract } from './frenzy-section-title/frenzy-section-title.contract.js'
+import { frenzyCountdownContract } from './frenzy-countdown/frenzy-countdown.contract.js'
+import { frenzyProductCardContract } from './frenzy-product-card/frenzy-product-card.contract.js'
 import {cartFloatingActionsContract} from './cart-floating-actions/cart-floating-actions.contract.js'
 import {cartGiftBarContract,cartGiftBarProps} from './cart-gift-bar/cart-gift-bar.contract.js'
 import {cartRecommendationsContract} from './cart-recommendations/cart-recommendations.contract.js'
@@ -50,6 +53,8 @@ import { dingdongFeaturesContract } from './dingdong-features/dingdong-features.
 import { productInfoListContract } from './product-info-list/product-info-list.contract.js'
 
 export {
+  frenzySectionTitleContract,  frenzyCountdownContract,
+  frenzyProductCardContract,
  cartGiftCardContract,
  cartGiftCardProps,
  cartProductCardContract,
@@ -78,6 +83,9 @@ export {
 
 /** 本包全部组件的契约，供 node 端工具消费（清单生成脚本、页面校验器等） */
 export const contracts: Contract<ZodRawShape>[] = [
+  frenzySectionTitleContract,
+  frenzyCountdownContract,
+  frenzyProductCardContract,
   cartFloatingActionsContract,
   cartGiftBarContract,
  cartRecommendationsContract,

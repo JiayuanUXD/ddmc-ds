@@ -175,6 +175,17 @@
         }
       },
       "$description": "用户 2026-11-03 指定滑块颜色 #B3B3B3，宽度沿用 3px；高度由可视区域与内容总高度的比例决定。"
+    },
+    "compact-max-height": {
+      "$type": "number",
+      "$value": 0.697,
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·紧凑高度比例",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5927:33095，845高参考页面的券面板从y256开始，可视区域589，比例589/845约0.697；height=max70使用约70%的紧凑面板，不修改原85%高度。"
     }
   }
 }

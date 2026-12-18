@@ -1,0 +1,7 @@
+.payment-campaign-card__product [data-part="title"] { font: var(--payment-campaign-card-product-title-text); }
+.payment-campaign-card__product [data-part="symbol"] { font: var(--payment-campaign-card-product-symbol-text); }
+.payment-campaign-card__product [data-part="value"] { font: var(--payment-campaign-card-product-price-text); }
+.payment-campaign-card__product [data-part="unit"] { font: var(--payment-campaign-card-product-unit-text); }
+.payment-campaign-card__product [data-ddmc-component="Tag"] { font: var(--text-standard-11); height: var(--size-16); padding-top: 0; padding-bottom: 0; }
+
+.payment-campaign-card__product [data-part="unit"], .payment-campaign-card__product [data-part="original"] { color: var(--payment-campaign-card-auxiliary-text); }

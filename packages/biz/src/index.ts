@@ -1,3 +1,9 @@
+import { frenzySectionTitleDemos } from './frenzy-section-title/index.js'
+export * from './frenzy-section-title/index.js'
+import { frenzyCountdownDemos } from './frenzy-countdown/index.js'
+export * from './frenzy-countdown/index.js'
+import { frenzyProductCardDemos } from './frenzy-product-card/index.js'
+export * from './frenzy-product-card/index.js'
 import {cartFloatingActionsDemos} from './cart-floating-actions/index.js'
 export * from './cart-floating-actions/index.js'
 import {cartGiftBarDemos} from './cart-gift-bar/index.js'
@@ -66,6 +72,9 @@ export { contracts } from './contracts.js'
 
 /** 组件英文名 → 该组件的示例列表 */
 export const demos: Record<string, Demo[]> = {
+  FrenzySectionTitle: frenzySectionTitleDemos,
+  FrenzyCountdown: frenzyCountdownDemos,
+  FrenzyProductCard: frenzyProductCardDemos,
  CartFloatingActions:cartFloatingActionsDemos,
   CartGiftBar:cartGiftBarDemos,
   CartRecommendations:cartRecommendationsDemos,

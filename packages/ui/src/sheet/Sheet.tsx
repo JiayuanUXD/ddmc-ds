@@ -7,13 +7,13 @@ import { componentMarkers } from '../contract/index.js'
 import { Icon } from '../icon/Icon.js'
 import { useDeviceContainer, useDeviceScrollLock } from '../device/index.js'
 import { useOverlayInPlace } from '../device/overlay-in-place-context.js'
-import { Pressable } from '../pressable/Pressable.js'
+import { OptionalPressable, Pressable } from '../pressable/Pressable.js'
 import { sheetMeta } from './sheet.meta.js'
 import { useSheetScrollbar } from './use-sheet-scrollbar.js'
 import { useSheetMotion } from './use-sheet-motion.js'
 import './sheet.css'
 
-export type SheetHeight = 'auto' | 'max85'
+export type SheetHeight = 'auto' | 'max85' | 'max70'
 
 /**
  * 额外转发的 data-* 属性：目前唯一的消费方是骨架 `defineTemplate`（`@ddmc-ds/blocks`）的
@@ -29,12 +29,22 @@ export interface SheetProps extends SheetDataAttributes {
   visible: boolean
   /** 标题，居中展示在头部；不传则头部只保留右上角关闭图标 */
   title?: string
+  /** 输入类抽屉的标题说明。 */
+  subtitle?: string
+  /** 默认沿用标题焦点；输入类抽屉可直接聚焦内容中的输入框。 */
+  initialFocus?: 'default' | 'input'
   /** auto=按内容自适应，最小为设备容器高度的 25%、最高 85%（默认）；max85=固定为设备容器高度的 85%，内容区域内部滚动 */
   height?: SheetHeight
   /** 关闭按钮的无障碍名称（CONVENTIONS.md 第 5 节：可覆盖、带默认值），默认「关闭」 */
   closeLabel?: string
   /** 点遮罩、关闭图标、Escape 或下拉达到阈值时触发，由调用方把 visible 置为 false */
   onClose: () => void
+  headerContent?: ReactNode
+  className?: string
+  headerVariant?: 'default' | 'compact'
+  leadingLabel?: string
+  onLeadingPress?: () => void
+  footer?: ReactNode
   children?: ReactNode
 }
 
@@ -65,7 +75,7 @@ const markers = componentMarkers(sheetMeta)
  * `ddmc-sheet-in-place` 类，`device/overlay-in-place.css`（只随文档画布的 Provider 引入）据此把面板从「贴设备容器底边的绝对定位」改成普通文档流，宽度仍是设备宽、高度上限仍按整屏高算；
  * 焦点、Escape、设备容器的滚动锁都不做。面板（`.ddmc-sheet-body`）的 DOM 与真实面板逐字相同。不在上下文里时 `floating` 就是 `visible`，行为不变。
  */
-export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', onClose, children, ...dataAttrs }: SheetProps) {
+export function Sheet({ visible, title, subtitle, initialFocus = 'default', height = 'auto', closeLabel = '关闭', onClose, children, footer, headerVariant = 'default', leadingLabel, onLeadingPress, headerContent, className, ...dataAttrs }: SheetProps) {
   const inPlace = useOverlayInPlace()
   // 作为真浮层打开：可见且不在「浮层就地展示」里。焦点、Escape、滚动锁都只在这时生效
   const floating = visible && !inPlace
@@ -84,7 +94,7 @@ export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', 
   // dataAttrs（调用方透传的额外 data-* 属性，如骨架的 data-ddmc-template）排在最前面展开，
   // markers/data-ddmc-sheet-height 排在后面——两者都可能出现同名键（如 data-ddmc-version）时，
   // Sheet 自己的组件观测标记必须保留，不能被调用方传入的同名键覆盖。
-  const nativeAttrs = { ...dataAttrs, ...markers, 'data-ddmc-sheet-height': height, 'data-ddmc-sheet-motion': inPlace ? 'static' : present ? 'active' : 'hidden' }
+  const nativeAttrs = { ...dataAttrs, ...markers, 'data-ddmc-sheet-height': height, 'data-ddmc-sheet-header': headerVariant, 'data-ddmc-sheet-motion': inPlace ? 'static' : present ? 'active' : 'hidden' }
 
   // deps 里必须带 container，原因与 Dialog/Menu/ImageViewer 同一处注释一致：`useDeviceContainer()`
   // 挂载瞬间先回退到 document.body，`DeviceProvider` 的 useLayoutEffect 跑完才切到真实设备容器；
@@ -102,6 +112,7 @@ export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', 
     visible: floating,
     containerRef: panelRef,
     getInitialFocus: () => {
+      if (initialFocus === 'input') return contentRef.current?.querySelector<HTMLElement>('input:not([disabled]), textarea:not([disabled])') ?? null
       // 有标题时先聚焦标题（tabIndex=-1、无焦点环）：WAI-ARIA APG 允许把初始焦点放在浮层顶部的静态
       // 元素上；直接聚焦关闭按钮会在原型截图/导出页面的打开态里留下一圈 :focus-visible 焦点环
       // （修复轮 Track C 之后的主会话修正）。Tab 从标题继续走到关闭按钮与内容里的可聚焦元素。
@@ -112,7 +123,7 @@ export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', 
       return contentFocusables[0] ?? panelRef.current?.querySelector<HTMLElement>('.ddmc-sheet-close') ?? null
     },
     retryFrames: 10,
-    deps: [container],
+    deps: [container, initialFocus],
   })
 
   useEscape(floating, onClose)
@@ -128,19 +139,21 @@ export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', 
       {...inPlaceProps}
       visible={present}
       position="bottom"
-      className={inPlace ? 'ddmc-sheet ddmc-sheet-in-place' : 'ddmc-sheet'}
+      className={[inPlace ? 'ddmc-sheet ddmc-sheet-in-place' : 'ddmc-sheet', className].filter(Boolean).join(' ')}
       bodyClassName="ddmc-sheet-body flex flex-col overflow-hidden"
       getContainer={inPlace ? null : () => container}
       onMaskClick={onClose}
       showCloseButton={false}
     >
-      <div ref={panelRef} className="contents">
-        <div className="ddmc-sheet-header">
-          {title != null && (
-            <span ref={titleRef} tabIndex={-1} className="type-header-16 text-primary outline-none">
-              {title}
+      <div ref={panelRef} className="contents" role="dialog" aria-label={title}>
+        <div className={'ddmc-sheet-header' + (subtitle ? ' ddmc-sheet-header-with-subtitle' : '')}>
+          {leadingLabel && <OptionalPressable onPress={onLeadingPress} className="ddmc-sheet-leading type-paragraph-12 text-secondary">{leadingLabel}</OptionalPressable>}
+          {(title != null || headerContent != null) && (
+            <span ref={titleRef} tabIndex={-1} className={(headerVariant === 'compact' ? 'type-header-18' : 'type-header-16') + ' text-primary outline-none'}>
+              {headerContent ?? title}
             </span>
           )}
+          {subtitle && <p className="type-standard-12 text-tertiary text-center">{subtitle}</p>}
           <Pressable aria-label={closeLabel} onPress={onClose} className="ddmc-sheet-close">
             <Icon name="Sheet Close" size={24} className="icon-tertiary" />
           </Pressable>
@@ -151,6 +164,7 @@ export function Sheet({ visible, title, height = 'auto', closeLabel = '关闭', 
             <div ref={thumbRef} className="ddmc-sheet-scrollbar-thumb" />
           </div>
         </div>
+        {footer && <div className="shrink-0 bg-card">{footer}</div>}
       </div>
     </Popup>
   )

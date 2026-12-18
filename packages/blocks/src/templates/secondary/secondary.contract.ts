@@ -4,14 +4,21 @@ import { badgeDataSchema } from '@ddmc-ds/ui/contracts'
 import { templateDef } from '../../define.js'
 
 export const secondaryProps = z.object({
+  showStatusBar: z.boolean().optional().meta({
+    label: '无标题栏时显示骨架状态栏',
+    description: '仅 header=none 时生效；默认显示，支付结果等由内容自行承接状态栏的页面传 false，避免重复叠加。',
+  }),
   header: z.enum(['immersive', 'standard', 'none']).default('immersive').meta({
     label: '头部样式',
     description: 'immersive=状态栏+标题栏叠在内容上、透明背景反白图标；standard=状态栏+标题栏正常占位；none=无标题栏（首页/一级页）',
   }),
+  statusBarDensity: z.enum(['default', 'compact']).optional().meta({ label: '状态栏密度' }),
+  pinHeader: z.boolean().optional().meta({ label: '渐变页头吸顶', description: '渐变页头的状态栏和导航栏保持在滚动区顶部；默认沿用随内容滚动' }),
   statusBarTheme: z.enum(['light', 'dark']).optional().meta({
     label: '状态栏配色',
     description: '仅 header=none 时生效：light=白色图标（深色/彩色顶栏，默认），dark=深色自适应图标（白底/浅色顶栏，自动随深色模式反色）',
   }),
+  homeIndicatorOverlay: z.boolean().optional().meta({ label: '透明悬浮底部横条', description: '横条叠在滚动内容上，内容可从下方经过；不传保持原布局' }),
   title: z.string().optional().meta({ label: '标题', description: '透传给内部 NavBar 的 title' }),
   showCart: z.boolean().optional().meta({ label: '显示购物车入口' }),
   badge: badgeDataSchema.optional().meta({
@@ -42,7 +49,7 @@ export const secondaryDef = templateDef({
   source: 'packages/blocks/src/templates/secondary',
   figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25708:142893' },
   props: secondaryProps,
-  slots: ['content', 'footer'],
+  slots: ['header', 'content', 'footer'],
   events: [
     { name: 'back', label: '点击返回' },
     { name: 'cart', label: '点击购物车' },

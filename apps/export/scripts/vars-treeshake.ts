@@ -1,5 +1,6 @@
 // 导出页用：把 `@ddmc-ds/tokens` 的整包 `vars` 拆成按顶层命名空间（`vars.<ns>`）独立导出，
 // 让 Rollup 在单文件构建时摇掉本页未用到的设计变量命名空间。所有命名空间一视同仁，新增组件变量不用来这里登记。
+// 优惠券（couponCard）再按字段拆分，避免首页只用会员色却带上全部券面变量。
 //
 // 这样 `css-variables.ts` 才能进一步把未用到的 `--*` 自定义属性声明从 `<style>` 中剪掉
 // （此前因 JS 里保留整份 `vars` 映射，几乎所有 `--*` 都被判定为已引用）。
@@ -12,6 +13,9 @@ import type { Plugin } from 'vite'
 
 const VAR_PREFIX = '__ddmc_var_'
 const ALL_TOP_LEVEL_KEYS = new Set(Object.keys(vars))
+// 这些命名空间再按字段拆：页面只用其中几个字段（`vars.couponCard.<字段>`）时，不带上整组。
+const FIELD_SPLIT_KEYS = new Set(['couponCard'])
+const fieldsOf = (key: string): Record<string, unknown> => (vars as unknown as Record<string, Record<string, unknown>>)[key] ?? {}
 const TOKENS_ENTRY = resolve(fileURLToPath(new URL('../../../packages/tokens/dist/index.js', import.meta.url)))
 
 interface TextEdit {
@@ -44,7 +48,15 @@ function rewriteTokensModule(): string {
     for (const decl of stmt.declarationList.declarations) {
       if (!ts.isIdentifier(decl.name) || decl.name.text !== 'vars' || !decl.initializer) continue
       const entries = Object.entries(vars as Record<string, unknown>)
-      const lines = entries.map(([key, value]) => `export const ${VAR_PREFIX}${key} = ${JSON.stringify(value)};`)
+      const lines = entries.flatMap(([key, value]) => {
+        if (!FIELD_SPLIT_KEYS.has(key)) return [`export const ${VAR_PREFIX}${key} = ${JSON.stringify(value)};`]
+        const fields = Object.entries(fieldsOf(key))
+        return [
+          ...fields.map(([field, entry]) => `export const ${VAR_PREFIX}${key}__${field} = ${JSON.stringify(entry)};`),
+          // 整个命名空间与动态字段访问仍有完整对象；静态字段访问只保留对应导出。
+          `export const ${VAR_PREFIX}${key} = {${fields.map(([field]) => `${JSON.stringify(field)}:${VAR_PREFIX}${key}__${field}`).join(',')}};`,
+        ]
+      })
       const composed = entries.map(([key]) => `${JSON.stringify(key)}: ${VAR_PREFIX}${key}`).join(', ')
       edits.push({ start: stmt.getStart(sf), end: stmt.getEnd(), replacement: [...lines, `export const vars = {${composed}};`].join('\n') })
     }
@@ -129,8 +141,15 @@ export function rewriteVarsAccess(code: string, id: string): string | null {
       if (ts.isPropertyAccessExpression(parent) && parent.expression === node) {
         const key = parent.name.text
         if (ALL_TOP_LEVEL_KEYS.has(key)) {
-          usedKeys.add(key)
-          edits.push({ start: parent.getStart(sf), end: parent.getEnd(), replacement: `${VAR_PREFIX}${key}` })
+          const fieldAccess = parent.parent
+          if (FIELD_SPLIT_KEYS.has(key) && ts.isPropertyAccessExpression(fieldAccess) && fieldAccess.expression === parent && Object.hasOwn(fieldsOf(key), fieldAccess.name.text)) {
+            const fieldKey = `${key}__${fieldAccess.name.text}`
+            usedKeys.add(fieldKey)
+            edits.push({ start: fieldAccess.getStart(sf), end: fieldAccess.getEnd(), replacement: `${VAR_PREFIX}${fieldKey}` })
+          } else {
+            usedKeys.add(key)
+            edits.push({ start: parent.getStart(sf), end: parent.getEnd(), replacement: `${VAR_PREFIX}${key}` })
+          }
           return
         }
       }
