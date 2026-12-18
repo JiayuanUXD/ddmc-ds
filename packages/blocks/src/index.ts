@@ -3,6 +3,9 @@ import { demos as frenzyMindPriceDemos } from './frenzy-mind-price/frenzy-mind-p
 import { frenzyFlashSaleBlock } from './frenzy-flash-sale/index.js'
 import { demos as frenzyFlashSaleDemos } from './frenzy-flash-sale/frenzy-flash-sale.demos.js'
 import { cartFrequentPurchaseBlock } from './cart-frequent-purchase/index.js'
+import { paymentResultContentBlock } from './payment-result-content/index.js'
+import { demos as paymentResultContentDemos } from './payment-result-content/payment-result-content.demos.js'
+export { paymentResultContentBlock }
 import { demos as cartFrequentPurchaseDemos } from './cart-frequent-purchase/cart-frequent-purchase.demos.js'
 import {cartExchangeBlock} from './cart-exchange/index.js'
 import {demos as cartExchangeDemos} from './cart-exchange/cart-exchange.demos.js'
@@ -291,6 +294,7 @@ export {
  * 类型安全的，不需要在消费端（`@ddmc-ds/page`）再做任何逐项转换。
  */
 export const blocks: Record<string, Block<any>> = {
+  PaymentResultContent: paymentResultContentBlock,
   SearchHeader: searchHeaderBlock,
   SearchContent: searchContentBlock,
   ProductGallery: productGalleryBlock,
@@ -398,6 +402,7 @@ export const templates: Record<string, Template<any>> = {
 
 /** 楼层/骨架契约名 → 该楼层/骨架的示例列表 */
 export const demos: Record<string, Demo[]> = {
+  PaymentResultContent: paymentResultContentDemos,
   SearchHeader:searchHeaderDemos,
   SearchContent:searchContentDemos,
   SearchTemplate:searchTemplateDemos,

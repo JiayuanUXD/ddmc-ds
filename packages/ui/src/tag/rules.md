@@ -156,3 +156,7 @@ Figma fucM4mOhsEJgHxHLEqcnhd 8259:99454：左上7px按吸附规则复用radius.6
 搜索发现页 `28-search`：高度28、横向9、12/14文字、6圆角，来源 Figma SqyZjJ4dOJ6cPnzsD5iDFP 11840:216981，复用现有尺寸/间距/文字变量。大字版沿用28档14/16。
 
 image-corner使用6/1/6/1四个圆角长属性；不能再同时写borderRadius:undefined，避免React清理简写属性时清除左上圆角。
+
+## 提单支付标签
+
+size="20" 使用11/14文字、6横向与3纵向内边距、6圆角及20高，支持新提单支付宝代金券标签（Figma usBvCSYldbv2uJ3lINQbgm 5927:33113）。配色复用信息蓝文字、浅底与描边，不改既有尺寸。

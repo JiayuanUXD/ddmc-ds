@@ -1,0 +1,102 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "coupons-history",
+  "title": "历史优惠券",
+  "dsVersion": "0.1.0",
+  "source": "Figma usBvCSYldbv2uJ3lINQbgm 5709:96606、5709:96641",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "title": "我的优惠券",
+      "showCart": false,
+      "showShare": false,
+      "statusBarTheme": "dark",
+      "statusBarDensity": "compact"
+    }
+  },
+  "vars": {
+    "historyTab": "used",
+    "expandedScopeIds": []
+  },
+  "slots": {
+    "header": [
+      {
+        "id": "couponCenterHeader",
+        "type": "CouponCenterHeader",
+        "props": {
+          "title": "我的优惠券",
+          "mode": "history",
+          "historyTab": {
+            "$var": "historyTab"
+          }
+        },
+        "on": {
+          "back": [
+            {
+              "action": "navigate",
+              "to": "coupons"
+            }
+          ],
+          "historyTabChange": [
+            {
+              "action": "set",
+              "var": "historyTab",
+              "value": {
+                "$event": "tab"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "content": [
+      {
+        "id": "couponCenterList",
+        "type": "CouponCenterList",
+        "props": {
+          "activeTab": "history",
+          "grouped": false,
+          "items": {
+            "$mock": "coupon-scenes.historyItems"
+          },
+          "expandedScopeIds": {
+            "$var": "expandedScopeIds"
+          },
+          "historyTab": {
+            "$var": "historyTab"
+          },
+          "endLogo": {
+            "$asset": "coupons/history-logo.svg"
+          }
+        },
+        "on": {
+          "scopeChange": [
+            {
+              "action": "set",
+              "var": "expandedScopeIds",
+              "value": {
+                "$event": "expandedScopeIds"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "states": {
+    "used": {
+      "label": "已使用",
+      "vars": {
+        "historyTab": "used"
+      }
+    },
+    "expired": {
+      "label": "已失效",
+      "vars": {
+        "historyTab": "expired"
+      }
+    }
+  },
+  "defaultState": "used"
+}

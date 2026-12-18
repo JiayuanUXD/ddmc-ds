@@ -6,7 +6,8 @@
     "J8ggVhfJYKHceGctw21hOo": "暗黑模式",
     "Uj1oD0tCaUB7X71nbJKpWw": "加购icon",
     "qnVwwUMzep6qH9JTRcfC4m": "疯抢-全文档",
-    "SqyZjJ4dOJ6cPnzsD5iDFP": "整合-搜索2026"
+    "SqyZjJ4dOJ6cPnzsD5iDFP": "整合-搜索2026",
+    "6dksV464M6HmGrNFG2Q52m": "03 支付结果页全页面（Copy）"
   },
   "nodes": [
     {
@@ -2800,6 +2801,315 @@
       "name": "默认",
       "basis": "figma-api",
       "note": "2026-12-10 经 Figma MCP screenshot、metadata 与子节点 design context 核实，姚映映指定为默认会场整页基准。"
+    },
+    {
+      "node": "4404:21886",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果页全页面-2026",
+      "basis": "figma-api",
+      "note": "2026-12-03 通过 Figma MCP 实际核对。"
+    },
+    {
+      "node": "4404:61216",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "屏蔽暗黑模式",
+      "basis": "figma-api",
+      "note": "2026-12-03 通过 Figma MCP 实际核对。"
+    },
+    {
+      "node": "4404:55505",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "新功能引导",
+      "basis": "figma-api",
+      "note": "2026-12-03 通过 Figma MCP 实际核对。"
+    },
+    {
+      "node": "4404:56732",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "积分操作",
+      "basis": "figma-api",
+      "note": "2026-12-03 通过 Figma MCP 实际核对。"
+    },
+    {
+      "node": "4404:61224",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "会员支付结果头部",
+      "basis": "figma-api",
+      "note": "2026-12-03 通过 Figma MCP 实际核对。"
+    },
+    {
+      "node": "4404:61283",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "买返权益摘要",
+      "basis": "figma-api",
+      "note": "2026-12-03 通过 Figma MCP 实际核对。"
+    },
+    {
+      "node": "4404:61300",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "惊喜翻牌",
+      "basis": "figma-api",
+      "note": "2026-12-03 通过 Figma MCP 实际核对。"
+    },
+    {
+      "node": "4404:61332",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "购后专题",
+      "basis": "figma-api",
+      "note": "2026-12-03 通过 Figma MCP 实际核对。"
+    },
+    {
+      "node": "4404:61377",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "社群领券",
+      "basis": "figma-api",
+      "note": "2026-12-03 通过 Figma MCP 实际核对。"
+    },
+    {
+      "node": "4404:56717",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "普通背景",
+      "basis": "figma-api",
+      "note": "2026-12-03 本轮实际读取核对。"
+    },
+    {
+      "node": "4404:61218",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "会员背景",
+      "basis": "figma-api",
+      "note": "2026-12-03 本轮实际读取核对。"
+    },
+    {
+      "node": "4404:56731",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "按钮区",
+      "basis": "figma-api",
+      "note": "2026-12-03 本轮实际读取核对。"
+    },
+    {
+      "node": "4404:59083",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "N单有礼",
+      "basis": "figma-api",
+      "note": "2026-12-03 本轮实际读取核对。"
+    },
+    {
+      "node": "4404:59103",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "有礼券到账插画",
+      "basis": "figma-api",
+      "note": "2026-12-03 本轮实际读取核对。"
+    },
+    {
+      "node": "4404:59138",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "有礼券解锁插画",
+      "basis": "figma-api",
+      "note": "2026-12-03 本轮实际读取核对。"
+    },
+    {
+      "node": "4404:59173",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "有礼赠品插画",
+      "basis": "figma-api",
+      "note": "2026-12-03 本轮实际读取核对。"
+    },
+    {
+      "node": "4404:61329",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "翻牌牌背",
+      "basis": "figma-api",
+      "note": "2026-12-03 本轮实际读取核对。"
+    },
+    {
+      "node": "4404:61311",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "翻牌装饰",
+      "basis": "figma-api",
+      "note": "2026-12-03 本轮实际读取核对。"
+    },
+    {
+      "node": "4404:56748",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "追加商品插画",
+      "basis": "figma-api",
+      "note": "2026-12-03 本轮实际读取核对。"
+    },
+    {
+      "node": "4404:61333",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "专题底图",
+      "basis": "figma-api",
+      "note": "2026-12-03 本轮实际读取核对。"
+    },
+    {
+      "node": "4404:61381",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "社群券插画",
+      "basis": "figma-api",
+      "note": "2026-12-03 本轮实际读取核对。"
+    },
+    {
+      "node": "4426:27538",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果组件视觉与动效核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4426:27539",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果组件视觉与动效核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4426:27545",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果组件视觉与动效核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:61339",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果组件视觉与动效核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:61328",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果组件视觉与动效核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:61321",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果反馈修正核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:61323",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果反馈修正核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:61327",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果反馈修正核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4436:28185",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果反馈修正核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4436:28180",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果反馈修正核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:59102",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果反馈修正核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:59130",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果反馈修正核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:59096",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果反馈修正核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4436:28166",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果反馈修正核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:58522",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果反馈修正核对",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:61184",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果字体字重复核",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:61185",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果字体字重复核",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:59086",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果字体字重复核",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4436:28184",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果字体字重复核",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:59206",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付结果字体字重复核",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:61230",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付组件颜色排版逐项核查",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:61257",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付组件颜色排版逐项核查",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:61240",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付组件颜色排版逐项核查",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:61344",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付组件颜色排版逐项核查",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:61353",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付组件颜色排版逐项核查",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:56728",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "支付组件颜色排版逐项核查",
+      "basis": "figma-api"
+    },
+    {
+      "node": "4404:61243",
+      "file": "6dksV464M6HmGrNFG2Q52m",
+      "name": "开卡提示文字颜色核查",
+      "basis": "figma-api"
     }
   ]
 }

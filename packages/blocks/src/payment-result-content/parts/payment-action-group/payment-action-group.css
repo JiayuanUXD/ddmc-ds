@@ -1,0 +1,4 @@
+.payment-action-group__append > span { display: flex; align-items: center; width: 100%; }
+.payment-action-group__append-content { display: flex; align-items: center; position: relative; width: 100%; height: var(--size-30); }
+.payment-action-group__append-content > img { position: absolute; left: calc(0px - var(--space-5)); width: var(--size-30); height: var(--size-30); }
+.payment-action-group__append-content > span { padding-left: calc(var(--space-24) + var(--space-4)); }

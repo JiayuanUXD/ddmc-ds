@@ -1,9 +1,3 @@
-import { frenzyFlipEntryDemos } from './frenzy-flip-entry/index.js'
-export * from './frenzy-flip-entry/index.js'
-import { frenzyHeaderDemos } from './frenzy-header/index.js'
-export * from './frenzy-header/index.js'
-import { frenzyCategoryTabsDemos } from './frenzy-category-tabs/index.js'
-export * from './frenzy-category-tabs/index.js'
 import { frenzySectionTitleDemos } from './frenzy-section-title/index.js'
 export * from './frenzy-section-title/index.js'
 import { frenzyCountdownDemos } from './frenzy-countdown/index.js'
@@ -78,9 +72,6 @@ export { contracts } from './contracts.js'
 
 /** 组件英文名 → 该组件的示例列表 */
 export const demos: Record<string, Demo[]> = {
-  FrenzyFlipEntry: frenzyFlipEntryDemos,
-  FrenzyHeader: frenzyHeaderDemos,
-  FrenzyCategoryTabs: frenzyCategoryTabsDemos,
   FrenzySectionTitle: frenzySectionTitleDemos,
   FrenzyCountdown: frenzyCountdownDemos,
   FrenzyProductCard: frenzyProductCardDemos,

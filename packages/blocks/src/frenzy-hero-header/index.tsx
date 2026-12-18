@@ -1,7 +1,8 @@
 import React, { useState, type CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
 import { Menu, withImageDim } from '@ddmc-ds/ui'
-import { FrenzyHeader, FrenzyFlipEntry, type FrenzyHeaderProps } from '@ddmc-ds/biz'
+import { FrenzyHeader, type FrenzyHeaderProps } from './parts/frenzy-header/index.js'
+import { FrenzyFlipEntry } from './parts/frenzy-flip-entry/index.js'
 import type { z } from 'zod'
 import { FrenzyProductsSheet } from './FrenzyProductsSheet.js'
 import { defineBlock, type BlockContext } from '../define.js'
@@ -43,6 +44,7 @@ function FrenzyVenue({ props, ctx }: { props: z.output<typeof frenzyHeroHeaderPr
           backgroundPositionY: props.region === 'floors' ? `calc(${vars.size['0']} - ${vars.frenzySection.navigationHeight})` : undefined,
           '--frenzy-flip-width': '100%',
           '--frenzy-header-background': 'transparent',
+          isolation: 'isolate',
         } as CSSProperties}
       >
         {props.region !== 'floors' && <>
@@ -54,7 +56,7 @@ function FrenzyVenue({ props, ctx }: { props: z.output<typeof frenzyHeroHeaderPr
           onSharePress={onSharePress && (() => onSharePress())}
           onCartPress={onCartPress && (() => onCartPress())}
         />
-        <div className="flex justify-center" style={{ paddingLeft: vars.space['9'], paddingRight: vars.space['9'] }}>
+        <div className="relative z-sticky flex justify-center" style={{ paddingLeft: vars.space['9'], paddingRight: vars.space['9'] }}>
           <FrenzyFlipEntry
             message={props.noticeText}
             actionText={props.noticeActionText}

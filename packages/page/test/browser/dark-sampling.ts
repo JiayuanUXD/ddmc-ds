@@ -138,13 +138,14 @@ function sourceAt(clientX: number, clientY: number): { kind: 'image' | 'css' | '
   try {
     for (const element of document.elementsFromPoint(clientX, clientY)) {
       if (OVERLAY_PARTS.has(element.getAttribute('data-part') ?? '')) continue
+      // 用户已确认只保留浅色的搜索促销卡、新品标签、榜单商品图补白与支付结果内容；其余白色CSS仍判残留。
+      const fixedLight = element.closest('[data-ddmc-theme-support="light-only"][data-theme="light"]')
+      const component = fixedLight?.closest('[data-ddmc-component]')?.getAttribute('data-ddmc-component')
+      const block = fixedLight?.closest('[data-ddmc-block]')?.getAttribute('data-ddmc-block')
+      if (fixedLight && (['SearchPromotionCard', 'TitleTag', 'SearchRankingCard', 'CouponCard'].includes(component ?? '') || block === 'PaymentResultContent')) return { kind: 'business', element }
       if (element instanceof HTMLImageElement || element instanceof HTMLCanvasElement || element instanceof HTMLVideoElement || element instanceof SVGElement) {
         return { kind: 'image', element }
       }
-      // 用户已确认只保留浅色的搜索促销卡、新品标签与榜单商品图补白；其余白色CSS仍判残留。
-      const fixedLight = element.closest('[data-ddmc-theme-support="light-only"][data-theme="light"]')
-      const component = fixedLight?.closest('[data-ddmc-component]')?.getAttribute('data-ddmc-component')
-      if (fixedLight && ['SearchPromotionCard','TitleTag','SearchRankingCard'].includes(component ?? '')) return {kind:'business',element}
       const computed = getComputedStyle(element)
       // 正片叠底是商品图的乘色蒙层，不是不透明的界面底色；仍要向下找到实际加载的图片。
       if (computed.mixBlendMode === 'multiply' && [...(element.parentElement?.querySelectorAll('img') ?? [])].some(img => {
@@ -152,7 +153,13 @@ function sourceAt(clientX: number, clientY: number): { kind: 'image' | 'css' | '
         return img.complete && img.naturalWidth > 0 && clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom
       })) continue
       if (computed.maskImage !== 'none' || /url\(/.test(computed.backgroundImage)) return { kind: 'image', element }
-      if (paintOf(computed) === 'opaque') return { kind: 'css', element }
+      if (paintOf(computed) === 'opaque') {
+        const r = element.getBoundingClientRect()
+        // 透明 ::before 触控热区（如 hit-area-min-*）可能超出宿主自身盒子：宿主底色并不画在溢出区，继续向下找实际绘出像素的元素。
+        if (clientX >= r.left - 0.5 && clientX <= r.right + 0.5 && clientY >= r.top - 0.5 && clientY <= r.bottom + 0.5) {
+          return { kind: 'css', element }
+        }
+      }
     }
     return { kind: 'none' }
   } finally {

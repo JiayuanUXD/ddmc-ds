@@ -122,27 +122,28 @@ describe('CouponCard', () => {
     }
   })
 
-  it('expanded 时印章带旋转角度（引用 coupon-card.stamp-rotation 组件值，不写死角度）', () => {
+  it('expanded 时复用设计稿完整印章素材', () => {
     const html = renderToStaticMarkup(<CouponCard {...base} type="member" expanded note="已膨胀" />)
-    expect(html).toContain('rotate(calc(var(--coupon-card-stamp-rotation) * 1deg))')
+    expect(html).toContain('stamp-expanded.webp')
+    expect(html).toContain('alt="已膨胀"')
   })
 
   it('button="expand" 时渲染箭头贴图与固定高度（引用组件值）', () => {
     const html = renderToStaticMarkup(<CouponCard {...base} button="expand" />)
     expect(html).toContain('expand-arrow')
-    expect(html).toContain('var(--coupon-card-expand-height)')
+    expect(html).toContain('data-ddmc-component="Button"')
     expect(html).toContain('var(--coupon-card-expand-arrow-width)')
     expect(html).toContain('var(--coupon-card-expand-arrow-height)')
     expect(html).toContain('var(--coupon-card-expand-arrow-left)')
   })
 
-  it('面额区与信息区引用统一的最小高度组件值，保证不同内容的卡片高度一致', () => {
+  it('券面保留最小高度；带范围行的信息区单独预留高度', () => {
     const bare = renderToStaticMarkup(<CouponCard {...base} />)
     const withExtra = renderToStaticMarkup(<CouponCard {...base} note="已膨胀" scope="限指定商品可用" remainingHint="剩 3 天" />)
     for (const html of [bare, withExtra]) {
       expect(html).toContain('var(--coupon-card-panel-min-height)')
-      expect(html).toContain('var(--coupon-card-content-min-height)')
     }
+    expect(withExtra).toContain('var(--coupon-card-content-min-height)')
   })
 })
 

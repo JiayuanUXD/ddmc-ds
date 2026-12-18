@@ -1,4 +1,5 @@
-import { CartButton, OptionalPressable, type BadgeData } from '@ddmc-ds/ui'
+import type {CSSProperties} from 'react'
+import { CartButton, OptionalPressable, Tag, type BadgeData } from '@ddmc-ds/ui'
 import { componentMarkers } from '@ddmc-ds/ui/contracts'
 import { vars } from '@ddmc-ds/tokens'
 import { Price } from '../price/Price.js'
@@ -11,6 +12,8 @@ export interface SearchProductCardProps {
   unit?: string
   originPrice?: string
   priceTone?: 'default' | 'member'
+  promotionLabel?: string
+  style?: CSSProperties
   orderCount?: string
   badge?: BadgeData
   onPress?: (p: { title: string; price: string }) => void
@@ -25,6 +28,8 @@ export function SearchProductCard({
   unit = '/份',
   originPrice,
   priceTone = 'default',
+  promotionLabel,
+  style,
   orderCount,
   badge,
   onPress,
@@ -39,7 +44,7 @@ export function SearchProductCard({
       <div
         {...markers}
         className={['relative w-full rounded-6 bg-card p-6', className].join(' ')}
-        style={{ height: `calc(${vars.size['72']} + ${vars.space['12']})` }}
+        style={{ height: `calc(${vars.size['72']} + ${vars.space['12']})`,...style }}
       >
         <OptionalPressable
           onPress={onPress && handleCardClick}
@@ -54,8 +59,8 @@ export function SearchProductCard({
           </span>
           <span className="flex h-full min-w-0 flex-1 flex-col justify-between">
             <span className="flex flex-col items-start gap-3">
-              <span className="type-standard-12 text-primary line-clamp-2">{title}</span>
-              {orderCount && (
+              <span data-part="title" className="type-standard-12 text-primary line-clamp-2">{title}</span>
+              {promotionLabel ? <Tag size="14" tone={{bg:'color.status.error-subtle',border:'color.status.error-border',text:'color.price.default'}}>{promotionLabel}</Tag> : orderCount && (
                 <span
                   className="inline-flex self-start rounded-3 px-3 py-1 type-standard-10 text-price"
                   style={{ background: vars.color.status.errorSubtle }}
@@ -130,6 +135,7 @@ export function SearchProductCard({
           <OptionalPressable
             onPress={onPress && handleCardClick}
             aria-label={title}
+            data-part="title"
             className="type-standard-12 text-primary line-clamp-2 text-left"
             style={{ minHeight: `calc(${vars.size['14']} + ${vars.size['14']})` }}
           >

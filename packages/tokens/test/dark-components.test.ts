@@ -44,6 +44,7 @@ const SPEC: Record<string, string> = {
 /** 浅色改成引用语义颜色的 21 个组件值（白天取值与这个语义颜色相同，或就是这个语义角色；解析值不变） */
 const SEMANTIC_REPOINT: Record<string, string | string[]> = {
   'button.neutral-border': '{color.border.button}',
+  'coupon-card.checkout-unavailable-bg': '{color.status.error-subtle}',
   'dingdong-features.tile-text-color': '{color.text.primary}',
   'faq.question-tag-bg': '{color.status.warning}',
   'frenzy-countdown.digit-bg': '{color.price.default}',
@@ -68,6 +69,7 @@ const SEMANTIC_REPOINT: Record<string, string | string[]> = {
 
 /** 白天取值在对照表里有、夜间却没照那一行取的组件值：源文件写 darkSpecOverride（被偏离的那一行），治理项单独点出 */
 const SPEC_OVERRIDES: Record<string, string> = {
+  'payment-benefit-bar.notice-amount': '#E3CA9E → #735520',
   'search-field.input-bg': '#FFFFFF → #1F1F1F',
   'search-field.term-bg': '#B3B3B3 → #5C5C5C',
   'search-ranking-card.action-text': '#FFFFFF → #1F1F1F',
@@ -116,8 +118,23 @@ const DESIGN_OVERRIDES: Record<string, string> = {
   'tab-bar.top-border': '2102:33437 #2D2D2D',
 }
 
+const PAYMENT_ADDED: Record<string, unknown> = {
+  'payment-benefit-bar.background': 'rgba(254,247,242,0.1)',
+  'payment-benefit-bar.border': 'rgba(255,255,255,0.18)',
+  'payment-benefit-bar.notice-amount': '#E3CA9E',
+  'payment-benefit-bar.notice-text': '#955931',
+  'payment-campaign-card.auxiliary-text': '#999999',
+  'payment-flip-reward.caption': '#BE3F4C',
+  'payment-flip-reward.reward-threshold': '#FF5F5F',
+  'payment-flip-reward.title': '#B31D2C',
+  'payment-order-gift.received': '#FF9899',
+  'payment-order-gift.rules': '#FF5F5F',
+  'payment-result-header.member-text': 'rgba(255,255,255,0.93)',
+}
+
 /** D3（运行时）新增的颜色类组件值：D2 之前没有，不在 fixtures/component-colors-light.json 里，浅色解析值单独钉住 */
 const SEARCH_ADDED: Record<string, unknown> = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/search-colors-light.json'), 'utf8')).values
+const COUPON_ADDED = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/coupon-colors-light.json'), 'utf8')) as Record<string, unknown>
 const CART_ADDED = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/cart-colors-light.json'), 'utf8')) as Record<string, unknown>
 
 const D3_ADDED: Record<string, unknown> = {
@@ -199,7 +216,7 @@ const D4_ADDED: Record<string, unknown> = {
  */
 const DIVIDERS = [
   'cart-gift-bar.border',
-  'checkout-address-delivery.remark-border', 'checkout-price-detail.subtotal-border', 'coupon-card.divider', 'coupon-card.member-divider',
+  'checkout-address-delivery.remark-border', 'checkout-price-detail.subtotal-border', 'coupon-card.divider', 'coupon-card.member-divider', 'coupon-card.checkout-member-divider',
   'coupon-card.regular-border', 'menu.divider', 'order-info-rows.divider', 'order-rider-panel.safety-divider', 'search-bar.divider-bg',
   'tab-bar.top-border',
 ]
@@ -335,10 +352,10 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     expect(colorLike.filter((p) => !COLOR_TYPES.has(lightLeaves.get(p)!.leaf.$type ?? ''))).toEqual(['keyboard.key-shadow', 'switch.thumb-shadow'])
   })
 
-  it('颜色类组件值共261个，保留原快照并核对购物车、搜索和疯抢新增取值', () => {
-    const added: Record<string, unknown> = { ...SEARCH_ADDED, ...CART_ADDED, ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED, ...FRENZY_ADDED, 'sheet.scrollbar-color': '#B3B3B3', 'cart-button.fill': '#01C435' }
+  it('颜色类组件值共282个：旧快照保持不变，购物车23个、普通搜索12个、支付结果11个、优惠券10个与疯抢19个浅色取值有独立快照', () => {
+    const added: Record<string, unknown> = { ...PAYMENT_ADDED, ...SEARCH_ADDED, ...CART_ADDED, ...COUPON_ADDED, ...FRENZY_ADDED, ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED, 'sheet.scrollbar-color': '#B3B3B3', 'cart-button.fill': '#01C435' }
     // 删除购物车独立款，禁用色复用 cart-button.disabled-fill，颜色组件值相应减少一条。
-    expect(colorLike).toHaveLength(261)
+    expect(colorLike).toHaveLength(282)
     expect(colorLike).toEqual([...Object.keys(fixture.values), ...Object.keys(added)].sort())
     for (const p of colorLike) expect(lightOf(byPath.get(p)!), p).toEqual(p in added ? added[p] : fixture.values[p])
   })
@@ -368,7 +385,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
   })
 
   it('<组件>.dark.json 只写颜色类组件值：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变', () => {
-    expect(darkLeaves.size).toBe(261 - Object.keys(SEMANTIC_REPOINT).length)
+    expect(darkLeaves.size).toBe(282 - Object.keys(SEMANTIC_REPOINT).length)
     for (const [p, { leaf, file }] of darkLeaves) {
       const light = lightLeaves.get(p)
       expect(light, `${file} 里的 ${p} 在浅色源文件里没有`).toBeDefined()
@@ -407,7 +424,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
 })
 
 describe('组件值的暗色取值：依据（darkBasis）', () => {
-  it('每条都标暂定与合法暗色依据：spec 9、design 78、rule 76、unresolved 77', () => {
+  it('每条都标暂定与合法暗色依据：spec 9、design 78、rule 94、unresolved 79', () => {
     const count: Record<string, number> = {}
     for (const [p, { leaf }] of darkLeaves) {
       const ext = leaf.$extensions?.['com.ddmc']
@@ -415,7 +432,7 @@ describe('组件值的暗色取值：依据（darkBasis）', () => {
       expect(ext?.provisional, p).toBe(true)
       count[ext!.darkBasis!] = (count[ext!.darkBasis!] ?? 0) + 1
     }
-    expect(count).toEqual({ spec: 9, design: 78, rule: 76, unresolved: 77 })
+    expect(count).toEqual({ spec: 9, design: 78, rule: 94, unresolved: 79 })
   })
 
   it('对照表（spec）：浅色解析值的每个颜色都在对照表里，夜间解析值就是对照表的夜间值，说明写对照表出处与这一行', () => {
@@ -534,7 +551,7 @@ describe('组件值的暗色取值：底与字的夜间对比度（评审 I1）'
 })
 
 describe('组件值的暗色取值：处理方式计数与产物', () => {
-  it('处理方式：语义引用21、新增夜间值67、夜间不变96、待确认77', () => {
+  it('处理方式：语义引用22、新增夜间值73、夜间不变108、待确认79', () => {
     const kinds = { 改引用语义: 0, 新增夜间取值: 0, 夜间不变: 0, 待确认: 0 }
     for (const p of colorLike) {
       if (!darkLeaves.has(p)) kinds.改引用语义++
@@ -542,10 +559,10 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       else if (JSON.stringify(darkOf(byPath.get(p)!)) === JSON.stringify(lightOf(byPath.get(p)!))) kinds.夜间不变++
       else kinds.新增夜间取值++
     }
-    expect(kinds).toEqual({ 改引用语义: 21, 新增夜间取值: 67, 夜间不变: 96, 待确认: 77 })
+    expect(kinds).toEqual({ 改引用语义: 22, 新增夜间取值: 73, 夜间不变: 108, 待确认: 79 })
   })
 
-  it('130个夜间取值变化的组件值进入显式浅深色CSS块，不变的值不重复生成', () => {
+  it('137个夜间取值变化的组件值进入显式浅深色CSS块，不变的值不重复生成', () => {
     const css = readFileSync(join(DIST, 'tokens.css'), 'utf8')
     const block = (head: string, nth = 0) => {
       const starts = [...css.matchAll(new RegExp(`^${head.replace(/[[\]"]/g, (m) => `\\${m}`)} \\{$`, 'gm'))].map((m) => m.index!)
@@ -568,7 +585,7 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       expect(inDark, p).toBeDefined()
       expect(inLight, p).toBeDefined()
     }
-    expect(changed).toBe(130)
+    expect(changed).toBe(137)
   })
 
   it('D2 新登记 19 个暗色原始色（夜间设计稿里的取值，按原值登记）：取值、中文标签、暂定，说明写 Figma 暗黑模式文件的节点与治理项 tokens.darkPalette', () => {

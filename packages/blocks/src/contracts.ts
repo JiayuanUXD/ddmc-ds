@@ -1,6 +1,7 @@
 import { frenzyMindPriceDef } from './frenzy-mind-price/frenzy-mind-price.contract.js'
 import { frenzyFlashSaleDef } from './frenzy-flash-sale/frenzy-flash-sale.contract.js'
 import { cartFrequentPurchaseDef } from './cart-frequent-purchase/cart-frequent-purchase.contract.js'
+import { paymentResultContentDef } from './payment-result-content/payment-result-content.contract.js'
 import {cartExchangeDef} from './cart-exchange/cart-exchange.contract.js'
 import {searchHeaderDef} from './search-header/search-header.contract.js'
 import {searchContentDef} from './search-content/search-content.contract.js'
@@ -220,6 +221,7 @@ export const frenzyFlashSaleContract = defineBlockContract(frenzyFlashSaleDef)
 export const frenzyMindPriceContract = defineBlockContract(frenzyMindPriceDef)
 
 export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
+  PaymentResultContent: defineBlockContract(paymentResultContentDef),
   SearchHeader: defineBlockContract(searchHeaderDef),
   SearchContent: defineBlockContract(searchContentDef),
   ProductGallery: productGalleryContract,

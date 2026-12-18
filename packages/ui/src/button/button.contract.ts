@@ -4,7 +4,7 @@ import { defineContract } from '../contract/index.js'
 import { buttonMeta } from './button.meta.js'
 
 const VARIANTS = ['primary', 'solid', 'secondary', 'neutral'] as const
-const SIZES = ['xxlarge', 'xlarge', 'large', 'medium', 'small', 'search', 'inline-large', 'ranking'] as const
+const SIZES = ['xxlarge', 'xlarge', 'large', 'medium', 'small', 'search', 'inline-large', 'inline-small', 'ranking', 'coupon', 'coupon-large'] as const
 
 export const buttonContract = defineContract({
   ...buttonMeta,
@@ -49,6 +49,9 @@ export const buttonContract = defineContract({
     { name: 'secondary-medium', label: '次要·中（次要行内操作）', props: { variant: 'secondary', size: 'medium' } },
     { name: 'primary-small', label: '主要·小（紧凑布局）', props: { variant: 'primary', size: 'small' } },
     { name: 'disabled', label: '禁用态', props: { variant: 'primary', size: 'large', disabled: true } },
+    { name: 'coupon', label: '优惠券操作·标准', props: { size: 'coupon', gradient: 'coupon-card.cta-bg' } },
+    { name: 'coupon-large', label: '优惠券操作·大字', props: { size: 'coupon-large', gradient: 'coupon-card.cta-bg' } },
+    { name: 'inline-small', label: '行内小字操作', props: { size: 'inline-small', gradient: 'gradient.promo-red', children: '使用最大优惠' } },
   ],
   states: [
     { name: 'default', label: '默认' },

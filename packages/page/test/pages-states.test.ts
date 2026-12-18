@@ -24,7 +24,7 @@ function loadPage(id: string): PageConfig {
 }
 
 function entriesOf(page: PageConfig): BlockEntry[] {
-  return [...(page.slots.content ?? []), ...(page.slots.footer ?? [])]
+  return Object.values(page.slots).flat()
 }
 
 describe('页面状态：阶段 5 的页面（提单页除外，见上）都有可切换状态（D4）', () => {

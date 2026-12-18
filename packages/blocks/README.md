@@ -85,7 +85,7 @@ const claim = ctx.handler('claim')
 | FrenzyFlashSale | 限时抢特价标题、受控倒计时、可选活动横幅、横滑秒杀卡 |
 | FrenzyMindPrice | 省心价标题、营销标签、横滑普通价/会员价商品卡 |
 
-复用业务组件 FrenzySectionTitle、FrenzyCategoryTabs、FrenzyProductCard。新版频道楼层不替换首页 HomeTodayFrenzy。
+复用业务组件 FrenzySectionTitle、FrenzyProductCard（`FrenzyCategoryTabs` 为 `frenzy-deal-list` 内部零件）。新版频道楼层不替换首页 HomeTodayFrenzy。
 CartExchange：购物车全场换购业务楼层，候选横滑、未达加购、达标勾选及数量上限；draft，来源与限制见同目录rules.md。
 
 CartItemGroup 的 activity 配置现覆盖满减、满折、返券、满赠、M元N件、组合随心配与第N件活动，沿用业务楼层分类；换购继续使用CartExchange。预设状态及源稿差异见cart-item-group/rules.md。
@@ -135,3 +135,7 @@ CartFrequentPurchase：购物车我常买楼层，list筛选列表/grouped分组
 | `search` / `SearchTemplate` | 44px状态栏、固定头部、独立内容滚动、系统横条 | draft |
 
 页面配置：`content/pages/search/page.json`。组合现有搜索、页签、商品、榜单和促销组件；支持搜索发现/联想、单双列、混排、少结果、无结果、胶囊词和拼音纠错。交互使用本地模拟数据。
+
+## 支付结果页
+
+`PaymentResultContent`（draft）组合已有支付业务组件与通用猜你喜欢，使用二级页骨架。页面配置 `content/pages/payment-result/page.json` 默认普通用户，可通过页面状态切换为会员用户；积分、会员权益和翻牌券为审查示例数据。专题和入群复用原切图，不另行压缩。配置与交互限制见 `src/payment-result-content/rules.md`。

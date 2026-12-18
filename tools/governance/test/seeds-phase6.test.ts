@@ -146,20 +146,25 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
   // 设计负责人 2026-10-27：标题栏高度统一（NavBar 改用 nav-bar.height，2026-10-28 由 42 改 44）+ 沉浸式页头压暗层（secondary-template.header-scrim，按规则推出）→ 组件值按规则推出 59 → 60
 // 设计负责人 2026-10-28：状态栏去掉灵动岛（删除 status-bar.pill-bg）→ 组件值按规则推出 60 → 59、derive 组件值 101 → 100
   // 2026-10-28：通知条「重要」类型文字（notice-bar.important-text）浅色改深黄棕、夜间保持警示黄（按规则推出）→ 组件值按规则推出 59 → 60、derive 组件值 100 → 101
-  it('tokens.darkDerived：列出语义颜色与组件值的推导理由，并登记疯抢草稿的夜间待确认值', () => {
+  it('tokens.darkDerived：列出24个语义颜色与全部规则推导/待确认组件值（规则94、待确认79），每条带推导理由', () => {
     const detail = item('tokens.darkDerived').detail!
     const rule = linePaths(detail, '[按规则推出] ')
     const unresolved = linePaths(detail, '[推不出] ')
     expect(rule.filter(isSemantic).sort()).toEqual(RULE.slice().sort())
     expect(unresolved.filter(isSemantic).sort()).toEqual(UNRESOLVED.slice().sort())
     // 统一步进器后删除独立禁用色，复用 cart-button.disabled-fill，按规则推导与偏离对照表的组件值各减少一条。
-    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(76)
-    // 疯抢补充稿增加 5 个营销颜色/渐变，尚无夜间稿；逐项列为待负责人决定。
-    expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(77)
+    // 优惠券新增9个与疯抢新增3个按既有暗色规则取值的组件变量，逐项核对，不能只放宽总数。
+    const couponRules = ['best-offer-bg', 'checkout-best-offer-bg', 'checkout-member-divider', 'detail-bg', 'inactive-bg', 'inactive-border', 'regular-corner-bg', 'stack-bg', 'stack-shadow'].map(name => `coupon-card.${name}`)
+    expect(rule).toEqual(expect.arrayContaining(couponRules))
+    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(85 + couponRules.length)
+    // 疯抢补充稿增加营销颜色/渐变，尚无夜间稿；逐项列为待负责人决定。
+    expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(79)
     expect(unresolved).toEqual(expect.arrayContaining(['frenzy-product-card.compact-info-gradient', 'frenzy-section.chip-bg', 'frenzy-section.chip-text', 'frenzy-section.title-badge-bg', 'frenzy-section.wash', 'frenzy-section.warm-wash', 'frenzy-section.page-background', 'frenzy-section.panel-blue', 'frenzy-section.panel-countdown-bg', 'frenzy-section.panel-header-blue', 'frenzy-section.panel-header-wash', 'frenzy-section.panel-header-fade']))
+    expect(rule).toEqual(expect.arrayContaining(['search-content.ranking-background', 'search-content.ranking-inset-shadow', 'search-content.ranking-ribbon-background']))
+    expect(rule).toEqual(expect.arrayContaining(['button.ranking-inset-shadow', 'search-ranking-card.action-bg', 'search-ranking-card.action-text', 'search-promotion-card.exchange-bg']))
     for (const line of detail.split('\n').filter((l) => l.startsWith('['))) expect(line.split('：').slice(2).join('：').length, line).toBeGreaterThan(20)
     expect(item('tokens.darkDerived').summary).toMatch(/语义颜色按规则推出 20 个、推不出 4 个/)
-    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 76 个、推不出 77 个/)
+    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 94 个、推不出 79 个/)
   })
 
   // 评审修复 I2：分割线按规则取 #2D2D2D，夜间稿的 #515151 是反向证据。设计负责人 2026-10-14 决定分割线取 5 号色 #515151（依据业务页走查标注），
@@ -198,10 +203,10 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
   // coupon-card.divider、search-bar.divider-bg 正好就是对照表 #CCCCCC → #515151 那一行，不再是偏离（组件值 19 条）
   // 主会话裁定（2026-10-14）：描边·分割线（白天 #E6E6E6）与底部导航上边线按决定取 #515151，没照 #E6E6E6 → #2D2D2D 取（语义 5 条、组件值 15 条）
 // 设计负责人 2026-10-28：状态栏去掉灵动岛（删除 status-bar.pill-bg）→ 组件值 15 → 14 条、共 21 → 20 行
-  it('tokens.darkDerived：摘要单独点出对照表里有、故意没照表取的语义颜色 6 条与组件值 19 条，detail 里这 20 行写出被偏离的那一行；写清色差小于 2 只用于找对照表的行', () => {
+  it('tokens.darkDerived：摘要单独点出对照表里有、故意没照表取的语义颜色 6 条与组件值 20 条，detail 里这 20 行写出被偏离的那一行；写清色差小于 2 只用于找对照表的行', () => {
     const i = item('tokens.darkDerived')
     expect(i.summary).toContain('语义颜色 6 条')
-    expect(i.summary).toContain('组件值 19 条')
+    expect(i.summary).toContain('组件值 20 条')
     for (const p of ['color.border.button', 'color.text.inverse', 'color.icon.inverse', 'color.border.subtle', 'color.border.divider', 'color.price.member', 'tab-bar.top-border']) expect(i.summary, p).toContain(p)
     const lines = i.detail!.split('\n')
     for (const [p, row] of [['color.border.button', '#CCCCCC → #515151'], ['color.text.inverse', '#FFFFFF → #1F1F1F'], ['color.icon.inverse', '#FFFFFF → #1F1F1F'], ['color.border.subtle', '#F5F5F5 → #0C0C0C'], ['color.border.divider', '#E6E6E6 → #2D2D2D'], ['color.price.member', '#218F47 → #218F47'], ['tab-bar.top-border', '#E6E6E6 → #2D2D2D']]) {
@@ -209,7 +214,7 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
       expect(line, p).toBeDefined()
       expect(line, p).toContain(`对照表有 ${row}，没照它取`)
     }
-    expect(lines.filter((l) => /（对照表有 [^）]*，没照它取）/.test(l))).toHaveLength(6 + 19)
+    expect(lines.filter((l) => /（对照表有 [^）]*，没照它取）/.test(l))).toHaveLength(6 + 20)
     for (const p of ['home-indicator.bar-color-light', 'notification.tag-bg']) expect(i.summary, p).toContain(p)
     expect(i.summary).not.toContain('search-bar.divider-bg')
     expect(i.summary).toMatch(/色差小于 2[^。]*归到对照表[^。]*原值/)

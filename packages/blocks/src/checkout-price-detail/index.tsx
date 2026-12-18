@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, Switch, Tag, TintedImg } from '@ddmc-ds/ui'
+import { Icon, Switch, Tag, TintedImg, OptionalPressable } from '@ddmc-ds/ui'
 import arrowRight from '../checkout-address-delivery/assets/arrow-right.png'
 import { defineBlock } from '../define.js'
 import { checkoutPriceDetailDef } from './checkout-price-detail.contract.js'
@@ -48,16 +48,17 @@ export const checkoutPriceDetailBlock = defineBlock({
   ...checkoutPriceDetailDef,
   render: (props, ctx) => {
     const onBalanceChange = ctx.handler('balanceChange')
+    const onCouponPress = ctx.handler('couponPress')
 
     return (
       <div style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
         <div className="bg-card flex flex-col" style={{ borderRadius: vars.radius.card, paddingTop: vars.space['9'] }}>
           {props.rows.map((row, index) => (
-            <div
+            <OptionalPressable onPress={row.label === '优惠券' ? onCouponPress && (() => onCouponPress()) : undefined}
               // 行标题可能重复（例如两行「优惠券」），key 用下标 + 标题
               key={`${index}-${row.label}`}
               data-part="row"
-              className="flex flex-col"
+              className={row.label === '优惠券' && onCouponPress ? 'relative hit-area-min-y flex flex-col text-left' : 'flex flex-col'}
               style={{
                 paddingTop: row.loose ? vars.space['12'] : vars.space['9'],
                 paddingBottom: row.loose ? vars.space['12'] : vars.space['9'],
@@ -94,7 +95,8 @@ export const checkoutPriceDetailBlock = defineBlock({
                 </span>
               </div>
               {row.note && <span className="type-standard-11 text-tertiary">{row.note}</span>}
-            </div>
+              {row.label === '优惠券' && props.couponSummary && <span className="type-standard-11 text-secondary">{props.couponSummary}</span>}
+            </OptionalPressable>
           ))}
 
           {props.balance && (

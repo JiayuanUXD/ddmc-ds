@@ -1,0 +1,6 @@
+{
+  "header": { "deliveryText": "预计12:30–13:00送达" },
+  "actions": { "layout": "points-append", "points": "114", "showAppendBadge": true },
+  "benefits": { "savings": "5.31", "cashback": "1.3" },
+  "reward": { "text": "超值3元饮料立减券", "amount": "3", "threshold": "满39元可用", "actionLabel": "去使用" }
+}

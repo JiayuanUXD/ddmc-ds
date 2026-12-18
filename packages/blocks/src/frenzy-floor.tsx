@@ -25,7 +25,7 @@ export function FrenzyFloor({ kind, title, badge, remainingMilliseconds = 0, ban
     '--frenzy-compact-bottom-padding': kind === 'mind' ? vars.space['3'] : vars.space['5'],
     '--frenzy-card-navigation-top': kind === 'mind' ? vars.space['9'] : undefined,
   } as CSSProperties}>
-  {kind === 'mind' ? <FrenzySectionTitle title={title} badge={badge} onMorePress={onMorePress} /> : <OptionalPressable aria-label="查看更多限时抢" onPress={onMorePress} style={{ position: 'relative', width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', height: vars.frenzySection.headerHeight }}>
+  {kind === 'mind' ? <FrenzySectionTitle title={title} badge={badge} onMorePress={onMorePress} /> : <OptionalPressable aria-label="查看更多限时抢" onPress={onMorePress} className="text-center" style={{ position: 'relative', width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', height: vars.frenzySection.headerHeight }}>
    <div style={{ flexShrink: 0, paddingLeft: vars.space['9'], paddingTop: vars.space['6'], display: 'flex', flexDirection: 'column', gap: vars.space['3'] }}><img src={flashTitle} alt={title} style={{ display: 'block' }} /><FrenzyCountdown remainingMilliseconds={remainingMilliseconds} /></div>
    <img src={banner ?? flashBanner} alt="本场活动" style={{ position: 'absolute', top: 0, right: 0, width: vars.frenzySection.bannerWidth, height: vars.frenzySection.bannerHeight, objectFit: 'cover', minWidth: 0 }} />
   </OptionalPressable>}

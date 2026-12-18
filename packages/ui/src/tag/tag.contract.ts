@@ -4,7 +4,7 @@ import { tagMeta } from './tag.meta.js'
 
 const VARIANTS = ['basic', 'solid', 'outline', 'dashed'] as const
 const COLORS = ['green', 'red', 'blue', 'neutral'] as const
-const SIZES = ['28', '24', '18', '14', '18-compact', '24-search', '28-search'] as const
+const SIZES = ['28', '24', '20', '18', '14', '18-compact', '24-search', '28-search'] as const
 
 // 裁决 2：自定义色调——背景/描边/文字各取一个颜色类设计变量路径；bg 可省略（渐变场景背景改由
 // 顶层 gradient 提供）。三个字段都用 tokenPathSchema('color') 校验，不接受任意字符串或错误类型
@@ -41,7 +41,7 @@ export const tagContract = defineContract({
     }),
     size: z.enum(SIZES).optional().meta({
       label: '尺寸',
-      description: 'Figma variant「尺寸」，对应行高 28/24/18/14px；默认 24',
+      description: 'Figma variant「尺寸」，对应行高 28/24/20/18/14px；默认 24',
     }),
     pill: z.boolean().optional().meta({
       label: '圆角',
@@ -75,5 +75,6 @@ export const tagContract = defineContract({
       label: '自定义渐变（促销栏膨胀标签示例）',
       props: { gradient: 'promo-bar.surge-bg', tone: { border: 'promo-bar.surge-border', text: 'promo-bar.surge-text' }, children: '膨胀' },
     },
+    { name: 'coupon-payment', label: '支付代金券20', props: { size: '20', children: '支付宝代金券', tone: { bg: 'color.status.info-subtle', text: 'color.status.info', border: 'color.status.info-border' } } },
   ],
 })

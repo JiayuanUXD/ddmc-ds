@@ -15,7 +15,7 @@ export const sheetTemplate = defineTemplate({
   // （Figma 暗黑模式文件的分类页夜间帧，见 docs/superpowers/reports/2026-10-09-dark-mode-evidence/D3/）。
   render: (props, slots, ctx) => (
     <>
-      <Sheet {...ctx.markers} visible title={props.title} height={props.height} onClose={() => ctx.closeOverlay?.()}>
+      <Sheet {...ctx.markers} visible footer={slots.footer} title={props.title} height={props.height} headerVariant={props.headerVariant} leadingLabel={props.leadingLabel} onLeadingPress={ctx.handler?.('leadingPress')} onClose={ctx.handler?.('close') ?? (() => ctx.closeOverlay?.())}>
         {/* 接手 T5（D-6，设计负责人 2026-09-30）：placeholder 设置后只显示这段中性说明、不渲染 content 插槽，
             用于尚未实现的功能（原因写在页面配置里），不再借业务楼层（Faq）拼装说明。只用已有设计变量 */}
         {props.placeholder !== undefined ? (

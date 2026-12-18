@@ -1,6 +1,7 @@
 import React, { type CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { FrenzyCategoryTabs, FrenzyProductCard } from '@ddmc-ds/biz'
+import { FrenzyProductCard } from '@ddmc-ds/biz'
+import { FrenzyCategoryTabs } from './parts/frenzy-category-tabs/index.js'
 import { defineBlock } from '../define.js'
 import { frenzyDealListDef } from './frenzy-deal-list.contract.js'
 
