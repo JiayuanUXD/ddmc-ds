@@ -1,0 +1,48 @@
+{
+  "payment-order-gift": {
+    "pill-width": {
+      "$type": "dimension",
+      "$value": "75px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:59102。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "下单奖励胶囊宽",
+          "provisional": true
+        }
+      }
+    },
+    "pill-height": {
+      "$type": "dimension",
+      "$value": "34px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:59102。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "下单奖励胶囊高",
+          "provisional": true
+        }
+      }
+    },
+    "received": {
+      "$type": "color",
+      "$value": "{color.red.300}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:59130。复用已有红300。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "已到账金额淡红",
+          "provisional": true
+        }
+      }
+    },
+    "rules": {
+      "$type": "color",
+      "$value": "{color.red.400}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:59096。复用已有红400。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "活动倒计时与规则",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

@@ -15,15 +15,15 @@ async function renderIn(theme: 'light' | 'dark', contract: string, name: string)
   return render(<div data-theme={theme}>{demo(contract, name).render()}</div>)
 }
 
-describe('优惠券卡片 CouponCard 会员券（Figma J8ggVhfJYKHceGctw21hOo 4755:14942 我的优惠券夜间帧）', () => {
-  it('4755:14956 面额与门槛文字 #FFF4CB、4755:14981「去使用」按钮文字 #77553A（拆成两个组件值）；浅色两处都是 #955931', async () => {
-    for (const [theme, amount, use] of [['dark', '#FFF4CB', '#77553A'], ['light', '#955931', '#955931']] as const) {
+describe('优惠券卡片 CouponCard 会员券（2026-12-14 确认：券本体固定浅色嵌套主题）', () => {
+  it('无论外层处于浅色还是夜间，面额与门槛文字以及「去使用」按钮文字均保持浅色 #955931', async () => {
+    for (const theme of ['dark', 'light'] as const) {
       const screen = await renderIn(theme, 'CouponCard', 'member-use')
       const card = screen.container.querySelector<HTMLElement>('[data-ddmc-component="CouponCard"]')!
-      const amountPanel = [...card.querySelectorAll<HTMLElement>('div')].find((d) => d.style.borderRightStyle === 'dashed')!
-      expect(getComputedStyle(amountPanel).color, `${theme} 面额`).toBe(rgb(amount))
-      const useButton = [...card.querySelectorAll<HTMLElement>('span')].find((s) => s.textContent?.trim() === '去使用')!
-      expect(getComputedStyle(useButton).color, `${theme} 去使用`).toBe(rgb(use))
+      const amountPanel = card.querySelector<HTMLElement>('[data-part="coupon-value"]')!
+      expect(getComputedStyle(amountPanel).color, `${theme} 面额`).toBe(rgb('#955931'))
+      const useButton = [...card.querySelectorAll<HTMLElement>('[data-ddmc-component="Button"]')].find((s) => s.textContent?.trim() === '去使用')!
+      expect(getComputedStyle(useButton).color, `${theme} 去使用`).toBe(rgb('#955931'))
       await screen.unmount()
     }
   })

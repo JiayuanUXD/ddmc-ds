@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { badgeDataSchema } from '@ddmc-ds/ui/contracts'
+import { couponCardContract } from '@ddmc-ds/biz/contracts'
 import { blockDef } from '../define.js'
 
 const categoryItemSchema = z.object({
@@ -8,6 +9,16 @@ const categoryItemSchema = z.object({
 })
 
 export const promoGatherHeaderProps = z.object({
+  couponUnavailable: z.boolean().optional().meta({ label: '优惠券不在可用时段' }),
+  promotionExpired: z.boolean().optional().meta({ label: '促销活动已结束' }),
+  showGift: z.boolean().default(true).meta({ label: '显示赠品条' }),
+  promoGapUnit: z.enum(['yuan', 'item']).default('yuan').meta({ label: '凑单差额单位' }),
+  promoGap: z.string().optional().meta({ label: '距促销门槛差额' }),
+  promotionTimeLabel: z.string().optional().meta({ label: '促销倒计时前缀', description: '剩或仅剩，超过3天不传倒计时' }),
+  promotionRemaining: z.string().optional().meta({ label: '促销剩余时间' }),
+  gift: z.object({ image: z.string().meta({ label: '赠品图片' }), title: z.string().meta({ label: '赠品名称' }), quantity: z.number().int().positive().meta({ label: '赠品数量' }) }).optional().meta({ label: '满赠商品' }),
+  coupon: couponCardContract.props.optional().meta({ label: '凑单优惠券' }),
+  couponProgress: z.string().optional().meta({ label: '用券凑单进度' }),
   searchPlaceholder: z.string().default('搜索促销商品').meta({ label: '搜索占位文案' }),
   cartBadge: badgeDataSchema.optional().meta({ label: '顶部购物车角标' }),
   promoTag: z.string().default('满折').meta({ label: '活动标签（如 满折 / 满减）' }),
@@ -30,8 +41,10 @@ export const promoGatherHeaderDef = blockDef({
   source: 'packages/blocks/src/promo-gather-header',
   figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25723:193261' },
   props: promoGatherHeaderProps,
-  slots: ['content'],
+  slots: ['header', 'content'],
   events: [
+    { name: 'detailsPress', label: '查看优惠券详情' },
+    { name: 'giftPress', label: '查看赠品详情' },
     { name: 'back', label: '点击返回' },
     { name: 'searchPress', label: '点击搜索框' },
     { name: 'cartPress', label: '点击右上角购物车' },

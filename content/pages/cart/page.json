@@ -65,7 +65,8 @@
     "replacementVisible": true,
     "expiredRecommendationsVisible": true,
     "cartHasInitialProducts": true,
-    "cartInitiallyEmpty": false
+    "cartInitiallyEmpty": false,
+    "expandedCouponScopeIds": []
   },
   "slots": {
     "content": [
@@ -89,7 +90,7 @@
           "navigation": {
             "address": "鑫智汇科技产业园2号楼6楼",
             "promotion": "2件8折",
-            "couponCount": 3,
+            "couponCount": 4,
             "activeTab": {
               "$var": "navigationTab"
             }
@@ -163,6 +164,12 @@
               "action": "set",
               "var": "navigationTab",
               "value": "cart"
+            }
+          ],
+          "addMorePress": [
+            {
+              "action": "navigate",
+              "to": "cart-gather"
             }
           ]
         }
@@ -698,6 +705,14 @@
                 "type": "today-only",
                 "selectedText": "仅今日可配送·最快23:00-24:00送达"
               }
+            }
+          ]
+        },
+        "on": {
+          "activityPress": [
+            {
+              "action": "navigate",
+              "to": "cart-gather"
             }
           ]
         }
@@ -1941,15 +1956,31 @@
       "slots": {
         "content": [
           {
-            "id": "cartCouponList",
-            "type": "CouponCenterList",
+            "id": "availableCoupons",
+            "type": "CouponList",
             "props": {
-              "$mock": "cart.couponSheet"
+              "title": "当前可用（4张）",
+              "coupons": {
+                "$mock": "coupon-scenes.cart"
+              },
+              "expandedScopeIds": {
+                "$var": "expandedCouponScopeIds"
+              }
             },
             "on": {
-              "usePress": [
+              "use": [
                 {
-                  "action": "closeOverlay"
+                  "action": "navigate",
+                  "to": "coupon-gather"
+                }
+              ],
+              "scopeChange": [
+                {
+                  "action": "set",
+                  "var": "expandedCouponScopeIds",
+                  "value": {
+                    "$event": "expandedScopeIds"
+                  }
                 }
               ]
             }

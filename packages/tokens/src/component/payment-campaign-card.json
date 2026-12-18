@@ -1,0 +1,107 @@
+{
+  "payment-campaign-card": {
+    "hero-height": {
+      "$type": "dimension",
+      "$value": "88px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61332，原始取值 88px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题图文区域高",
+          "provisional": true
+        }
+      }
+    },
+    "product-height": {
+      "$type": "dimension",
+      "$value": "86px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61332，原始取值 86px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "推荐商品卡高",
+          "provisional": true
+        }
+      }
+    },
+    "backdrop-blur": {
+      "$type": "dimension",
+      "$value": "30px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61339，已核对原始取值 30px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商卡组背景模糊半径",
+          "provisional": true
+        }
+      }
+    },
+    "product-title-text": {
+      "$type": "typography",
+      "$value": "{location-bar.site-text}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61344。13/14 Regular，复用现有同值排版组合。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题商品标题",
+          "provisional": true
+        }
+      }
+    },
+    "product-price-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.15}",
+        "lineHeight": "{font.line-height.14}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353。仅用于专题商卡，组合已有字族、字号、行高和字重，不改变通用组件默认样式。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题商品价格",
+          "provisional": true
+        }
+      }
+    },
+    "product-symbol-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": "{font.weight.bold}"
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353。仅用于专题商卡，组合已有字族、字号、行高和字重，不改变通用组件默认样式。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题商品货币符号",
+          "provisional": true
+        }
+      }
+    },
+    "product-unit-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.line-height.12}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353。仅用于专题商卡，组合已有字族、字号、行高和字重，不改变通用组件默认样式。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题商品单位",
+          "provisional": true
+        }
+      }
+    },
+    "auxiliary-text": {
+      "$type": "color",
+      "$value": "#999999",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353，单位和划线价为#999999；保留浅色字面值，不误用正文辅助色#808080。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题单位及原价文字",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

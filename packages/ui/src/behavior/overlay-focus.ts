@@ -62,6 +62,7 @@ export function useOverlayFocus<T extends HTMLElement = HTMLElement>({
   deps = [],
 }: UseOverlayFocusOptions<T>): void {
   const previouslyFocusedRef = useRef<HTMLElement | null>(null)
+  const focusReturnTimer = useRef<number | undefined>(undefined)
 
   // 打开：记录当前聚焦元素，移入目标（必要时按 retryFrames 重试）。
   // 关闭（visible 变为 false，或组件卸载）：宏任务归还焦点——原因见 Dialog.tsx 原有注释：关闭动作
@@ -70,6 +71,8 @@ export function useOverlayFocus<T extends HTMLElement = HTMLElement>({
   // 的 focus() 最后生效。
   useEffect(() => {
     if (!visible) return
+    // 连续关闭/重新打开时，前一次的焦点归还不能覆盖新浮层的输入焦点。
+    window.clearTimeout(focusReturnTimer.current)
     previouslyFocusedRef.current = document.activeElement as HTMLElement | null
 
     let cancelled = false
@@ -77,9 +80,13 @@ export function useOverlayFocus<T extends HTMLElement = HTMLElement>({
       if (cancelled) return
       const target = getInitialFocus()
       if (target) {
-        target.focus()
-        onFocused?.(target)
-        return
+        // 浮层进入时可能还在视口外，聚焦不应滚动背景或外层预览 iframe。
+        target.focus({ preventScroll: true })
+        // Popup 保留的旧 DOM 可能还隐藏着；找到节点不等于已能聚焦。
+        if (document.activeElement === target) {
+          onFocused?.(target)
+          return
+        }
       }
       if (framesLeft <= 0) return
       requestAnimationFrame(() => attempt(framesLeft - 1))
@@ -90,7 +97,7 @@ export function useOverlayFocus<T extends HTMLElement = HTMLElement>({
       cancelled = true
       const previous = previouslyFocusedRef.current
       if (!previous) return
-      window.setTimeout(() => previous.focus(), 0)
+      focusReturnTimer.current = window.setTimeout(() => previous.focus({ preventScroll: true }), 0)
     }
     // getInitialFocus/onFocused 是调用方每次渲染新建的闭包，不放进依赖——这个 effect 只应该在
     // visible 或调用方显式列出的 deps 变化时重新执行一次（与原 Dialog/Menu/ImageViewer 各自手写的

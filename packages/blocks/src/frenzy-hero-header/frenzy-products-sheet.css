@@ -1,0 +1,15 @@
+.frenzy-products-sheet .ddmc-sheet-header {
+ height: var(--nav-bar-height);
+ padding-left: var(--space-9);
+ padding-right: var(--size-44);
+ justify-content: flex-start;
+ overflow: hidden;
+}
+.frenzy-products-sheet .ddmc-sheet-header > span { flex: 1; min-width: 0; }
+.frenzy-products-sheet .ddmc-sheet-close { width: var(--size-44); height: var(--size-44); }
+.frenzy-products-sheet-flash .ddmc-sheet-header { background: var(--frenzy-section-panel-blue); }
+.frenzy-products-sheet-flash .ddmc-sheet-close { color: var(--color-text-inverse); }
+.frenzy-products-sheet-flash .ddmc-sheet-close svg { color: inherit; }
+.frenzy-products-sheet-flash .ddmc-sheet-content { background: var(--frenzy-section-panel-blue); }
+
+.frenzy-products-sheet-flash .ddmc-sheet-close .icon-tertiary { color: var(--color-text-inverse); }

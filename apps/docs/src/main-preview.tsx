@@ -13,18 +13,22 @@
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import './docs.css'
+import { PreviewErrorBoundary } from './preview/PreviewErrorBoundary.js'
 import { PreviewRoot } from './preview/PreviewRoot.js'
 import { syncPreviewTheme } from './preview/preview-theme.js'
 
 // 组件暗黑模式 D5：预览根节点跟着外壳的深浅色（首次绘制前 preview.html 的脚本已经写过一次，这里接着盯外壳的切换），见 preview/preview-theme.ts。
 // 盯外壳用的观察者在预览 pagehide 时自己断开（整体评审 I1：不断开的话 iframe 移除后整个预览环境回收不掉），这里不用保留停止函数
-syncPreviewTheme()
+const stopThemeSync = syncPreviewTheme()
+import.meta.hot?.dispose(stopThemeSync)
 
 const container = document.getElementById('root')
 if (!container) throw new Error('找不到挂载点 #root')
 
-createRoot(container).render(
+const previewRoot = import.meta.hot?.data.previewRoot ?? createRoot(container)
+if (import.meta.hot) import.meta.hot.data.previewRoot = previewRoot
+previewRoot.render(
   <BrowserRouter>
-    <PreviewRoot />
+    <PreviewErrorBoundary><PreviewRoot /></PreviewErrorBoundary>
   </BrowserRouter>,
 )

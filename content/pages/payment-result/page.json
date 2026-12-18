@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "payment-result",
+  "title": "支付结果",
+  "dsVersion": "0.1.0",
+  "source": "支付结果页；Figma 6dksV464M6HmGrNFG2Q52m 4404:61216。复用本分支已核对的支付业务组件；积分、权益、翻牌结果及猜你喜欢为审查示例数据。",
+  "template": { "type": "secondary", "props": { "header": "none", "showStatusBar": false } },
+  "vars": { "flipChances": 1, "revealedKey": "" },
+  "slots": {
+    "content": [
+      {
+        "id": "paymentResult",
+        "type": "PaymentResultContent",
+        "props": {
+          "appearance": "guest",
+          "header": { "$mock": "payment-result.header" },
+          "actions": { "$mock": "payment-result.actions" },
+          "benefits": { "$mock": "payment-result.benefits" },
+          "reward": {
+            "chances": { "$var": "flipChances" },
+            "revealedKey": { "$var": "revealedKey" },
+            "rewardText": { "$mock": "payment-result.reward.text" },
+            "rewardAmount": { "$mock": "payment-result.reward.amount" },
+            "rewardThreshold": { "$mock": "payment-result.reward.threshold" },
+            "rewardActionLabel": { "$mock": "payment-result.reward.actionLabel" }
+          },
+          "recommendations": { "$mock": "home.waterfall.products" }
+        },
+        "on": {
+          "backPress": [{ "action": "navigate", "to": "cart" }],
+          "orderPress": [{ "action": "navigate", "to": "order-detail" }],
+          "appendPress": [{ "action": "navigate", "to": "category" }],
+          "flipSelect": [
+            { "action": "set", "var": "revealedKey", "value": { "$event": "key" } },
+            { "action": "set", "var": "flipChances", "value": 0 }
+          ],
+          "rewardPress": [{ "action": "navigate", "to": "category" }],
+          "productPress": [{ "action": "navigate", "to": "product-detail" }],
+          "recommendationPress": [{ "action": "navigate", "to": "product-detail" }]
+        }
+      }
+    ]
+  },
+  "defaultState": "guest",
+  "states": {
+    "guest": { "label": "普通用户" },
+    "member": { "label": "会员用户", "patch": { "paymentResult": { "appearance": "member" } } }
+  }
+}

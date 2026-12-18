@@ -86,3 +86,5 @@
 ## 搜索大字版
 
 textSize="large"仅提升单列/双列标题到16/18px Medium，复用text.header.16；其他价格、营销标签保持原稿。来源：Figma SqyZjJ4dOJ6cPnzsD5iDFP 11843:241511，已读取设计上下文。默认不变。
+
+凑单商品的 `cartAction="grab"` 使用公共 Button 展示「抢」并保留 `onCartPress` 载荷；缺货时禁用。默认 `cart` 继续使用 CartButton。单列与双列价格行有 `originPrice` 时展示原价划线。出处：`Figma usBvCSYldbv2uJ3lINQbgm 5214:41761、5214:41765`。

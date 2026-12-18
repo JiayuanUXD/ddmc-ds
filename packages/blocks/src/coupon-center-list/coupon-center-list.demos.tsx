@@ -32,6 +32,7 @@ export const demos: Demo[] = [
               faceValue: '12',
               threshold: '满 55 元使用',
               title: '膨胀后的券',
+              count: 6,
               memberBadge: true,
               expiry: '有效期至 2023-03-13 23:59',
               scope: '仅限连续包年抵扣首期会费使用',
