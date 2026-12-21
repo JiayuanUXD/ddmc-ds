@@ -7,7 +7,8 @@
     "Uj1oD0tCaUB7X71nbJKpWw": "加购icon",
     "qnVwwUMzep6qH9JTRcfC4m": "疯抢-全文档",
     "SqyZjJ4dOJ6cPnzsD5iDFP": "整合-搜索2026",
-    "6dksV464M6HmGrNFG2Q52m": "03 支付结果页全页面（Copy）"
+    "6dksV464M6HmGrNFG2Q52m": "03 支付结果页全页面（Copy）",
+    "usBvCSYldbv2uJ3lINQbgm": "DDMC-优惠券合集"
   },
   "nodes": [
     {
@@ -3110,6 +3111,83 @@
       "file": "6dksV464M6HmGrNFG2Q52m",
       "name": "开卡提示文字颜色核查",
       "basis": "figma-api"
+    },
+    {
+      "node": "6233:8524",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "首页支持券弹窗",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8873",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "皮肤一",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8801",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "皮肤二",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8708",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "皮肤三",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8943",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "自定义配置示意",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8876",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "关闭",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8894",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "会员券",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8808",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "皮肤二头部",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8730",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "皮肤三头部",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8898",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "前景",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8861",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "首券背景",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
     }
   ]
 }

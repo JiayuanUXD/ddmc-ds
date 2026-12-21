@@ -6,10 +6,11 @@
       "$extensions": {
         "com.ddmc": {
           "label": "首页优惠券弹窗·专用遮罩",
-          "provisional": true
+          "provisional": true,
+          "darkBasis": "rule"
         }
       },
-      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；专用遮罩，仅作用于首页优惠券弹窗。"
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；专用遮罩，仅作用于首页优惠券弹窗。 夜间不变，依据优惠券浅色皮肤规则：运营皮肤保持浅色外观，遮罩与首券样式不随主题变化。"
     },
     "background": {
       "$type": "gradient",
@@ -27,10 +28,11 @@
         "com.ddmc": {
           "label": "首页优惠券弹窗·常规背景",
           "provisional": true,
-          "angle": 177.09
+          "angle": 177.09,
+          "darkBasis": "rule"
         }
       },
-      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规背景，仅作用于首页优惠券弹窗。"
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规背景，仅作用于首页优惠券弹窗。 夜间不变，依据优惠券浅色皮肤规则：运营皮肤保持浅色外观，遮罩与首券样式不随主题变化。"
     },
     "skin-two-background": {
       "$type": "gradient",
@@ -48,10 +50,11 @@
         "com.ddmc": {
           "label": "首页优惠券弹窗·皮肤二背景",
           "provisional": true,
-          "angle": 180
+          "angle": 180,
+          "darkBasis": "rule"
         }
       },
-      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；皮肤二背景，仅作用于首页优惠券弹窗。"
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；皮肤二背景，仅作用于首页优惠券弹窗。 夜间不变，依据优惠券浅色皮肤规则：运营皮肤保持浅色外观，遮罩与首券样式不随主题变化。"
     },
     "highlight-button": {
       "$type": "gradient",
@@ -69,10 +72,11 @@
         "com.ddmc": {
           "label": "首页优惠券弹窗·首券按钮",
           "provisional": true,
-          "angle": 90
+          "angle": 90,
+          "darkBasis": "rule"
         }
       },
-      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；首券按钮，仅作用于首页优惠券弹窗。"
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；首券按钮，仅作用于首页优惠券弹窗。 夜间不变，依据优惠券浅色皮肤规则：运营皮肤保持浅色外观，遮罩与首券样式不随主题变化。"
     },
     "background-overlay": {
       "$type": "gradient",
@@ -90,10 +94,11 @@
         "com.ddmc": {
           "label": "首页优惠券弹窗·叠加背景",
           "provisional": true,
-          "angle": 249.04
+          "angle": 249.04,
+          "darkBasis": "rule"
         }
       },
-      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规背景，仅作用于首页优惠券弹窗。"
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规背景，仅作用于首页优惠券弹窗。 夜间不变，依据优惠券浅色皮肤规则：运营皮肤保持浅色外观，遮罩与首券样式不随主题变化。"
     },
     "clear": {
       "$type": "color",
@@ -101,10 +106,11 @@
       "$extensions": {
         "com.ddmc": {
           "label": "首页优惠券弹窗·透明叠层",
-          "provisional": true
+          "provisional": true,
+          "darkBasis": "rule"
         }
       },
-      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；专用遮罩，仅作用于首页优惠券弹窗。"
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；专用遮罩，仅作用于首页优惠券弹窗。 夜间不变，依据优惠券浅色皮肤规则：运营皮肤保持浅色外观，遮罩与首券样式不随主题变化。"
     }
   }
 }
