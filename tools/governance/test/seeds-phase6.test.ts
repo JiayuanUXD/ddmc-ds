@@ -112,13 +112,13 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
   // 按规则推出与推不出的组件值不列在这里（列在 tokens.darkDerived）。评审修复后：对照表 11、夜间设计稿 70；D3 加跟随页面主题的横条（对照表）1 个
   // D4：按对照表加规格占位图标 1 个、勾选按钮未选中描边改按 checkbox 规则减 1 个（12），按夜间设计稿加底部导航底、会员券面额文字与按钮文字 3 个（73）
   // 设计负责人 2026-10-14：金色标签描边 3 个从对照表改按夜间稿（9、76）；价格·会员从对照表移到 tokens.darkDerived（语义颜色 31）
-  it('tokens.darkPalette：另列按对照表取夜间值的 9 个组件值、按夜间设计稿取夜间值的 78 个组件值，各有小标题与个数', () => {
+  it('tokens.darkPalette：另列按对照表取夜间值的 9 个组件值、按夜间设计稿取夜间值的 85 个组件值，各有小标题与个数', () => {
     const detail = item('tokens.darkPalette').detail!
     const component = linePaths(detail, '组件值 ')
-    expect(component).toHaveLength(9 + 78)
+    expect(component).toHaveLength(9 + 85)
     expect(new Set(component).size).toBe(component.length)
     expect(detail).toMatch(/按对照表取夜间值的设计变量（40 个，语义颜色 31、组件值 9）/)
-    expect(detail).toMatch(/按夜间设计稿取夜间值的组件值（78 个）/)
+    expect(detail).toMatch(/按夜间设计稿取夜间值的组件值（85 个）/)
     expect(detail).toContain('组件值 product-card.tag-orange-bg：浅色 #FFF8F2（{color.orange.50}）→ 夜间 #392A1C（{color.orange.900}）')
     expect(detail).toContain('组件值 coupon-card.stamp-color：浅色 #F0CB72（{color.member-gold.300}）→ 夜间 #F3DB98（{color.member-gold.250}）')
     // 按夜间稿取、白天取值又在对照表里的（促销栏金色券的字，对比度不够，按疯抢页夜间稿取浅金字），写出被偏离的那一行
@@ -128,7 +128,7 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
       expect(detail).toMatch(new RegExp(`组件值 ${p.replace(/\./g, '\\.')}：浅色 #E3CA9E（[^）]+）→ 夜间 #7B5A1F（\\{color\\.rank-gold\\.810\\}）（对照表有 #E3CA9E → #735520，没照它取）`))
     }
     expect(detail).not.toContain('没照它取）（夜间稿 3777:76557')
-    expect(item('tokens.darkPalette').summary).toMatch(/78 个组件值按夜间设计稿/)
+    expect(item('tokens.darkPalette').summary).toMatch(/85 个组件值按夜间设计稿/)
     expect(item('tokens.darkPalette').summary).toMatch(/金色标签描边[^。]*设计负责人 2026-10-14[^。]*#7B5A1F[^。]*color\.rank-gold\.810/)
   })
 
@@ -274,7 +274,7 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
   // 设计负责人 2026-10-14：金色标签描边 3 个改按夜间稿取，也是「白天取值在对照表里、夜间稿给了别的取值」；新原始色 color.rank-gold.810 单独计数
   it('tokens.darkPalette 摘要：按夜间设计稿取、白天取值在对照表里的组件值单独点名（金色券的字、会员券面额文字与按钮文字、底部导航底、金色标签描边）', () => {
     const s = item('tokens.darkPalette').summary
-    expect(s).toMatch(/其中 9 个的白天取值在对照表里、夜间稿给了别的取值[^。]*coupon-card\.member-accent、coupon-card\.member-use-text、product-card\.green-cashback-border、promo-bar\.gold-chip-border、promo-bar\.gold-chip-text、promo-bar\.surge-border、search-field\.input-bg、search-field\.term-bg、tab-bar\.bg/)
+    expect(s).toMatch(/其中 12 个的白天取值在对照表里、夜间稿给了别的取值[^。]*coupon-card\.member-accent、coupon-card\.member-use-text、product-card\.green-cashback-border、promo-bar\.gold-chip-border、promo-bar\.gold-chip-text、promo-bar\.surge-border、search-field\.input-bg、search-field\.overlay-input-bg、search-field\.overlay-term-bg、search-field\.term-bg、search-header\.light-ink、tab-bar\.bg/)
     expect(s).toMatch(/D4 逐个核对组件时 3 个（color\.green\.800-a0、color\.green\.800-a80、color\.rank-gold\.125/)
     expect(s).toMatch(/设计负责人 2026-10-14 决定后 1 个（color\.rank-gold\.810/)
   })

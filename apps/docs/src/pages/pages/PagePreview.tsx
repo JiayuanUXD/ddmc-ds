@@ -8,8 +8,7 @@
 // 「状态」下拉框用文档站共用的 DocsSelect（设计负责人 2026-10-14「下拉框的样式修复一下」，原来是浏览器自带外观的原生 <select>）。
 import { vars } from '@ddmc-ds/tokens'
 import { DeviceShell } from '@ddmc-ds/ui/device-shell'
-import { useState } from 'react'
-import { useParams } from 'react-router'
+import { useParams, useSearchParams } from 'react-router'
 import { DocsSelect } from '../../controls/DocsSelect.js'
 import { findPage } from '../../data/content.js'
 import { pagePreviewSrc } from '../../preview/page-preview-src.js'
@@ -17,7 +16,10 @@ import { pagePreviewSrc } from '../../preview/page-preview-src.js'
 export function PagePreview() {
   const { id } = useParams<{ id: string }>()
   const config = id ? findPage(id) : undefined
-  const [stateName, setStateName] = useState('')
+  // 状态跟随地址，刷新或分享链接时保留选择；默认状态仍使用下拉框的默认项。
+  const [searchParams, setSearchParams] = useSearchParams()
+  const requestedState = searchParams.get('state') ?? ''
+  const stateName = requestedState !== config?.defaultState && config?.states?.[requestedState] ? requestedState : ''
 
   if (!config || !id) {
     return <p className="docs-text-body docs-fg-muted">未找到页面「{id}」。</p>
@@ -37,7 +39,12 @@ export function PagePreview() {
 
       <label className="flex w-fit items-center gap-8">
         <span className="type-standard-12 docs-fg-muted">状态</span>
-        <DocsSelect value={stateName} onChange={(e) => setStateName(e.target.value)}>
+        <DocsSelect value={stateName} onChange={(e) => {
+          const next = new URLSearchParams(searchParams)
+          if (e.target.value) next.set('state', e.target.value)
+          else next.delete('state')
+          setSearchParams(next, { replace: true })
+        }}>
           <option value="">{config.defaultState?config.states?.[config.defaultState]?.label??'默认':'默认'}</option>
           {stateEntries.filter(([name])=>name!==config.defaultState).map(([name, state]) => (
             <option key={name} value={name}>

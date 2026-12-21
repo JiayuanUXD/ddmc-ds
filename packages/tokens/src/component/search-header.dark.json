@@ -1,0 +1,92 @@
+{
+  "search-header": {
+    "light-ink": {
+      "$type": "color",
+      "$value": "#1A1A1A",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:179956；浅色活动头图上的固定深色文字与图标，夜间不变。按390标准画布核对，页面16%蒙层仍统一处理。",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design",
+          "darkSpecOverride": "#1A1A1A → #F9F9F9"
+        }
+      }
+    },
+    "campaign-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF1EB",
+          "position": 0.15301
+        },
+        {
+          "color": "#FFEDF2",
+          "position": 0.28962
+        },
+        {
+          "color": "#FFEDF2",
+          "position": 0.40521
+        },
+        {
+          "color": "#FFDDE5",
+          "position": 0.78559
+        },
+        {
+          "color": "#FFBFC9",
+          "position": 0.89814
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:179956；浅色活动业务渐变，夜间不变。按390标准画布核对，页面16%蒙层仍统一处理。",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design",
+          "angle": 9.542662281459172
+        }
+      }
+    },
+    "red-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FC4B2A",
+          "position": 0
+        },
+        {
+          "color": "#EE0509",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:180024；深色活动头图的夜间业务渐变，渐变取值夜间不变。按390标准画布核对，页面16%蒙层仍统一处理。",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design",
+          "angle": 90
+        }
+      }
+    },
+    "light-art-opacity": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:180024；深色活动头图在夜间隐藏日间图片。按390标准画布核对，页面16%蒙层仍统一处理。",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      }
+    },
+    "dark-art-opacity": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:180024；深色活动头图在夜间显示渐变与烟花。按390标准画布核对，页面16%蒙层仍统一处理。",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "design"
+        }
+      }
+    }
+  }
+}

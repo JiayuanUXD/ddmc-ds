@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { searchAppearanceSchema } from '../../search-appearance.js'
 import { templateDef } from '../../define.js'
 export const searchTemplateDef = templateDef({
   name: 'SearchTemplate',
@@ -8,6 +9,8 @@ export const searchTemplateDef = templateDef({
   summary: '状态栏、按浏览方向分段收起/恢复的搜索头、独立滚动内容及透明底部横条；组合现有组件',
   source: 'packages/blocks/src/templates/search',
   props: z.object({
+    headerImage: z.string().optional().meta({label:'活动头图地址'}),
+    appearance: searchAppearanceSchema.optional().meta({label:'搜索头部样式'}),
     statusBarDensity: z
       .enum(['compact', 'default'])
       .default('compact')

@@ -2739,6 +2739,64 @@
       }
     }
   },
+  "search-header": {
+    "campaign-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF1EB",
+          "position": 0.15301
+        },
+        {
+          "color": "#FFEDF2",
+          "position": 0.28962
+        },
+        {
+          "color": "#FFEDF2",
+          "position": 0.40521
+        },
+        {
+          "color": "#FFDDE5",
+          "position": 0.78559
+        },
+        {
+          "color": "#FFBFC9",
+          "position": 0.89814
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:179886；浅色活动业务渐变，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 浅色活动业务渐变",
+          "provisional": true,
+          "figmaPath": "search-header/campaign-gradient",
+          "angle": 9.542662281459172
+        }
+      }
+    },
+    "red-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FC4B2A",
+          "position": 0
+        },
+        {
+          "color": "#EE0509",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:180024；夜间深色头图业务渐变，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 夜间深色头图业务渐变",
+          "provisional": true,
+          "figmaPath": "search-header/red-gradient",
+          "angle": 90
+        }
+      }
+    }
+  },
   "search-promotion-card": {
     "bundle-bg": {
       "$type": "gradient",

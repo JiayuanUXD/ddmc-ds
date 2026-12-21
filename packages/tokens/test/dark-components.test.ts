@@ -67,6 +67,9 @@ const SEMANTIC_REPOINT: Record<string, string | string[]> = {
 
 /** 白天取值在对照表里有、夜间却没照那一行取的组件值：源文件写 darkSpecOverride（被偏离的那一行），治理项单独点出 */
 const SPEC_OVERRIDES: Record<string, string> = {
+  'search-field.overlay-input-bg':'#FFFFFF → #1F1F1F',
+  'search-field.overlay-term-bg':'#B3B3B3 → #5C5C5C',
+  'search-header.light-ink':'#1A1A1A → #F9F9F9',
   'search-field.input-bg': '#FFFFFF → #1F1F1F',
   'search-field.term-bg': '#B3B3B3 → #5C5C5C',
   'search-ranking-card.action-text': '#FFFFFF → #1F1F1F',
@@ -116,6 +119,7 @@ const DESIGN_OVERRIDES: Record<string, string> = {
 }
 
 /** D3（运行时）新增的颜色类组件值：D2 之前没有，不在 fixtures/component-colors-light.json 里，浅色解析值单独钉住 */
+const SEARCH_APPEARANCE_ADDED: Record<string, unknown> = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/search-appearance-colors-light.json'), 'utf8')).values
 const SEARCH_ADDED: Record<string, unknown> = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/search-colors-light.json'), 'utf8')).values
 const CART_ADDED = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/cart-colors-light.json'), 'utf8')) as Record<string, unknown>
 
@@ -302,10 +306,10 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     expect(colorLike.filter((p) => !COLOR_TYPES.has(lightLeaves.get(p)!.leaf.$type ?? ''))).toEqual(['keyboard.key-shadow', 'switch.thumb-shadow'])
   })
 
-  it('颜色类组件值共242个：旧快照保持不变，购物车23个与普通搜索12个浅色取值有独立快照', () => {
-    const added: Record<string, unknown> = { ...SEARCH_ADDED, ...CART_ADDED, ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED, 'sheet.scrollbar-color': '#B3B3B3', 'cart-button.fill': '#01C435' }
+  it('颜色类组件值共247个：旧快照保持不变，购物车23个与普通搜索12个浅色取值有独立快照', () => {
+    const added: Record<string, unknown> = { ...SEARCH_APPEARANCE_ADDED, ...SEARCH_ADDED, ...CART_ADDED, ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED, 'sheet.scrollbar-color': '#B3B3B3', 'cart-button.fill': '#01C435' }
     // 删除购物车独立款，禁用色复用 cart-button.disabled-fill，颜色组件值相应减少一条。
-    expect(colorLike).toHaveLength(242)
+    expect(colorLike).toHaveLength(247)
     expect(colorLike).toEqual([...Object.keys(fixture.values), ...Object.keys(added)].sort())
     for (const p of colorLike) expect(lightOf(byPath.get(p)!), p).toEqual(p in added ? added[p] : fixture.values[p])
   })
@@ -334,8 +338,15 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     }
   })
 
-  it('<组件>.dark.json 只写颜色类组件值：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变', () => {
-    expect(darkLeaves.size).toBe(242 - Object.keys(SEMANTIC_REPOINT).length)
+  it('非颜色的夜间模式只允许两条搜索活动图片显隐值，浅深值互补', () => {
+    const extra=[...darkLeaves].filter(([,{leaf}])=>!isColorLike(leaf)).map(([p])=>p).sort()
+    expect(extra).toEqual(['search-header.dark-art-opacity','search-header.light-art-opacity'])
+    expect([lightOf(byPath.get('search-header.light-art-opacity')!), darkOf(byPath.get('search-header.light-art-opacity')!)]).toEqual([1,0])
+    expect([lightOf(byPath.get('search-header.dark-art-opacity')!), darkOf(byPath.get('search-header.dark-art-opacity')!)]).toEqual([0,1])
+  })
+
+  it('<组件>.dark.json 写颜色与登记的搜索图片显隐模式：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变', () => {
+    expect(darkLeaves.size).toBe(247 - Object.keys(SEMANTIC_REPOINT).length + 2)
     for (const [p, { leaf, file }] of darkLeaves) {
       const light = lightLeaves.get(p)
       expect(light, `${file} 里的 ${p} 在浅色源文件里没有`).toBeDefined()
@@ -374,7 +385,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
 })
 
 describe('组件值的暗色取值：依据（darkBasis）', () => {
-  it('每条都标暂定与合法暗色依据：spec 9、design 78、rule 73、unresolved 62', () => {
+  it('每条都标暂定与合法暗色依据：spec 9、design 85、rule 73、unresolved 62', () => {
     const count: Record<string, number> = {}
     for (const [p, { leaf }] of darkLeaves) {
       const ext = leaf.$extensions?.['com.ddmc']
@@ -382,7 +393,7 @@ describe('组件值的暗色取值：依据（darkBasis）', () => {
       expect(ext?.provisional, p).toBe(true)
       count[ext!.darkBasis!] = (count[ext!.darkBasis!] ?? 0) + 1
     }
-    expect(count).toEqual({ spec: 9, design: 78, rule: 73, unresolved: 62 })
+    expect(count).toEqual({ spec: 9, design: 85, rule: 73, unresolved: 62 })
   })
 
   it('对照表（spec）：浅色解析值的每个颜色都在对照表里，夜间解析值就是对照表的夜间值，说明写对照表出处与这一行', () => {
@@ -405,7 +416,7 @@ describe('组件值的暗色取值：依据（darkBasis）', () => {
       const d = leaf.$description ?? ''
       const basis = basisOf(p)
       if (basis === 'design') {
-        const searchNode = p === 'search-field.term-bg' ? '12692:5413' : p === 'search-field.input-bg' ? '12692:5350' : undefined
+        const searchNode = p.startsWith('search-header.') ? (['search-header.light-ink', 'search-header.campaign-gradient'].includes(p) ? '11788:179956' : '11788:180024') : p.startsWith('search-field.overlay-') ? '11788:180034' : p === 'search-field.term-bg' ? '12692:5413' : p === 'search-field.input-bg' ? '12692:5350' : undefined
         if (searchNode) expect(d, p).toContain(`Figma SqyZjJ4dOJ6cPnzsD5iDFP ${searchNode}`)
         else expect(d, p).toMatch(new RegExp(`Figma ${DARK_KEY} \\d+:\\d+`))
       }
@@ -509,7 +520,7 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       else if (JSON.stringify(darkOf(byPath.get(p)!)) === JSON.stringify(lightOf(byPath.get(p)!))) kinds.夜间不变++
       else kinds.新增夜间取值++
     }
-    expect(kinds).toEqual({ 改引用语义: 20, 新增夜间取值: 64, 夜间不变: 96, 待确认: 62 })
+    expect(kinds).toEqual({ 改引用语义: 20, 新增夜间取值: 64, 夜间不变: 101, 待确认: 62 })
   })
 
   it('123个夜间取值变化的组件值进入显式浅深色CSS块，不变的值不重复生成', () => {

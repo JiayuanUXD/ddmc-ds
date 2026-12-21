@@ -854,7 +854,21 @@ export const vars = {
   },
   "searchField": {
     "inputBg": "var(--search-field-input-bg)",
+    "overlayInputBg": "var(--search-field-overlay-input-bg)",
+    "overlayTermBg": "var(--search-field-overlay-term-bg)",
     "termBg": "var(--search-field-term-bg)"
+  },
+  "searchHeader": {
+    "campaignArtHeight": "var(--search-header-campaign-art-height)",
+    "campaignGradient": "var(--search-header-campaign-gradient)",
+    "campaignHeight": "var(--search-header-campaign-height)",
+    "darkArtOpacity": "var(--search-header-dark-art-opacity)",
+    "domeContentHeight": "var(--search-header-dome-content-height)",
+    "domeHeight": "var(--search-header-dome-height)",
+    "domeParallaxRatio": "var(--search-header-dome-parallax-ratio)",
+    "lightArtOpacity": "var(--search-header-light-art-opacity)",
+    "lightInk": "var(--search-header-light-ink)",
+    "redGradient": "var(--search-header-red-gradient)"
   },
   "searchProductCard": {
     "imageSize": "var(--search-product-card-image-size)",
@@ -3105,7 +3119,51 @@ export const values = {
   },
   "searchField": {
     "inputBg": "#FFFFFF",
+    "overlayInputBg": "#FFFFFF",
+    "overlayTermBg": "#B3B3B3",
     "termBg": "#B3B3B3"
+  },
+  "searchHeader": {
+    "campaignArtHeight": "200px",
+    "campaignGradient": [
+      {
+        "color": "#FFF1EB",
+        "position": 0.15301
+      },
+      {
+        "color": "#FFEDF2",
+        "position": 0.28962
+      },
+      {
+        "color": "#FFEDF2",
+        "position": 0.40521
+      },
+      {
+        "color": "#FFDDE5",
+        "position": 0.78559
+      },
+      {
+        "color": "#FFBFC9",
+        "position": 0.89814
+      }
+    ],
+    "campaignHeight": "118px",
+    "darkArtOpacity": 0,
+    "domeContentHeight": "120px",
+    "domeHeight": "212px",
+    "domeParallaxRatio": 0.25,
+    "lightArtOpacity": 1,
+    "lightInk": "#1A1A1A",
+    "redGradient": [
+      {
+        "color": "#FC4B2A",
+        "position": 0
+      },
+      {
+        "color": "#EE0509",
+        "position": 1
+      }
+    ]
   },
   "searchProductCard": {
     "imageSize": "54px",
@@ -5893,7 +5951,51 @@ export const values = {
     },
     "searchField": {
       "inputBg": "#FFFFFF",
+      "overlayInputBg": "#FFFFFF",
+      "overlayTermBg": "#B3B3B3",
       "termBg": "#B3B3B3"
+    },
+    "searchHeader": {
+      "campaignArtHeight": "200px",
+      "campaignGradient": [
+        {
+          "color": "#FFF1EB",
+          "position": 0.15301
+        },
+        {
+          "color": "#FFEDF2",
+          "position": 0.28962
+        },
+        {
+          "color": "#FFEDF2",
+          "position": 0.40521
+        },
+        {
+          "color": "#FFDDE5",
+          "position": 0.78559
+        },
+        {
+          "color": "#FFBFC9",
+          "position": 0.89814
+        }
+      ],
+      "campaignHeight": "118px",
+      "darkArtOpacity": 0,
+      "domeContentHeight": "120px",
+      "domeHeight": "212px",
+      "domeParallaxRatio": 0.25,
+      "lightArtOpacity": 1,
+      "lightInk": "#1A1A1A",
+      "redGradient": [
+        {
+          "color": "#FC4B2A",
+          "position": 0
+        },
+        {
+          "color": "#EE0509",
+          "position": 1
+        }
+      ]
     },
     "searchProductCard": {
       "imageSize": "54px",

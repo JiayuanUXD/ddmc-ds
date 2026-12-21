@@ -658,7 +658,19 @@
   --search-content-topic-image-size: 62px;
   --search-content-topic-row-height: 64px;
   --search-field-input-bg: #FFFFFF;
+  --search-field-overlay-input-bg: #FFFFFF;
+  --search-field-overlay-term-bg: #B3B3B3;
   --search-field-term-bg: #B3B3B3;
+  --search-header-campaign-art-height: 200px;
+  --search-header-campaign-gradient: linear-gradient(9.542662281459172deg, #FFF1EB 15.301%, #FFEDF2 28.962%, #FFEDF2 40.521%, #FFDDE5 78.559%, #FFBFC9 89.814%);
+  --search-header-campaign-height: 118px;
+  --search-header-dark-art-opacity: 0;
+  --search-header-dome-content-height: 120px;
+  --search-header-dome-height: 212px;
+  --search-header-dome-parallax-ratio: 0.25;
+  --search-header-light-art-opacity: 1;
+  --search-header-light-ink: #1A1A1A;
+  --search-header-red-gradient: linear-gradient(90deg, #FC4B2A 0%, #EE0509 100%);
   --search-product-card-image-size: 54px;
   --search-product-card-tile-image-size: 108px;
   --search-promotion-card-bundle-bg: linear-gradient(180deg, #EBFAEF 0%, #DEFAE7 100%);
@@ -1064,6 +1076,8 @@
   --search-bar-divider-bg: #515151;
   --search-field-input-bg: #2D2D2D;
   --search-field-term-bg: #515151;
+  --search-header-dark-art-opacity: 1;
+  --search-header-light-art-opacity: 0;
   --secondary-template-header-backdrop: linear-gradient(180deg, #00B740 62%, #0C0C0C 98%);
   --select-button-disabled-fill: #2D2D2D;
   --select-button-disabled-stroke: #5C5C5C;
@@ -1222,6 +1236,8 @@
     --search-bar-divider-bg: #515151;
     --search-field-input-bg: #2D2D2D;
     --search-field-term-bg: #515151;
+    --search-header-dark-art-opacity: 1;
+    --search-header-light-art-opacity: 0;
     --secondary-template-header-backdrop: linear-gradient(180deg, #00B740 62%, #0C0C0C 98%);
     --select-button-disabled-fill: #2D2D2D;
     --select-button-disabled-stroke: #5C5C5C;
@@ -1380,6 +1396,8 @@
   --search-bar-divider-bg: #CCCCCC;
   --search-field-input-bg: #FFFFFF;
   --search-field-term-bg: #B3B3B3;
+  --search-header-dark-art-opacity: 0;
+  --search-header-light-art-opacity: 1;
   --secondary-template-header-backdrop: linear-gradient(180deg, #00B740 62%, #F5F5F5 98%);
   --select-button-disabled-fill: #F4F4F5;
   --select-button-disabled-stroke: #EAEAEB;

@@ -9,6 +9,7 @@ export const searchQuickFilterContract = defineContract({
   summary: '图片快筛，按叮咚既有基础组件和语义变量组合',
   source: 'packages/biz/src/search-quick-filter',
   props: z.object({
+    collapseProgress: z.number().min(0).max(1).optional().meta({ label: '收起进度', description: '图片与角标随进度淡出，达到1时保留同宽文字标签' }),
     contentSized: z.boolean().optional().meta({label:"内容自适应宽度",description:"页面快筛长词按内容扩宽，56px为下限；原组件默认固定56px不变"}),
     label: z.string().optional().meta({ label: '筛选名称' }),
     image: z.string().optional().meta({ label: '筛选图片' }),

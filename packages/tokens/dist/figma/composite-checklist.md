@@ -136,7 +136,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（57 个）
+## 渐变（59 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -186,6 +186,8 @@
 | 评价区·评价卡渐隐底色 | linear-gradient(180deg, #FAFAFC 20%, rgba(250,250,252,0) 100%) | review-area/review-card-fade-gradient | 是 |
 | 搜索发现 · 榜单原稿背景渐变 | linear-gradient(90deg, #feeee1 0%, #fff4eb 50.521%, #fce4d6 100%) | search-content/ranking-background | 是 |
 | 搜索发现 · 榜单原稿装饰渐变 | linear-gradient(179.69844682848793deg, rgba(153, 250, 185, 0.2) 0.85458%, rgba(255, 255, 255, 0.2) 103.9%) | search-content/ranking-ribbon-background | 是 |
+| 搜索头部 · 浅色活动业务渐变 | linear-gradient(9.542662281459172deg, #FFF1EB 15.301%, #FFEDF2 28.962%, #FFEDF2 40.521%, #FFDDE5 78.559%, #FFBFC9 89.814%) | search-header/campaign-gradient | 是 |
+| 搜索头部 · 夜间深色头图业务渐变 | linear-gradient(90deg, #FC4B2A 0%, #EE0509 100%) | search-header/red-gradient | 是 |
 | 搜索促销 · bundle-bg | linear-gradient(180deg, #EBFAEF 0%, #DEFAE7 100%) | search-promotion-card/bundle-bg | 是 |
 | 搜索促销 · exchange-bg | linear-gradient(180deg, #FFEEF0 0%, #FFE6E7 100%) | search-promotion-card/exchange-bg | 是 |
 | 榜单 · 列表操作渐变 | linear-gradient(161.2882621249deg, #E6D7BE 0%, #BD9B70 56.075%, #BC9F79 100%) | search-ranking-card/action-bg | 是 |
