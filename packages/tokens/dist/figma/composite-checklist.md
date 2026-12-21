@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（120 个）
+## 文字样式（122 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -30,6 +30,8 @@
 | 新版疯抢倒计时·数字文字 | 510 10px/12px SF Pro, -apple-system, BlinkMacSystemFont, sans-serif | frenzy-countdown/digit-text | 是 |
 | 疯抢价标签·抢角标文字 | 500 11px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | frenzy-price-tag/badge-text | 是 |
 | 疯抢商卡·频道角标文字 | 400 10px/10px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | frenzy-product-card/channel-text | 是 |
+| 首页优惠券弹窗·自定义标题 | 500 32px/36px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | home-coupon-modal/custom-title | 是 |
+| 首页优惠券弹窗·标题 | 600 28px/34px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | home-coupon-modal/title | 是 |
 | 首屏信息区·关联规格胶囊文字 | 400 13px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | home-hero-info/spec-chip-text | 是 |
 | 配料标识·认证文字 | 600 12px/13px Roboto, sans-serif | ingredient-badge/text | 是 |
 | 营养成分·标题文字 | 600 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | ingredient-nutrition/title-text | 是 |
@@ -147,7 +149,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（67 个）
+## 渐变（71 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -187,6 +189,10 @@
 | 渐变·促销红 | linear-gradient(90deg, #FF5758 0%, #EF3D3E 100%) | gradient/promo-red | 是 |
 | 渐变·促销红·强 | linear-gradient(90deg, #FF5F5F 0%, #FF3333 100%) | gradient/promo-red-strong | 是 |
 | 渐变·促销黄 | linear-gradient(90deg, #FFC745 0%, #FFB51C 100%) | gradient/promo-yellow | 是 |
+| 首页优惠券弹窗·常规背景 | linear-gradient(177.09deg, #FF5758 27.64%, #F43644 92.27%) | home-coupon-modal/background | 是 |
+| 首页优惠券弹窗·叠加背景 | linear-gradient(249.04deg, #EE0A3B 9.11%, rgba(239, 61, 62, 0) 63.1%) | home-coupon-modal/background-overlay | 是 |
+| 首页优惠券弹窗·首券按钮 | linear-gradient(90deg, #FFF3DF 0%, #FFF3DF 100%) | home-coupon-modal/highlight-button | 是 |
+| 首页优惠券弹窗·皮肤二背景 | linear-gradient(180deg, #FFECE9 0%, #FFB8B0 100%) | home-coupon-modal/skin-two-background | 是 |
 | 金刚位·楼层背景渐变 | linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%) | icon-grid/block-bg-gradient | 是 |
 | 营养成分·右侧遮罩渐变 | linear-gradient(270deg, #FAFAFC 0%, rgba(250,250,252,0) 100%) | ingredient-nutrition/right-fade-gradient | 是 |
 | 提单页商品泳道·温层标签底色 | linear-gradient(109.22deg, #3F72F2 0%, #265BE1 100%) | order-item-corridor/temperature-tag-gradient | 是 |

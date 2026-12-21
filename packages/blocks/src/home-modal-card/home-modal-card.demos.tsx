@@ -3,9 +3,10 @@ import { demoBlockContext } from '../define.js'
 import { homeModalCardBlock } from './index.js'
 import { homeModalCardDef } from './home-modal-card.contract.js'
 
-const [campaign, grid, notice] = homeModalCardDef.variants!
+const [campaign, grid, notice] = homeModalCardDef.variants!.filter(item => !item.name.startsWith('coupon-'))
 
 export const demos: Demo[] = [
+  ...homeModalCardDef.variants!.filter(item => item.name.startsWith('coupon-')).map(item => ({ name: item.name, label: item.label, render: () => homeModalCardBlock.render(homeModalCardBlock.props.parse(item.props), demoBlockContext(item.name)) })),
   {
     name: 'campaign',
     label: '大促',
