@@ -40,9 +40,9 @@ describe('missingManifestFiles', () => {
     expect(missingManifestFiles(partial)).toEqual(['blocks.json'])
   })
 
-  it('文档站读的两份清单就是 components.json 与 blocks.json（src/data/manifest.ts）', () => {
-    const source = readFileSync(join(fileURLToPath(new URL('../src/data', import.meta.url)), 'manifest.ts'), 'utf8')
-    for (const name of REQUIRED_MANIFEST_FILES) expect(source, `manifest.ts 读 ${name}`).toContain(`dist-manifest/${name}`)
+  it('文档站读的两份清单就是 components.json 与 blocks.json（scripts/manifest-fields-plugin.ts，运行时清单由它在构建期合成）', () => {
+    const source = readFileSync(join(fileURLToPath(new URL('../scripts', import.meta.url)), 'manifest-fields-plugin.ts'), 'utf8')
+    for (const name of REQUIRED_MANIFEST_FILES) expect(source, `manifest-fields-plugin.ts 读 ${name}`).toContain(`'${name}'`)
   })
 })
 

@@ -7,6 +7,7 @@ import { useRef, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
+import { vars } from '@ddmc-ds/tokens'
 import { useEscape } from '../../src/behavior/escape-stack.js'
 import { useOverlayFocus } from '../../src/behavior/overlay-focus.js'
 import { useRovingFocus } from '../../src/behavior/roving-focus.js'
@@ -131,6 +132,24 @@ function OverlayFocusHost({ withField }: { withField?: boolean }) {
 }
 
 describe('useOverlayFocus', () => {
+  it('移入浮层和归还焦点时不滚动背景，即使目标位于可视区域之外', async () => {
+    const example = (visible: boolean) => <div data-testid="scroll-host" style={{ height: vars.size['44'], overflowY: 'auto' }}>
+      <button>背景触发</button>
+      <div style={{ height: vars.layout.screen.height }} />
+      <OverlayFocusHarness visible={visible} />
+    </div>
+    const screen = await render(example(false))
+    const trigger = screen.getByRole('button', { name: '背景触发' }).element() as HTMLElement
+    const host = screen.getByTestId('scroll-host').element() as HTMLElement
+    trigger.focus({ preventScroll: true })
+    await screen.rerender(example(true))
+    await expect.poll(() => activeElementText()).toBe('关闭')
+    expect(host.scrollTop).toBe(0)
+    host.scrollTop = 100
+    await screen.rerender(example(false))
+    await expect.poll(() => document.activeElement).toBe(trigger)
+    expect(host.scrollTop).toBe(100)
+  })
   it('打开时聚焦 getInitialFocus 返回的目标', async () => {
     await render(<OverlayFocusHarness visible />)
     await expect.poll(() => activeElementText()).toBe('关闭')

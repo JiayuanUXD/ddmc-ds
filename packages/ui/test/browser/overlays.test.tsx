@@ -1153,6 +1153,9 @@ describe('组件示例截图基准（参考机型视口（layout.screen），每
     it(`menu：${demo.name}`, async () => {
       await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
+      await expect.poll(() => document.activeElement === document.querySelector('[role="menuitem"]')).toBe(true)
+      const wrapper = document.querySelector('[role="menu"]')?.parentElement
+      if (wrapper) await userEvent.click(wrapper, { position: { x: 2, y: 2 } })
       await expect.element(screen.locator).toMatchScreenshot(`menu-${demo.name}`)
     })
   }
@@ -1163,6 +1166,9 @@ describe('组件示例截图基准（参考机型视口（layout.screen），每
     it(`image-viewer：${demo.name}`, async () => {
       await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await render(<div style={{ lineHeight: 0 }}>{demo.render()}</div>)
+      await expect.poll(() => document.activeElement === document.querySelector('.ddmc-image-viewer button')).toBe(true)
+      const mask = document.querySelector('.ddmc-image-viewer')
+      if (mask) await userEvent.click(mask, { position: { x: 4, y: 4 } })
       await expect.element(screen.locator).toMatchScreenshot(`image-viewer-${demo.name}`)
     })
   }
@@ -1213,6 +1219,9 @@ describe('组件示例暗色截图基准（data-theme="dark"，参考机型视�
     it(`menu：${demo.name}（暗色）`, async () => {
       await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await darkRender(demo.render())
+      await expect.poll(() => document.activeElement === document.querySelector('[role="menuitem"]')).toBe(true)
+      const wrapper = document.querySelector('[role="menu"]')?.parentElement
+      if (wrapper) await userEvent.click(wrapper, { position: { x: 2, y: 2 } })
       await expect.element(screen.locator).toMatchScreenshot(`menu-${demo.name}-dark`)
     })
   }
@@ -1221,6 +1230,9 @@ describe('组件示例暗色截图基准（data-theme="dark"，参考机型视�
     it(`image-viewer：${demo.name}（暗色）`, async () => {
       await page.viewport(DEVICE.width, DEVICE.height)
       const screen = await darkRender(demo.render())
+      await expect.poll(() => document.activeElement === document.querySelector('.ddmc-image-viewer button')).toBe(true)
+      const mask = document.querySelector('.ddmc-image-viewer')
+      if (mask) await userEvent.click(mask, { position: { x: 4, y: 4 } })
       await expect.element(screen.locator).toMatchScreenshot(`image-viewer-${demo.name}-dark`)
     })
   }

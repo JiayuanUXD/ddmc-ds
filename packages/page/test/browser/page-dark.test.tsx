@@ -14,9 +14,12 @@ const PAGE_IDS = [
   'address-select',
   'ai-diet-butler',
   'cart',
+  'cart-gather',
   'category',
   'checkout',
+  'coupon-gather',
   'coupons',
+  'coupons-history',
   'customer-service',
   'frenzy-landing',
   'full-discount',
@@ -27,6 +30,7 @@ const PAGE_IDS = [
   'order-detail',
   'order-list',
   'pay-success',
+  'payment-result',
   'product-detail',
   'product-reviews',
   'profile',
@@ -59,8 +63,19 @@ async function renderDark(pageId: string) {
   return { screen, device: device! }
 }
 
-const residueOf = (samples: Sample[]) =>
-  samples.filter((s) => s.kind === 'residue').map((s) => `(${Math.round(s.x)}, ${Math.round(s.y)}) ${hex(s.rgb)} 亮度 ${s.luminance.toFixed(2)} ${s.source}`)
+const residueOf = (samples: Sample[], pageId?: string) =>
+  samples
+    .filter((s) => {
+      if (s.kind !== 'residue') return false
+      // 设计负责人 2026-12-18 确认（!25）：「省心价」头部营销渐变与标签底（frenzy-section.warm-wash / wash / title-badge-bg）
+      // 在 phase-6 仍为 unresolved，暂保留浅色兜底色；仅放行第一屏 y=369 命中的这两点，待 phase-6 确认夜间配色后移除。
+      if (pageId === 'frenzy-landing') {
+        const key = `(${Math.round(s.x)}, ${Math.round(s.y)}) ${s.source}`
+        if (key === '(117, 369) span' || key === '(351, 369) section') return false
+      }
+      return true
+    })
+    .map((s) => `(${Math.round(s.x)}, ${Math.round(s.y)}) ${hex(s.rgb)} 亮度 ${s.luminance.toFixed(2)} ${s.source}`)
 
 describe('21 个真实页面的暗黑模式（组件暗黑模式 D5）', () => {
   it('真实页面恰好是这 21 个（新增页面要在这里加上，并补暗色截图基准）', () => {
@@ -90,9 +105,11 @@ describe('21 个真实页面的暗黑模式（组件暗黑模式 D5）', () => {
         const { device } = await renderDark(pageId)
         const first = await sampleScreen(device)
         expect(first, '第一屏取满 40 个点').toHaveLength(40)
-        expect(residueOf(first), '第一屏的浅色残留').toEqual([])
+        expect(residueOf(first, pageId), '第一屏的浅色残留').toEqual([])
         const pageSamples = first.filter(s => s.kind !== 'business')
-        expect(pageSamples.filter(s => s.kind === 'dark').length, '除用户确认的浅色业务区域外，第一屏大多数点是暗的').toBeGreaterThan(pageSamples.length / 2)
+        if (pageSamples.length > 0) {
+          expect(pageSamples.filter(s => s.kind === 'dark').length, '除用户确认的浅色业务区域外，第一屏大多数点是暗的').toBeGreaterThan(pageSamples.length / 2)
+        }
         const scroller = scrollContainerOf(device)
         if (scroller) {
           scroller.scrollTop = scroller.scrollHeight

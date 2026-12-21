@@ -1,0 +1,857 @@
+{
+  "goods": [
+    {
+      "amount": "7",
+      "threshold": "满 109 元使用",
+      "title": "这是优惠券名称",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体以结算页为准。",
+      "id": "g1",
+      "stackable": true,
+      "saving": 7
+    },
+    {
+      "amount": "2",
+      "threshold": "满 109 元使用",
+      "title": "火锅咕嘟咕嘟券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体以结算页为准。",
+      "id": "g2",
+      "saving": 2
+    },
+    {
+      "amount": "1",
+      "threshold": "满 109 元使用",
+      "title": "绿卡会员专享券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体以结算页为准。",
+      "id": "g3",
+      "type": "member",
+      "memberBadge": true,
+      "saving": 1
+    }
+  ],
+  "delivery": [
+    {
+      "amount": "8",
+      "threshold": "仅限减免运费",
+      "title": "免配送费优惠券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体以结算页为准。",
+      "id": "d1",
+      "kind": "delivery",
+      "selectionGroup": "delivery",
+      "saving": 5
+    },
+    {
+      "amount": "8",
+      "threshold": "仅限减免运费",
+      "title": "叮小咚限时免配送",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体以结算页为准。",
+      "id": "d2",
+      "kind": "delivery",
+      "selectionGroup": "delivery",
+      "saving": 3
+    }
+  ],
+  "packaging": [
+    {
+      "amount": "8",
+      "threshold": "仅限减免包装费",
+      "title": "免包装费优惠券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体以结算页为准。",
+      "id": "p1",
+      "kind": "packaging",
+      "selectionGroup": "packaging",
+      "saving": 1
+    }
+  ],
+  "history": [
+    {
+      "amount": "8",
+      "threshold": "满 109 元使用",
+      "title": "火锅咕嘟咕嘟券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体以结算页为准。",
+      "id": "h1",
+      "status": "used",
+      "button": "none"
+    },
+    {
+      "amount": "8",
+      "threshold": "满 109 元使用",
+      "title": "火锅咕嘟咕嘟券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体以结算页为准。",
+      "id": "h2",
+      "status": "expired",
+      "button": "none"
+    }
+  ],
+  "cart": [
+    {
+      "amount": "8",
+      "threshold": "满 109 元使用",
+      "title": "火锅咕嘟咕嘟券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体以结算页为准。",
+      "id": "cart1",
+      "remainingHint": "剩 3 天"
+    },
+    {
+      "amount": "8",
+      "threshold": "满 109 元使用",
+      "title": "8元连续包月",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体以结算页为准。",
+      "id": "cart2",
+      "stackable": true
+    },
+    {
+      "amount": "8",
+      "threshold": "满 109 元使用",
+      "title": "火锅咕嘟咕嘟券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体以结算页为准。",
+      "id": "cart3",
+      "type": "member",
+      "memberBadge": true
+    },
+    {
+      "amount": "8",
+      "threshold": "仅限减免运费",
+      "title": "免配送费优惠券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体以结算页为准。",
+      "id": "cart4",
+      "kind": "delivery"
+    }
+  ],
+  "checkout": [
+    {
+      "threshold": "满 109 元使用",
+      "title": "这是优惠券名称",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "适用商品、门槛和有效期以券面说明及结算页为准。",
+      "scene": "checkout",
+      "button": "none",
+      "id": "g1",
+      "amount": "2",
+      "saving": 2,
+      "paymentLabel": "支付宝代金券",
+      "bestOffer": true,
+      "selectionGroup": "goods"
+    },
+    {
+      "threshold": "满 999 元使用",
+      "title": "火锅咕嘟咕嘟券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "适用商品、门槛和有效期以券面说明及结算页为准。",
+      "scene": "checkout",
+      "button": "none",
+      "id": "g2",
+      "kind": "discount",
+      "amount": "8.8",
+      "saving": 1.2,
+      "stackable": true,
+      "selectionGroup": "goods"
+    },
+    {
+      "threshold": "满 59 元使用",
+      "title": "绿卡会员专享券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "适用商品、门槛和有效期以券面说明及结算页为准。",
+      "scene": "checkout",
+      "button": "none",
+      "id": "g3",
+      "amount": "1",
+      "type": "member",
+      "memberBadge": true,
+      "saving": 1,
+      "selectionGroup": "goods"
+    },
+    {
+      "threshold": "满 59 元使用",
+      "title": "会员叠加商品券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "适用商品、门槛和有效期以券面说明及结算页为准。",
+      "scene": "checkout",
+      "button": "none",
+      "id": "g4",
+      "amount": "1",
+      "type": "member",
+      "memberBadge": true,
+      "saving": 0.8,
+      "selectionGroup": "goods",
+      "stackable": true
+    },
+    {
+      "threshold": "仅限减免运费",
+      "title": "免配送费优惠券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "适用商品、门槛和有效期以券面说明及结算页为准。",
+      "scene": "checkout",
+      "button": "none",
+      "id": "d1",
+      "kind": "delivery",
+      "amount": "8",
+      "selectionGroup": "delivery",
+      "saving": 5
+    },
+    {
+      "threshold": "仅限减免运费",
+      "title": "叮小咚限时免配送",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "适用商品、门槛和有效期以券面说明及结算页为准。",
+      "scene": "checkout",
+      "button": "none",
+      "id": "d2",
+      "kind": "delivery",
+      "amount": "8",
+      "type": "member",
+      "memberBadge": true,
+      "selectionGroup": "delivery",
+      "saving": 3
+    },
+    {
+      "threshold": "仅限减免包装费",
+      "title": "免包装费优惠券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "适用商品、门槛和有效期以券面说明及结算页为准。",
+      "scene": "checkout",
+      "button": "none",
+      "id": "p1",
+      "kind": "packaging",
+      "amount": "8",
+      "selectionGroup": "packaging",
+      "saving": 1,
+      "bestOffer": true
+    },
+    {
+      "threshold": "仅限减免包装费",
+      "title": "绿卡会员免包装费券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "适用商品、门槛和有效期以券面说明及结算页为准。",
+      "scene": "checkout",
+      "button": "none",
+      "id": "p2",
+      "kind": "packaging",
+      "amount": "8",
+      "type": "member",
+      "memberBadge": true,
+      "selectionGroup": "packaging",
+      "saving": 0.5
+    }
+  ],
+  "unavailable": [
+    {
+      "threshold": "满 109 元使用",
+      "title": "这是优惠券名称",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "适用商品、门槛和有效期以券面说明及结算页为准。",
+      "scene": "checkout",
+      "button": "none",
+      "id": "u1",
+      "amount": "7",
+      "unavailableReason": "待结算商品中，没有此券指定的商品"
+    },
+    {
+      "threshold": "满 109 元使用",
+      "title": "这是优惠券名称",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "适用商品、门槛和有效期以券面说明及结算页为准。",
+      "scene": "checkout",
+      "button": "none",
+      "id": "u2",
+      "amount": "7",
+      "type": "member",
+      "memberBadge": true,
+      "unavailableReason": "这里是不可用原因"
+    },
+    {
+      "threshold": "仅限减免运费",
+      "title": "这是优惠券名称",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "适用商品、门槛和有效期以券面说明及结算页为准。",
+      "scene": "checkout",
+      "button": "none",
+      "id": "u3",
+      "amount": "8",
+      "kind": "delivery",
+      "unavailableReason": "这里是不可用原因"
+    },
+    {
+      "threshold": "仅限减免包装费",
+      "title": "这是优惠券名称",
+      "expiry": "有效期至 2026-10-31 23:59，限每周五、周六、周日10:00-22:00可用",
+      "scope": "全场通用",
+      "scopeDetails": "适用商品、门槛和有效期以券面说明及结算页为准。",
+      "scene": "checkout",
+      "button": "none",
+      "id": "u4",
+      "amount": "8",
+      "kind": "packaging",
+      "unavailableReason": "此券仅限指定时段可用"
+    },
+    {
+      "threshold": "仅限减免包装费",
+      "title": "这是优惠券名称",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "scope": "全场通用",
+      "scopeDetails": "适用商品、门槛和有效期以券面说明及结算页为准。",
+      "scene": "checkout",
+      "button": "none",
+      "id": "u5",
+      "amount": "8",
+      "kind": "packaging",
+      "type": "member",
+      "memberBadge": true,
+      "unavailableReason": "这里是不可用原因"
+    }
+  ],
+  "gatherCoupon": {
+    "amount": "2",
+    "threshold": "满 10 元使用",
+    "title": "夏日荔枝券–2元",
+    "expiry": "有效期至 2026-10-31 23:59，限周一至周五10:00–19:00、周六至周日10:00–22:00可用",
+    "remainingHint": "剩 3 天"
+  },
+  "products": [
+    {
+      "id": "l1",
+      "title": "【早期尝鲜】妃子笑荔枝 约450g",
+      "image": {
+        "$asset": "coupon-gather/lychee.jpg"
+      },
+      "price": "27.9",
+      "originPrice": "33.8",
+      "benefitPoint": "限时尝鲜｜甜香多汁｜肉厚核小",
+      "deliverToday": true,
+      "unit": "",
+      "titleTags": [
+        "frenzy"
+      ],
+      "mktTags": [
+        {
+          "type": "discount",
+          "text": "8.26折"
+        }
+      ],
+      "rankBanner": "自制水果茶",
+      "cartAction": "grab"
+    },
+    {
+      "id": "l2",
+      "title": "桂花香荔枝 300g",
+      "image": {
+        "$asset": "coupon-gather/lychee-flower.jpg"
+      },
+      "price": "14.9",
+      "originPrice": "17.9",
+      "benefitPoint": "抢先尝｜自带桂花香",
+      "deliverToday": true,
+      "unit": "",
+      "titleTags": [
+        "frenzy"
+      ],
+      "mktTags": [
+        {
+          "type": "discount",
+          "text": "8.33折"
+        }
+      ],
+      "rankBanner": "水果飙升榜第1名",
+      "cartAction": "grab"
+    },
+    {
+      "id": "b1",
+      "title": "高山小黑炭（荸荠）杨梅 250g",
+      "image": {
+        "$asset": "coupon-gather/berry.jpg"
+      },
+      "price": "23.9",
+      "originPrice": "25.9",
+      "benefitPoint": "扁圆小个｜肉质细软｜酸甜适中",
+      "deliverToday": false,
+      "unit": ""
+    },
+    {
+      "id": "p1",
+      "title": "海南莲雾 2–3个 200g",
+      "image": {
+        "$asset": "coupon-gather/pepper.jpg"
+      },
+      "price": "14.37",
+      "originPrice": "19.9",
+      "benefitPoint": "清脆多汁｜带苹果香｜甜度适中",
+      "deliverToday": false,
+      "unit": "",
+      "mktTags": [
+        {
+          "type": "discount",
+          "text": "任选2件8.5折"
+        }
+      ]
+    },
+    {
+      "id": "l1-next",
+      "title": "【早期尝鲜】妃子笑荔枝 约450g",
+      "image": {
+        "$asset": "coupon-gather/lychee.jpg"
+      },
+      "price": "27.9",
+      "originPrice": "33.8",
+      "benefitPoint": "限时尝鲜｜甜香多汁｜肉厚核小",
+      "deliverToday": true,
+      "unit": "",
+      "titleTags": [
+        "frenzy"
+      ],
+      "mktTags": [
+        {
+          "type": "discount",
+          "text": "8.26折"
+        }
+      ],
+      "rankBanner": "自制水果茶",
+      "cartAction": "grab"
+    },
+    {
+      "id": "l2-next",
+      "title": "桂花香荔枝 300g",
+      "image": {
+        "$asset": "coupon-gather/lychee-flower.jpg"
+      },
+      "price": "14.9",
+      "originPrice": "17.9",
+      "benefitPoint": "抢先尝｜自带桂花香",
+      "deliverToday": true,
+      "unit": "",
+      "titleTags": [
+        "frenzy"
+      ],
+      "mktTags": [
+        {
+          "type": "discount",
+          "text": "8.33折"
+        }
+      ],
+      "rankBanner": "水果飙升榜第1名",
+      "cartAction": "grab"
+    }
+  ],
+  "centerItems": [
+    {
+      "id": "g1",
+      "faceValue": "7",
+      "faceType": "amount",
+      "memberBadge": false,
+      "title": "这是优惠券名称",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "status": "unused",
+      "actionMode": "use",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体适用商品以结算页为准。",
+      "count": 6
+    },
+    {
+      "id": "d1",
+      "faceValue": "配送券",
+      "faceType": "text",
+      "memberBadge": false,
+      "title": "免配送费优惠券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "threshold": "仅限减免运费",
+      "scope": "全场通用",
+      "status": "unused",
+      "actionMode": "use",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体适用商品以结算页为准。"
+    },
+    {
+      "id": "g3",
+      "faceValue": "1",
+      "faceType": "amount",
+      "memberBadge": true,
+      "title": "绿卡会员专享券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "status": "unused",
+      "actionMode": "use",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体适用商品以结算页为准。",
+      "count": 3
+    },
+    {
+      "id": "p1",
+      "faceValue": "包装券",
+      "faceType": "text",
+      "memberBadge": false,
+      "title": "免包装费优惠券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "threshold": "仅限减免包装费",
+      "scope": "全场通用",
+      "status": "unused",
+      "actionMode": "use",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体适用商品以结算页为准。"
+    },
+    {
+      "id": "g2",
+      "faceValue": "2",
+      "faceType": "amount",
+      "memberBadge": false,
+      "title": "火锅咕嘟咕嘟券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "status": "unused",
+      "actionMode": "use",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体适用商品以结算页为准。",
+      "stackable": true
+    },
+    {
+      "id": "pm",
+      "faceValue": "包装券",
+      "faceType": "text",
+      "memberBadge": true,
+      "title": "免包装费优惠券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "threshold": "仅限减免包装费",
+      "scope": "全场通用",
+      "status": "unused",
+      "actionMode": "use",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体适用商品以结算页为准。",
+      "stackable": true
+    },
+    {
+      "id": "h1",
+      "faceValue": "8",
+      "faceType": "amount",
+      "memberBadge": false,
+      "title": "火锅咕嘟咕嘟券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "status": "history",
+      "actionMode": "used",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体适用商品以结算页为准。"
+    },
+    {
+      "id": "h2",
+      "faceValue": "8",
+      "faceType": "amount",
+      "memberBadge": false,
+      "title": "火锅咕嘟咕嘟券",
+      "expiry": "有效期至 2026-12-31 23:59",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "status": "history",
+      "actionMode": "expired",
+      "scopeDetails": "每日10:00–19:00、周六至周日10:00–22:00可用；具体适用商品以结算页为准。"
+    }
+  ],
+  "checkoutPriceRows": [
+    {
+      "$mock": "checkout.priceDetail.rows.0"
+    },
+    {
+      "$mock": "checkout.priceDetail.rows.1"
+    },
+    {
+      "$mock": "checkout.priceDetail.rows.2"
+    },
+    {
+      "$mock": "checkout.priceDetail.rows.3"
+    },
+    {
+      "$mock": "checkout.priceDetail.rows.4"
+    },
+    {
+      "label": "优惠券",
+      "value": {
+        "$var": "couponDiscount"
+      },
+      "tone": "discount",
+      "arrow": true
+    }
+  ],
+  "historyItems": [
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "火锅咕嘟咕嘟券",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期至 2026-10-31 23:59，限每天10:00–19:00可用",
+      "id": "used1",
+      "actionMode": "used"
+    },
+    {
+      "status": "history",
+      "faceType": "text",
+      "faceValue": "包装券",
+      "memberBadge": false,
+      "title": "这是优惠券名称",
+      "threshold": "仅限减免包装费",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期至 2026-08-31 23:59",
+      "id": "used2",
+      "actionMode": "used"
+    },
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "火锅咕嘟咕嘟券",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期 2026-10-01 00:00 至 2026-10-31 23:59，限每周一、二、五10:00–19:00可用",
+      "id": "used3",
+      "actionMode": "used"
+    },
+    {
+      "status": "history",
+      "faceType": "text",
+      "faceValue": "包装券",
+      "memberBadge": true,
+      "title": "这是优惠券名称",
+      "threshold": "仅限减免包装费",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期至 2026-08-31 23:59",
+      "id": "used4",
+      "actionMode": "used"
+    },
+    {
+      "status": "history",
+      "faceType": "text",
+      "faceValue": "包装券",
+      "memberBadge": false,
+      "title": "这是优惠券名称",
+      "threshold": "仅限减免包装费",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期至 2026-08-31 23:59",
+      "stackable": true,
+      "id": "used5",
+      "actionMode": "used"
+    },
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "火锅咕嘟咕嘟券",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期 2026-10-01 00:00 至 2026-10-31 23:59，限指定时段可用",
+      "id": "used6",
+      "actionMode": "used"
+    },
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "火锅咕嘟咕嘟券",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期至 2026-10-31 23:59，限指定时段可用",
+      "id": "used7",
+      "actionMode": "used"
+    },
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "这是优惠券名称",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期 2026-10-01 00:00 至 2026-10-31 23:59",
+      "id": "used8",
+      "actionMode": "used"
+    },
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "这是优惠券名称",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期至 2026-10-31 23:59",
+      "stackable": true,
+      "id": "used9",
+      "actionMode": "used"
+    },
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "这是优惠券名称",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期至 2026-10-31 23:59",
+      "count": 6,
+      "id": "used10",
+      "actionMode": "used"
+    },
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "火锅咕嘟咕嘟券",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期至 2026-10-31 23:59，限每天10:00–19:00可用",
+      "id": "expired1",
+      "actionMode": "expired"
+    },
+    {
+      "status": "history",
+      "faceType": "text",
+      "faceValue": "包装券",
+      "memberBadge": true,
+      "title": "这是优惠券名称",
+      "threshold": "仅限减免包装费",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期至 2026-08-31 23:59",
+      "id": "expired2",
+      "actionMode": "expired"
+    },
+    {
+      "status": "history",
+      "faceType": "text",
+      "faceValue": "包装券",
+      "memberBadge": false,
+      "title": "这是优惠券名称",
+      "threshold": "仅限减免包装费",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期至 2026-08-31 23:59",
+      "id": "expired3",
+      "actionMode": "expired"
+    },
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "火锅咕嘟咕嘟券",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期 2026-10-01 00:00 至 2026-10-31 23:59，限每周一、二、五10:00–19:00可用",
+      "id": "expired4",
+      "actionMode": "expired"
+    },
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "火锅咕嘟咕嘟券",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期 2026-10-01 00:00 至 2026-10-31 23:59，限指定时段可用",
+      "id": "expired5",
+      "actionMode": "expired"
+    },
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "火锅咕嘟咕嘟券",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期至 2026-10-31 23:59，限指定时段可用",
+      "id": "expired6",
+      "actionMode": "expired"
+    },
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "这是优惠券名称",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期 2026-10-01 00:00 至 2026-10-31 23:59",
+      "id": "expired7",
+      "actionMode": "expired"
+    },
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "这是优惠券名称",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期至 2026-10-31 23:59",
+      "stackable": true,
+      "id": "expired8",
+      "actionMode": "expired"
+    },
+    {
+      "status": "history",
+      "faceType": "amount",
+      "faceValue": "7",
+      "memberBadge": false,
+      "title": "这是优惠券名称",
+      "threshold": "满 109 元使用",
+      "scope": "全场通用",
+      "scopeDetails": "一、使用范围\n全场通用\n二、可用时间\n周一至周五 10:00–19:00\n周六至周日 10:00–22:00",
+      "expiry": "有效期至 2026-10-31 23:59",
+      "count": 6,
+      "id": "expired9",
+      "actionMode": "expired"
+    }
+  ]
+}

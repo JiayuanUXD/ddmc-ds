@@ -1,0 +1,242 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "coupon-gather",
+  "title": "优惠券凑单",
+  "dsVersion": "0.1.0",
+  "source": "Figma usBvCSYldbv2uJ3lINQbgm 5214:41718",
+  "template": {
+    "type": "secondary",
+    "props": {
+      "header": "none",
+      "title": "优惠券凑单",
+      "showCart": false,
+      "showShare": false,
+      "statusBarTheme": "dark",
+      "statusBarDensity": "compact"
+    },
+    "on": {
+      "back": [
+        {
+          "action": "navigate",
+          "to": "coupons"
+        }
+      ]
+    }
+  },
+  "vars": {
+    "count": 10,
+    "progress": "已享满 10 减 2",
+    "sort": "default",
+    "quantities": [],
+    "total": "¥0.00"
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "products",
+        "type": "ProductWaterfall",
+        "props": {
+          "products": {
+            "$mock": "coupon-scenes.products"
+          },
+          "activeSort": {
+            "$var": "sort"
+          },
+          "quantities": {
+            "$var": "quantities"
+          }
+        },
+        "on": {
+          "cardPress": [
+            {
+              "action": "navigate",
+              "to": "product-detail"
+            }
+          ],
+          "add": [
+            {
+              "action": "increment",
+              "var": "count"
+            },
+            {
+              "action": "set",
+              "var": "total",
+              "value": {
+                "$event": "total"
+              }
+            },
+            {
+              "action": "set",
+              "var": "quantities",
+              "value": {
+                "$event": "quantities"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "header": [
+      {
+        "id": "gatherHeader",
+        "type": "PromoGatherHeader",
+        "props": {
+          "categories": [],
+          "searchPlaceholder": "搜索促销商品",
+          "coupon": {
+            "$mock": "coupon-scenes.gatherCoupon"
+          },
+          "couponProgress": {
+            "$var": "progress"
+          },
+          "cartBadge": {
+            "count": {
+              "$var": "count"
+            }
+          },
+          "activeSort": {
+            "$var": "sort"
+          }
+        },
+        "on": {
+          "searchPress": [
+            {
+              "action": "navigate",
+              "to": "search"
+            }
+          ],
+          "cartPress": [
+            {
+              "action": "navigate",
+              "to": "cart"
+            }
+          ],
+          "back": [
+            {
+              "action": "navigate",
+              "to": "coupons"
+            }
+          ],
+          "sortChange": [
+            {
+              "action": "set",
+              "var": "sort",
+              "value": {
+                "$event": "sort"
+              }
+            }
+          ],
+          "detailsPress": [
+            {
+              "action": "openOverlay",
+              "overlay": "couponDetails"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "states": {
+    "default": {
+      "label": "券可用"
+    },
+    "price": {
+      "label": "价格排序",
+      "vars": {
+        "sort": "price"
+      }
+    },
+    "delivery": {
+      "label": "配送筛选",
+      "vars": {
+        "sort": "delivery"
+      }
+    },
+    "expired": {
+      "label": "券已过期",
+      "patch": {
+        "gatherHeader": {
+          "coupon": {
+            "amount": "7",
+            "threshold": "满 10 元使用",
+            "title": "夏日荔枝券–2元",
+            "expiry": "有效期至 2026-10-31 23:59，限指定时段可用",
+            "remainingHint": "剩 3 天",
+            "status": "expired"
+          },
+          "couponProgress": "优惠券已失效，请选择其他优惠券"
+        }
+      }
+    },
+    "unavailable": {
+      "label": "时段不可用",
+      "patch": {
+        "gatherHeader": {
+          "coupon": {
+            "amount": "2",
+            "threshold": "满 10 元使用",
+            "title": "夏日荔枝券–2元",
+            "expiry": "有效期至 2026-10-31 23:59，限周一至周五10:00–19:00、周六至周日10:00–22:00可用",
+            "remainingHint": "剩 3 天"
+          },
+          "couponProgress": "此优惠券当前不在可用时段",
+          "couponUnavailable": true
+        }
+      }
+    },
+    "member": {
+      "label": "会员券",
+      "patch": {
+        "gatherHeader": {
+          "coupon": {
+            "amount": "10",
+            "threshold": "满 10 元使用",
+            "title": "夏日荔枝券–2元",
+            "expiry": "有效期至 2026-10-31 23:59，限指定时段可用",
+            "remainingHint": "剩 3 天",
+            "type": "member",
+            "memberBadge": true
+          }
+        }
+      }
+    }
+  },
+  "defaultState": "default",
+  "overlays": {
+    "couponDetails": {
+      "template": {
+        "type": "sheet",
+        "props": {
+          "title": "优惠券详情",
+          "height": "auto"
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "gatherCouponDetails",
+            "type": "CouponList",
+            "props": {
+              "coupons": [
+                {
+                  "amount": "2",
+                  "threshold": "满 10 元使用",
+                  "title": "夏日荔枝券–2元",
+                  "expiry": "有效期至 2026-10-31 23:59，限周一至周五10:00–19:00、周六至周日10:00–22:00可用",
+                  "remainingHint": "剩 3 天",
+                  "id": "gatherDetail",
+                  "button": "none",
+                  "scope": "详细信息",
+                  "scopeDetails": "一、使用范围\n全场通用\n\n二、可用时间\n周一 10:00-11:00\n周二 10:00-12:00\n周三-周四 00:00-23:59\n周五 11:00-12:00\n周六 12:00-16:00\n周日 18:00-21:00",
+                  "defaultScopeExpanded": true
+                }
+              ],
+              "title": "",
+              "scene": "details"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

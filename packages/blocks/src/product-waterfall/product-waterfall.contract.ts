@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { marketingTagSchema } from '@ddmc-ds/biz/contracts'
+import { marketingTagSchema, productCardContract } from '@ddmc-ds/biz/contracts'
 import { placeholderImage } from '@ddmc-ds/ui/contracts'
 import { blockDef } from '../define.js'
 
@@ -8,6 +8,9 @@ import { blockDef } from '../define.js'
 export { marketingTagSchema }
 
 export const waterfallProductSchema = z.object({
+  cartAction: productCardContract.props.shape.cartAction,
+  titleTags: productCardContract.props.shape.titleTags,
+  deliverToday: z.boolean().optional().meta({ label: '可当日配送' }),
   id: z.string().meta({ label: '商品 ID' }),
   title: z.string().meta({ label: '商品标题' }),
   price: z.string().meta({ label: '售价' }),
@@ -22,7 +25,16 @@ export const waterfallProductSchema = z.object({
   outOfStock: z.boolean().optional().meta({ label: '是否缺货' }),
 })
 
+const quantityListSchema = z.array(z.object({
+  id: z.string().meta({ label: '商品ID' }),
+  quantity: z.number().int().nonnegative().meta({ label: '数量' }),
+}))
+
 export const productWaterfallProps = z.object({
+  quantityThreshold: z.number().int().positive().optional().meta({ label: '促销凑单件数门槛', description: '件数类促销优先按件数计算差额，不使用金额门槛' }),
+  spendThreshold: z.number().nonnegative().optional().meta({ label: '促销凑单金额门槛' }),
+  quantities: quantityListSchema.optional().meta({ label: '凑单商品数量' }),
+  activeSort: z.enum(['default', 'price', 'delivery']).optional().meta({ label: '排序配送筛选' }),
   products: z.array(waterfallProductSchema).min(1).meta({ label: '瀑布流商品列表' }),
 })
 
@@ -38,7 +50,7 @@ export const productWaterfallDef = blockDef({
   slots: ['content'],
   events: [
     { name: 'cardPress', label: '点击商品卡片', payload: z.object({ id: z.string() }) },
-    { name: 'add', label: '点击加购', payload: z.object({ id: z.string() }) },
+    { name: 'add', label: '点击加购', payload: z.object({ id: z.string().meta({ label: '商品ID' }), quantities: quantityListSchema.optional().meta({ label: '加购后的数量' }), remainingGap: z.string().optional().meta({ label: '距促销门槛差额', description: '件数门槛返回剩余件数，否则返回剩余金额' }), count: z.number().optional().meta({ label: '总件数' }), total: z.string().optional().meta({ label: '合计展示金额' }) }) },
   ],
   variants: [
     {

@@ -37,3 +37,13 @@
 ## 触控热区
 
 加购按钮用 `hit-area-min`。商品卡有 `overflow-hidden`，热区伸到卡片外的一个角会被裁掉（CONVENTIONS §8.4），有效命中盒大约 44×44 缺一角。探针允许这 1 个落点。
+
+## 优惠券页面组合
+
+`activeSort` 可选：`price` 按售价升序，`delivery` 仅保留当日送达商品，缺席时保持传入顺序。只有提供 `quantities` 时，`add` 才附带新数量数组（id / quantity）、总件数和总价；原调用仍收到 `{ id }`。金额按分累计，使用既有 ProductCard，不单独实现商品卡。
+
+保持 draft。正式截图基准须在 Apple 芯片 Mac 上生成并逐张检查；本机浏览器检查不替代正式验收。
+
+凑单页的 `titleTags` 与 `cartAction` 直接复用 ProductCard 契约字段，前者展示疯抢标题标签，后者选择普通加购或「抢」按钮。图片、售价、原价与营销标签都由页面传入，楼层不自行造商品卡。
+
+凑单差额通过remainingGap返回：金额类使用spendThreshold，件数类使用quantityThreshold并优先按已加购件数计算。页面状态将初始差额写入变量，保留加购后的实时回写。达到门槛后不显示还差0元或0件。

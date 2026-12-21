@@ -1090,6 +1090,18 @@
     }
   },
   "coupon-card": {
+    "action-width": {
+      "$type": "dimension",
+      "$value": "69px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 5982:37550 / 4107:22635，操作区宽度 69px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·操作区宽度",
+          "provisional": true,
+          "figmaPath": "coupon-card/action-width"
+        }
+      }
+    },
     "amount-width": {
       "$type": "dimension",
       "$value": "102px",
@@ -1099,6 +1111,38 @@
           "label": "优惠券卡片·面额区宽度",
           "provisional": true,
           "figmaPath": "coupon-card/amount-width"
+        }
+      }
+    },
+    "checkout-member-divider": {
+      "$type": "color",
+      "$value": "#FFF4CB",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5927:33122，浅色原值#FFF4CB直接登记为组件值；同色的rank-gold.125仅供暗色使用，不从浅色引用。夜间按库分割线规则映射。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·提单会员券分隔线",
+          "provisional": true,
+          "figmaPath": "coupon-card/checkout-member-divider",
+          "modes": {
+            "light": "#FFF4CB",
+            "dark": "#515151"
+          }
+        }
+      }
+    },
+    "checkout-unavailable-bg": {
+      "$type": "color",
+      "$value": "{color.status.error-subtle}",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5927:33137，原值#FFF9F9；按吸附规则复用错误浅底#FFF5F5，deltaEHex实测ΔE2000=1.8624，小于2。夜间跟随该语义值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·提单不可用原因底色",
+          "provisional": true,
+          "figmaPath": "coupon-card/checkout-unavailable-bg",
+          "modes": {
+            "light": "#FFF5F5",
+            "dark": "#352020"
+          }
         }
       }
     },
@@ -1123,6 +1167,22 @@
           "label": "优惠券卡片·信息区含按钮时的右内边距",
           "provisional": true,
           "figmaPath": "coupon-card/content-padding-right-with-button"
+        }
+      }
+    },
+    "detail-bg": {
+      "$type": "color",
+      "$value": "#F2F2F2",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:16013 / 4113:14880，券下详情 #F2F2F2。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·展开详情底色",
+          "provisional": true,
+          "figmaPath": "coupon-card/detail-bg",
+          "modes": {
+            "light": "#F2F2F2",
+            "dark": "#1F1F1F"
+          }
         }
       }
     },
@@ -1187,6 +1247,62 @@
           "label": "优惠券卡片·立即膨胀按钮高度",
           "provisional": true,
           "figmaPath": "coupon-card/expand-height"
+        }
+      }
+    },
+    "gather-height": {
+      "$type": "dimension",
+      "$value": "85px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5214:41752，优惠券入口凑单页紧凑券卡高度85px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券卡片·凑单券卡高度",
+          "provisional": true,
+          "figmaPath": "coupon-card/gather-height"
+        }
+      }
+    },
+    "inactive-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.100}",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4106:22590，失效面额区 #E6E6E6，复用中性色100。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·失效面额区底色",
+          "provisional": true,
+          "figmaPath": "coupon-card/inactive-bg",
+          "modes": {
+            "light": "#E6E6E6",
+            "dark": "#2D2D2D"
+          }
+        }
+      }
+    },
+    "inactive-border": {
+      "$type": "color",
+      "$value": "{color.neutral.200}",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4106:22590 / 4133:15636，失效券 #CCCCCC 描边。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·失效整券描边",
+          "provisional": true,
+          "figmaPath": "coupon-card/inactive-border",
+          "modes": {
+            "light": "#CCCCCC",
+            "dark": "#515151"
+          }
+        }
+      }
+    },
+    "logo-height": {
+      "$type": "dimension",
+      "$value": "20.429px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 5982:37550 / 4107:22635，隐藏面额标志高度 20.429px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·隐藏面额标志高度",
+          "provisional": true,
+          "figmaPath": "coupon-card/logo-height"
         }
       }
     },
@@ -1262,6 +1378,18 @@
         }
       }
     },
+    "popup-height": {
+      "$type": "dimension",
+      "$value": "74px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 5982:37550 / 4107:22635，弹窗券最小高度 74px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·弹窗券最小高度",
+          "provisional": true,
+          "figmaPath": "coupon-card/popup-height"
+        }
+      }
+    },
     "regular-border": {
       "$type": "color",
       "$value": "{color.red.150}",
@@ -1278,6 +1406,50 @@
         }
       }
     },
+    "regular-corner-bg": {
+      "$type": "color",
+      "$value": "#FFF0F0",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 4132:15936，右上数量角标 #FFF0F0。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·普通券数量角标底色",
+          "provisional": true,
+          "figmaPath": "coupon-card/regular-corner-bg",
+          "modes": {
+            "light": "#FFF0F0",
+            "dark": "#2D2D2D"
+          }
+        }
+      }
+    },
+    "stack-bg": {
+      "$type": "color",
+      "$value": "#F0F0F0",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4132:15965 / 4119:15419，多张券叠层 #F0F0F0。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·多张叠层底色",
+          "provisional": true,
+          "figmaPath": "coupon-card/stack-bg",
+          "modes": {
+            "light": "#F0F0F0",
+            "dark": "#2D2D2D"
+          }
+        }
+      }
+    },
+    "stackable-corner-rotation": {
+      "$type": "number",
+      "$value": -45,
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6009:17136 / 5787:123264，右下可叠加文字旋转 -45 度。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·提单可叠加角标文字角度",
+          "provisional": true,
+          "figmaPath": "coupon-card/stackable-corner-rotation"
+        }
+      }
+    },
     "stamp-color": {
       "$type": "color",
       "$value": "{color.member-gold.300}",
@@ -1291,6 +1463,18 @@
             "light": "#F0CB72",
             "dark": "#F3DB98"
           }
+        }
+      }
+    },
+    "stamp-frame-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 4109:22971 / 5716:118394, 48px.",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券·信息戳及提单角标尺寸",
+          "provisional": true,
+          "figmaPath": "coupon-card/stamp-frame-size"
         }
       }
     },
@@ -1315,6 +1499,20 @@
           "label": "优惠券卡片·已膨胀印章直径",
           "provisional": true,
           "figmaPath": "coupon-card/stamp-size"
+        }
+      }
+    }
+  },
+  "coupon-center-header": {
+    "redeem-input-height": {
+      "$type": "dimension",
+      "$value": "54px",
+      "$description": "Figma kBnCmJtYP9Z5XeuHcjljPt 888:112404，优惠券兑换抽屉输入框高度54px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "优惠券页头·兑换输入框高度",
+          "provisional": true,
+          "figmaPath": "coupon-center-header/redeem-input-height"
         }
       }
     }
@@ -1739,6 +1937,94 @@
       }
     }
   },
+  "frenzy-chrome": {
+    "entry-bg": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.9)",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4371:33717 原值白色90%；无匹配现有组件色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·背景",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/entry-bg",
+          "modes": {
+            "light": "rgba(255,255,255,0.9)",
+            "dark": "#1F1F1F"
+          }
+        }
+      }
+    },
+    "task-highlight": {
+      "$type": "color",
+      "$value": "#FF2318",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；原稿任务进度154×3，文字#333333、秒数#FF2318、进度底#EBEBEB；组件内持有。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·任务秒数",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/task-highlight"
+        }
+      }
+    },
+    "task-text": {
+      "$type": "color",
+      "$value": "#333333",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；原稿任务进度154×3，文字#333333、秒数#FF2318、进度底#EBEBEB；组件内持有。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·任务文案",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/task-text",
+          "modes": {
+            "light": "#333333",
+            "dark": "#F9F9F9"
+          }
+        }
+      }
+    },
+    "task-track": {
+      "$type": "color",
+      "$value": "#EBEBEB",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；原稿任务进度154×3，文字#333333、秒数#FF2318、进度底#EBEBEB；组件内持有。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·任务进度底色",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/task-track",
+          "modes": {
+            "light": "#EBEBEB",
+            "dark": "#2D2D2D"
+          }
+        }
+      }
+    },
+    "task-width": {
+      "$type": "dimension",
+      "$value": "154px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4374:41463 浏览任务修改稿；原稿任务进度154×3，文字#333333、秒数#FF2318、进度底#EBEBEB；组件内持有。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢翻牌入口·任务进度宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-chrome/task-width"
+        }
+      }
+    }
+  },
+  "frenzy-countdown": {
+    "digit-bg": {
+      "$type": "color",
+      "$value": "{color.price.default}",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:30702：新版数字块为 #FF3133，精确复用 color.price.default；数字样式维持 10px/12px SF Pro Medium。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新版疯抢倒计时·数字块底色",
+          "provisional": true,
+          "figmaPath": "frenzy-countdown/digit-bg"
+        }
+      }
+    }
+  },
   "frenzy-price-tag": {
     "badge-width": {
       "$type": "dimension",
@@ -1749,6 +2035,430 @@
           "label": "疯抢价标签·抢角标宽度",
           "provisional": true,
           "figmaPath": "frenzy-price-tag/badge-width"
+        }
+      }
+    }
+  },
+  "frenzy-product-card": {
+    "compact-buy-size": {
+      "$type": "dimension",
+      "$value": "26px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 26px；保持专属商卡尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀抢按钮尺寸",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/compact-buy-size"
+        }
+      }
+    },
+    "compact-width": {
+      "$type": "dimension",
+      "$value": "107px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 107px；保持专属商卡尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀卡宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/compact-width"
+        }
+      }
+    },
+    "image-muted-opacity": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133225、4119:134216，商品图叠白 50%，以图透明度实现。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·售罄商品图透明度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/image-muted-opacity"
+        }
+      }
+    },
+    "image-overlap": {
+      "$type": "dimension",
+      "$value": "-28px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿商品信息覆盖商品图底部 28px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀信息上移量",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/image-overlap"
+        }
+      }
+    },
+    "list-buy-width": {
+      "$type": "dimension",
+      "$value": "55px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163 新版抢按钮宽 55px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表抢按钮宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-buy-width"
+        }
+      }
+    },
+    "list-image-size": {
+      "$type": "dimension",
+      "$value": "118px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 118px；保持专属商卡尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表商品图尺寸",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-image-size"
+        }
+      }
+    },
+    "list-secondary-opacity": {
+      "$type": "number",
+      "$value": 0.93,
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿单位及划线价白色不透明度 93%。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表副价格透明度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-secondary-opacity"
+        }
+      }
+    },
+    "list-width": {
+      "$type": "dimension",
+      "$value": "357px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿 357px；保持专属商卡尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·列表卡参考宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/list-width"
+        }
+      }
+    },
+    "original-opacity": {
+      "$type": "number",
+      "$value": 0.7,
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿白色原价不透明度 70%。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀原价透明度",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/original-opacity"
+        }
+      }
+    },
+    "price-area-height": {
+      "$type": "dimension",
+      "$value": "45px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·price-area-height",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/price-area-height"
+        }
+      }
+    },
+    "price-overlap": {
+      "$type": "dimension",
+      "$value": "-2px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366、3891:35581，经设计上下文核对。原稿主副价格垂直间隔 -2px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·秒杀主副价格重叠量",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/price-overlap"
+        }
+      }
+    },
+    "progress-width": {
+      "$type": "dimension",
+      "$value": "82px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·progress-width",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/progress-width"
+        }
+      }
+    },
+    "regular-image-size": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·regular-image-size",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/regular-image-size"
+        }
+      }
+    },
+    "reminder-height": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·reminder-height",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/reminder-height"
+        }
+      }
+    },
+    "reminder-width": {
+      "$type": "dimension",
+      "$value": "73px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:133225、4110:133063；对应原稿专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢商卡·reminder-width",
+          "provisional": true,
+          "figmaPath": "frenzy-product-card/reminder-width"
+        }
+      }
+    }
+  },
+  "frenzy-section": {
+    "banner-height": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·banner-height",
+          "provisional": true,
+          "figmaPath": "frenzy-section/banner-height"
+        }
+      }
+    },
+    "banner-width": {
+      "$type": "dimension",
+      "$value": "253px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·banner-width",
+          "provisional": true,
+          "figmaPath": "frenzy-section/banner-width"
+        }
+      }
+    },
+    "chip-bg": {
+      "$type": "color",
+      "$value": "#FFE872",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:31335 原值；无现有语义值可直接复用，暂定组件值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·chip-bg",
+          "provisional": true,
+          "figmaPath": "frenzy-section/chip-bg"
+        }
+      }
+    },
+    "chip-text": {
+      "$type": "color",
+      "$value": "#CC3637",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:31335 原值；无现有语义值可直接复用，暂定组件值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·chip-text",
+          "provisional": true,
+          "figmaPath": "frenzy-section/chip-text"
+        }
+      }
+    },
+    "expand-width": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·expand-width",
+          "provisional": true,
+          "figmaPath": "frenzy-section/expand-width"
+        }
+      }
+    },
+    "header-height": {
+      "$type": "dimension",
+      "$value": "46px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·header-height",
+          "provisional": true,
+          "figmaPath": "frenzy-section/header-height"
+        }
+      }
+    },
+    "navigation-height": {
+      "$type": "dimension",
+      "$value": "128px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:24319，顶部44+导航44+翻牌34+底部6；姚映映2026-12-15要求固定头部。用于滚动楼层背景与固定头部对齐。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢会场·固定头部高度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/navigation-height"
+        }
+      }
+    },
+    "page-background-height": {
+      "$type": "dimension",
+      "$value": "560px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:24319 默认整页 / 4110:24321 背景；姚映映 2026-12-10 指定以默认稿为准。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢会场·默认会场背景高度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/page-background-height"
+        }
+      }
+    },
+    "panel-blue": {
+      "$type": "color",
+      "$value": "#ADE1F3",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·秒杀弹窗底色",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-blue"
+        }
+      }
+    },
+    "panel-countdown-bg": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.3)",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·弹窗倒计时底色",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-countdown-bg"
+        }
+      }
+    },
+    "panel-header-blue": {
+      "$type": "color",
+      "$value": "#00AAFF",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:8976、3288:8977。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·弹窗标题遮盖蓝",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-header-blue"
+        }
+      }
+    },
+    "panel-header-blur": {
+      "$type": "dimension",
+      "$value": "4.85px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:8976、3288:8977。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·弹窗标题遮盖模糊",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-header-blur"
+        }
+      }
+    },
+    "panel-intro-text-width": {
+      "$type": "dimension",
+      "$value": "270px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·省心价说明文字宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-intro-text-width"
+        }
+      }
+    },
+    "panel-radish-height": {
+      "$type": "dimension",
+      "$value": "51px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·省心价萝卜高度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-radish-height"
+        }
+      }
+    },
+    "panel-radish-width": {
+      "$type": "dimension",
+      "$value": "66px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 3288:9041、3288:9021、3271:86999、3271:87012 实测。蓝色原浮点rgba(172.91,224.65,243.46,1)，四舍五入为#ADE1F3。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢·省心价萝卜宽度",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-radish-width"
+        }
+      }
+    },
+    "panel-radius": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:132536，原稿圆角18px，阶梯无相近值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢分类·展开面板圆角",
+          "provisional": true,
+          "figmaPath": "frenzy-section/panel-radius"
+        }
+      }
+    },
+    "tab-height": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·tab-height",
+          "provisional": true,
+          "figmaPath": "frenzy-section/tab-height"
+        }
+      }
+    },
+    "tab-width": {
+      "$type": "dimension",
+      "$value": "375px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·tab-width",
+          "provisional": true,
+          "figmaPath": "frenzy-section/tab-width"
+        }
+      }
+    },
+    "title-badge-bg": {
+      "$type": "color",
+      "$value": "#FFE4E4",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:133163、4110:31335 原值；无现有语义值可直接复用，暂定组件值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·title-badge-bg",
+          "provisional": true,
+          "figmaPath": "frenzy-section/title-badge-bg"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "357px",
+      "$description": "Figma qnVwwUMzep6qH9JTRcfC4m 4110:31335、4110:31385、4110:30628 专属尺寸。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "疯抢模块·width",
+          "provisional": true,
+          "figmaPath": "frenzy-section/width"
         }
       }
     }
@@ -2963,6 +3673,428 @@
           "label": "小哥面板·安心配送头部说明文字色",
           "provisional": true,
           "figmaPath": "order-rider-panel/safety-text"
+        }
+      }
+    }
+  },
+  "payment-action-group": {
+    "badge-width": {
+      "$type": "dimension",
+      "$value": "51px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:56731，已核对原始取值 51px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "追加免配送费角标宽",
+          "provisional": true,
+          "figmaPath": "payment-action-group/badge-width"
+        }
+      }
+    },
+    "button-width": {
+      "$type": "dimension",
+      "$value": "124px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:56731，原始取值 124px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "支付操作按钮宽",
+          "provisional": true,
+          "figmaPath": "payment-action-group/button-width"
+        }
+      }
+    }
+  },
+  "payment-benefit-bar": {
+    "background": {
+      "$type": "color",
+      "$value": "rgba(254,247,242,0.1)",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61283，原始取值 rgba(254,247,242,0.1)；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "买返背景",
+          "provisional": true,
+          "figmaPath": "payment-benefit-bar/background"
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.18)",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61283，原始取值 rgba(255,255,255,0.18)；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "买返描边",
+          "provisional": true,
+          "figmaPath": "payment-benefit-bar/border"
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "34px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61283，原始取值 34px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "买返摘要高",
+          "provisional": true,
+          "figmaPath": "payment-benefit-bar/height"
+        }
+      }
+    },
+    "notice-amount": {
+      "$type": "color",
+      "$value": "{color.rank-gold.300}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61240。复用现有金色300。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "开卡提示权益金额",
+          "provisional": true,
+          "figmaPath": "payment-benefit-bar/notice-amount"
+        }
+      }
+    },
+    "notice-text": {
+      "$type": "color",
+      "$value": "{color.rank-gold.800}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61243，去看看为棕色，复用现有金色800。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "去看看按钮文字",
+          "provisional": true,
+          "figmaPath": "payment-benefit-bar/notice-text"
+        }
+      }
+    }
+  },
+  "payment-campaign-card": {
+    "auxiliary-text": {
+      "$type": "color",
+      "$value": "#999999",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61353，单位和划线价为#999999；保留浅色字面值，不误用正文辅助色#808080。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题单位及原价文字",
+          "provisional": true,
+          "figmaPath": "payment-campaign-card/auxiliary-text"
+        }
+      }
+    },
+    "backdrop-blur": {
+      "$type": "dimension",
+      "$value": "30px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61339，已核对原始取值 30px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "商卡组背景模糊半径",
+          "provisional": true,
+          "figmaPath": "payment-campaign-card/backdrop-blur"
+        }
+      }
+    },
+    "hero-height": {
+      "$type": "dimension",
+      "$value": "88px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61332，原始取值 88px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "专题图文区域高",
+          "provisional": true,
+          "figmaPath": "payment-campaign-card/hero-height"
+        }
+      }
+    },
+    "product-height": {
+      "$type": "dimension",
+      "$value": "86px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61332，原始取值 86px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "推荐商品卡高",
+          "provisional": true,
+          "figmaPath": "payment-campaign-card/product-height"
+        }
+      }
+    }
+  },
+  "payment-community-banner": {
+    "height": {
+      "$type": "dimension",
+      "$value": "94px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61377，原始取值 94px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "社群横幅高",
+          "provisional": true,
+          "figmaPath": "payment-community-banner/height"
+        }
+      }
+    }
+  },
+  "payment-flip-reward": {
+    "caption": {
+      "$type": "color",
+      "$value": "#BE3F4C",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61323。用户2026-12-04要求按稿自定义配色，规则4404:61327同值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌副标题与规则",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/caption"
+        }
+      }
+    },
+    "card-height": {
+      "$type": "dimension",
+      "$value": "110px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61300，原始取值 110px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "牌面高",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/card-height"
+        }
+      }
+    },
+    "card-width": {
+      "$type": "dimension",
+      "$value": "88px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61300，原始取值 88px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "牌面宽",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/card-width"
+        }
+      }
+    },
+    "guide-duration": {
+      "$type": "number",
+      "$value": 2600,
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4426:27538，已核对原始取值 2600ms。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "三次点击引导循环时长",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/guide-duration"
+        }
+      }
+    },
+    "guide-opacity": {
+      "$type": "number",
+      "$value": 0.88,
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4426:27539，点击光圈关键帧透明度0.88。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "点击光圈峰值透明度",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/guide-opacity"
+        }
+      }
+    },
+    "guide-rotation": {
+      "$type": "string",
+      "$value": "0.15708rad",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4426:27545，已核对原始取值 0.15708rad。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "点击手势旋转角9度",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/guide-rotation"
+        }
+      }
+    },
+    "header-height": {
+      "$type": "dimension",
+      "$value": "37px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61328，牌面行从37px开始。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌标题区域高",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/header-height"
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "179px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61300，原始取值 179px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌模块高",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/height"
+        }
+      }
+    },
+    "reward-button-width": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4436:28185。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "已翻券按钮宽",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/reward-button-width"
+        }
+      }
+    },
+    "reward-threshold": {
+      "$type": "color",
+      "$value": "{color.red.400}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4436:28180。复用已有红400。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "券门槛说明",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/reward-threshold"
+        }
+      }
+    },
+    "row-height": {
+      "$type": "dimension",
+      "$value": "142px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61300，原始取值 142px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌行高",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/row-height"
+        }
+      }
+    },
+    "row-radius": {
+      "$type": "dimension",
+      "$value": "15px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61328，已核对原始取值 15px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌底层圆角",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/row-radius"
+        }
+      }
+    },
+    "title": {
+      "$type": "color",
+      "$value": "#B31D2C",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61321。用户2026-12-04要求按稿自定义配色，浅深同值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌标题",
+          "provisional": true,
+          "figmaPath": "payment-flip-reward/title"
+        }
+      }
+    }
+  },
+  "payment-order-gift": {
+    "pill-height": {
+      "$type": "dimension",
+      "$value": "34px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:59102。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "下单奖励胶囊高",
+          "provisional": true,
+          "figmaPath": "payment-order-gift/pill-height"
+        }
+      }
+    },
+    "pill-width": {
+      "$type": "dimension",
+      "$value": "75px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:59102。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "下单奖励胶囊宽",
+          "provisional": true,
+          "figmaPath": "payment-order-gift/pill-width"
+        }
+      }
+    },
+    "received": {
+      "$type": "color",
+      "$value": "{color.red.300}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:59130。复用已有红300。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "已到账金额淡红",
+          "provisional": true,
+          "figmaPath": "payment-order-gift/received"
+        }
+      }
+    },
+    "rules": {
+      "$type": "color",
+      "$value": "{color.red.400}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:59096。复用已有红400。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "活动倒计时与规则",
+          "provisional": true,
+          "figmaPath": "payment-order-gift/rules"
+        }
+      }
+    }
+  },
+  "payment-result-header": {
+    "back-width": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61224，原始取值 56px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "返回区域宽",
+          "provisional": true,
+          "figmaPath": "payment-result-header/back-width"
+        }
+      }
+    },
+    "member-text": {
+      "$type": "color",
+      "$value": "{color.white.1000-a93}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61230。复用现有白色93%原始值，保留原稿透明度。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员头部文字·白93%",
+          "provisional": true,
+          "figmaPath": "payment-result-header/member-text"
+        }
+      }
+    },
+    "pickup-height": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61224，原始取值 44px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "自提码行高",
+          "provisional": true,
+          "figmaPath": "payment-result-header/pickup-height"
+        }
+      }
+    },
+    "pickup-label-lift": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61184。用户要求实际字形底边对齐，而非行框底对齐。PingFang SC Medium 16/18与DdmcSans Medium 36/44具有不同下沿留白，依据浏览器字形度量校正7px，并以截图字形像素底边复核；此值仅用于该字体组合，不作为公共间距档位。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "自提文字字形底边光学校正",
+          "provisional": true,
+          "figmaPath": "payment-result-header/pickup-label-lift"
+        }
+      }
+    },
+    "pickup-opacity": {
+      "$type": "number",
+      "$value": 0.9,
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61184。自提码、取货说明与攻略均保留原稿90%透明度。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "自提信息不透明度",
+          "provisional": true,
+          "figmaPath": "payment-result-header/pickup-opacity"
         }
       }
     }
@@ -5206,6 +6338,18 @@
     }
   },
   "sheet": {
+    "compact-max-height": {
+      "$type": "number",
+      "$value": 0.697,
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 5927:33095，845高参考页面的券面板从y256开始，可视区域589，比例589/845约0.697；height=max70使用约70%的紧凑面板，不修改原85%高度。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "半屏面板·紧凑高度比例",
+          "provisional": true,
+          "figmaPath": "sheet/compact-max-height"
+        }
+      }
+    },
     "damping-ratio": {
       "$type": "number",
       "$value": 1,

@@ -41,11 +41,13 @@ const SPEC: Record<string, string> = {
   '#FFF8F2': '#392A1C', '#FFD7B3': '#975415', '#F2FAFF': '#1A2B36', '#B3E1FF': '#146498', '#E3CA9E': '#735520',
 }
 
-/** 浅色改成引用语义颜色的 20 个组件值（白天取值与这个语义颜色相同，或就是这个语义角色；解析值不变） */
+/** 浅色改成引用语义颜色的 21 个组件值（白天取值与这个语义颜色相同，或就是这个语义角色；解析值不变） */
 const SEMANTIC_REPOINT: Record<string, string | string[]> = {
   'button.neutral-border': '{color.border.button}',
+  'coupon-card.checkout-unavailable-bg': '{color.status.error-subtle}',
   'dingdong-features.tile-text-color': '{color.text.primary}',
   'faq.question-tag-bg': '{color.status.warning}',
+  'frenzy-countdown.digit-bg': '{color.price.default}',
   'icon-grid.badge-bg': '{color.status.error}',
   'icon-grid.block-bg-gradient': ['{color.bg.card}', '{color.bg.page}'],
   'icon-grid.label-color-standard': '{color.text.secondary}',
@@ -70,6 +72,7 @@ const SPEC_OVERRIDES: Record<string, string> = {
   'search-field.overlay-input-bg':'#FFFFFF → #1F1F1F',
   'search-field.overlay-term-bg':'#B3B3B3 → #5C5C5C',
   'search-header.light-ink':'#1A1A1A → #F9F9F9',
+  'payment-benefit-bar.notice-amount': '#E3CA9E → #735520',
   'search-field.input-bg': '#FFFFFF → #1F1F1F',
   'search-field.term-bg': '#B3B3B3 → #5C5C5C',
   'search-ranking-card.action-text': '#FFFFFF → #1F1F1F',
@@ -118,9 +121,24 @@ const DESIGN_OVERRIDES: Record<string, string> = {
   'tab-bar.top-border': '2102:33437 #2D2D2D',
 }
 
+const PAYMENT_ADDED: Record<string, unknown> = {
+  'payment-benefit-bar.background': 'rgba(254,247,242,0.1)',
+  'payment-benefit-bar.border': 'rgba(255,255,255,0.18)',
+  'payment-benefit-bar.notice-amount': '#E3CA9E',
+  'payment-benefit-bar.notice-text': '#955931',
+  'payment-campaign-card.auxiliary-text': '#999999',
+  'payment-flip-reward.caption': '#BE3F4C',
+  'payment-flip-reward.reward-threshold': '#FF5F5F',
+  'payment-flip-reward.title': '#B31D2C',
+  'payment-order-gift.received': '#FF9899',
+  'payment-order-gift.rules': '#FF5F5F',
+  'payment-result-header.member-text': 'rgba(255,255,255,0.93)',
+}
+
 /** D3（运行时）新增的颜色类组件值：D2 之前没有，不在 fixtures/component-colors-light.json 里，浅色解析值单独钉住 */
 const SEARCH_APPEARANCE_ADDED: Record<string, unknown> = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/search-appearance-colors-light.json'), 'utf8')).values
 const SEARCH_ADDED: Record<string, unknown> = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/search-colors-light.json'), 'utf8')).values
+const COUPON_ADDED = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/coupon-colors-light.json'), 'utf8')) as Record<string, unknown>
 const CART_ADDED = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/cart-colors-light.json'), 'utf8')) as Record<string, unknown>
 
 const D3_ADDED: Record<string, unknown> = {
@@ -149,6 +167,38 @@ const NOTICE_IMPORTANT_ADDED: Record<string, unknown> = {
   'notice-bar.important-text': '#8A650F',
 }
 
+/** 2026-11-12 疯抢补充稿：浅色值逐项钉住，夜间未核对的七项保留 unresolved；倒计时直接复用价格红语义。 */
+const FRENZY_ADDED: Record<string, unknown> = {
+  'frenzy-section.page-background': [{ color: '#E71113', position: 0.40536 }, { color: '#FFEBEB', position: 0.71161 }],
+  'frenzy-section.panel-blue': '#ADE1F3',
+  'frenzy-section.panel-countdown-bg': 'rgba(255,255,255,0.3)',
+  'frenzy-section.panel-header-blue': '#00AAFF',
+  'frenzy-section.panel-header-wash': [{ color: '#00A7FF', position: 0 }, { color: '#0096FF', position: 0.56712 }, { color: '#00A7FF', position: 1 }],
+  'frenzy-section.panel-header-fade': [{ color: '#01B0FF', position: 0 }, { color: 'rgba(1,165,255,0)', position: 0.93878 }],
+  'frenzy-chrome.entry-bg': 'rgba(255,255,255,0.9)',
+  'frenzy-chrome.button-bg': [{ color: '#FF8B4A', position: 0.071429 }, { color: '#FF2E2E', position: 0.93862 }],
+  'frenzy-chrome.task-text': '#333333',
+  'frenzy-chrome.task-highlight': '#FF2318',
+  'frenzy-chrome.task-track': '#EBEBEB',
+  'frenzy-product-card.list-price-gradient': [{ color: '#FF3133', position: 0 }, { color: '#FF6030', position: 1 }],
+  'frenzy-countdown.digit-bg': '#FF3133',
+  'frenzy-section.chip-bg': '#FFE872',
+  'frenzy-section.chip-text': '#CC3637',
+  'frenzy-section.title-badge-bg': '#FFE4E4',
+  'frenzy-section.warm-wash': [
+    { color: '#FFF8EF', position: 0.050576 },
+    { color: 'rgba(255,255,255,0)', position: 0.68323 },
+  ],
+  'frenzy-section.wash': [
+    { color: '#FFEFEC', position: 0 },
+    { color: '#FFFFFF', position: 1 },
+  ],
+  'frenzy-product-card.compact-info-gradient': [
+    { color: 'rgba(255,255,255,0.5)', position: 0 },
+    { color: '#FFFFFF', position: 0.28736 },
+  ],
+}
+
 /** D4（组件逐个核对）新增的颜色类组件值：浅色解析值与组件原来用的颜色相同（像素不变），单独钉住 */
 const D4_ADDED: Record<string, unknown> = {
   // 底部导航原来用 bg-page 类（#F5F5F5），夜间稿的底是卡片底，单独登记
@@ -170,7 +220,7 @@ const D4_ADDED: Record<string, unknown> = {
  */
 const DIVIDERS = [
   'cart-gift-bar.border',
-  'checkout-address-delivery.remark-border', 'checkout-price-detail.subtotal-border', 'coupon-card.divider', 'coupon-card.member-divider',
+  'checkout-address-delivery.remark-border', 'checkout-price-detail.subtotal-border', 'coupon-card.divider', 'coupon-card.member-divider', 'coupon-card.checkout-member-divider',
   'coupon-card.regular-border', 'menu.divider', 'order-info-rows.divider', 'order-rider-panel.safety-divider', 'search-bar.divider-bg',
   'tab-bar.top-border',
 ]
@@ -306,10 +356,10 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     expect(colorLike.filter((p) => !COLOR_TYPES.has(lightLeaves.get(p)!.leaf.$type ?? ''))).toEqual(['keyboard.key-shadow', 'switch.thumb-shadow'])
   })
 
-  it('颜色类组件值共247个：旧快照保持不变，购物车23个与普通搜索12个浅色取值有独立快照', () => {
-    const added: Record<string, unknown> = { ...SEARCH_APPEARANCE_ADDED, ...SEARCH_ADDED, ...CART_ADDED, ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED, 'sheet.scrollbar-color': '#B3B3B3', 'cart-button.fill': '#01C435' }
+  it('颜色类组件值共287个：旧快照保持不变，购物车23个、普通搜索12个、支付结果11个、优惠券10个与疯抢19个浅色取值有独立快照', () => {
+    const added: Record<string, unknown> = { ...SEARCH_APPEARANCE_ADDED, ...PAYMENT_ADDED, ...SEARCH_ADDED, ...CART_ADDED, ...COUPON_ADDED, ...FRENZY_ADDED, ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED, 'sheet.scrollbar-color': '#B3B3B3', 'cart-button.fill': '#01C435' }
     // 删除购物车独立款，禁用色复用 cart-button.disabled-fill，颜色组件值相应减少一条。
-    expect(colorLike).toHaveLength(247)
+    expect(colorLike).toHaveLength(287)
     expect(colorLike).toEqual([...Object.keys(fixture.values), ...Object.keys(added)].sort())
     for (const p of colorLike) expect(lightOf(byPath.get(p)!), p).toEqual(p in added ? added[p] : fixture.values[p])
   })
@@ -326,7 +376,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     expect(offenders).toEqual([])
   })
 
-  it('改引用语义颜色的恰好是这 20 个，浅色写法与预期一致；夜间解析值就是所引用语义颜色的夜间值', () => {
+  it('改引用语义颜色的恰好是这 21 个，浅色写法与预期一致；夜间解析值就是所引用语义颜色的夜间值', () => {
     const repointed = colorLike.filter((p) => !darkLeaves.has(p))
     expect(repointed).toEqual(Object.keys(SEMANTIC_REPOINT).sort())
     for (const [p, want] of Object.entries(SEMANTIC_REPOINT)) {
@@ -346,7 +396,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
   })
 
   it('<组件>.dark.json 写颜色与登记的搜索图片显隐模式：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变', () => {
-    expect(darkLeaves.size).toBe(247 - Object.keys(SEMANTIC_REPOINT).length + 2)
+    expect(darkLeaves.size).toBe(287 - Object.keys(SEMANTIC_REPOINT).length + 2)
     for (const [p, { leaf, file }] of darkLeaves) {
       const light = lightLeaves.get(p)
       expect(light, `${file} 里的 ${p} 在浅色源文件里没有`).toBeDefined()
@@ -385,7 +435,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
 })
 
 describe('组件值的暗色取值：依据（darkBasis）', () => {
-  it('每条都标暂定与合法暗色依据：spec 9、design 85、rule 73、unresolved 62', () => {
+  it('每条都标暂定与合法暗色依据：spec 9、design 85、rule 94、unresolved 79', () => {
     const count: Record<string, number> = {}
     for (const [p, { leaf }] of darkLeaves) {
       const ext = leaf.$extensions?.['com.ddmc']
@@ -393,7 +443,7 @@ describe('组件值的暗色取值：依据（darkBasis）', () => {
       expect(ext?.provisional, p).toBe(true)
       count[ext!.darkBasis!] = (count[ext!.darkBasis!] ?? 0) + 1
     }
-    expect(count).toEqual({ spec: 9, design: 85, rule: 73, unresolved: 62 })
+    expect(count).toEqual({ spec: 9, design: 85, rule: 94, unresolved: 79 })
   })
 
   it('对照表（spec）：浅色解析值的每个颜色都在对照表里，夜间解析值就是对照表的夜间值，说明写对照表出处与这一行', () => {
@@ -512,7 +562,7 @@ describe('组件值的暗色取值：底与字的夜间对比度（评审 I1）'
 })
 
 describe('组件值的暗色取值：处理方式计数与产物', () => {
-  it('处理方式：语义引用20、新增夜间值62、夜间不变86、待确认62', () => {
+  it('处理方式：语义引用22、新增夜间值73、夜间不变108、待确认79', () => {
     const kinds = { 改引用语义: 0, 新增夜间取值: 0, 夜间不变: 0, 待确认: 0 }
     for (const p of colorLike) {
       if (!darkLeaves.has(p)) kinds.改引用语义++
@@ -520,10 +570,10 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       else if (JSON.stringify(darkOf(byPath.get(p)!)) === JSON.stringify(lightOf(byPath.get(p)!))) kinds.夜间不变++
       else kinds.新增夜间取值++
     }
-    expect(kinds).toEqual({ 改引用语义: 20, 新增夜间取值: 64, 夜间不变: 101, 待确认: 62 })
+    expect(kinds).toEqual({ 改引用语义: 22, 新增夜间取值: 73, 夜间不变: 115, 待确认: 79 })
   })
 
-  it('123个夜间取值变化的组件值进入显式浅深色CSS块，不变的值不重复生成', () => {
+  it('137个夜间取值变化的组件值进入显式浅深色CSS块，不变的值不重复生成', () => {
     const css = readFileSync(join(DIST, 'tokens.css'), 'utf8')
     const block = (head: string, nth = 0) => {
       const starts = [...css.matchAll(new RegExp(`^${head.replace(/[[\]"]/g, (m) => `\\${m}`)} \\{$`, 'gm'))].map((m) => m.index!)
@@ -546,7 +596,7 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       expect(inDark, p).toBeDefined()
       expect(inLight, p).toBeDefined()
     }
-    expect(changed).toBe(125)
+    expect(changed).toBe(137)
   })
 
   it('D2 新登记 19 个暗色原始色（夜间设计稿里的取值，按原值登记）：取值、中文标签、暂定，说明写 Figma 暗黑模式文件的节点与治理项 tokens.darkPalette', () => {

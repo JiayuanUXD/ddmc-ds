@@ -15,7 +15,7 @@ import { useState } from 'react'
 import type { TokenCensusEvidence } from '../../data/coverage.js'
 import { censusEvidenceFor as realCensusEvidenceFor, latestCoverage as realLatestCoverage } from '../../data/coverage.js'
 import type { TokenUsage } from '../../data/manifest.js'
-import { manifestAvailable as realManifestAvailable, usersOfToken as realUsersOfToken } from '../../data/manifest.js'
+import { useManifest, usersOfTokenIn } from '../../data/manifest.js'
 import type { TokenEntry } from '../../data/tokens.js'
 import { tokenValueText } from '../../data/tokens.js'
 import { useCopy } from '../../hooks/useCopy.js'
@@ -142,12 +142,15 @@ export function TokenRow({
   token,
   preview,
   note,
-  manifestAvailable = realManifestAvailable,
-  usersOfToken = realUsersOfToken,
+  manifestAvailable: manifestAvailableProp,
+  usersOfToken: usersOfTokenProp,
   hasCoverageData = realLatestCoverage !== undefined,
   censusEvidenceFor = realCensusEvidenceFor,
 }: TokenRowProps) {
   const [expanded, setExpanded] = useState(false)
+  const manifest = useManifest()
+  const manifestAvailable = manifestAvailableProp ?? manifest?.available ?? true
+  const usersOfToken = usersOfTokenProp ?? ((path: string) => (manifest ? usersOfTokenIn(manifest.entries, path) : undefined))
   // 取值写外壳当前主题的（组件暗黑模式 D5）：色块用 var() 画，深色外壳里是夜间颜色，取值文字要与它一致
   const theme = useDocsTheme()
 

@@ -1,0 +1,163 @@
+{
+  "payment-flip-reward": {
+    "height": {
+      "$type": "dimension",
+      "$value": "179px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61300，原始取值 179px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌模块高",
+          "provisional": true
+        }
+      }
+    },
+    "card-width": {
+      "$type": "dimension",
+      "$value": "88px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61300，原始取值 88px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "牌面宽",
+          "provisional": true
+        }
+      }
+    },
+    "card-height": {
+      "$type": "dimension",
+      "$value": "110px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61300，原始取值 110px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "牌面高",
+          "provisional": true
+        }
+      }
+    },
+    "row-height": {
+      "$type": "dimension",
+      "$value": "142px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61300，原始取值 142px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌行高",
+          "provisional": true
+        }
+      }
+    },
+    "title": {
+      "$type": "color",
+      "$value": "#B31D2C",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61321。用户2026-12-04要求按稿自定义配色，浅深同值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌标题",
+          "provisional": true
+        }
+      }
+    },
+    "caption": {
+      "$type": "color",
+      "$value": "#BE3F4C",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61323。用户2026-12-04要求按稿自定义配色，规则4404:61327同值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌副标题与规则",
+          "provisional": true
+        }
+      }
+    },
+    "header-height": {
+      "$type": "dimension",
+      "$value": "37px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61328，牌面行从37px开始。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌标题区域高",
+          "provisional": true
+        }
+      }
+    },
+    "guide-duration": {
+      "$type": "duration",
+      "$value": "2600ms",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4426:27538，已核对原始取值 2600ms。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "三次点击引导循环时长",
+          "provisional": true
+        }
+      }
+    },
+    "guide-rotation": {
+      "$type": "string",
+      "$value": "0.15708rad",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4426:27545，已核对原始取值 0.15708rad。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "点击手势旋转角9度",
+          "provisional": true
+        }
+      }
+    },
+    "row-radius": {
+      "$type": "dimension",
+      "$value": "15px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61328，已核对原始取值 15px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌底层圆角",
+          "provisional": true
+        }
+      }
+    },
+    "guide-opacity": {
+      "$type": "number",
+      "$value": 0.88,
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4426:27539，点击光圈关键帧透明度0.88。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "点击光圈峰值透明度",
+          "provisional": true
+        }
+      }
+    },
+    "reward-button-width": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4436:28185。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "已翻券按钮宽",
+          "provisional": true
+        }
+      }
+    },
+    "reward-threshold": {
+      "$type": "color",
+      "$value": "{color.red.400}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4436:28180。复用已有红400。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "券门槛说明",
+          "provisional": true
+        }
+      }
+    },
+    "title-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.18}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "25px"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "翻牌标题·Semibold",
+          "provisional": true
+        }
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61321。原稿PingFang SC Semibold 18，AUTO行框25px；复用已有字号、字重和字族，不借Medium或Bold替代。"
+    }
+  }
+}

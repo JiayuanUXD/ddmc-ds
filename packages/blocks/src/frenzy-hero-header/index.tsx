@@ -1,161 +1,107 @@
-import React from 'react'
+import React, { useState, type CSSProperties } from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
-import { HeaderIconButton } from '../header-parts.js'
-import { defineBlock } from '../define.js'
-import { frenzyHeroHeaderDef } from './frenzy-hero-header.contract.js'
+import { Menu, withImageDim } from '@ddmc-ds/ui'
+import { FrenzyHeader, type FrenzyHeaderProps } from './parts/frenzy-header/index.js'
+import { FrenzyFlipEntry } from './parts/frenzy-flip-entry/index.js'
+import type { z } from 'zod'
+import { FrenzyProductsSheet } from './FrenzyProductsSheet.js'
+import { defineBlock, type BlockContext } from '../define.js'
+import { FrenzyFloor } from '../frenzy-floor.js'
+import { frenzyHeroHeaderDef, frenzyHeroHeaderProps } from './frenzy-hero-header.contract.js'
 
 export const frenzyHeroHeaderBlock = defineBlock({
   ...frenzyHeroHeaderDef,
-  render: (props, ctx) => {
+  render: (props, ctx) => <FrenzyVenue props={props} ctx={ctx} />,
+})
+
+function FrenzyVenue({ props, ctx }: { props: z.output<typeof frenzyHeroHeaderProps>; ctx: BlockContext<NonNullable<typeof frenzyHeroHeaderDef.events>> }) {
+    const [panel, setPanel] = useState<'flash' | 'mind' | null>(null)
+    const onPanelProduct = ctx.handler('panelProductPress')
+    const onPanelBuy = ctx.handler('panelBuyPress')
     const onBack = ctx.handler('back')
     const onSubscribeToggle = ctx.handler('subscribeToggle')
     const onSharePress = ctx.handler('sharePress')
     const onCartPress = ctx.handler('cartPress')
     const onNoticeAction = ctx.handler('noticeAction')
     const onFlashItemPress = ctx.handler('flashItemPress')
+    const onFlashItemBuy = ctx.handler('flashItemBuy')
+    const onFlashMore = ctx.handler('flashMorePress')
+    const onMindMore = ctx.handler('mindMorePress')
+    const onMindProduct = ctx.handler('mindProductPress')
+    const onMindBuy = ctx.handler('mindBuyPress')
 
     return (
+      <>
       <div
         className="flex flex-col"
+        aria-label={props.region === 'navigation' ? '疯抢固定头部' : props.title}
         style={{
-          paddingTop: vars.statusBar.height,
-          paddingBottom: vars.space['12'],
-          background: vars.gradient.promoRed,
-          gap: vars.space['8'],
-        }}
+          paddingTop: props.region === 'floors' ? 0 : vars.layout.safeArea.top,
+          paddingBottom: vars.space['6'],
+          backgroundImage: withImageDim(vars.frenzySection.pageBackground),
+          backgroundSize: `100% ${vars.frenzySection.pageBackgroundHeight}`,
+          backgroundRepeat: 'no-repeat',
+          backgroundPositionY: props.region === 'floors' ? `calc(${vars.size['0']} - ${vars.frenzySection.navigationHeight})` : undefined,
+          '--frenzy-flip-width': '100%',
+          '--frenzy-header-background': 'transparent',
+          isolation: 'isolate',
+        } as CSSProperties}
       >
-        <div
-          className="flex items-center justify-between"
-          style={{
-            height: vars.size['44'],
-            paddingLeft: vars.space['3'],
-            paddingRight: vars.space['3'],
-          }}
-        >
-          <div className="flex items-center" style={{ gap: vars.space['6'] }}>
-            <HeaderIconButton label="返回" icon="Left 2" tone="inverse" onPress={onBack && (() => onBack())} />
-
-            <span className="type-header-20 text-inverse">{props.title}</span>
-
-            <OptionalPressable
-              onPress={onSubscribeToggle && (() => onSubscribeToggle())}
-              className="hit-area-min-y relative bg-card flex items-center justify-center text-center type-header-11 text-price cursor-pointer"
-              style={{
-                borderRadius: vars.radius.full,
-                height: vars.size['24'],
-                paddingLeft: vars.space['10'],
-                paddingRight: vars.space['10'],
-              }}
-            >
-              {props.subscribed ? '已订阅' : '+ 订阅'}
-            </OptionalPressable>
-          </div>
-
-          <div className="flex shrink-0 items-center">
-            <HeaderIconButton label="分享" icon="Share2" tone="inverse" shrink={false} onPress={onSharePress && (() => onSharePress())} />
-            <HeaderIconButton label="购物车" icon="Cart2" tone="inverse" shrink={false} onPress={onCartPress && (() => onCartPress())} />
-          </div>
+        {props.region !== 'floors' && <>
+        <ChannelHeader
+          subscribed={props.subscribed}
+          badge={props.cartCount > 0 ? { count: props.cartCount } : undefined}
+          onSubscribeToggle={onSubscribeToggle && (() => onSubscribeToggle())}
+          onBackPress={onBack && (() => onBack())}
+          onSharePress={onSharePress && (() => onSharePress())}
+          onCartPress={onCartPress && (() => onCartPress())}
+        />
+        <div className="relative z-sticky flex justify-center" style={{ paddingLeft: vars.space['9'], paddingRight: vars.space['9'] }}>
+          <FrenzyFlipEntry
+            message={props.noticeText}
+            actionText={props.noticeActionText}
+            onActivityPress={onNoticeAction && (() => onNoticeAction())}
+          />
         </div>
 
-        <div style={{ paddingLeft: vars.space['9'], paddingRight: vars.space['9'] }}>
-          <div
-            className="bg-card flex items-center justify-between"
-            style={{
-              borderRadius: vars.radius.full,
-              paddingLeft: vars.space['12'],
-              paddingRight: vars.space['6'],
-              paddingTop: vars.space['6'],
-              paddingBottom: vars.space['6'],
-              gap: vars.space['8'],
-            }}
-          >
-            <span className="type-standard-12 text-primary flex-1 min-w-0 truncate">{props.noticeText}</span>
-            <OptionalPressable
-              onPress={onNoticeAction && (() => onNoticeAction())}
-              className="hit-area-min-y relative flex shrink-0 items-center justify-center text-center type-header-11 text-inverse cursor-pointer"
-              style={{
-                background: vars.gradient.promoRedStrong,
-                borderRadius: vars.radius.full,
-                height: vars.size['24'],
-                paddingLeft: vars.space['10'],
-                paddingRight: vars.space['10'],
-              }}
-            >
-              {props.noticeActionText}
-            </OptionalPressable>
-          </div>
-        </div>
+        </>}
 
-        <div
-          className="flex items-center justify-center"
-          style={{ gap: vars.space['6'], paddingTop: vars.space['2'] }}
-        >
-          <span className="type-header-20 text-inverse">{props.bannerLead}</span>
-          <Icon name="Right 2" size={16} className="icon-inverse" />
-        </div>
+        {props.region !== 'navigation' && props.flashItems.length > 0 && <div className="flex justify-center" style={{ marginTop: props.region === 'floors' ? 0 : vars.space['6'] }}>
+          <FrenzyFloor
+            kind="flash"
+            onMorePress={props.flashMoreProducts?.length ? (() => { setPanel('flash'); onFlashMore?.() }) : onFlashMore && (() => onFlashMore())}
+            title={props.bannerLead}
+            remainingMilliseconds={props.remainingMilliseconds}
+            products={props.flashItems.map(item => ({ image: item.image, title: item.title, price: item.price, originalPrice: item.originPrice, unit: item.unit, benefit: item.hint, channelLabel: item.channelLabel }))}
+            onProductPress={onFlashItemPress && (({ index }) => onFlashItemPress({ id: props.flashItems[index]!.id }))}
+            onBuyPress={onFlashItemBuy && (({ index }) => onFlashItemBuy({ id: props.flashItems[index]!.id }))}
+          />
+        </div>}
 
-        <div style={{ paddingLeft: vars.space['9'], paddingRight: vars.space['9'] }}>
-          <div
-            className="bg-card grid grid-cols-3"
-            style={{
-              borderRadius: vars.radius.card,
-              padding: vars.space['8'],
-              gap: vars.space['8'],
-            }}
-          >
-            {props.flashItems.map((item) => (
-              <OptionalPressable
-                key={item.id}
-                onPress={onFlashItemPress && (() => onFlashItemPress({ id: item.id }))}
-                className="flex flex-col text-left cursor-pointer"
-                style={{ gap: vars.space['4'] }}
-              >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full aspect-square object-cover bg-page"
-                  style={{ borderRadius: vars.radius['8'] }}
-                />
-                <span className="type-standard-12 text-primary line-clamp-2">{item.title}</span>
-                <span className="type-standard-10 text-price truncate">{item.hint}</span>
-                <div
-                  className="flex items-center justify-between"
-                  style={{
-                    background: vars.gradient.promoRed,
-                    borderRadius: vars.radius.full,
-                    paddingLeft: vars.space['6'],
-                    paddingRight: vars.space['3'],
-                    paddingTop: vars.space['3'],
-                    paddingBottom: vars.space['3'],
-                  }}
-                >
-                  <div className="flex flex-col">
-                    <span className="type-price-12 text-inverse">{`¥${item.price}`}</span>
-                    <span className="type-strike-10 text-inverse" style={{ opacity: vars.opacity.mask }}>
-                      {`¥${item.originPrice}`}
-                    </span>
-                  </div>
-                  <span
-                    className="bg-card type-header-10 text-price"
-                    style={{
-                      borderRadius: vars.radius.full,
-                      paddingLeft: vars.space['5'],
-                      paddingRight: vars.space['5'],
-                      paddingTop: vars.space['2'],
-                      paddingBottom: vars.space['2'],
-                    }}
-                  >
-                    闭眼买
-                  </span>
-                </div>
-              </OptionalPressable>
-            ))}
-          </div>
-        </div>
+        {props.region !== 'navigation' && props.mindProducts && <div style={{ marginTop: vars.space['6'] }}>
+          <FrenzyFloor kind="mind" title="省心价" badge="省心价 闭眼买" products={props.mindProducts}
+            onMorePress={props.mindMoreProducts?.length ? (() => { setPanel('mind'); onMindMore?.() }) : onMindMore && (() => onMindMore())}
+            onProductPress={onMindProduct} onBuyPress={onMindBuy} />
+        </div>}
       </div>
+      {panel && <FrenzyProductsSheet kind={panel} products={(panel === 'flash' ? props.flashMoreProducts : props.mindMoreProducts) ?? []} remainingMilliseconds={props.remainingMilliseconds} onClose={() => setPanel(null)} onProductPress={onPanelProduct} onBuyPress={onPanelBuy} />}
+      </>
     )
-  },
-})
+}
 
 export default frenzyHeroHeaderBlock
+
+/** Preserve the existing subscription action in the channel navigation's More menu. */
+function ChannelHeader({ subscribed, onSubscribeToggle, ...navigation }: FrenzyHeaderProps & { subscribed: boolean; onSubscribeToggle?: () => void }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  return <>
+    <FrenzyHeader {...navigation} onMorePress={onSubscribeToggle && (() => setMenuOpen(true))} />
+    {menuOpen && <Menu
+      visible
+      ariaLabel="疯抢更多操作"
+      items={[{ key: 'subscribe', label: subscribed ? '取消开抢提醒' : '订阅开抢提醒' }]}
+      onClose={() => setMenuOpen(false)}
+      onSelect={onSubscribeToggle && (() => { setMenuOpen(false); onSubscribeToggle() })}
+    />}
+  </>
+}

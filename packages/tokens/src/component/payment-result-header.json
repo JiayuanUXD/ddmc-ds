@@ -1,0 +1,75 @@
+{
+  "payment-result-header": {
+    "member-text": {
+      "$type": "color",
+      "$value": "{color.white.1000-a93}",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61230。复用现有白色93%原始值，保留原稿透明度。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "会员头部文字·白93%",
+          "provisional": true
+        }
+      }
+    },
+    "back-width": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61224，原始取值 56px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "返回区域宽",
+          "provisional": true
+        }
+      }
+    },
+    "pickup-height": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61224，原始取值 44px；支付结果组件草稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "自提码行高",
+          "provisional": true
+        }
+      }
+    },
+    "pickup-number-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.price}",
+        "fontSize": "{font.size.36}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.line-height.44}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "自提码数字·Medium",
+          "provisional": true
+        }
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61185。原稿DdmcSans Medium 36/44；使用项目已有Medium字库，不能套用价格Bold字重。"
+    },
+    "pickup-label-lift": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "自提文字字形底边光学校正",
+          "provisional": true
+        }
+      },
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61184。用户要求实际字形底边对齐，而非行框底对齐。PingFang SC Medium 16/18与DdmcSans Medium 36/44具有不同下沿留白，依据浏览器字形度量校正7px，并以截图字形像素底边复核；此值仅用于该字体组合，不作为公共间距档位。"
+    },
+    "pickup-opacity": {
+      "$type": "number",
+      "$value": 0.9,
+      "$description": "Figma 6dksV464M6HmGrNFG2Q52m 4404:61184。自提码、取货说明与攻略均保留原稿90%透明度。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "自提信息不透明度",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

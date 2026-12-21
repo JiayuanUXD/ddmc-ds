@@ -1,0 +1,18 @@
+.ddmc-gather-summary {
+  overflow: hidden;
+  transition: width var(--motion-duration-normal) var(--motion-easing-standard);
+}
+.ddmc-gather-summary-content {
+  width: max-content;
+  transform: translateX(100%);
+  transition: transform var(--motion-duration-normal) var(--motion-easing-decelerate);
+}
+.ddmc-gather-summary[data-shown='true'] .ddmc-gather-summary-content {
+  transform: translateX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ddmc-gather-summary,
+  .ddmc-gather-summary-content {
+    transition: none;
+  }
+}
