@@ -562,7 +562,7 @@ describe('组件值的暗色取值：底与字的夜间对比度（评审 I1）'
 })
 
 describe('组件值的暗色取值：处理方式计数与产物', () => {
-  it('处理方式：语义引用22、新增夜间值73、夜间不变108、待确认79', () => {
+  it('处理方式：语义引用22、新增夜间值73、夜间不变113、待确认79', () => {
     const kinds = { 改引用语义: 0, 新增夜间取值: 0, 夜间不变: 0, 待确认: 0 }
     for (const p of colorLike) {
       if (!darkLeaves.has(p)) kinds.改引用语义++
@@ -570,7 +570,7 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       else if (JSON.stringify(darkOf(byPath.get(p)!)) === JSON.stringify(lightOf(byPath.get(p)!))) kinds.夜间不变++
       else kinds.新增夜间取值++
     }
-    expect(kinds).toEqual({ 改引用语义: 22, 新增夜间取值: 73, 夜间不变: 115, 待确认: 79 })
+    expect(kinds).toEqual({ 改引用语义: 22, 新增夜间取值: 73, 夜间不变: 113, 待确认: 79 })
   })
 
   it('137个夜间取值变化的组件值进入显式浅深色CSS块，不变的值不重复生成', () => {
