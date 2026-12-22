@@ -146,7 +146,7 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
   // 设计负责人 2026-10-27：标题栏高度统一（NavBar 改用 nav-bar.height，2026-10-28 由 42 改 44）+ 沉浸式页头压暗层（secondary-template.header-scrim，按规则推出）→ 组件值按规则推出 59 → 60
 // 设计负责人 2026-10-28：状态栏去掉灵动岛（删除 status-bar.pill-bg）→ 组件值按规则推出 60 → 59、derive 组件值 101 → 100
   // 2026-10-28：通知条「重要」类型文字（notice-bar.important-text）浅色改深黄棕、夜间保持警示黄（按规则推出）→ 组件值按规则推出 59 → 60、derive 组件值 100 → 101
-  it('tokens.darkDerived：列出24个语义颜色与全部规则推导/待确认组件值（规则99、待确认79），每条带推导理由', () => {
+  it('tokens.darkDerived：列出24个语义颜色与全部规则推导/待确认组件值（规则105、待确认79），每条带推导理由', () => {
     const detail = item('tokens.darkDerived').detail!
     const rule = linePaths(detail, '[按规则推出] ')
     const unresolved = linePaths(detail, '[推不出] ')
@@ -159,7 +159,10 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     // 叮咚超市页新增 5 个按规则推出的组件夜间值（supermarket-*）
     const supermarketRules = rule.filter((p) => p.startsWith('supermarket-'))
     expect(supermarketRules).toHaveLength(5)
-    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(85 + couponRules.length + supermarketRules.length)
+    // 首页券弹窗新增 6 个按规则推出的组件夜间值（home-coupon-modal.*）
+    const homeCouponRules = rule.filter((p) => p.startsWith('home-coupon-modal.'))
+    expect(homeCouponRules).toHaveLength(6)
+    expect(rule.filter((p) => !isSemantic(p))).toHaveLength(85 + couponRules.length + supermarketRules.length + homeCouponRules.length)
     // 疯抢补充稿增加营销颜色/渐变，尚无夜间稿；逐项列为待负责人决定。
     expect(unresolved.filter((p) => !isSemantic(p))).toHaveLength(79)
     expect(unresolved).toEqual(expect.arrayContaining(['frenzy-product-card.compact-info-gradient', 'frenzy-section.chip-bg', 'frenzy-section.chip-text', 'frenzy-section.title-badge-bg', 'frenzy-section.wash', 'frenzy-section.warm-wash', 'frenzy-section.page-background', 'frenzy-section.panel-blue', 'frenzy-section.panel-countdown-bg', 'frenzy-section.panel-header-blue', 'frenzy-section.panel-header-wash', 'frenzy-section.panel-header-fade']))
@@ -167,7 +170,7 @@ describe('阶段 6 固定项（组件暗黑模式 D1）', () => {
     expect(rule).toEqual(expect.arrayContaining(['button.ranking-inset-shadow', 'search-ranking-card.action-bg', 'search-ranking-card.action-text', 'search-promotion-card.exchange-bg']))
     for (const line of detail.split('\n').filter((l) => l.startsWith('['))) expect(line.split('：').slice(2).join('：').length, line).toBeGreaterThan(20)
     expect(item('tokens.darkDerived').summary).toMatch(/语义颜色按规则推出 20 个、推不出 4 个/)
-    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 99 个、推不出 79 个/)
+    expect(item('tokens.darkDerived').summary).toMatch(/组件值按规则推出 105 个、推不出 79 个/)
   })
 
   // 评审修复 I2：分割线按规则取 #2D2D2D，夜间稿的 #515151 是反向证据。设计负责人 2026-10-14 决定分割线取 5 号色 #515151（依据业务页走查标注），
