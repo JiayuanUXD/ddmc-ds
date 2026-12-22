@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Button, OptionalPressable } from '@ddmc-ds/ui'
+import { Button, OptionalPressable, Tag } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { qualityChannelFeedDef } from './quality-channel-feed.contract.js'
 
@@ -91,17 +91,9 @@ export const qualityChannelFeedBlock = defineBlock({
                     maxWidth: vars.couponCard.amountWidth,
                   }}
                 >
-                  <span
-                    className="self-start type-standard-10 text-inverse"
-                    style={{
-                      backgroundColor: vars.color.brand.default,
-                      borderRadius: vars.radius['3'],
-                      paddingLeft: vars.space['4'],
-                      paddingRight: vars.space['4'],
-                    }}
-                  >
+                  <Tag variant="solid" color="green" size="14" className="self-start">
                     {item.channelTag}
-                  </span>
+                  </Tag>
                   <span className="type-header-14 text-primary">{item.highlightTitle}</span>
                   {item.bulletPoints.map((pt, idx) => (
                     <span key={idx} className="type-standard-10 text-secondary truncate">

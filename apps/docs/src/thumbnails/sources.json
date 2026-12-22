@@ -83,16 +83,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/address-select-sheet-default-chromium-darwin.png",
       "demoHash": "135e966959e903a700f2c45eafafe6fb528d561fbc8a26dea069e67539b0cad1",
-      "baselineHash": "b57bb9e2be09bf14bc920535760070f1147938ab9220a46eae3b8dbebd0644c6",
-      "pixelWidth": 562,
+      "baselineHash": "a5a9d4c859571c6a11e17324ef5b9da215b6f6a0ee75059784e75289b0336212",
+      "pixelWidth": 560,
       "pixelHeight": 594,
-      "webpHash": "776826fb2c5d0cbfbc4fd93741d5ce8022a54c91f61e964b6f92d96fae19710c",
+      "webpHash": "2688d9e2c7581bc407ef7df7d44c0a800695fb7f7e37cc89802665761a63fb59",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/address-select-sheet-default-dark-chromium-darwin.png",
-        "baselineHash": "58294b55ea5a3f11380cedcbdaeafd08bf60be477085dfa915937f4a415f5b9b",
-        "pixelWidth": 562,
+        "baselineHash": "fe577b2988b9d3fa1aa3fe8c022ec35620e201a13df2b02a224919592b2bfc89",
+        "pixelWidth": 560,
         "pixelHeight": 594,
-        "webpHash": "4c7cfe647ea6d86abfdacebb30215b05ffdf7bc35f40d5681b033037aebe33e8"
+        "webpHash": "0f1b8e5c56c3cbc85c525c96b4062571cbccb09e9e2f22f0c507f815a0d6fdfb"
       }
     },
     "AiButlerChat": {
@@ -118,13 +118,13 @@
       "baselineHash": "9c7da0fa709a9e65b7f01b47bc02f4db7a2d32eb2498963afebc25eb11016611",
       "pixelWidth": 1170,
       "pixelHeight": 321,
-      "webpHash": "0d640f6364ae28bbde3938fd200de7b404edeac5d20f99944570eddd16d1774b",
+      "webpHash": "ad09da668d3d9f9539f1b15c49bf6cb1d58752eb7693d8e9b124b859dbb37e0c",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/ai-butler-input-bar-default-dark-chromium-darwin.png",
-        "baselineHash": "03e8832b3eaa5398d3bd79d5854fc6baaac9bdd6d82300081691a34a74505565",
+        "baselineHash": "5a128be4eb8521a674afb18bb1ccb542fc691b88ba521e37828a31aa9234b14e",
         "pixelWidth": 1170,
         "pixelHeight": 321,
-        "webpHash": "0868e8acf1dc2888504e9e77858145d9227e8a9e2de831769310c6a74f1e454e"
+        "webpHash": "ab9cfd949fe3d805cf4f8408868cebd6a7caec5f1b04dec80eb3c0e02708d60c"
       }
     },
     "Badge": {
@@ -179,16 +179,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/cart-amount-detail-default-chromium-darwin.png",
       "demoHash": "eab3d99d80a14f1e2a450fe43ac5790215fda70fe506d519fe7c7758ce30c157",
-      "baselineHash": "3d1af6505f03f279163d53a0c1a67304092db0e3a7c86d9053383addd38e8924",
+      "baselineHash": "b9199f87a3121b9e69be8a1cf4bd05d335319a62c51efaede731f93e228c2cf0",
       "pixelWidth": 611,
       "pixelHeight": 594,
-      "webpHash": "bd8d6e46d86459ca02e75cafa9eb028d448735ea95ad67ea47cdc85c158cbe9e",
+      "webpHash": "bbe7dd306a28685dcd590484e340d46874e759e108055b3c18fb1475184c6aa9",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/cart-amount-detail-default-dark-chromium-darwin.png",
-        "baselineHash": "50bab6de388de086bb026c76ea4a629a5773ff78544db3020bc3f81997d02616",
+        "baselineHash": "70ff0d2c34dd6c6f05152a8c2de2849b3fcd6317388c9370f6b4016587036c6c",
         "pixelWidth": 611,
         "pixelHeight": 594,
-        "webpHash": "34a44b0b66acc809edfcf0a7d9b52c3af0f8aa311eb3d0935a60babffcb2078c"
+        "webpHash": "36435e4eae954f9a9c18f34f3c91ce5274786d0668e7e57ead17a70a15263d06"
       }
     },
     "CartBenefitCard": {
@@ -1347,16 +1347,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/mini-product-feed-default-chromium-darwin.png",
       "demoHash": "af7eb9eb25b68d25a53758c8280d3b988396cbe4b6285b956243b57f6a6dad0b",
-      "baselineHash": "75d96edc76d516feebb9a0fbfcf9e5cc9dd8dc50b35081dc319d081fe0beb91e",
+      "baselineHash": "5fda4cd091e82d3bff54d19508ba7cbb868d0da09c503f8135f5c5e555db3863",
       "pixelWidth": 331,
       "pixelHeight": 594,
-      "webpHash": "f17b1ce4700a997eff3b69f7ce028811d652c1c7953303c681d27af1118b6fc2",
+      "webpHash": "b2e6d9bbc0e2a6ed127685d249e9761b90c577d499f63809db530634d44b2299",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/mini-product-feed-default-dark-chromium-darwin.png",
-        "baselineHash": "cb081feee20f09d6258d551dea4aa36c64e4e632e2f02e695234aee85c360d0e",
+        "baselineHash": "a68e72fee01f1b6964fe8e3e4df43211dfbe77434c7236f6f66ca4384212de4d",
         "pixelWidth": 331,
         "pixelHeight": 594,
-        "webpHash": "3c2e2605ec944e229ebb4a112bc747ca782bc0356eff8c58ebf0e94f69542f4d"
+        "webpHash": "5b4dbe5935975e14e0a51dba2810d54f786bdd71c3d95f05ee5b6275f75aab21"
       }
     },
     "ModuleTitle": {
@@ -1795,16 +1795,16 @@
       "demo": "single",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/product-combo-section-single-chromium-darwin.png",
       "demoHash": "cfb1ec7d612c6c0c49a225815a8fe51919cb50dc2c50e0f2999d4335c66e58fe",
-      "baselineHash": "24fbb8f19a644ba37a03c510f30a0c8021a10c164ac20b08edbf43c7a9cb6019",
+      "baselineHash": "073b4d6b15ef1e793669f3e08444dcc9574479f2c4102122a0d2a40301ba3850",
       "pixelWidth": 905,
       "pixelHeight": 594,
-      "webpHash": "5189cac4302987bd5e44dead593e535749d65d5614838b5c5c3b5775fd368b00",
+      "webpHash": "f0390d86cac93d1586ec7e54a7926d4e9250076545362cdb4696f9c4d51525cc",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/product-combo-section-single-dark-chromium-darwin.png",
-        "baselineHash": "cc38391d206aac7651f09f2c6aa5e61d44a532e054fdcced8b1c22e18002aca3",
+        "baselineHash": "fc0952d384eac655ecf7c83d9e4be109ac911a21db396258a0a6e6738b883aa5",
         "pixelWidth": 905,
         "pixelHeight": 594,
-        "webpHash": "93f60d573dd0b83f9015b631db1a3f359015269d911cba9cd73f4c40126400f4"
+        "webpHash": "97372f1ab4e4b53c6c0fa5103bad412ef03813b0c3b09d24477a0cd9afffbdae"
       }
     },
     "ProductGallery": {
@@ -1939,16 +1939,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/profile-member-header-default-chromium-darwin.png",
       "demoHash": "077bf3124399a65974c3079e9a51fe2a47fabc1e507d63f5714af8f58feda26c",
-      "baselineHash": "cfe910fd402a7b8a0b2174d6e1e27a2990784549f41d9307724a7416815ec067",
+      "baselineHash": "1767162b7d3cfad60b81e88e530df9ecfb03ae2c1060257082f46eaeb9bb8415",
       "pixelWidth": 824,
       "pixelHeight": 594,
-      "webpHash": "2815b875ffb669cd662e3240c21b03657507fb996d3827620e284c9367e2f038",
+      "webpHash": "4391237039ddee5b5483e28a1838d801ea782aa43dda2e5b33da96461262aa89",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/profile-member-header-default-dark-chromium-darwin.png",
-        "baselineHash": "cf89c5a23f933e3d391414ef2057d93ccd13ce509b2e83280e72a5ca54f8ff02",
+        "baselineHash": "fda7f7b0b3850080d5c0479afd3344c6cc32add9f1c6267365b953e02ff2bcbb",
         "pixelWidth": 824,
         "pixelHeight": 594,
-        "webpHash": "b63e31cdc3aefe05a345b028e271fa28e58d565751dccf89902c9e88cf918e11"
+        "webpHash": "3127791afc269ba7dfe3b3c02c8b5162c31a43451c28d384808862321592cff3"
       }
     },
     "ProfileOrderBelt": {
@@ -2051,16 +2051,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/quality-channel-feed-default-chromium-darwin.png",
       "demoHash": "3a774a64dd40c39cd2223f07c242c9f7cff8e8cb048fd13c18765326dae8b79b",
-      "baselineHash": "02fa0d2728fd7a72af18891a1d63cdf3dd8a2d19b54f1295fdd41d57344c5daa",
+      "baselineHash": "9ce312d251f7583f69e8ed3ec81588669b6923d61bbc35cc6bbb046d04f0e090",
       "pixelWidth": 418,
       "pixelHeight": 594,
-      "webpHash": "47e75e8d2b5c6ea592d278cc1df06522d239374a1c93df21f0d4222033b2437b",
+      "webpHash": "e80340661bcb7ec92c6bdcb3ae51148c09ff11524e941ec1fd1444c9071b787e",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/quality-channel-feed-default-dark-chromium-darwin.png",
-        "baselineHash": "e26f58b9c8ec2b023dd5a0114f38c5e77aa0a6c2c8f5d1d87c73aac16c2c3054",
+        "baselineHash": "2c888125dd955646dc337b5f124c2ce599b91ee0f1cee99dbdc6d688af67cf22",
         "pixelWidth": 418,
         "pixelHeight": 594,
-        "webpHash": "e57cc1e12499a9d47e3e02010a3287926fc7cb5f25762d77a43fedd575c1a74b"
+        "webpHash": "8ea4be9e0b7f4159bc867cba173fe6064cfc41de85493d86517cfa7985a907a6"
       }
     },
     "QualityChannelHeader": {
@@ -2131,16 +2131,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/review-feed-list-default-chromium-darwin.png",
       "demoHash": "9c042c377f8d62bd3731626c9b078adb161efd6926ddbb879f973a9f6bb9c098",
-      "baselineHash": "7251c7a5705ca2d8a53c1a3b6b9260391d4ed018a639a3e25c29fec0e7cc2c9b",
+      "baselineHash": "d71d907211ec48f5aaeb83f35e7ba58652d1153077dab52b6ef5da7116848234",
       "pixelWidth": 439,
       "pixelHeight": 594,
-      "webpHash": "3443c88bcaafd42bbd06c5efe8aa32b21e7632a6b96181c56567712cc6c7749c",
+      "webpHash": "ace3026dec30a82aae49bea97296aaf96dd15b38b417223be6b6c250f0c3f3e5",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/review-feed-list-default-dark-chromium-darwin.png",
-        "baselineHash": "d04668d5a5345163d3a39ca6b268e2adc302a8f1acf559bc8d1a838a22a816fd",
+        "baselineHash": "61af56662e01343ed779d09f05a8f6461e47d1c5339eaa75c1cbd714994a60ac",
         "pixelWidth": 439,
         "pixelHeight": 594,
-        "webpHash": "25c44fb35b187a739f64acff5e9c3d1f1b89e59d64450bd90bac38447740721b"
+        "webpHash": "b11e4b8f97cb6f070226bbe83c8b7d73bac1ddc8f1ae2bacbc26e60432dba518"
       }
     },
     "ReviewFilterHeader": {
@@ -2491,16 +2491,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/sku-select-panel-default-chromium-darwin.png",
       "demoHash": "af0386b271632cde1e428821a49b39a76e53bb59256b9a6567aef9d62bec6ab1",
-      "baselineHash": "a8797efc3b1caa4bacce65c08369f21b3c8b5508ecbbd37f1cb90e06e44bf9b0",
+      "baselineHash": "d2f4f18326804928973f5f7f865f4b57f9d0ac5cc3fc23dd41913b287ff76a3f",
       "pixelWidth": 304,
       "pixelHeight": 594,
-      "webpHash": "3555bb7847b326d1c61e7bde8e8db883772acb50d466dcea5a46a92a7e6ea17d",
+      "webpHash": "92e8750901d48c826c42e7b77ee4e6a26b91138700923013ae5055fd8097d29d",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/sku-select-panel-default-dark-chromium-darwin.png",
-        "baselineHash": "dcfbf37f017665fe8e812881deffd4e7f50f5e1767be21276b63e6afe8fc93d1",
+        "baselineHash": "0e53a12471f6ad2fa15ed8da7dc178ad0d9b88c8e7d974fb9464bdd11055b0c9",
         "pixelWidth": 304,
         "pixelHeight": 594,
-        "webpHash": "633166b8219627c7dd9f865b7417427bfa168dc5cc28b0703e2dbf49c48ec98d"
+        "webpHash": "c459599d069eb80d0cf7bf8fad10bd901c9559b5b55d3d62220b8d3c8275beb7"
       }
     },
     "SoulRecipe": {
