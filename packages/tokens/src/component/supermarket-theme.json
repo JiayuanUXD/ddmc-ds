@@ -1,0 +1,15 @@
+{
+  "supermarket-theme": {
+    "cart-fill": {
+      "$type": "color",
+      "$value": "#FD840A",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页·加购按钮底色",
+          "provisional": true
+        }
+      },
+      "$description": "超市页加购按钮底色 #FD840A（Figma AJikPirZmrpaP59L6Gqhnn 27004:54888）。与 orange.500 色差 ΔE2000≈3.0，超过复用线；只在超市页覆盖购物车按钮的底色，是否做成按钮的正式变体待设计负责人决定。"
+    }
+  }
+}

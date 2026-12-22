@@ -111,6 +111,29 @@
       }
     },
     {
+      "id": "supermarket",
+      "title": "叮咚超市",
+      "brief": "做叮咚超市频道页：顶部是可以左右滑、也能点小商卡切换的头图轮播，下面是分类图标和两列商品；上滑后分类吸顶，底部导航中间是叮咚便利。",
+      "reference": "supermarket",
+      "expect": {
+        "template": "primary",
+        "mustUse": [
+          "SupermarketHeader",
+          "SupermarketHero",
+          "SupermarketCategories",
+          "SupermarketFeed"
+        ],
+        "mustNotUse": [
+          "CartSettleBar",
+          "HomeHeader"
+        ],
+        "blocks": {
+          "min": 4,
+          "max": 8
+        }
+      }
+    },
+    {
       "id": "checkout",
       "title": "确认订单",
       "brief": "做确认订单页：收货地址和送达时间，商品清单，会员卡，价格明细，底部支付栏；备注和送达时间都用半屏浮层选。",

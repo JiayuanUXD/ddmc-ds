@@ -1,0 +1,37 @@
+{
+  "supermarket-hero": {
+    "height": {
+      "$type": "dimension",
+      "$value": "320px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市头图·高度",
+          "provisional": true
+        }
+      },
+      "$description": "头图区域高 320（Figma AJikPirZmrpaP59L6Gqhnn 27004:54865）"
+    },
+    "card-width": {
+      "$type": "dimension",
+      "$value": "219px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市头图·小商卡宽",
+          "provisional": true
+        }
+      },
+      "$description": "头图上的小商卡宽 219（Figma AJikPirZmrpaP59L6Gqhnn 27004:54870）"
+    },
+    "card-image": {
+      "$type": "dimension",
+      "$value": "62px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市头图·小商卡图片边长",
+          "provisional": true
+        }
+      },
+      "$description": "小商卡左侧商品图 62×62（Figma AJikPirZmrpaP59L6Gqhnn 27004:54873）"
+    }
+  }
+}

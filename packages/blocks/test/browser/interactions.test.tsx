@@ -3,8 +3,11 @@
 // 这里用真实浏览器点击断言"点了之后界面真的变了"，不再靠 toast 冒充成功。
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
+import { userEvent } from 'vitest/browser'
 import { blocks, type BlockContext } from '../../src/index.js'
 import { categoryViewProps } from '../../src/category-view/category-view.contract.js'
+import { supermarketCategoriesProps } from '../../src/supermarket-categories/supermarket-categories.contract.js'
+import { supermarketHeroProps } from '../../src/supermarket-hero/supermarket-hero.contract.js'
 import { placeholderImage } from '@ddmc-ds/ui'
 
 /** 没有绑定任何事件时的 ctx（与 blocks.test.tsx 的 noHandlerCtx 一致） */
@@ -188,5 +191,100 @@ describe('DraftBlock：点击带 toastText 的按钮真的弹出轻提示', () =
     const screen = await render(<>{blocks.DraftBlock!.render(props, noHandlerCtx('draft-block-1'))}</>)
     await screen.getByRole('button', { name: '立即参与' }).click()
     await expect.poll(() => document.body.textContent ?? '').toContain('点击了草稿按钮')
+  })
+})
+
+describe('SupermarketHero：点后面的小商卡真的切换头图', () => {
+  const slide = (id: string, title: string) => ({
+    id,
+    title,
+    background: placeholderImage(title, 390, 320),
+    image: placeholderImage(title, 62, 62),
+    price: '19.9',
+    unit: '/份',
+  })
+  const heroProps = supermarketHeroProps.parse({ autoplay: false, slides: [slide('a', '第一款'), slide('b', '第二款')] })
+
+  const activeTitle = (container: HTMLElement) => container.querySelector('[data-part="supermarket-hero-cards"] [data-active="true"]')?.textContent
+
+  it('没接任何事件时只有「切换到…」是按钮；点后面那张会一直向前循环', async () => {
+    const screen = await render(<>{blocks.SupermarketHero!.render(heroProps, noHandlerCtx('supermarket-hero-1'))}</>)
+    const trackShift = () => screen.container.querySelector<HTMLElement>('[data-part="supermarket-hero-track"]')!.style.transform
+    expect(activeTitle(screen.container)).toContain('第一款')
+    expect(screen.container.querySelectorAll('button')).toHaveLength(1)
+
+    await screen.getByRole('button', { name: '切换到第二款' }).click()
+    await expect.poll(() => activeTitle(screen.container)).toContain('第二款')
+    const afterOne = trackShift()
+
+    await screen.getByRole('button', { name: '切换到第一款' }).click()
+    await expect.poll(() => activeTitle(screen.container)).toContain('第一款')
+    // 回到第一款是继续向左走，不是倒退回原位
+    expect(trackShift()).not.toBe(afterOne)
+    expect(trackShift()).toContain('-2')
+  })
+
+  it('键盘焦点停在小商卡上时不自动换，移出后继续轮播', async () => {
+    const props = supermarketHeroProps.parse({ autoplayInterval: 800, slides: [slide('a', '第一款'), slide('b', '第二款')] })
+    const screen = await render(<>{blocks.SupermarketHero!.render(props, noHandlerCtx('supermarket-hero-3'))}</>)
+    // 轨道只会往前走：两张时转两次标题会回到原样，要看轨道有没有动过
+    const trackShift = () => screen.container.querySelector<HTMLElement>('[data-part="supermarket-hero-track"]')!.style.transform
+    await userEvent.tab()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: '切换到第二款' }).element())
+    const atFocus = trackShift()
+
+    await new Promise((resolve) => setTimeout(resolve, 2000))
+    expect(trackShift()).toBe(atFocus)
+
+    ;(document.activeElement as HTMLElement).blur()
+    await expect.poll(trackShift, { timeout: 3000 }).not.toBe(atFocus)
+  })
+
+  it('在卡片一排向右滑：上一张从左边进来', async () => {
+    const screen = await render(<>{blocks.SupermarketHero!.render(heroProps, noHandlerCtx('supermarket-hero-2'))}</>)
+    const row = screen.container.querySelector<HTMLElement>('[data-part="supermarket-hero-cards"]')!
+    const fire = (type: string, clientX: number, buttons: number) =>
+      row.dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true, pointerId: 1, clientX, clientY: 10, buttons }))
+    fire('pointerdown', 40, 1)
+    fire('pointermove', 140, 1)
+    fire('pointerup', 140, 0)
+
+    await expect.poll(() => activeTitle(screen.container)).toContain('第二款')
+    // 轨道向右移一格（正数），而不是向左
+    expect(screen.container.querySelector<HTMLElement>('[data-part="supermarket-hero-track"]')!.style.transform).toContain('calc(1 *')
+  })
+})
+
+describe('SupermarketCategories：点分类后页面滚到吸顶位置', () => {
+  const categoriesProps = supermarketCategoriesProps.parse({
+    activeId: 'a',
+    items: [
+      { id: 'a', name: '分类一', image: placeholderImage('一', 96, 96) },
+      { id: 'b', name: '分类二', image: placeholderImage('二', 96, 96) },
+    ],
+  })
+
+  /** 页面骨架的最小替身：滚动区里依次是页头导航、分类图标、商品流 */
+  const page = (handler: BlockContext['handler']) => (
+    <div data-ddmc-template="primary">
+      <div data-part="primary-scroll-content" style={{ height: 400, overflowY: 'auto' }}>
+        <div data-part="supermarket-header-nav" style={{ height: 100 }} />
+        {blocks.SupermarketCategories!.render(categoriesProps, { id: 'supermarket-categories-1', emit: () => {}, handler })}
+        <div data-part="supermarket-feed" style={{ height: 800 }} />
+      </div>
+    </div>
+  )
+
+  it('滚到商品流顶部刚好贴住页头导航下沿', async () => {
+    const select = vi.fn()
+    const screen = await render(page((name) => (name === 'select' ? select : undefined)))
+    const scroller = screen.container.querySelector<HTMLElement>('[data-part="primary-scroll-content"]')!
+    const feed = screen.container.querySelector<HTMLElement>('[data-part="supermarket-feed"]')!
+    const feedTop = () => Math.round(feed.getBoundingClientRect().top - scroller.getBoundingClientRect().top)
+    expect(scroller.scrollTop).toBe(0)
+
+    await screen.getByRole('button', { name: '分类二' }).click()
+    expect(select).toHaveBeenCalledWith({ id: 'b' })
+    await expect.poll(feedTop).toBe(100)
   })
 })

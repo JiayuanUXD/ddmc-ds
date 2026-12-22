@@ -96,12 +96,13 @@ const BLOCK_NAMES = [
   'DeliveryTimeSheet',
   'OrderRemarkSheet',
   'CheckoutItemsSheet',
+  'SupermarketHeader', 'SupermarketHero', 'SupermarketCategories', 'SupermarketFeed', 'SupermarketFloating',
   'DraftBlock',
 ] as const
 
-describe('契约：全部 95 个楼层 + 5 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 100 个契约', () => {
-    expect(contracts).toHaveLength(100)
+describe('契约：全部 100 个楼层 + 5 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 105 个契约', () => {
+    expect(contracts).toHaveLength(105)
   })
 
   it('每个契约都带 jsonSchema', () => {
@@ -918,6 +919,7 @@ describe('楼层：事件全部未绑定时不渲染任何可交互控件（C4�
   const UNCONTROLLED_STATE_BLOCKS = new Map([
     ['CategoryView', 'test/browser/interactions.test.tsx 用真实点击断言选中项/列表/排序真的变了'],
     ['DraftBlock', 'test/browser/interactions.test.tsx 用真实点击断言带 toastText 的按钮弹出轻提示'],
+    ['SupermarketHero', 'test/browser/interactions.test.tsx 用真实点击断言点后面的小商卡真的切换到那一张'],
   ])
 
   it('参与守卫的楼层数与注册表一致（防止推导逻辑悄悄漏掉楼层）', () => {
