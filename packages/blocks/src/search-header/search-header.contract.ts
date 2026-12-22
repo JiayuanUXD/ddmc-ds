@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { searchAppearanceSchema } from '../search-appearance.js'
 import { blockDef } from '../define.js'
 import { cartItemSchema } from '../cart-item-group/cart-item-group.contract.js'
 import {
@@ -17,6 +18,10 @@ export const searchHeaderDef = blockDef({
   source: 'packages/blocks/src/search-header',
   slots: ['header', 'content'],
   props: z.object({
+    appearance: searchAppearanceSchema.default('plain').meta({label:'搜索头部样式'}),
+    headerImage: z.string().optional().meta({label:'活动头图地址',description:'业务图可覆盖默认设计示例图，与骨架共用同一值'}),
+    campaignLabel: z.string().default('冰淇淋囤货活动').meta({label:'活动名称'}),
+    videoSrc: z.string().optional().meta({label:'穹顶视频地址',description:'有真实媒体源时显示音量操作；不传则展示原稿静态素材'}),
     view: searchViewSchema.default('discovery').meta({ label: '页面状态' }),
     keyword: z.string().default('').meta({ label: '搜索词' }),
     layout: z.enum(['grid', 'list']).default('grid').meta({ label: '商品排布' }),
@@ -32,6 +37,7 @@ export const searchHeaderDef = blockDef({
     quantities: quantitiesSchema.default({}).meta({ label: '各商品件数' }),
   }),
   events: [
+    {name:'campaignPress',label:'进入穹顶活动'},
     { name: 'search', label: '提交搜索', payload: searchPayload },
     {
       name: 'keywordChange',
@@ -98,5 +104,8 @@ export const searchHeaderDef = blockDef({
       label: '单列结果头部',
       props: { view: 'results', keyword: '酸奶', layout: 'list', sort: { key: 'relevance', order: 'default' } },
     },
+    {name:'dome',label:'穹顶头部',props:{appearance:'dome',view:'mixed',keyword:'酸奶',sort:{key:'relevance',order:'default'}}},
+    {name:'campaign-light',label:'浅色活动头图',props:{appearance:'campaign-light',view:'mixed',keyword:'酸奶',sort:{key:'relevance',order:'default'}}},
+    {name:'campaign-dark',label:'深色活动头图',props:{appearance:'campaign-dark',view:'mixed',keyword:'酸奶',sort:{key:'relevance',order:'default'}}},
   ],
 })
