@@ -21,16 +21,16 @@
 /content/pages/customer-service/ @wanghua20
 /content/pages/frenzy-landing/   @yaoyingying
 /content/pages/full-discount/    @wanghua20
-/content/pages/green-card/       @liqian5241
+/content/pages/green-card/       @liqian01
 /content/pages/home/             @shenjiayi
 /content/pages/message-center/   @wanghua20
 /content/pages/new-arrivals/     @shenjiayi
 /content/pages/order-detail/     @zhanmengzhen
 /content/pages/order-list/       @zhanmengzhen
 /content/pages/pay-success/      @liutongyu
-/content/pages/product-detail/   @liqian5241
+/content/pages/product-detail/   @liqian01
 /content/pages/product-reviews/  @zhanmengzhen
-/content/pages/profile/          @liqian5241
+/content/pages/profile/          @liqian01
 /content/pages/quality-love/     @zhuqiumeng
 /content/pages/search/           @zhuqiumeng
 
@@ -185,63 +185,63 @@
 /packages/blocks/src/home-today-frenzy/ @shenjiayi
 /packages/blocks/src/new-arrivals-header/ @shenjiayi
 
-# @liqian5241（页面：green-card、product-detail、profile）
-/packages/biz/src/coupon-card/                       @liqian5241
-/packages/tokens/src/component/coupon-card.json      @liqian5241
-/packages/tokens/src/component/coupon-card.dark.json @liqian5241
-/packages/biz/src/ingredient-badge/                  @liqian5241
-/packages/tokens/src/component/ingredient-badge.json @liqian5241
-/packages/biz/src/member-badge/                  @liqian5241
-/packages/tokens/src/component/member-badge.json @liqian5241
-/packages/biz/src/product-info-list/                  @liqian5241
-/packages/tokens/src/component/product-info-list.json @liqian5241
-/packages/blocks/src/coupon-list/ @liqian5241
-/packages/blocks/src/faq/                    @liqian5241
-/packages/tokens/src/component/faq.json      @liqian5241
-/packages/tokens/src/component/faq.dark.json @liqian5241
-/packages/blocks/src/green-card-benefits/ @liqian5241
-/packages/blocks/src/green-card-header/ @liqian5241
-/packages/blocks/src/green-card-tab-bar/ @liqian5241
-/packages/blocks/src/ingredient-nutrition/                    @liqian5241
-/packages/tokens/src/component/ingredient-nutrition.json      @liqian5241
-/packages/tokens/src/component/ingredient-nutrition.dark.json @liqian5241
-/packages/blocks/src/mini-product-feed/ @liqian5241
-/packages/blocks/src/price-estimate/                    @liqian5241
-/packages/tokens/src/component/price-estimate.json      @liqian5241
-/packages/tokens/src/component/price-estimate.dark.json @liqian5241
-/packages/blocks/src/product-combo-section/ @liqian5241
-/packages/blocks/src/profile-ad-row/                    @liqian5241
-/packages/tokens/src/component/profile-ad-row.json      @liqian5241
-/packages/tokens/src/component/profile-ad-row.dark.json @liqian5241
-/packages/blocks/src/profile-benefit-bar/ @liqian5241
-/packages/blocks/src/profile-header/                    @liqian5241
-/packages/tokens/src/component/profile-header.json      @liqian5241
-/packages/tokens/src/component/profile-header.dark.json @liqian5241
-/packages/blocks/src/profile-member-header/ @liqian5241
-/packages/blocks/src/profile-order-belt/                    @liqian5241
-/packages/tokens/src/component/profile-order-belt.json      @liqian5241
-/packages/tokens/src/component/profile-order-belt.dark.json @liqian5241
-/packages/blocks/src/profile-service-grid/               @liqian5241
-/packages/tokens/src/component/profile-service-grid.json @liqian5241
-/packages/blocks/src/promo-activities/               @liqian5241
-/packages/tokens/src/component/promo-activities.json @liqian5241
-/packages/blocks/src/promo-bar/                    @liqian5241
-/packages/tokens/src/component/promo-bar.json      @liqian5241
-/packages/tokens/src/component/promo-bar.dark.json @liqian5241
-/packages/blocks/src/quality-traceability/                    @liqian5241
-/packages/tokens/src/component/quality-traceability.json      @liqian5241
-/packages/tokens/src/component/quality-traceability.dark.json @liqian5241
-/packages/blocks/src/review-area/                    @liqian5241
-/packages/tokens/src/component/review-area.json      @liqian5241
-/packages/tokens/src/component/review-area.dark.json @liqian5241
-/packages/blocks/src/rich-text-detail/ @liqian5241
-/packages/blocks/src/service-bar/                    @liqian5241
-/packages/tokens/src/component/service-bar.json      @liqian5241
-/packages/tokens/src/component/service-bar.dark.json @liqian5241
-/packages/blocks/src/sku-select-panel/ @liqian5241
-/packages/blocks/src/soul-recipe/                    @liqian5241
-/packages/tokens/src/component/soul-recipe.json      @liqian5241
-/packages/tokens/src/component/soul-recipe.dark.json @liqian5241
+# @liqian01（页面：green-card、product-detail、profile）
+/packages/biz/src/coupon-card/                       @liqian01
+/packages/tokens/src/component/coupon-card.json      @liqian01
+/packages/tokens/src/component/coupon-card.dark.json @liqian01
+/packages/biz/src/ingredient-badge/                  @liqian01
+/packages/tokens/src/component/ingredient-badge.json @liqian01
+/packages/biz/src/member-badge/                  @liqian01
+/packages/tokens/src/component/member-badge.json @liqian01
+/packages/biz/src/product-info-list/                  @liqian01
+/packages/tokens/src/component/product-info-list.json @liqian01
+/packages/blocks/src/coupon-list/ @liqian01
+/packages/blocks/src/faq/                    @liqian01
+/packages/tokens/src/component/faq.json      @liqian01
+/packages/tokens/src/component/faq.dark.json @liqian01
+/packages/blocks/src/green-card-benefits/ @liqian01
+/packages/blocks/src/green-card-header/ @liqian01
+/packages/blocks/src/green-card-tab-bar/ @liqian01
+/packages/blocks/src/ingredient-nutrition/                    @liqian01
+/packages/tokens/src/component/ingredient-nutrition.json      @liqian01
+/packages/tokens/src/component/ingredient-nutrition.dark.json @liqian01
+/packages/blocks/src/mini-product-feed/ @liqian01
+/packages/blocks/src/price-estimate/                    @liqian01
+/packages/tokens/src/component/price-estimate.json      @liqian01
+/packages/tokens/src/component/price-estimate.dark.json @liqian01
+/packages/blocks/src/product-combo-section/ @liqian01
+/packages/blocks/src/profile-ad-row/                    @liqian01
+/packages/tokens/src/component/profile-ad-row.json      @liqian01
+/packages/tokens/src/component/profile-ad-row.dark.json @liqian01
+/packages/blocks/src/profile-benefit-bar/ @liqian01
+/packages/blocks/src/profile-header/                    @liqian01
+/packages/tokens/src/component/profile-header.json      @liqian01
+/packages/tokens/src/component/profile-header.dark.json @liqian01
+/packages/blocks/src/profile-member-header/ @liqian01
+/packages/blocks/src/profile-order-belt/                    @liqian01
+/packages/tokens/src/component/profile-order-belt.json      @liqian01
+/packages/tokens/src/component/profile-order-belt.dark.json @liqian01
+/packages/blocks/src/profile-service-grid/               @liqian01
+/packages/tokens/src/component/profile-service-grid.json @liqian01
+/packages/blocks/src/promo-activities/               @liqian01
+/packages/tokens/src/component/promo-activities.json @liqian01
+/packages/blocks/src/promo-bar/                    @liqian01
+/packages/tokens/src/component/promo-bar.json      @liqian01
+/packages/tokens/src/component/promo-bar.dark.json @liqian01
+/packages/blocks/src/quality-traceability/                    @liqian01
+/packages/tokens/src/component/quality-traceability.json      @liqian01
+/packages/tokens/src/component/quality-traceability.dark.json @liqian01
+/packages/blocks/src/review-area/                    @liqian01
+/packages/tokens/src/component/review-area.json      @liqian01
+/packages/tokens/src/component/review-area.dark.json @liqian01
+/packages/blocks/src/rich-text-detail/ @liqian01
+/packages/blocks/src/service-bar/                    @liqian01
+/packages/tokens/src/component/service-bar.json      @liqian01
+/packages/tokens/src/component/service-bar.dark.json @liqian01
+/packages/blocks/src/sku-select-panel/ @liqian01
+/packages/blocks/src/soul-recipe/                    @liqian01
+/packages/tokens/src/component/soul-recipe.json      @liqian01
+/packages/tokens/src/component/soul-recipe.dark.json @liqian01
 
 # @zhanmengzhen（页面：address-select、order-detail、order-list、product-reviews）
 /packages/blocks/src/ad-slot/               @zhanmengzhen
@@ -281,75 +281,75 @@
 /packages/blocks/src/pay-success-header/ @liutongyu
 
 # —— 多页面共用楼层（归属至多个负责人账号，含对应组件变量）——
-/packages/blocks/src/bottom-action-bar/ @liqian5241 @zhanmengzhen
+/packages/blocks/src/bottom-action-bar/ @liqian01 @zhanmengzhen
 /packages/blocks/src/coupon-center-list/ @wanghua20 @zhuqiumeng
 /packages/blocks/src/page-notice/ @wanghua20 @zhanmengzhen
-/packages/blocks/src/product-gallery/                    @liqian5241 @zhuqiumeng
-/packages/tokens/src/component/product-gallery.json      @liqian5241 @zhuqiumeng
-/packages/tokens/src/component/product-gallery.dark.json @liqian5241 @zhuqiumeng
-/packages/blocks/src/product-summary/                    @liqian5241 @zhuqiumeng
-/packages/tokens/src/component/product-summary.json      @liqian5241 @zhuqiumeng
-/packages/tokens/src/component/product-summary.dark.json @liqian5241 @zhuqiumeng
+/packages/blocks/src/product-gallery/                    @liqian01 @zhuqiumeng
+/packages/tokens/src/component/product-gallery.json      @liqian01 @zhuqiumeng
+/packages/tokens/src/component/product-gallery.dark.json @liqian01 @zhuqiumeng
+/packages/blocks/src/product-summary/                    @liqian01 @zhuqiumeng
+/packages/tokens/src/component/product-summary.json      @liqian01 @zhuqiumeng
+/packages/tokens/src/component/product-summary.dark.json @liqian01 @zhuqiumeng
 /packages/blocks/src/product-waterfall/ @liutongyu @shenjiayi @wanghua20
-/packages/blocks/src/recommend-match-grid/ @liqian5241 @shenjiayi
+/packages/blocks/src/recommend-match-grid/ @liqian01 @shenjiayi
 
 # —— 多页面共用业务组件（packages/biz，归属至多个负责人账号）——
-/packages/biz/src/add-to-cart-bar/                  @liqian5241 @zhanmengzhen
-/packages/tokens/src/component/add-to-cart-bar.json @liqian5241 @zhanmengzhen
+/packages/biz/src/add-to-cart-bar/                  @liqian01 @zhanmengzhen
+/packages/tokens/src/component/add-to-cart-bar.json @liqian01 @zhanmengzhen
 /packages/biz/src/divider-title/                  @liutongyu @zhuqiumeng
 /packages/tokens/src/component/divider-title.json @liutongyu @zhuqiumeng
 /packages/biz/src/location-bar/                       @shenjiayi @wanghua20
 /packages/tokens/src/component/location-bar.json      @shenjiayi @wanghua20
 /packages/tokens/src/component/location-bar.dark.json @shenjiayi @wanghua20
-/packages/biz/src/mind-belt/                  @liqian5241 @zhuqiumeng
-/packages/tokens/src/component/mind-belt.json @liqian5241 @zhuqiumeng
-/packages/biz/src/price/                       @liqian5241 @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
-/packages/tokens/src/component/price.json      @liqian5241 @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
-/packages/tokens/src/component/price.dark.json @liqian5241 @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
+/packages/biz/src/mind-belt/                  @liqian01 @zhuqiumeng
+/packages/tokens/src/component/mind-belt.json @liqian01 @zhuqiumeng
+/packages/biz/src/price/                       @liqian01 @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
+/packages/tokens/src/component/price.json      @liqian01 @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
+/packages/tokens/src/component/price.dark.json @liqian01 @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
 /packages/biz/src/product-card/                       @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
 /packages/tokens/src/component/product-card.json      @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
 /packages/tokens/src/component/product-card.dark.json @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
 
 # —— 多页面共用基础组件（packages/ui，归属至多个负责人账号）——
-/packages/ui/src/badge/                   @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/badge.json @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
-/packages/ui/src/button/                        @liqian5241 @liutongyu @shenjiayi @wanghua20 @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/button.json      @liqian5241 @liutongyu @shenjiayi @wanghua20 @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/button.dark.json @liqian5241 @liutongyu @shenjiayi @wanghua20 @zhanmengzhen @zhuqiumeng
-/packages/ui/src/cart-button/                        @liqian5241 @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
-/packages/tokens/src/component/cart-button.json      @liqian5241 @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
-/packages/tokens/src/component/cart-button.dark.json @liqian5241 @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
-/packages/ui/src/home-indicator/                        @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/home-indicator.json      @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/home-indicator.dark.json @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
-/packages/ui/src/icon/                   @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/icon.json @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
-/packages/ui/src/nav-bar/                   @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/nav-bar.json @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/ui/src/badge/                   @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/badge.json @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/ui/src/button/                        @liqian01 @liutongyu @shenjiayi @wanghua20 @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/button.json      @liqian01 @liutongyu @shenjiayi @wanghua20 @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/button.dark.json @liqian01 @liutongyu @shenjiayi @wanghua20 @zhanmengzhen @zhuqiumeng
+/packages/ui/src/cart-button/                        @liqian01 @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
+/packages/tokens/src/component/cart-button.json      @liqian01 @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
+/packages/tokens/src/component/cart-button.dark.json @liqian01 @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
+/packages/ui/src/home-indicator/                        @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/home-indicator.json      @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/home-indicator.dark.json @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/ui/src/icon/                   @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/icon.json @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/ui/src/nav-bar/                   @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/nav-bar.json @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
 /packages/ui/src/notice-bar/                        @wanghua20 @zhanmengzhen
 /packages/tokens/src/component/notice-bar.json      @wanghua20 @zhanmengzhen
 /packages/tokens/src/component/notice-bar.dark.json @wanghua20 @zhanmengzhen
-/packages/ui/src/pressable/ @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
-/packages/ui/src/sheet/                        @liqian5241 @shenjiayi @wanghua20 @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/sheet.json      @liqian5241 @shenjiayi @wanghua20 @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/sheet.dark.json @liqian5241 @shenjiayi @wanghua20 @zhanmengzhen @zhuqiumeng
-/packages/ui/src/status-bar/                   @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/status-bar.json @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
-/packages/ui/src/tab-bar/                        @liqian5241 @shenjiayi @wanghua20
-/packages/tokens/src/component/tab-bar.json      @liqian5241 @shenjiayi @wanghua20
-/packages/tokens/src/component/tab-bar.dark.json @liqian5241 @shenjiayi @wanghua20
+/packages/ui/src/pressable/ @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/ui/src/sheet/                        @liqian01 @shenjiayi @wanghua20 @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/sheet.json      @liqian01 @shenjiayi @wanghua20 @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/sheet.dark.json @liqian01 @shenjiayi @wanghua20 @zhanmengzhen @zhuqiumeng
+/packages/ui/src/status-bar/                   @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/status-bar.json @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/ui/src/tab-bar/                        @liqian01 @shenjiayi @wanghua20
+/packages/tokens/src/component/tab-bar.json      @liqian01 @shenjiayi @wanghua20
+/packages/tokens/src/component/tab-bar.dark.json @liqian01 @shenjiayi @wanghua20
 /packages/ui/src/tabs/                        @zhanmengzhen @zhuqiumeng
 /packages/tokens/src/component/tabs.json      @zhanmengzhen @zhuqiumeng
 /packages/tokens/src/component/tabs.dark.json @zhanmengzhen @zhuqiumeng
-/packages/ui/src/tag/                        @liqian5241 @wanghua20 @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/tag.json      @liqian5241 @wanghua20 @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/tag.dark.json @liqian5241 @wanghua20 @zhanmengzhen @zhuqiumeng
+/packages/ui/src/tag/                        @liqian01 @wanghua20 @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/tag.json      @liqian01 @wanghua20 @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/tag.dark.json @liqian01 @wanghua20 @zhanmengzhen @zhuqiumeng
 /packages/ui/src/title-tag/                        @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
 /packages/tokens/src/component/title-tag.json      @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
 /packages/tokens/src/component/title-tag.dark.json @liutongyu @shenjiayi @wanghua20 @zhuqiumeng
-/packages/ui/src/toast/                        @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/toast.json      @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
-/packages/tokens/src/component/toast.dark.json @liqian5241 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/ui/src/toast/                        @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/toast.json      @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
+/packages/tokens/src/component/toast.dark.json @liqian01 @liutongyu @shenjiayi @wanghua20 @yaoyingying @zhanmengzhen @zhuqiumeng
 
 # —— 无页面引用的组件、楼层与遗留组件变量（@shenjiayi）——
 /packages/blocks/src/draft-block/ @shenjiayi
