@@ -1,0 +1,219 @@
+{
+  "home-coupon-modal": {
+    "width": {
+      "$type": "dimension",
+      "$value": "326px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·弹窗宽度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；弹窗宽度，仅作用于首页优惠券弹窗。"
+    },
+    "header-height": {
+      "$type": "dimension",
+      "$value": "90px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·常规头部高度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规头部高度，仅作用于首页优惠券弹窗。"
+    },
+    "list-max-height": {
+      "$type": "dimension",
+      "$value": "372px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·券组最大高度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；券组最大高度，仅作用于首页优惠券弹窗。"
+    },
+    "list-min-height": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·券组最小高度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；券组最小高度，仅作用于首页优惠券弹窗。"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·常规外圆角",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规外圆角，仅作用于首页优惠券弹窗。"
+    },
+    "mask": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.7)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·专用遮罩",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；专用遮罩，仅作用于首页优惠券弹窗。"
+    },
+    "background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF5758",
+          "position": 0.2764
+        },
+        {
+          "color": "#F43644",
+          "position": 0.9227
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·常规背景",
+          "provisional": true,
+          "angle": 177.09
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规背景，仅作用于首页优惠券弹窗。"
+    },
+    "skin-two-background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFECE9",
+          "position": 0
+        },
+        {
+          "color": "#FFB8B0",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·皮肤二背景",
+          "provisional": true,
+          "angle": 180
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；皮肤二背景，仅作用于首页优惠券弹窗。"
+    },
+    "highlight-button": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF3DF",
+          "position": 0
+        },
+        {
+          "color": "#FFF3DF",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·首券按钮",
+          "provisional": true,
+          "angle": 90
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；首券按钮，仅作用于首页优惠券弹窗。"
+    },
+    "title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "28px",
+        "lineHeight": "34px",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·标题",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；标题，仅作用于首页优惠券弹窗。"
+    },
+    "custom-title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "32px",
+        "lineHeight": "36px",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·自定义标题",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；自定义标题，仅作用于首页优惠券弹窗。"
+    },
+    "close-offset": {
+      "$type": "dimension",
+      "$value": "258px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·关闭按钮距中线偏移",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；关闭按钮距中线偏移，仅作用于首页优惠券弹窗。"
+    },
+    "background-overlay": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#EE0A3B",
+          "position": 0.0911
+        },
+        {
+          "color": "rgba(239, 61, 62, 0)",
+          "position": 0.631
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·叠加背景",
+          "provisional": true,
+          "angle": 249.04
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规背景，仅作用于首页优惠券弹窗。"
+    },
+    "clear": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·透明叠层",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；专用遮罩，仅作用于首页优惠券弹窗。"
+    },
+    "skin-two-header-height": {
+      "$type": "dimension",
+      "$value": "95px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·皮肤二头部高度",
+          "provisional": true
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规头部高度，仅作用于首页优惠券弹窗。"
+    }
+  }
+}
