@@ -41,7 +41,7 @@
       { "image": { "$asset": "goods/自有品牌/良芯匠人/02.jpg" }, "price": "7.8", "originalPrice": "16.9" },
       { "image": { "$asset": "goods/自有品牌/叮咚好食光/01.jpg" }, "price": "12.8", "originalPrice": "22.0" },
       { "image": { "$asset": "goods/自有品牌/叮咚好食光/03.jpg" }, "price": "15.8", "originalPrice": "28.0" },
-      { "image": { "$asset": "goods/宝妈严选/04.png" }, "price": "9.9", "originalPrice": "18.8" },
+      { "image": { "$asset": "goods/宝妈严选/04.jpg" }, "price": "9.9", "originalPrice": "18.8" },
       { "image": { "$asset": "goods/自有品牌/蔡长青/01.jpg" }, "price": "6.5", "originalPrice": "14.9" }
     ]
   },
@@ -53,7 +53,7 @@
         "price": "5.90",
         "unit": "/把",
         "benefitPoint": "叮咚基地｜当日采摘｜现摘现送",
-        "image": { "$asset": "goods/信息流商品图/1.png" },
+        "image": { "$asset": "goods/信息流商品图/1.jpg" },
         "mktTags": [{ "type": "green", "text": "今日达" }]
       },
       {
@@ -62,7 +62,7 @@
         "price": "29.90",
         "unit": "/盒",
         "benefitPoint": "乳山产地｜全批次检测",
-        "image": { "$asset": "goods/信息流商品图/4.png" },
+        "image": { "$asset": "goods/信息流商品图/4.jpg" },
         "mktTags": [{ "type": "low-price", "text": "近14天低价" }]
       },
       {
@@ -89,7 +89,7 @@
         "price": "19.90",
         "unit": "/盒",
         "benefitPoint": "天然牛乳｜无添加",
-        "image": { "$asset": "goods/宝妈严选/01.png" },
+        "image": { "$asset": "goods/宝妈严选/01.jpg" },
         "mktTags": [{ "type": "green", "text": "明日送达" }]
       },
       {
@@ -124,7 +124,7 @@
     "title": "超级品牌周",
     "subtitle": "爆款买一赠一",
     "products": [
-      { "id": "p1", "title": "鲜嫩茼蒿", "image": { "$asset": "goods/信息流商品图/1.png" }, "price": "5.90" },
+      { "id": "p1", "title": "鲜嫩茼蒿", "image": { "$asset": "goods/信息流商品图/1.jpg" }, "price": "5.90" },
       { "id": "p2", "title": "白馒头", "image": { "$asset": "goods/自有品牌/良芯匠人/01.jpg" }, "price": "12.80" },
       { "id": "p3", "title": "车厘子", "image": { "$asset": "goods/紫/车厘子01.jpg" }, "price": "38.80" }
     ]
@@ -135,7 +135,7 @@
     "products": [
       { "id": "s1", "title": "白馒头", "image": { "$asset": "goods/自有品牌/良芯匠人/01.jpg" }, "badge": "8.3折", "price": "12.80" },
       { "id": "s2", "title": "麻酱凉皮", "image": { "$asset": "goods/自有品牌/叮咚好食光/02.jpg" }, "badge": "2件惠", "price": "9.90" },
-      { "id": "s3", "title": "奶酪条", "image": { "$asset": "goods/宝妈严选/01.png" }, "badge": "8.3折", "price": "19.90" },
+      { "id": "s3", "title": "奶酪条", "image": { "$asset": "goods/宝妈严选/01.jpg" }, "badge": "8.3折", "price": "19.90" },
       { "id": "s4", "title": "车厘子", "image": { "$asset": "goods/紫/车厘子01.jpg" }, "badge": "叠券", "price": "38.80" }
     ]
   },

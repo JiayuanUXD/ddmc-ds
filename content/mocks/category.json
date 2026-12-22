@@ -182,7 +182,7 @@
         "price": "6.90",
         "unit": "/份",
         "image": {
-          "$asset": "goods/信息流商品图/1.png"
+          "$asset": "goods/信息流商品图/1.jpg"
         },
         "benefitPoint": "新鲜采摘｜无农残认证｜产地直发",
         "orderCount": "2.1万人已下单",
@@ -199,7 +199,7 @@
         "originPrice": "35.00",
         "unit": "/盒",
         "image": {
-          "$asset": "goods/信息流商品图/4.png"
+          "$asset": "goods/信息流商品图/4.jpg"
         },
         "benefitPoint": "野生捕捞｜鲜活直达｜高蛋白低脂",
         "orderCount": "2.1万人已下单",
@@ -372,8 +372,8 @@
       { "id": "bm1", "title": "元气森林气泡水白桃味 480ml", "image": { "$asset": "checkout/product-yuanqi-qipaoshui.png" }, "subText": "500+人一起买", "price": "5.50", "unit": "/瓶" },
       { "id": "bm2", "title": "崇明小葱 200g 现摘", "image": { "$asset": "cart/product-xiaocong.webp" }, "subText": "500+人一起买", "price": "3.90", "unit": "/把" },
       { "id": "bm3", "title": "海鲜捞汁（升级版本）500ml", "image": { "$asset": "cart/product-haoxian.jpg" }, "subText": "500+人一起买", "price": "19.90", "unit": "/瓶" },
-      { "id": "bm4", "title": "叮咚自产 鲜嫩茼蒿 300g", "image": { "$asset": "goods/信息流商品图/1.png" }, "subText": "400+人一起买", "price": "5.90", "unit": "/把" },
-      { "id": "bm5", "title": "乳山 鲜活带壳生蚝 6只", "image": { "$asset": "goods/信息流商品图/4.png" }, "subText": "600+人一起买", "price": "29.90", "unit": "/盒" },
+      { "id": "bm4", "title": "叮咚自产 鲜嫩茼蒿 300g", "image": { "$asset": "goods/信息流商品图/1.jpg" }, "subText": "400+人一起买", "price": "5.90", "unit": "/把" },
+      { "id": "bm5", "title": "乳山 鲜活带壳生蚝 6只", "image": { "$asset": "goods/信息流商品图/4.jpg" }, "subText": "600+人一起买", "price": "29.90", "unit": "/盒" },
       { "id": "bm6", "title": "智利进口 特大车厘子 500g", "image": { "$asset": "goods/紫/车厘子01.jpg" }, "subText": "300+人一起买", "price": "38.80", "unit": "/盒" }
     ]
   }

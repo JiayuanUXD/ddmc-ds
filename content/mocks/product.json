@@ -215,8 +215,8 @@
       { "id": "as1", "title": "元气森林气泡水白桃味 480ml", "image": { "$asset": "checkout/product-yuanqi-qipaoshui.png" }, "tags": ["明日送达", "特惠"], "price": "5.50", "unit": "/瓶" },
       { "id": "as2", "title": "崇明小葱 200g 现摘", "image": { "$asset": "cart/product-xiaocong.webp" }, "tags": ["明日送达", "特惠"], "price": "3.90", "unit": "/把" },
       { "id": "as3", "title": "海鲜捞汁（升级版本）500ml", "image": { "$asset": "cart/product-haoxian.jpg" }, "tags": ["明日送达", "特惠"], "price": "19.90", "unit": "/瓶" },
-      { "id": "as4", "title": "叮咚自产 鲜嫩茼蒿 300g", "image": { "$asset": "goods/信息流商品图/1.png" }, "tags": ["明日送达"], "price": "5.90", "unit": "/把" },
-      { "id": "as5", "title": "乳山 鲜活带壳生蚝 6只", "image": { "$asset": "goods/信息流商品图/4.png" }, "tags": ["特惠"], "price": "29.90", "unit": "/盒" },
+      { "id": "as4", "title": "叮咚自产 鲜嫩茼蒿 300g", "image": { "$asset": "goods/信息流商品图/1.jpg" }, "tags": ["明日送达"], "price": "5.90", "unit": "/把" },
+      { "id": "as5", "title": "乳山 鲜活带壳生蚝 6只", "image": { "$asset": "goods/信息流商品图/4.jpg" }, "tags": ["特惠"], "price": "29.90", "unit": "/盒" },
       { "id": "as6", "title": "智利进口 特大车厘子 500g", "image": { "$asset": "goods/紫/车厘子01.jpg" }, "tags": ["明日送达"], "price": "38.80", "unit": "/盒" }
     ]
   },

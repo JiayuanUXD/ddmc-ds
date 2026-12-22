@@ -703,8 +703,8 @@ describe.each([
   })
 
   // D5 评审 I1 的守卫：组件运行时按设计变量路径拼变量名（resolveTokenVar），提单页订单商品的标签（order-item-corridor 的 Tag tone）就是一例。
-  // 这些变量必须留在导出页里——现在每页 JS 带着整份 vars 映射，设计变量名都以 var(--x) 字面出现，碰巧都不会被删；所以再模拟一次
-  // 「vars 映射被摇树、JS 里的 var(--x) 字符串都不在了」重剪一遍，按路径解析的变量仍要全部留下（只靠路径换算才留得住的，提单页有价格明细标签的描边）
+  // 这些变量必须留在导出页里——页面 JS 里还有本页用到的那部分 vars 映射，有些名字会以 var(--x) 字面出现、碰巧不被删；所以再模拟一次
+  // 「JS 里的 var(--x) 字符串都不在了」重剪一遍，按路径解析的变量仍要全部留下（只靠路径换算才留得住的，提单页有价格明细标签的描边）
   it.runIf(id === 'checkout')('按设计变量路径解析的变量（订单商品标签的 tone）都在路径换算的结果里、导出页里有声明；JS 里的 var(--x) 都去掉再剪一遍也全部留下', () => {
     const html = readFileSync(result.file, 'utf8')
     const corridor = tagToneVariables()
@@ -723,7 +723,8 @@ describe.each([
     const tagVariables = [...corridor, ...tagToneVariables('checkout-price-detail')]
     const declaredAfter = new Set(customPropertyDeclarations([...repruned.html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n')).map((d) => d.name))
     expect(tagVariables.filter((name) => !declaredAfter.has(name)), '标签 tone 用到、重剪之后没有声明的').toEqual([])
-    expect(repruned.report.removed.length, '前提：模拟摇树之后确实删得多了（这条守卫不是空转）').toBeGreaterThan(result.cssVariables.removed.length)
+    // repruned 的 removed 只数在导出页上又多删掉的：大于 0 说明去掉 var(--x) 字符串确实让一些声明没了依靠
+    expect(repruned.report.removed.length, '前提：模拟摇树之后又删掉了一些（这条守卫不是空转）').toBeGreaterThan(0)
   })
 
   it('全页没有缺失图标标记（零个 data-ddmc-icon-missing）', async () => {
