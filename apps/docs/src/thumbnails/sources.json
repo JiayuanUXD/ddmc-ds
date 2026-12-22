@@ -387,16 +387,16 @@
       "demo": "default",
       "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/cart-recommendations-default-chromium-darwin.png",
       "demoHash": "077194b15cb29764450d0d07e8c1a1b4eabbecc6750c0aea81a204f8ae0c68c3",
-      "baselineHash": "05bc11455521c61519bb8d68affa7b872bbdd895aa388cdf3b8f357f2e3716f3",
+      "baselineHash": "ab492d128abcd2f80d2a22211b0d142c86701f300ad6437a32bfbb7ceb5309d8",
       "pixelWidth": 306,
       "pixelHeight": 594,
-      "webpHash": "eebd6f4859b27cf9a44f5d70742ba1b669e436b2cb4e303bb0363a0acd652828",
+      "webpHash": "5ae1ab2b9dec8e3b746044bb4882d86a2c1ff8767751e5f389e8dfd54a8eaaf9",
       "dark": {
         "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/cart-recommendations-default-dark-chromium-darwin.png",
-        "baselineHash": "e6daf060875d1f2a0ea219bf2dbd9e1fad1cb0814868ecd2d8585dfe513f17b6",
+        "baselineHash": "504efd666fe2f22b3463f8ed6accf879009a6271e1facfb2cdfa62d013d25ba1",
         "pixelWidth": 306,
         "pixelHeight": 594,
-        "webpHash": "c16a7ca57e33835ebae27733d98dc85d1c04c0fd354d392f45b9d36e6e36f786"
+        "webpHash": "385eae3cbae831fc37b7374e15cdc40349f3e06a35536a144b5c28d373157bf0"
       }
     },
     "CartSettleBar": {
@@ -1395,16 +1395,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/new-arrivals-header-default-chromium-darwin.png",
       "demoHash": "9f0aacafae98dbd6a297176b917c98a51860bbf6285cbd1ac1b768c12f526922",
-      "baselineHash": "1b1bc9819f740643375ed42c77cb19685c367771be5864bf9d73cb077b0a0aee",
+      "baselineHash": "789ccae82c3bb4766fdec12b6c8ef0a81a7787efbee195dbf0f713c1ae228e91",
       "pixelWidth": 360,
       "pixelHeight": 594,
-      "webpHash": "7fe4fdcda8083813561e037c0a85460647734ace40dc759080bf6c3a959a803d",
+      "webpHash": "b1877b3115ebf58b9df4024d21bd4d197c0b896dfd604826893b71b97b396c7a",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/new-arrivals-header-default-dark-chromium-darwin.png",
-        "baselineHash": "49cfc651d6d94407bc44e283245d191d57cca263d385dc7d72ea8506ecdc2a94",
+        "baselineHash": "670145d4a9b74054bace0276a60aba5ec42eef4b9ace0908ff4f9a2296d347f3",
         "pixelWidth": 360,
         "pixelHeight": 594,
-        "webpHash": "e3cd37474c4b2554e509558e679168c788ccc7e566dbd8c0447d547e6db1a3fc"
+        "webpHash": "058b024a1ac15c01992187fe0519a16c42574c5527303fdc186822930e1339ae"
       }
     },
     "NoticeBar": {

@@ -23,16 +23,15 @@ export function DividerTitle({
   onPress,
 }: DividerTitleProps) {
   const markers = componentMarkers(dividerTitleMeta)
-  const dt = vars.dividerTitle
   const compact = size === 'compact'
-  const height = compact ? dt.compactHeight : dt.height
-  const lineTop = compact ? dt.compactLineTop : dt.lineTop
-  const diamondTop = compact ? dt.compactDiamondTop : dt.diamondTop
-  const lineDiamondGapLeft = compact ? dt.compactLineDiamondGapLeft : dt.lineDiamondGapLeft
-  const diamondTextGapLeft = compact ? dt.compactDiamondTextGapLeft : dt.diamondTextGapLeft
-  const diamondTextGapRight = compact ? dt.compactDiamondTextGapRight : dt.diamondTextGapRight
-  const lineDiamondGapRight = compact ? dt.compactLineDiamondGapRight : dt.lineDiamondGapRight
-  const titleText = compact ? dt.compactTitleText : dt.titleText
+  const height = compact ? vars.dividerTitle.compactHeight : vars.dividerTitle.height
+  const lineTop = compact ? vars.dividerTitle.compactLineTop : vars.dividerTitle.lineTop
+  const diamondTop = compact ? vars.dividerTitle.compactDiamondTop : vars.dividerTitle.diamondTop
+  const lineDiamondGapLeft = compact ? vars.dividerTitle.compactLineDiamondGapLeft : vars.dividerTitle.lineDiamondGapLeft
+  const diamondTextGapLeft = compact ? vars.dividerTitle.compactDiamondTextGapLeft : vars.dividerTitle.diamondTextGapLeft
+  const diamondTextGapRight = compact ? vars.dividerTitle.compactDiamondTextGapRight : vars.dividerTitle.diamondTextGapRight
+  const lineDiamondGapRight = compact ? vars.dividerTitle.compactLineDiamondGapRight : vars.dividerTitle.lineDiamondGapRight
+  const titleText = compact ? vars.dividerTitle.compactTitleText : vars.dividerTitle.titleText
 
   return (
     <div {...markers} className="flex w-full">
