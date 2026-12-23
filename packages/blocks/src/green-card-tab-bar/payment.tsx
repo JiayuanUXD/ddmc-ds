@@ -156,7 +156,7 @@ export function Payment({
                     ) : (
                       <span aria-hidden className={'gc-logo logo-' + name} />
                     )}
-                    <span className="flex flex-col type-header-11" style={{ gap: 3 }}>
+                    <span className="flex flex-col type-header-11" style={{ gap: vars.space['3'] }}>
                       <span className="flex items-center">
                         {name === '开卡奖励券' && (
                           <span style={{ color: vars.profileHeader.statusColor }}>
@@ -185,7 +185,7 @@ export function Payment({
                 className="relative flex items-center type-header-12 shrink-0"
                 style={{
                   flexBasis: 165,
-                  height: 36,
+                  height: vars.size['36'],
                   padding: vars.space['9'],
                   borderRadius: vars.radius['9'],
                   background: method === m ? vars.color.brand.subtle : vars.color.bg.page,
@@ -200,7 +200,7 @@ export function Payment({
                     本单立减10–30元
                   </span>
                 )}
-                {i===2 ? <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style={{marginRight:6}}><path fill="#14c600" d="M12 2C5.9 2 1 6 1 11c0 3 1.8 5.7 4.3 7.3l-.8 3.4 4-2.2c1.1.3 2.3.5 3.5.5 6.1 0 11-4 11-9 0-1.2-.3-2.3-.8-3.4l-12 7.1c-.5.3-1 .1-1.2-.3L6 9.8c-.2-.4.1-.6.4-.4l3.8 2.1 11.2-5C19.5 3.7 16 2 12 2z"/></svg> : <span aria-hidden className={'gc-method method-' + i} />}
+                {i===2 ? <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style={{marginRight:vars.space['6']}}><path fill="#14c600" d="M12 2C5.9 2 1 6 1 11c0 3 1.8 5.7 4.3 7.3l-.8 3.4 4-2.2c1.1.3 2.3.5 3.5.5 6.1 0 11-4 11-9 0-1.2-.3-2.3-.8-3.4l-12 7.1c-.5.3-1 .1-1.2-.3L6 9.8c-.2-.4.1-.6.4-.4l3.8 2.1 11.2-5C19.5 3.7 16 2 12 2z"/></svg> : <span aria-hidden className={'gc-method method-' + i} />}
                 {m}
                 <span
                   className="ml-auto flex items-center justify-center"

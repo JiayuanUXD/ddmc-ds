@@ -53,7 +53,7 @@ export function Account({ back, renew, jump }: { back: () => void; renew: () => 
             <div className="flex items-center type-header-16" style={{ gap: vars.space['5'] }}>
               浦东俞飞鸿
               <span style={{ color: vars.profileHeader.statusColor }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffdf91" d="M1 7l6 2 5-6 5 6 6-2-2 13H3z"/><path fill="#008c49" d="M7 11h3l2 4 4-5h3l-7 9h-2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffdf91" d="M1 7l6 2 5-6 5 6 6-2-2 13H3z"/><path fill="var(--color-member-default)" d="M7 11h3l2 4 4-5h3l-7 9h-2z"/></svg>
               </span>
             </div>
             <div className="type-standard-12" style={{ marginTop: vars.space['6'], color: vars.color.member.gold }}>

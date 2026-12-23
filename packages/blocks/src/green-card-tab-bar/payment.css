@@ -5,82 +5,82 @@
   border-radius: var(--radius-16) var(--radius-16) 0 0;
 }
 .gc-pay {
-  padding: 10px 12px 37px !important;
-  gap: 10px !important;
+  padding: var(--space-10) var(--space-12) 37px !important;
+  gap: var(--space-10) !important;
 }
 .gc-pay > button {
   line-height: 18px;
 }
 .gc-pay > div:nth-child(2),
 .gc-pay > div:nth-child(4) > div {
-  margin-right: -12px;
-  padding-right: 12px;
+  margin-right: calc(-1 * var(--space-12));
+  padding-right: var(--space-12);
 }
 .gc-pay > div:nth-child(2) > button {
-  border: 0.5px solid #ffc655 !important;
-  padding: 14px 8px 9px !important;
-  gap: 4px !important;
+  border: 0.5px solid var(--color-status-warning-border) !important;
+  padding: var(--space-14) var(--space-8) 9px !important;
+  gap: var(--space-4) !important;
 }
 .gc-pay > div:nth-child(2) > button[aria-pressed='true'] {
-  background: linear-gradient(135deg, #fff1ca, #f2cf7c) !important;
+  background: linear-gradient(135deg, var(--color-status-warning-subtle), #f2cf7c) !important;
   color: #56321c;
 }
 .gc-pay > div:nth-child(2) > button > span:last-child {
-  padding: 3px 6px !important;
+  padding: var(--space-3) var(--space-6) !important;
   line-height: 14px;
 }
 .gc-pay s {
   font-weight: 400;
-  color: #0005;
+  color: var(--color-bg-mask);
 }
 .gc-pay .absolute.left-0 {
-  height: 16px;
+  height: var(--size-16);
   line-height: 16px;
-  padding: 0 6px !important;
+  padding: 0 var(--space-6) !important;
   white-space: nowrap;
 }
 .gc-gifts {
   position: relative;
-  margin-top: 2px;
-  gap: 8px !important;
-  background: linear-gradient(115deg, #fff9ec, #fff3d7) !important;
-  border-radius: 9px !important;
+  margin-top: var(--space-2);
+  gap: var(--space-8) !important;
+  background: linear-gradient(115deg, var(--color-bg-brand-subtle), #fff3d7) !important;
+  border-radius: var(--radius-9) !important;
 }
 .gc-gifts:before {
   content: '';
   position: absolute;
-  top: -6px;
+  top: calc(-1 * var(--space-6));
   left: 44px;
   border: solid transparent;
   border-width: 0 10px 7px;
-  border-bottom-color: #fff8e7;
+  border-bottom-color: var(--color-status-warning-subtle);
 }
 .gc-gifts h3 {
   line-height: 18px;
 }
 .gc-gifts > div {
-  margin-right: -9px;
-  padding-right: 9px;
+  margin-right: calc(-1 * var(--space-9));
+  padding-right: var(--space-9);
 }
 .gc-gifts > div > div {
-  border: 0.5px solid #ffd571 !important;
-  color: #333;
+  border: 0.5px solid var(--color-status-warning-border) !important;
+  color: var(--color-text-secondary);
 }
 .gc-reward {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-left: -6px;
+  margin-left: calc(-1 * var(--space-6));
   width: 59px;
   height: 58px;
-  background: linear-gradient(120deg, #fff5ce, #ffebb8);
+  background: linear-gradient(120deg, var(--color-status-warning-subtle), #ffebb8);
   color: #99582c;
   font-size: 9px;
 }
 .gc-logo {
-  width: 46px;
-  height: 46px;
+  width: var(--size-44);
+  height: var(--size-44);
   background: url('./rewards.png') -39px -320px/396px 608px no-repeat;
 }
 .logo-喜马拉雅 {
@@ -88,53 +88,53 @@
 }
 .logo-叮咚买菜,
 .logo-绿卡专享券 {
-  height: 28px;
+  height: var(--size-28);
   background-position: -205px -236px;
 }
 .gc-pay > div:nth-child(4) {
-  margin-top: 4px;
+  margin-top: var(--space-4);
 }
 .gc-pay > div:nth-child(4) > div {
-  padding-top: 10px !important;
+  padding-top: var(--space-10) !important;
 }
 .gc-pay > div:nth-child(5) {
-  padding-top: 7px !important;
+  padding-top: var(--space-6) !important;
 }
 .gc-pay > div:nth-child(5) > button {
-  height: 40px;
-  margin-top: 10px !important;
-  padding-right: 22px !important;
+  height: var(--size-42);
+  margin-top: var(--space-10) !important;
+  padding-right: var(--space-24) !important;
   font-size: 15px;
 }
 .gc-pay .gc-total {
-  height: 40px;
-  padding: 7px 0 0 18px !important;
-  border-radius: 20px 0 0 20px !important;
+  height: var(--size-42);
+  padding: var(--space-6) 0 0 var(--space-18) !important;
+  border-radius: var(--radius-16) 0 0 20px !important;
   width: 73% !important;
   background: linear-gradient(105deg, #065a57, #073938) !important;
   clip-path: path('M0 0 H257 C232 0 244 40 214 40 H0Z');
 }
 .gc-total s {
-  color: #fffb;
+  color: var(--color-text-inverse);
 }
 .gc-pay input {
   appearance: none;
-  width: 12px;
-  height: 12px;
+  width: var(--size-12);
+  height: var(--size-12);
   border-radius: 50%;
-  border: 1px solid #ccc;
-  margin-right: 4px;
+  border: 1px solid var(--color-border-button);
+  margin-right: var(--space-4);
 }
 .gc-pay input:checked {
   background: var(--color-brand-default);
   box-shadow: inset 0 0 0 2px white;
 }
 .gc-method {
-  width: 16px;
-  height: 16px;
-  margin-right: 6px;
+  width: var(--size-16);
+  height: var(--size-16);
+  margin-right: var(--space-6);
   background: url('./rewards.png') -32px -430px/396px 608px no-repeat;
-  border-radius: 3px;
+  border-radius: var(--radius-3);
 }
 .gc-method.method-1 {
   background-position: -204px -430px;
@@ -149,23 +149,23 @@
   z-index: 1;
 }
 .gc-pay > div:nth-child(5) > button {
-  margin-top: 14px !important;
+  margin-top: var(--space-14) !important;
 }
 .gc-pay > div:nth-child(2) > button s {
-  margin-left: -4px;
+  margin-left: calc(-1 * var(--space-4));
 }
 .gc-pay > div:nth-child(2) > button > span:nth-last-child(2) {
   display: flex;
   align-items: baseline;
-  gap: 1px;
+  gap: var(--space-1);
 }
 .gc-pay > div:nth-child(2) > button > span:nth-last-child(2) s {
-  margin-left: 4px;
+  margin-left: var(--space-4);
 }
-.gc-list-rank>div,.gc-list-rank>div>div{display:flex;width:100%;align-items:center;height:20px}
-.gc-list-rank>div>div>img:first-child{width:24px;height:20px}
+.gc-list-rank>div,.gc-list-rank>div>div{display:flex;width:100%;align-items:center;height:var(--size-20)}
+.gc-list-rank>div>div>img:first-child{width:var(--size-24);height:var(--size-20)}
 .gc-list-rank>div>div>img:last-child{margin-left:auto}
-.gc-price-row .gc-star,.gc-price-row .gc-new{display:inline-flex;align-items:center;justify-content:center;vertical-align:2px;border-radius:3px;height:14px;line-height:1;padding:0 3px}
-.gc-price-row .gc-star{vertical-align:0;background:#e4f8eb;font-weight:600}
-.gc-price-row .gc-chip{font-size:11px;background:#fff7f6;line-height:16px}
+.gc-price-row .gc-star,.gc-price-row .gc-new{display:inline-flex;align-items:center;justify-content:center;vertical-align:2px;border-radius:var(--radius-3);height:var(--size-14);line-height:1;padding:0 var(--space-3)}
+.gc-price-row .gc-star{vertical-align:0;background:var(--color-bg-brand-subtle);font-weight:600}
+.gc-price-row .gc-chip{font-size:11px;background:var(--color-bg-page);line-height:16px}
 .gc-price-row .gc-chip:first-of-type{background:transparent}

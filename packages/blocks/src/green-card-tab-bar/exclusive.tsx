@@ -23,7 +23,7 @@ export function Exclusive({
     >
       <div style={{ flexShrink:0,background: "#0d2b2b", color: vars.profileHeader.statusColor }}>
         <StatusBar density="compact" theme="light" />
-        <div className="flex items-center justify-between type-header-16" style={{ height: 42, paddingInline: 10 }}>
+        <div className="flex items-center justify-between type-header-16" style={{ height: vars.size['42'], paddingInline: vars.space['10'] }}>
           <button aria-label="返回" onClick={cart ? () => setCart(false) : back}>
             <Icon name="Left 2" size={24} />
           </button>
@@ -33,7 +33,7 @@ export function Exclusive({
           </button>
         </div>
         {!cart && (
-          <div className="flex items-center justify-between type-header-14" style={{ height: 46, paddingInline: 12 }}>
+          <div className="flex items-center justify-between type-header-14" style={{ height: vars.size['44'], paddingInline: vars.space['12'] }}>
             {groups.map((g, i) => (
               <button
                 key={g}
@@ -43,8 +43,8 @@ export function Exclusive({
                     ? {
                         background: vars.profileHeader.statusColor,
                         color: vars.greenCardHeader.badgeInk,
-                        borderRadius: 20,
-                        padding: '2px 9px',
+                        borderRadius: vars.radius['16'],
+                        padding: 'var(--space-2) 9px',
                       }
                     : {}
                 }
@@ -56,9 +56,9 @@ export function Exclusive({
           </div>
         )}
       </div>
-      <div key={String(group) + String(cart)} className="overflow-y-auto" style={{ paddingInline: 12 }}>
+      <div key={String(group) + String(cart)} className="overflow-y-auto" style={{ paddingInline: vars.space['12'] }}>
         {!items.length && (
-          <div className="text-center text-tertiary" style={{ padding: 32 }}>
+          <div className="text-center text-tertiary" style={{ padding: vars.space['32'] }}>
             暂无专享商品
           </div>
         )}
@@ -70,7 +70,7 @@ export function Exclusive({
             <article
               key={p.id}
               className="gc-price-row flex type-standard-11"
-              style={{ padding: '10px 6px 12px 0', gap: 9, borderBottom: '1px solid ' + vars.color.border.divider }}
+              style={{ padding: 'var(--space-10) 6px 12px 0', gap: vars.space['9'], borderBottom: '1px solid ' + vars.color.border.divider }}
             >
               <div className="relative shrink-0" style={{ width: 90 }}>
                 <img src={p.image} alt="" style={{ width: 90, height: 90, objectFit: 'contain' }} />
@@ -79,19 +79,19 @@ export function Exclusive({
                     className="absolute top-0 right-0 text-inverse type-header-10"
                     style={{
                       background: vars.orderItemCorridor.temperatureTagGradient,
-                      paddingInline: 4,
-                      borderRadius: 3,
+                      paddingInline: vars.space['4'],
+                      borderRadius: vars.radius['3'],
                     }}
                   >
                     冷鲜
                   </span>
                 )}
               </div>
-              <div className="flex flex-col flex-1" style={{ gap: 6, color: vars.color.brand.default }}>
+              <div className="flex flex-col flex-1" style={{ gap: vars.space['6'], color: vars.color.brand.default }}>
                 <div className="type-standard-14 text-primary">
                   <span
                     className="gc-new type-header-10 text-inverse"
-                    style={{ background: vars.color.status.error, borderRadius: 3, padding: '1px 3px' }}
+                    style={{ background: vars.color.status.error, borderRadius: vars.radius['3'], padding: 'var(--space-1) 3px' }}
                   >
                     新品
                   </span>{' '}

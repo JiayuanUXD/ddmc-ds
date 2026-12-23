@@ -100,7 +100,7 @@ function GreenCardFooter({
 
   return (
     <>
-      {cmsPage && <section aria-label={activeTab === 'day' ? '会员日' : '省钱账单'} className="absolute inset-0 bg-card" style={{zIndex:vars.z.dropdown,paddingTop:vars.layout.safeArea.top}}><button type="button" aria-label="返回绿卡首页" className="flex items-center justify-center" style={{width:44,height:44}} onClick={()=>onTabChange?.({tab:'home'})}><Icon name="Left 2" size={24}/></button></section>}
+      {cmsPage && <section aria-label={activeTab === 'day' ? '会员日' : '省钱账单'} className="absolute inset-0 bg-card" style={{zIndex:vars.z.dropdown,paddingTop:vars.layout.safeArea.top}}><button type="button" aria-label="返回绿卡首页" className="flex items-center justify-center" style={{width:vars.size['44'],height:vars.size['44']}} onClick={()=>onTabChange?.({tab:'home'})}><Icon name="Left 2" size={24}/></button></section>}
       {price && <Exclusive products={goods} back={() => onTabChange?.({ tab: 'home' })} />}
       {mine && <Account back={() => onTabChange?.({ tab: 'home' })} jump={jump} renew={() => setExpanded(true)} />}
       {membership && typeof document !== 'undefined' && (
