@@ -1,6 +1,6 @@
 // 由 `pnpm --filter @ddmc-ds/ui gen:icons`（packages/ui/scripts/gen-icon-names.ts）扫描 src/icon/svg/ 生成，请勿手改。
 
-/** 图标名：与 src/icon/svg/<IconName>/ 目录一一对应，共 210 个 */
+/** 图标名：与 src/icon/svg/<IconName>/ 目录一一对应，共 220 个 */
 export type IconName =
   | "Alarm clock"
   | "Backspace"
@@ -16,6 +16,7 @@ export type IconName =
   | "Browser"
   | "Building"
   | "Burger"
+  | "Calculator"
   | "Calendar"
   | "Call"
   | "Call missed"
@@ -111,6 +112,15 @@ export type IconName =
   | "Login"
   | "Logout"
   | "Mail"
+  | "Member bill"
+  | "Member calendar"
+  | "Member coffee"
+  | "Member coupon"
+  | "Member crown"
+  | "Member delivery"
+  | "Member free"
+  | "Member price"
+  | "Member price outline"
   | "Message circle"
   | "Message square"
   | "Message topic"
@@ -228,6 +238,7 @@ export const ICON_NAMES: readonly IconName[] = [
   "Browser",
   "Building",
   "Burger",
+  "Calculator",
   "Calendar",
   "Call",
   "Call missed",
@@ -323,6 +334,15 @@ export const ICON_NAMES: readonly IconName[] = [
   "Login",
   "Logout",
   "Mail",
+  "Member bill",
+  "Member calendar",
+  "Member coffee",
+  "Member coupon",
+  "Member crown",
+  "Member delivery",
+  "Member free",
+  "Member price",
+  "Member price outline",
   "Message circle",
   "Message square",
   "Message topic",

@@ -147,7 +147,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（67 个）
+## 渐变（73 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -187,6 +187,12 @@
 | 渐变·促销红 | linear-gradient(90deg, #FF5758 0%, #EF3D3E 100%) | gradient/promo-red | 是 |
 | 渐变·促销红·强 | linear-gradient(90deg, #FF5F5F 0%, #FF3333 100%) | gradient/promo-red-strong | 是 |
 | 渐变·促销黄 | linear-gradient(90deg, #FFC745 0%, #FFB51C 100%) | gradient/promo-yellow | 是 |
+| 绿卡会员·膨胀券背景 | linear-gradient(160deg, #FF6A43 0%, #FF7254 50%, #FFDFAB 100%) | green-card-benefits/boost | 是 |
+| 绿卡会员·特权卡背景 | linear-gradient(145deg, #0B6C67 0%, #197F54 50%, #16872E 100%) | green-card-benefits/privilege | 是 |
+| 绿卡会员·通用券底色 | linear-gradient(130deg, #FFF7DC 0%, #FFE7A7 50%, #FFD980 100%) | green-card-benefits/voucher | 是 |
+| 绿卡会员·页头背景 | linear-gradient(170deg, #0D4641 0%, #073C3A 50%, #094541 100%) | green-card-header/backdrop | 是 |
+| 绿卡会员·权益入口圆底 | linear-gradient(120deg, #FFEDBE 0%, #FFE3A0 50%, #F5D282 100%) | green-card-header/badge-bg | 是 |
+| 绿卡会员·会员卡背景 | linear-gradient(145deg, #05504E 0%, #0F7142 50%, #16832E 100%) | green-card-header/card | 是 |
 | 金刚位·楼层背景渐变 | linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%) | icon-grid/block-bg-gradient | 是 |
 | 营养成分·右侧遮罩渐变 | linear-gradient(270deg, #FAFAFC 0%, rgba(250,250,252,0) 100%) | ingredient-nutrition/right-fade-gradient | 是 |
 | 提单页商品泳道·温层标签底色 | linear-gradient(109.22deg, #3F72F2 0%, #265BE1 100%) | order-item-corridor/temperature-tag-gradient | 是 |

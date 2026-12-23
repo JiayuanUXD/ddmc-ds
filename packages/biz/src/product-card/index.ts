@@ -8,3 +8,4 @@ export {
 export { productCardContract } from './product-card.contract.js'
 export { productCardMeta } from './product-card.meta.js'
 export { demos as productCardDemos } from './product-card.demos.js'
+export { RankBanner } from './parts.js'

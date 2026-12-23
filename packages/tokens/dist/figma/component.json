@@ -2463,6 +2463,54 @@
       }
     }
   },
+  "green-card-benefits": {
+    "coupon-ink": {
+      "$type": "color",
+      "$value": "#904613",
+      "$description": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897 会员长图，票面金额文字按画面取样，原值约 #904613。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·票面金额文字",
+          "provisional": true,
+          "figmaPath": "green-card-benefits/coupon-ink",
+          "modes": {
+            "light": "#904613",
+            "dark": "#FFECBE"
+          }
+        }
+      }
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "#EEEBE8",
+      "$description": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897 会员长图，生活特权占位底色按画面取样，原值约 #EEEBE8。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·生活特权占位底色",
+          "provisional": true,
+          "figmaPath": "green-card-benefits/placeholder",
+          "modes": {
+            "light": "#EEEBE8",
+            "dark": "#0C0C0C"
+          }
+        }
+      }
+    }
+  },
+  "green-card-header": {
+    "badge-ink": {
+      "$type": "color",
+      "$value": "#0A383A",
+      "$description": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897 会员长图，权益入口图形按画面取样，原值约 #0A383A。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·权益入口图形",
+          "provisional": true,
+          "figmaPath": "green-card-header/badge-ink"
+        }
+      }
+    }
+  },
   "guide-bubble": {
     "background": {
       "$type": "color",

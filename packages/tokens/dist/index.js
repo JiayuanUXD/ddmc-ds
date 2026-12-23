@@ -505,6 +505,19 @@ export const vars = {
     "promoRedStrong": "var(--gradient-promo-red-strong)",
     "promoYellow": "var(--gradient-promo-yellow)"
   },
+  "greenCardBenefits": {
+    "boost": "var(--green-card-benefits-boost)",
+    "couponInk": "var(--green-card-benefits-coupon-ink)",
+    "placeholder": "var(--green-card-benefits-placeholder)",
+    "privilege": "var(--green-card-benefits-privilege)",
+    "voucher": "var(--green-card-benefits-voucher)"
+  },
+  "greenCardHeader": {
+    "backdrop": "var(--green-card-header-backdrop)",
+    "badgeBg": "var(--green-card-header-badge-bg)",
+    "badgeInk": "var(--green-card-header-badge-ink)",
+    "card": "var(--green-card-header-card)"
+  },
   "guideBubble": {
     "background": "var(--guide-bubble-background)"
   },
@@ -2603,6 +2616,97 @@ export const values = {
       },
       {
         "color": "#FFB51C",
+        "position": 1
+      }
+    ]
+  },
+  "greenCardBenefits": {
+    "boost": [
+      {
+        "color": "#FF6A43",
+        "position": 0
+      },
+      {
+        "color": "#FF7254",
+        "position": 0.5
+      },
+      {
+        "color": "#FFDFAB",
+        "position": 1
+      }
+    ],
+    "couponInk": "#904613",
+    "placeholder": "#EEEBE8",
+    "privilege": [
+      {
+        "color": "#0B6C67",
+        "position": 0
+      },
+      {
+        "color": "#197F54",
+        "position": 0.5
+      },
+      {
+        "color": "#16872E",
+        "position": 1
+      }
+    ],
+    "voucher": [
+      {
+        "color": "#FFF7DC",
+        "position": 0
+      },
+      {
+        "color": "#FFE7A7",
+        "position": 0.5
+      },
+      {
+        "color": "#FFD980",
+        "position": 1
+      }
+    ]
+  },
+  "greenCardHeader": {
+    "backdrop": [
+      {
+        "color": "#0D4641",
+        "position": 0
+      },
+      {
+        "color": "#073C3A",
+        "position": 0.5
+      },
+      {
+        "color": "#094541",
+        "position": 1
+      }
+    ],
+    "badgeBg": [
+      {
+        "color": "#FFEDBE",
+        "position": 0
+      },
+      {
+        "color": "#FFE3A0",
+        "position": 0.5
+      },
+      {
+        "color": "#F5D282",
+        "position": 1
+      }
+    ],
+    "badgeInk": "#0A383A",
+    "card": [
+      {
+        "color": "#05504E",
+        "position": 0
+      },
+      {
+        "color": "#0F7142",
+        "position": 0.5
+      },
+      {
+        "color": "#16832E",
         "position": 1
       }
     ]
@@ -5728,6 +5832,97 @@ export const values = {
         }
       ],
       "width": "357px"
+    },
+    "greenCardBenefits": {
+      "boost": [
+        {
+          "color": "#FF6A43",
+          "position": 0
+        },
+        {
+          "color": "#FF7254",
+          "position": 0.5
+        },
+        {
+          "color": "#FFDFAB",
+          "position": 1
+        }
+      ],
+      "couponInk": "#904613",
+      "placeholder": "#EEEBE8",
+      "privilege": [
+        {
+          "color": "#0B6C67",
+          "position": 0
+        },
+        {
+          "color": "#197F54",
+          "position": 0.5
+        },
+        {
+          "color": "#16872E",
+          "position": 1
+        }
+      ],
+      "voucher": [
+        {
+          "color": "#FFF7DC",
+          "position": 0
+        },
+        {
+          "color": "#FFE7A7",
+          "position": 0.5
+        },
+        {
+          "color": "#FFD980",
+          "position": 1
+        }
+      ]
+    },
+    "greenCardHeader": {
+      "backdrop": [
+        {
+          "color": "#0D4641",
+          "position": 0
+        },
+        {
+          "color": "#073C3A",
+          "position": 0.5
+        },
+        {
+          "color": "#094541",
+          "position": 1
+        }
+      ],
+      "badgeBg": [
+        {
+          "color": "#FFEDBE",
+          "position": 0
+        },
+        {
+          "color": "#FFE3A0",
+          "position": 0.5
+        },
+        {
+          "color": "#F5D282",
+          "position": 1
+        }
+      ],
+      "badgeInk": "#0A383A",
+      "card": [
+        {
+          "color": "#05504E",
+          "position": 0
+        },
+        {
+          "color": "#0F7142",
+          "position": 0.5
+        },
+        {
+          "color": "#16832E",
+          "position": 1
+        }
+      ]
     },
     "guideBubble": {
       "background": "rgba(0,0,0,0.5)"

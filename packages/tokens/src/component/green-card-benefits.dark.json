@@ -1,0 +1,101 @@
+{
+  "green-card-benefits": {
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.bg.page}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：绿卡会员未提供夜间稿，暂按绿卡页的明暗对比保留图案配色或使用对应夜间底色，待确认。"
+    },
+    "privilege": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#0B6C67",
+          "position": 0.0
+        },
+        {
+          "color": "#197F54",
+          "position": 0.5
+        },
+        {
+          "color": "#16872E",
+          "position": 1.0
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "angle": 145,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：绿卡会员未提供夜间稿，暂按绿卡页的明暗对比保留图案配色或使用对应夜间底色，待确认。"
+    },
+    "coupon-ink": {
+      "$type": "color",
+      "$value": "{color.member-gold.50}",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：绿卡会员未提供夜间稿，暂按绿卡页的明暗对比保留图案配色或使用对应夜间底色，待确认。"
+    },
+    "boost": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#AE402B",
+          "position": 0.0
+        },
+        {
+          "color": "#98402D",
+          "position": 0.5
+        },
+        {
+          "color": "#583123",
+          "position": 1.0
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "angle": 160,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：绿卡会员未提供夜间稿，暂按绿卡页的明暗对比保留图案配色或使用对应夜间底色，待确认。"
+    },
+    "voucher": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#4D452D",
+          "position": 0.0
+        },
+        {
+          "color": "#45361E",
+          "position": 0.5
+        },
+        {
+          "color": "#563C1F",
+          "position": 1.0
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "angle": 130,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：绿卡会员未提供夜间稿，暂按绿卡页的明暗对比保留图案配色或使用对应夜间底色，待确认。"
+    }
+  }
+}

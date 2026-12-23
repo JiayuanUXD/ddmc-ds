@@ -402,6 +402,15 @@
   --gradient-promo-red: linear-gradient(90deg, #FF5758 0%, #EF3D3E 100%);
   --gradient-promo-red-strong: linear-gradient(90deg, #FF5F5F 0%, #FF3333 100%);
   --gradient-promo-yellow: linear-gradient(90deg, #FFC745 0%, #FFB51C 100%);
+  --green-card-benefits-boost: linear-gradient(160deg, #FF6A43 0%, #FF7254 50%, #FFDFAB 100%);
+  --green-card-benefits-coupon-ink: #904613;
+  --green-card-benefits-placeholder: #EEEBE8;
+  --green-card-benefits-privilege: linear-gradient(145deg, #0B6C67 0%, #197F54 50%, #16872E 100%);
+  --green-card-benefits-voucher: linear-gradient(130deg, #FFF7DC 0%, #FFE7A7 50%, #FFD980 100%);
+  --green-card-header-backdrop: linear-gradient(170deg, #0D4641 0%, #073C3A 50%, #094541 100%);
+  --green-card-header-badge-bg: linear-gradient(120deg, #FFEDBE 0%, #FFE3A0 50%, #F5D282 100%);
+  --green-card-header-badge-ink: #0A383A;
+  --green-card-header-card: linear-gradient(145deg, #05504E 0%, #0F7142 50%, #16832E 100%);
   --guide-bubble-background: rgba(0,0,0,0.5);
   --home-hero-info-spec-chip-text: 400 13px/16px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --home-indicator-bar-color: #000000;
@@ -1129,6 +1138,10 @@
   --frenzy-chrome-task-track: #2D2D2D;
   --frenzy-product-card-compact-info-gradient: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, #1F1F1F 28.736%);
   --frenzy-section-wash: linear-gradient(180deg, #FFEFEC 0%, #1F1F1F 100%);
+  --green-card-benefits-boost: linear-gradient(160deg, #AE402B 0%, #98402D 50%, #583123 100%);
+  --green-card-benefits-coupon-ink: #FFECBE;
+  --green-card-benefits-placeholder: #0C0C0C;
+  --green-card-benefits-voucher: linear-gradient(130deg, #4D452D 0%, #45361E 50%, #563C1F 100%);
   --home-indicator-bar-color: #FFFFFF;
   --icon-grid-block-bg-gradient: linear-gradient(180deg, #1F1F1F 0%, #0C0C0C 100%);
   --icon-grid-card-bg: #1F1F1F;
@@ -1299,6 +1312,10 @@
     --frenzy-chrome-task-track: #2D2D2D;
     --frenzy-product-card-compact-info-gradient: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, #1F1F1F 28.736%);
     --frenzy-section-wash: linear-gradient(180deg, #FFEFEC 0%, #1F1F1F 100%);
+    --green-card-benefits-boost: linear-gradient(160deg, #AE402B 0%, #98402D 50%, #583123 100%);
+    --green-card-benefits-coupon-ink: #FFECBE;
+    --green-card-benefits-placeholder: #0C0C0C;
+    --green-card-benefits-voucher: linear-gradient(130deg, #4D452D 0%, #45361E 50%, #563C1F 100%);
     --home-indicator-bar-color: #FFFFFF;
     --icon-grid-block-bg-gradient: linear-gradient(180deg, #1F1F1F 0%, #0C0C0C 100%);
     --icon-grid-card-bg: #1F1F1F;
@@ -1469,6 +1486,10 @@
   --frenzy-chrome-task-track: #EBEBEB;
   --frenzy-product-card-compact-info-gradient: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, #FFFFFF 28.736%);
   --frenzy-section-wash: linear-gradient(180deg, #FFEFEC 0%, #FFFFFF 100%);
+  --green-card-benefits-boost: linear-gradient(160deg, #FF6A43 0%, #FF7254 50%, #FFDFAB 100%);
+  --green-card-benefits-coupon-ink: #904613;
+  --green-card-benefits-placeholder: #EEEBE8;
+  --green-card-benefits-voucher: linear-gradient(130deg, #FFF7DC 0%, #FFE7A7 50%, #FFD980 100%);
   --home-indicator-bar-color: #000000;
   --icon-grid-block-bg-gradient: linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%);
   --icon-grid-card-bg: rgba(255,255,255,0.97);

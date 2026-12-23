@@ -3,53 +3,66 @@
   "id": "green-card",
   "title": "绿卡会员",
   "dsVersion": "0.1.0",
-  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:43007（绿卡会员页）",
+  "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897（非会员、会员、过期会员画板）",
   "template": {
     "type": "secondary",
-    "props": {
-      "header": "none",
-      "statusBarTheme": "light"
-    }
+    "props": {"header": "none", "statusBarTheme": "light", "statusBarDensity": "compact"}
   },
   "vars": {
-    "activeTab": "home",
-    "cartCount": 3
+    "activeTab": "home", "paymentOpen": false,
+    "cartCount": 3,
+    "membership": "member"
   },
   "slots": {
     "content": [
       {
         "id": "greenCardHeader",
         "type": "GreenCardHeader",
-        "props": { "$mock": "green-card.header" },
+        "props": {
+          "title": {"$mock": "green-card.header.title"},
+          "tickers": {"$mock": "green-card.header.tickers"},
+          "userName": {"$mock": "green-card.header.userName"},
+          "expiryText": {"$mock": "green-card.header.expiryText"},
+          "savedAmount": {"$mock": "green-card.header.savedAmount"},
+          "shortcuts": {"$mock": "green-card.header.shortcuts"},
+          "medal": {"$mock": "green-card.header.medal"},
+          "avatar": {"$mock": "green-card.header.avatar"},
+          "membership": {"$var": "membership"}
+        },
         "on": {
-          "back": [{ "action": "navigate", "to": "profile" }],
-          "cartPress": [{ "action": "navigate", "to": "cart" }],
-          "renewPress": [{ "action": "navigate", "to": "checkout" }],
-          "shortcutPress": [{ "action": "navigate", "to": "coupons" }]
+          "back": [{"action": "navigate", "to": "profile"}],
+          "cartPress": [{"action": "navigate", "to": "cart"}],
+          "renewPress": [{"action": "set", "var":"paymentOpen","value":true}]
         }
       },
       {
         "id": "greenCardBenefits",
         "type": "GreenCardBenefits",
         "props": {
-          "featured": { "$mock": "green-card.featured" },
-          "vipProducts": { "$mock": "green-card.vipProducts" },
-          "freePicks": { "$mock": "green-card.freePicks" },
-          "coupons": { "$mock": "green-card.coupons" },
-          "privileges": { "$mock": "green-card.privileges" }
+          "featured": {"$mock": "green-card.featured"},
+          "vipProducts": {"$mock": "green-card.vipProducts"},
+          "freePicks": {"$mock": "green-card.freePicks"},
+          "coupons": {"$mock": "green-card.coupons"},
+          "privileges": {"$mock": "green-card.privileges"},
+          "trials": {"$mock": "green-card.trials"},
+          "artwork": {"$mock": "green-card.artwork"},
+          "membership": {"$var": "membership"}
         },
         "on": {
+          "lifeClaim": [{"action": "toast", "text": "已领取生活特权"}],
+          "trialPress": [{"action": "navigate", "to": "new-arrivals"}],
           "productAdd": [
-            { "action": "increment", "var": "cartCount" },
-            { "action": "toast", "text": "已按绿卡专享价加入购物车" }
+            {"action": "increment", "var": "cartCount"},
+            {"action": "toast", "text": "已按绿卡专享价加入购物车"}
           ],
-          "viewAllVip": [{ "action": "navigate", "to": "category" }],
+          "viewAllVip": [{"action": "set", "var":"activeTab","value":"price"}],
           "freePickPress": [
-            { "action": "increment", "var": "cartCount" },
-            { "action": "toast", "text": "已领取今日 0 元免费菜" }
+            {"action": "increment", "var": "cartCount"},
+            {"action": "toast", "text": "已领取今日 0 元免费菜"}
           ],
-          "couponClaim": [{ "action": "navigate", "to": "coupons" }],
-          "privilegePress": [{ "action": "navigate", "to": "customer-service" }]
+          "couponClaim": [{"action": "navigate", "to": "coupons"}],
+          "privilegePress": [{"action": "navigate", "to": "customer-service"}],
+          "enroll": [{"action":"set","var":"paymentOpen","value":true}]
         }
       }
     ],
@@ -57,22 +70,41 @@
       {
         "id": "greenCardTabBar",
         "type": "GreenCardTabBar",
-        "props": { "activeTab": { "$var": "activeTab" } },
+        "props": {
+          "activeTab": {"$var": "activeTab"},
+          "paymentOpen":{"$var":"paymentOpen"},
+          "products":{"$mock":"green-card.vipProducts"},
+          "extras":{"$mock":"green-card.freePicks"},
+          "trials":{"$mock":"green-card.trials"},
+          "membership": {"$var": "membership"}
+        },
         "on": {
-          "tabChange": [{ "action": "set", "var": "activeTab", "value": { "$event": "tab" } }]
+          "dismissPayment":[{"action":"set","var":"paymentOpen","value":false}],
+          "tabChange": [
+            {
+              "action": "set",
+              "var": "activeTab",
+              "value": {"$event": "tab"}
+            }
+          ],
+          "enroll": [{"action": "navigate", "to": "checkout"}]
         }
       }
     ]
   },
   "states": {
-    "home": {
-      "label": "绿卡首页",
-      "vars": { "activeTab": "home" }
+    "guest": {
+      "label": "非会员",
+      "vars": {"membership": "guest"}
     },
-    "price": {
-      "label": "专享价页签",
-      "vars": { "activeTab": "price" }
+    "member": {
+      "label": "会员",
+      "vars": {"membership": "member"}
+    },
+    "expired": {
+      "label": "过期会员",
+      "vars": {"membership": "expired"}
     }
   },
-  "defaultState": "home"
+  "defaultState": "member"
 }

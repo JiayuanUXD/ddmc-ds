@@ -1,0 +1,90 @@
+{
+  "green-card-header": {
+    "backdrop": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#0D4641",
+          "position": 0.0
+        },
+        {
+          "color": "#073C3A",
+          "position": 0.5
+        },
+        {
+          "color": "#094541",
+          "position": 1.0
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "angle": 170,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：绿卡会员未提供夜间稿，暂按绿卡页的明暗对比保留图案配色或使用对应夜间底色，待确认。"
+    },
+    "card": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#05504E",
+          "position": 0.0
+        },
+        {
+          "color": "#0F7142",
+          "position": 0.5
+        },
+        {
+          "color": "#16832E",
+          "position": 1.0
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "angle": 145,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：绿卡会员未提供夜间稿，暂按绿卡页的明暗对比保留图案配色或使用对应夜间底色，待确认。"
+    },
+    "badge-ink": {
+      "$type": "color",
+      "$value": "#0A383A",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：绿卡会员未提供夜间稿，暂按绿卡页的明暗对比保留图案配色或使用对应夜间底色，待确认。"
+    },
+    "badge-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFEDBE",
+          "position": 0.0
+        },
+        {
+          "color": "#FFE3A0",
+          "position": 0.5
+        },
+        {
+          "color": "#F5D282",
+          "position": 1.0
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "angle": 120,
+          "darkBasis": "unresolved"
+        }
+      },
+      "$description": "推不出：绿卡会员未提供夜间稿，暂按绿卡页的明暗对比保留图案配色或使用对应夜间底色，待确认。"
+    }
+  }
+}
