@@ -209,6 +209,238 @@
     ]
   },
   "overlays": {
+    "couponModalOne": {
+      "template": {
+        "type": "dialog",
+        "props": {
+          "appearance": "coupon",
+          "maskClosable": false
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "couponModalOneContent",
+            "type": "HomeModalCard",
+            "props": {
+              "variant": "coupon",
+              "couponSkin": "one",
+              "title": "专属红包已到账",
+              "subtitle": "用券买菜更划算",
+              "coupons": [
+                {
+                  "id": "home-0",
+                  "amount": "12",
+                  "threshold": "满 109 元使用",
+                  "title": "家常食材专享券",
+                  "expiry": "有效期至 2026-08-31 23:59"
+                },
+                {
+                  "id": "home-1",
+                  "amount": "8",
+                  "threshold": "满 59 元使用",
+                  "title": "8元绿卡专项券（限品类）",
+                  "expiry": "有效期至 2026-08-31 23:59",
+                  "type": "member",
+                  "memberBadge": true,
+                  "remainingHint": "剩 3 天"
+                },
+                {
+                  "id": "home-2",
+                  "amount": "7",
+                  "threshold": "满 49 元使用",
+                  "title": "4元社群专享券",
+                  "expiry": "有效期至 2026-08-31 23:59",
+                  "remainingHint": "剩 3 天"
+                },
+                {
+                  "id": "home-3",
+                  "amount": "3",
+                  "threshold": "满 29 元使用",
+                  "title": "3元社群专享券（限品类）",
+                  "expiry": "有效期至 2026-12-31 23:59"
+                }
+              ]
+            },
+            "on": {
+              "usePress": [
+                {
+                  "action": "closeOverlay"
+                },
+                {
+                  "action": "navigate",
+                  "to": "coupon-gather"
+                }
+              ],
+              "venuePress": [
+                {
+                  "action": "closeOverlay"
+                },
+                {
+                  "action": "navigate",
+                  "to": "frenzy-landing"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "couponModalTwo": {
+      "template": {
+        "type": "dialog",
+        "props": {
+          "appearance": "coupon",
+          "maskClosable": false
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "couponModalTwoContent",
+            "type": "HomeModalCard",
+            "props": {
+              "variant": "coupon",
+              "couponSkin": "two",
+              "title": "专属红包已到账",
+              "subtitle": "用券买菜更划算",
+              "coupons": [
+                {
+                  "id": "home-0",
+                  "amount": "12",
+                  "threshold": "满 109 元使用",
+                  "title": "家常食材专享券",
+                  "expiry": "有效期至 2026-08-31 23:59"
+                },
+                {
+                  "id": "home-1",
+                  "amount": "8",
+                  "threshold": "满 59 元使用",
+                  "title": "8元绿卡专项券（限品类）",
+                  "expiry": "有效期至 2026-08-31 23:59",
+                  "type": "member",
+                  "memberBadge": true,
+                  "remainingHint": "剩 3 天"
+                },
+                {
+                  "id": "home-2",
+                  "amount": "7",
+                  "threshold": "满 49 元使用",
+                  "title": "4元社群专享券",
+                  "expiry": "有效期至 2026-08-31 23:59",
+                  "remainingHint": "剩 3 天"
+                },
+                {
+                  "id": "home-3",
+                  "amount": "3",
+                  "threshold": "满 29 元使用",
+                  "title": "3元社群专享券（限品类）",
+                  "expiry": "有效期至 2026-12-31 23:59"
+                }
+              ]
+            },
+            "on": {
+              "usePress": [
+                {
+                  "action": "closeOverlay"
+                },
+                {
+                  "action": "navigate",
+                  "to": "coupon-gather"
+                }
+              ],
+              "venuePress": [
+                {
+                  "action": "closeOverlay"
+                },
+                {
+                  "action": "navigate",
+                  "to": "frenzy-landing"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "couponModalThree": {
+      "template": {
+        "type": "dialog",
+        "props": {
+          "appearance": "coupon",
+          "maskClosable": false
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "couponModalThreeContent",
+            "type": "HomeModalCard",
+            "props": {
+              "variant": "coupon",
+              "couponSkin": "three",
+              "title": "专属红包已到账",
+              "subtitle": "用券买菜更划算",
+              "coupons": [
+                {
+                  "id": "home-0",
+                  "amount": "12",
+                  "threshold": "满 109 元使用",
+                  "title": "家常食材专享券",
+                  "expiry": "有效期至 2026-08-31 23:59"
+                },
+                {
+                  "id": "home-1",
+                  "amount": "8",
+                  "threshold": "满 59 元使用",
+                  "title": "8元绿卡专项券（限品类）",
+                  "expiry": "有效期至 2026-08-31 23:59",
+                  "type": "member",
+                  "memberBadge": true,
+                  "remainingHint": "剩 3 天"
+                },
+                {
+                  "id": "home-2",
+                  "amount": "7",
+                  "threshold": "满 49 元使用",
+                  "title": "4元社群专享券",
+                  "expiry": "有效期至 2026-08-31 23:59",
+                  "remainingHint": "剩 3 天"
+                },
+                {
+                  "id": "home-3",
+                  "amount": "3",
+                  "threshold": "满 29 元使用",
+                  "title": "3元社群专享券（限品类）",
+                  "expiry": "有效期至 2026-12-31 23:59"
+                }
+              ]
+            },
+            "on": {
+              "usePress": [
+                {
+                  "action": "closeOverlay"
+                },
+                {
+                  "action": "navigate",
+                  "to": "coupon-gather"
+                }
+              ],
+              "venuePress": [
+                {
+                  "action": "closeOverlay"
+                },
+                {
+                  "action": "navigate",
+                  "to": "frenzy-landing"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+
     "promoModal": {
       "template": { "type": "dialog", "props": {} },
       "slots": {
@@ -256,6 +488,19 @@
     }
   },
   "states": {
+    "couponModalOne": {
+      "label": "优惠券·皮肤一",
+      "overlay": "couponModalOne"
+    },
+    "couponModalTwo": {
+      "label": "优惠券·皮肤二",
+      "overlay": "couponModalTwo"
+    },
+    "couponModalThree": {
+      "label": "优惠券·皮肤三",
+      "overlay": "couponModalThree"
+    },
+
     "scrolled": {
       "label": "首页上滑后",
       "vars": { "showHeroContent": false },

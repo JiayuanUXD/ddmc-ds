@@ -21,6 +21,28 @@
           "provisional": true
         }
       }
+    },
+    "overlay-input-bg": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11787:178652 / 11788:180034；头图上搜索栏独立浅色表面，深浅主题均保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏 · 头图叠加overlay-input-bg",
+          "provisional": true
+        }
+      }
+    },
+    "overlay-term-bg": {
+      "$type": "color",
+      "$value": "#B3B3B3",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11787:178652 / 11788:180034；头图上搜索栏独立浅色表面，深浅主题均保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏 · 头图叠加overlay-term-bg",
+          "provisional": true
+        }
+      }
     }
   }
 }

@@ -51,6 +51,7 @@ describe('IconGallery：Icon 组件页的全部图标图库', () => {
       expect(iconSizes()).toEqual(new Set([size]))
       expect(screen.container.querySelector('[data-ddmc-icon-missing]')).toBeNull()
       await expect.element(screen.getByText('Sheet Close', { exact: true })).not.toBeInTheDocument()
+      await expect.element(screen.getByText('Coupon Close', { exact: true })).not.toBeInTheDocument()
     }
   })
 })

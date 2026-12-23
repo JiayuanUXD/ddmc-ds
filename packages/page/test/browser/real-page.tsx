@@ -60,6 +60,8 @@ export function realPageRaw(pageId: string): unknown {
 export interface RenderPageOptions {
   /** 页面主题，原样交给 PageView 的 theme（写到页面根节点的 data-theme）；不传就跟随系统 */
   theme?: 'light' | 'dark'
+  /** 页面跳转回调，原样交给 PageView 的 onNavigate */
+  onNavigate?: (to: string, options?: { back: true }) => void
 }
 
 export async function renderRealPage(pageId: string, state?: string, options: RenderPageOptions = {}): Promise<RenderResult> {
@@ -72,7 +74,7 @@ export async function renderPageConfig(config: PageConfig, label: string, state?
   await page.viewport(DEVICE.width, DEVICE.height)
   const issues: Issue[] = []
   const screen = await render(
-    <PageView config={config} registry={realRegistry} content={realContent} state={state} theme={options.theme} onIssue={(issue) => issues.push(issue)} />,
+    <PageView config={config} registry={realRegistry} content={realContent} state={state} theme={options.theme} onNavigate={options.onNavigate} onIssue={(issue) => issues.push(issue)} />,
   )
   if (issues.length > 0) {
     throw new Error(`页面 ${label}${state ? `（状态 ${state}）` : ''} 渲染时报出 ${issues.length} 个问题：${issues.map((i) => `${i.code} ${i.path} ${i.message}`).join('；')}`)

@@ -315,3 +315,6 @@ DeepSeek（OpenAI 兼容协议，`POST <DEEPSEEK_BASE_URL>/chat/completions`）�
   `~`/`/` 时上报路径正确转义；把 `onIssue` 接到消费方自己的 `useState` 上，验证渲染期间发现的
   持续性问题（未知楼层类型）不会随重渲染次数增长、只按 `code+path` 上报一次（final-fix D5，
   回归此前"消费方存 issue 到 state 会死循环"的问题）。
+
+
+`navigate` 可带 `back: true`，宿主通过 `onNavigate(to, { back: true })` 返回来源页，`to` 是无来源记录时的兜底目标；普通跳转仍仅调用 `onNavigate(to)`。文档站预览保存页面来源，返回不恢复演示状态，避免重新弹出已关闭的首页券弹窗。

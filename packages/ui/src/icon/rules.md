@@ -1,6 +1,6 @@
 # Icon 使用规则
 
-> 图标库路径：`src/icon/svg/`，共 209 个图标；通用图标有 4 个尺寸（12/16/24/32）；Cart 另提供 Figma 原生 11/14px，Sheet Close 为抽屉专用 24px 原始素材
+> 图标库路径：`src/icon/svg/`，共 211 个图标；通用图标有 4 个尺寸（12/16/24/32）；Cart 另提供 Figma 原生 11/14px，Sheet Close 为抽屉专用 24px 原始素材
 
 ## 什么时候用
 
@@ -128,3 +128,5 @@ Close filled仅提供Figma fucM4mOhsEJgHxHLEqcnhd 8451:89352实际提供的16px�
 ## 商品搜索面性清除图标（2026-11-20）
 
 用户在本会话明确要求商品搜索的清除按钮为面性。新增 circle-Close-filled（12/16/24/32），沿用库 circle-Close 的圆形占位和居中叉号，以填充圆形和透明镂空叉号实现；颜色继续由 currentColor 控制。此项是根据用户要求扩展的库图标，不宣称已核对新的 Figma 节点；原 circle-Close 线性版本保持原样。
+
+Coupon Close 为首页优惠券弹窗原稿关闭图标（Figma usBvCSYldbv2uJ3lINQbgm 6233:8876），仅提供24档；原始SVG画布29.5×29.5含投影，在24px图标框内保留源画布，内部圆圈和短叉线不另画。

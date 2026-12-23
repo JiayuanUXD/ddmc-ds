@@ -8,7 +8,8 @@
     "qnVwwUMzep6qH9JTRcfC4m": "疯抢-全文档",
     "SqyZjJ4dOJ6cPnzsD5iDFP": "整合-搜索2026",
     "6dksV464M6HmGrNFG2Q52m": "03 支付结果页全页面（Copy）",
-    "fucM4mOhsEJgHxHLEqcnhd": "购物车需求设计稿"
+    "fucM4mOhsEJgHxHLEqcnhd": "购物车需求设计稿",
+    "usBvCSYldbv2uJ3lINQbgm": "DDMC-优惠券合集"
   },
   "nodes": [
     {
@@ -3268,6 +3269,278 @@
       "name": "分隔标题（购物车猜你喜欢，紧凑尺寸）",
       "basis": "figma-api",
       "note": "2026-12-06 使用 Figma MCP get_metadata、get_variable_defs、get_screenshot 核对：整行高 18、文字 16/18，其余间距数值见 packages/tokens/src/component/divider-title.json 的 compact-* 组件值。"
+    },
+    {
+      "node": "12685:48030",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索结果页设计区",
+      "basis": "figma-api"
+    },
+    {
+      "node": "11787:178632",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索结果页-穹顶",
+      "basis": "figma-api"
+    },
+    {
+      "node": "11788:179359",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索结果页-穹顶-暗黑",
+      "basis": "figma-api"
+    },
+    {
+      "node": "11788:179886",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "活动浅色头图-浅色模式",
+      "basis": "figma-api"
+    },
+    {
+      "node": "11788:179817",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "活动深色头图-浅色模式",
+      "basis": "figma-api"
+    },
+    {
+      "node": "11788:179956",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "活动浅色头图-暗黑模式",
+      "basis": "figma-api"
+    },
+    {
+      "node": "11788:180024",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "活动深色头图-暗黑模式",
+      "basis": "figma-api"
+    },
+    {
+      "node": "11788:180034",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "活动搜索框-夜间",
+      "basis": "figma-api"
+    },
+    {
+      "node": "10149:100532",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索穹顶交互说明",
+      "basis": "figma-api",
+      "note": "2026-12-15 已读取交互说明元数据、截图；实现使用高保真子节点上下文。"
+    },
+    {
+      "node": "10149:101134",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索穹顶交互说明",
+      "basis": "figma-api",
+      "note": "2026-12-15 已读取交互说明元数据、截图；实现使用高保真子节点上下文。"
+    },
+    {
+      "node": "10149:101210",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索穹顶交互说明",
+      "basis": "figma-api",
+      "note": "2026-12-15 已读取交互说明元数据、截图；实现使用高保真子节点上下文。"
+    },
+    {
+      "node": "10149:101211",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索穹顶交互说明",
+      "basis": "figma-api",
+      "note": "2026-12-15 已读取交互说明元数据、截图；实现使用高保真子节点上下文。"
+    },
+    {
+      "node": "10149:101212",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索穹顶交互说明",
+      "basis": "figma-api",
+      "note": "2026-12-15 已读取交互说明元数据、截图；实现使用高保真子节点上下文。"
+    },
+    {
+      "node": "10149:101213",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索穹顶交互说明",
+      "basis": "figma-api",
+      "note": "2026-12-15 已读取交互说明元数据、截图；实现使用高保真子节点上下文。"
+    },
+    {
+      "node": "10149:101214",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索穹顶交互说明",
+      "basis": "figma-api",
+      "note": "2026-12-15 已读取交互说明元数据、截图；实现使用高保真子节点上下文。"
+    },
+    {
+      "node": "10149:101284",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索穹顶交互说明",
+      "basis": "figma-api",
+      "note": "2026-12-15 已读取交互说明元数据、截图；实现使用高保真子节点上下文。"
+    },
+    {
+      "node": "10149:101285",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索穹顶交互说明",
+      "basis": "figma-api",
+      "note": "2026-12-15 已读取交互说明元数据、截图；实现使用高保真子节点上下文。"
+    },
+    {
+      "node": "10149:101287",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索穹顶交互说明",
+      "basis": "figma-api",
+      "note": "2026-12-15 已读取交互说明元数据、截图；实现使用高保真子节点上下文。"
+    },
+    {
+      "node": "10149:91471",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索结果页快筛滑动与吸顶",
+      "basis": "figma-api",
+      "note": "已核对交互区截图、说明和快筛展开、收起、吸顶子节点。"
+    },
+    {
+      "node": "10149:91803",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索结果页快筛滑动与吸顶",
+      "basis": "figma-api",
+      "note": "已核对交互区截图、说明和快筛展开、收起、吸顶子节点。"
+    },
+    {
+      "node": "10149:91949",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索结果页快筛滑动与吸顶",
+      "basis": "figma-api",
+      "note": "已核对交互区截图、说明和快筛展开、收起、吸顶子节点。"
+    },
+    {
+      "node": "10149:92059",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索结果页快筛滑动与吸顶",
+      "basis": "figma-api",
+      "note": "已核对交互区截图、说明和快筛展开、收起、吸顶子节点。"
+    },
+    {
+      "node": "10149:92631",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索结果页快筛滑动与吸顶",
+      "basis": "figma-api",
+      "note": "已核对交互区截图、说明和快筛展开、收起、吸顶子节点。"
+    },
+    {
+      "node": "10149:92656",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索结果页快筛滑动与吸顶",
+      "basis": "figma-api",
+      "note": "已核对交互区截图、说明和快筛展开、收起、吸顶子节点。"
+    },
+    {
+      "node": "10149:92705",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索结果页快筛滑动与吸顶",
+      "basis": "figma-api",
+      "note": "已核对交互区截图、说明和快筛展开、收起、吸顶子节点。"
+    },
+    {
+      "node": "10149:92718",
+      "file": "SqyZjJ4dOJ6cPnzsD5iDFP",
+      "name": "搜索结果页快筛滑动与吸顶",
+      "basis": "figma-api",
+      "note": "已核对交互区截图、说明和快筛展开、收起、吸顶子节点。"
+    },
+    {
+      "node": "6233:8524",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "首页支持券弹窗",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8873",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "皮肤一",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8801",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "皮肤二",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8708",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "皮肤三",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8943",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "自定义配置示意",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8876",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "关闭",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8894",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "会员券",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8808",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "皮肤二头部",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8730",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "皮肤三头部",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8898",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "前景",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "6233:8861",
+      "file": "usBvCSYldbv2uJ3lINQbgm",
+      "name": "首券背景",
+      "basis": "figma-api",
+      "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "27209:31158",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "首页-改版",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：App全链路页面中的首页改版画板。"
+    },
+    {
+      "node": "27209:31162",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "氛围 · 推荐",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：首页-改版顶部浅绿柔光氛围背景。"
+    },
+    {
+      "node": "27209:31251",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "tab",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：首页-改版搜索栏下方的频道页签行。"
     }
   ]
 }

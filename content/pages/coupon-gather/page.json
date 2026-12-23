@@ -18,6 +18,7 @@
       "back": [
         {
           "action": "navigate",
+          "back": true,
           "to": "coupons"
         }
       ]
@@ -114,6 +115,7 @@
           "back": [
             {
               "action": "navigate",
+              "back": true,
               "to": "coupons"
             }
           ],

@@ -204,6 +204,10 @@
                       "type": "string",
                       "const": "navigate"
                     },
+                    "back": {
+                      "description": "返回来源页；to 为没有来源记录时的兜底页面。返回时不恢复来源页的弹窗状态。",
+                      "type": "boolean"
+                    },
                     "to": {
                       "anyOf": [
                         {
@@ -467,6 +471,10 @@
                           "type": "string",
                           "const": "navigate"
                         },
+                        "back": {
+                          "description": "返回来源页；to 为没有来源记录时的兜底页面。返回时不恢复来源页的弹窗状态。",
+                          "type": "boolean"
+                        },
                         "to": {
                           "anyOf": [
                             {
@@ -697,6 +705,10 @@
                           "action": {
                             "type": "string",
                             "const": "navigate"
+                          },
+                          "back": {
+                            "description": "返回来源页；to 为没有来源记录时的兜底页面。返回时不恢复来源页的弹窗状态。",
+                            "type": "boolean"
                           },
                           "to": {
                             "anyOf": [
@@ -950,6 +962,10 @@
                               "action": {
                                 "type": "string",
                                 "const": "navigate"
+                              },
+                              "back": {
+                                "description": "返回来源页；to 为没有来源记录时的兜底页面。返回时不恢复来源页的弹窗状态。",
+                                "type": "boolean"
                               },
                               "to": {
                                 "anyOf": [
