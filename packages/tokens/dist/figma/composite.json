@@ -1099,6 +1099,23 @@
     }
   },
   "divider-title": {
+    "compact-title-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.16}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$description": "分隔标题紧凑尺寸文字排版 16px/18px regular（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394（购物车组件集「购物车猜喜」的标题组））",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·标题文字",
+          "provisional": true,
+          "figmaPath": "divider-title/compact-title-text"
+        }
+      }
+    },
     "title-text": {
       "$type": "typography",
       "$value": {
@@ -1914,6 +1931,130 @@
           "provisional": true,
           "figmaPath": "green-card-header/card",
           "angle": 145
+        }
+      }
+    }
+  },
+  "home-coupon-modal": {
+    "background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF5758",
+          "position": 0.2764
+        },
+        {
+          "color": "#F43644",
+          "position": 0.9227
+        }
+      ],
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规背景，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·常规背景",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/background",
+          "angle": 177.09
+        }
+      }
+    },
+    "background-overlay": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#EE0A3B",
+          "position": 0.0911
+        },
+        {
+          "color": "rgba(239, 61, 62, 0)",
+          "position": 0.631
+        }
+      ],
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规背景，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·叠加背景",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/background-overlay",
+          "angle": 249.04
+        }
+      }
+    },
+    "custom-title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "32px",
+        "lineHeight": "36px",
+        "fontWeight": "{font.weight.medium}"
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；自定义标题，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·自定义标题",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/custom-title"
+        }
+      }
+    },
+    "highlight-button": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF3DF",
+          "position": 0
+        },
+        {
+          "color": "#FFF3DF",
+          "position": 1
+        }
+      ],
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；首券按钮，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·首券按钮",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/highlight-button",
+          "angle": 90
+        }
+      }
+    },
+    "skin-two-background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFECE9",
+          "position": 0
+        },
+        {
+          "color": "#FFB8B0",
+          "position": 1
+        }
+      ],
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；皮肤二背景，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·皮肤二背景",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/skin-two-background",
+          "angle": 180
+        }
+      }
+    },
+    "title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "28px",
+        "lineHeight": "34px",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；标题，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·标题",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/title"
         }
       }
     }
@@ -3424,6 +3565,64 @@
       }
     }
   },
+  "search-header": {
+    "campaign-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF1EB",
+          "position": 0.15301
+        },
+        {
+          "color": "#FFEDF2",
+          "position": 0.28962
+        },
+        {
+          "color": "#FFEDF2",
+          "position": 0.40521
+        },
+        {
+          "color": "#FFDDE5",
+          "position": 0.78559
+        },
+        {
+          "color": "#FFBFC9",
+          "position": 0.89814
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:179886；浅色活动业务渐变，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 浅色活动业务渐变",
+          "provisional": true,
+          "figmaPath": "search-header/campaign-gradient",
+          "angle": 9.542662281459172
+        }
+      }
+    },
+    "red-gradient": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FC4B2A",
+          "position": 0
+        },
+        {
+          "color": "#EE0509",
+          "position": 1
+        }
+      ],
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:180024；夜间深色头图业务渐变，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 夜间深色头图业务渐变",
+          "provisional": true,
+          "figmaPath": "search-header/red-gradient",
+          "angle": 90
+        }
+      }
+    }
+  },
   "search-promotion-card": {
     "bundle-bg": {
       "$type": "gradient",
@@ -3828,6 +4027,25 @@
           "label": "状态栏·时间文字",
           "provisional": true,
           "figmaPath": "status-bar/time-text"
+        }
+      }
+    }
+  },
+  "supermarket-header": {
+    "subtitle-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.15}",
+        "lineHeight": "21px",
+        "fontWeight": 400
+      },
+      "$description": "超市页标题右侧副标题 15/21 常规（Figma AJikPirZmrpaP59L6Gqhnn 27004:55163）；语义字号没有 15 这一档。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页头·副标题文字",
+          "provisional": true,
+          "figmaPath": "supermarket-header/subtitle-text"
         }
       }
     }

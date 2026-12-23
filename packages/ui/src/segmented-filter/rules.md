@@ -1,5 +1,9 @@
 # 分段筛选器（SegmentedFilter）使用规则
 
+## 搜索活动背景
+
+appearance=search-overlay为36px搜索排序栏的透明表面；search-overlay-inverse同时反白文字和排序箭头，适配深色活动头图，交互与键盘行为不变。default与search保持原样。来源：Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:179886／11788:179817／11788:180024。
+
 > 视觉源：设计稿组件「分段筛选器」（只有组件名，没有可对上的 Figma 节点号，契约
 > 因此不填可选的 `figma` 字段——component-standard.md 规则 2，原文见历史记录）
 

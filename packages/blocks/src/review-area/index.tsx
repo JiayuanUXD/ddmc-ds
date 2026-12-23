@@ -157,19 +157,9 @@ export const reviewAreaBlock = defineBlock({
                       {t.label}
                     </Tag>
                   ) : (
-                    <span
-                      key={t.label}
-                      className="whitespace-nowrap"
-                      style={{
-                        padding: `${vars.space['1']} ${vars.space['3']}`,
-                        borderRadius: vars.radius['3'],
-                        font: vars.text.standard['10'],
-                        background: vars.reviewArea.orangeTagBg,
-                        color: vars.reviewArea.orangeTagText,
-                      }}
-                    >
+                    <Tag key={t.label} size="14" tone={{ bg: 'review-area.orange-tag-bg', text: 'review-area.orange-tag-text' }}>
                       {t.label}
-                    </span>
+                    </Tag>
                   ),
                 )}
               </div>

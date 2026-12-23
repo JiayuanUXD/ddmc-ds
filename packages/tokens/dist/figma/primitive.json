@@ -110,6 +110,82 @@
         }
       }
     },
+    "green-card-boost-dark": {
+      "100": {
+        "$type": "color",
+        "$value": "#AE402B",
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·膨胀券夜间渐变色标1",
+            "provisional": true,
+            "figmaPath": "color/green-card-boost-dark/100"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#98402D",
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·膨胀券夜间渐变色标2",
+            "provisional": true,
+            "figmaPath": "color/green-card-boost-dark/200"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#583123",
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·膨胀券夜间渐变色标3",
+            "provisional": true,
+            "figmaPath": "color/green-card-boost-dark/300"
+          }
+        }
+      }
+    },
+    "green-card-voucher-dark": {
+      "100": {
+        "$type": "color",
+        "$value": "#4D452D",
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·福利券夜间渐变色标1",
+            "provisional": true,
+            "figmaPath": "color/green-card-voucher-dark/100"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#45361E",
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·福利券夜间渐变色标2",
+            "provisional": true,
+            "figmaPath": "color/green-card-voucher-dark/200"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#563C1F",
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·福利券夜间渐变色标3",
+            "provisional": true,
+            "figmaPath": "color/green-card-voucher-dark/300"
+          }
+        }
+      }
+    },
     "green": {
       "50": {
         "$type": "color",

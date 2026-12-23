@@ -1,4 +1,5 @@
 import React from 'react'
+import { CouponModalContent } from './CouponModalContent.js'
 import { vars } from '@ddmc-ds/tokens'
 import { Button, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
@@ -11,6 +12,7 @@ const COL = 'flex flex-col items-center text-center'
 export const homeModalCardBlock = defineBlock({
   ...homeModalCardDef,
   render: (props, ctx) => {
+    if (props.variant === 'coupon') return <CouponModalContent {...props} onUsePress={ctx.handler('usePress')} onVenuePress={ctx.handler('venuePress')} />
     const onCta = ctx.handler('ctaPress')
     const onProd = ctx.handler('productPress')
     const ctaPress = onCta && (() => onCta())

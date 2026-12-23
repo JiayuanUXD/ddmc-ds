@@ -47,6 +47,7 @@
 
 ## 视觉与实现对照
 - 底部 TabBar 图标采用 `TabBar` 内置的 `iconAsset`（`home`, `category`, `cart`, `mine`），渲染原始多层切图与选中渐变底色效果。
+- 超市页传 `middleTab="store"`：中间位从「吃什么」换成吉祥物「叮咚便利」（`iconAsset: 'store'`），`activeTab="store"` 时对应页面 `supermarket`。
 - 零硬编码样式，所有尺寸与间距均来自 `@ddmc-ds/tokens`（`vars.layout.screen`、`vars.component['tab-bar']`）。
 - 首页头图（hero-bg.jpg，高 290、cover、靠上居中）→ `heroImage` + `primary-template.hero-height`；遮罩（`linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%)`）→ `primary-template.hero-mask`。头图在所有内容之下：用「头图层在前、内容用 `relative` 包住」的绘制顺序，不需要负 z-index（接手 T8）。
 

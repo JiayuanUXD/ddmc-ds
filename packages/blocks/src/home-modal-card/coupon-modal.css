@@ -1,0 +1,24 @@
+ .home-coupon-modal [data-highlighted] > [data-ddmc-component] > div {
+  background: var(--home-coupon-modal-clear) !important;
+}
+/* 首券皮肤只作用于弹窗中的第一张；其余布局、金额、标题和操作均复用主线券卡。 */
+.home-coupon-modal [data-highlighted] [data-part="coupon-body"],
+.home-coupon-modal [data-highlighted] [data-part="coupon-content"] {
+  background: transparent;
+}
+.home-coupon-modal [data-highlighted] [data-part="coupon-value"] {
+  background: var(--home-coupon-modal-clear) !important;
+  color: var(--color-text-inverse) !important;
+}
+.home-coupon-modal [data-highlighted] [data-part="coupon-title"],
+.home-coupon-modal [data-highlighted] [data-part="coupon-info"] p {
+  color: var(--color-text-inverse);
+}
+.home-coupon-modal [data-highlighted] [data-part="coupon-action"] button,
+.home-coupon-modal [data-highlighted] [data-part="coupon-action"] [role="button"] {
+  background: var(--home-coupon-modal-highlight-button) !important;
+  color: var(--color-price-default) !important;
+}
+.home-coupon-modal [data-highlighted] [data-part="coupon-body"] > span:last-child {
+  opacity: 0;
+}

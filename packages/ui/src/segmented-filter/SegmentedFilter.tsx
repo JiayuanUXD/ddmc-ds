@@ -27,7 +27,7 @@ export interface SegmentedFilterValue {
 
 export interface SegmentedFilterProps {
   items: SegmentedFilterItemData[]
-  appearance?: 'default' | 'search'
+  appearance?: 'default' | 'search' | 'search-overlay' | 'search-overlay-inverse'
   /** 受控当前选中值+排序方向 */
   value?: SegmentedFilterValue
   /** 非受控默认选中值+排序方向，仅用于首次渲染 */
@@ -94,6 +94,9 @@ export function SegmentedFilter({
   onChange,
   className,
 }: SegmentedFilterProps) {
+  const inverse = appearance === 'search-overlay-inverse'
+  const overlay = appearance === 'search-overlay' || inverse
+  const search = appearance !== 'default'
   const [internal, setInternal] = useState(defaultValue)
   const isControlled = value !== undefined
   const current = isControlled ? value : internal
@@ -115,9 +118,9 @@ export function SegmentedFilter({
   return (
     <div
       {...markers}
-      className={['flex w-full items-stretch bg-card', className].filter(Boolean).join(' ')}
+      className={['flex w-full items-stretch', overlay ? 'bg-transparent' : 'bg-card', className].filter(Boolean).join(' ')}
       style={{
-        borderBottomWidth: appearance === 'search' ? 0 : vars.size['0-5'],
+        borderBottomWidth: search ? 0 : vars.size['0-5'],
         borderBottomStyle: 'solid',
         borderBottomColor: vars.color.border.divider,
       }}
@@ -128,9 +131,9 @@ export function SegmentedFilter({
         const sortable = item.sortable === true
         const showOrderSuffix = selected && sortable && order !== 'default'
         const upClassName =
-          order === 'ascending' ? 'icon-brand' : appearance === 'search' ? 'text-tertiary' : 'text-disabled'
+          inverse ? 'text-inverse' : order === 'ascending' ? 'icon-brand' : search ? 'text-tertiary' : 'text-disabled'
         const downClassName =
-          order === 'descending' ? 'icon-brand' : appearance === 'search' ? 'text-tertiary' : 'text-disabled'
+          inverse ? 'text-inverse' : order === 'descending' ? 'icon-brand' : search ? 'text-tertiary' : 'text-disabled'
 
         const interactive = !isControlled || Boolean(onChange)
         const Item = interactive ? 'button' : 'span'
@@ -142,17 +145,15 @@ export function SegmentedFilter({
             onClick={interactive ? () => commit(item) : undefined}
             className={[
               'hit-area-min-y relative flex min-w-0 flex-1 items-center justify-center gap-3 bg-transparent text-center',
-              appearance === 'search' ? 'h-36' : 'pt-12 pb-14',
+              search ? 'h-36' : 'pt-12 pb-14',
             ].join(' ')}
           >
             <span
-              className={
-                selected
-                  ? 'type-header-14 text-brand whitespace-nowrap'
-                  : appearance === 'search'
-                    ? 'type-header-14 text-primary whitespace-nowrap'
-                    : 'type-standard-14 text-primary whitespace-nowrap'
-              }
+              className={[
+                search || selected ? 'type-header-14' : 'type-standard-14',
+                inverse ? 'text-inverse' : selected ? 'text-brand' : 'text-primary',
+                'whitespace-nowrap',
+              ].join(' ')}
             >
               {showOrderSuffix ? (
                 // 浏览器的"从内容计算无障碍名称"算法会在拼接兄弟节点/元素边界的文本时插入一个空格

@@ -8,7 +8,7 @@
 // 里的具体位置（fix round 1 #2、#4）。
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { DeviceProvider } from '@ddmc-ds/ui'
-import type { ActionRunError } from './actions.js'
+import type { ActionRunError, ActionRunContext } from './actions.js'
 import { runActions } from './actions.js'
 import { isPlainObject, RefResolutionError, resolveRefs } from './refs.js'
 import type { ContentSource } from './refs.js'
@@ -29,7 +29,7 @@ export interface PageViewProps {
    */
   theme?: 'light' | 'dark'
   onIssue?: (issue: Issue) => void
-  onNavigate?: (to: string) => void
+  onNavigate?: ActionRunContext['onNavigate']
 }
 
 /** 把 resolveRefs 抛出的引用错误统一包成 Issue，运行时上报给 onIssue 而不是让它把整棵组件树炸掉
@@ -100,7 +100,7 @@ interface PageInstanceProps {
   content: ContentSource
   initialState?: string
   onIssue?: (issue: Issue) => void
-  onNavigate?: (to: string) => void
+  onNavigate?: ActionRunContext['onNavigate']
 }
 
 function PageInstance({ config, registry, content, initialState, onIssue, onNavigate }: PageInstanceProps) {

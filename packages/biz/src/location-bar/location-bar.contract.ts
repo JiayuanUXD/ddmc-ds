@@ -15,7 +15,8 @@ export const locationBarContract = defineContract({
       label: '收货地址',
       description: '必填；单行展示，超出宽度用省略号截断。Track C：移除了示例默认值——不传会静默展示一个看起来真实的地址，掩盖调用方忘记传数据的问题',
     }),
-    variant: z.enum(['home', 'cart']).optional().meta({ label: '样式', description: 'home=首页反白地址；cart=购物车配送地址，默认 home' }),
+    variant: z.enum(['home', 'cart']).optional().meta({ label: '样式', description: 'home=首页地址；cart=购物车配送地址，默认 home' }),
+    tone: z.enum(['inverse', 'dark']).optional().meta({ label: '前景配色', description: '首页使用：inverse=深色头图上反白（默认）；dark=浅色氛围底上深色文字与描边胶囊' }),
     site: z.string().optional().meta({
       label: '站点名称',
       description: '首页可选，展示在地址右侧的半透明胶囊；购物车不显示',

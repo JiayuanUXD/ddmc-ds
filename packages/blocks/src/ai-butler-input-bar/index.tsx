@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { OptionalPressable } from '@ddmc-ds/ui'
+import { OptionalPressable, Tag } from '@ddmc-ds/ui'
 import { HeaderIconButton } from '../header-parts.js'
 import { defineBlock } from '../define.js'
 import { aiButlerInputBarDef } from './ai-butler-input-bar.contract.js'
@@ -49,18 +49,9 @@ export const aiButlerInputBarBlock = defineBlock({
               >
                 <span>{chip.label}</span>
                 {chip.badge && (
-                  <span
-                    className="type-standard-10"
-                    style={{
-                      backgroundColor: vars.color.status.infoSubtle,
-                      color: vars.color.status.info,
-                      borderRadius: vars.radius['3'],
-                      paddingLeft: vars.space['3'],
-                      paddingRight: vars.space['3'],
-                    }}
-                  >
+                  <Tag color="blue" size="14">
                     {chip.badge}
-                  </span>
+                  </Tag>
                 )}
               </span>
             </OptionalPressable>

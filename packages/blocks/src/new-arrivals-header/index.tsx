@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Button, OptionalPressable } from '@ddmc-ds/ui'
+import { Button, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import { HeaderIconButton } from '../header-parts.js'
 import { defineBlock } from '../define.js'
 import { newArrivalsHeaderDef } from './new-arrivals-header.contract.js'
@@ -143,7 +143,10 @@ export const newArrivalsHeaderBlock = defineBlock({
                   {props.trialSchedule}
                 </span>
               </div>
-              <span className="type-standard-12 text-secondary">查看更多 ›</span>
+              <span className="flex items-center type-standard-12 text-secondary" style={{ gap: vars.space['2'] }}>
+                查看更多
+                <Icon name="Right 2" size={12} className="icon-secondary" />
+              </span>
             </div>
 
             <div className="grid grid-cols-4" style={{ gap: vars.space['6'] }}>

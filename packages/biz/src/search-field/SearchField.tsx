@@ -6,6 +6,8 @@ import { vars } from '@ddmc-ds/tokens'
 import { searchFieldMeta } from './search-field.meta.js'
 export interface SearchFieldProps {
   mode?: 'idle' | 'editing' | 'results'
+  appearance?: 'default' | 'overlay' | 'overlay-inverse'
+  surfaceProgress?: number
   resultLayout?: 'grid' | 'list'
   value?: string
   defaultValue?: string
@@ -23,6 +25,8 @@ export interface SearchFieldProps {
 }
 export function SearchField({
   mode = 'idle',
+  appearance = 'default',
+  surfaceProgress = 0,
   resultLayout = 'list',
   value,
   defaultValue = '',
@@ -41,6 +45,13 @@ export function SearchField({
   const [internal, setInternal] = useState(defaultValue)
   const current = value ?? internal
   const result = mode === 'results'
+  const overlay = appearance !== 'default'
+  const iconColor = appearance === 'overlay-inverse' ? 'text-inverse' : 'text-primary'
+  const progress = Math.min(1, Math.max(0, surfaceProgress))
+  const blend = (from: string, to: string) => progress === 1 ? to : progress ? `color-mix(in srgb, ${to} ${progress * 100}%, ${from})` : from
+  const outsideStyle = overlay && progress >= 0.5 ? { color: vars.color.text.primary } : undefined
+  const outline = overlay && progress === 0 ? 'none' : `inset 0 0 0 ${vars.size['1']} ${overlay ? blend('transparent', vars.color.brand.default) : vars.color.brand.default}`
+  const overlayTerm = overlay && progress < 1
   const editable = value === undefined || Boolean(onChange)
   const change = ({ value: next }: { value: string }) => {
     if (value === undefined) setInternal(next)
@@ -59,7 +70,8 @@ export function SearchField({
         <OptionalPressable
           aria-label="返回"
           onPress={onBackPress}
-          className="hit-area-min-s relative inline-flex h-24 w-24 shrink-0 items-center justify-center text-primary text-center"
+          style={outsideStyle}
+          className={`hit-area-min-s relative inline-flex h-24 w-24 shrink-0 items-center justify-center text-center ${iconColor}`}
         >
           <Icon name="Left 2" size={24} />
         </OptionalPressable>
@@ -69,8 +81,8 @@ export function SearchField({
           'flex h-32 min-w-0 flex-1 items-center gap-6 rounded-full pl-9 pr-3',
         ].join(' ')}
         style={{
-          background: vars.searchField.inputBg,
-          boxShadow: `inset 0 0 0 ${vars.size['1']} ${vars.color.brand.default}`,
+          background: overlay ? blend(vars.searchField.overlayInputBg, vars.searchField.inputBg) : vars.searchField.inputBg,
+          boxShadow: outline,
         }}
         onKeyDown={(e) => {
           if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
@@ -89,7 +101,7 @@ export function SearchField({
               aria-label="清除搜索词"
               className="hit-area-min-y relative inline-flex text-center"
             >
-              <Tag size="24-search" pill tone={{ bg: 'search-field.term-bg', text: 'color.text.inverse' }}>
+              <Tag size="24-search" pill tone={{ bg: overlayTerm ? 'search-field.overlay-term-bg' : 'search-field.term-bg', text: 'color.text.inverse' }}>
                 <span className="inline-flex items-center">
                   {current}
                   <Icon name="Close" size={12} />
@@ -133,12 +145,13 @@ export function SearchField({
         )}
       </div>
       {result && (
-        <div className="flex shrink-0 items-center gap-15">
+        <div className={`flex shrink-0 items-center ${overlay ? 'gap-9' : 'gap-15'}`}>
           <OptionalPressable
             aria-label="购物车"
             data-part="cart"
             onPress={onCartPress}
-            className="hit-area-min-s relative inline-flex h-24 w-24 shrink-0 items-center justify-center text-primary text-center"
+            style={outsideStyle}
+            className={`hit-area-min-s relative inline-flex h-24 w-24 shrink-0 items-center justify-center text-center ${iconColor}`}
           >
             <Icon name="Cart2" size={24} />
             {badge && <Badge {...badge} size="large" className="absolute bottom-12 left-14" />}
@@ -146,7 +159,8 @@ export function SearchField({
           <OptionalPressable
             aria-label="切换列表布局"
             onPress={onLayoutPress}
-            className="hit-area-min-e relative inline-flex h-24 w-24 shrink-0 items-center justify-center text-primary text-center"
+            style={outsideStyle}
+            className={`hit-area-min-e relative inline-flex h-24 w-24 shrink-0 items-center justify-center text-center ${iconColor}`}
           >
             <Icon name={resultLayout === 'grid' ? 'Category2' : 'Category'} size={24} />
           </OptionalPressable>

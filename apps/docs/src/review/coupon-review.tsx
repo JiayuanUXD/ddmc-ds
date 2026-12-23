@@ -28,6 +28,7 @@ const groups: Record<string, string[]> = {
   '提单 · 全券型绿色选择': [],
 }
 const pages = [
+  ...['One', 'Two', 'Three'].map((skin, i) => ({ id: 'home', title: '首页券弹窗 · ' + ['皮肤一', '皮肤二', '皮肤三'][i], state: 'couponModal' + skin })),
   { id: 'coupons', title: '优惠券页', state: 'unused' },
   { id: 'coupons', title: '优惠券 · 兑换', state: 'redeem' },
   { id: 'coupons-history', title: '历史券 · 已使用', state: 'used' },
@@ -124,7 +125,15 @@ function CouponReview() {
       {selectedPage.state === 'redeem' && <label className="flex items-center gap-9 docs-text-nav">兑换响应示例<DocsSelect value={redeemState} onChange={event => setRedeemState(event.target.value)}><option value="redeem">错误兜底</option><option value="redeemSuccess">成功</option><option value="redeemBackendError">后端错误文案</option></DocsSelect></label>}
       <div className="flex flex-wrap items-start gap-32">
         <div className="overflow-x-auto"><DeviceShell><PageFrame key={page.id + page.state} {...page} /></DeviceShell></div>
-        <a className="inline-flex min-h-44 items-center type-standard-14 docs-fg-accent" href={'/pages/' + page.id}>打开完整页面及其他状态</a>
+        <div className="flex min-w-0 flex-1 flex-col gap-16">
+          <a className="inline-flex min-h-44 items-center type-standard-14 docs-fg-accent" href={'/pages/' + page.id}>打开完整页面及其他状态</a>
+          {page.id === 'home' && <aside className="rounded-card border docs-border docs-bg-surface p-16 docs-text-body docs-fg" aria-label="首页券弹窗规则">
+            <h3 className="type-header-16">首页券弹窗备注</h3>
+            <p className="mt-12">仅展示倒计时与到期时间，不展示下单、配送时间段限制；实际使用仍受限制。</p>
+            <p className="mt-12">自定义皮肤按配置规则接入，不另设固定皮肤。</p>
+            <a className="mt-12 inline-flex min-h-44 items-center docs-fg-accent" href="/components/HomeModalCard#rules">查看完整使用规则</a>
+          </aside>}
+        </div>
       </div>
     </section>
   </main>

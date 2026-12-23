@@ -144,22 +144,22 @@
     "renderedAt": null,
     "subject": "元气森林气泡水"
   },
-  "goods/信息流商品图/1.png": {
+  "goods/信息流商品图/1.jpg": {
     "source": null,
     "renderedAt": null,
     "subject": "茼蒿"
   },
-  "goods/信息流商品图/4.png": {
+  "goods/信息流商品图/4.jpg": {
     "source": null,
     "renderedAt": null,
     "subject": "生蚝"
   },
-  "goods/宝妈严选/01.png": {
+  "goods/宝妈严选/01.jpg": {
     "source": null,
     "renderedAt": null,
     "subject": "奶酪条"
   },
-  "goods/宝妈严选/04.png": {
+  "goods/宝妈严选/04.jpg": {
     "source": null,
     "renderedAt": null,
     "subject": "玉兔抱月"
@@ -741,6 +741,116 @@
     "renderedAt": null,
     "subject": null
   },
+  "supermarket/hero-melon.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54866",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/hero-pomelo.jpg": {
+    "source": null,
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/mini-melon.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54873",
+    "renderedAt": null,
+    "subject": "西瓜汁"
+  },
+  "supermarket/mini-pomelo.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54906",
+    "renderedAt": null,
+    "subject": "柚汁"
+  },
+  "supermarket/product-pomelo.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54543",
+    "renderedAt": null,
+    "subject": "柚汁"
+  },
+  "supermarket/product-melon.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54575",
+    "renderedAt": null,
+    "subject": "西瓜汁"
+  },
+  "supermarket/product-pineapple.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54609",
+    "renderedAt": null,
+    "subject": "凤梨梅子"
+  },
+  "supermarket/product-peach.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54642",
+    "renderedAt": null,
+    "subject": "黄桃汁"
+  },
+  "supermarket/product-chips.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54971",
+    "renderedAt": null,
+    "subject": "虾片"
+  },
+  "supermarket/product-peanuts.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54938",
+    "renderedAt": null,
+    "subject": "花生仁"
+  },
+  "supermarket/poster-oat-milk.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54918",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/coupon.png": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:55181",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-recommend.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-drinks.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-wine.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-snacks.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-instant.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-care.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-paper.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-daily.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-organic.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
+  "supermarket/icon-low-gi.jpg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54913",
+    "renderedAt": null,
+    "subject": null
+  },
   "frenzy-landing/berries.jpg": {
     "source": "Figma qnVwwUMzep6qH9JTRcfC4m 3373:32366",
     "renderedAt": null,
@@ -800,6 +910,96 @@
     "source": "Figma usBvCSYldbv2uJ3lINQbgm 5663:63696",
     "renderedAt": null,
     "subject": "RIO赠品"
+  },
+  "home-v2/hero-bg.svg": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 27209:31162",
+    "renderedAt": null,
+    "subject": "首页改版顶部浅绿柔光氛围背景（矢量渐变）"
+  },
+  "home-icon-grid/daily-meals.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:18081",
+    "renderedAt": null,
+    "subject": "金刚位小图标·一日五餐"
+  },
+  "home-icon-grid/nourishing.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:18089",
+    "renderedAt": null,
+    "subject": "金刚位小图标·滋补好物"
+  },
+  "home-icon-grid/mom-baby.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:18098",
+    "renderedAt": null,
+    "subject": "金刚位小图标·宝妈严选"
+  },
+  "home-icon-grid/weekly-flower.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:18106",
+    "renderedAt": null,
+    "subject": "金刚位小图标·一周一花"
+  },
+  "home-icon-grid/daily-fresh.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:18112",
+    "renderedAt": null,
+    "subject": "金刚位小图标·日日鲜"
+  },
+  "home-icon-grid/summer-cool.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:15309",
+    "renderedAt": null,
+    "subject": "金刚位小图标·清凉一夏"
+  },
+  "home-icon-grid/deli-braised.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:15313",
+    "renderedAt": null,
+    "subject": "金刚位小图标·熟食卤味"
+  },
+  "home-icon-grid/ice-drinks.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:15316",
+    "renderedAt": null,
+    "subject": "金刚位小图标·冰品酒饮"
+  },
+  "home-icon-grid/breakfast.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:15330",
+    "renderedAt": null,
+    "subject": "金刚位小图标·营养早餐"
+  },
+  "home-icon-grid/australia-direct.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:15335",
+    "renderedAt": null,
+    "subject": "金刚位小图标·澳洲直达"
+  },
+  "home-icon-grid/organic-life.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:15339",
+    "renderedAt": null,
+    "subject": "金刚位小图标·有机生活"
+  },
+  "home-icon-grid/quality-love.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:15346",
+    "renderedAt": null,
+    "subject": "金刚位小图标·品质之爱"
+  },
+  "home-icon-grid/daily-goods.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:15349",
+    "renderedAt": null,
+    "subject": "金刚位小图标·日用百货"
+  },
+  "home-icon-grid/instant-food.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:15352",
+    "renderedAt": null,
+    "subject": "金刚位小图标·方便食品"
+  },
+  "home-icon-grid/ddmc-craft.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:15372",
+    "renderedAt": null,
+    "subject": "金刚位小图标·叮咚出品"
+  },
+  "home-icon-grid/canton-taste.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:15375",
+    "renderedAt": null,
+    "subject": "金刚位小图标·舌尖老广"
+  },
+  "home-icon-grid/all-categories.webp": {
+    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:15378",
+    "renderedAt": null,
+    "subject": "金刚位小图标·全部分类"
   },
   "green-card/orange.png": {
     "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",

@@ -170,8 +170,8 @@ export function iconsWithFixedColors(root: string = REPO_ROOT): FixedColorIcon[]
     if (!existsSync(sub)) continue
     for (const file of readdirSync(sub).filter((f) => f.endsWith('.svg')).sort((a, b) => parseInt(a, 10) - parseInt(b, 10))) {
       const raw = readFileSync(join(sub, file), 'utf8')
-      // 与 Icon 对齐：原始 Cart 素材的 white 是单色前景，渲染时跟随 currentColor。
-      const themed = name === 'Cart' ? raw.replace(/(fill|stroke)="white"/g, '$1="currentColor"') : raw
+      // 与 Icon 对齐：原始 Cart 与 Coupon Close 素材的 white 是单色前景，渲染时跟随 currentColor。
+      const themed = ['Cart', 'Coupon Close'].includes(name) ? raw.replace(/(fill|stroke)="white"/g, '$1="currentColor"') : raw
       const svg = stripMasks(themed.replace(/(fill|stroke)="#[0-9A-Fa-f]{3,8}"/g, '$1="currentColor"'))
       const colors = new Set<string>()
       for (const m of svg.matchAll(/<(\w+)\b([^>]*)>/g)) {

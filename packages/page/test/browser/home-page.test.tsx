@@ -2,7 +2,8 @@
 // 经 ContentSource.assetUrl 解析成 URL，再由 PrimaryTemplate 渲染成头图层里的 <img>。楼层测试（home-header.test.tsx）用的是 data URI，
 // 这里在真实首页上钉住：头图 img 存在、src 就是 hero-bg.jpg 解析出的 URL、图片真的解码出来了、计算高度 290px
 // （primary-template.hero-height，290）。
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { userEvent } from 'vitest/browser'
 import { realContent, renderRealPage } from './real-page.js'
 
 describe('真实首页（content/pages/home）：头图接线', () => {
@@ -20,5 +21,50 @@ describe('真实首页（content/pages/home）：头图接线', () => {
     const layer = img.parentElement as HTMLElement
     expect(layer.getAttribute('aria-hidden')).toBe('true')
     expect(getComputedStyle(layer).height).toBe('290px')
+  })
+})
+
+describe('首页改版（content/pages/home-v2）：去掉品质之爱并新增频道页签', () => {
+  it('不渲染 HomeFeatures，顶部展示 6 个频道页签且点击切换并跳转', async () => {
+    const onNavigate = vi.fn()
+    const screen = await renderRealPage('home-v2', undefined, { onNavigate })
+    expect(screen.container.querySelector('[data-ddmc-block="HomeFeatures"]')).toBeNull()
+
+    const tablist = screen.container.querySelector('[data-part="home-channel-tabs"]')
+    expect(tablist).toBeTruthy()
+    const tabs = [...tablist!.querySelectorAll('[role="tab"]')]
+    expect(tabs.map((el) => el.textContent?.trim())).toEqual(['推荐', '新品', '品质之爱', '超市', '榜单', '鲜周刊'])
+    expect(tabs[0]?.getAttribute('aria-selected')).toBe('true')
+
+    await userEvent.click(tabs[4]!)
+    expect(onNavigate).toHaveBeenCalledWith('home-ranking')
+  })
+
+  it('上滑吸顶态下，频道页签与搜索栏一起保留在吸顶头部中', async () => {
+    const screen = await renderRealPage('home-v2', 'scrolled')
+    const header = screen.container.querySelector('[data-ddmc-block="HomeHeader"]')
+    expect(header).toBeTruthy()
+    const tablist = header?.querySelector('[data-part="home-channel-tabs"]')
+    expect(tablist).toBeTruthy()
+    expect(tablist!.querySelectorAll('[role="tab"]').length).toBe(6)
+  })
+
+  it('金刚位为三行双屏：第 1 屏前两行大 icon（48px）、第三行小 icon（38px），第 2 屏 15 个全为小 icon（38px）', async () => {
+    const screen = await renderRealPage('home-v2')
+    const pages = [...screen.container.querySelectorAll('[data-part="icon-grid-page"]')]
+    expect(pages).toHaveLength(2)
+
+    const page1Imgs = [...pages[0]!.querySelectorAll('img')]
+    expect(page1Imgs).toHaveLength(15)
+    expect(getComputedStyle(page1Imgs[0]!).width).toBe('48px')
+    expect(getComputedStyle(page1Imgs[9]!).width).toBe('48px')
+    expect(getComputedStyle(page1Imgs[10]!).width).toBe('38px')
+    expect(getComputedStyle(page1Imgs[14]!).width).toBe('38px')
+
+    const page2Imgs = [...pages[1]!.querySelectorAll('img')]
+    expect(page2Imgs).toHaveLength(15)
+    for (const img of page2Imgs) {
+      expect(getComputedStyle(img).width).toBe('38px')
+    }
   })
 })

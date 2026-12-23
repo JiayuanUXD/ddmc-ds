@@ -1,0 +1,26 @@
+{
+  "supermarket-categories": {
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市分类·图标边长",
+          "provisional": true
+        }
+      },
+      "$description": "分类图标 48×48（Figma AJikPirZmrpaP59L6Gqhnn 27004:54913）"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "#F98024",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市分类·选中描边与文字底色",
+          "provisional": true
+        }
+      },
+      "$description": "选中分类的圆环与标签底色 #F98024（Figma AJikPirZmrpaP59L6Gqhnn 27004:54913）。与 orange.500 的色差 ΔE2000≈2.0，未达到复用线（小于 2），先登记组件值，待设计负责人决定是否并到 orange.500。"
+    }
+  }
+}

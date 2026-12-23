@@ -24,6 +24,7 @@ const PAGE_CATEGORIES: Record<string, string> = {
   search: '导购核心',
   'product-detail': '导购核心',
   'product-reviews': '导购核心',
+  supermarket: '导购核心',
   cart: '交易履约',
   checkout: '交易履约',
   'pay-success': '交易履约',

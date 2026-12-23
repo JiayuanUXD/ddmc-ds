@@ -35,7 +35,7 @@ function registerRawSvgs(rawSvgs: Record<string, string>): void {
     const matched = SVG_KEY_PATTERN.exec(path)
     if (!matched) continue
     const [, name, size] = matched
-    ICON_SVGS.set(`${name}/${size}`, toCurrentColor(name === 'Cart' ? raw.replace(/(fill|stroke)="white"/g, '$1="currentColor"') : raw))
+    ICON_SVGS.set(`${name}/${size}`, toCurrentColor(['Cart', 'Coupon Close'].includes(name) ? raw.replace(/(fill|stroke)="white"/g, '$1="currentColor"') : raw))
   }
 }
 registerRawSvgs(RAW_SVGS)

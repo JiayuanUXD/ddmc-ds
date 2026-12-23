@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Button, CartButton, Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Button, CartButton, Icon, OptionalPressable, Tag } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { skuSelectPanelDef } from './sku-select-panel.contract.js'
 
@@ -52,16 +52,9 @@ export const skuSelectPanelBlock = defineBlock({
           <div className="flex flex-1 min-w-0 flex-col" style={{ gap: vars.space['6'] }}>
             <span className="type-header-14 text-primary line-clamp-2">{props.title}</span>
             {props.marketingTag && (
-              <span
-                className="self-start type-standard-10 text-status-error bg-status-error-subtle"
-                style={{
-                  borderRadius: vars.radius['3'],
-                  paddingLeft: vars.space['6'],
-                  paddingRight: vars.space['6'],
-                }}
-              >
+              <Tag color="red" size="14" className="self-start">
                 {props.marketingTag}
-              </span>
+              </Tag>
             )}
             <div className="flex items-baseline" style={{ gap: vars.space['4'] }}>
               <span className="type-price-20 text-status-error">{`¥${props.price}`}</span>

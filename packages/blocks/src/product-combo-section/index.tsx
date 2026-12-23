@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Icon, OptionalPressable, Tag } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { productComboSectionDef } from './product-combo-section.contract.js'
 
@@ -34,17 +34,9 @@ export const productComboSectionBlock = defineBlock({
             style={{ height: vars.size['44'], gap: vars.space['6'] }}
           >
             <span>搭配购买</span>
-            <span
-              className="type-standard-10 text-inverse"
-              style={{
-                backgroundColor: vars.color.status.error,
-                borderRadius: vars.radius['3'],
-                paddingLeft: vars.space['4'],
-                paddingRight: vars.space['4'],
-              }}
-            >
+            <Tag variant="solid" color="red" size="14">
               {props.comboBadge}
-            </span>
+            </Tag>
           </OptionalPressable>
         </div>
 
@@ -56,17 +48,9 @@ export const productComboSectionBlock = defineBlock({
             </div>
 
             <div className="flex items-center" style={{ gap: vars.space['6'] }}>
-              <span
-                className="shrink-0 type-standard-10 text-inverse"
-                style={{
-                  backgroundColor: vars.color.status.error,
-                  borderRadius: vars.radius['3'],
-                  paddingLeft: vars.space['4'],
-                  paddingRight: vars.space['4'],
-                }}
-              >
+              <Tag variant="solid" color="red" size="14" className="shrink-0">
                 疯抢
-              </span>
+              </Tag>
               <span className="type-header-16 text-primary truncate">{props.title}</span>
             </div>
 

@@ -17,8 +17,9 @@
 
 | 场景 | 用法 |
 |------|------|
-| **标准 tab（默认，也是唯一图标路径）**：图标 + 文案 | 每项传 `iconAsset`（`home`/`category`/`eat`/`rank`/`cart`/`mine` 之一），渲染 30×30 原始分层图，选中/未选中切换带「果冻弹跳」过渡动画，见「决策：图标统一精确复刻」与「决策：选中/未选中切换动画」 |
+| **标准 tab（默认，也是唯一图标路径）**：图标 + 文案 | 每项传 `iconAsset`（`home`/`category`/`eat`/`rank`/`cart`/`mine`/`store` 之一），渲染 30×30 原始分层图，选中/未选中切换带「果冻弹跳」过渡动画，见「决策：图标统一精确复刻」与「决策：选中/未选中切换动画」 |
 | App 五个一级页：首页、分类、吃什么、购物车、我的 | 同上，五项的 `iconAsset` 分别是 `home`/`category`/`eat`/`cart`/`mine`；页面骨架与组件文档默认示例都用这套 |
+| 超市页中间位「叮咚便利」 | 传 `iconAsset: 'store'`：吉祥物位图 40×40、向上冒出 10；设计稿里这一项选中时文字不转品牌色（Figma AJikPirZmrpaP59L6Gqhnn 27004:55170，是否要高亮待设计负责人决定） |
 | 需要角标提示（如购物车数量） | 该项传 `badge`，形状与 `Badge` 组件一致（`type`/`count`/`max`/`showZero`/`text`）；`variant:"ai"` 不适用 |
 | 设计稿的"AI 广告位"（38×38 渐变圆+"Ai✦"文字） | 该项传 `variant: 'ai'`，不需要 `iconAsset`；这是组件保留的可选能力，**App 五个一级页不再使用**（设计负责人 2026-10-27 决定），见「决策：AI 广告位」 |
 | 页面外层已经有一条 Home Indicator，不想重复叠加 | `showHomeIndicator={false}` |
@@ -58,7 +59,7 @@
 ## 决策：图标统一精确复刻（设计负责人 2026-10-27；2026-10-28 移除通用配色路径）
 
 **底部导航只有一条图标路径：`iconAsset` 精确复刻。** 每个标准 tab 传 `iconAsset`
-（`home`/`category`/`eat`/`rank`/`cart`/`mine` 之一），渲染 30×30 原始分层图——选中/未选中各是一套
+（`home`/`category`/`eat`/`rank`/`cart`/`mine`/`store` 之一），渲染 30×30 原始分层图——选中/未选中各是一套
 图层组合（层序与位置见 `assets/layers.ts` 的注释），外层 30×30 容器按资产用不用裁切
 （「吃什么」的 Union 轮廓略微溢出，容器不裁切，见 `assets/layers.ts` 的 `overflowHidden`）。
 
@@ -74,7 +75,7 @@
 **渲染实现（Track C，fix-wave.md）：** 分层渲染用共享的 `packages/ui/src/layered-image.tsx`
 （`LayerImg`/`LayeredImage`，与 `LocationBar` 的福利中心图形共用同一份实现），本组件不再自己维护
 一份拷贝。`iconAsset` 枚举的键名集合单一来源到 `tab-bar/assets/icon-asset-keys.ts`（不含任何 `.svg`
-导入），`tab-bar.contract.ts` 的 zod enum 从这里取，不各写一份相同的 6 个键名。
+导入），`tab-bar.contract.ts` 的 zod enum 从这里取，不各写一份相同的键名清单。
 
 ## 决策：图标尺寸固定 30px（精确复刻路径）
 

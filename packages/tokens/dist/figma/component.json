@@ -1706,6 +1706,90 @@
     }
   },
   "divider-title": {
+    "compact-diamond-text-gap-left": {
+      "$type": "dimension",
+      "$value": "{space.5}",
+      "$description": "分隔标题紧凑尺寸左侧菱形到文字间距：设计稿取值 5.2px，复用已有变量 space.5（相差 0.2px，在 ≤1px 复用范围内）（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·左侧菱形到文字间距",
+          "provisional": true,
+          "figmaPath": "divider-title/compact-diamond-text-gap-left"
+        }
+      }
+    },
+    "compact-diamond-text-gap-right": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "分隔标题紧凑尺寸右侧文字到菱形间距：设计稿取值 10.7px，复用已有变量 space.10（相差 0.7px，在 ≤1px 复用范围内）（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·右侧文字到菱形间距",
+          "provisional": true,
+          "figmaPath": "divider-title/compact-diamond-text-gap-right"
+        }
+      }
+    },
+    "compact-diamond-top": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$description": "分隔标题紧凑尺寸菱形顶部偏移：设计稿 4×4 菱形转 45° 后外框顶 6、外框高 5.7，4px 方块自身顶约 6.85，取 7px。最近的已有档位 6（相差 0.85）会让菱形中心比细线中心低约 1.25px，所以保留 7px 并在合并请求里请设计负责人确认（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·菱形顶部偏移",
+          "provisional": true,
+          "figmaPath": "divider-title/compact-diamond-top"
+        }
+      }
+    },
+    "compact-height": {
+      "$type": "dimension",
+      "$value": "{size.18}",
+      "$description": "分隔标题紧凑尺寸容器高度 18px（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394（购物车组件集「购物车猜喜」的标题组））",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·容器高度",
+          "provisional": true,
+          "figmaPath": "divider-title/compact-height"
+        }
+      }
+    },
+    "compact-line-diamond-gap-left": {
+      "$type": "dimension",
+      "$value": "{space.14}",
+      "$description": "分隔标题紧凑尺寸左侧细线到菱形间距：设计稿取值 13.8px，复用已有变量 space.14（相差 0.2px，在 ≤1px 复用范围内）（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·左侧线到菱形间距",
+          "provisional": true,
+          "figmaPath": "divider-title/compact-line-diamond-gap-left"
+        }
+      }
+    },
+    "compact-line-diamond-gap-right": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$description": "分隔标题紧凑尺寸右侧菱形到细线间距：设计稿取值 6.4px，复用已有变量 space.6（相差 0.4px，在 ≤1px 复用范围内）（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·右侧菱形到线间距",
+          "provisional": true,
+          "figmaPath": "divider-title/compact-line-diamond-gap-right"
+        }
+      }
+    },
+    "compact-line-top": {
+      "$type": "dimension",
+      "$value": "{space.9}",
+      "$description": "分隔标题紧凑尺寸细线顶部偏移：设计稿取值 9px，复用已有变量 space.9（相差 0px，在 ≤1px 复用范围内）（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·细线顶部偏移",
+          "provisional": true,
+          "figmaPath": "divider-title/compact-line-top"
+        }
+      }
+    },
     "diamond-size": {
       "$type": "dimension",
       "$value": "{size.4}",
@@ -2521,6 +2605,116 @@
           "label": "引导气泡底色",
           "provisional": true,
           "figmaPath": "guide-bubble/background"
+        }
+      }
+    }
+  },
+  "home-coupon-modal": {
+    "clear": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0)",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；专用遮罩，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·透明叠层",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/clear"
+        }
+      }
+    },
+    "close-offset": {
+      "$type": "dimension",
+      "$value": "258px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；关闭按钮距中线偏移，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·关闭按钮距中线偏移",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/close-offset"
+        }
+      }
+    },
+    "header-height": {
+      "$type": "dimension",
+      "$value": "90px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规头部高度，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·常规头部高度",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/header-height"
+        }
+      }
+    },
+    "list-max-height": {
+      "$type": "dimension",
+      "$value": "372px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；券组最大高度，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·券组最大高度",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/list-max-height"
+        }
+      }
+    },
+    "list-min-height": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；券组最小高度，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·券组最小高度",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/list-min-height"
+        }
+      }
+    },
+    "mask": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.7)",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；专用遮罩，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·专用遮罩",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/mask"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规外圆角，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·常规外圆角",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/radius"
+        }
+      }
+    },
+    "skin-two-header-height": {
+      "$type": "dimension",
+      "$value": "95px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规头部高度，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·皮肤二头部高度",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/skin-two-header-height"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "326px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；弹窗宽度，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·弹窗宽度",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/width"
         }
       }
     }
@@ -5872,6 +6066,30 @@
         }
       }
     },
+    "overlay-input-bg": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11787:178652 / 11788:180034；头图上搜索栏独立浅色表面，深浅主题均保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏 · 头图叠加overlay-input-bg",
+          "provisional": true,
+          "figmaPath": "search-field/overlay-input-bg"
+        }
+      }
+    },
+    "overlay-term-bg": {
+      "$type": "color",
+      "$value": "#B3B3B3",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11787:178652 / 11788:180034；头图上搜索栏独立浅色表面，深浅主题均保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏 · 头图叠加overlay-term-bg",
+          "provisional": true,
+          "figmaPath": "search-field/overlay-term-bg"
+        }
+      }
+    },
     "term-bg": {
       "$type": "color",
       "$value": "#B3B3B3",
@@ -5885,6 +6103,112 @@
             "light": "#B3B3B3",
             "dark": "#515151"
           }
+        }
+      }
+    }
+  },
+  "search-header": {
+    "campaign-art-height": {
+      "$type": "dimension",
+      "$value": "200px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:179886；浅色渐变与夜间烟花背景画布，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 浅色渐变与夜间烟花背景画布",
+          "provisional": true,
+          "figmaPath": "search-header/campaign-art-height"
+        }
+      }
+    },
+    "campaign-height": {
+      "$type": "dimension",
+      "$value": "118px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:179886；活动头图覆盖高度，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 活动头图覆盖高度",
+          "provisional": true,
+          "figmaPath": "search-header/campaign-height"
+        }
+      }
+    },
+    "dark-art-opacity": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:180024；夜间活动烟花图片显示，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 夜间活动烟花图片显示",
+          "provisional": true,
+          "figmaPath": "search-header/dark-art-opacity",
+          "modes": {
+            "light": 0,
+            "dark": 1
+          }
+        }
+      }
+    },
+    "dome-content-height": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11787:178632；穹顶展示区域高度，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 穹顶展示区域高度",
+          "provisional": true,
+          "figmaPath": "search-header/dome-content-height"
+        }
+      }
+    },
+    "dome-height": {
+      "$type": "dimension",
+      "$value": "212px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11787:178632；穹顶背景高度，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 穹顶背景高度",
+          "provisional": true,
+          "figmaPath": "search-header/dome-height"
+        }
+      }
+    },
+    "dome-parallax-ratio": {
+      "$type": "number",
+      "$value": 0.25,
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 10149:101285；交互示例筛选区域上移24px，背景图片上移6px，跟随比例为25%。几何比例不随主题变化。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索穹顶 · 图片跟随比例",
+          "provisional": true,
+          "figmaPath": "search-header/dome-parallax-ratio"
+        }
+      }
+    },
+    "light-art-opacity": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:180024；浅色主题活动图片显示，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 浅色主题活动图片显示",
+          "provisional": true,
+          "figmaPath": "search-header/light-art-opacity",
+          "modes": {
+            "light": 1,
+            "dark": 0
+          }
+        }
+      }
+    },
+    "light-ink": {
+      "$type": "color",
+      "$value": "#1A1A1A",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:179886；浅色活动头图上的固定深色文字与图标，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 浅色活动头图上的固定深色文字与图标",
+          "provisional": true,
+          "figmaPath": "search-header/light-ink"
         }
       }
     }
@@ -6675,6 +6999,164 @@
           "label": "步进器·导购与购物车·最小宽度",
           "provisional": true,
           "figmaPath": "stepper/shopping-min-width"
+        }
+      }
+    }
+  },
+  "supermarket-categories": {
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "分类图标 48×48（Figma AJikPirZmrpaP59L6Gqhnn 27004:54913）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市分类·图标边长",
+          "provisional": true,
+          "figmaPath": "supermarket-categories/icon-size"
+        }
+      }
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "#F98024",
+      "$description": "选中分类的圆环与标签底色 #F98024（Figma AJikPirZmrpaP59L6Gqhnn 27004:54913）。与 orange.500 的色差 ΔE2000≈2.0，未达到复用线（小于 2），先登记组件值，待设计负责人决定是否并到 orange.500。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市分类·选中描边与文字底色",
+          "provisional": true,
+          "figmaPath": "supermarket-categories/selected"
+        }
+      }
+    }
+  },
+  "supermarket-feed": {
+    "min-height": {
+      "$type": "dimension",
+      "$value": "620px",
+      "$description": "非设计稿取值：分类下没有或只有少量商品时仍能把页头滚到吸顶位置（滚动区高约 766，减去吸顶页头 162，再留少量余量）。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市商品流·最小高度",
+          "provisional": true,
+          "figmaPath": "supermarket-feed/min-height"
+        }
+      }
+    }
+  },
+  "supermarket-header": {
+    "chip-active-bg": {
+      "$type": "color",
+      "$value": "{color.orange.50}",
+      "$description": "二级分类选中项底色 #FFF8F2（Figma AJikPirZmrpaP59L6Gqhnn 27004:54839）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页头·二级分类选中底色",
+          "provisional": true,
+          "figmaPath": "supermarket-header/chip-active-bg",
+          "modes": {
+            "light": "#FFF8F2",
+            "dark": "#392A1C"
+          }
+        }
+      }
+    },
+    "chip-active-text": {
+      "$type": "color",
+      "$value": "{color.orange.500}",
+      "$description": "二级分类选中项文字 #FF7A00（Figma AJikPirZmrpaP59L6Gqhnn 27004:54839）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页头·二级分类选中文字",
+          "provisional": true,
+          "figmaPath": "supermarket-header/chip-active-text"
+        }
+      }
+    },
+    "tab-indicator": {
+      "$type": "color",
+      "$value": "{color.orange.400}",
+      "$description": "设计稿指示条 #FF9326（Figma AJikPirZmrpaP59L6Gqhnn 27004:54803）；复用 orange.400，色差 ΔE2000≈1.1。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页头·页签指示条颜色",
+          "provisional": true,
+          "figmaPath": "supermarket-header/tab-indicator"
+        }
+      }
+    },
+    "tab-indicator-width": {
+      "$type": "dimension",
+      "$value": "26px",
+      "$description": "选中页签下方指示条宽 26（Figma AJikPirZmrpaP59L6Gqhnn 27004:54803）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页头·页签指示条宽",
+          "provisional": true,
+          "figmaPath": "supermarket-header/tab-indicator-width"
+        }
+      }
+    },
+    "tab-width": {
+      "$type": "dimension",
+      "$value": "70px",
+      "$description": "一级分类页签单项宽 70（Figma AJikPirZmrpaP59L6Gqhnn 27004:54803）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页头·一级分类页签宽",
+          "provisional": true,
+          "figmaPath": "supermarket-header/tab-width"
+        }
+      }
+    }
+  },
+  "supermarket-hero": {
+    "card-image": {
+      "$type": "dimension",
+      "$value": "62px",
+      "$description": "小商卡左侧商品图 62×62（Figma AJikPirZmrpaP59L6Gqhnn 27004:54873）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市头图·小商卡图片边长",
+          "provisional": true,
+          "figmaPath": "supermarket-hero/card-image"
+        }
+      }
+    },
+    "card-width": {
+      "$type": "dimension",
+      "$value": "219px",
+      "$description": "头图上的小商卡宽 219（Figma AJikPirZmrpaP59L6Gqhnn 27004:54870）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市头图·小商卡宽",
+          "provisional": true,
+          "figmaPath": "supermarket-hero/card-width"
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "320px",
+      "$description": "头图区域高 320（Figma AJikPirZmrpaP59L6Gqhnn 27004:54865）",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市头图·高度",
+          "provisional": true,
+          "figmaPath": "supermarket-hero/height"
+        }
+      }
+    }
+  },
+  "supermarket-theme": {
+    "cart-fill": {
+      "$type": "color",
+      "$value": "#FD840A",
+      "$description": "超市页加购按钮底色 #FD840A（Figma AJikPirZmrpaP59L6Gqhnn 27004:54888）。与 orange.500 色差 ΔE2000≈3.0，超过复用线；只在超市页覆盖购物车按钮的底色，是否做成按钮的正式变体待设计负责人决定。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页·加购按钮底色",
+          "provisional": true,
+          "figmaPath": "supermarket-theme/cart-fill"
         }
       }
     }

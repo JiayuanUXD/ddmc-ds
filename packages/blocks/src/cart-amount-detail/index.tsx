@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Icon } from '@ddmc-ds/ui'
+import { Icon, Tag } from '@ddmc-ds/ui'
 import { defineBlock } from '../define.js'
 import { cartAmountDetailDef } from './cart-amount-detail.contract.js'
 
@@ -58,12 +58,7 @@ export const cartAmountDetailBlock = defineBlock({
 
         <div className="flex items-center justify-between" style={{ paddingLeft: vars.space['12'] }}>
           <div className="flex items-center" style={{ gap: vars.space['6'] }}>
-            <span
-              className="type-standard-10 text-inverse"
-              style={{ backgroundColor: vars.color.status.error, borderRadius: vars.radius['3'], paddingLeft: vars.space['4'], paddingRight: vars.space['4'] }}
-            >
-              惠
-            </span>
+            <Tag variant="solid" color="red" size="14">惠</Tag>
             <span className="type-standard-14 text-primary">活动立减</span>
           </div>
           <span className="type-price-14 text-status-error">{`-¥${props.promoDiscount}`}</span>
@@ -72,12 +67,7 @@ export const cartAmountDetailBlock = defineBlock({
         <div className="flex flex-col" style={{ paddingLeft: vars.space['12'], gap: vars.space['6'] }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center" style={{ gap: vars.space['6'] }}>
-              <span
-                className="type-standard-10 text-inverse"
-                style={{ backgroundColor: vars.color.status.error, borderRadius: vars.radius['3'], paddingLeft: vars.space['4'], paddingRight: vars.space['4'] }}
-              >
-                券
-              </span>
+              <Tag variant="solid" color="red" size="14">券</Tag>
               <span className="type-standard-14 text-primary">优惠券</span>
             </div>
             <div className="flex items-center" style={{ gap: vars.space['4'] }}>

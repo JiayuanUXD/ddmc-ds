@@ -23,7 +23,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "推不出：绿卡会员未提供夜间稿，暂按绿卡页的明暗对比保留图案配色或使用对应夜间底色，待确认。"
+      "$description": "推不出：绿卡会员未提供夜间稿，暂保留浅色取值，待确认。"
     },
     "card": {
       "$type": "gradient",
@@ -48,7 +48,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "推不出：绿卡会员未提供夜间稿，暂按绿卡页的明暗对比保留图案配色或使用对应夜间底色，待确认。"
+      "$description": "推不出：绿卡会员未提供夜间稿，暂保留浅色取值，待确认。"
     },
     "badge-ink": {
       "$type": "color",
@@ -59,7 +59,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "推不出：绿卡会员未提供夜间稿，暂按绿卡页的明暗对比保留图案配色或使用对应夜间底色，待确认。"
+      "$description": "推不出：绿卡会员未提供夜间稿，暂保留浅色取值，待确认。"
     },
     "badge-bg": {
       "$type": "gradient",
@@ -84,7 +84,7 @@
           "darkBasis": "unresolved"
         }
       },
-      "$description": "推不出：绿卡会员未提供夜间稿，暂按绿卡页的明暗对比保留图案配色或使用对应夜间底色，待确认。"
+      "$description": "推不出：绿卡会员未提供夜间稿，暂保留浅色取值，待确认。"
     }
   }
 }

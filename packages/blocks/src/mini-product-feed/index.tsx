@@ -1,6 +1,6 @@
 import React from 'react'
 import { vars } from '@ddmc-ds/tokens'
-import { Badge, Button, Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Badge, Button, Icon, OptionalPressable, Tag } from '@ddmc-ds/ui'
 import { HeaderIconButton } from '../header-parts.js'
 import { defineBlock } from '../define.js'
 import { miniProductFeedDef } from './mini-product-feed.contract.js'
@@ -89,12 +89,7 @@ export const miniProductFeedBlock = defineBlock({
           <div className="flex items-center justify-between" style={{ gap: vars.space['8'] }}>
             <div className="flex items-baseline" style={{ gap: vars.space['4'] }}>
               <span className="type-price-24 text-brand">{`¥${props.memberPrice}`}</span>
-              <span
-                className="type-standard-10 text-inverse bg-brand"
-                style={{ borderRadius: vars.radius['3'], paddingLeft: vars.space['4'], paddingRight: vars.space['4'] }}
-              >
-                绿卡价
-              </span>
+              <Tag variant="solid" color="green" size="14">绿卡价</Tag>
               <span className="type-standard-11 text-tertiary">{props.unit}</span>
               <span className="type-price-14 text-status-error">{`¥${props.normalPrice}`}</span>
             </div>
@@ -105,18 +100,9 @@ export const miniProductFeedBlock = defineBlock({
 
           <div className="flex items-center" style={{ gap: vars.space['6'] }}>
             {props.badges.map((b, idx) => (
-              <span
-                key={idx}
-                className={['shrink-0 type-standard-10 text-inverse', idx === 0 ? 'bg-brand' : ''].join(' ')}
-                style={{
-                  backgroundColor: idx === 0 ? undefined : vars.color.status.error,
-                  borderRadius: vars.radius['3'],
-                  paddingLeft: vars.space['4'],
-                  paddingRight: vars.space['4'],
-                }}
-              >
+              <Tag key={idx} variant="solid" color={idx === 0 ? 'green' : 'red'} size="14" className="shrink-0">
                 {b}
-              </span>
+              </Tag>
             ))}
             <span className="type-header-16 text-primary truncate">{props.title}</span>
           </div>
@@ -133,17 +119,9 @@ export const miniProductFeedBlock = defineBlock({
             }}
           >
             <div className="flex items-center" style={{ gap: vars.space['6'] }}>
-              <span
-                className="type-standard-10 text-inverse"
-                style={{
-                  backgroundColor: vars.color.member.gold,
-                  borderRadius: vars.radius['3'],
-                  paddingLeft: vars.space['4'],
-                  paddingRight: vars.space['4'],
-                }}
-              >
+              <Tag size="14" tone={{ bg: 'color.member.gold', text: 'color.text.inverse' }}>
                 TOP
-              </span>
+              </Tag>
               <span className="type-standard-12" style={{ color: vars.couponCard.memberAccent }}>
                 {props.rankText}
               </span>

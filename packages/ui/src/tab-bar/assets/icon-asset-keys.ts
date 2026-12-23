@@ -7,8 +7,8 @@
 // `layers.ts` 导入了 6 组分层 `.svg` 资产——纯 node/tsx 环境没有 Vite 的资产转换管线，直接
 // `import x from './xxx.svg'` 会报 `ERR_UNKNOWN_FILE_EXTENSION`（实测验证过）。这个文件只有字符串
 // 字面量，两边都能安全导入。
-export const ICON_ASSET_KEYS = ['home', 'category', 'eat', 'rank', 'cart', 'mine'] as const
+export const ICON_ASSET_KEYS = ['home', 'category', 'eat', 'rank', 'cart', 'mine', 'store'] as const
 
-/** `iconAsset` 支持的 6 个标准 tab，对应「底部导航」搬运来的那一套分层资产（榜单也在内——
- * 它虽然是"整张拼死的图"而不是分层，但同样有独立的 default/selected 两张资产）。 */
+/** `iconAsset` 支持的 7 个标准 tab，对应「底部导航」搬运来的那一套分层资产（榜单与超市页的吉祥物「叮咚便利」也在内——榜单
+ * 虽然是"整张拼死的图"而不是分层，但同样有独立的 default/selected 两张资产）。 */
 export type TabBarIconAssetKey = (typeof ICON_ASSET_KEYS)[number]

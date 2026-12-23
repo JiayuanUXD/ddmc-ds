@@ -31,3 +31,7 @@
 |---|---|---|
 | `showCloseBelow` | `boolean`（默认 `true`） | 卡片正下方显示圆形关闭按钮 |
 | `maskClosable` | `boolean`（默认 `true`） | 点击遮罩关闭浮层 |
+
+`appearance: coupon` 仅用于 Figma usBvCSYldbv2uJ3lINQbgm 6233:8524 的首页券弹窗：70% 局部遮罩，内容宽 326，以内容自身中线居中，关闭按钮保持 44 热区、24 可视直径。默认弹窗外观不变。
+
+券弹窗关闭按钮复用 Icon 的 Coupon Close 原稿素材，44px热区内保留24px名义图标框及含阴影的源画布，不再将 Sheet Close 与描边圆圈拼接。

@@ -1,0 +1,75 @@
+{
+  "supermarket-header": {
+    "subtitle-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.15}",
+        "lineHeight": "21px",
+        "fontWeight": 400
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页头·副标题文字",
+          "provisional": true
+        }
+      },
+      "$description": "超市页标题右侧副标题 15/21 常规（Figma AJikPirZmrpaP59L6Gqhnn 27004:55163）；语义字号没有 15 这一档。"
+    },
+    "tab-width": {
+      "$type": "dimension",
+      "$value": "70px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页头·一级分类页签宽",
+          "provisional": true
+        }
+      },
+      "$description": "一级分类页签单项宽 70（Figma AJikPirZmrpaP59L6Gqhnn 27004:54803）"
+    },
+    "tab-indicator-width": {
+      "$type": "dimension",
+      "$value": "26px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页头·页签指示条宽",
+          "provisional": true
+        }
+      },
+      "$description": "选中页签下方指示条宽 26（Figma AJikPirZmrpaP59L6Gqhnn 27004:54803）"
+    },
+    "tab-indicator": {
+      "$type": "color",
+      "$value": "{color.orange.400}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页头·页签指示条颜色",
+          "provisional": true
+        }
+      },
+      "$description": "设计稿指示条 #FF9326（Figma AJikPirZmrpaP59L6Gqhnn 27004:54803）；复用 orange.400，色差 ΔE2000≈1.1。"
+    },
+    "chip-active-bg": {
+      "$type": "color",
+      "$value": "{color.orange.50}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页头·二级分类选中底色",
+          "provisional": true
+        }
+      },
+      "$description": "二级分类选中项底色 #FFF8F2（Figma AJikPirZmrpaP59L6Gqhnn 27004:54839）"
+    },
+    "chip-active-text": {
+      "$type": "color",
+      "$value": "{color.orange.500}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "超市页头·二级分类选中文字",
+          "provisional": true
+        }
+      },
+      "$description": "二级分类选中项文字 #FF7A00（Figma AJikPirZmrpaP59L6Gqhnn 27004:54839）"
+    }
+  }
+}

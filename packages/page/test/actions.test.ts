@@ -246,3 +246,11 @@ describe('runActions：navigate 回调', () => {
     expect(showToast).toHaveBeenCalledWith('将跳转到 cart')
   })
 })
+
+
+it('返回动作向宿主传递返回意图，保留无来源时的兜底目标', () => {
+  const onNavigate = vi.fn()
+  const result = runActions([{ action: 'navigate', to: 'coupons', back: true }], { config, vars: {}, content, onNavigate })
+  expect(result.error).toBeUndefined()
+  expect(onNavigate).toHaveBeenCalledWith('coupons', { back: true })
+})

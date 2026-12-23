@@ -1,7 +1,19 @@
+import filter0 from '../../../../content/assets/search/filter-terunsu.png'
+import filter1 from '../../../../content/assets/search/filter-jianai.jpg'
+import filter2 from '../../../../content/assets/search/filter-all.jpg'
+import filter3 from '../../../../content/assets/search/filter-yakult.jpg'
+import filter4 from '../../../../content/assets/search/filter-guangming.jpg'
+import filter5 from '../../../../content/assets/search/filter-organic.jpg'
+import { StatusBar } from '@ddmc-ds/ui'
+import { SearchHeaderArtwork } from './background.js'
+import { vars } from '@ddmc-ds/tokens'
+import type { CSSProperties } from 'react'
 import type { Demo } from '@ddmc-ds/ui'
 import { demoBlockContext } from '../define.js'
 import { searchHeaderBlock } from './index.js'
+const appearanceFilters=[{key:"all",label:"常温/箱装",image:filter0},{key:"yoplait",label:"优诺",image:filter1},{key:"jianai",label:"简爱",image:filter2,badgeText:"端午节"},{key:"guangming",label:"光明",image:filter3},{key:"beihai",label:"北海牧场",image:filter4},{key:"organic",label:"吾岛",image:filter5}]
 export const demos: Demo[] = [
+
   {
     name: 'discovery',
     label: '搜索发现头部',
@@ -80,4 +92,7 @@ export const demos: Demo[] = [
         demoBlockContext('search-header-list'),
       ),
   },
+  {name:'dome',label:'穹顶头部',render:()=> <div style={{width:vars.layout.screen.width}}><div className="relative" style={undefined}><SearchHeaderArtwork appearance='dome' statusBarOnly/><StatusBar className="relative" density="compact" theme='light'/></div>{searchHeaderBlock.render(searchHeaderBlock.props.parse({appearance:'dome',view:'mixed',filters:appearanceFilters,selectedFilters:['jianai'],keyword:'酸奶',sort:{key:'relevance',order:'default'}}),demoBlockContext('search-header-dome'))}</div>},
+  {name:'campaign-light',label:'浅色活动头图',render:()=> <div style={{width:vars.layout.screen.width}}><div className="relative" style={{'--color-text-primary':vars.searchHeader.lightInk} as CSSProperties}><SearchHeaderArtwork appearance='campaign-light' statusBarOnly/><StatusBar className="relative" density="compact" theme='dark'/></div>{searchHeaderBlock.render(searchHeaderBlock.props.parse({appearance:'campaign-light',view:'mixed',filters:appearanceFilters,selectedFilters:['jianai'],keyword:'酸奶',sort:{key:'relevance',order:'default'}}),demoBlockContext('search-header-campaign-light'))}</div>},
+  {name:'campaign-dark',label:'深色活动头图',render:()=> <div style={{width:vars.layout.screen.width}}><div className="relative" style={undefined}><SearchHeaderArtwork appearance='campaign-dark' statusBarOnly/><StatusBar className="relative" density="compact" theme='light'/></div>{searchHeaderBlock.render(searchHeaderBlock.props.parse({appearance:'campaign-dark',view:'mixed',filters:appearanceFilters,selectedFilters:['jianai'],keyword:'酸奶',sort:{key:'relevance',order:'default'}}),demoBlockContext('search-header-campaign-dark'))}</div>},
 ]

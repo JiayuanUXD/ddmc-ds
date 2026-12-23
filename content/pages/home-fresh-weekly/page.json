@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "home-fresh-weekly",
+  "title": "首页·鲜周刊（待补内容）",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 27209:31158（首页-改版·鲜周刊频道占位）",
+  "template": {
+    "type": "primary",
+    "props": {
+      "activeTab": {
+        "$var": "activeTab"
+      },
+      "header": "none",
+      "pageBackgroundImage": {
+        "$asset": "home-v2/hero-bg.svg"
+      },
+      "pageBackgroundFade": true,
+      "showTabBar": true,
+      "badge": {
+        "count": {
+          "$var": "cartCount"
+        }
+      }
+    },
+    "on": {
+      "tabChange": [
+        {
+          "action": "set",
+          "var": "activeTab",
+          "value": {
+            "$event": "key"
+          }
+        },
+        {
+          "action": "navigate",
+          "to": {
+            "$event": "page"
+          }
+        }
+      ]
+    }
+  },
+  "vars": {
+    "activeTab": "home",
+    "activeChannel": "freshWeekly",
+    "cartCount": 3
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "header",
+        "type": "HomeHeader",
+        "props": {
+          "address": "张建创业工坊",
+          "site": "唐镇站",
+          "hotword": "有机鸡蛋",
+          "showAi": true,
+          "tone": "dark",
+          "channelTabs": {
+            "$mock": "home-v2.channelTabs"
+          },
+          "activeChannel": {
+            "$var": "activeChannel"
+          }
+        },
+        "on": {
+          "addressPress": [
+            {
+              "action": "navigate",
+              "to": "address-select"
+            }
+          ],
+          "messagePress": [
+            {
+              "action": "navigate",
+              "to": "message-center"
+            }
+          ],
+          "search": [
+            {
+              "action": "navigate",
+              "to": "search"
+            }
+          ],
+          "scan": [
+            {
+              "action": "navigate",
+              "to": "扫码"
+            }
+          ],
+          "aiPress": [
+            {
+              "action": "navigate",
+              "to": "ai-diet-butler"
+            }
+          ],
+          "channelChange": [
+            {
+              "action": "set",
+              "var": "activeChannel",
+              "value": {
+                "$event": "key"
+              }
+            },
+            {
+              "action": "navigate",
+              "to": {
+                "$event": "page"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

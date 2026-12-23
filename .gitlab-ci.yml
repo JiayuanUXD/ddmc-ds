@@ -45,6 +45,10 @@ gates:
     - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"
       when: on_success
       allow_failure: true
+    # 手动在 GitLab「CI/CD → 流水线 → 运行」或 CLI 触发（任意分支）
+    - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"
+      when: on_success
+      allow_failure: false
     # 其它分支的推送不跑：设计变量和截图基准改动频繁，每次推送都跑会一直排队
     - when: never
   retry:
@@ -112,6 +116,9 @@ update_visual_baselines:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       when: manual
       allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"
+      when: manual
+      allow_failure: true
     - when: never
   timeout: 40m
   script:
@@ -125,30 +132,3 @@ update_visual_baselines:
       - "apps/docs/src/thumbnails/"
     exclude:
       - "**/node_modules/**/*"
-
-# main 合入设计资产（packages/content/tools/sdk）后自动构建 SDK 并同步推送到 GitHub museai main，触发 Vercel 上线。
-# 需在 GitLab CI/CD 变量配置可写 Deploy Key：MUSEAI_SSH_KEY（未配置时跳过，不影响 gates）。
-sync_museai:
-  stage: sync
-  tags:
-    - macos
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"
-      changes:
-        - "packages/**/*"
-        - "content/**/*"
-        - "tools/sdk/**/*"
-        - "tools/ci/sync-museai.mjs"
-      when: on_success
-      allow_failure: true
-    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == "main"
-      when: on_success
-      allow_failure: true
-    - if: $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "main"
-      when: on_success
-      allow_failure: true
-    - when: never
-  interruptible: true
-  timeout: 30m
-  script:
-    - node tools/ci/sync-museai.mjs

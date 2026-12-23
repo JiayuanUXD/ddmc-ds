@@ -21,7 +21,7 @@
   },
   "AddressSelectSheet": {
     "width": 390,
-    "height": 412,
+    "height": 414,
     "fillsScreen": false
   },
   "AiButlerChat": {
@@ -116,7 +116,7 @@
   },
   "CartRecommendations": {
     "width": 372,
-    "height": 721,
+    "height": 723,
     "fillsScreen": false
   },
   "CartSettleBar": {
@@ -330,8 +330,8 @@
     "fillsScreen": false
   },
   "HomeModalCard": {
-    "width": 390,
-    "height": 311,
+    "width": 326,
+    "height": 486,
     "fillsScreen": false
   },
   "HomeTodayFrenzy": {
@@ -787,6 +787,31 @@
   "Stepper": {
     "width": 80,
     "height": 23,
+    "fillsScreen": false
+  },
+  "SupermarketCategories": {
+    "width": 390,
+    "height": 178,
+    "fillsScreen": false
+  },
+  "SupermarketFeed": {
+    "width": 372,
+    "height": 526,
+    "fillsScreen": false
+  },
+  "SupermarketFloating": {
+    "width": 44,
+    "height": 44,
+    "fillsScreen": false
+  },
+  "SupermarketHeader": {
+    "width": 344,
+    "height": 60,
+    "fillsScreen": false
+  },
+  "SupermarketHero": {
+    "width": 390,
+    "height": 320,
     "fillsScreen": false
   },
   "Swiper": {

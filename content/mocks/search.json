@@ -539,5 +539,1051 @@
       "checked": true
     }
   ],
-  "suggestions": []
+  "suggestions": [],
+  "atmosphereProducts": [
+    {
+      "id": "yogurt-1",
+      "image": {
+        "$asset": "search/yogurt-gold.jpg"
+      },
+      "title": "特仑苏风味酸奶 原味 115g/瓶",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "frenzy"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 21000,
+      "brand": "terunsu",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "yogurt-2",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶单杯装 135g*1",
+      "price": "8.76",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 19300,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": false
+    },
+    {
+      "id": "yogurt-3",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 17600,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "yogurt-4",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "18.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 15900,
+      "brand": "yakult",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    },
+    {
+      "id": "yogurt-5",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶原味 6杯装",
+      "price": "32.90",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 14200,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": false
+    },
+    {
+      "id": "yogurt-6",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "29.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 12500,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    },
+    {
+      "id": "atmosphere-2-yogurt-1",
+      "image": {
+        "$asset": "search/yogurt-gold.jpg"
+      },
+      "title": "特仑苏风味酸奶 原味 115g/瓶",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "frenzy"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 21000,
+      "brand": "terunsu",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "atmosphere-2-yogurt-2",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶单杯装 135g*1",
+      "price": "8.76",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 19300,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": false
+    },
+    {
+      "id": "atmosphere-2-yogurt-3",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 17600,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "atmosphere-2-yogurt-4",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "18.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 15900,
+      "brand": "yakult",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    },
+    {
+      "id": "atmosphere-2-yogurt-5",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶原味 6杯装",
+      "price": "32.90",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 14200,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": false
+    },
+    {
+      "id": "atmosphere-2-yogurt-6",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "29.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 12500,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    },
+    {
+      "id": "atmosphere-3-yogurt-1",
+      "image": {
+        "$asset": "search/yogurt-gold.jpg"
+      },
+      "title": "特仑苏风味酸奶 原味 115g/瓶",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "frenzy"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 21000,
+      "brand": "terunsu",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "atmosphere-3-yogurt-2",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶单杯装 135g*1",
+      "price": "8.76",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 19300,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": false
+    },
+    {
+      "id": "atmosphere-3-yogurt-3",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 17600,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "atmosphere-3-yogurt-4",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "18.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 15900,
+      "brand": "yakult",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    },
+    {
+      "id": "atmosphere-3-yogurt-5",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶原味 6杯装",
+      "price": "32.90",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 14200,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": false
+    },
+    {
+      "id": "atmosphere-3-yogurt-6",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "29.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 12500,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    },
+    {
+      "id": "atmosphere-4-yogurt-1",
+      "image": {
+        "$asset": "search/yogurt-gold.jpg"
+      },
+      "title": "特仑苏风味酸奶 原味 115g/瓶",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "frenzy"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 21000,
+      "brand": "terunsu",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "atmosphere-4-yogurt-2",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶单杯装 135g*1",
+      "price": "8.76",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 19300,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": false
+    },
+    {
+      "id": "atmosphere-4-yogurt-3",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 17600,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "atmosphere-4-yogurt-4",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "18.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 15900,
+      "brand": "yakult",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    },
+    {
+      "id": "atmosphere-4-yogurt-5",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶原味 6杯装",
+      "price": "32.90",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 14200,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": false
+    },
+    {
+      "id": "atmosphere-4-yogurt-6",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "29.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 12500,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    },
+    {
+      "id": "atmosphere-5-yogurt-1",
+      "image": {
+        "$asset": "search/yogurt-gold.jpg"
+      },
+      "title": "特仑苏风味酸奶 原味 115g/瓶",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "frenzy"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 21000,
+      "brand": "terunsu",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "atmosphere-5-yogurt-2",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶单杯装 135g*1",
+      "price": "8.76",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 19300,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": false
+    },
+    {
+      "id": "atmosphere-5-yogurt-3",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 17600,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "atmosphere-5-yogurt-4",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "18.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 15900,
+      "brand": "yakult",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    },
+    {
+      "id": "atmosphere-5-yogurt-5",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶原味 6杯装",
+      "price": "32.90",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 14200,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": false
+    },
+    {
+      "id": "atmosphere-5-yogurt-6",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "29.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 12500,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    },
+    {
+      "id": "atmosphere-6-yogurt-1",
+      "image": {
+        "$asset": "search/yogurt-gold.jpg"
+      },
+      "title": "特仑苏风味酸奶 原味 115g/瓶",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "frenzy"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 21000,
+      "brand": "terunsu",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "atmosphere-6-yogurt-2",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶单杯装 135g*1",
+      "price": "8.76",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 19300,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": false
+    },
+    {
+      "id": "atmosphere-6-yogurt-3",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "38.76",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 17600,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": true
+    },
+    {
+      "id": "atmosphere-6-yogurt-4",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "18.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 15900,
+      "brand": "yakult",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    },
+    {
+      "id": "atmosphere-6-yogurt-5",
+      "image": {
+        "$asset": "search/yogurt-white.jpg"
+      },
+      "title": "光明如实酸奶原味 6杯装",
+      "price": "32.90",
+      "unit": "/份",
+      "benefitPoint": "0添加蔗糖｜控糖良伴｜赠蜂蜜",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 14200,
+      "brand": "guangming",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": true,
+      "star": false
+    },
+    {
+      "id": "atmosphere-6-yogurt-6",
+      "image": {
+        "$asset": "search/yogurt-blue.jpg"
+      },
+      "title": "【健康轻食】简爱0蔗糖发酵乳 135g/杯",
+      "price": "29.90",
+      "unit": "/份",
+      "benefitPoint": "利益点｜利益点｜利益点",
+      "mktTags": [
+        {
+          "type": "green",
+          "text": "明日送达"
+        },
+        {
+          "type": "save",
+          "text": "1.8元"
+        }
+      ],
+      "titleTags": [
+        "new"
+      ],
+      "orderCount": "2.1万人已下单",
+      "sales": 12500,
+      "brand": "jianai",
+      "rankBanner": "xxx类型xxxx榜第1名",
+      "promotion": false,
+      "star": true
+    }
+  ]
 }

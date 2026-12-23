@@ -114,6 +114,99 @@
         }
       },
       "$description": "分隔标题居中文字排版 16px/22px regular（Figma AJikPirZmrpaP59L6Gqhnn 25708:143278）"
+    },
+    "compact-height": {
+      "$type": "dimension",
+      "$value": "{size.18}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·容器高度",
+          "provisional": true
+        }
+      },
+      "$description": "分隔标题紧凑尺寸容器高度 18px（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394（购物车组件集「购物车猜喜」的标题组））"
+    },
+    "compact-diamond-top": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·菱形顶部偏移",
+          "provisional": true
+        }
+      },
+      "$description": "分隔标题紧凑尺寸菱形顶部偏移：设计稿 4×4 菱形转 45° 后外框顶 6、外框高 5.7，4px 方块自身顶约 6.85，取 7px。最近的已有档位 6（相差 0.85）会让菱形中心比细线中心低约 1.25px，所以保留 7px 并在合并请求里请设计负责人确认（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394）"
+    },
+    "compact-line-top": {
+      "$type": "dimension",
+      "$value": "{space.9}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·细线顶部偏移",
+          "provisional": true
+        }
+      },
+      "$description": "分隔标题紧凑尺寸细线顶部偏移：设计稿取值 9px，复用已有变量 space.9（相差 0px，在 ≤1px 复用范围内）（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394）"
+    },
+    "compact-line-diamond-gap-left": {
+      "$type": "dimension",
+      "$value": "{space.14}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·左侧线到菱形间距",
+          "provisional": true
+        }
+      },
+      "$description": "分隔标题紧凑尺寸左侧细线到菱形间距：设计稿取值 13.8px，复用已有变量 space.14（相差 0.2px，在 ≤1px 复用范围内）（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394）"
+    },
+    "compact-diamond-text-gap-left": {
+      "$type": "dimension",
+      "$value": "{space.5}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·左侧菱形到文字间距",
+          "provisional": true
+        }
+      },
+      "$description": "分隔标题紧凑尺寸左侧菱形到文字间距：设计稿取值 5.2px，复用已有变量 space.5（相差 0.2px，在 ≤1px 复用范围内）（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394）"
+    },
+    "compact-diamond-text-gap-right": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·右侧文字到菱形间距",
+          "provisional": true
+        }
+      },
+      "$description": "分隔标题紧凑尺寸右侧文字到菱形间距：设计稿取值 10.7px，复用已有变量 space.10（相差 0.7px，在 ≤1px 复用范围内）（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394）"
+    },
+    "compact-line-diamond-gap-right": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·右侧菱形到线间距",
+          "provisional": true
+        }
+      },
+      "$description": "分隔标题紧凑尺寸右侧菱形到细线间距：设计稿取值 6.4px，复用已有变量 space.6（相差 0.4px，在 ≤1px 复用范围内）（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394）"
+    },
+    "compact-title-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.16}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.regular}"
+      },
+      "$extensions": {
+        "com.ddmc": {
+          "label": "分隔标题·紧凑·标题文字",
+          "provisional": true
+        }
+      },
+      "$description": "分隔标题紧凑尺寸文字排版 16px/18px regular（Figma fucM4mOhsEJgHxHLEqcnhd 8318:89394（购物车组件集「购物车猜喜」的标题组））"
     }
   }
 }

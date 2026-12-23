@@ -1,0 +1,4 @@
+/* 保留原稿SVG的29.5画布（含投影），24px图标框不压缩源图。 */
+.coupon-dialog-close > svg {
+  flex-shrink: 0;
+}

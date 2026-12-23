@@ -1,0 +1,39 @@
+{
+  "values": {
+    "search-header.light-ink": "#1A1A1A",
+    "search-header.campaign-gradient": [
+      {
+        "color": "#FFF1EB",
+        "position": 0.15301
+      },
+      {
+        "color": "#FFEDF2",
+        "position": 0.28962
+      },
+      {
+        "color": "#FFEDF2",
+        "position": 0.40521
+      },
+      {
+        "color": "#FFDDE5",
+        "position": 0.78559
+      },
+      {
+        "color": "#FFBFC9",
+        "position": 0.89814
+      }
+    ],
+    "search-header.red-gradient": [
+      {
+        "color": "#FC4B2A",
+        "position": 0
+      },
+      {
+        "color": "#EE0509",
+        "position": 1
+      }
+    ],
+    "search-field.overlay-input-bg": "#FFFFFF",
+    "search-field.overlay-term-bg": "#B3B3B3"
+  }
+}

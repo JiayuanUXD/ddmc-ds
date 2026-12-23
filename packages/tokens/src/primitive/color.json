@@ -1242,6 +1242,76 @@
         },
         "$description": "色板 special.memberAux1 会员辅助色-1 (#0D2B2C)"
       }
+    },
+    "green-card-boost-dark": {
+      "100": {
+        "$type": "color",
+        "$value": "#AE402B",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·膨胀券夜间渐变色标1",
+            "provisional": true
+          }
+        },
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#98402D",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·膨胀券夜间渐变色标2",
+            "provisional": true
+          }
+        },
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#583123",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·膨胀券夜间渐变色标3",
+            "provisional": true
+          }
+        },
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。"
+      }
+    },
+    "green-card-voucher-dark": {
+      "100": {
+        "$type": "color",
+        "$value": "#4D452D",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·福利券夜间渐变色标1",
+            "provisional": true
+          }
+        },
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#45361E",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·福利券夜间渐变色标2",
+            "provisional": true
+          }
+        },
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#563C1F",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·福利券夜间渐变色标3",
+            "provisional": true
+          }
+        },
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。"
+      }
     }
   }
 }

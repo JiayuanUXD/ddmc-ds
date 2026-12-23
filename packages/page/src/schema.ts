@@ -67,6 +67,7 @@ export const actionSchema = z.discriminatedUnion('action', [
   z
     .strictObject({
       action: z.literal('navigate'),
+      back: z.boolean().optional().meta({ description: '返回来源页；to 为没有来源记录时的兜底页面。返回时不恢复来源页的弹窗状态。' }),
       to: z
         .union([
           z.string().min(1),

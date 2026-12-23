@@ -1,0 +1,15 @@
+{
+  "supermarket-theme": {
+    "cart-fill": {
+      "$type": "color",
+      "$value": "#FD840A",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "按对照表的规则「按钮填充色不变」，夜间不变，沿用同一橙色。"
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "supermarket",
+  "title": "叮咚超市",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 27004:54862（叮咚超市首页）、27004:54446（分类吸顶）",
+  "template": {
+    "type": "primary",
+    "props": {
+      "header": "none",
+      "statusBarTheme": "dark",
+      "middleTab": "store",
+      "activeTab": "store",
+      "showTabBar": true,
+      "badge": {
+        "count": {
+          "$var": "cartCount"
+        }
+      }
+    },
+    "on": {
+      "tabChange": [
+        {
+          "action": "navigate",
+          "to": {
+            "$event": "page"
+          }
+        }
+      ]
+    }
+  },
+  "vars": {
+    "category": "recommend",
+    "subCategory": "全部",
+    "showIntro": true,
+    "cartCount": 0
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "header",
+        "type": "SupermarketHeader",
+        "props": {
+          "title": {
+            "$mock": "supermarket.header.title"
+          },
+          "subtitle": {
+            "$mock": "supermarket.header.subtitle"
+          },
+          "categories": {
+            "$mock": "supermarket.header.categories"
+          },
+          "activeCategory": {
+            "$var": "category"
+          },
+          "activeSubCategory": {
+            "$var": "subCategory"
+          }
+        },
+        "on": {
+          "categoryChange": [
+            {
+              "action": "set",
+              "var": "category",
+              "value": {
+                "$event": "id"
+              }
+            },
+            {
+              "action": "set",
+              "var": "subCategory",
+              "value": "全部"
+            }
+          ],
+          "subCategoryChange": [
+            {
+              "action": "set",
+              "var": "subCategory",
+              "value": {
+                "$event": "name"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "hero",
+        "type": "SupermarketHero",
+        "props": {
+          "slides": {
+            "$mock": "supermarket.hero.slides"
+          }
+        },
+        "visible": {
+          "$var": "showIntro"
+        },
+        "on": {
+          "cardPress": [
+            {
+              "action": "navigate",
+              "to": "product-detail"
+            }
+          ],
+          "add": [
+            {
+              "action": "increment",
+              "var": "cartCount"
+            },
+            {
+              "action": "toast",
+              "text": "已加入购物车"
+            }
+          ]
+        }
+      },
+      {
+        "id": "categories",
+        "type": "SupermarketCategories",
+        "props": {
+          "items": {
+            "$mock": "supermarket.categories.items"
+          },
+          "activeId": {
+            "$var": "category"
+          }
+        },
+        "visible": {
+          "$var": "showIntro"
+        },
+        "on": {
+          "select": [
+            {
+              "action": "set",
+              "var": "category",
+              "value": {
+                "$event": "id"
+              }
+            },
+            {
+              "action": "set",
+              "var": "subCategory",
+              "value": "全部"
+            }
+          ]
+        }
+      },
+      {
+        "id": "feed",
+        "type": "SupermarketFeed",
+        "props": {
+          "groups": {
+            "$mock": "supermarket.feed.groups"
+          },
+          "activeCategory": {
+            "$var": "category"
+          },
+          "activeSubCategory": {
+            "$var": "subCategory"
+          }
+        },
+        "on": {
+          "cardPress": [
+            {
+              "action": "navigate",
+              "to": "product-detail"
+            }
+          ],
+          "add": [
+            {
+              "action": "increment",
+              "var": "cartCount"
+            },
+            {
+              "action": "toast",
+              "text": "已加入购物车"
+            }
+          ],
+          "posterPress": [
+            {
+              "action": "navigate",
+              "to": "活动会场"
+            }
+          ]
+        }
+      }
+    ],
+    "footer": [
+      {
+        "id": "floating",
+        "type": "SupermarketFloating",
+        "props": {
+          "couponImage": {
+            "$mock": "supermarket.floating.couponImage"
+          }
+        },
+        "on": {
+          "couponPress": [
+            {
+              "action": "navigate",
+              "to": "coupons"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "states": {
+    "categoryPinned": {
+      "label": "分类吸顶（饮品）",
+      "vars": {
+        "category": "drinks",
+        "subCategory": "全部",
+        "showIntro": false
+      },
+      "patch": {
+        "header": {
+          "pinned": true
+        },
+        "floating": {
+          "backTopAlwaysVisible": true
+        }
+      }
+    }
+  }
+}

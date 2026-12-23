@@ -305,6 +305,14 @@ export const vars = {
     "tileWidth": "var(--dingdong-features-tile-width)"
   },
   "dividerTitle": {
+    "compactDiamondTextGapLeft": "var(--divider-title-compact-diamond-text-gap-left)",
+    "compactDiamondTextGapRight": "var(--divider-title-compact-diamond-text-gap-right)",
+    "compactDiamondTop": "var(--divider-title-compact-diamond-top)",
+    "compactHeight": "var(--divider-title-compact-height)",
+    "compactLineDiamondGapLeft": "var(--divider-title-compact-line-diamond-gap-left)",
+    "compactLineDiamondGapRight": "var(--divider-title-compact-line-diamond-gap-right)",
+    "compactLineTop": "var(--divider-title-compact-line-top)",
+    "compactTitleText": "var(--divider-title-compact-title-text)",
     "diamondSize": "var(--divider-title-diamond-size)",
     "diamondTextGapLeft": "var(--divider-title-diamond-text-gap-left)",
     "diamondTextGapRight": "var(--divider-title-diamond-text-gap-right)",
@@ -520,6 +528,23 @@ export const vars = {
   },
   "guideBubble": {
     "background": "var(--guide-bubble-background)"
+  },
+  "homeCouponModal": {
+    "background": "var(--home-coupon-modal-background)",
+    "backgroundOverlay": "var(--home-coupon-modal-background-overlay)",
+    "clear": "var(--home-coupon-modal-clear)",
+    "closeOffset": "var(--home-coupon-modal-close-offset)",
+    "customTitle": "var(--home-coupon-modal-custom-title)",
+    "headerHeight": "var(--home-coupon-modal-header-height)",
+    "highlightButton": "var(--home-coupon-modal-highlight-button)",
+    "listMaxHeight": "var(--home-coupon-modal-list-max-height)",
+    "listMinHeight": "var(--home-coupon-modal-list-min-height)",
+    "mask": "var(--home-coupon-modal-mask)",
+    "radius": "var(--home-coupon-modal-radius)",
+    "skinTwoBackground": "var(--home-coupon-modal-skin-two-background)",
+    "skinTwoHeaderHeight": "var(--home-coupon-modal-skin-two-header-height)",
+    "title": "var(--home-coupon-modal-title)",
+    "width": "var(--home-coupon-modal-width)"
   },
   "homeHeroInfo": {
     "specChipText": "var(--home-hero-info-spec-chip-text)"
@@ -1001,7 +1026,21 @@ export const vars = {
   },
   "searchField": {
     "inputBg": "var(--search-field-input-bg)",
+    "overlayInputBg": "var(--search-field-overlay-input-bg)",
+    "overlayTermBg": "var(--search-field-overlay-term-bg)",
     "termBg": "var(--search-field-term-bg)"
+  },
+  "searchHeader": {
+    "campaignArtHeight": "var(--search-header-campaign-art-height)",
+    "campaignGradient": "var(--search-header-campaign-gradient)",
+    "campaignHeight": "var(--search-header-campaign-height)",
+    "darkArtOpacity": "var(--search-header-dark-art-opacity)",
+    "domeContentHeight": "var(--search-header-dome-content-height)",
+    "domeHeight": "var(--search-header-dome-height)",
+    "domeParallaxRatio": "var(--search-header-dome-parallax-ratio)",
+    "lightArtOpacity": "var(--search-header-light-art-opacity)",
+    "lightInk": "var(--search-header-light-ink)",
+    "redGradient": "var(--search-header-red-gradient)"
   },
   "searchProductCard": {
     "imageSize": "var(--search-product-card-image-size)",
@@ -1174,6 +1213,29 @@ export const vars = {
     "countBoxHeightLarge": "var(--stepper-count-box-height-large)",
     "countBoxWidthLarge": "var(--stepper-count-box-width-large)",
     "shoppingMinWidth": "var(--stepper-shopping-min-width)"
+  },
+  "supermarketCategories": {
+    "iconSize": "var(--supermarket-categories-icon-size)",
+    "selected": "var(--supermarket-categories-selected)"
+  },
+  "supermarketFeed": {
+    "minHeight": "var(--supermarket-feed-min-height)"
+  },
+  "supermarketHeader": {
+    "chipActiveBg": "var(--supermarket-header-chip-active-bg)",
+    "chipActiveText": "var(--supermarket-header-chip-active-text)",
+    "subtitleText": "var(--supermarket-header-subtitle-text)",
+    "tabIndicator": "var(--supermarket-header-tab-indicator)",
+    "tabIndicatorWidth": "var(--supermarket-header-tab-indicator-width)",
+    "tabWidth": "var(--supermarket-header-tab-width)"
+  },
+  "supermarketHero": {
+    "cardImage": "var(--supermarket-hero-card-image)",
+    "cardWidth": "var(--supermarket-hero-card-width)",
+    "height": "var(--supermarket-hero-height)"
+  },
+  "supermarketTheme": {
+    "cartFill": "var(--supermarket-theme-cart-fill)"
   },
   "swiper": {
     "indicatorActiveDotColor": "var(--swiper-indicator-active-dot-color)",
@@ -1658,6 +1720,16 @@ export const values = {
       "pressed": "#00992B",
       "subtle": "#F2FBF5"
     },
+    "greenCardBoostDark": {
+      "100": "#AE402B",
+      "200": "#98402D",
+      "300": "#583123"
+    },
+    "greenCardVoucherDark": {
+      "100": "#4D452D",
+      "200": "#45361E",
+      "300": "#563C1F"
+    },
     "green": {
       "50": "#F2FBF5",
       "200": "#B3E9C6",
@@ -2090,6 +2162,19 @@ export const values = {
     "tileWidth": "74px"
   },
   "dividerTitle": {
+    "compactDiamondTextGapLeft": "5px",
+    "compactDiamondTextGapRight": "10px",
+    "compactDiamondTop": "7px",
+    "compactHeight": "18px",
+    "compactLineDiamondGapLeft": "14px",
+    "compactLineDiamondGapRight": "6px",
+    "compactLineTop": "9px",
+    "compactTitleText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "18px",
+      "fontWeight": 400
+    },
     "diamondSize": "4px",
     "diamondTextGapLeft": "7.17px",
     "diamondTextGapRight": "6.83px",
@@ -2713,6 +2798,69 @@ export const values = {
   },
   "guideBubble": {
     "background": "rgba(0,0,0,0.5)"
+  },
+  "homeCouponModal": {
+    "background": [
+      {
+        "color": "#FF5758",
+        "position": 0.2764
+      },
+      {
+        "color": "#F43644",
+        "position": 0.9227
+      }
+    ],
+    "backgroundOverlay": [
+      {
+        "color": "#EE0A3B",
+        "position": 0.0911
+      },
+      {
+        "color": "rgba(239, 61, 62, 0)",
+        "position": 0.631
+      }
+    ],
+    "clear": "rgba(0, 0, 0, 0)",
+    "closeOffset": "258px",
+    "customTitle": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "32px",
+      "lineHeight": "36px",
+      "fontWeight": 500
+    },
+    "headerHeight": "90px",
+    "highlightButton": [
+      {
+        "color": "#FFF3DF",
+        "position": 0
+      },
+      {
+        "color": "#FFF3DF",
+        "position": 1
+      }
+    ],
+    "listMaxHeight": "372px",
+    "listMinHeight": "120px",
+    "mask": "rgba(0, 0, 0, 0.7)",
+    "radius": "18px",
+    "skinTwoBackground": [
+      {
+        "color": "#FFECE9",
+        "position": 0
+      },
+      {
+        "color": "#FFB8B0",
+        "position": 1
+      }
+    ],
+    "skinTwoHeaderHeight": "95px",
+    "title": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "28px",
+      "lineHeight": "34px",
+      "fontWeight": 600
+    },
+    "width": "326px"
   },
   "homeHeroInfo": {
     "specChipText": {
@@ -3628,7 +3776,51 @@ export const values = {
   },
   "searchField": {
     "inputBg": "#FFFFFF",
+    "overlayInputBg": "#FFFFFF",
+    "overlayTermBg": "#B3B3B3",
     "termBg": "#B3B3B3"
+  },
+  "searchHeader": {
+    "campaignArtHeight": "200px",
+    "campaignGradient": [
+      {
+        "color": "#FFF1EB",
+        "position": 0.15301
+      },
+      {
+        "color": "#FFEDF2",
+        "position": 0.28962
+      },
+      {
+        "color": "#FFEDF2",
+        "position": 0.40521
+      },
+      {
+        "color": "#FFDDE5",
+        "position": 0.78559
+      },
+      {
+        "color": "#FFBFC9",
+        "position": 0.89814
+      }
+    ],
+    "campaignHeight": "118px",
+    "darkArtOpacity": 0,
+    "domeContentHeight": "120px",
+    "domeHeight": "212px",
+    "domeParallaxRatio": 0.25,
+    "lightArtOpacity": 1,
+    "lightInk": "#1A1A1A",
+    "redGradient": [
+      {
+        "color": "#FC4B2A",
+        "position": 0
+      },
+      {
+        "color": "#EE0509",
+        "position": 1
+      }
+    ]
   },
   "searchProductCard": {
     "imageSize": "54px",
@@ -3938,6 +4130,34 @@ export const values = {
     "countBoxHeightLarge": "26px",
     "countBoxWidthLarge": "46px",
     "shoppingMinWidth": "69px"
+  },
+  "supermarketCategories": {
+    "iconSize": "48px",
+    "selected": "#F98024"
+  },
+  "supermarketFeed": {
+    "minHeight": "620px"
+  },
+  "supermarketHeader": {
+    "chipActiveBg": "#FFF8F2",
+    "chipActiveText": "#FF7A00",
+    "subtitleText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "15px",
+      "lineHeight": "21px",
+      "fontWeight": 400
+    },
+    "tabIndicator": "#FF9633",
+    "tabIndicatorWidth": "26px",
+    "tabWidth": "70px"
+  },
+  "supermarketHero": {
+    "cardImage": "62px",
+    "cardWidth": "219px",
+    "height": "320px"
+  },
+  "supermarketTheme": {
+    "cartFill": "#FD840A"
   },
   "swiper": {
     "indicatorActiveDotColor": "#FFFFFF",
@@ -4366,6 +4586,16 @@ export const values = {
         "800": "#005CC5",
         "900": "#146498",
         "950": "#1A2B36"
+      },
+      "greenCardBoostDark": {
+        "100": "#AE402B",
+        "200": "#98402D",
+        "300": "#583123"
+      },
+      "greenCardVoucherDark": {
+        "100": "#4D452D",
+        "200": "#45361E",
+        "300": "#563C1F"
       },
       "green": {
         "50": "#F2FBF5",
@@ -5638,6 +5868,19 @@ export const values = {
       "tileWidth": "74px"
     },
     "dividerTitle": {
+      "compactDiamondTextGapLeft": "5px",
+      "compactDiamondTextGapRight": "10px",
+      "compactDiamondTop": "7px",
+      "compactHeight": "18px",
+      "compactLineDiamondGapLeft": "14px",
+      "compactLineDiamondGapRight": "6px",
+      "compactLineTop": "9px",
+      "compactTitleText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "18px",
+        "fontWeight": 400
+      },
       "diamondSize": "4px",
       "diamondTextGapLeft": "7.17px",
       "diamondTextGapRight": "6.83px",
@@ -5926,6 +6169,69 @@ export const values = {
     },
     "guideBubble": {
       "background": "rgba(0,0,0,0.5)"
+    },
+    "homeCouponModal": {
+      "background": [
+        {
+          "color": "#FF5758",
+          "position": 0.2764
+        },
+        {
+          "color": "#F43644",
+          "position": 0.9227
+        }
+      ],
+      "backgroundOverlay": [
+        {
+          "color": "#EE0A3B",
+          "position": 0.0911
+        },
+        {
+          "color": "rgba(239, 61, 62, 0)",
+          "position": 0.631
+        }
+      ],
+      "clear": "rgba(0, 0, 0, 0)",
+      "closeOffset": "258px",
+      "customTitle": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "32px",
+        "lineHeight": "36px",
+        "fontWeight": 500
+      },
+      "headerHeight": "90px",
+      "highlightButton": [
+        {
+          "color": "#FFF3DF",
+          "position": 0
+        },
+        {
+          "color": "#FFF3DF",
+          "position": 1
+        }
+      ],
+      "listMaxHeight": "372px",
+      "listMinHeight": "120px",
+      "mask": "rgba(0, 0, 0, 0.7)",
+      "radius": "18px",
+      "skinTwoBackground": [
+        {
+          "color": "#FFECE9",
+          "position": 0
+        },
+        {
+          "color": "#FFB8B0",
+          "position": 1
+        }
+      ],
+      "skinTwoHeaderHeight": "95px",
+      "title": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "28px",
+        "lineHeight": "34px",
+        "fontWeight": 600
+      },
+      "width": "326px"
     },
     "homeHeroInfo": {
       "specChipText": {
@@ -6792,7 +7098,51 @@ export const values = {
     },
     "searchField": {
       "inputBg": "#FFFFFF",
+      "overlayInputBg": "#FFFFFF",
+      "overlayTermBg": "#B3B3B3",
       "termBg": "#B3B3B3"
+    },
+    "searchHeader": {
+      "campaignArtHeight": "200px",
+      "campaignGradient": [
+        {
+          "color": "#FFF1EB",
+          "position": 0.15301
+        },
+        {
+          "color": "#FFEDF2",
+          "position": 0.28962
+        },
+        {
+          "color": "#FFEDF2",
+          "position": 0.40521
+        },
+        {
+          "color": "#FFDDE5",
+          "position": 0.78559
+        },
+        {
+          "color": "#FFBFC9",
+          "position": 0.89814
+        }
+      ],
+      "campaignHeight": "118px",
+      "darkArtOpacity": 0,
+      "domeContentHeight": "120px",
+      "domeHeight": "212px",
+      "domeParallaxRatio": 0.25,
+      "lightArtOpacity": 1,
+      "lightInk": "#1A1A1A",
+      "redGradient": [
+        {
+          "color": "#FC4B2A",
+          "position": 0
+        },
+        {
+          "color": "#EE0509",
+          "position": 1
+        }
+      ]
     },
     "searchProductCard": {
       "imageSize": "54px",
@@ -7009,6 +7359,34 @@ export const values = {
       "countBoxHeightLarge": "26px",
       "countBoxWidthLarge": "46px",
       "shoppingMinWidth": "69px"
+    },
+    "supermarketCategories": {
+      "iconSize": "48px",
+      "selected": "#F98024"
+    },
+    "supermarketFeed": {
+      "minHeight": "620px"
+    },
+    "supermarketHeader": {
+      "chipActiveBg": "#FFF8F2",
+      "chipActiveText": "#FF7A00",
+      "subtitleText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "15px",
+        "lineHeight": "21px",
+        "fontWeight": 400
+      },
+      "tabIndicator": "#FF9633",
+      "tabIndicatorWidth": "26px",
+      "tabWidth": "70px"
+    },
+    "supermarketHero": {
+      "cardImage": "62px",
+      "cardWidth": "219px",
+      "height": "320px"
+    },
+    "supermarketTheme": {
+      "cartFill": "#FD840A"
     },
     "swiper": {
       "indicatorActiveDotColor": "#FFFFFF",

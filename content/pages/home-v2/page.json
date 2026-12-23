@@ -1,0 +1,354 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "home-v2",
+  "title": "首页（改版）",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 27209:31158（首页-改版）",
+  "template": {
+    "type": "primary",
+    "props": {
+      "activeTab": {
+        "$var": "activeTab"
+      },
+      "header": "none",
+      "pageBackgroundImage": {
+        "$asset": "home-v2/hero-bg.svg"
+      },
+      "pageBackgroundFade": true,
+      "showTabBar": true,
+      "badge": {
+        "count": {
+          "$var": "cartCount"
+        }
+      }
+    },
+    "on": {
+      "tabChange": [
+        {
+          "action": "set",
+          "var": "activeTab",
+          "value": {
+            "$event": "key"
+          }
+        },
+        {
+          "action": "navigate",
+          "to": {
+            "$event": "page"
+          }
+        }
+      ]
+    }
+  },
+  "vars": {
+    "activeTab": "home",
+    "activeChannel": "recommend",
+    "cartCount": 3,
+    "showHeroContent": true
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "header",
+        "type": "HomeHeader",
+        "props": {
+          "address": "张建创业工坊",
+          "site": "唐镇站",
+          "hotword": "有机鸡蛋",
+          "showAi": true,
+          "tone": "dark",
+          "channelTabs": {
+            "$mock": "home-v2.channelTabs"
+          },
+          "activeChannel": {
+            "$var": "activeChannel"
+          }
+        },
+        "on": {
+          "addressPress": [
+            {
+              "action": "navigate",
+              "to": "address-select"
+            }
+          ],
+          "messagePress": [
+            {
+              "action": "navigate",
+              "to": "message-center"
+            }
+          ],
+          "search": [
+            {
+              "action": "navigate",
+              "to": "search"
+            }
+          ],
+          "scan": [
+            {
+              "action": "navigate",
+              "to": "扫码"
+            }
+          ],
+          "aiPress": [
+            {
+              "action": "navigate",
+              "to": "ai-diet-butler"
+            }
+          ],
+          "promptPress": [
+            {
+              "action": "navigate",
+              "to": "full-discount"
+            }
+          ],
+          "channelChange": [
+            {
+              "action": "set",
+              "var": "activeChannel",
+              "value": {
+                "$event": "key"
+              }
+            },
+            {
+              "action": "navigate",
+              "to": {
+                "$event": "page"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "iconGrid",
+        "type": "HomeIconGrid",
+        "visible": {
+          "$var": "showHeroContent"
+        },
+        "props": {
+          "$mock": "home.iconGrid"
+        },
+        "on": {
+          "itemPress": [
+            {
+              "action": "navigate",
+              "to": "category"
+            }
+          ]
+        }
+      },
+      {
+        "id": "banner",
+        "type": "HomeBanner",
+        "visible": {
+          "$var": "showHeroContent"
+        },
+        "props": {
+          "$mock": "home.banner"
+        },
+        "on": {
+          "bannerPress": [
+            {
+              "action": "navigate",
+              "to": "营销活动"
+            }
+          ]
+        }
+      },
+      {
+        "id": "todayFrenzy",
+        "type": "HomeTodayFrenzy",
+        "props": {
+          "$mock": "home.todayFrenzy"
+        },
+        "on": {
+          "morePress": [
+            {
+              "action": "navigate",
+              "to": "frenzy-landing"
+            }
+          ],
+          "flipPress": [
+            {
+              "action": "navigate",
+              "to": "去翻牌"
+            }
+          ],
+          "select": [
+            {
+              "action": "navigate",
+              "to": "product-detail"
+            }
+          ]
+        }
+      },
+      {
+        "id": "waterfall",
+        "type": "ProductWaterfall",
+        "props": {
+          "$mock": "home.waterfall"
+        },
+        "on": {
+          "cardPress": [
+            {
+              "action": "navigate",
+              "to": "product-detail"
+            }
+          ],
+          "add": [
+            {
+              "action": "increment",
+              "var": "cartCount"
+            },
+            {
+              "action": "toast",
+              "text": "已加入购物车"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "overlays": {
+    "couponModalOne": {
+      "template": {
+        "type": "dialog",
+        "props": {
+          "appearance": "coupon",
+          "maskClosable": false
+        }
+      },
+      "slots": {
+        "content": [
+          {
+            "id": "couponModalOneContent",
+            "type": "HomeModalCard",
+            "props": {
+              "variant": "coupon",
+              "couponSkin": "one",
+              "title": "专属红包已到账",
+              "subtitle": "用券买菜更划算",
+              "coupons": [
+                {
+                  "id": "home-0",
+                  "amount": "12",
+                  "threshold": "满 109 元使用",
+                  "title": "家常食材专享券",
+                  "expiry": "有效期至 2026-08-31 23:59"
+                },
+                {
+                  "id": "home-1",
+                  "amount": "8",
+                  "threshold": "满 59 元使用",
+                  "title": "8元绿卡专项券（限品类）",
+                  "expiry": "有效期至 2026-08-31 23:59",
+                  "type": "member",
+                  "memberBadge": true,
+                  "remainingHint": "剩 3 天"
+                },
+                {
+                  "id": "home-2",
+                  "amount": "7",
+                  "threshold": "满 49 元使用",
+                  "title": "4元社群专享券",
+                  "expiry": "有效期至 2026-08-31 23:59",
+                  "remainingHint": "剩 3 天"
+                },
+                {
+                  "id": "home-3",
+                  "amount": "3",
+                  "threshold": "满 29 元使用",
+                  "title": "3元社群专享券（限品类）",
+                  "expiry": "有效期至 2026-12-31 23:59"
+                }
+              ]
+            },
+            "on": {
+              "usePress": [
+                {
+                  "action": "closeOverlay"
+                },
+                {
+                  "action": "navigate",
+                  "to": "coupon-gather"
+                }
+              ],
+              "venuePress": [
+                {
+                  "action": "closeOverlay"
+                },
+                {
+                  "action": "navigate",
+                  "to": "frenzy-landing"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "promoModal": {
+      "template": { "type": "dialog", "props": {} },
+      "slots": {
+        "content": [
+          {
+            "id": "pm",
+            "type": "HomeModalCard",
+            "props": { "$mock": "home.promoModal" },
+            "on": {
+              "ctaPress": [{ "action": "navigate", "to": "frenzy-landing" }],
+              "productPress": [{ "action": "navigate", "to": "product-detail" }]
+            }
+          }
+        ]
+      }
+    },
+    "noticeModal": {
+      "template": { "type": "dialog", "props": { "showCloseBelow": false } },
+      "slots": {
+        "content": [
+          {
+            "id": "nm",
+            "type": "HomeModalCard",
+            "props": { "$mock": "home.noticeModal" },
+            "on": { "ctaPress": [{ "action": "closeOverlay" }] }
+          }
+        ]
+      }
+    }
+  },
+  "states": {
+    "scrolled": {
+      "label": "首页上滑后",
+      "vars": { "showHeroContent": false },
+      "patch": {
+        "header": {
+          "scrolled": true,
+          "deliveryText": "可约09:30配送",
+          "hotword": "母亲节鲜花",
+          "promptText": "今日满减已就绪",
+          "promptAction": "去看看"
+        }
+      }
+    },
+    "iconGridSwiped": {
+      "label": "金刚位左滑后",
+      "patch": {
+        "iconGrid": {
+          "$mock": "home.iconGridSwiped"
+        }
+      }
+    },
+    "couponModalOne": {
+      "label": "优惠券·皮肤一",
+      "overlay": "couponModalOne"
+    },
+    "promoModal": {
+      "label": "活动弹窗·品牌周",
+      "overlay": "promoModal"
+    },
+    "noticeModal": {
+      "label": "公告弹窗",
+      "overlay": "noticeModal"
+    }
+  }
+}

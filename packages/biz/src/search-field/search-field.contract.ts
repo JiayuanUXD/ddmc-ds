@@ -9,6 +9,8 @@ export const searchFieldContract = defineContract({
   source: 'packages/biz/src/search-field',
   summary: '搜索输入栏，保留搜索2026原稿，按库规则组合',
   props: z.object({
+    appearance: z.enum(['default','overlay','overlay-inverse']).optional().meta({label:'外观',description:'头图模式；inverse反白'}),
+    surfaceProgress: z.number().min(0).max(1).optional().meta({label:'背景收起进度',description:'头图外观从0逐渐过渡到1的普通表面外观，不改变输入或触控尺寸'}),
     resultLayout: z.enum(['grid','list']).optional().meta({label:'当前商品排布',description:'图标显示点击后切换的目标排布'}),
     mode: z.enum(['idle', 'editing', 'results']).optional().meta({ label: '搜索模式', description: '商品搜索支持 idle、editing、results' }),
     value: z.string().optional().meta({ label: '受控关键词' }),
