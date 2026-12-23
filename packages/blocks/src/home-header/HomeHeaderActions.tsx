@@ -2,7 +2,7 @@ import { vars } from '@ddmc-ds/tokens'
 import { Icon, LayeredImage, OptionalPressable } from '@ddmc-ds/ui'
 import { WELFARE_LAYERS, WELFARE_STAMP_TOP_PERCENT } from './assets/layers.js'
 
-export function HomeHeaderActions({ onMessagePress }: { onMessagePress?: () => void }) {
+export function HomeHeaderActions({ tone = 'inverse', onMessagePress }: { tone?: 'inverse' | 'dark'; onMessagePress?: () => void }) {
   return (
       <div className="flex shrink-0 items-center gap-12">
         {/* fix round 1（P3-R19）：福利中心图形改为原始三层资产（outer1 渐变底 → outer2 白色
@@ -25,7 +25,7 @@ export function HomeHeaderActions({ onMessagePress }: { onMessagePress?: () => v
           </span>
         </div>
         <OptionalPressable aria-label="消息" onPress={onMessagePress} className="hit-area-min relative flex shrink-0 items-center justify-center text-center">
-          <Icon name="Bell" size={24} className="icon-inverse" />
+          <Icon name="Bell" size={24} className={tone === 'dark' ? 'icon-primary' : 'icon-inverse'} />
         </OptionalPressable>
       </div>
   )

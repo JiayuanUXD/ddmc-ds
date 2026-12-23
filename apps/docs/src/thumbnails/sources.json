@@ -1034,7 +1034,7 @@
     "HomeHeader": {
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/home-header-default-chromium-darwin.png",
-      "demoHash": "55988731ee2767bb9d8e57ab50f4c42498d2043b93a584275e217a2f498eb238",
+      "demoHash": "b257290e92864544246a0024bc28c047c50e25dbc8519b3d31378d66f9b0a721",
       "baselineHash": "5452837a12746a02e02ccfca48ee325f6d36f87adad02620d05425b0683d954b",
       "pixelWidth": 1170,
       "pixelHeight": 399,
@@ -1050,7 +1050,7 @@
     "HomeIconGrid": {
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/home-icon-grid-default-chromium-darwin.png",
-      "demoHash": "bcb14208d60756466908ade45a4049c86560b27be5aa4120a2b62978706dffee",
+      "demoHash": "3beae2b89dba1e579d688146e47a2bb4a5a46ebfb25bc00be10ea3712bb417aa",
       "baselineHash": "3b65c6d30f5f522ec0240a5fa9877d566c11af09a00a851502105a2e364e675b",
       "pixelWidth": 1170,
       "pixelHeight": 246,
@@ -1130,7 +1130,7 @@
     "IconGrid": {
       "demo": "default",
       "baseline": "packages/biz/test/browser/__screenshots__/components.test.tsx/icon-grid-default-chromium-darwin.png",
-      "demoHash": "0c5e91527932df7f613564d72915faaee0d40ae1cfe62bcfeacea0093fdd2b3e",
+      "demoHash": "97c121cdd1f83e14394d4f5d340d0dc278c6e569253e6cd2bfa98c9b1034d221",
       "baselineHash": "ef9b211b72c700bbe5627c4b1883f5b6340de499be50e124e57da947fbd7bc5f",
       "pixelWidth": 1170,
       "pixelHeight": 567,
