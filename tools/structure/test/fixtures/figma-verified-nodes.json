@@ -3520,6 +3520,27 @@
       "name": "首券背景",
       "basis": "figma-api",
       "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "27209:31158",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "首页-改版",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：App全链路页面中的首页改版画板。"
+    },
+    {
+      "node": "27209:31162",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "氛围 · 推荐",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：首页-改版顶部浅绿柔光氛围背景。"
+    },
+    {
+      "node": "27209:31251",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "tab",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：首页-改版搜索栏下方的频道页签行。"
     }
   ]
 }

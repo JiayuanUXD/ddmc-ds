@@ -60,7 +60,7 @@ export function CouponValue({ appearance: a, amount, threshold, kind = 'reductio
 export function CouponInfo({ appearance: a, title, memberBadge, remainingHint, expiry, note, unavailableReason, paymentLabel }: Pick<CouponCardProps, 'title' | 'memberBadge' | 'scope' | 'remainingHint' | 'expiry' | 'note' | 'unavailableReason' | 'paymentLabel'> & { appearance: CouponAppearance }) {
   return <div data-part="coupon-info" className="min-w-0 py-15">
     <p data-part="coupon-title" className={['min-w-0 whitespace-normal break-words', a.inactive ? 'text-disabled' : 'text-primary', a.large ? 'type-header-16' : 'type-header-14'].join(' ')}>
-      {a.member && memberBadge && <img src={a.checkout ? (a.inactive ? inactiveMemberBadge : checkoutMemberBadge) : a.inactive ? inactiveMemberBadge : greenCardBadge} alt="绿卡" className={['inline-block size-18 align-middle mr-3', !a.large ? '-my-1' : ''].join(' ')} />}{title}
+      {a.member && memberBadge && <img src={a.checkout ? (a.inactive ? inactiveMemberBadge : checkoutMemberBadge) : a.inactive ? inactiveMemberBadge : greenCardBadge} alt="绿卡" className={['inline-block size-18 mr-3', !a.large ? '-my-1 align-top' : 'align-middle'].join(' ')} />}{title}
     </p>
     <p className={['mt-6 break-words', a.inactive ? 'text-disabled' : a.checkout ? 'text-tertiary' : 'text-secondary', a.large ? 'type-standard-12' : 'type-standard-11'].join(' ')}>
       {remainingHint && !a.inactive && <span className="text-price" style={{ font: vars.couponCard.hintText }}>{remainingHint}{' '}</span>}{expiry}
