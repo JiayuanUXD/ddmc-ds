@@ -14,6 +14,10 @@ type Product = Benefits['vipProducts'][number]
 type PickItem = Benefits['freePicks'][number]
 type ItemPress = (item: { id: string }) => void
 
+// Sheet / BoostSheet 都要拿 document.body 当挂载回退（useDeviceContainer），服务端渲染时没有
+// document——和 green-card-tab-bar/index.tsx 同一处写法，SSR 阶段不挂浮层，客户端行为不变
+const canUseDom = typeof document !== 'undefined'
+
 const panel = {
   padding: vars.space['9'],
   paddingTop: vars.space['16'],
@@ -24,6 +28,11 @@ const goldButton = {
   background: vars.couponCard.memberButtonBg,
   color: vars.profileHeader.actionColor,
   borderRadius: vars.radius.full,
+}
+// 已领取：底色退成页面灰、文字转三级色，只作状态呈现，不再是可点的金色按钮（与 coupon-list 的「已领取」一致）
+const claimedButton = {
+  background: vars.color.bg.page,
+  color: vars.color.text.tertiary,
 }
 const rail = {
   gap: vars.space['6'],
@@ -291,7 +300,9 @@ function PickRail({ items, daily, onPick }: { items: PickItem[]; daily?: boolean
           </div>
         ))}
       </div>
-      <Sheet visible={rules} title="领取规则" onClose={() => setRules(false)}><p className="type-standard-14 text-secondary" style={{padding:"12px 16px 32px"}}>限量供应，每天可领一款，购物满39元可享。</p></Sheet>
+      {canUseDom && (
+        <Sheet visible={rules} title="领取规则" onClose={() => setRules(false)}><p className="type-standard-14 text-secondary" style={{padding:"var(--space-12) 16px 32px"}}>限量供应，每天可领一款，购物满39元可享。</p></Sheet>
+      )}
     </>
   )
 }
@@ -322,7 +333,9 @@ function FreePicks({ data, ctx }: { data: Benefits; ctx: Context }) {
           <Saving amount={148} />
         )}
       </Heading>
-      <Sheet visible={rules} title="领取规则" onClose={() => setRules(false)}><p className="type-standard-14 text-secondary" style={{padding:"12px 16px 32px"}}>每日领菜限领一款，新品每款限尝鲜一次。</p></Sheet>
+      {canUseDom && (
+        <Sheet visible={rules} title="领取规则" onClose={() => setRules(false)}><p className="type-standard-14 text-secondary" style={{padding:"var(--space-12) 16px 32px"}}>每日领菜限领一款，新品每款限尝鲜一次。</p></Sheet>
+      )}
       <div
         className="flex flex-col"
         style={{
@@ -509,7 +522,7 @@ function Coupons({ data, ctx }: { data: Benefits; ctx: Context }) {
             <Icon name="Right 2" size={12} />
           </button>
         </div>
-        <BoostSheet visible={showAll} close={()=>setShowAll(false)} member={data.membership==='member'} enroll={ctx.handler('enroll')}/>
+        {canUseDom && <BoostSheet visible={showAll} close={()=>setShowAll(false)} member={data.membership==='member'} enroll={ctx.handler('enroll')}/>}
         <div className="flex" style={rail}>
           {boostOffers.map(({name,amount}, index) => (
             <OptionalPressable
@@ -596,7 +609,7 @@ function Coupons({ data, ctx }: { data: Benefits; ctx: Context }) {
                 <span className="type-standard-10">满55元可用</span>
                 <span
                   className="type-header-11"
-                  style={{ ...goldButton, display:'inline-flex',alignItems:'center',justifyContent:'center',height:20,minWidth:64,paddingInline:10,lineHeight:1,background:'linear-gradient(105deg,#ffebba,#f2ce7b)' }}
+                  style={{ ...goldButton, display:'inline-flex',alignItems:'center',justifyContent:'center',height:vars.size['20'],minWidth:64,paddingInline:vars.space['10'],lineHeight:1,background:'linear-gradient(105deg,#ffebba,#f2ce7b)' }}
                 >
                   立即领取
                 </span>
@@ -620,8 +633,16 @@ const categories = [
 function Lifestyle({ data, ctx }: { data: Benefits; ctx: Context }) {
   const [category, setCategory] = useState(categories[0])
   const [expanded, setExpanded] = useState(false)
+  // 已领取按「分类 + 卡片序号」记：切走再切回来仍是「已领取」（原型不落库，刷新页面会重置）
+  const [claimed, setClaimed] = useState<ReadonlySet<string>>(() => new Set())
   const twoRows = !expanded && category.count > 3
-  const claim = data.membership === 'member' ? ctx.handler('lifeClaim') : ctx.handler('enroll')
+  const isMember = data.membership === 'member'
+  const claim = isMember ? ctx.handler('lifeClaim') : ctx.handler('enroll')
+  const claimCard = (key: string) => {
+    if (claimed.has(key)) return
+    setClaimed((previous) => new Set(previous).add(key))
+    claim?.()
+  }
   return (
     <section data-benefit="life" className="flex flex-col bg-card" style={{ ...panel, paddingTop: vars.space['18'] }}>
       <Heading title="生活特权" sub="甄选优质品牌，更多省钱权益">
@@ -663,7 +684,10 @@ function Lifestyle({ data, ctx }: { data: Benefits; ctx: Context }) {
         className={expanded ? 'grid grid-cols-3' : 'grid grid-flow-col'}
         style={{ ...rail, gridAutoColumns: '27.5%', gridTemplateRows: twoRows ? 'auto auto' : undefined }}
       >
-        {Array.from({ length: category.count }, (_, index) => (
+        {Array.from({ length: category.count }, (_, index) => {
+          const key = `${category.name}-${index}`
+          const done = isMember && claimed.has(key)
+          return (
           <div key={index} className="flex flex-col" style={{ gap: vars.space['6'], paddingBottom: vars.space['6'] }}>
             <div
               style={{
@@ -677,13 +701,20 @@ function Lifestyle({ data, ctx }: { data: Benefits; ctx: Context }) {
             </span>
             <OptionalPressable
               className="type-header-11 text-center"
-              onPress={claim}
-              style={{ ...goldButton, paddingBlock: vars.space['6'], marginInline: vars.space['6'] }}
+              aria-disabled={done || undefined}
+              onPress={done ? undefined : () => claimCard(key)}
+              style={{
+                ...goldButton,
+                paddingBlock: vars.space['6'],
+                marginInline: vars.space['6'],
+                ...(done ? claimedButton : null),
+              }}
             >
-              立即领取
+              {done ? '已领取' : '立即领取'}
             </OptionalPressable>
           </div>
-        ))}
+          )
+        })}
       </div>
     </section>
   )
@@ -859,7 +890,7 @@ export function StudyTrips({ cover }: { cover: string }) {
             <div className="flex justify-between items-baseline mt-auto">
               <span className="type-standard-10 text-tertiary">最早可约26年12月30日</span>
               <span className="type-price-16 text-primary">
-                <span className="gc-yen">¥</span>3000.9<span style={{marginLeft:2}} className="type-standard-10 text-tertiary">起</span>
+                <span className="gc-yen">¥</span>3000.9<span style={{marginLeft:vars.space['2']}} className="type-standard-10 text-tertiary">起</span>
               </span>
             </div>
           </div>
@@ -1072,9 +1103,9 @@ export function DaySale({ data, ctx }: { data: Benefits; ctx: Context }) {
                       className="absolute type-standard-9 text-inverse"
                       style={{
                         left: vars.space['6'],
-                        top: 'auto', transform:'translateY(-100%)', marginTop:'calc(100% - 6px)',height:15,display:'inline-flex',alignItems:'center',gap:2,
+                        top: 'auto', transform:'translateY(-100%)', marginTop:'calc(100% - var(--space-6))',height:vars.size['15'],display:'inline-flex',alignItems:'center',gap:vars.space['2'],
                         background: vars.gradient.memberGreen,
-                        borderRadius: 4,
+                        borderRadius: vars.radius['4'],
                         paddingInline: vars.space['4'],
                       }}
                     >
@@ -1111,7 +1142,7 @@ export function DaySale({ data, ctx }: { data: Benefits; ctx: Context }) {
                     ) : (
                       <span className="gc-chip gc-threshold">
                         <b>
-                          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffdf91" d="M1 7l6 2 5-6 5 6 6-2-2 13H3z"/><path fill="#008c49" d="M7 11h3l2 4 4-5h3l-7 9h-2z"/></svg>
+                          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffdf91" d="M1 7l6 2 5-6 5 6 6-2-2 13H3z"/><path fill="var(--color-member-default)" d="M7 11h3l2 4 4-5h3l-7 9h-2z"/></svg>
                         </b>
                         满99减40
                       </span>

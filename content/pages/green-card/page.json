@@ -11,6 +11,7 @@
   "vars": {
     "activeTab": "home", "paymentOpen": false,
     "cartCount": 3,
+    "lifeClaimCount": 0,
     "membership": "member"
   },
   "slots": {
@@ -49,7 +50,10 @@
           "membership": {"$var": "membership"}
         },
         "on": {
-          "lifeClaim": [{"action": "toast", "text": "已领取生活特权"}],
+          "lifeClaim": [
+            {"action": "increment", "var": "lifeClaimCount"},
+            {"action": "toast", "text": "已领取生活特权"}
+          ],
           "trialPress": [{"action": "navigate", "to": "new-arrivals"}],
           "productAdd": [
             {"action": "increment", "var": "cartCount"},
