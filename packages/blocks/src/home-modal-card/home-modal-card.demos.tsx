@@ -3,9 +3,25 @@ import { demoBlockContext } from '../define.js'
 import { homeModalCardBlock } from './index.js'
 import { homeModalCardDef } from './home-modal-card.contract.js'
 
-const [campaign, grid, notice] = homeModalCardDef.variants!
+const [campaign, grid, notice] = homeModalCardDef.variants!.filter(item => !item.name.startsWith('coupon-'))
+const [couponOne, couponTwo, couponThree] = homeModalCardDef.variants!.filter(item => item.name.startsWith('coupon-'))
 
 export const demos: Demo[] = [
+  {
+    name: 'coupon-one',
+    label: '优惠券·皮肤一',
+    render: () => homeModalCardBlock.render(homeModalCardBlock.props.parse(couponOne!.props), demoBlockContext('coupon-one')),
+  },
+  {
+    name: 'coupon-two',
+    label: '优惠券·皮肤二',
+    render: () => homeModalCardBlock.render(homeModalCardBlock.props.parse(couponTwo!.props), demoBlockContext('coupon-two')),
+  },
+  {
+    name: 'coupon-three',
+    label: '优惠券·皮肤三',
+    render: () => homeModalCardBlock.render(homeModalCardBlock.props.parse(couponThree!.props), demoBlockContext('coupon-three')),
+  },
   {
     name: 'campaign',
     label: '大促',

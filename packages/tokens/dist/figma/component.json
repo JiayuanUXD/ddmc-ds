@@ -2561,6 +2561,116 @@
       }
     }
   },
+  "home-coupon-modal": {
+    "clear": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0)",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；专用遮罩，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·透明叠层",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/clear"
+        }
+      }
+    },
+    "close-offset": {
+      "$type": "dimension",
+      "$value": "258px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；关闭按钮距中线偏移，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·关闭按钮距中线偏移",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/close-offset"
+        }
+      }
+    },
+    "header-height": {
+      "$type": "dimension",
+      "$value": "90px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规头部高度，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·常规头部高度",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/header-height"
+        }
+      }
+    },
+    "list-max-height": {
+      "$type": "dimension",
+      "$value": "372px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；券组最大高度，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·券组最大高度",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/list-max-height"
+        }
+      }
+    },
+    "list-min-height": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；券组最小高度，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·券组最小高度",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/list-min-height"
+        }
+      }
+    },
+    "mask": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.7)",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；专用遮罩，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·专用遮罩",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/mask"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规外圆角，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·常规外圆角",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/radius"
+        }
+      }
+    },
+    "skin-two-header-height": {
+      "$type": "dimension",
+      "$value": "95px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规头部高度，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·皮肤二头部高度",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/skin-two-header-height"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "326px",
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；弹窗宽度，仅作用于首页优惠券弹窗。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·弹窗宽度",
+          "provisional": true,
+          "figmaPath": "home-coupon-modal/width"
+        }
+      }
+    }
+  },
   "home-indicator": {
     "bar-color": {
       "$type": "color",
@@ -5908,6 +6018,30 @@
         }
       }
     },
+    "overlay-input-bg": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11787:178652 / 11788:180034；头图上搜索栏独立浅色表面，深浅主题均保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏 · 头图叠加overlay-input-bg",
+          "provisional": true,
+          "figmaPath": "search-field/overlay-input-bg"
+        }
+      }
+    },
+    "overlay-term-bg": {
+      "$type": "color",
+      "$value": "#B3B3B3",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11787:178652 / 11788:180034；头图上搜索栏独立浅色表面，深浅主题均保留原稿。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索栏 · 头图叠加overlay-term-bg",
+          "provisional": true,
+          "figmaPath": "search-field/overlay-term-bg"
+        }
+      }
+    },
     "term-bg": {
       "$type": "color",
       "$value": "#B3B3B3",
@@ -5921,6 +6055,112 @@
             "light": "#B3B3B3",
             "dark": "#515151"
           }
+        }
+      }
+    }
+  },
+  "search-header": {
+    "campaign-art-height": {
+      "$type": "dimension",
+      "$value": "200px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:179886；浅色渐变与夜间烟花背景画布，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 浅色渐变与夜间烟花背景画布",
+          "provisional": true,
+          "figmaPath": "search-header/campaign-art-height"
+        }
+      }
+    },
+    "campaign-height": {
+      "$type": "dimension",
+      "$value": "118px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:179886；活动头图覆盖高度，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 活动头图覆盖高度",
+          "provisional": true,
+          "figmaPath": "search-header/campaign-height"
+        }
+      }
+    },
+    "dark-art-opacity": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:180024；夜间活动烟花图片显示，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 夜间活动烟花图片显示",
+          "provisional": true,
+          "figmaPath": "search-header/dark-art-opacity",
+          "modes": {
+            "light": 0,
+            "dark": 1
+          }
+        }
+      }
+    },
+    "dome-content-height": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11787:178632；穹顶展示区域高度，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 穹顶展示区域高度",
+          "provisional": true,
+          "figmaPath": "search-header/dome-content-height"
+        }
+      }
+    },
+    "dome-height": {
+      "$type": "dimension",
+      "$value": "212px",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11787:178632；穹顶背景高度，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 穹顶背景高度",
+          "provisional": true,
+          "figmaPath": "search-header/dome-height"
+        }
+      }
+    },
+    "dome-parallax-ratio": {
+      "$type": "number",
+      "$value": 0.25,
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 10149:101285；交互示例筛选区域上移24px，背景图片上移6px，跟随比例为25%。几何比例不随主题变化。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索穹顶 · 图片跟随比例",
+          "provisional": true,
+          "figmaPath": "search-header/dome-parallax-ratio"
+        }
+      }
+    },
+    "light-art-opacity": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:180024；浅色主题活动图片显示，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 浅色主题活动图片显示",
+          "provisional": true,
+          "figmaPath": "search-header/light-art-opacity",
+          "modes": {
+            "light": 1,
+            "dark": 0
+          }
+        }
+      }
+    },
+    "light-ink": {
+      "$type": "color",
+      "$value": "#1A1A1A",
+      "$description": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11788:179886；浅色活动头图上的固定深色文字与图标，按390标准画布核对。搜索活动头部专用，保持组件层临时值。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "搜索头部 · 浅色活动头图上的固定深色文字与图标",
+          "provisional": true,
+          "figmaPath": "search-header/light-ink"
         }
       }
     }

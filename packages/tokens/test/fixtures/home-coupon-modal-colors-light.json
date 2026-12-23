@@ -1,0 +1,44 @@
+{
+  "home-coupon-modal.mask": "rgba(0, 0, 0, 0.7)",
+  "home-coupon-modal.background": [
+    {
+      "color": "#FF5758",
+      "position": 0.2764
+    },
+    {
+      "color": "#F43644",
+      "position": 0.9227
+    }
+  ],
+  "home-coupon-modal.skin-two-background": [
+    {
+      "color": "#FFECE9",
+      "position": 0
+    },
+    {
+      "color": "#FFB8B0",
+      "position": 1
+    }
+  ],
+  "home-coupon-modal.highlight-button": [
+    {
+      "color": "#FFF3DF",
+      "position": 0
+    },
+    {
+      "color": "#FFF3DF",
+      "position": 1
+    }
+  ],
+  "home-coupon-modal.background-overlay": [
+    {
+      "color": "#EE0A3B",
+      "position": 0.0911
+    },
+    {
+      "color": "rgba(239, 61, 62, 0)",
+      "position": 0.631
+    }
+  ],
+  "home-coupon-modal.clear": "rgba(0, 0, 0, 0)"
+}

@@ -6,7 +6,14 @@
   "source": "Figma SqyZjJ4dOJ6cPnzsD5iDFP 11783:174384；标准版11840:216894，夜间版11840:209459。已读取各子页面及可见模块上下文；本次仅标准字页面，大字版暂不纳入预览。",
   "template": {
     "type": "search",
-    "props": {}
+    "props": {
+      "appearance": {
+        "$var": "headerAppearance"
+      },
+      "headerImage": {
+        "$var": "headerImage"
+      }
+    }
   },
   "vars": {
     "view": "mixed",
@@ -47,7 +54,10 @@
     "detailTitle": "特仑苏风味酸奶",
     "detailPrice": "38.76",
     "detailImage": "",
-    "historyExpanded": false
+    "historyExpanded": false,
+    "headerAppearance": "plain",
+    "headerImage": "",
+    "campaignLabel": "冰淇淋囤货活动"
   },
   "slots": {
     "header": [
@@ -93,6 +103,15 @@
           },
           "cartCount": {
             "$var": "cartCount"
+          },
+          "appearance": {
+            "$var": "headerAppearance"
+          },
+          "headerImage": {
+            "$var": "headerImage"
+          },
+          "campaignLabel": {
+            "$var": "campaignLabel"
           }
         },
         "on": {
@@ -127,6 +146,11 @@
               "action": "set",
               "var": "promotionOnly",
               "value": false
+            },
+            {
+              "action": "set",
+              "var": "headerAppearance",
+              "value": "plain"
             }
           ],
           "keywordChange": [
@@ -143,6 +167,11 @@
               "value": {
                 "$event": "view"
               }
+            },
+            {
+              "action": "set",
+              "var": "headerAppearance",
+              "value": "plain"
             }
           ],
           "back": [
@@ -160,6 +189,11 @@
               "action": "set",
               "var": "historyExpanded",
               "value": false
+            },
+            {
+              "action": "set",
+              "var": "headerAppearance",
+              "value": "plain"
             }
           ],
           "layoutChange": [
@@ -301,6 +335,11 @@
               "action": "set",
               "var": "promotionOnly",
               "value": false
+            },
+            {
+              "action": "set",
+              "var": "headerAppearance",
+              "value": "plain"
             }
           ],
           "clearHistory": [
@@ -390,70 +429,137 @@
       "label": "搜索发现",
       "vars": {
         "view": "discovery",
-        "keyword": ""
+        "keyword": "",
+        "headerAppearance": "plain"
       }
     },
     "suggestions": {
       "label": "搜索联想",
       "vars": {
         "view": "suggestions",
-        "keyword": "酸奶"
+        "keyword": "酸奶",
+        "headerAppearance": "plain"
       }
     },
     "grid": {
       "label": "双列结果",
       "vars": {
         "view": "results",
-        "layout": "grid"
+        "layout": "grid",
+        "headerAppearance": "plain"
       }
     },
     "list": {
       "label": "单列结果",
       "vars": {
         "view": "results",
-        "layout": "list"
+        "layout": "list",
+        "headerAppearance": "plain"
       }
     },
     "mixed-grid": {
       "label": "双列混排",
       "vars": {
         "view": "mixed",
-        "layout": "grid"
+        "layout": "grid",
+        "headerAppearance": "plain"
       }
     },
     "mixed-list": {
       "label": "单列混排",
       "vars": {
         "view": "mixed",
-        "layout": "list"
+        "layout": "list",
+        "headerAppearance": "plain"
       }
     },
     "few": {
       "label": "少结果",
       "vars": {
         "view": "few",
-        "keyword": "枝枝 美…"
+        "keyword": "枝枝 美…",
+        "headerAppearance": "plain"
       }
     },
     "empty": {
       "label": "无结果",
       "vars": {
         "view": "empty",
-        "keyword": "丑土豆"
+        "keyword": "丑土豆",
+        "headerAppearance": "plain"
       }
     },
     "empty-tags": {
       "label": "无结果 · 胶囊词",
       "vars": {
         "view": "empty-tags",
-        "keyword": "丑土豆"
+        "keyword": "丑土豆",
+        "headerAppearance": "plain"
       }
     },
     "corrected": {
       "label": "拼音纠错",
       "vars": {
         "view": "corrected",
-        "keyword": "niurou"
+        "keyword": "niurou",
+        "headerAppearance": "plain"
+      }
+    },
+    "dome": {
+      "label": "穹顶",
+      "vars": {
+        "view": "mixed",
+        "layout": "grid",
+        "keyword": "酸奶",
+        "headerAppearance": "dome",
+        "selectedFilters": [
+          "jianai"
+        ]
+      },
+      "patch": {
+        "searchContent": {
+          "products": {
+            "$mock": "search.atmosphereProducts"
+          }
+        }
+      }
+    },
+    "campaign-light": {
+      "label": "大促氛围 · 浅色头图",
+      "vars": {
+        "view": "mixed",
+        "layout": "grid",
+        "keyword": "酸奶",
+        "headerAppearance": "campaign-light",
+        "selectedFilters": [
+          "jianai"
+        ]
+      },
+      "patch": {
+        "searchContent": {
+          "products": {
+            "$mock": "search.atmosphereProducts"
+          }
+        }
+      }
+    },
+    "campaign-dark": {
+      "label": "大促氛围 · 深色头图",
+      "vars": {
+        "view": "mixed",
+        "layout": "grid",
+        "keyword": "酸奶",
+        "headerAppearance": "campaign-dark",
+        "selectedFilters": [
+          "jianai"
+        ]
+      },
+      "patch": {
+        "searchContent": {
+          "products": {
+            "$mock": "search.atmosphereProducts"
+          }
+        }
       }
     }
   },

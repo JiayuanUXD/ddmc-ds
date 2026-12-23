@@ -8,6 +8,7 @@
 // 阶段 2 任务 7：id/state 都改从查询参数读，不再是 `/preview/page/:id` 路径参数 + `?state=` 混合
 // 的写法——原因见 PreviewComponent.tsx 顶部注释（独立构建入口，避开 Vitest 浏览器模式下
 // `React.lazy` 经全新页面导航时的 `wrapDynamicImport` 报错）。
+import { useRef } from 'react'
 import { PageView } from '@ddmc-ds/page'
 import { InDeviceShell } from '@ddmc-ds/ui/device-shell'
 import type { Issue } from '@ddmc-ds/page/core'
@@ -24,6 +25,7 @@ function handleIssue(issue: Issue): void {
 
 export function PreviewPage() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const navigationStack = useRef<string[]>([])
   const id = searchParams.get('id')
   const state = searchParams.get('state') ?? undefined
   const inShell = isInShell(searchParams)
@@ -33,11 +35,16 @@ export function PreviewPage() {
     return <p className="p-16 type-standard-14 text-secondary">未找到页面「{id}」。</p>
   }
 
-  const view = <PageView config={config} registry={pageRegistry} content={contentSource} state={state} onIssue={handleIssue} onNavigate={to => setSearchParams(previous => {
-    const next = new URLSearchParams(previous)
-    next.set('id', to)
-    next.delete('state')
-    return next
-  })} />
+  const view = <PageView config={config} registry={pageRegistry} content={contentSource} state={state} onIssue={handleIssue} onNavigate={(to, options) => {
+    // 只保存页面来源，不保存演示状态，避免返回时重新打开已关闭的弹窗。
+    const destination = options?.back ? navigationStack.current.pop() ?? to : to
+    if (!options?.back && id) navigationStack.current.push(id)
+    setSearchParams(previous => {
+      const next = new URLSearchParams(previous)
+      next.set('id', destination)
+      next.delete('state')
+      return next
+    })
+  }} />
   return inShell ? <InDeviceShell>{view}</InDeviceShell> : view
 }

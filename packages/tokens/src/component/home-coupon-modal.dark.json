@@ -1,0 +1,116 @@
+{
+  "home-coupon-modal": {
+    "mask": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.7)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·专用遮罩",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；专用遮罩，仅作用于首页优惠券弹窗。 夜间不变，依据优惠券浅色皮肤规则：运营皮肤保持浅色外观，遮罩与首券样式不随主题变化。"
+    },
+    "background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FF5758",
+          "position": 0.2764
+        },
+        {
+          "color": "#F43644",
+          "position": 0.9227
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·常规背景",
+          "provisional": true,
+          "angle": 177.09,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规背景，仅作用于首页优惠券弹窗。 夜间不变，依据优惠券浅色皮肤规则：运营皮肤保持浅色外观，遮罩与首券样式不随主题变化。"
+    },
+    "skin-two-background": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFECE9",
+          "position": 0
+        },
+        {
+          "color": "#FFB8B0",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·皮肤二背景",
+          "provisional": true,
+          "angle": 180,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；皮肤二背景，仅作用于首页优惠券弹窗。 夜间不变，依据优惠券浅色皮肤规则：运营皮肤保持浅色外观，遮罩与首券样式不随主题变化。"
+    },
+    "highlight-button": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF3DF",
+          "position": 0
+        },
+        {
+          "color": "#FFF3DF",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·首券按钮",
+          "provisional": true,
+          "angle": 90,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；首券按钮，仅作用于首页优惠券弹窗。 夜间不变，依据优惠券浅色皮肤规则：运营皮肤保持浅色外观，遮罩与首券样式不随主题变化。"
+    },
+    "background-overlay": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#EE0A3B",
+          "position": 0.0911
+        },
+        {
+          "color": "rgba(239, 61, 62, 0)",
+          "position": 0.631
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·叠加背景",
+          "provisional": true,
+          "angle": 249.04,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；常规背景，仅作用于首页优惠券弹窗。 夜间不变，依据优惠券浅色皮肤规则：运营皮肤保持浅色外观，遮罩与首券样式不随主题变化。"
+    },
+    "clear": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0)",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "首页优惠券弹窗·透明叠层",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      },
+      "$description": "Figma usBvCSYldbv2uJ3lINQbgm 6233:8524；专用遮罩，仅作用于首页优惠券弹窗。 夜间不变，依据优惠券浅色皮肤规则：运营皮肤保持浅色外观，遮罩与首券样式不随主题变化。"
+    }
+  }
+}

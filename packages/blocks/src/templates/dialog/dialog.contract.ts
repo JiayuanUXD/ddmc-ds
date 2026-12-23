@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { templateDef } from '../../define.js'
 
 export const dialogTemplateProps = z.object({
+  appearance: z.enum(['default', 'coupon']).optional().meta({ label: '弹窗布局' }),
   showCloseBelow: z.boolean().default(true).meta({ label: '底部关闭按钮' }),
   maskClosable: z.boolean().default(true).meta({ label: '点击遮罩关闭' }),
 })
