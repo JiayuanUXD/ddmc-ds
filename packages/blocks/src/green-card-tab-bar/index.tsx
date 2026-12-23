@@ -60,6 +60,7 @@ function GreenCardFooter({
   const [method, choose] = useState('支付宝支付')
   const bar = React.useRef<HTMLDivElement>(null)
   const price = Boolean(membership && activeTab === 'price')
+  const cmsPage = !!membership && (activeTab === 'day' || activeTab === 'bill')
   const mine = Boolean(membership && activeTab === 'mine')
   const jump = (id: string) => {
     const root = bar.current?.closest('[data-part="secondary-fixed-footer"]')?.parentElement
@@ -77,7 +78,7 @@ function GreenCardFooter({
     const scroll = bar.current
       ?.closest('[data-part="secondary-fixed-footer"]')
       ?.parentElement?.querySelector<HTMLElement>('[data-part="secondary-scroll-content"]')
-    if (!scroll || (!mine && !price)) return
+    if (!scroll || (!mine && !price && !cmsPage)) return
     // 弹层归还焦点时，仅允许商品列表滚动，避免带动设备外框。
     const device = scroll.parentElement?.parentElement
     const resetFrame = () => {
@@ -90,17 +91,16 @@ function GreenCardFooter({
       device?.removeEventListener('scroll', resetFrame)
       scroll.inert = false
     }
-  }, [mine, price])
+  }, [mine, price, cmsPage])
   const selected = plans.find((option) => option.label === plan) ?? plans[0]
   const showEnrollment = membership === 'guest' || membership === 'expired'
-  const tabs = price && showEnrollment
-    ? [TABS[0], { key: 'day' as const, label: '会员日', icon: 'Calendar' as const }, TABS[1], TABS[3]]
-    : showEnrollment && !mine
+  const tabs = showEnrollment
       ? [TABS[0], { key: 'day' as const, label: '会员日', icon: 'Calendar' as const }, ...TABS.slice(1)]
       : TABS
 
   return (
     <>
+      {cmsPage && <section aria-label={activeTab === 'day' ? '会员日' : '省钱账单'} className="absolute inset-0 bg-card" style={{zIndex:vars.z.dropdown,paddingTop:vars.layout.safeArea.top}}><button type="button" aria-label="返回绿卡首页" className="flex items-center justify-center" style={{width:44,height:44}} onClick={()=>onTabChange?.({tab:'home'})}><Icon name="Left 2" size={24}/></button></section>}
       {price && <Exclusive products={goods} back={() => onTabChange?.({ tab: 'home' })} />}
       {mine && <Account back={() => onTabChange?.({ tab: 'home' })} jump={jump} renew={() => setExpanded(true)} />}
       {membership && typeof document !== 'undefined' && (
@@ -119,7 +119,7 @@ function GreenCardFooter({
           pay={onEnroll}
         />
       )}
-      {showEnrollment && !mine && !price && (
+      {showEnrollment && !mine && !price && !cmsPage && (
         <section
           className="bg-card flex flex-col"
           style={{
@@ -244,7 +244,8 @@ function GreenCardFooter({
       )}
       <div
         ref={bar}
-        className={showEnrollment && !mine && !price ? 'bg-card grid grid-cols-5' : 'bg-card grid grid-cols-4'}
+        hidden={cmsPage}
+        className={cmsPage ? 'hidden' : tabs.length === 5 ? 'bg-card grid grid-cols-5' : 'bg-card grid grid-cols-4'}
         style={
           membership
             ? undefined
@@ -260,7 +261,7 @@ function GreenCardFooter({
           return (
             <OptionalPressable
               key={tab.key}
-              onPress={onTabChange && (() => (tab.key === 'day' ? jump('day') : onTabChange({ tab: tab.key })))}
+              onPress={onTabChange && (() => onTabChange({ tab: tab.key }))}
               className="flex flex-col items-center justify-center text-center cursor-pointer"
               style={{
                 minHeight: vars.size['44'],

@@ -148,3 +148,6 @@
 .gc-day .gc-threshold{background:#fffaf6;color:#a55522}
 .gc-day .gc-threshold b{background:linear-gradient(130deg,#189d46,#087043)}
 .gc-day .gc-threshold b svg{width:13px;height:13px}
+.gc-boost-list h3 img.gc-coupon-crown{display:inline-block;width:18px;height:14px;object-fit:contain;margin-right:4px;vertical-align:-1px}
+.gc-product-prices .gc-brand-price{display:flex;justify-content:center}
+.gc-product-prices .gc-brand-price img{height:auto;max-width:none}

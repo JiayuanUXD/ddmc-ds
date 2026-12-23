@@ -299,7 +299,7 @@ function PickRail({ items, daily, onPick }: { items: PickItem[]; daily?: boolean
 function FreePicks({ data, ctx }: { data: Benefits; ctx: Context }) {
   const [rules, setRules] = useState(false)
   const member = data.membership === 'member'
-  const onPick = member ? ctx.handler('freePickPress') : ctx.handler('enroll')
+  const onPick = member ? ctx.handler('freePickPress') : () => showToast('开通会员可领')
   return (
     <section
       data-benefit="free"
