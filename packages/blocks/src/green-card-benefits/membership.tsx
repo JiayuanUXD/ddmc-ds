@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import type { z } from 'zod'
 import { Price, RankBanner, couponExpandArrow } from '@ddmc-ds/biz'
 import { vars } from '@ddmc-ds/tokens'
-import { Sheet, showToast, CartButton, Tag, Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Sheet, showToast, CartButton, MarketingActivityTag, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import type { BlockContext } from '../define.js'
 import type { greenCardBenefitsDef, greenCardBenefitsProps } from './green-card-benefits.contract.js'
 
@@ -1118,16 +1118,11 @@ export function DaySale({ data, ctx }: { data: Benefits; ctx: Context }) {
                   <span className="type-standard-10 text-price" style={{ height: vars.size['16'] }}>
                     {[0, 1, 4].includes(i) ? (
                       <>
-                        <Tag variant="outline" color="red" size="14" className="gc-day-tag"><b>折</b>5折</Tag>{' '}
-                        <Tag variant="outline" color="red" size="14">2件28元</Tag>
+                        <MarketingActivityTag variant="discount">5折</MarketingActivityTag>{' '}
+                        <MarketingActivityTag variant="offer">2件28元</MarketingActivityTag>
                       </>
                     ) : (
-                      <Tag size="14" className="gc-day-tag gc-threshold" tone={{ text: "coupon-card.member-accent", border: "promo-bar.gold-chip-border" }}>
-                        <b>
-                          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--profile-header-status-color)" d="M1 7l6 2 5-6 5 6 6-2-2 13H3z"/><path fill="var(--color-member-default)" d="M7 11h3l2 4 4-5h3l-7 9h-2z"/></svg>
-                        </b>
-                        满99减40
-                      </Tag>
+                      <MarketingActivityTag variant="member">满99减40</MarketingActivityTag>
                     )}
                   </span>
                   <div className="flex items-center justify-between mt-auto">

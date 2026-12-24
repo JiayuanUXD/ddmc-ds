@@ -1,4 +1,5 @@
 import type { Demo } from '../contract/index.js'
+import { MarketingActivityTag } from './MarketingActivityTag.js'
 import { Tag } from './Tag.js'
 
 export const demos: Demo[] = [
@@ -95,4 +96,15 @@ export const demos: Demo[] = [
     ),
   },
   { name: 'coupon-payment', label: '支付代金券20', render: () => <Tag size="20" tone={{ bg: 'color.status.info-subtle', text: 'color.status.info', border: 'color.status.info-border' }}>支付宝代金券</Tag> },
+  {
+    name: 'marketing-activity',
+    label: '营销活动标签',
+    render: () => (
+      <div className="flex items-center gap-3">
+        <MarketingActivityTag variant="discount">5折</MarketingActivityTag>
+        <MarketingActivityTag variant="offer">2件28元</MarketingActivityTag>
+        <MarketingActivityTag variant="member">满99减40</MarketingActivityTag>
+      </div>
+    ),
+  },
 ]

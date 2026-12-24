@@ -151,7 +151,3 @@
 .gc-boost-list h3 img.gc-coupon-crown{display:inline-block;width:var(--size-18);height:var(--size-14);object-fit:contain;margin-right:var(--space-4);vertical-align:calc(-1 * var(--space-1))}
 .gc-product-prices .gc-brand-price{display:flex;justify-content:center}
 .gc-product-prices .gc-brand-price img{height:auto;max-width:none}
-
-.gc-day-tag{overflow:hidden;vertical-align:middle}
-.gc-day-tag b{display:inline-flex;align-items:center;justify-content:center;background:var(--color-price-default);color:var(--color-text-inverse);margin-left:calc(-1 * var(--space-3));width:var(--size-16)}
-.gc-day-tag.gc-threshold b{background:var(--color-member-default)}
