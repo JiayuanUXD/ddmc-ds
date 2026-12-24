@@ -5,11 +5,11 @@
   border-radius: var(--radius-16) var(--radius-16) 0 0;
 }
 .gc-pay {
-  padding: var(--space-10) var(--space-12) 37px !important;
+  padding: var(--space-10) var(--space-12) var(--size-36) !important;
   gap: var(--space-10) !important;
 }
 .gc-pay > button {
-  line-height: 18px;
+  line-height: var(--size-18);
 }
 .gc-pay > div:nth-child(2),
 .gc-pay > div:nth-child(4) > div {
@@ -17,25 +17,24 @@
   padding-right: var(--space-12);
 }
 .gc-pay > div:nth-child(2) > button {
-  border: 0.5px solid var(--color-status-warning-border) !important;
-  padding: var(--space-14) var(--space-8) 9px !important;
+  border: var(--size-0-5) solid var(--color-status-warning-border) !important;
+  padding: var(--space-14) var(--space-8) var(--space-9) !important;
   gap: var(--space-4) !important;
 }
 .gc-pay > div:nth-child(2) > button[aria-pressed='true'] {
-  background: linear-gradient(135deg, var(--color-status-warning-subtle), #f2cf7c) !important;
-  color: #56321c;
+  background: var(--coupon-card-member-divider) !important;
+  color: var(--profile-header-action-color);
 }
 .gc-pay > div:nth-child(2) > button > span:last-child {
   padding: var(--space-3) var(--space-6) !important;
-  line-height: 14px;
+  line-height: var(--size-14);
 }
 .gc-pay s {
-  font-weight: 400;
   color: var(--color-bg-mask);
 }
 .gc-pay .absolute.left-0 {
   height: var(--size-16);
-  line-height: 16px;
+  line-height: var(--size-16);
   padding: 0 var(--space-6) !important;
   white-space: nowrap;
 }
@@ -43,27 +42,27 @@
   position: relative;
   margin-top: var(--space-2);
   gap: var(--space-8) !important;
-  background: linear-gradient(115deg, var(--color-bg-brand-subtle), #fff3d7) !important;
+  background: var(--checkout-member-card-badge-bg) !important;
   border-radius: var(--radius-9) !important;
 }
 .gc-gifts:before {
   content: '';
   position: absolute;
   top: calc(-1 * var(--space-6));
-  left: 44px;
+  left: var(--size-44);
   border: solid transparent;
-  border-width: 0 10px 7px;
+  border-width: 0 var(--size-10) var(--space-6);
   border-bottom-color: var(--color-status-warning-subtle);
 }
 .gc-gifts h3 {
-  line-height: 18px;
+  line-height: var(--size-18);
 }
 .gc-gifts > div {
   margin-right: calc(-1 * var(--space-9));
   padding-right: var(--space-9);
 }
 .gc-gifts > div > div {
-  border: 0.5px solid var(--color-status-warning-border) !important;
+  border: var(--size-0-5) solid var(--color-status-warning-border) !important;
   color: var(--color-text-secondary);
 }
 .gc-reward {
@@ -72,24 +71,24 @@
   align-items: center;
   justify-content: center;
   margin-left: calc(-1 * var(--space-6));
-  width: 59px;
-  height: 58px;
-  background: linear-gradient(120deg, var(--color-status-warning-subtle), #ffebb8);
-  color: #99582c;
-  font-size: 9px;
+  width: var(--green-card-tab-bar-reward-width);
+  height: var(--green-card-tab-bar-reward-height);
+  background: var(--checkout-member-card-badge-bg);
+  color: var(--green-card-benefits-coupon-ink);
+  font: var(--text-standard-9);
 }
 .gc-logo {
   width: var(--size-44);
   height: var(--size-44);
-  background: url('./rewards.png') -39px -320px/396px 608px no-repeat;
+  background: url('./rewards-logo.png') center / 100% 100% no-repeat;
 }
 .logo-喜马拉雅 {
-  background-position: -205px -320px;
+  background-image: url('./rewards-logo-1.png');
 }
 .logo-叮咚买菜,
 .logo-绿卡专享券 {
   height: var(--size-28);
-  background-position: -205px -236px;
+  background-image: url('./rewards-logo-2.png');
 }
 .gc-pay > div:nth-child(4) {
   margin-top: var(--space-4);
@@ -104,14 +103,14 @@
   height: var(--size-42);
   margin-top: var(--space-10) !important;
   padding-right: var(--space-24) !important;
-  font-size: 15px;
+  font: var(--text-standard-14);
 }
 .gc-pay .gc-total {
   height: var(--size-42);
   padding: var(--space-6) 0 0 var(--space-18) !important;
-  border-radius: var(--radius-16) 0 0 20px !important;
+  border-radius: var(--radius-16) 0 0 var(--radius-16) !important;
   width: 73% !important;
-  background: linear-gradient(105deg, #065a57, #073938) !important;
+  background: var(--green-card-header-badge-ink) !important;
   clip-path: path('M0 0 H257 C232 0 244 40 214 40 H0Z');
 }
 .gc-total s {
@@ -122,22 +121,22 @@
   width: var(--size-12);
   height: var(--size-12);
   border-radius: 50%;
-  border: 1px solid var(--color-border-button);
+  border: var(--size-1) solid var(--color-border-button);
   margin-right: var(--space-4);
 }
 .gc-pay input:checked {
   background: var(--color-brand-default);
-  box-shadow: inset 0 0 0 2px white;
+  box-shadow: inset 0 0 0 var(--size-2) var(--color-icon-inverse);
 }
 .gc-method {
   width: var(--size-16);
   height: var(--size-16);
   margin-right: var(--space-6);
-  background: url('./rewards.png') -32px -430px/396px 608px no-repeat;
+  background: url('./rewards-method.png') center / 100% 100% no-repeat;
   border-radius: var(--radius-3);
 }
 .gc-method.method-1 {
-  background-position: -204px -430px;
+  background-image: url('./rewards-method-1.png');
   border-radius: 50%;
 }
 .gc-method.method-2 {
@@ -146,7 +145,7 @@
   border-radius: 50%;
 }
 .gc-pay > div:nth-child(5) > button > .absolute {
-  z-index: 1;
+  z-index: var(--z-sticky);
 }
 .gc-pay > div:nth-child(5) > button {
   margin-top: var(--space-14) !important;
@@ -165,7 +164,7 @@
 .gc-list-rank>div,.gc-list-rank>div>div{display:flex;width:100%;align-items:center;height:var(--size-20)}
 .gc-list-rank>div>div>img:first-child{width:var(--size-24);height:var(--size-20)}
 .gc-list-rank>div>div>img:last-child{margin-left:auto}
-.gc-price-row .gc-star,.gc-price-row .gc-new{display:inline-flex;align-items:center;justify-content:center;vertical-align:2px;border-radius:var(--radius-3);height:var(--size-14);line-height:1;padding:0 var(--space-3)}
-.gc-price-row .gc-star{vertical-align:0;background:var(--color-bg-brand-subtle);font-weight:600}
-.gc-price-row .gc-chip{font-size:11px;background:var(--color-bg-page);line-height:16px}
+.gc-price-row .gc-star,.gc-price-row .gc-new{display:inline-flex;align-items:center;justify-content:center;vertical-align:var(--space-2);border-radius:var(--radius-3);height:var(--size-14);padding:0 var(--space-3)}
+.gc-price-row .gc-star{vertical-align:0;background:var(--color-bg-brand-subtle);font-weight:var(--green-card-tab-bar-font-weight-semibold)}
+.gc-price-row .gc-chip{font: var(--text-standard-10);background:var(--color-bg-page);line-height:var(--size-16)}
 .gc-price-row .gc-chip:first-of-type{background:transparent}

@@ -360,7 +360,7 @@ function GreenCardHeader({
                     width: vars.size['44'],
                     height: vars.size['44'],
                     borderRadius: vars.radius.full,
-                    background: vars.gradient.memberGold,
+                    background: vars.couponCard.memberDivider,
                     color: vars.couponCard.memberUseText,
                   }}
                 >
@@ -373,7 +373,7 @@ function GreenCardHeader({
                 onPress={onRenewPress}
                 className="hit-area-min-y relative flex items-center justify-center type-header-12"
                 style={{
-                  background: illustrated ? vars.couponCard.memberButtonBg : vars.gradient.memberGold,
+                  background: illustrated ? vars.couponCard.memberDivider : vars.couponCard.memberDivider,
                   color: illustrated ? vars.profileHeader.actionColor : vars.couponCard.memberUseText,
                   borderRadius: vars.radius.full,
                   height: illustrated ? vars.size['24'] : vars.size['28'],
@@ -434,7 +434,7 @@ function GreenCardHeader({
                   width: vars.size['36'],
                   height: vars.size['36'],
                   borderRadius: vars.radius.full,
-                  background: illustrated ? vars.greenCardHeader.badgeBg : vars.gradient.memberGold,
+                  background: illustrated ? vars.couponCard.memberDivider : vars.couponCard.memberDivider,
                   color: illustrated ? vars.greenCardHeader.badgeInk : vars.couponCard.memberUseText,
                 }}
               >

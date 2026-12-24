@@ -21,7 +21,7 @@ export function Exclusive({
       className="absolute inset-x-0 top-0 flex flex-col bg-card"
       style={{ bottom: `calc(${vars.layout.safeArea.bottom} + ${vars.size['44']})`, zIndex: vars.z.dropdown }}
     >
-      <div style={{ flexShrink:0,background: "#0d2b2b", color: vars.profileHeader.statusColor }}>
+      <div style={{ flexShrink:0,background: 'var(--green-card-header-badge-ink)', color: vars.profileHeader.statusColor }}>
         <StatusBar density="compact" theme="light" />
         <div className="flex items-center justify-between type-header-16" style={{ height: vars.size['42'], paddingInline: vars.space['10'] }}>
           <button aria-label="返回" onClick={cart ? () => setCart(false) : back}>
@@ -44,7 +44,7 @@ export function Exclusive({
                         background: vars.profileHeader.statusColor,
                         color: vars.greenCardHeader.badgeInk,
                         borderRadius: vars.radius['16'],
-                        padding: 'var(--space-2) 9px',
+                        padding: 'var(--space-2) var(--space-9)',
                       }
                     : {}
                 }
@@ -70,15 +70,15 @@ export function Exclusive({
             <article
               key={p.id}
               className="gc-price-row flex type-standard-11"
-              style={{ padding: 'var(--space-10) 6px 12px 0', gap: vars.space['9'], borderBottom: '1px solid ' + vars.color.border.divider }}
+              style={{ padding: 'var(--space-10) var(--space-6) var(--space-12) 0', gap: vars.space['9'], borderBottom: 'var(--size-1) solid ' + vars.color.border.divider }}
             >
-              <div className="relative shrink-0" style={{ width: 90 }}>
-                <img src={p.image} alt="" style={{ width: 90, height: 90, objectFit: 'contain' }} />
+              <div className="relative shrink-0" style={{ width: 'var(--product-card-single-col-image-size)' }}>
+                <img src={p.image} alt="" style={{ width: 'var(--product-card-single-col-image-size)', height: 'var(--product-card-single-col-image-size)', objectFit: 'contain' }} />
                 {first && (
                   <span
                     className="absolute top-0 right-0 text-inverse type-header-10"
                     style={{
-                      background: vars.orderItemCorridor.temperatureTagGradient,
+                      background: vars.color.status.info,
                       paddingInline: vars.space['4'],
                       borderRadius: vars.radius['3'],
                     }}
@@ -91,7 +91,7 @@ export function Exclusive({
                 <div className="type-standard-14 text-primary">
                   <span
                     className="gc-new type-header-10 text-inverse"
-                    style={{ background: vars.color.status.error, borderRadius: vars.radius['3'], padding: 'var(--space-1) 3px' }}
+                    style={{ background: vars.color.status.error, borderRadius: vars.radius['3'], padding: 'var(--space-1) var(--space-3)' }}
                   >
                     新品
                   </span>{' '}
@@ -123,7 +123,7 @@ export function Exclusive({
                   </div>
                 )}
                 {promo && p.id !== 'gc-vp3' && (!first || opened) && (
-                  <span style={{ color: '#b98e60' }}>2.1万人已下单</span>
+                  <span style={{ color: 'var(--product-card-order-count-text)' }}>2.1万人已下单</span>
                 )}
                 {first && opened && <span>9月12日生产</span>}
                 <div className="flex items-center justify-between">

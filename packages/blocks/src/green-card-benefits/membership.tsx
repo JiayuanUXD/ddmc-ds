@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import type { z } from 'zod'
 import { Price, RankBanner, couponExpandArrow } from '@ddmc-ds/biz'
 import { vars } from '@ddmc-ds/tokens'
-import { Sheet, showToast, CartButton, Icon, OptionalPressable } from '@ddmc-ds/ui'
+import { Sheet, showToast, CartButton, Tag, Icon, OptionalPressable } from '@ddmc-ds/ui'
 import type { BlockContext } from '../define.js'
 import type { greenCardBenefitsDef, greenCardBenefitsProps } from './green-card-benefits.contract.js'
 
@@ -25,14 +25,9 @@ const panel = {
   gap: vars.space['12'],
 }
 const goldButton = {
-  background: vars.couponCard.memberButtonBg,
+  background: vars.couponCard.memberDivider,
   color: vars.profileHeader.actionColor,
   borderRadius: vars.radius.full,
-}
-// 已领取：底色退成页面灰、文字转三级色，只作状态呈现，不再是可点的金色按钮（与 coupon-list 的「已领取」一致）
-const claimedButton = {
-  background: vars.color.bg.page,
-  color: vars.color.text.tertiary,
 }
 const rail = {
   gap: vars.space['6'],
@@ -78,7 +73,7 @@ function ChilledTag({ featured = false }: { featured?: boolean }) {
         right: featured ? 0 : vars.space['6'],
         top: featured ? 0 : vars.space['6'],
         height: vars.size['15'],
-        background: vars.orderItemCorridor.temperatureTagGradient,
+        background: vars.color.status.info,
         borderRadius: vars.radius['3'],
         paddingInline: vars.space['3'],
       }}
@@ -100,7 +95,7 @@ export function MemberPrices({ data, ctx }: { data: Benefits; ctx: Context }) {
         style={{
           background: expired
             ? undefined
-            : `linear-gradient(125deg, ${vars.couponCard.memberBorder}, transparent), ${vars.couponCard.memberBg}`,
+            : vars.checkoutMemberCard.badgeBg,
           borderRadius: vars.radius.card,
           marginTop: vars.space['10'],
           padding: vars.space['6'],
@@ -120,7 +115,7 @@ export function MemberPrices({ data, ctx }: { data: Benefits; ctx: Context }) {
                 paddingInline: vars.space['8'],
                 borderTopLeftRadius: vars.radius['9'],
                 borderBottomRightRadius: vars.radius['9'],
-                background: `linear-gradient(35deg, transparent 30%, ${vars.couponCard.memberBorder}), ${vars.couponCard.memberButtonBg}`,
+                background: vars.couponCard.memberDivider,
                 color: vars.couponCard.memberAccent,
                 font: vars.dingdongFeatures.tileLabelText,
                 letterSpacing: vars.space['1'],
@@ -301,7 +296,7 @@ function PickRail({ items, daily, onPick }: { items: PickItem[]; daily?: boolean
         ))}
       </div>
       {canUseDom && (
-        <Sheet visible={rules} title="领取规则" onClose={() => setRules(false)}><p className="type-standard-14 text-secondary" style={{padding:"var(--space-12) 16px 32px"}}>限量供应，每天可领一款，购物满39元可享。</p></Sheet>
+        <Sheet visible={rules} title="领取规则" onClose={() => setRules(false)}><p className="type-standard-14 text-secondary" style={{padding:"var(--space-12) var(--space-16) var(--space-32)"}}>限量供应，每天可领一款，购物满39元可享。</p></Sheet>
       )}
     </>
   )
@@ -334,12 +329,12 @@ function FreePicks({ data, ctx }: { data: Benefits; ctx: Context }) {
         )}
       </Heading>
       {canUseDom && (
-        <Sheet visible={rules} title="领取规则" onClose={() => setRules(false)}><p className="type-standard-14 text-secondary" style={{padding:"var(--space-12) 16px 32px"}}>每日领菜限领一款，新品每款限尝鲜一次。</p></Sheet>
+        <Sheet visible={rules} title="领取规则" onClose={() => setRules(false)}><p className="type-standard-14 text-secondary" style={{padding:"var(--space-12) var(--space-16) var(--space-32)"}}>每日领菜限领一款，新品每款限尝鲜一次。</p></Sheet>
       )}
       <div
         className="flex flex-col"
         style={{
-          background: vars.couponCard.memberBg,
+          background: vars.checkoutMemberCard.badgeBg,
           padding: vars.space['6'],
           paddingTop: vars.space['10'],
           marginTop: vars.space['5'],
@@ -391,7 +386,7 @@ function ExpansionLabel({ badge = false }: { badge?: boolean }) {
         top: badge ? `calc(-1 * ${vars.space['6']})` : undefined,
         left: badge ? vars.space['3'] : undefined,
         height: badge ? vars.size['16'] : `calc(${vars.size['20']} + ${vars.size['2']})`,
-        background: badge ? vars.couponCard.ctaBg : vars.couponCard.expandBg,
+        background: badge ? vars.color.price.default : vars.color.price.default,
         paddingLeft: badge ? vars.space['5'] : vars.space['10'],
         paddingRight: badge ? vars.space['8'] : vars.space['12'],
         borderRadius: badge ? `${vars.radius.full} ${vars.radius.full} ${vars.radius.full} 0` : vars.radius.full,
@@ -443,7 +438,7 @@ function Coupons({ data, ctx }: { data: Benefits; ctx: Context }) {
               style={{
                 top: vars.space['18'],
                 borderRadius: vars.radius.card,
-                background: vars.greenCardBenefits.voucher,
+                background: vars.couponCard.memberDivider,
               }}
             />
             <div
@@ -451,7 +446,7 @@ function Coupons({ data, ctx }: { data: Benefits; ctx: Context }) {
               style={{
                 width: `calc(100% - ${vars.space['6']})`,
                 borderRadius: vars.radius.card,
-                background: `linear-gradient(${vars.color.bg.card}, transparent), ${vars.couponCard.memberBg}`,
+                background: vars.checkoutMemberCard.badgeBg,
                 boxShadow: `inset 0 0 0 ${vars.size['1']} ${vars.couponCard.memberBorder}, 0 ${vars.size['1']} ${vars.color.bg.card}`,
                 borderBottomLeftRadius: '50% 15%',
                 borderBottomRightRadius: '50% 15%',
@@ -468,13 +463,13 @@ function Coupons({ data, ctx }: { data: Benefits; ctx: Context }) {
             {cp.expandable && <ExpansionLabel badge />}
             <span className="relative type-standard-10 truncate max-w-full">{cp.scope}</span>
             <OptionalPressable
-              className="relative type-header-11"
+              className="relative type-header-11 inline-flex items-center justify-center"
               onPress={cp.claimed ? undefined : onClaim}
               style={{
-                background: `linear-gradient(90deg, transparent, ${vars.couponCard.memberBorder}), ${vars.couponCard.memberBg}`,
+                background: vars.checkoutMemberCard.badgeBg,
                 borderRadius: vars.radius.full,
-                paddingBlock: vars.space['4'],
-                paddingInline: vars.space['10'],
+                height: vars.size['20'],
+                width: vars.couponCard.actionWidth,
               }}
             >
               {cp.claimed ? '已领取' : '立即领取'}
@@ -485,7 +480,7 @@ function Coupons({ data, ctx }: { data: Benefits; ctx: Context }) {
       <div
         className="relative flex flex-col"
         style={{
-          background: `radial-gradient(ellipse at top left, ${vars.couponCard.memberDivider}, transparent 12%), ${vars.greenCardBenefits.boost}`,
+          background: vars.greenCardBenefits.boost,
           padding: vars.space['6'],
           paddingTop: vars.space['10'],
           gap: vars.space['9'],
@@ -534,13 +529,13 @@ function Coupons({ data, ctx }: { data: Benefits; ctx: Context }) {
                 flex: '0 0 45.5%',
                 borderRadius: vars.radius['9'],
                 paddingBottom: vars.space['8'],
-                background: `linear-gradient(125deg, ${vars.color.bg.card} 25%, transparent), ${vars.couponCard.regularBg}`,
+                background: vars.couponCard.regularCornerBg,
               }}
             >
               <span
                 className="type-standard-11 self-start truncate max-w-full"
                 style={{
-                  background: vars.couponCard.memberBg,
+                  background: vars.checkoutMemberCard.badgeBg,
                   color: vars.couponCard.memberAccent,
                   paddingInline: vars.space['5'],
                   paddingTop: vars.space['3'],
@@ -587,7 +582,7 @@ function Coupons({ data, ctx }: { data: Benefits; ctx: Context }) {
               className="flex items-center"
               style={{
                 ...ticketEdge,
-                background: vars.greenCardBenefits.voucher,
+                background: vars.couponCard.memberDivider,
                 borderRadius: vars.radius['9'],
                 padding: vars.space['6'],
                 paddingBlock: vars.space['9'],
@@ -609,7 +604,7 @@ function Coupons({ data, ctx }: { data: Benefits; ctx: Context }) {
                 <span className="type-standard-10">满55元可用</span>
                 <span
                   className="type-header-11"
-                  style={{ ...goldButton, display:'inline-flex',alignItems:'center',justifyContent:'center',height:vars.size['20'],minWidth:64,paddingInline:vars.space['10'],lineHeight:1,background:'linear-gradient(105deg,#ffebba,#f2ce7b)' }}
+                  style={{ ...goldButton, display:'inline-flex',alignItems:'center',justifyContent:'center',height:vars.size['20'],width:vars.couponCard.actionWidth,paddingInline:vars.space['10'],background:'var(--coupon-card-member-divider)' }}
                 >
                   立即领取
                 </span>
@@ -633,16 +628,9 @@ const categories = [
 function Lifestyle({ data, ctx }: { data: Benefits; ctx: Context }) {
   const [category, setCategory] = useState(categories[0])
   const [expanded, setExpanded] = useState(false)
-  // 已领取按「分类 + 卡片序号」记：切走再切回来仍是「已领取」（原型不落库，刷新页面会重置）
-  const [claimed, setClaimed] = useState<ReadonlySet<string>>(() => new Set())
   const twoRows = !expanded && category.count > 3
   const isMember = data.membership === 'member'
   const claim = isMember ? ctx.handler('lifeClaim') : ctx.handler('enroll')
-  const claimCard = (key: string) => {
-    if (claimed.has(key)) return
-    setClaimed((previous) => new Set(previous).add(key))
-    claim?.()
-  }
   return (
     <section data-benefit="life" className="flex flex-col bg-card" style={{ ...panel, paddingTop: vars.space['18'] }}>
       <Heading title="生活特权" sub="甄选优质品牌，更多省钱权益">
@@ -665,7 +653,7 @@ function Lifestyle({ data, ctx }: { data: Benefits; ctx: Context }) {
             className="shrink-0 type-standard-14"
             onClick={() => setCategory(item)}
             style={{
-              background: category === item ? vars.gradient.memberGreen : undefined,
+              background: category === item ? vars.color.member.default : undefined,
               borderRadius: vars.radius.full,
               paddingInline: vars.space['8'],
               minHeight: vars.size['24'],
@@ -685,8 +673,6 @@ function Lifestyle({ data, ctx }: { data: Benefits; ctx: Context }) {
         style={{ ...rail, gridAutoColumns: '27.5%', gridTemplateRows: twoRows ? 'auto auto' : undefined }}
       >
         {Array.from({ length: category.count }, (_, index) => {
-          const key = `${category.name}-${index}`
-          const done = isMember && claimed.has(key)
           return (
           <div key={index} className="flex flex-col" style={{ gap: vars.space['6'], paddingBottom: vars.space['6'] }}>
             <div
@@ -701,16 +687,14 @@ function Lifestyle({ data, ctx }: { data: Benefits; ctx: Context }) {
             </span>
             <OptionalPressable
               className="type-header-11 text-center"
-              aria-disabled={done || undefined}
-              onPress={done ? undefined : () => claimCard(key)}
+              onPress={claim}
               style={{
                 ...goldButton,
                 paddingBlock: vars.space['6'],
                 marginInline: vars.space['6'],
-                ...(done ? claimedButton : null),
               }}
             >
-              {done ? '已领取' : '立即领取'}
+              立即领取
             </OptionalPressable>
           </div>
           )
@@ -766,7 +750,7 @@ export function Privilege({ item, onPress }: { item: Benefits['privileges'][numb
         className="flex items-stretch overflow-hidden text-left text-inverse"
         onPress={onPress && (() => onPress({ id: item.id }))}
         style={{
-          background: vars.greenCardBenefits.privilege,
+          background: vars.color.member.default,
           borderRadius: vars.radius.card,
           minHeight: `calc(${vars.size['72']} + ${vars.size['18']})`,
         }}
@@ -843,7 +827,7 @@ export function StudyTrips({ cover }: { cover: string }) {
         ...panel,
         gap: vars.space['6'],
         paddingTop: vars.space['18'],
-        background: `linear-gradient(${vars.color.bg.card}, transparent 22%)`,
+        background: vars.color.bg.card,
       }}
     >
       <div style={{ marginBottom: vars.space['12'] }}>
@@ -906,7 +890,7 @@ function Saving({ amount }: { amount: number }) {
     <span
       className="ml-auto shrink-0 flex flex-col items-center"
       style={{
-        background: vars.gradient.memberGreenDeep,
+        background: vars.greenCardHeader.badgeInk,
         color: vars.profileHeader.statusColor,
         width: `calc(${vars.size['44']} + ${vars.size['16']})`,
         height: vars.size['36'],
@@ -966,7 +950,7 @@ export function Overview({ data }: { data: Benefits }) {
             key={name}
             className={i === 0 ? 'relative flex items-center col-span-2' : 'relative flex items-center'}
             style={{
-              background: vars.greenCardBenefits.voucher,
+              background: vars.couponCard.memberDivider,
               borderRadius: vars.radius['9'],
               padding: vars.space['6'],
               gap: vars.space['6'],
@@ -1043,7 +1027,7 @@ export function Overview({ data }: { data: Benefits }) {
               height: vars.size['72'],
               padding: vars.space['9'],
               gap: vars.space['4'],
-              background: vars.greenCardBenefits.voucher,
+              background: vars.couponCard.memberDivider,
               borderRadius: vars.radius['9'],
             }}
           >
@@ -1084,7 +1068,7 @@ export function DaySale({ data, ctx }: { data: Benefits; ctx: Context }) {
           <span className="gc-calendar" role="img" aria-label="周二" />
           距结束 <b>23</b>:<b>59</b>:<b>59</b>
           <span className="gc-crowd" aria-hidden />
-          <span style={{ color: '#ba2929' }}>36.6万+人正在围观</span>
+          <span style={{ color: 'var(--color-price-default)' }}>36.6万+人正在围观</span>
         </div>
         <div className="grid" style={{ ...rail, gridTemplateColumns: 'repeat(4,31%)' }}>
           {[...picks.slice(0, 3), picks[0], ...picks.slice(3), picks[1]].map(
@@ -1104,12 +1088,12 @@ export function DaySale({ data, ctx }: { data: Benefits; ctx: Context }) {
                       style={{
                         left: vars.space['6'],
                         top: 'auto', transform:'translateY(-100%)', marginTop:'calc(100% - var(--space-6))',height:vars.size['15'],display:'inline-flex',alignItems:'center',gap:vars.space['2'],
-                        background: vars.gradient.memberGreen,
+                        background: vars.color.member.default,
                         borderRadius: vars.radius['4'],
                         paddingInline: vars.space['4'],
                       }}
                     >
-                      <svg width="9" height="12" viewBox="0 0 10 14" aria-hidden="true"><path fill="#ffdd94" d="m1 0 3 2 2-2 3 1-1 3H2zM5 4c6 0 6 6 0 10C-1 10-1 4 5 4Z"/></svg>绿卡专享
+                      <svg width="9" height="12" viewBox="0 0 10 14" aria-hidden="true"><path fill="var(--profile-header-status-color)" d="m1 0 3 2 2-2 3 1-1 3H2zM5 4c6 0 6 6 0 10C-1 10-1 4 5 4Z"/></svg>绿卡专享
                     </span>
                   )}
                   <span className="type-standard-12 line-clamp-2" style={{ minHeight: vars.size['32'] }}>
@@ -1134,18 +1118,16 @@ export function DaySale({ data, ctx }: { data: Benefits; ctx: Context }) {
                   <span className="type-standard-10 text-price" style={{ height: vars.size['16'] }}>
                     {[0, 1, 4].includes(i) ? (
                       <>
-                        <span className="gc-chip">
-                          <b>折</b>5折
-                        </span>{' '}
-                        <span className="gc-chip">2件28元</span>
+                        <Tag variant="outline" color="red" size="14" className="gc-day-tag"><b>折</b>5折</Tag>{' '}
+                        <Tag variant="outline" color="red" size="14">2件28元</Tag>
                       </>
                     ) : (
-                      <span className="gc-chip gc-threshold">
+                      <Tag size="14" className="gc-day-tag gc-threshold" tone={{ text: "coupon-card.member-accent", border: "promo-bar.gold-chip-border" }}>
                         <b>
-                          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffdf91" d="M1 7l6 2 5-6 5 6 6-2-2 13H3z"/><path fill="var(--color-member-default)" d="M7 11h3l2 4 4-5h3l-7 9h-2z"/></svg>
+                          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--profile-header-status-color)" d="M1 7l6 2 5-6 5 6 6-2-2 13H3z"/><path fill="var(--color-member-default)" d="M7 11h3l2 4 4-5h3l-7 9h-2z"/></svg>
                         </b>
                         满99减40
-                      </span>
+                      </Tag>
                     )}
                   </span>
                   <div className="flex items-center justify-between mt-auto">
@@ -1185,7 +1167,7 @@ export function CompareBenefit({ item, onPress }: { item: Benefits['privileges']
         onPress={onPress}
         className="relative overflow-hidden flex items-center justify-between type-standard-14 text-left"
         style={{
-          background: vars.greenCardBenefits.privilege,
+          background: vars.color.member.default,
           height: `calc(${vars.size['72']} + ${vars.size['18']})`,
           borderRadius: vars.radius.card,
         }}

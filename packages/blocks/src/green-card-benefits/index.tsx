@@ -33,7 +33,7 @@ export const greenCardBenefitsBlock = defineBlock({
         {!expired && <div
           className="flex items-center"
           style={{
-            background: vars.couponCard.memberBg,
+            background: vars.checkoutMemberCard.badgeBg,
             borderRadius: vars.radius['8'],
             padding: vars.space['10'],
             gap: vars.space['10'],
@@ -102,7 +102,7 @@ export const greenCardBenefitsBlock = defineBlock({
           style={{
             height: vars.size['44'],
             borderRadius: vars.radius.full,
-            background: vars.gradient.memberGold,
+            background: vars.couponCard.memberDivider,
             color: vars.couponCard.memberUseText,
             gap: vars.space['4'],
           }}
@@ -155,7 +155,7 @@ export const greenCardBenefitsBlock = defineBlock({
                         style={{
                           height: vars.size['28'],
                           borderRadius: vars.radius.full,
-                          background: vars.gradient.memberGold,
+                          background: vars.couponCard.memberDivider,
                           color: vars.couponCard.memberUseText,
                         }}
                       >
@@ -182,7 +182,7 @@ export const greenCardBenefitsBlock = defineBlock({
                     key={cp.id}
                     className="relative flex flex-col items-center text-center"
                     style={{
-                      background: vars.couponCard.memberBg,
+                      background: vars.checkoutMemberCard.badgeBg,
                       borderRadius: vars.radius['8'],
                       padding: vars.space['6'],
                       gap: vars.space['4'],
@@ -216,7 +216,7 @@ export const greenCardBenefitsBlock = defineBlock({
                       style={{
                         height: vars.size['24'],
                         borderRadius: vars.radius.full,
-                        background: cp.claimed ? vars.color.bg.page : vars.gradient.memberGold,
+                        background: cp.claimed ? vars.color.bg.page : vars.couponCard.memberDivider,
                         color: cp.claimed ? vars.color.text.tertiary : vars.couponCard.memberUseText,
                       }}
                     >
@@ -249,7 +249,7 @@ export const greenCardBenefitsBlock = defineBlock({
               onPress={onPrivilegePress && (() => onPrivilegePress({ id: priv.id }))}
               className="w-full flex items-center justify-between text-left cursor-pointer"
               style={{
-                background: vars.gradient.memberGreen,
+                background: vars.color.member.default,
                 borderRadius: vars.radius['8'],
                 padding: vars.space['14'],
                 gap: vars.space['12'],
@@ -267,7 +267,7 @@ export const greenCardBenefitsBlock = defineBlock({
                   width: vars.size['44'],
                   height: vars.size['44'],
                   borderRadius: vars.radius.full,
-                  background: vars.gradient.memberGold,
+                  background: vars.couponCard.memberDivider,
                   color: vars.couponCard.memberUseText,
                 }}
               >

@@ -276,7 +276,7 @@ export const profileHeaderBlock = defineBlock({
               </OptionalPressable>
             </div>
 
-            <MemberSubcards />{onMemberCardPress && <button aria-label="进入绿卡会员主页" className="absolute inset-0 z-10 w-full cursor-pointer" style={{zIndex:1}} onClick={()=>onMemberCardPress()}/> }
+            <MemberSubcards />{onMemberCardPress && <button aria-label="进入绿卡会员主页" className="absolute inset-0 z-sticky w-full cursor-pointer" onClick={()=>onMemberCardPress()}/> }
           </div>
 
           {/* 气泡：卡片右上方上移 13，在卡片之上（后渲染），不接收指针 */}

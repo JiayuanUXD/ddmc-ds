@@ -515,16 +515,32 @@ export const vars = {
   },
   "greenCardBenefits": {
     "boost": "var(--green-card-benefits-boost)",
+    "boostAsideMinHeight": "var(--green-card-benefits-boost-aside-min-height)",
+    "chipRing": "var(--green-card-benefits-chip-ring)",
+    "clockGlowWidth": "var(--green-card-benefits-clock-glow-width)",
     "couponInk": "var(--green-card-benefits-coupon-ink)",
+    "dayBannerHeight": "var(--green-card-benefits-day-banner-height)",
+    "fontWeight": {
+      "semibold": "var(--green-card-benefits-font-weight-semibold)"
+    },
     "placeholder": "var(--green-card-benefits-placeholder)",
     "privilege": "var(--green-card-benefits-privilege)",
-    "voucher": "var(--green-card-benefits-voucher)"
+    "voucher": "var(--green-card-benefits-voucher)",
+    "zUnder": "var(--green-card-benefits-z-under)"
   },
   "greenCardHeader": {
     "backdrop": "var(--green-card-header-backdrop)",
     "badgeBg": "var(--green-card-header-badge-bg)",
     "badgeInk": "var(--green-card-header-badge-ink)",
     "card": "var(--green-card-header-card)"
+  },
+  "greenCardTabBar": {
+    "fontWeight": {
+      "semibold": "var(--green-card-tab-bar-font-weight-semibold)"
+    },
+    "methodHeight": "var(--green-card-tab-bar-method-height)",
+    "rewardHeight": "var(--green-card-tab-bar-reward-height)",
+    "rewardWidth": "var(--green-card-tab-bar-reward-width)"
   },
   "guideBubble": {
     "background": "var(--guide-bubble-background)"
@@ -2720,7 +2736,14 @@ export const values = {
         "position": 1
       }
     ],
+    "boostAsideMinHeight": "110px",
+    "chipRing": "inset 0 0 0 0.5px color-mix(in srgb, currentColor 38%, transparent)",
+    "clockGlowWidth": "188px",
     "couponInk": "#904613",
+    "dayBannerHeight": "196px",
+    "fontWeight": {
+      "semibold": 600
+    },
     "placeholder": "#EEEBE8",
     "privilege": [
       {
@@ -2749,7 +2772,8 @@ export const values = {
         "color": "#FFD980",
         "position": 1
       }
-    ]
+    ],
+    "zUnder": -1
   },
   "greenCardHeader": {
     "backdrop": [
@@ -2795,6 +2819,14 @@ export const values = {
         "position": 1
       }
     ]
+  },
+  "greenCardTabBar": {
+    "fontWeight": {
+      "semibold": 600
+    },
+    "methodHeight": "104px",
+    "rewardHeight": "58px",
+    "rewardWidth": "59px"
   },
   "guideBubble": {
     "background": "rgba(0,0,0,0.5)"
@@ -6091,7 +6123,14 @@ export const values = {
           "position": 1
         }
       ],
+      "boostAsideMinHeight": "110px",
+      "chipRing": "inset 0 0 0 0.5px color-mix(in srgb, currentColor 38%, transparent)",
+      "clockGlowWidth": "188px",
       "couponInk": "#904613",
+      "dayBannerHeight": "196px",
+      "fontWeight": {
+        "semibold": 600
+      },
       "placeholder": "#EEEBE8",
       "privilege": [
         {
@@ -6120,7 +6159,8 @@ export const values = {
           "color": "#FFD980",
           "position": 1
         }
-      ]
+      ],
+      "zUnder": -1
     },
     "greenCardHeader": {
       "backdrop": [
@@ -6166,6 +6206,14 @@ export const values = {
           "position": 1
         }
       ]
+    },
+    "greenCardTabBar": {
+      "fontWeight": {
+        "semibold": 600
+      },
+      "methodHeight": "104px",
+      "rewardHeight": "58px",
+      "rewardWidth": "59px"
     },
     "guideBubble": {
       "background": "rgba(0,0,0,0.5)"

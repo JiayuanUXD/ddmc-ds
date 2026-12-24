@@ -163,7 +163,7 @@ function GreenCardFooter({
                   padding: vars.space['9'],
                   borderRadius: vars.radius['9'],
                   border: `${vars.size['1']} solid ${plan === option.label ? vars.profileHeader.statusColor : 'transparent'}`,
-                  background: plan === option.label ? vars.couponCard.memberBg : vars.color.bg.page,
+                  background: plan === option.label ? vars.checkoutMemberCard.badgeBg : vars.color.bg.page,
                 }}
               >
                 {option.offer && (
@@ -200,7 +200,7 @@ function GreenCardFooter({
             onClick={onEnroll}
             className="flex justify-between items-center type-header-14"
             style={{
-              background: vars.couponCard.memberButtonBg,
+              background: vars.couponCard.memberDivider,
               borderRadius: vars.radius.full,
               overflow: 'hidden',
               color: vars.profileHeader.actionColor,
@@ -210,7 +210,7 @@ function GreenCardFooter({
             <span
               className="text-left"
               style={{
-                background: vars.gradient.memberGreenDeep,
+                background: vars.greenCardHeader.badgeInk,
                 color: vars.profileHeader.statusColor,
                 width: '72%',
                 paddingBlock: vars.space['9'],
@@ -278,7 +278,7 @@ function GreenCardFooter({
                     aria-hidden
                     className="absolute inset-0"
                     style={{
-                      background: `linear-gradient(to bottom, transparent 28%, ${vars.profileHeader.statusColor} 88%)`,
+                      background: vars.profileHeader.statusColor,
                       clipPath:
                         tab.key === 'mine'
                           ? 'circle(38%)'

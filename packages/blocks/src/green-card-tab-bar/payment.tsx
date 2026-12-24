@@ -76,15 +76,15 @@ export function Payment({
               aria-pressed={plan === p.label}
               onClick={() => select(p.label)}
               style={{
-                flexBasis: 108,
-                height: 104,
+                flexBasis: '29%',
+                height: 'var(--green-card-tab-bar-method-height)',
                 alignItems: 'flex-start',
                 border: `${vars.size['1']} solid ${vars.profileHeader.statusColor}`,
                 borderRadius: vars.radius['9'],
                 padding: vars.space['9'],
                 paddingTop: vars.space['15'],
                 gap: vars.space['4'],
-                background: plan === p.label ? vars.greenCardBenefits.voucher : vars.color.bg.card,
+                background: plan === p.label ? vars.couponCard.memberDivider : vars.color.bg.card,
               }}
             >
               {p.offer && p === plans[0] && (
@@ -103,7 +103,7 @@ export function Payment({
               <span
                 className="type-standard-11"
                 style={{
-                  background: vars.couponCard.memberBg,
+                  background: vars.checkoutMemberCard.badgeBg,
                   color: vars.profileHeader.actionColor,
                   borderRadius: vars.radius.full,
                   padding: vars.space['4'],
@@ -117,7 +117,7 @@ export function Payment({
         <div
           className="gc-gifts flex flex-col"
           style={{
-            background: vars.couponCard.memberBg,
+            background: vars.checkoutMemberCard.badgeBg,
             padding: vars.space['9'],
             borderRadius: vars.radius.card,
             gap: vars.space['9'],
@@ -138,8 +138,8 @@ export function Payment({
                     className="bg-card flex items-center shrink-0"
                     style={{
                       ...rail,
-                      flexBasis: 160,
-                      height: 58,
+                      flexBasis: items === partners ? '54%' : '46%',
+                      height: 'var(--green-card-tab-bar-reward-height)',
                       overflow: 'hidden',
                       padding: vars.space['6'],
                       borderRadius: vars.radius['9'],
@@ -184,7 +184,7 @@ export function Payment({
                 aria-pressed={method === m}
                 className="relative flex items-center type-header-12 shrink-0"
                 style={{
-                  flexBasis: 165,
+                  flexBasis: '46%',
                   height: vars.size['36'],
                   padding: vars.space['9'],
                   borderRadius: vars.radius['9'],
@@ -200,7 +200,7 @@ export function Payment({
                     本单立减10–30元
                   </span>
                 )}
-                {i===2 ? <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style={{marginRight:vars.space['6']}}><path fill="#14c600" d="M12 2C5.9 2 1 6 1 11c0 3 1.8 5.7 4.3 7.3l-.8 3.4 4-2.2c1.1.3 2.3.5 3.5.5 6.1 0 11-4 11-9 0-1.2-.3-2.3-.8-3.4l-12 7.1c-.5.3-1 .1-1.2-.3L6 9.8c-.2-.4.1-.6.4-.4l3.8 2.1 11.2-5C19.5 3.7 16 2 12 2z"/></svg> : <span aria-hidden className={'gc-method method-' + i} />}
+                {i===2 ? <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style={{marginRight:vars.space['6']}}><path fill="var(--color-brand-default)" d="M12 2C5.9 2 1 6 1 11c0 3 1.8 5.7 4.3 7.3l-.8 3.4 4-2.2c1.1.3 2.3.5 3.5.5 6.1 0 11-4 11-9 0-1.2-.3-2.3-.8-3.4l-12 7.1c-.5.3-1 .1-1.2-.3L6 9.8c-.2-.4.1-.6.4-.4l3.8 2.1 11.2-5C19.5 3.7 16 2 12 2z"/></svg> : <span aria-hidden className={'gc-method method-' + i} />}
                 {m}
                 <span
                   className="ml-auto flex items-center justify-center"
@@ -221,7 +221,7 @@ export function Payment({
         <div
           className="text-center type-standard-11"
           style={{
-            background: vars.couponCard.memberBg,
+            background: vars.checkoutMemberCard.badgeBg,
             color: vars.couponCard.memberAccent,
             paddingTop: vars.space['9'],
             borderRadius: vars.radius['9'],
@@ -241,7 +241,7 @@ export function Payment({
             className="relative w-full flex items-center justify-between type-header-16"
             style={{
               marginTop: vars.space['12'],
-              background: vars.couponCard.memberButtonBg,
+              background: vars.couponCard.memberDivider,
               color: vars.profileHeader.actionColor,
               borderRadius: vars.radius.full,
               paddingRight: vars.space['18'],
@@ -258,7 +258,7 @@ export function Payment({
             <span
               className="gc-total type-header-14 text-left"
               style={{
-                background: vars.gradient.memberGreenDeep,
+                background: vars.greenCardHeader.badgeInk,
                 color: vars.profileHeader.statusColor,
                 borderRadius: vars.radius.full,
                 width: '69%',

@@ -52,7 +52,7 @@
         "on": {
           "lifeClaim": [
             {"action": "increment", "var": "lifeClaimCount"},
-            {"action": "toast", "text": "已领取生活特权"}
+            {"action": "toast", "text": "已领取"}
           ],
           "trialPress": [{"action": "navigate", "to": "new-arrivals"}],
           "productAdd": [

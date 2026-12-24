@@ -75,7 +75,7 @@ export const profileMemberHeaderBlock = defineBlock({
             padding: vars.space['10'],
             gap: vars.space['10'],
           }}
-        >{onRenewPress && <button aria-label="进入绿卡会员主页" className="absolute inset-0 z-10 w-full cursor-pointer" style={{zIndex:1}} onClick={()=>onRenewPress()}/> }
+        >{onRenewPress && <button aria-label="进入绿卡会员主页" className="absolute inset-0 z-sticky w-full cursor-pointer" onClick={()=>onRenewPress()}/> }
           <div className="flex items-center justify-between" style={{ gap: vars.space['8'] }}>
             <div className="flex items-center min-w-0" style={{ gap: vars.space['6'] }}>
               <span className="inline-flex shrink-0" style={{ color: vars.color.member.gold }}>
