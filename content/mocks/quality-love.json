@@ -1,60 +1,843 @@
 {
   "topics": [
-    { "id": "rec", "label": "推荐", "image": { "$asset": "quality-love/tab-buns.webp" } },
-    { "id": "china", "label": "寻味中国", "image": { "$asset": "quality-love/tab-lowgi.webp" } },
-    { "id": "organic", "label": "有机汇", "image": { "$asset": "quality-love/tab-organic.webp" } },
-    { "id": "lowgi", "label": "低GI", "image": { "$asset": "quality-love/tab-lowgi.webp" } },
-    { "id": "clean", "label": "配料干净", "image": { "$asset": "quality-love/tab-yogurt.webp" } },
-    { "id": "slim", "label": "减脂", "image": { "$asset": "quality-love/tab-organic.webp" } }
+    {
+      "id": "rec",
+      "label": "全部",
+      "image": {
+        "$asset": "quality-love/cherry.png"
+      }
+    },
+    {
+      "id": "summer",
+      "label": "夏日必买",
+      "image": {
+        "$asset": "quality-love/watermelon.png"
+      }
+    },
+    {
+      "id": "china",
+      "label": "寻味中国",
+      "image": {
+        "$asset": "quality-love/pig.png"
+      }
+    },
+    {
+      "id": "organic",
+      "label": "有机汇",
+      "image": {
+        "$asset": "quality-love/broccoli.png"
+      }
+    },
+    {
+      "id": "health",
+      "label": "健康养生",
+      "image": {
+        "$asset": "quality-love/health.png"
+      }
+    },
+    {
+      "id": "market",
+      "label": "新奇集市",
+      "image": {
+        "$asset": "quality-love/market.png"
+      }
+    }
+  ],
+  "views": [
+    {
+      "id": "rec",
+      "categories": [],
+      "products": [
+        {
+          "id": "ql-coconut",
+          "categoryId": "drink",
+          "image": {
+            "$asset": "quality-love/coconut.jpg"
+          },
+          "title": "叮咚V5 NFC芭乐椰子水 300mL",
+          "recipe": {
+            "image": {
+              "$asset": "quality-love/recipe.png"
+            },
+            "title": "椰子水煮菜🥥真的吃不腻啊😋",
+            "detail": "15分钟以内｜新手友好｜181人收藏"
+          },
+          "price": {
+            "value": "9.9",
+            "unit": "/瓶"
+          }
+        },
+        {
+          "id": "ql-milk",
+          "categoryId": "yogurt",
+          "image": {
+            "$asset": "quality-love/milk-wide.jpg"
+          },
+          "title": "叮咚V5有机A2β-酪蛋白4.0鲜牛奶 950mL/盒",
+          "recommendation": {
+            "title": "4.0优质蛋白·原生高钙",
+            "description": "含A2型乳蛋白，避免喝奶胀气困扰。巴氏杀菌工艺，保留鲜活营养。全程有机，喝着更安心。",
+            "mainColor": "green"
+          },
+          "price": {
+            "value": "12.8",
+            "unit": "/份",
+            "originalPrice": "14.76"
+          },
+          "bubble": {
+            "kind": "comment",
+            "text": "“性价比很高，鲜!”"
+          },
+          "badge": {
+            "count": 1
+          }
+        },
+        {
+          "id": "ql-oyster",
+          "categoryId": "seafood",
+          "image": {
+            "$asset": "quality-love/oyster.jpg"
+          },
+          "title": "鲜活有机乳山净化生蚝1只 280g",
+          "recommendation": {
+            "title": "肉厚饱满·鲜甜多汁",
+            "description": "比手掌还大，肥美有奶香，美美吃爽！模拟野生生蚝生长环境，产量仅同品牌普通蚝的20%",
+            "mainColor": "green"
+          },
+          "price": {
+            "value": "22.8",
+            "unit": "/份",
+            "originalPrice": "24.9"
+          },
+          "bubble": {
+            "kind": "approval",
+            "text": "好评率超96%"
+          },
+          "outOfStock": true
+        }
+      ]
+    },
+    {
+      "id": "summer",
+      "categories": [
+        {
+          "id": "rec",
+          "label": "叮咚\n必买"
+        },
+        {
+          "id": "produce",
+          "label": "夏日\n蔬果"
+        },
+        {
+          "id": "prepared",
+          "label": "熟食\n卤味"
+        },
+        {
+          "id": "seafood",
+          "label": "夜宵\n小龙虾"
+        },
+        {
+          "id": "drink",
+          "label": "甜品\n糖水"
+        },
+        {
+          "id": "yogurt",
+          "label": "酸奶\n乳酸菌"
+        },
+        {
+          "id": "fresh",
+          "label": "3分钟\n鲜食"
+        },
+        {
+          "id": "ice",
+          "label": "冰淇淋"
+        },
+        {
+          "id": "salad",
+          "label": "轻食\n沙拉"
+        },
+        {
+          "id": "wine",
+          "label": "冰镇\n酒饮"
+        },
+        {
+          "id": "hotpot",
+          "label": "火锅\n到家"
+        },
+        {
+          "id": "outdoor",
+          "label": "驱蚊\n防晒"
+        }
+      ],
+      "products": [
+        {
+          "id": "ql-coconut",
+          "categoryId": "drink",
+          "image": {
+            "$asset": "quality-love/coconut-narrow.jpg"
+          },
+          "title": "叮咚V5 NFC芭乐椰子水 300mL",
+          "recipe": {
+            "image": {
+              "$asset": "quality-love/recipe.png"
+            },
+            "title": "椰子水煮菜🥥真的吃不腻啊😋",
+            "detail": "15分钟以内｜新手友好｜181人收藏"
+          },
+          "price": {
+            "value": "9.9",
+            "unit": "/瓶"
+          }
+        },
+        {
+          "id": "ql-grapes",
+          "categoryId": "produce",
+          "image": {
+            "$asset": "quality-love/grapes.jpg"
+          },
+          "title": "【爆款回归】福安巨峰葡萄 约500g",
+          "recommendation": {
+            "title": "果冻口感·轻松脱皮",
+            "description": "果肉饱满，甜中带一点微酸；轻轻一嗦即可脱皮",
+            "mainColor": "cyan"
+          },
+          "price": {
+            "value": "14.9",
+            "unit": "/份",
+            "originalPrice": "19.9"
+          },
+          "bubble": {
+            "kind": "comment",
+            "text": "“甜中带点小酸，味很浓”"
+          }
+        },
+        {
+          "id": "ql-oyster",
+          "categoryId": "seafood",
+          "image": {
+            "$asset": "quality-love/oyster.jpg"
+          },
+          "title": "鲜活有机乳山净化生蚝1只 280g",
+          "recommendation": {
+            "title": "比手掌大",
+            "description": "蒸10分钟｜加量不加价｜鲜活有机",
+            "mainColor": "green"
+          },
+          "price": {
+            "value": "22.8",
+            "unit": "/份",
+            "originalPrice": "24.9"
+          },
+          "bubble": {
+            "kind": "approval",
+            "text": "好评率超96%"
+          },
+          "outOfStock": true
+        }
+      ]
+    },
+    {
+      "id": "organic",
+      "categories": [
+        {
+          "id": "rec",
+          "label": "叮咚\n必买"
+        },
+        {
+          "id": "produce",
+          "label": "夏日\n蔬果"
+        },
+        {
+          "id": "prepared",
+          "label": "熟食\n卤味"
+        },
+        {
+          "id": "seafood",
+          "label": "夜宵\n小龙虾"
+        },
+        {
+          "id": "drink",
+          "label": "甜品\n糖水"
+        },
+        {
+          "id": "yogurt",
+          "label": "酸奶\n乳酸菌"
+        },
+        {
+          "id": "fresh",
+          "label": "3分钟\n鲜食"
+        },
+        {
+          "id": "ice",
+          "label": "冰淇淋"
+        },
+        {
+          "id": "salad",
+          "label": "轻食\n沙拉"
+        },
+        {
+          "id": "wine",
+          "label": "冰镇\n酒饮"
+        },
+        {
+          "id": "hotpot",
+          "label": "火锅\n到家"
+        },
+        {
+          "id": "outdoor",
+          "label": "驱蚊\n防晒"
+        }
+      ],
+      "products": [
+        {
+          "id": "ql-milk",
+          "categoryId": "yogurt",
+          "image": {
+            "$asset": "quality-love/milk.jpg"
+          },
+          "title": "叮咚V5有机A2β-酪蛋白4.0鲜牛奶 950mL/盒",
+          "recommendation": {
+            "title": "4.0优质蛋白·原生高钙",
+            "description": "含A2型乳蛋白，避免喝奶胀气困扰。巴氏杀菌工艺，保留鲜活营养。全程有机，喝着更安心。",
+            "mainColor": "green"
+          },
+          "price": {
+            "value": "12.8",
+            "unit": "/份",
+            "originalPrice": "14.76"
+          },
+          "bubble": {
+            "kind": "comment",
+            "text": "“性价比很高，鲜!”"
+          },
+          "badge": {
+            "count": 1
+          }
+        },
+        {
+          "id": "ql-oyster",
+          "categoryId": "seafood",
+          "image": {
+            "$asset": "quality-love/oyster.jpg"
+          },
+          "title": "鲜活有机乳山净化生蚝1只 280g",
+          "recommendation": {
+            "title": "肉厚饱满·鲜甜多汁",
+            "description": "比手掌还大，肥美有奶香，美美吃爽！模拟野生生蚝生长环境，产量仅同品牌普通蚝的20%",
+            "mainColor": "green"
+          },
+          "price": {
+            "value": "22.8",
+            "unit": "/份",
+            "originalPrice": "24.9"
+          },
+          "bubble": {
+            "kind": "approval",
+            "text": "好评率超96%"
+          },
+          "outOfStock": true
+        },
+        {
+          "id": "ql-coconut",
+          "categoryId": "drink",
+          "image": {
+            "$asset": "quality-love/coconut-narrow.jpg"
+          },
+          "title": "叮咚V5 NFC芭乐椰子水 300mL",
+          "recipe": {
+            "image": {
+              "$asset": "quality-love/recipe.png"
+            },
+            "title": "椰子水煮菜🥥真的吃不腻啊😋",
+            "detail": "15分钟以内｜新手友好｜181人收藏"
+          },
+          "price": {
+            "value": "9.9",
+            "unit": "/瓶"
+          }
+        },
+        {
+          "id": "ql-grapes",
+          "categoryId": "produce",
+          "image": {
+            "$asset": "quality-love/grapes.jpg"
+          },
+          "title": "【爆款回归】福安巨峰葡萄 约500g",
+          "recommendation": {
+            "title": "甜度更高",
+            "description": "果冻口感｜一嗦脱皮",
+            "mainColor": "cyan"
+          },
+          "price": {
+            "value": "14.9",
+            "unit": "/份",
+            "originalPrice": "19.9"
+          },
+          "bubble": {
+            "kind": "comment",
+            "text": "“甜中带点小酸，味很浓”"
+          }
+        }
+      ]
+    },
+    {
+      "id": "china",
+      "categories": [
+        {
+          "id": "rec",
+          "label": "叮咚\n必买"
+        },
+        {
+          "id": "produce",
+          "label": "夏日\n蔬果"
+        },
+        {
+          "id": "prepared",
+          "label": "熟食\n卤味"
+        },
+        {
+          "id": "seafood",
+          "label": "夜宵\n小龙虾"
+        },
+        {
+          "id": "drink",
+          "label": "甜品\n糖水"
+        },
+        {
+          "id": "yogurt",
+          "label": "酸奶\n乳酸菌"
+        },
+        {
+          "id": "fresh",
+          "label": "3分钟\n鲜食"
+        },
+        {
+          "id": "ice",
+          "label": "冰淇淋"
+        },
+        {
+          "id": "salad",
+          "label": "轻食\n沙拉"
+        },
+        {
+          "id": "wine",
+          "label": "冰镇\n酒饮"
+        },
+        {
+          "id": "hotpot",
+          "label": "火锅\n到家"
+        },
+        {
+          "id": "outdoor",
+          "label": "驱蚊\n防晒"
+        }
+      ],
+      "products": [
+        {
+          "id": "ql-kaofu",
+          "categoryId": "prepared",
+          "image": {
+            "$asset": "quality-love/kaofu.jpg"
+          },
+          "title": "叮咚王牌菜x功德林四喜烤麸 250g",
+          "recipe": {
+            "image": {
+              "$asset": "quality-love/recipe.png"
+            },
+            "title": "椰子水煮菜🥥真的吃不腻啊😋",
+            "detail": "15分钟以内｜新手友好｜181人收藏"
+          },
+          "recommendation": {
+            "title": "老上海风味·经典四喜组合",
+            "description": "本帮风味搭配4款食材，酱香入味；开盒即食，加热后更香",
+            "mainColor": "yellow"
+          },
+          "price": {
+            "value": "9.9",
+            "unit": "/份"
+          },
+          "bubble": {
+            "kind": "comment",
+            "text": "“这款四喜烤麸非常新鲜，味道非常鲜美，入味”"
+          }
+        },
+        {
+          "id": "ql-sauce",
+          "categoryId": "prepared",
+          "image": {
+            "$asset": "quality-love/sauce.jpg"
+          },
+          "title": "叮咚好食光本帮八宝辣酱 260g",
+          "recommendation": {
+            "title": "老上海风味·咸甜微辣",
+            "description": "多种食材与浓郁酱汁同炒，口感丰富；加热后拌饭佐粥都合适",
+            "mainColor": "yellow"
+          },
+          "price": {
+            "value": "13.9",
+            "unit": "/份"
+          }
+        },
+        {
+          "id": "ql-coconut",
+          "categoryId": "drink",
+          "image": {
+            "$asset": "quality-love/coconut-narrow.jpg"
+          },
+          "title": "叮咚V5 NFC芭乐椰子水 300mL",
+          "recipe": {
+            "image": {
+              "$asset": "quality-love/recipe.png"
+            },
+            "title": "椰子水煮菜🥥真的吃不腻啊😋",
+            "detail": "15分钟以内｜新手友好｜181人收藏"
+          },
+          "price": {
+            "value": "9.9",
+            "unit": "/瓶"
+          }
+        }
+      ],
+      "banner": {
+        "$asset": "quality-love/banner.jpg"
+      },
+      "bannerLabel": "寻味中国里有哪些商品？"
+    },
+    {
+      "id": "health",
+      "categories": [
+        {
+          "id": "rec",
+          "label": "叮咚\n必买"
+        },
+        {
+          "id": "produce",
+          "label": "夏日\n蔬果"
+        },
+        {
+          "id": "prepared",
+          "label": "熟食\n卤味"
+        },
+        {
+          "id": "seafood",
+          "label": "夜宵\n小龙虾"
+        },
+        {
+          "id": "drink",
+          "label": "甜品\n糖水"
+        },
+        {
+          "id": "yogurt",
+          "label": "酸奶\n乳酸菌"
+        },
+        {
+          "id": "fresh",
+          "label": "3分钟\n鲜食"
+        },
+        {
+          "id": "ice",
+          "label": "冰淇淋"
+        },
+        {
+          "id": "salad",
+          "label": "轻食\n沙拉"
+        },
+        {
+          "id": "wine",
+          "label": "冰镇\n酒饮"
+        },
+        {
+          "id": "hotpot",
+          "label": "火锅\n到家"
+        },
+        {
+          "id": "outdoor",
+          "label": "驱蚊\n防晒"
+        }
+      ],
+      "products": [
+        {
+          "id": "ql-milk",
+          "categoryId": "yogurt",
+          "image": {
+            "$asset": "quality-love/milk.jpg"
+          },
+          "title": "叮咚V5有机A2β-酪蛋白4.0鲜牛奶 950mL/盒",
+          "recommendation": {
+            "title": "4.0优质蛋白·原生高钙",
+            "description": "含A2型乳蛋白，避免喝奶胀气困扰。巴氏杀菌工艺，保留鲜活营养。全程有机，喝着更安心。",
+            "mainColor": "green"
+          },
+          "price": {
+            "value": "12.8",
+            "unit": "/份",
+            "originalPrice": "14.76"
+          },
+          "bubble": {
+            "kind": "comment",
+            "text": "“性价比很高，鲜!”"
+          },
+          "badge": {
+            "count": 1
+          }
+        },
+        {
+          "id": "ql-coconut",
+          "categoryId": "drink",
+          "image": {
+            "$asset": "quality-love/coconut-narrow.jpg"
+          },
+          "title": "叮咚V5 NFC芭乐椰子水 300mL",
+          "recipe": {
+            "image": {
+              "$asset": "quality-love/recipe.png"
+            },
+            "title": "椰子水煮菜🥥真的吃不腻啊😋",
+            "detail": "15分钟以内｜新手友好｜181人收藏"
+          },
+          "price": {
+            "value": "9.9",
+            "unit": "/瓶"
+          }
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "categories": [
+        {
+          "id": "rec",
+          "label": "叮咚\n必买"
+        },
+        {
+          "id": "produce",
+          "label": "夏日\n蔬果"
+        },
+        {
+          "id": "prepared",
+          "label": "熟食\n卤味"
+        },
+        {
+          "id": "seafood",
+          "label": "夜宵\n小龙虾"
+        },
+        {
+          "id": "drink",
+          "label": "甜品\n糖水"
+        },
+        {
+          "id": "yogurt",
+          "label": "酸奶\n乳酸菌"
+        },
+        {
+          "id": "fresh",
+          "label": "3分钟\n鲜食"
+        },
+        {
+          "id": "ice",
+          "label": "冰淇淋"
+        },
+        {
+          "id": "salad",
+          "label": "轻食\n沙拉"
+        },
+        {
+          "id": "wine",
+          "label": "冰镇\n酒饮"
+        },
+        {
+          "id": "hotpot",
+          "label": "火锅\n到家"
+        },
+        {
+          "id": "outdoor",
+          "label": "驱蚊\n防晒"
+        }
+      ],
+      "products": [
+        {
+          "id": "ql-grapes",
+          "categoryId": "produce",
+          "image": {
+            "$asset": "quality-love/grapes.jpg"
+          },
+          "title": "【爆款回归】福安巨峰葡萄 约500g",
+          "recommendation": {
+            "title": "果冻口感·轻松脱皮",
+            "description": "果肉饱满，甜中带一点微酸；轻轻一嗦即可脱皮",
+            "mainColor": "cyan"
+          },
+          "price": {
+            "value": "14.9",
+            "unit": "/份",
+            "originalPrice": "19.9"
+          },
+          "bubble": {
+            "kind": "comment",
+            "text": "“甜中带点小酸，味很浓”"
+          }
+        },
+        {
+          "id": "ql-coconut",
+          "categoryId": "drink",
+          "image": {
+            "$asset": "quality-love/coconut-narrow.jpg"
+          },
+          "title": "叮咚V5 NFC芭乐椰子水 300mL",
+          "recipe": {
+            "image": {
+              "$asset": "quality-love/recipe.png"
+            },
+            "title": "椰子水煮菜🥥真的吃不腻啊😋",
+            "detail": "15分钟以内｜新手友好｜181人收藏"
+          },
+          "price": {
+            "value": "9.9",
+            "unit": "/瓶"
+          }
+        }
+      ]
+    }
   ],
   "categories": [
-    { "id": "rec", "label": "推荐" },
-    { "id": "organic", "label": "有机/0系列" },
-    { "id": "breakfast", "label": "儿童早餐" },
-    { "id": "meat", "label": "安心肉蛋" },
-    { "id": "seafood", "label": "水产海鲜" },
-    { "id": "produce", "label": "严选果蔬" },
-    { "id": "snack", "label": "放心零嘴" },
-    { "id": "staple", "label": "主食面点" }
+    {
+      "id": "rec",
+      "label": "叮咚\n必买"
+    },
+    {
+      "id": "produce",
+      "label": "夏日\n蔬果"
+    },
+    {
+      "id": "prepared",
+      "label": "熟食\n卤味"
+    },
+    {
+      "id": "seafood",
+      "label": "夜宵\n小龙虾"
+    },
+    {
+      "id": "drink",
+      "label": "甜品\n糖水"
+    },
+    {
+      "id": "yogurt",
+      "label": "酸奶\n乳酸菌"
+    },
+    {
+      "id": "fresh",
+      "label": "3分钟\n鲜食"
+    },
+    {
+      "id": "ice",
+      "label": "冰淇淋"
+    },
+    {
+      "id": "salad",
+      "label": "轻食\n沙拉"
+    },
+    {
+      "id": "wine",
+      "label": "冰镇\n酒饮"
+    },
+    {
+      "id": "hotpot",
+      "label": "火锅\n到家"
+    },
+    {
+      "id": "outdoor",
+      "label": "驱蚊\n防晒"
+    }
   ],
   "products": [
     {
       "id": "ql-milk",
-      "categoryId": "organic",
-      "image": { "$asset": "quality-love/hero-milk.jpg" },
-      "channelTag": "有机汇",
-      "highlightTitle": "4.0 优质蛋白",
-      "bulletPoints": ["原生高钙", "性价比高", "A2蛋白易吸收"],
-      "rankBadge": "TOP 牛奶人气榜第1名",
+      "categoryId": "yogurt",
+      "image": {
+        "$asset": "quality-love/milk.jpg"
+      },
       "title": "叮咚V5有机A2β-酪蛋白4.0鲜牛奶 950mL/盒",
-      "price": "12.8",
-      "unit": "/份",
-      "originPrice": "14.76"
+      "recommendation": {
+        "title": "4.0优质蛋白·原生高钙",
+        "description": "含A2型乳蛋白，避免喝奶胀气困扰。巴氏杀菌工艺，保留鲜活营养。全程有机，喝着更安心。",
+        "mainColor": "green"
+      },
+      "price": {
+        "value": "12.8",
+        "unit": "/份",
+        "originalPrice": "14.76"
+      },
+      "bubble": {
+        "kind": "comment",
+        "text": "“性价比很高，鲜!”"
+      },
+      "badge": {
+        "count": 1
+      }
     },
     {
       "id": "ql-oyster",
       "categoryId": "seafood",
-      "image": { "$asset": "quality-love/hero-oyster.jpg" },
-      "channelTag": "有机汇",
-      "highlightTitle": "比手掌大",
-      "bulletPoints": ["蒸10分钟", "加量不加价", "鲜活有机"],
-      "rankBadge": "好评率超96%",
+      "image": {
+        "$asset": "quality-love/oyster.jpg"
+      },
       "title": "鲜活有机乳山净化生蚝1只 280g",
-      "price": "12.8",
-      "unit": "/份"
+      "recommendation": {
+        "title": "肉厚饱满·鲜甜多汁",
+        "description": "比手掌还大，肥美有奶香，美美吃爽！模拟野生生蚝生长环境，产量仅同品牌普通蚝的20%",
+        "mainColor": "green"
+      },
+      "price": {
+        "value": "22.8",
+        "unit": "/份",
+        "originalPrice": "24.9"
+      },
+      "bubble": {
+        "kind": "approval",
+        "text": "好评率超96%"
+      },
+      "outOfStock": true
     },
     {
-      "id": "ql-beef",
-      "categoryId": "meat",
-      "image": { "$asset": "customer-service/order-beef.jpg" },
-      "channelTag": "配料干净",
-      "highlightTitle": "谷饲原切",
-      "bulletPoints": ["0添加嫩肉粉", "雪花纹理清晰", "煎烤爆汁"],
-      "rankBadge": "安心肉蛋复购榜第2名",
-      "title": "澳洲谷饲原切和牛牛肉粒 200g",
-      "price": "36.9",
-      "unit": "/份",
-      "originPrice": "42.9"
+      "id": "ql-coconut",
+      "categoryId": "drink",
+      "image": {
+        "$asset": "quality-love/coconut-narrow.jpg"
+      },
+      "title": "叮咚V5 NFC芭乐椰子水 300mL",
+      "recipe": {
+        "image": {
+          "$asset": "quality-love/recipe.png"
+        },
+        "title": "椰子水煮菜🥥真的吃不腻啊😋",
+        "detail": "15分钟以内｜新手友好｜181人收藏"
+      },
+      "price": {
+        "value": "9.9",
+        "unit": "/瓶"
+      }
+    },
+    {
+      "id": "ql-grapes",
+      "categoryId": "produce",
+      "image": {
+        "$asset": "quality-love/grapes.jpg"
+      },
+      "title": "【爆款回归】福安巨峰葡萄 约500g",
+      "recommendation": {
+        "title": "果冻口感·轻松脱皮",
+        "description": "果肉饱满，甜中带一点微酸；轻轻一嗦即可脱皮",
+        "mainColor": "cyan"
+      },
+      "price": {
+        "value": "14.9",
+        "unit": "/份",
+        "originalPrice": "19.9"
+      },
+      "bubble": {
+        "kind": "comment",
+        "text": "“甜中带点小酸，味很浓”"
+      }
     }
   ]
 }

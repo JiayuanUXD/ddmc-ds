@@ -1,0 +1,90 @@
+{
+  "quality-channel-header": {
+    "background": {
+      "$type": "color",
+      "$value": "#0D5234",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿频道背景#0D5234。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·频道背景",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "search-bg": {
+      "$type": "color",
+      "$value": "#FFFFFF59",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿搜索胶囊底#FFFFFF59。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·搜索胶囊底",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "photo-mask": {
+      "$type": "color",
+      "$value": "#0000004D",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿头图黑色遮罩#0000004D。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·头图黑色遮罩",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "topic-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF6BF",
+          "position": 0.081942
+        },
+        {
+          "color": "#FFFCEA",
+          "position": 0.46957
+        },
+        {
+          "color": "#D1FFCF",
+          "position": 0.99804
+        }
+      ],
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿未选主题渐变，按色标复原。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·未选主题渐变",
+          "provisional": true,
+          "angle": 141.62636,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "topic-highlight": {
+      "$type": "color",
+      "$value": "#FFFFFF80",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿未选主题内高光#FFFFFF80。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·未选主题内高光",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "search-button-bg": {
+      "$type": "color",
+      "$value": "{color.member-green.500}",
+      "$description": "用户提供的上滑后截图，搜索按钮纯绿#208F46，复用色板#218F47，红蓝各相差1，色差小于2。 按 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 规则，品质之爱固定浅色。 夜间不变。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·搜索按钮底色",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    }
+  }
+}

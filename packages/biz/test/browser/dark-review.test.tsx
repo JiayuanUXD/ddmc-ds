@@ -51,9 +51,9 @@ describe('叮咚特色 DingdongFeatures：商品图在浅色卡片上用 darken 
   it('夜间商品图不混合（mix-blend-mode: normal，与色板对比「商品图片蒙层」夜间 0%、商品图不压暗一致）；浅色仍是 darken', async () => {
     for (const [theme, mode] of [['dark', 'normal'], ['light', 'darken']] as const) {
       const screen = await renderIn(theme, 'DingdongFeatures', 'default')
-      // 磁贴里的商品图（alt 是磁贴文案）；标题的「叮咚买菜 品质之爱」字样切图本来就不混合
-      const imgs = [...screen.container.querySelectorAll('img')].filter((i) => ['有机蔬菜', '黑猪鲜肉', '深海鱼虾', '时令鲜果'].includes(i.alt))
-      expect(imgs).toHaveLength(4)
+      // 组件目录单独展示一个瓷片，整排瓷片在首页展示。
+      const imgs = [...screen.container.querySelectorAll('img')].filter((i) => i.alt === '有机汇')
+      expect(imgs).toHaveLength(1)
       for (const img of imgs) expect(getComputedStyle(img).mixBlendMode, theme).toBe(mode)
       await screen.unmount()
     }

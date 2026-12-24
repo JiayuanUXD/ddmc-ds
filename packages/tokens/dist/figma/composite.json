@@ -1022,12 +1022,12 @@
     "activity-button-text": {
       "$type": "typography",
       "$value": {
-        "fontFamily": "{font.family.base}",
+        "fontFamily": "\"FZLanTingYuanS-M-GB\", \"PingFang SC\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
         "fontSize": "{font.size.11}",
         "lineHeight": "{font.line-height.11}",
         "fontWeight": "{font.weight.regular}"
       },
-      "$description": "阶段 2 任务 5：按代理普查补充（「叮咚特色」活动入口按钮文字：11px、行高 1（等同字号），Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）；规划阶段 4 落地",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 22716:25478，活动入口文字 FZLanTingYuanS-M-GB Regular、11px，保留原有 11px 行高及品牌字体回退。",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·活动入口按钮文字",
@@ -1086,9 +1086,9 @@
         "fontFamily": "\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif",
         "fontSize": "{font.size.12}",
         "lineHeight": "{font.line-height.14}",
-        "fontWeight": "{font.weight.bold}"
+        "fontWeight": "{font.weight.heavy}"
       },
-      "$description": "final-fix-D（D3，ruling P2-R6 第②类，final-fix-C I3 案例复刻）：按代理普查补充（「叮咚特色」功能磁贴文案：12px/14px、字重 bold，字族显式声明为衬线字体 `\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif`，Figma AJikPirZmrpaP59L6Gqhnn 22716:25478）。字族按字面量直接登记（不别名到 font.family.base/price）——这是磁贴文案刻意选用的装饰性衬线字体，与品牌无衬线字族（PingFang SC/DdmcSans）不同，与 ingredient-badge.text 对 Roboto 的处理方式一致（Figma 专属第三方/装饰字体，不纳入品牌字族体系）",
+      "$description": "Figma AJikPirZmrpaP59L6Gqhnn 22716:25520，功能磁贴文案 Source Han Serif CN Heavy、12px/14px，字重 900；字族显式声明为衬线字体，保留 Noto Serif CJK SC 与系统衬线回退。",
       "$extensions": {
         "com.ddmc": {
           "label": "叮咚特色·功能磁贴文案",
@@ -3085,6 +3085,51 @@
           "provisional": true,
           "figmaPath": "promo-bar/top-tag-bg",
           "angle": 180
+        }
+      }
+    }
+  },
+  "quality-channel-header": {
+    "status-time-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "15px",
+        "lineHeight": "21px",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2120，时间用苹方 Semibold 15px、21px 文本行高。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·状态栏时间字",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/status-time-text"
+        }
+      }
+    },
+    "topic-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF6BF",
+          "position": 0.081942
+        },
+        {
+          "color": "#FFFCEA",
+          "position": 0.46957
+        },
+        {
+          "color": "#D1FFCF",
+          "position": 0.99804
+        }
+      ],
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿未选主题渐变，按色标复原。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·未选主题渐变",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/topic-bg",
+          "angle": 141.62636
         }
       }
     }

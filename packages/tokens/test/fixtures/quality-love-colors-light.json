@@ -1,0 +1,31 @@
+{
+  "quality-channel-header.background": "#0D5234",
+  "quality-channel-header.search-bg": "#FFFFFF59",
+  "quality-channel-header.photo-mask": "#0000004D",
+  "quality-channel-header.topic-bg": [
+    {
+      "color": "#FFF6BF",
+      "position": 0.081942
+    },
+    {
+      "color": "#FFFCEA",
+      "position": 0.46957
+    },
+    {
+      "color": "#D1FFCF",
+      "position": 0.99804
+    }
+  ],
+  "quality-channel-header.topic-highlight": "#FFFFFF80",
+  "quality-channel-feed.selected": "#9AFF3C",
+  "quality-channel-feed.selected-bg": "#FFFFFF1A",
+  "quality-product-card.reason-green": "#9AFF3C",
+  "quality-product-card.reason-cyan": "#44FFFF",
+  "quality-product-card.reason-yellow": "#FFFF67",
+  "quality-product-card.reason-text-shade": "#000000",
+  "quality-product-card.comment-bg": "#00000080",
+  "quality-product-card.recipe-label": "#FFECBE",
+  "quality-channel-feed.depth-bg": "#FFFFFFED",
+  "quality-channel-feed.depth-border": "#CCCCCC",
+  "quality-channel-header.search-button-bg": "#218F47"
+}

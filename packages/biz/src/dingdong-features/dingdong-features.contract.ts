@@ -19,6 +19,7 @@ export const dingdongFeaturesContract = defineContract({
     tiles: z.array(tileSchema).meta({ label: '瓷片列表', description: '横向功能磁贴数组' }),
   }),
   callbacks: [
+    { name: 'onTitlePress', label: '进入品质之爱频道' },
     { name: 'onActivityPress', label: '活动入口点击回调', description: '点击右侧活动入口按钮触发；无载荷' },
     {
       name: 'onSelect',
@@ -28,21 +29,11 @@ export const dingdongFeaturesContract = defineContract({
     },
   ],
   variants: [
-    {
-      name: 'default',
-      label: '默认态',
-      props: {
-        activityText: '天天赢免单',
-        tiles: [
-          { label: '有机蔬菜', image: placeholderImage('有机蔬菜', 120, 120) },
-          { label: '黑猪鲜肉', image: placeholderImage('黑猪鲜肉', 120, 120) },
-          { label: '深海鱼虾', image: placeholderImage('深海鱼虾', 120, 120) },
-          { label: '时令鲜果', image: placeholderImage('时令鲜果', 120, 120) },
-        ],
-      },
-    },
+    { name: 'default', label: '单个特色瓷片', props: { tiles: [{ label: '有机汇', image: placeholderImage('有机汇', 120, 120) }] } },
+    { name: 'brand-title', label: '品牌标题', props: { tiles: [] } },
+    { name: 'activity', label: '活动入口', props: { activityText: '天天赢免单', tiles: [] } },
   ],
   states: [
-    { name: 'default', label: '默认态' },
+    { name: 'default', label: '单个特色瓷片' },
   ],
 })

@@ -1,0 +1,53 @@
+{
+  "quality-channel-feed": {
+    "selected": {
+      "$type": "color",
+      "$value": "#9AFF3C",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿二级选中文字及标记#9AFF3C。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·二级选中文字及标记",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "selected-bg": {
+      "$type": "color",
+      "$value": "#FFFFFF1A",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿二级选中底色#FFFFFF1A。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·二级选中底色",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "depth-bg": {
+      "$type": "color",
+      "$value": "#FFFFFFED",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2208，原稿深度浮球白色填充透明度 93%（#FFFFFFED）。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·深度浮球底色",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "depth-border": {
+      "$type": "color",
+      "$value": "#CCCCCC",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿深度浮球描边#CCCCCC。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·深度浮球描边",
+          "provisional": true,
+          "darkBasis": "rule",
+          "darkSpecOverride": "#CCCCCC → #515151"
+        }
+      }
+    }
+  }
+}

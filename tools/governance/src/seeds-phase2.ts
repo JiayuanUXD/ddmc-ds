@@ -1,7 +1,7 @@
 // 阶段 2 的固定待确认项。与阶段 0/1 不同，阶段 2 最大的一批待确认项（候选色板、候选文字样式、候选间距/
 // 圆角阶梯、候选描边宽度、候选渐变、候选阴影、候选图层透明度）不放在这里——它们由 `pnpm census proxy`
 // 从普查结果自动生成（`pending-items.ts` 的 `censusItems()`），已经在 `governance/pending/phase-2.json`
-// 里；SEEDS 只放没有普查产物可以自动生成、需要设计负责人另外确认的四项（阶段方案 §7）：
+// 里；SEEDS 放没有普查产物可以自动生成、需要设计负责人另外确认的固定项（阶段方案 §7）：
 //   1. 例外清单确认——普查之外单独登记的一次性/装饰性取值
 //   2. 弃用流程确认——阶梯改名走「弃用 + 替代 + 迁移命令」而不是直接改名
 //   3. 模式结构确认——语义颜色文件按模式命名、构建按模式输出
@@ -68,5 +68,17 @@ export const PHASE_2: PendingItem[] = [
       'Figma 导出文件跑过一次。需要设计负责人按 docs/guides/figma-writeback.md 第 8 节，从 Figma 导出当前变量、交给' +
       '工程侧运行核对；核对通过（或确认差异已按第 5 节流程处理）后关闭本项。',
     ref: 'docs/guides/figma-writeback.md',
+  },
+  {
+    id: 'exception.dingdong-features-legacy-type',
+    phase: 2,
+    kind: 'exception',
+    title: '首页特色专区历史排版与现行 Figma 排版的差异',
+    summary: '旧源码普查的活动入口使用 PingFang SC Regular，瓷片标题使用 Source Han Serif CN Bold。复核 Figma AJikPirZmrpaP59L6Gqhnn 22716:25478、22716:25520 后，已分别由 dingdong-features.activity-button-text（方正兰亭圆体 Regular）与 dingdong-features.tile-label-text（Source Han Serif CN Heavy）替代。旧取值两次出现无法再精确命中。建议接受历史差异例外，由设计负责人本人确认后重算覆盖率。',
+    ref: 'packages/tokens/src/component/dingdong-features.json',
+    values: [
+      { group: 'typography', key: 'PingFang SC|400|11|11|0' },
+      { group: 'typography', key: 'Source Han Serif CN|700|12|14|0' },
+    ],
   },
 ]

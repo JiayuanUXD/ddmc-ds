@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-18T08:05:42.521Z",
+  "generatedAt": "2026-12-24T07:00:42.951Z",
   "census": "2026-09-26-proxy-5",
   "total": {
     "occurrences": 1819,
-    "covered": 1809,
-    "ratio": 0.9945
+    "covered": 1807,
+    "ratio": 0.9934
   },
   "byCategory": {
     "color": {
@@ -19,8 +19,8 @@
     },
     "typography": {
       "occurrences": 313,
-      "covered": 310,
-      "ratio": 0.9904
+      "covered": 308,
+      "ratio": 0.984
     },
     "spacing": {
       "occurrences": 950,
@@ -56,7 +56,7 @@
   "byTier": {
     "semantic": 1618,
     "componentPhase1": 25,
-    "componentPhase2": 125,
+    "componentPhase2": 123,
     "exception": 41
   },
   "coverageWithoutPhase2Components": 0.9258,
@@ -4371,12 +4371,7 @@
       "group": "typography",
       "key": "PingFang SC|400|11|11|0",
       "count": 1,
-      "status": "exact",
-      "token": "dingdong-features.activity-button-text",
-      "tokens": [
-        "dingdong-features.activity-button-text"
-      ],
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",
@@ -4756,12 +4751,7 @@
       "group": "typography",
       "key": "Source Han Serif CN|700|12|14|0",
       "count": 1,
-      "status": "exact",
-      "token": "dingdong-features.tile-label-text",
-      "tokens": [
-        "dingdong-features.tile-label-text"
-      ],
-      "distance": 0,
+      "status": "uncovered",
       "samples": [
         {
           "source": "旧仓库源码",

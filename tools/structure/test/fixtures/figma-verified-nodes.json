@@ -9,7 +9,8 @@
     "SqyZjJ4dOJ6cPnzsD5iDFP": "整合-搜索2026",
     "6dksV464M6HmGrNFG2Q52m": "03 支付结果页全页面（Copy）",
     "fucM4mOhsEJgHxHLEqcnhd": "购物车需求设计稿",
-    "usBvCSYldbv2uJ3lINQbgm": "DDMC-优惠券合集"
+    "usBvCSYldbv2uJ3lINQbgm": "DDMC-优惠券合集",
+    "lcSmcl6cIywyLdfegvwEhl": "品质之爱2026"
   },
   "nodes": [
     {
@@ -3520,6 +3521,174 @@
       "name": "首券背景",
       "basis": "figma-api",
       "note": "本次首页券弹窗实现中通过 Figma MCP 设计上下文或素材导出核对。"
+    },
+    {
+      "node": "1338:2109",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "品质之爱 有机汇",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1338:2124",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "一级tab",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1346:4953",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "商卡组",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1308:2038",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "品质之爱 全部",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1303:2515",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "品质之爱 夏日必买",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1347:7045",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "品质之爱 带 Banner",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1352:7078",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "品质之爱未支持大字版",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1352:7081",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "品质之爱未支持暗黑模式",
+      "basis": "figma-api"
+    },
+    {
+      "node": "15:129",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "UI kit 上滑后",
+      "basis": "figma-api"
+    },
+    {
+      "node": "842:1399",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "气泡组件",
+      "basis": "figma-api"
+    },
+    {
+      "node": "842:5066",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "AI 妙评字标",
+      "basis": "figma-api"
+    },
+    {
+      "node": "853:6871",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "TOP 标签",
+      "basis": "figma-api"
+    },
+    {
+      "node": "870:558",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "销量飙升",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1346:2081",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "牛奶主图",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1347:7411",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "寻味中国 Banner",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1338:2111",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "头部背景",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1338:2114",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "标题",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1338:2120",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "Status Bar",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1346:4954",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "有机汇商品卡片",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1346:5178",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "商卡",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1347:7084",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "商卡",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1338:2213",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "导航",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1338:2214",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "导航",
+      "basis": "figma-api"
+    },
+    {
+      "node": "15:407",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "Frame 42672",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1347:7082",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "商卡",
+      "basis": "figma-api"
+    },
+    {
+      "node": "842:1398",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "气泡组件",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1338:2207",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "商品深度悬浮球",
+      "basis": "figma-api"
+    },
+    {
+      "node": "1338:2208",
+      "file": "lcSmcl6cIywyLdfegvwEhl",
+      "name": "Oval 232",
+      "basis": "figma-api"
     }
   ]
 }

@@ -429,10 +429,11 @@ describe('读写与检查', () => {
     expect(item?.summary).toContain(String(paths.length))
   })
   // 阶段 2 任务 8：候选阶梯本身（scale.*）由 pnpm census proxy 生成，不进 SEEDS——
-  // SEEDS[2] 只放没有普查产物可以自动生成的四项：例外清单、弃用流程、模式结构、Figma 核对工具的实际核对。
+  // SEEDS[2] 放没有普查产物可以自动生成的固定项，以及经现行设计稿复核后新增的历史取值例外。
   it('阶段 2 的固定待确认项有例外清单、弃用流程、模式结构与 Figma 核对，且都标着 phase 2', () => {
     expect(SEEDS[2].map((i) => i.id)).toEqual([
       'rules.phase2Exceptions', 'rules.deprecationFlow', 'conventions.modes', 'rules.figmaCompare',
+      'exception.dingdong-features-legacy-type',
     ])
     expect(SEEDS[2].every((i) => i.phase === 2)).toBe(true)
   })

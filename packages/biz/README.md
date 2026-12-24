@@ -30,7 +30,7 @@ DDMC 设计系统的业务组件包，共 33 个业务组件，完整清单以 `
 | `coupon-card` | 共享 | 楼层 `coupon-center-list`、`coupon-list`、`promo-gather-header` |
 | `divider-title` | 共享 | 楼层 `pay-success-benefits`、`search-content` |
 | `location-bar` | 共享 | 楼层 `cart-header`、`home-header`；业务组件 `cart-navigation` |
-| `price` | 共享 | 楼层 `cart-exchange`、`cart-item-group`、`cart-settle-bar`、`product-summary`、`search-content`；业务组件 `cart-gift-card`、`cart-product-card`、`product-card`、`search-product-card` |
+| `price` | 共享 | 楼层 `cart-exchange`、`cart-item-group`、`cart-settle-bar`、`product-summary`、`search-content`；业务组件 `cart-gift-card`、`cart-product-card`、`product-card`、`search-product-card`、`quality-product-card` |
 | `product-card` | 共享 | 楼层 `cart-frequent-purchase`、`category-view`、`product-waterfall`、`search-content`；业务组件 `cart-recommendations` |
 | `add-to-cart-bar` | 楼层专用 | 楼层 `bottom-action-bar` |
 | `cart-benefit-card` | 楼层专用 | 楼层 `cart-header` |
@@ -52,10 +52,11 @@ DDMC 设计系统的业务组件包，共 33 个业务组件，完整清单以 `
 | `today-frenzy` | 楼层专用 | 楼层 `home-today-frenzy` |
 | `frenzy-price-tag` | 内部零件 | 业务组件 `today-frenzy` |
 | `module-title` | 内部零件 | 业务组件 `today-frenzy` |
+| `quality-product-card` | 楼层专用 | 楼层 `quality-channel-feed`（用户指定暂列业务组件） |
 | `price-text-tag` | 内部零件 | 业务组件 `today-frenzy` |
 | `search-product-card` | 楼层专用 | 楼层 `payment-result-content`；业务组件 `search-promotion-card` |
 
-合计：共享 10、楼层专用 20、内部零件 3。
+合计：共享 10、楼层专用 21、内部零件 3。
 
 疯抢标题栏与翻牌入口作为 `frenzy-hero-header` 内部零件、分类组件作为 `frenzy-deal-list` 内部零件接入会场，复用已确认样式，订阅操作保留在标题栏“更多”菜单内。
 

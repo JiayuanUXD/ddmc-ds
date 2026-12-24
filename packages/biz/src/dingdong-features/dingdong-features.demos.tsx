@@ -1,27 +1,16 @@
-import { vars } from '@ddmc-ds/tokens'
+import type { ReactNode } from 'react'
 import type { Demo } from '@ddmc-ds/ui'
-import { placeholderImage } from '@ddmc-ds/ui'
-import { DingdongFeatures } from './DingdongFeatures.js'
+import { componentMarkers } from '@ddmc-ds/ui/contracts'
+import image from '../../../../content/assets/home/tab-img-2.jpg'
+import { DingdongFeatureActivity, DingdongFeatureTile, DingdongFeatureTitle } from './DingdongFeatures.js'
+import { dingdongFeaturesMeta } from './dingdong-features.meta.js'
+
+function FeaturePreview({ children }: { children: ReactNode }) {
+  return <div {...componentMarkers(dingdongFeaturesMeta)} className="mx-auto flex w-fit items-center justify-center bg-page p-9">{children}</div>
+}
 
 export const demos: Demo[] = [
-  {
-    name: 'default',
-    label: '默认态（品质之爱磁贴）',
-    render: () => (
-      // 衬底取页面底（原来写死 #F5F5F5，夜间是一块浅色底；组件暗黑模式 D4）
-      <div style={{ width: vars.layout.screen.width, padding: '12px 0', background: vars.color.bg.page }}>
-        <DingdongFeatures
-          activityText="天天赢免单"
-          tiles={[
-            { label: '有机蔬菜', image: placeholderImage('有机蔬菜', 120, 120) },
-            { label: '黑猪鲜肉', image: placeholderImage('黑猪鲜肉', 120, 120) },
-            { label: '深海鱼虾', image: placeholderImage('深海鱼虾', 120, 120) },
-            { label: '时令鲜果', image: placeholderImage('时令鲜果', 120, 120) },
-          ]}
-          onActivityPress={() => {}}
-          onSelect={() => {}}
-        />
-      </div>
-    ),
-  },
+  { name: 'default', label: '单个特色瓷片', render: () => <FeaturePreview><DingdongFeatureTile tile={{ label: '有机汇', image }} /></FeaturePreview> },
+  { name: 'brand-title', label: '品牌标题', render: () => <FeaturePreview><DingdongFeatureTitle /></FeaturePreview> },
+  { name: 'activity', label: '活动入口', render: () => <FeaturePreview><DingdongFeatureActivity activityText="天天赢免单" /></FeaturePreview> },
 ]
