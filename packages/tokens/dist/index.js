@@ -1742,7 +1742,6 @@ export const values = {
       "300": "#583123"
     },
     "greenCardVoucherDark": {
-      "100": "#4D452D",
       "200": "#45361E",
       "300": "#563C1F"
     },
@@ -4625,7 +4624,6 @@ export const values = {
         "300": "#583123"
       },
       "greenCardVoucherDark": {
-        "100": "#4D452D",
         "200": "#45361E",
         "300": "#563C1F"
       },

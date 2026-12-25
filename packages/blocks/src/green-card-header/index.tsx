@@ -371,7 +371,7 @@ function GreenCardHeader({
             <div className="flex items-center justify-between" style={{ gap: vars.space['8'] }}>
               <OptionalPressable
                 onPress={onRenewPress}
-                className="hit-area-min-y relative flex items-center justify-center type-header-12"
+                className="hit-area-min-y relative flex items-center justify-center text-center type-header-12"
                 style={{
                   background: illustrated ? vars.couponCard.memberDivider : vars.couponCard.memberDivider,
                   color: illustrated ? vars.profileHeader.actionColor : vars.couponCard.memberUseText,

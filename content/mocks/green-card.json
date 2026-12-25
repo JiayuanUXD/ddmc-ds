@@ -66,7 +66,7 @@
     {
       "id": "gc-vp1",
       "image": {
-        "$asset": "green-card/lettuce.png"
+        "$asset": "green-card/lettuce.jpg"
       },
       "title": "生菜 约500g",
       "tag": "鲜摘口感",
@@ -78,7 +78,7 @@
     {
       "id": "gc-vp2",
       "image": {
-        "$asset": "green-card/beef.png"
+        "$asset": "green-card/beef.jpg"
       },
       "title": "澳洲安格斯肥牛卷200g",
       "tag": "无药残",
@@ -103,7 +103,7 @@
   "freePicks": [
     {
       "id": "card",
-      "title": "商品标题商品标题商品标题",
+      "title": "绿卡领菜规则",
       "image": {
         "$asset": "green-card/card.png"
       },
@@ -113,7 +113,7 @@
       "id": "beef",
       "title": "澳洲安格斯肥牛卷200g",
       "image": {
-        "$asset": "green-card/beef.png"
+        "$asset": "green-card/beef.jpg"
       },
       "originPrice": "9.90"
     },
@@ -129,7 +129,7 @@
       "id": "lettuce",
       "title": "生菜 约500g",
       "image": {
-        "$asset": "green-card/lettuce.png"
+        "$asset": "green-card/lettuce.jpg"
       },
       "originPrice": "9.90"
     },

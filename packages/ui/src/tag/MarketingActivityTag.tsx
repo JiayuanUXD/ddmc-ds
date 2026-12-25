@@ -1,5 +1,10 @@
 import { vars } from '@ddmc-ds/tokens'
 
+import { componentMarkers } from '../contract/index.js'
+import { tagMeta } from './tag.meta.js'
+
+const markers = componentMarkers(tagMeta)
+
 export interface MarketingActivityTagProps {
   variant: 'discount' | 'offer' | 'member'
   children: string
@@ -8,7 +13,7 @@ export interface MarketingActivityTagProps {
 export function MarketingActivityTag({ variant, children }: MarketingActivityTagProps) {
   const member = variant === 'member'
   return (
-    <span data-marketing-tag={variant} style={{
+    <span {...markers} data-marketing-tag={variant} style={{
       display: 'inline-flex', alignItems: 'stretch', verticalAlign: 'middle', overflow: 'hidden',
       height: vars.size['16'], borderRadius: vars.radius['3'], whiteSpace: 'nowrap',
       font: vars.text.standard['10'], background: vars.color.bg.card,

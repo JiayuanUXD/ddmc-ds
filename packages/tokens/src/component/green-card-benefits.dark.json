@@ -76,7 +76,7 @@
       "$type": "gradient",
       "$value": [
         {
-          "color": "{color.green-card-voucher-dark.100}",
+          "color": "{color.rank-gold.875}",
           "position": 0.0
         },
         {
