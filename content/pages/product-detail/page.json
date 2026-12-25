@@ -17,9 +17,20 @@
       "cart": [{ "action": "navigate", "to": "cart" }]
     }
   },
-  "vars": { "cartCount": 2, "favorited": false, "claimedCouponIds": [], "showMainDetail": true, "showCombo": false, "showMini": false },
+  "vars": { "showFooter": true, "qualityDefault": false, "cartCount": 2, "favorited": false, "claimedCouponIds": [], "showMainDetail": true, "showCombo": false, "showMini": false },
   "slots": {
     "content": [
+      {
+        "id": "qualityDefault", "type": "ProductQualityDetail",
+        "visible": { "$var": "qualityDefault" },
+        "on": {
+          "navigate": [{ "action": "navigate", "to": { "$event": "to" } }],
+          "bundle": [{ "action": "setState", "state": "comboBundle" }],
+          "spec": [{ "action": "openOverlay", "overlay": "skuSelect" }],
+          "coupons": [{ "action": "openOverlay", "overlay": "coupons" }],
+          "add": [{ "action": "increment", "var": "cartCount" }, { "action": "toast", "text": "已加入购物车" }]
+        }
+      },
       {
         "id": "miniDetailFeed",
         "type": "MiniProductFeed",
@@ -151,7 +162,7 @@
       {
         "id": "cta",
         "type": "BottomActionBar",
-        "visible": { "$var": "showMainDetail" },
+        "visible": { "$var": "showFooter" },
         "props": { "badge": { "count": { "$var": "cartCount" } }, "favorited": { "$var": "favorited" } },
         "on": {
           "add": [
@@ -250,7 +261,9 @@
       }
     }
   },
+  "defaultState": "quality",
   "states": {
+    "quality": { "label": "默认", "vars": { "qualityDefault": true, "showMainDetail": false, "cartCount": 0 } },
     "viewCoupons": { "label": "看优惠", "overlay": "coupons" },
     "skuSelect": { "label": "加购/规格面板", "overlay": "skuSelect" },
     "addSuccess": { "label": "加购成功弹窗", "overlay": "addSuccess" },
@@ -267,7 +280,7 @@
     },
     "miniDetail": {
       "label": "mini商详",
-      "vars": { "showMainDetail": false, "showMini": true }
+      "vars": { "showMainDetail": false, "showMini": true, "showFooter": false }
     },
     "outOfStock": { "label": "缺货", "patch": { "cta": { "outOfStock": true } } },
     "otherSpec": {

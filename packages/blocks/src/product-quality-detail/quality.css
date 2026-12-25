@@ -1,0 +1,5 @@
+.quality-detail img { height: auto; }
+.quality-detail-control { position: absolute; background: transparent; }
+.quality-detail-control:focus-visible { outline: var(--size-2) solid var(--color-brand-default); }
+:has(> [data-part="secondary-scroll-content"] .quality-detail) > .z-sticky { display: none; }
+:has(> [data-part="secondary-scroll-content"] .quality-detail) [aria-label="AI助手"] > span { display: none; }
