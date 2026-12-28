@@ -506,36 +506,6 @@
     "renderedAt": null,
     "subject": "简爱0蔗糖发酵乳"
   },
-  "search/rank-salad.jpg": {
-    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:91243",
-    "renderedAt": null,
-    "subject": "轻食"
-  },
-  "search/rank-blueberry.jpg": {
-    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:91243",
-    "renderedAt": null,
-    "subject": "春果"
-  },
-  "search/rank-orange.jpg": {
-    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:91243",
-    "renderedAt": null,
-    "subject": "耙耙柑"
-  },
-  "search/rank-kiwi.jpg": {
-    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:91243",
-    "renderedAt": null,
-    "subject": "奇异果"
-  },
-  "search/rank-tomato.jpg": {
-    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:91243",
-    "renderedAt": null,
-    "subject": "西红柿"
-  },
-  "search/rank-avocado.jpg": {
-    "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:91243",
-    "renderedAt": null,
-    "subject": "牛油果"
-  },
   "pay-success/activity-fish.webp": {
     "source": "Figma AJikPirZmrpaP59L6Gqhnn 25720:191897",
     "renderedAt": null,
@@ -1000,5 +970,105 @@
     "source": "Figma AJikPirZmrpaP59L6Gqhnn 25699:15378",
     "renderedAt": null,
     "subject": "金刚位小图标·全部分类"
+  },
+  "green-card/orange.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "耙耙柑"
+  },
+  "green-card/lettuce.jpg": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "生菜"
+  },
+  "green-card/beef.jpg": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "肥牛卷"
+  },
+  "green-card/peppers.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "红黄彩椒"
+  },
+  "green-card/card.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "绿卡领菜规则"
+  },
+  "green-card/juice.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "小青柠"
+  },
+  "green-card/oil.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "山茶花油"
+  },
+  "green-card/cod.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "鳕颈肉"
+  },
+  "green-card/coffee.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "浓缩咖啡液"
+  },
+  "green-card/berry.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "蓝莓"
+  },
+  "green-card/wine.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "红葡萄酒"
+  },
+  "green-card/tasting.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "叮咚邀您免费尝横幅"
+  },
+  "green-card/study.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "游学叮咚活动封面"
+  },
+  "green-card/goods.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "鸡蛋券商品图"
+  },
+  "green-card/packet.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "红包"
+  },
+  "green-card/medal.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "绿卡九周年徽章"
+  },
+  "green-card/avatar.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "返现播报头像"
+  },
+  "green-card/calendar.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "会员日插画"
+  },
+  "green-card/delivery.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "配送插画"
+  },
+  "green-card/support.png": {
+    "source": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897",
+    "renderedAt": null,
+    "subject": "客服插画"
   }
 }

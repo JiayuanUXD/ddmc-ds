@@ -409,7 +409,7 @@ export function MarketingTagRow({ tags, showExpand = false }: { tags: MarketingT
 }
 
 /** 榜单横幅（单列 / 双列） */
-export function RankBanner({ text }: { text: string }) {
+export function RankBanner({ text }: { text: React.ReactNode }) {
   return (
     <div
       className="inline-flex items-center self-start"

@@ -14,3 +14,10 @@
 ## 组件状态：draft
 
 本楼层为 App 全链路页面第 3 批新增的草稿态楼层（出处：`Figma AJikPirZmrpaP59L6Gqhnn 25699:43007`）。待设计负责人验收后转为 `stable`。
+
+
+## 间接使用的设计变量
+
+| 设计变量 | 取值 | 使用位置 |
+|---|---|---|
+| `green-card-tab-bar.method-height` | `104px` | payment.tsx 支付方式选项卡高度，通过独立支付面板渲染。 |

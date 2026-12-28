@@ -271,11 +271,17 @@ describe('预览区的设备框：尺寸来自 layout.screen', () => {
       expect(getComputedStyle(component!).width, '组件预览的设备框宽度').toBe(`${OVERRIDE.width}px`)
       expect(getComputedStyle(template!).width, '骨架预览的设备框宽度').toBe(`${OVERRIDE.width}px`)
       expect(parseFloat(getComputedStyle(template!).minHeight), '骨架预览的设备框高度是整屏').toBe(OVERRIDE.height)
-      await expect.poll(() => screen.container.querySelectorAll('iframe').length, LAZY_WAIT).toBe(2)
-      const [componentFrame, templateFrame] = [...screen.container.querySelectorAll('iframe')]
-      expect(componentFrame!.getBoundingClientRect().width).toBe(OVERRIDE.width)
-      expect(templateFrame!.getBoundingClientRect().width).toBe(OVERRIDE.width)
-      expect(templateFrame!.getBoundingClientRect().height, '骨架预览的 iframe 是整屏高').toBe(OVERRIDE.height)
+      // 预览 iframe 要排到加载名额才挂载（MAX_LOADING_PREVIEWS 个同时加载，实测降到 1 之后——见 usePreviewLoadSlot.ts）：
+      // 两个预览不再同时出现，第二个要等第一个 load 让出名额。这里不等真实 load（about:blank 的 load 可能在 React 挂上
+      // onLoad 之前就发完了，名额要等到 maxHoldMs 才释放），自己发一个 load 事件把名额让出去，结果与网络快慢无关。
+      const frameOf = (title: string) => screen.container.querySelector<HTMLIFrameElement>(`iframe[title="${title}"]`)
+      await expect.poll(() => Boolean(frameOf('组件预览')), LAZY_WAIT).toBe(true)
+      expect(frameOf('组件预览')!.getBoundingClientRect().width).toBe(OVERRIDE.width)
+      frameOf('组件预览')!.dispatchEvent(new Event('load'))
+      await expect.poll(() => Boolean(frameOf('骨架预览')), LAZY_WAIT).toBe(true)
+      expect(frameOf('组件预览')!.getBoundingClientRect().width).toBe(OVERRIDE.width)
+      expect(frameOf('骨架预览')!.getBoundingClientRect().width).toBe(OVERRIDE.width)
+      expect(frameOf('骨架预览')!.getBoundingClientRect().height, '骨架预览的 iframe 是整屏高').toBe(OVERRIDE.height)
     } finally {
       root().style.removeProperty('--layout-screen-width')
       root().style.removeProperty('--layout-screen-height')

@@ -1,80 +1,222 @@
 {
   "header": {
     "title": "绿卡会员",
-    "tickers": ["叮**Y 5秒前购物返3元", "叮**I 5秒前购物返5元"],
+    "tickers": [
+      "叮**Y 5秒前购物返3元",
+      "叮**I 5秒前购物返5元",
+      "叮**乐 8秒前购物返2元"
+    ],
     "userName": "脆甜芒果探险家",
-    "expiryText": "2019.10.30到期 续费管理 >",
+    "expiryText": "2019.10.30到期 续费管理",
     "savedAmount": "1470.89",
     "shortcuts": [
-      { "id": "price", "label": "绿卡专享价", "icon": "Vip" },
-      { "id": "free", "label": "免费领菜", "icon": "Gift", "badge": "待领" },
-      { "id": "coupon", "label": "绿卡专享券", "icon": "Coupon 1", "badge": "可膨胀" },
-      { "id": "life", "label": "生活特权", "icon": "Coffee" },
-      { "id": "day", "label": "绿卡会员日", "icon": "Calendar" }
-    ]
+      {
+        "id": "price",
+        "label": "绿卡专享价",
+        "icon": "Vip"
+      },
+      {
+        "id": "free",
+        "label": "免费领菜",
+        "icon": "Gift",
+        "badge": "待领"
+      },
+      {
+        "id": "coupon",
+        "label": "绿卡专享券",
+        "icon": "Coupon 1",
+        "badge": "可膨胀"
+      },
+      {
+        "id": "life",
+        "label": "生活特权",
+        "icon": "Coffee"
+      },
+      {
+        "id": "day",
+        "label": "绿卡会员日",
+        "icon": "Calendar"
+      },
+      {
+        "id": "free-delivery",
+        "label": "免配送费",
+        "icon": "Delivery"
+      }
+    ],
+    "medal": {
+      "$asset": "green-card/medal.png"
+    },
+    "avatar": {
+      "$asset": "green-card/avatar.png"
+    }
   },
   "featured": {
     "id": "gc-vp0",
-    "image": { "$asset": "search/rank-orange.jpg" },
+    "count": 1,
+    "image": {
+      "$asset": "green-card/orange.png"
+    },
     "title": "四川耙耙柑（单果180g+）约900g",
     "tag": "鲜摘口感 | 无药残 | 酸甜多汁",
     "memberPrice": "36.76",
-    "originPrice": "38.76"
+    "originPrice": "38.76",
+    "chilled": true
   },
   "vipProducts": [
     {
       "id": "gc-vp1",
-      "image": { "$asset": "search/rank-salad.jpg" },
-      "title": "有机轻食沙拉菜 约500g",
+      "image": {
+        "$asset": "green-card/lettuce.jpg"
+      },
+      "title": "生菜 约500g",
       "tag": "鲜摘口感",
-      "memberPrice": "9.90",
-      "originPrice": "12.90"
+      "memberPrice": "36.76",
+      "originPrice": "38.76",
+      "chilled": false,
+      "count": 0
     },
     {
       "id": "gc-vp2",
-      "image": { "$asset": "customer-service/order-beef.jpg" },
-      "title": "澳洲谷饲和牛牛肉粒 200g",
+      "image": {
+        "$asset": "green-card/beef.jpg"
+      },
+      "title": "澳洲安格斯肥牛卷200g",
       "tag": "无药残",
-      "memberPrice": "29.90",
-      "originPrice": "36.80"
+      "memberPrice": "36.76",
+      "originPrice": "38.76",
+      "chilled": true,
+      "count": 1
     },
     {
       "id": "gc-vp3",
-      "image": { "$asset": "search/rank-tomato.jpg" },
-      "title": "新疆普罗旺斯西红柿 400g/份",
+      "image": {
+        "$asset": "green-card/peppers.png"
+      },
+      "title": "红黄彩椒 400g/份",
       "tag": "酸甜多汁",
-      "memberPrice": "10.90",
-      "originPrice": "13.90"
+      "memberPrice": "36.76",
+      "originPrice": "38.76",
+      "chilled": true,
+      "count": 100
     }
   ],
   "freePicks": [
     {
-      "id": "gc-fp1",
-      "image": { "$asset": "search/rank-kiwi.jpg" },
-      "title": "新西兰阳光奇异果 2粒",
-      "originPrice": "9.90",
-      "buttonText": "0元领"
+      "id": "card",
+      "title": "绿卡领菜规则",
+      "image": {
+        "$asset": "green-card/card.png"
+      },
+      "originPrice": "9.90"
     },
     {
-      "id": "gc-fp2",
-      "image": { "$asset": "search/rank-avocado.jpg" },
-      "title": "秘鲁即食牛油果 2枚",
-      "originPrice": "9.90",
-      "buttonText": "0元领"
+      "id": "beef",
+      "title": "澳洲安格斯肥牛卷200g",
+      "image": {
+        "$asset": "green-card/beef.jpg"
+      },
+      "originPrice": "9.90"
     },
     {
-      "id": "gc-fp3",
-      "image": { "$asset": "search/rank-blueberry.jpg" },
-      "title": "春果秘鲁超大蓝莓 125g",
+      "id": "peppers",
+      "title": "红黄彩椒 400g/份",
+      "image": {
+        "$asset": "green-card/peppers.png"
+      },
+      "originPrice": "9.90"
+    },
+    {
+      "id": "lettuce",
+      "title": "生菜 约500g",
+      "image": {
+        "$asset": "green-card/lettuce.jpg"
+      },
+      "originPrice": "9.90"
+    },
+    {
+      "id": "juice",
+      "title": "控时控味小青柠复合果汁 500ml",
+      "image": {
+        "$asset": "green-card/juice.png"
+      },
+      "originPrice": "9.90"
+    },
+    {
+      "id": "oil",
+      "title": "有机山茶花油 500ml",
+      "image": {
+        "$asset": "green-card/oil.png"
+      },
+      "originPrice": "9.90"
+    },
+    {
+      "id": "cod",
+      "title": "北极鳕颈肉200g",
+      "image": {
+        "$asset": "green-card/cod.png"
+      },
       "originPrice": "9.90",
-      "buttonText": "0元尝鲜"
+      "soldOut": true
+    },
+    {
+      "id": "orange",
+      "title": "四川耙耙柑约900g",
+      "image": {
+        "$asset": "green-card/orange.png"
+      },
+      "originPrice": "9.90"
     }
   ],
   "coupons": [
-    { "id": "gc-c1", "amount": "4.6", "threshold": "满55元可用", "scope": "全场通用", "expandable": false, "claimed": false },
-    { "id": "gc-c2", "amount": "6", "threshold": "满55元可用", "scope": "全场通用", "expandable": true, "claimed": false },
-    { "id": "gc-c3", "amount": "7", "threshold": "满109元可用", "scope": "全场通用", "expandable": true, "claimed": false },
-    { "id": "gc-c4", "amount": "9", "threshold": "满55元可用", "scope": "全场通用", "expandable": false, "claimed": true }
+    {
+      "id": "gc-c1",
+      "amount": "4",
+      "threshold": "满55元可用",
+      "scope": "全场通用",
+      "expandable": true
+    },
+    {
+      "id": "gc-c2",
+      "amount": "6",
+      "threshold": "满89元可用",
+      "scope": "全场通用",
+      "expandable": false
+    },
+    {
+      "id": "gc-c3",
+      "amount": "7",
+      "threshold": "满109元可用",
+      "scope": "全场通用",
+      "expandable": true
+    },
+    {
+      "id": "gc-c4",
+      "amount": "9",
+      "threshold": "满109元可用",
+      "scope": "限思念品牌指定",
+      "expandable": false
+    },
+    {
+      "id": "gc-c5",
+      "amount": "5",
+      "threshold": "满69元可用",
+      "scope": "全场通用",
+      "expandable": false
+    },
+    {
+      "id": "gc-c6",
+      "amount": "8",
+      "threshold": "满99元可用",
+      "scope": "全场通用",
+      "expandable": false
+    },
+    {
+      "id": "gc-c7",
+      "amount": "10",
+      "threshold": "满129元可用",
+      "scope": "全场通用",
+      "expandable": false
+    }
   ],
   "privileges": [
     {
@@ -83,7 +225,10 @@
       "sectionSub": "每周二、周五提供更多低价爆品",
       "headline": "大额神券 绿卡会员日专享",
       "desc": "半价爆款 超多精选热卖爆款",
-      "icon": "Calendar"
+      "icon": "Calendar",
+      "art": {
+        "$asset": "green-card/calendar.png"
+      }
     },
     {
       "id": "free-delivery",
@@ -91,15 +236,85 @@
       "sectionSub": "5元基础配送券×6，每日可使用1次",
       "headline": "本月已享受 4次（共6次）",
       "desc": "下单自动抵扣，无需领取",
-      "icon": "Delivery"
+      "icon": "Delivery",
+      "art": {
+        "$asset": "green-card/delivery.png"
+      }
     },
     {
       "id": "vip-service",
       "sectionTitle": "专属客服",
       "sectionSub": "专线优先处理，服务优质更贴心",
-      "headline": "专属星级客服接待",
+      "headline": "您当前享受专属星级客服接待",
       "desc": "预计24小时内处理完结",
-      "icon": "Headphones"
+      "icon": "Headphones",
+      "art": {
+        "$asset": "green-card/support.png"
+      }
     }
-  ]
+  ],
+  "trials": [
+    {
+      "id": "coffee",
+      "title": "永璞浓缩咖啡液25g*1条",
+      "image": {
+        "$asset": "green-card/coffee.png"
+      },
+      "originPrice": "9.90",
+      "buttonText": "0元尝鲜"
+    },
+    {
+      "id": "berry",
+      "title": "秘鲁超大蓝莓125g",
+      "image": {
+        "$asset": "green-card/berry.png"
+      },
+      "originPrice": "9.90",
+      "buttonText": "0元尝鲜"
+    },
+    {
+      "id": "wine",
+      "title": "奔富红葡萄酒500ml/瓶",
+      "image": {
+        "$asset": "green-card/wine.png"
+      },
+      "originPrice": "9.90",
+      "buttonText": "0元尝鲜",
+      "soldOut": true
+    },
+    {
+      "id": "juice",
+      "title": "小青柠汁 500ml",
+      "image": {
+        "$asset": "green-card/juice.png"
+      },
+      "originPrice": "9.90",
+      "buttonText": "0元尝鲜"
+    }
+  ],
+  "artwork": {
+    "tasting": {
+      "$asset": "green-card/tasting.png"
+    },
+    "study": {
+      "$asset": "green-card/study.png"
+    },
+    "goods": {
+      "$asset": "green-card/goods.png"
+    },
+    "packet": {
+      "$asset": "green-card/packet.png"
+    },
+    "viewers": [
+      {
+        "$asset": "product-reviews/avatar-strawberry.jpg"
+      },
+      {
+        "$asset": "green-card/avatar.png"
+      },
+      {
+        "$asset": "profile/profile/avatar.png"
+      }
+    ]
+  }
 }

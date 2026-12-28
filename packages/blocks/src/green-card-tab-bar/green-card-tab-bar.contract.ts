@@ -1,8 +1,22 @@
 import { z } from 'zod'
 import { blockDef } from '../define.js'
 
+const goods = z
+  .array(
+    z.object({
+      id: z.string().meta({ label: '商品编号' }),
+      title: z.string().meta({ label: '商品名称' }),
+      image: z.string().meta({ label: '商品图片' }),
+    }),
+  )
+  .optional()
 export const greenCardTabBarProps = z.object({
-  activeTab: z.enum(['home', 'price', 'bill', 'mine']).default('home').meta({ label: '当前激活页签' }),
+  paymentOpen: z.boolean().optional().meta({ label: '展开支付面板' }),
+  products: goods.meta({ label: '专享商品' }),
+  extras: goods.meta({ label: '更多商品' }),
+  trials: goods.meta({ label: '尝鲜商品' }),
+  membership: z.enum(['guest', 'member', 'expired']).optional().meta({ label: '会员状态' }),
+  activeTab: z.enum(['home', 'day', 'price', 'bill', 'mine']).default('home').meta({ label: '当前激活页签' }),
 })
 
 export const greenCardTabBarDef = blockDef({
@@ -15,7 +29,15 @@ export const greenCardTabBarDef = blockDef({
   figma: { file: 'AJikPirZmrpaP59L6Gqhnn', node: '25699:43007' },
   props: greenCardTabBarProps,
   slots: ['footer'],
-  events: [{ name: 'tabChange', label: '切换底部导航', payload: z.object({ tab: z.enum(['home', 'price', 'bill', 'mine']) }) }],
+  events: [
+    { name: 'dismissPayment', label: '收起支付面板' },
+    { name: 'enroll', label: '点击签约并支付' },
+    {
+      name: 'tabChange',
+      label: '切换底部导航',
+      payload: z.object({ tab: z.enum(['home', 'day', 'price', 'bill', 'mine']) }),
+    },
+  ],
   variants: [
     { name: 'default', label: '默认（绿卡首页）', props: { activeTab: 'home' } },
     {

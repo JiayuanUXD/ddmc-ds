@@ -45,10 +45,10 @@ describe('真实「我的」页（content/pages/profile）', () => {
     expect([welfare.getBoundingClientRect().width, welfare.getBoundingClientRect().height]).toEqual([40, 40])
   })
 
-  it('会员卡「立即开通」打开占位浮层「升级会员」', async () => {
+  it('会员卡「立即开通」进入绿卡会员主页', async () => {
     const screen = await renderRealPage('profile')
     await screen.getByRole('button', { name: '立即开通' }).click()
-    await expect.poll(() => screen.container.ownerDocument.body.textContent?.includes('占位：会员升级没有设计来源')).toBe(true)
+    await expect.poll(() => screen.container.ownerDocument.body.textContent?.includes('将跳转到 green-card')).toBe(true)
   })
 
   it('订单跟踪卡跳转订单详情（将跳转到 order-detail）', async () => {
