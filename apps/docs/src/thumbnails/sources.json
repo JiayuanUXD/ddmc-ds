@@ -1855,6 +1855,22 @@
         "webpHash": "3714abf44a3f88758cdb04e686e1f75ec1f10aad4e225f06e9697085ea220bb5"
       }
     },
+    "ProductQualityDetail": {
+      "demo": "default",
+      "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/product-quality-detail-default-chromium-darwin.png",
+      "demoHash": "d907dcae209a88afd588dd98443a71968842d69c3dffc1ace8e90ddb971f5bf6",
+      "baselineHash": "679ea7b85044173f2b6088fc69938d804b9f6ada3971b629768da2a78b71ce9c",
+      "pixelWidth": 50,
+      "pixelHeight": 594,
+      "webpHash": "a48ed8312564e481d49260def7fa76ec873d6051aa4a1dec32289f572378b8f0",
+      "dark": {
+        "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/product-quality-detail-default-dark-chromium-darwin.png",
+        "baselineHash": "5e4ac1b60a30970bd9c36c60664b705d6c3188568d2650f502d2d84c9dc80040",
+        "pixelWidth": 50,
+        "pixelHeight": 594,
+        "webpHash": "df4c531648c7f685492eed1a72d1f1407706cd4b3c4d04e305a77c3270b4409c"
+      }
+    },
     "ProductSummary": {
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/product-summary-default-chromium-darwin.png",
@@ -2115,7 +2131,7 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/review-area-default-chromium-darwin.png",
       "demoHash": "d0fbcba95ec3d388b0979b8582c7321914cc1fa9a835d6588eec3b36d7433973",
-      "baselineHash": "45e58adb018fa736a57a9b2dab7bc9aed848f23cb468a4e358368c7319422e3d",
+      "baselineHash": "c28017b34329730b476038fd0b7fc98f4163e0ca33301c99c84c4c0963ed4b3c",
       "pixelWidth": 642,
       "pixelHeight": 594,
       "webpHash": "500a6ce383247cf90af9d50c9ad46a81181cbae59b38cbaa956f688f3b3f959d",
@@ -2131,7 +2147,7 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/review-feed-list-default-chromium-darwin.png",
       "demoHash": "9c042c377f8d62bd3731626c9b078adb161efd6926ddbb879f973a9f6bb9c098",
-      "baselineHash": "aa310ee42e731b95e5e3abdc526d5f9f6a05343f76eb580d3f9c4b96c6a8586c",
+      "baselineHash": "fd9a257e19705e808c94a48833c93f5d8912536a7760ba8b4415b9bef5a76dc6",
       "pixelWidth": 439,
       "pixelHeight": 594,
       "webpHash": "aa7327c969dce1c122217118426186b3941665b0f8ab3a57ce85e5ccb0e9087b",
@@ -2163,7 +2179,7 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/rich-text-detail-default-chromium-darwin.png",
       "demoHash": "0aa17c2c025c7708a947edb2db63342053fa769c7f04efd37b9ff602c3ce08cf",
-      "baselineHash": "3adccd9dcf1582a68db3a6d23ca1258a9302684b5e034563387b69caece0dcc4",
+      "baselineHash": "e3e7721ce41403edd2fe49adb923da8fd3d1fcdb388c088b7331e0787d19b17f",
       "pixelWidth": 276,
       "pixelHeight": 594,
       "webpHash": "70be52bc0366414ece757dfe7bbf40dedf9e8445110050a3ff23b3843f2936bb",
@@ -2507,7 +2523,7 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/soul-recipe-default-chromium-darwin.png",
       "demoHash": "1d0c46d7595d95637bdb55f7a4e2613cd071a287ad3e247af36e90182509baf4",
-      "baselineHash": "21303572171c58e61e3adeb9acd73e14098b33c549d29a3faabd7a57af4f60a9",
+      "baselineHash": "699740af899df1d886fa5cef95f38a4f5f85dc43ba33029414846f624386f37b",
       "pixelWidth": 567,
       "pixelHeight": 594,
       "webpHash": "7ddfa66afff6ca9ee353aa653fdd12b3c20480887f11567e1ca76930731a180a",
