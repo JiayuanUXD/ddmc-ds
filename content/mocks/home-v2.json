@@ -1,0 +1,10 @@
+{
+  "channelTabs": [
+    { "key": "recommend", "label": "推荐", "page": "home-v2" },
+    { "key": "newArrivals", "label": "新品", "page": "new-arrivals" },
+    { "key": "qualityLove", "label": "品质之爱", "page": "quality-love" },
+    { "key": "supermarket", "label": "超市", "page": "supermarket" },
+    { "key": "ranking", "label": "榜单", "page": "home-ranking" },
+    { "key": "freshWeekly", "label": "鲜周刊", "page": "home-fresh-weekly" }
+  ]
+}

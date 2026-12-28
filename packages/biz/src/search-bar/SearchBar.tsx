@@ -10,6 +10,8 @@ export interface SearchBarProps {
   hotword?: string
   /** 是否展示左侧 AI 快捷入口，默认 true */
   showAi?: boolean
+  /** 搜索按钮底色：default=深色（旧版首页默认）；brand=品牌绿（首页改版） */
+  buttonTone?: 'default' | 'brand'
   /** 搜索按钮点击回调；载荷是提交的关键词 */
   onSearch?: (payload: { keyword: string }) => void
   /** 扫码按钮点击回调（无载荷，见 CONVENTIONS §1） */
@@ -23,6 +25,7 @@ export interface SearchBarProps {
 export function SearchBar({
   hotword = '有机鸡蛋',
   showAi = true,
+  buttonTone = 'default',
   onSearch,
   onScanPress,
   onAiPress,
@@ -141,7 +144,7 @@ export function SearchBar({
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: vars.searchBar.btnRadius,
-            backgroundColor: vars.searchBar.btnBg,
+            backgroundColor: buttonTone === 'brand' ? vars.color.brand.default : vars.searchBar.btnBg,
             color: vars.color.text.inverse,
             border: 'none',
             padding: 0,

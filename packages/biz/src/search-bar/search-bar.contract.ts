@@ -12,6 +12,7 @@ export const searchBarContract = defineContract({
   props: z.object({
     hotword: z.string().default('有机鸡蛋').meta({ label: '推荐热词', description: '搜索框内展示的推荐热词' }),
     showAi: z.boolean().default(true).meta({ label: '展示AI入口', description: '是否展示左侧 AI 快捷入口' }),
+    buttonTone: z.enum(['default', 'brand']).optional().meta({ label: '按钮配色', description: 'default=深色按钮；brand=品牌绿按钮（首页改版）' }),
   }),
   callbacks: [
     {

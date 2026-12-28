@@ -27,7 +27,7 @@ export function QualityChannelTab({ topic, active, collapsed, onPress }: {
       data-active={active}
       data-collapsed={collapsed}
       onPress={onPress}
-      className="quality-topic relative flex shrink-0 flex-col items-center"
+      className="quality-topic relative hit-area-min-y flex shrink-0 flex-col items-center text-center"
     >
       {active && !collapsed && <img src={activeTab} className="quality-topic-bg" alt="" aria-hidden="true" />}
       {!collapsed && <img src={topic.image} alt="" className="quality-topic-image relative" />}
@@ -51,7 +51,7 @@ function HeaderContent({ props, ctx, collapsed, statusBar = true, fixedActionsOn
           ? <StatusBar theme={collapsed ? 'dark' : 'light'} density="compact" time={collapsed ? '9:41' : '09:41'} />
           : <div className="quality-status-space" aria-hidden="true" />}
         <div className="quality-navigation relative flex items-center" data-scrolling={scrolling} inert={scrolling} aria-hidden={scrolling || undefined}>
-          <OptionalPressable aria-label="返回" onPress={ctx.handler('back')} className="quality-nav-action relative hit-area-min-e flex shrink-0 items-center justify-center text-inverse">
+          <OptionalPressable aria-label="返回" onPress={ctx.handler('back')} className="quality-nav-action relative hit-area-min-y flex shrink-0 items-center justify-center text-center text-inverse">
             <Icon name="Left 2" size={24} />
           </OptionalPressable>
           {!collapsed && (fixedActionsOnly
@@ -60,15 +60,15 @@ function HeaderContent({ props, ctx, collapsed, statusBar = true, fixedActionsOn
               ? <img className="quality-title" src={titleArtwork} alt={props.title} />
               : <span className="quality-title text-inverse type-header-18 truncate">{props.title}</span>)}
           <OptionalPressable aria-label="品质之爱搜索" onPress={ctx.handler('searchPress')} className={collapsed
-            ? 'quality-compact-search relative hit-area-min-y flex min-w-0 flex-1 items-center rounded-full bg-page'
-            : 'quality-search relative hit-area-min-y flex shrink-0 items-center text-inverse type-standard-14'}>
+            ? 'quality-compact-search relative hit-area-min-y flex min-w-0 flex-1 items-center rounded-full bg-page text-left'
+            : 'quality-search relative hit-area-min-y flex shrink-0 items-center text-center text-inverse type-standard-14'}>
             <Icon name="Search" size={16} className={collapsed ? 'text-tertiary' : undefined} />
             {collapsed ? <>
               <span className="min-w-0 flex-1 truncate type-standard-14 text-tertiary">搜索品质好商品</span>
               <span className="quality-search-submit flex shrink-0 items-center justify-center rounded-full text-inverse type-header-14">搜索</span>
             </> : <span>搜索</span>}
           </OptionalPressable>
-          <OptionalPressable aria-label="购物车" onPress={ctx.handler('cartPress')} className="quality-nav-action relative hit-area-min-y flex shrink-0 items-center justify-center text-inverse">
+          <OptionalPressable aria-label="购物车" onPress={ctx.handler('cartPress')} className="quality-nav-action relative hit-area-min-y flex shrink-0 items-center justify-center text-center text-inverse">
             <Icon name="Cart2" size={24} />
             {!scrolling && props.cartCount > 0 && <span className="quality-cart-count type-header-10">{props.cartCount}</span>}
           </OptionalPressable>
@@ -115,12 +115,14 @@ function QualityChannelHeader({ props, ctx }: { props: HeaderProps; ctx: HeaderC
     return () => scroller.removeEventListener('scroll', update)
   }, [props.collapsed])
 
+  // Portal 脱离楼层外壳后仍保留归属标记，页面观测才能识别其浅色业务主题。
+  const portalMarkers = { 'data-ddmc-block': qualityChannelHeaderDef.name, 'data-ddmc-block-id': ctx.id, 'data-ddmc-version': qualityChannelHeaderDef.version }
   const fixedHeader = collapsed ? (
-    <div className="quality-header quality-header-fixed" data-collapsed="true" data-theme="light" data-ddmc-theme-support="light-only">
+    <div {...portalMarkers} className="quality-header quality-header-fixed" data-collapsed="true" data-theme="light" data-ddmc-theme-support="light-only">
       <HeaderContent props={props} ctx={ctx} collapsed />
     </div>
   ) : (
-    <div className="quality-header-status quality-header-fixed" data-theme="light">
+    <div {...portalMarkers} className="quality-header-status quality-header-fixed" data-theme="light" data-ddmc-theme-support="light-only">
       <HeaderContent props={props} ctx={ctx} collapsed={false} fixedActionsOnly />
     </div>
   )

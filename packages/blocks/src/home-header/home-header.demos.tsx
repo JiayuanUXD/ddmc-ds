@@ -19,6 +19,7 @@ export const demos: Demo[] = [
             site: '唐镇站',
             hotword: '有机鸡蛋',
             showAi: true,
+            tone: 'inverse',
             scrolled: false,
           },
           demoBlockContext('home-header-demo'),
@@ -36,6 +37,7 @@ export const demos: Demo[] = [
           site: '唐镇站',
           hotword: '母亲节鲜花',
           showAi: false,
+          tone: 'inverse',
           scrolled: true,
           deliveryText: '可约09:30配送',
           promptText: '今日满减已就绪，去精选好物看看',
@@ -56,6 +58,7 @@ export const demos: Demo[] = [
             site: '唐镇站',
             hotword: '有机鸡蛋',
             showAi: false,
+            tone: 'inverse',
             scrolled: false,
           },
           demoBlockContext('home-header-no-ai'),
@@ -89,10 +92,67 @@ export const demos: Demo[] = [
           site: '唐镇站',
           hotword: '有机鸡蛋',
           showAi: true,
+          tone: 'inverse',
           scrolled: true,
           deliveryText: '可约09:30配送',
         },
         demoBlockContext('home-header-scrolled-with-ai'),
+      ),
+  },
+  {
+    // 首页改版（Figma AJikPirZmrpaP59L6Gqhnn 27209:31158）：浅色氛围底 + 频道页签
+    name: 'with-tabs',
+    label: '浅色氛围、带频道页签',
+    render: () => (
+      <div className="bg-page">
+        {homeHeaderBlock.render(
+          {
+            address: '张建创业工坊',
+            site: '唐镇站',
+            hotword: '有机鸡蛋',
+            showAi: true,
+            tone: 'dark',
+            scrolled: false,
+            activeChannel: 'recommend',
+            channelTabs: [
+              { key: 'recommend', label: '推荐', page: 'home-v2' },
+              { key: 'newArrivals', label: '新品', page: 'new-arrivals' },
+              { key: 'qualityLove', label: '品质之爱', page: 'quality-love' },
+              { key: 'supermarket', label: '超市', page: 'supermarket' },
+              { key: 'ranking', label: '榜单', page: 'home-ranking' },
+              { key: 'freshWeekly', label: '鲜周刊', page: 'home-fresh-weekly' },
+            ],
+          },
+          demoBlockContext('home-header-with-tabs'),
+        )}
+      </div>
+    ),
+  },
+  {
+    // 首页改版吸顶态：搜索栏与频道页签一起吸顶
+    name: 'scrolled-with-tabs',
+    label: '吸顶、带频道页签',
+    render: () =>
+      homeHeaderBlock.render(
+        {
+          address: '张建创业工坊',
+          site: '唐镇站',
+          hotword: '有机鸡蛋',
+          showAi: true,
+          tone: 'dark',
+          scrolled: true,
+          deliveryText: '可约09:30配送',
+          activeChannel: 'recommend',
+          channelTabs: [
+            { key: 'recommend', label: '推荐', page: 'home-v2' },
+            { key: 'newArrivals', label: '新品', page: 'new-arrivals' },
+            { key: 'qualityLove', label: '品质之爱', page: 'quality-love' },
+            { key: 'supermarket', label: '超市', page: 'supermarket' },
+            { key: 'ranking', label: '榜单', page: 'home-ranking' },
+            { key: 'freshWeekly', label: '鲜周刊', page: 'home-fresh-weekly' },
+          ],
+        },
+        demoBlockContext('home-header-scrolled-with-tabs'),
       ),
   },
 ]

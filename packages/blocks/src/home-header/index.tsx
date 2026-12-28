@@ -1,26 +1,131 @@
+import { useEffect, useRef, useState } from 'react'
+import type { z } from 'zod'
 import { vars } from '@ddmc-ds/tokens'
 import { Icon, OptionalPressable, StatusBar } from '@ddmc-ds/ui'
-import { HomeHeaderActions } from './HomeHeaderActions.js'
 import { LocationBar, SearchBar } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
-import { homeHeaderDef } from './home-header.contract.js'
+import tabIndicatorSrc from './assets/tab-indicator.svg'
+import { HomeHeaderActions } from './HomeHeaderActions.js'
+import { homeHeaderDef, type homeHeaderProps } from './home-header.contract.js'
 
 const PILL = 'hit-area-min-y relative flex items-center rounded-full cursor-pointer'
 const TAG = 'flex shrink-0 items-center justify-center bg-brand type-header-12 text-inverse rounded-full px-12'
+const SCROLLER = '[data-part="primary-scroll-content"]'
 
-export const homeHeaderBlock = defineBlock({
-  ...homeHeaderDef,
-  render: (props, ctx) => {
-    const addressPress = ctx.handler('addressPress')
-    const messagePress = ctx.handler('messagePress')
-    const search = ctx.handler('search')
-    const scan = ctx.handler('scan')
-    const aiPress = ctx.handler('aiPress')
-    const promptPress = ctx.handler('promptPress')
+type HomeHeaderProps = z.infer<typeof homeHeaderProps>
 
-    if (props.scrolled) {
-      return (
-        <div className="bg-card flex flex-col px-12 pb-8 gap-8" style={{ paddingTop: vars.statusBar.height }}>
+interface HomeHeaderHandlers {
+  addressPress?: () => void
+  messagePress?: () => void
+  search?: (payload: { keyword: string }) => void
+  scan?: () => void
+  aiPress?: () => void
+  promptPress?: () => void
+  channelChange?: (payload: { key: string; page: string }) => void
+}
+
+function ChannelTabsRow({
+  tabs,
+  activeChannel,
+  onChannelChange,
+}: {
+  tabs: NonNullable<HomeHeaderProps['channelTabs']>
+  activeChannel?: string
+  onChannelChange?: (payload: { key: string; page: string }) => void
+}) {
+  const currentKey = activeChannel ?? tabs[0]?.key
+  return (
+    <div
+      role="tablist"
+      aria-label="首页频道"
+      data-part="home-channel-tabs"
+      className="flex w-full items-center overflow-x-auto px-6 gap-12"
+      style={{ scrollbarWidth: 'none' }}
+    >
+      {tabs.map((tab) => {
+        const selected = tab.key === currentKey
+        const content = (
+          <span className="relative inline-flex h-32 items-center justify-center">
+            <span className={[selected ? 'type-header-16' : 'type-standard-16', 'text-primary whitespace-nowrap'].join(' ')}>
+              {tab.label}
+            </span>
+            {selected && (
+              <img
+                src={tabIndicatorSrc}
+                alt=""
+                aria-hidden
+                className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 block shrink-0"
+                style={{ width: vars.size['18'], height: vars.size['5'] }}
+              />
+            )}
+          </span>
+        )
+        if (!onChannelChange) {
+          return (
+            <span
+              key={tab.key}
+              role="tab"
+              aria-selected={selected}
+              className="flex h-44 min-w-44 shrink-0 items-center justify-center px-6"
+            >
+              {content}
+            </span>
+          )
+        }
+        return (
+          <button
+            key={tab.key}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            onClick={() => {
+              if (selected) return
+              onChannelChange({ key: tab.key, page: tab.page ?? tab.label })
+            }}
+            className="flex h-44 min-w-44 shrink-0 cursor-pointer items-center justify-center bg-transparent px-6"
+          >
+            {content}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function HomeHeaderContent({ props, handlers }: { props: HomeHeaderProps; handlers: HomeHeaderHandlers }) {
+  const rootRef = useRef<HTMLDivElement>(null)
+  const hasTabs = Boolean(props.channelTabs && props.channelTabs.length > 0)
+  const [lifted, setLifted] = useState(false)
+
+  // 带频道页签时（首页改版，Figma AJikPirZmrpaP59L6Gqhnn 27209:31158）：滚动时搜索栏与频道页签一起吸顶
+  useEffect(() => {
+    if (!hasTabs) return
+    const element = rootRef.current
+    const host = element?.closest<HTMLElement>('[data-ddmc-block]')
+    const scroller = element?.closest<HTMLElement>(SCROLLER)
+    if (!host || !scroller) return
+    const previous = { position: host.style.position, top: host.style.top, layered: host.classList.contains('z-sticky') }
+    host.style.position = 'sticky'
+    host.style.top = '0'
+    host.classList.add('z-sticky')
+    const update = () => setLifted(scroller.scrollTop > 0)
+    scroller.addEventListener('scroll', update, { passive: true })
+    update()
+    return () => {
+      scroller.removeEventListener('scroll', update)
+      host.style.position = previous.position
+      host.style.top = previous.top
+      if (!previous.layered) host.classList.remove('z-sticky')
+    }
+  }, [hasTabs])
+
+  const { addressPress, messagePress, search, scan, aiPress, promptPress, channelChange } = handlers
+  const tone = props.tone ?? 'inverse'
+
+  if (props.scrolled) {
+    return (
+      <div ref={rootRef} className={['bg-card flex flex-col gap-8', hasTabs ? '' : 'pb-8'].filter(Boolean).join(' ')} style={{ paddingTop: vars.statusBar.height }}>
+        <div className="flex flex-col px-12 gap-8">
           <div className="flex items-center h-44 gap-8">
             <OptionalPressable
               onPress={addressPress && (() => addressPress())}
@@ -57,30 +162,64 @@ export const homeHeaderBlock = defineBlock({
             </div>
           )}
         </div>
-      )
-    }
 
-    // 接手 T8（复验收重要-8、§3 C2）：首页头部最上方是白色图标的状态栏，随内容滚动；
-    // 自身没有背景——透出 PrimaryTemplate heroImage 渲染的头图与遮罩。原来的绿色渐变 home-header.bg-gradient 没有出处，已删除。
-    return (
-      <div className="flex flex-col">
-        <StatusBar theme="light" />
-        <div className="flex flex-col pb-9 gap-9 box-border">
-          <div className="relative flex w-full items-center justify-between px-9 h-24">
-            <LocationBar address={props.address} site={props.site} onAddressPress={addressPress} />
-            <HomeHeaderActions onMessagePress={messagePress} />
-          </div>
-          <SearchBar
-            hotword={props.hotword}
-            showAi={props.showAi}
-            onSearch={search ? (p) => search(p) : undefined}
-            onScanPress={scan}
-            onAiPress={aiPress}
+        {hasTabs && (
+          <ChannelTabsRow
+            tabs={props.channelTabs!}
+            activeChannel={props.activeChannel}
+            onChannelChange={channelChange}
           />
-        </div>
+        )}
       </div>
     )
-  },
+  }
+
+  // 接手 T8（复验收重要-8、§3 C2）：首页头部最上方是状态栏（深色头图用浅色图标，浅色氛围用深色图标）；
+  // 自身默认透明——透出 PrimaryTemplate 承接的头图或顶部氛围背景；带频道页签滚动吸顶后切换为 bg-card。
+  return (
+    <div ref={rootRef} className={['flex flex-col', hasTabs && lifted ? 'bg-card' : ''].filter(Boolean).join(' ')}>
+      <StatusBar theme={tone === 'dark' ? 'dark' : 'light'} />
+      <div className={['flex flex-col gap-9 box-border', hasTabs ? '' : 'pb-9'].filter(Boolean).join(' ')}>
+        <div className="relative flex w-full items-center justify-between px-9 h-24">
+          <LocationBar tone={tone} address={props.address} site={props.site} onAddressPress={addressPress} />
+          <HomeHeaderActions tone={tone} onMessagePress={messagePress} />
+        </div>
+        <SearchBar
+          hotword={props.hotword}
+          showAi={props.showAi}
+          buttonTone={tone === 'dark' ? 'brand' : 'default'}
+          onSearch={search ? (p) => search(p) : undefined}
+          onScanPress={scan}
+          onAiPress={aiPress}
+        />
+        {hasTabs && (
+          <ChannelTabsRow
+            tabs={props.channelTabs!}
+            activeChannel={props.activeChannel}
+            onChannelChange={channelChange}
+          />
+        )}
+      </div>
+    </div>
+  )
+}
+
+export const homeHeaderBlock = defineBlock({
+  ...homeHeaderDef,
+  render: (props, ctx) => (
+    <HomeHeaderContent
+      props={props}
+      handlers={{
+        addressPress: ctx.handler('addressPress'),
+        messagePress: ctx.handler('messagePress'),
+        search: ctx.handler('search'),
+        scan: ctx.handler('scan'),
+        aiPress: ctx.handler('aiPress'),
+        promptPress: ctx.handler('promptPress'),
+        channelChange: ctx.handler('channelChange'),
+      }}
+    />
+  ),
 })
 
 export default homeHeaderBlock

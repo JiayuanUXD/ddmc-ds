@@ -2,15 +2,24 @@
 import { z } from 'zod'
 import { blockDef } from '../define.js'
 
+export const homeChannelTabSchema = z.object({
+  key: z.string().meta({ label: '频道标识' }),
+  label: z.string().meta({ label: '频道名称' }),
+  page: z.string().optional().meta({ label: '跳转页面' }),
+})
+
 export const homeHeaderProps = z.object({
   address: z.string().meta({ label: '地址' }),
   site: z.string().meta({ label: '站点' }),
   hotword: z.string().optional().default('有机鸡蛋').meta({ label: '热词' }),
   showAi: z.boolean().optional().default(true).meta({ label: 'AI入口' }),
+  tone: z.enum(['inverse', 'dark']).optional().default('inverse').meta({ label: '前景配色' }),
   scrolled: z.boolean().optional().default(false).meta({ label: '吸顶态' }),
   deliveryText: z.string().optional().meta({ label: '时效' }),
   promptText: z.string().optional().meta({ label: '提示' }),
   promptAction: z.string().optional().meta({ label: '按钮' }),
+  channelTabs: z.array(homeChannelTabSchema).optional().meta({ label: '频道页签' }),
+  activeChannel: z.string().optional().meta({ label: '当前频道' }),
 })
 
 export const homeHeaderDef = blockDef({
@@ -30,6 +39,7 @@ export const homeHeaderDef = blockDef({
     { name: 'scan', label: '点击扫码' },
     { name: 'aiPress', label: '点击AI入口' },
     { name: 'promptPress', label: '提示按钮' },
+    { name: 'channelChange', label: '切换频道', payload: z.object({ key: z.string(), page: z.string() }) },
   ],
   variants: [
     {
@@ -80,6 +90,51 @@ export const homeHeaderDef = blockDef({
         showAi: true,
         scrolled: true,
         deliveryText: '可约09:30配送',
+      },
+    },
+    {
+      // 首页改版（Figma AJikPirZmrpaP59L6Gqhnn 27209:31158）：浅色氛围底 + 搜索栏下方频道页签
+      name: 'with-tabs',
+      label: '浅色氛围、带频道页签',
+      props: {
+        address: '张建创业工坊',
+        site: '唐镇站',
+        hotword: '有机鸡蛋',
+        showAi: true,
+        tone: 'dark',
+        scrolled: false,
+        activeChannel: 'recommend',
+        channelTabs: [
+          { key: 'recommend', label: '推荐', page: 'home-v2' },
+          { key: 'newArrivals', label: '新品', page: 'new-arrivals' },
+          { key: 'qualityLove', label: '品质之爱', page: 'quality-love' },
+          { key: 'supermarket', label: '超市', page: 'supermarket' },
+          { key: 'ranking', label: '榜单', page: 'home-ranking' },
+          { key: 'freshWeekly', label: '鲜周刊', page: 'home-fresh-weekly' },
+        ],
+      },
+    },
+    {
+      // 首页改版吸顶态：搜索栏与频道页签一起吸顶
+      name: 'scrolled-with-tabs',
+      label: '吸顶、带频道页签',
+      props: {
+        address: '张建创业工坊',
+        site: '唐镇站',
+        hotword: '有机鸡蛋',
+        showAi: true,
+        tone: 'dark',
+        scrolled: true,
+        deliveryText: '可约09:30配送',
+        activeChannel: 'recommend',
+        channelTabs: [
+          { key: 'recommend', label: '推荐', page: 'home-v2' },
+          { key: 'newArrivals', label: '新品', page: 'new-arrivals' },
+          { key: 'qualityLove', label: '品质之爱', page: 'quality-love' },
+          { key: 'supermarket', label: '超市', page: 'supermarket' },
+          { key: 'ranking', label: '榜单', page: 'home-ranking' },
+          { key: 'freshWeekly', label: '鲜周刊', page: 'home-fresh-weekly' },
+        ],
       },
     },
   ],

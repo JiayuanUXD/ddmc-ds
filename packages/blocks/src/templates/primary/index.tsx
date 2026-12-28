@@ -85,7 +85,13 @@ function PrimaryContent({props,slots,ctx}:{props:z.infer<typeof primaryProps>;sl
         className="relative flex flex-col overflow-hidden bg-page"
         style={{ width: vars.layout.screen.width, height: vars.layout.screen.height }}
       >
-        {props.pageBackgroundImage&&<div data-part="page-background" className="absolute inset-x-0 top-0 pointer-events-none" aria-hidden><img src={props.pageBackgroundImage} alt="" className="block w-full h-auto"/><ImageDim/></div>}
+        {props.pageBackgroundImage&&(
+          <div data-part="page-background" className="absolute inset-x-0 top-0 pointer-events-none" aria-hidden>
+            <img src={props.pageBackgroundImage} alt="" className="block w-full h-auto"/>
+            <ImageDim/>
+            {props.pageBackgroundFade&&<div className="absolute inset-x-0 bottom-0 h-1/2" style={{background:`linear-gradient(to bottom, transparent, ${vars.color.bg.page})`}}/>}
+          </div>
+        )}
         <div className="relative flex flex-col flex-1 min-h-0">
         {isStandard && (
           <div data-part="primary-status-bar" className={`shrink-0${props.pageBackgroundImage?'':' bg-card'}`}>
