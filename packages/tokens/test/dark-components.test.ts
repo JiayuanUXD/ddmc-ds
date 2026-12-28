@@ -370,10 +370,99 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     expect(colorLike.filter((p) => !COLOR_TYPES.has(lightLeaves.get(p)!.leaf.$type ?? ''))).toEqual(['keyboard.key-shadow', 'switch.thumb-shadow'])
   })
 
-  it('颜色类组件值共314个：旧快照保持不变，购物车23个、普通搜索12个、搜索氛围5个、支付结果11个、优惠券10个、首页券弹窗6个、品质之爱16个、疯抢19个与超市5个浅色取值有独立快照', () => {
-    const added: Record<string, unknown> = { ...SEARCH_APPEARANCE_ADDED, ...PAYMENT_ADDED, ...SEARCH_ADDED, ...CART_ADDED, ...COUPON_ADDED, ...HOME_COUPON_ADDED, ...QUALITY_LOVE_ADDED, ...FRENZY_ADDED, ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED, ...SUPERMARKET_ADDED, 'sheet.scrollbar-color': '#B3B3B3', 'cart-button.fill': '#01C435' }
+  it('颜色类组件值共323个（含绿卡9个、品质之爱16个）：旧快照保持不变，购物车23个、普通搜索12个、搜索氛围5个、支付结果11个、优惠券10个、首页券弹窗6个、疯抢19个与超市5个浅色取值有独立快照', () => {
+    const greenCard = {
+    "green-card-benefits.boost": [
+        {
+            "color": "#FF6A43",
+            "position": 0
+        },
+        {
+            "color": "#FF7254",
+            "position": 0.5
+        },
+        {
+            "color": "#FFDFAB",
+            "position": 1
+        }
+    ],
+    "green-card-benefits.coupon-ink": "#904613",
+    "green-card-benefits.placeholder": "#EEEBE8",
+    "green-card-benefits.privilege": [
+        {
+            "color": "#0B6C67",
+            "position": 0
+        },
+        {
+            "color": "#197F54",
+            "position": 0.5
+        },
+        {
+            "color": "#16872E",
+            "position": 1
+        }
+    ],
+    "green-card-benefits.voucher": [
+        {
+            "color": "#FFF7DC",
+            "position": 0
+        },
+        {
+            "color": "#FFE7A7",
+            "position": 0.5
+        },
+        {
+            "color": "#FFD980",
+            "position": 1
+        }
+    ],
+    "green-card-header.backdrop": [
+        {
+            "color": "#0D4641",
+            "position": 0
+        },
+        {
+            "color": "#073C3A",
+            "position": 0.5
+        },
+        {
+            "color": "#094541",
+            "position": 1
+        }
+    ],
+    "green-card-header.badge-bg": [
+        {
+            "color": "#FFEDBE",
+            "position": 0
+        },
+        {
+            "color": "#FFE3A0",
+            "position": 0.5
+        },
+        {
+            "color": "#F5D282",
+            "position": 1
+        }
+    ],
+    "green-card-header.badge-ink": "#0A383A",
+    "green-card-header.card": [
+        {
+            "color": "#05504E",
+            "position": 0
+        },
+        {
+            "color": "#0F7142",
+            "position": 0.5
+        },
+        {
+            "color": "#16832E",
+            "position": 1
+        }
+    ]
+}
+    const added: Record<string, unknown> = { ...QUALITY_LOVE_ADDED, ...greenCard, ...SEARCH_APPEARANCE_ADDED, ...PAYMENT_ADDED, ...SEARCH_ADDED, ...CART_ADDED, ...COUPON_ADDED, ...HOME_COUPON_ADDED, ...FRENZY_ADDED, ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED, ...SUPERMARKET_ADDED, 'sheet.scrollbar-color': '#B3B3B3', 'cart-button.fill': '#01C435' }
     // 删除购物车独立款，禁用色复用 cart-button.disabled-fill，颜色组件值相应减少一条。
-    expect(colorLike).toHaveLength(314)
+    expect(colorLike).toHaveLength(323)
     expect(colorLike).toEqual([...Object.keys(fixture.values), ...Object.keys(added)].sort())
     for (const p of colorLike) expect(lightOf(byPath.get(p)!), p).toEqual(p in added ? added[p] : fixture.values[p])
   })
@@ -410,7 +499,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
   })
 
   it('<组件>.dark.json 写颜色与登记的搜索图片显隐模式：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变', () => {
-    expect(darkLeaves.size).toBe(314 - Object.keys(SEMANTIC_REPOINT).length + 2)
+    expect(darkLeaves.size).toBe(323 - Object.keys(SEMANTIC_REPOINT).length + 2)
     for (const [p, { leaf, file }] of darkLeaves) {
       const light = lightLeaves.get(p)
       expect(light, `${file} 里的 ${p} 在浅色源文件里没有`).toBeDefined()
@@ -449,7 +538,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
 })
 
 describe('组件值的暗色取值：依据（darkBasis）', () => {
-  it('每条都标暂定与合法暗色依据：spec 9、design 85、rule 121、unresolved 79', () => {
+  it('每条都标暂定与合法暗色依据：spec 9、design 85、rule 121、unresolved 88', () => {
     const count: Record<string, number> = {}
     for (const [p, { leaf }] of darkLeaves) {
       const ext = leaf.$extensions?.['com.ddmc']
@@ -457,7 +546,7 @@ describe('组件值的暗色取值：依据（darkBasis）', () => {
       expect(ext?.provisional, p).toBe(true)
       count[ext!.darkBasis!] = (count[ext!.darkBasis!] ?? 0) + 1
     }
-    expect(count).toEqual({ spec: 9, design: 85, rule: 121, unresolved: 79 })
+    expect(count).toEqual({ spec: 9, design: 85, rule: 121, unresolved: 88 })
   })
 
   it('对照表（spec）：浅色解析值的每个颜色都在对照表里，夜间解析值就是对照表的夜间值，说明写对照表出处与这一行', () => {
@@ -576,7 +665,7 @@ describe('组件值的暗色取值：底与字的夜间对比度（评审 I1）'
 })
 
 describe('组件值的暗色取值：处理方式计数与产物', () => {
-  it('处理方式：语义引用22、新增夜间值74、夜间不变139、待确认79', () => {
+  it('处理方式：语义引用22、新增夜间值74、夜间不变139、待确认88', () => {
     const kinds = { 改引用语义: 0, 新增夜间取值: 0, 夜间不变: 0, 待确认: 0 }
     for (const p of colorLike) {
       if (!darkLeaves.has(p)) kinds.改引用语义++
@@ -584,10 +673,10 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       else if (JSON.stringify(darkOf(byPath.get(p)!)) === JSON.stringify(lightOf(byPath.get(p)!))) kinds.夜间不变++
       else kinds.新增夜间取值++
     }
-    expect(kinds).toEqual({ 改引用语义: 22, 新增夜间取值: 74, 夜间不变: 139, 待确认: 79 })
+    expect(kinds).toEqual({ 改引用语义: 22, 新增夜间取值: 74, 夜间不变: 139, 待确认: 88 })
   })
 
-  it('138个夜间取值变化的组件值进入显式浅深色CSS块，不变的值不重复生成', () => {
+  it('142个夜间取值变化的组件值进入显式浅深色CSS块，不变的值不重复生成', () => {
     const css = readFileSync(join(DIST, 'tokens.css'), 'utf8')
     const block = (head: string, nth = 0) => {
       const starts = [...css.matchAll(new RegExp(`^${head.replace(/[[\]"]/g, (m) => `\\${m}`)} \\{$`, 'gm'))].map((m) => m.index!)
@@ -610,7 +699,7 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       expect(inDark, p).toBeDefined()
       expect(inLight, p).toBeDefined()
     }
-    expect(changed).toBe(138)
+    expect(changed).toBe(142)
   })
 
   it('D2 新登记 19 个暗色原始色（夜间设计稿里的取值，按原值登记）：取值、中文标签、暂定，说明写 Figma 暗黑模式文件的节点与治理项 tokens.darkPalette', () => {

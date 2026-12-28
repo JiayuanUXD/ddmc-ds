@@ -67,10 +67,12 @@ export const profileMemberHeaderBlock = defineBlock({
           </div>
         </div>
 
-        <div
+        <div onClick={event => {
+            if (!(event.target as Element).closest('button')) onRenewPress?.()
+          }}
           className="flex flex-col"
           style={{
-            background: vars.gradient.memberGreen,
+            position:'relative',background: vars.gradient.memberGreen,
             borderRadius: vars.radius.card,
             padding: vars.space['10'],
             gap: vars.space['10'],

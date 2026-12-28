@@ -286,17 +286,17 @@
   },
   "GreenCardBenefits": {
     "width": 390,
-    "height": 709,
+    "height": 3178,
     "fillsScreen": false
   },
   "GreenCardHeader": {
     "width": 390,
-    "height": 337,
+    "height": 339,
     "fillsScreen": false
   },
   "GreenCardTabBar": {
     "width": 390,
-    "height": 57,
+    "height": 44,
     "fillsScreen": false
   },
   "GuideBubble": {
@@ -567,6 +567,11 @@
   "ProductInfoList": {
     "width": 390,
     "height": 250,
+    "fillsScreen": false
+  },
+  "ProductQualityDetail": {
+    "width": 390,
+    "height": 4597,
     "fillsScreen": false
   },
   "ProductSummary": {

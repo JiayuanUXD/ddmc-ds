@@ -62,8 +62,8 @@
           ],
           "memberCardPress": [
             {
-              "action": "openOverlay",
-              "overlay": "memberUpgrade"
+              "action": "navigate",
+              "to": "green-card"
             }
           ]
         }

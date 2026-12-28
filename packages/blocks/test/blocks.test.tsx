@@ -16,6 +16,7 @@ const BLOCK_NAMES = [
   'SearchHeader',
   'SearchContent',
   'ProductGallery',
+  'ProductQualityDetail',
   'ProductSummary',
   'PromoBar',
   'ServiceBar',
@@ -100,9 +101,9 @@ const BLOCK_NAMES = [
   'DraftBlock',
 ] as const
 
-describe('契约：全部 100 个楼层 + 5 个骨架都能生成 JSON Schema', () => {
-  it('contracts 恰好包含 105 个契约', () => {
-    expect(contracts).toHaveLength(105)
+describe('契约：全部 101 个楼层 + 5 个骨架都能生成 JSON Schema', () => {
+  it('contracts 恰好包含 106 个契约', () => {
+    expect(contracts).toHaveLength(106)
   })
 
   it('每个契约都带 jsonSchema', () => {

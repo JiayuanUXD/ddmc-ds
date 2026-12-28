@@ -1,0 +1,90 @@
+{
+  "green-card-header": {
+    "backdrop": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#0D4641",
+          "position": 0.0
+        },
+        {
+          "color": "#073C3A",
+          "position": 0.5
+        },
+        {
+          "color": "#094541",
+          "position": 1.0
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "angle": 170,
+          "label": "绿卡会员·页头背景"
+        }
+      },
+      "$description": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897 会员长图，页头背景按画面取样，原值约 [170, '#0D4641', '#073C3A', '#094541']。"
+    },
+    "card": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#05504E",
+          "position": 0.0
+        },
+        {
+          "color": "#0F7142",
+          "position": 0.5
+        },
+        {
+          "color": "#16832E",
+          "position": 1.0
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "angle": 145,
+          "label": "绿卡会员·会员卡背景"
+        }
+      },
+      "$description": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897 会员长图，会员卡背景按画面取样，原值约 [145, '#05504E', '#0F7142', '#16832E']。"
+    },
+    "badge-ink": {
+      "$type": "color",
+      "$value": "#0A383A",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "label": "绿卡会员·权益入口图形"
+        }
+      },
+      "$description": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897 会员长图，权益入口图形按画面取样，原值约 #0A383A。"
+    },
+    "badge-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFEDBE",
+          "position": 0.0
+        },
+        {
+          "color": "#FFE3A0",
+          "position": 0.5
+        },
+        {
+          "color": "#F5D282",
+          "position": 1.0
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "angle": 120,
+          "label": "绿卡会员·权益入口圆底"
+        }
+      },
+      "$description": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897 会员长图，权益入口圆底按画面取样，原值约 [120, '#FFEDBE', '#FFE3A0', '#F5D282']。"
+    }
+  }
+}

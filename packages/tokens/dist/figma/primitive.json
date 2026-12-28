@@ -110,6 +110,70 @@
         }
       }
     },
+    "green-card-boost-dark": {
+      "100": {
+        "$type": "color",
+        "$value": "#AE402B",
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·膨胀券夜间渐变色标1",
+            "provisional": true,
+            "figmaPath": "color/green-card-boost-dark/100"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#98402D",
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·膨胀券夜间渐变色标2",
+            "provisional": true,
+            "figmaPath": "color/green-card-boost-dark/200"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#583123",
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·膨胀券夜间渐变色标3",
+            "provisional": true,
+            "figmaPath": "color/green-card-boost-dark/300"
+          }
+        }
+      }
+    },
+    "green-card-voucher-dark": {
+      "200": {
+        "$type": "color",
+        "$value": "#45361E",
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·福利券夜间渐变色标2",
+            "provisional": true,
+            "figmaPath": "color/green-card-voucher-dark/200"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#563C1F",
+        "$description": "保留现有绿卡夜间预览色值，待设计负责人确认。",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡·福利券夜间渐变色标3",
+            "provisional": true,
+            "figmaPath": "color/green-card-voucher-dark/300"
+          }
+        }
+      }
+    },
     "green": {
       "50": {
         "$type": "color",
@@ -772,7 +836,7 @@
       "900": {
         "$type": "color",
         "$value": "#392A1C",
-        "$description": "暗黑模式新登记的原始橙（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」橙色 #FFF8F2 → #392A1C（橙色浅底的夜间色）。按取值插在 orange.800 之后（更深），与最近的原始色 color.rank-gold.900 (#55331D) 色差 ΔE2000 = 8.98，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$description": "暗黑模式新登记的原始橙（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」橙色 #FFF8F2 → #392A1C（橙色浅底的夜间色）。按取值插在 orange.800 之后（更深），与最近的原始色 color.green-card-voucher-dark.200 (#45361E) 色差 ΔE2000 = 5.85，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
         "$extensions": {
           "com.ddmc": {
             "label": "橙·900",
@@ -1100,7 +1164,7 @@
       "600": {
         "$type": "color",
         "$value": "#BA5A5A",
-        "$description": "暗黑模式 D2 新登记的原始红（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:15485「金额」）：普通券左侧面额区夜间渐变的第一个色标（叠 8% 透明度用，见 color.red.600-a8）。按取值插在 red.500 (#FF3133) 与 red.700 (#EC1212) 之间，取中间档 600，与最近的原始色 color.red.800 (#B31D28) 色差 ΔE2000 = 12.91，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。仅作带透明度原始色的底色登记，不直接引用（命名规范要求透明色挂在一个色阶上）。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$description": "暗黑模式 D2 新登记的原始红（夜间取值），不是原色板取值：夜间设计稿（Figma J8ggVhfJYKHceGctw21hOo 4755:15485「金额」）：普通券左侧面额区夜间渐变的第一个色标（叠 8% 透明度用，见 color.red.600-a8）。按取值插在 red.500 (#FF3133) 与 red.700 (#EC1212) 之间，取中间档 600，与最近的原始色 color.green-card-boost-dark.100 (#AE402B) 色差 ΔE2000 = 11.37，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。仅作带透明度原始色的底色登记，不直接引用（命名规范要求透明色挂在一个色阶上）。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
         "$extensions": {
           "com.ddmc": {
             "label": "红·600",
@@ -1136,7 +1200,7 @@
       "900": {
         "$type": "color",
         "$value": "#812425",
-        "$description": "暗黑模式新登记的原始红（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」红色 #FFC1C2 → #812425（红色描边的夜间色）。按取值插在 red.800 (#B31D28) 之后（更深），与最近的原始色 color.red.800 (#B31D28) 色差 ΔE2000 = 9.73，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
+        "$description": "暗黑模式新登记的原始红（夜间取值），不是原色板取值：Figma J8ggVhfJYKHceGctw21hOo 7256:28010「配色方案及规范」红色 #FFC1C2 → #812425（红色描边的夜间色）。按取值插在 red.800 (#B31D28) 之后（更深），与最近的原始色 color.green-card-boost-dark.200 (#98402D) 色差 ΔE2000 = 9.22，超过自动合并阈值 2（tools/figma/snap-rules.json），登记为新档位。设计负责人认可前暂定（治理项 tokens.darkPalette）。Figma 回写待办：Figma 的原始色集合里还没有这一档",
         "$extensions": {
           "com.ddmc": {
             "label": "红·900",

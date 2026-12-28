@@ -2547,6 +2547,180 @@
       }
     }
   },
+  "green-card-benefits": {
+    "boost-aside-min-height": {
+      "$type": "dimension",
+      "$value": "110px",
+      "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·膨胀券票面最小高度",
+          "provisional": true,
+          "figmaPath": "green-card-benefits/boost-aside-min-height"
+        }
+      }
+    },
+    "chip-ring": {
+      "$type": "string",
+      "$value": "inset 0 0 0 0.5px color-mix(in srgb, currentColor 38%, transparent)",
+      "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。 用 currentColor 派生，无法拆成单一颜色变量。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·券标签内描边",
+          "provisional": true,
+          "figmaPath": "green-card-benefits/chip-ring"
+        }
+      }
+    },
+    "clock-glow-width": {
+      "$type": "dimension",
+      "$value": "188px",
+      "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·倒计时高光宽度",
+          "provisional": true,
+          "figmaPath": "green-card-benefits/clock-glow-width"
+        }
+      }
+    },
+    "coupon-ink": {
+      "$type": "color",
+      "$value": "#904613",
+      "$description": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897 会员长图，票面金额文字按画面取样，原值约 #904613。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·票面金额文字",
+          "provisional": true,
+          "figmaPath": "green-card-benefits/coupon-ink",
+          "modes": {
+            "light": "#904613",
+            "dark": "#FFECBE"
+          }
+        }
+      }
+    },
+    "day-banner-height": {
+      "$type": "dimension",
+      "$value": "196px",
+      "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·会员日头图高度",
+          "provisional": true,
+          "figmaPath": "green-card-benefits/day-banner-height"
+        }
+      }
+    },
+    "font-weight": {
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.semibold}",
+        "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡会员·字重 半粗",
+            "provisional": true,
+            "figmaPath": "green-card-benefits/font-weight/semibold"
+          }
+        }
+      }
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "#EEEBE8",
+      "$description": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897 会员长图，生活特权占位底色按画面取样，原值约 #EEEBE8。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·生活特权占位底色",
+          "provisional": true,
+          "figmaPath": "green-card-benefits/placeholder",
+          "modes": {
+            "light": "#EEEBE8",
+            "dark": "#0C0C0C"
+          }
+        }
+      }
+    },
+    "z-under": {
+      "$type": "number",
+      "$value": -1,
+      "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·倒计时高光层级（垫在内容下）",
+          "provisional": true,
+          "figmaPath": "green-card-benefits/z-under"
+        }
+      }
+    }
+  },
+  "green-card-header": {
+    "badge-ink": {
+      "$type": "color",
+      "$value": "#0A383A",
+      "$description": "Figma kg8BrTDjJGfN7IAevwiTUS 3491:13897 会员长图，权益入口图形按画面取样，原值约 #0A383A。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡会员·权益入口图形",
+          "provisional": true,
+          "figmaPath": "green-card-header/badge-ink"
+        }
+      }
+    }
+  },
+  "green-card-tab-bar": {
+    "font-weight": {
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.semibold}",
+        "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。",
+        "$extensions": {
+          "com.ddmc": {
+            "label": "绿卡省钱账单·字重 半粗",
+            "provisional": true,
+            "figmaPath": "green-card-tab-bar/font-weight/semibold"
+          }
+        }
+      }
+    },
+    "method-height": {
+      "$type": "dimension",
+      "$value": "104px",
+      "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡省钱账单·支付方式卡高度",
+          "provisional": true,
+          "figmaPath": "green-card-tab-bar/method-height"
+        }
+      }
+    },
+    "reward-height": {
+      "$type": "dimension",
+      "$value": "58px",
+      "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡省钱账单·开卡奖励券高度",
+          "provisional": true,
+          "figmaPath": "green-card-tab-bar/reward-height"
+        }
+      }
+    },
+    "reward-width": {
+      "$type": "dimension",
+      "$value": "59px",
+      "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "绿卡省钱账单·开卡奖励券宽度",
+          "provisional": true,
+          "figmaPath": "green-card-tab-bar/reward-width"
+        }
+      }
+    }
+  },
   "guide-bubble": {
     "background": {
       "$type": "color",

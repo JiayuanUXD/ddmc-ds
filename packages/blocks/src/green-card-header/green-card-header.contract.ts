@@ -4,12 +4,15 @@ import { blockDef } from '../define.js'
 const shortcutSchema = z.object({
   id: z.string().meta({ label: '权益 ID' }),
   label: z.string().meta({ label: '权益名' }),
-  icon: z.enum(['Vip', 'Gift', 'Coupon 1', 'Coffee', 'Calendar']).meta({ label: '图标名' }),
+  icon: z.enum(['Vip', 'Gift', 'Coupon 1', 'Coffee', 'Calendar', 'Delivery']).meta({ label: '图标名' }),
   badge: z.string().optional().meta({ label: '红底角标（如 待领 / 可膨胀）' }),
 })
 
 export const greenCardHeaderProps = z.object({
+  membership: z.enum(['guest', 'member', 'expired']).optional().meta({ label: '会员状态' }),
   title: z.string().default('绿卡会员').meta({ label: '页面标题' }),
+  medal: z.string().optional().meta({ label: '会员徽章' }),
+  avatar: z.string().optional().meta({ label: '返现头像' }),
   tickers: z.array(z.string()).default([]).meta({ label: '顶部返现滚动提示条' }),
   userName: z.string().meta({ label: '会员昵称' }),
   expiryText: z.string().meta({ label: '到期文案' }),
