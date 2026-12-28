@@ -16,9 +16,9 @@ export const layers: Partial<Record<SectionKey, Control[]>> = {
     { label: '查看营养', position: { left: '50.25641%', top: '81.71558%', width: '37.69231%', height: '9.48081%' }, action: 'nutrition' },
   ],
   summary: [
-    { label: '有机汇', position: { left: '2.30769%', top: '0.00000%', width: '95.38462%', height: '8.23799%' }, to: '品质之爱' },
-    { label: '搭配购买', position: { left: '41.79487%', top: '8.69565%', width: '55.89744%', height: '8.69565%' }, action: 'bundle' },
-    { label: '切换规格', position: { left: '4.61538%', top: '18.76430%', width: '90.76923%', height: '8.46682%' }, action: 'spec' },
+    { label: '有机汇', position: { left: '2.30769%', top: '0.00000%', width: '95.38462%', height: '10.10000%' }, to: '品质之爱' },
+    { label: '搭配购买', position: { left: '41.79487%', top: '10.10000%', width: '55.89744%', height: '10.10000%' }, action: 'bundle' },
+    { label: '切换规格', position: { left: '4.61538%', top: '20.20000%', width: '90.76923%', height: '10.10000%' }, action: 'spec' },
     { label: '查看优惠', position: { left: '4.61538%', top: '37.98627%', width: '90.76923%', height: '5.72082%' }, action: 'coupons' },
   ],
   promotion: [{ label: '查看活动', position: { left: '2.30769%', top: '0.00000%', width: '95.38462%', height: '45.45455%' }, action: 'coupons' },

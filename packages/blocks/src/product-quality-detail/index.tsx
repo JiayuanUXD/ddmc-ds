@@ -55,7 +55,7 @@ export const productQualityDetailBlock = defineBlock({
         <section key={section.key} className="relative" data-quality-section={section.key} aria-label={section.label}>
           <SectionArt source={section.image} label={section.label} />
           {layers[section.key]?.map(control => (
-            <OptionalPressable key={control.label} aria-label={control.label} className="quality-detail-control"
+            <OptionalPressable key={control.label} aria-label={control.label} className="quality-detail-control hit-area-min"
               style={control.position}
               onPress={ctx.handler(control.to ? 'navigate' : control.action === 'bundle' || control.action === 'spec' || control.action === 'coupons' || control.action === 'add' ? control.action : 'navigate') && (() => activate(control, ctx))} />
           ))}
