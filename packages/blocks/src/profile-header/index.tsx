@@ -239,7 +239,9 @@ export const profileHeaderBlock = defineBlock({
         <div className="relative" style={{ margin: `${vars.space['9']} ${vars.space['9']} 0` }}>
           {/* 圆角裁切做在底图上，不在卡片上用 overflow-hidden：「立即开通」的 44px 纵向热区上沿要伸出卡片 2px（按钮上沿离卡片上沿 8px），
               卡片裁切会把它裁掉（CONVENTIONS §8.4）。卡片内容都在卡片范围内，视觉与卡片裁切圆角相同 */}
-          <div className="relative rounded-card" style={{ height: vars.profileHeader.memberCardHeight }}>
+          <div onClick={event => {
+            if (!(event.target as Element).closest('button')) onMemberCardPress?.()
+          }} className="relative rounded-card" style={{ height: vars.profileHeader.memberCardHeight }}>
             <img src={memberCardBg} alt="" className="pointer-events-none absolute inset-0 block h-full w-full rounded-card object-fill" />
             {/* 组件暗黑模式 D3：会员卡底图是「背景图」，暗黑模式下叠 60% 黑（在底图之上、卡片内容之下），浅色下不渲染 */}
             <ImageDim className="rounded-card" />

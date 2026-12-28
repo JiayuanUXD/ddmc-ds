@@ -1,0 +1,153 @@
+.gc-day {
+  position: relative;
+  background: var(--green-card-benefits-voucher);
+  border-radius: var(--radius-12);
+  padding: var(--size-42) 0 var(--space-6) var(--space-6);
+}
+.gc-day > .grid {
+  padding-right: var(--space-6);
+  grid-template-columns: repeat(4, 30.5%) !important;
+}
+.gc-day > .grid > div {
+  height: var(--green-card-benefits-day-banner-height);
+  gap: var(--space-5) !important;
+  background: var(--color-bg-card);
+}
+.gc-clock {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--size-42);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-12) var(--space-3) calc(var(--space-24) + var(--space-24));
+  gap: var(--space-2);
+  color: var(--color-text-inverse);
+  background: var(--coupon-card-regular-bg);
+  border-radius: var(--radius-12) var(--radius-12) 0 0;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.gc-clock:before {
+  content: '';
+  position: absolute;
+  z-index: var(--green-card-benefits-z-under);
+  inset: var(--space-3) auto auto 0;
+  width: var(--green-card-benefits-clock-glow-width);
+  height: var(--size-32);
+  background: var(--coupon-card-expand-bg);
+  clip-path: path('M0 33V12Q0 0 12 0H188C178 0 180 33 161 33Z');
+}
+.gc-clock b {
+  background: var(--color-status-warning-subtle);
+  color: var(--color-text-price);
+  border-radius: var(--radius-3);
+  width: var(--size-18);
+  line-height: var(--size-14);
+  text-align: center;
+}
+.gc-calendar,
+.gc-clean {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.gc-calendar {
+  position: absolute;
+  left: var(--space-1);
+  top: calc(-1 * var(--space-6));
+  width: var(--size-44);
+  height: var(--size-42);
+  background-image: url('./day-calendar.png');
+  clip-path: polygon(0 15%, 81% 0, 100% 75%, 92% 90%, 20% 100%);
+}
+.gc-crowd {
+  margin-left:auto;
+  width:var(--size-44);
+  height:var(--size-20);
+  background: url('./day-crowd.png') center / 100% 100% no-repeat;
+  border-radius:var(--radius-12);
+}
+.gc-clean {
+  position: absolute;
+  right: var(--space-5);
+  top: var(--space-6);
+  width: var(--size-36);
+  height: var(--size-32);
+  background-image: url('./day-clean.png');
+  clip-path: polygon(
+    50% 0,
+    85% 12%,
+    85% 22%,
+    100% 22%,
+    100% 68%,
+    84% 68%,
+    50% 100%,
+    16% 68%,
+    0 68%,
+    0 22%,
+    16% 22%,
+    16% 12%
+  );
+}
+.gc-chip {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  height: var(--size-16);
+  border-radius: var(--radius-3);
+  box-shadow: var(--green-card-benefits-chip-ring);
+  overflow: hidden;
+  padding: 0 var(--space-3);
+  white-space: nowrap;
+  line-height: var(--size-16);
+}
+.gc-chip b {
+  background: var(--color-price-default);
+  color: var(--color-text-inverse);
+  text-align: center;
+  width: var(--size-16);
+  margin: 0 var(--space-3) 0 calc(-1 * var(--space-3));
+}
+.gc-threshold {
+  color: var(--green-card-benefits-coupon-ink);
+}
+.gc-threshold b {
+  background: var(--color-member-default);
+  color: var(--color-status-warning-border);
+}
+.gc-clock{padding-left:calc(var(--space-24) + var(--space-24));background:var(--coupon-card-expand-bg)}
+.gc-clock:before{background:var(--coupon-card-expand-bg)}
+.gc-threshold{background:var(--color-bg-card);box-shadow:inset 0 0 0 var(--size-0-5) var(--promo-bar-gold-chip-border)}
+.gc-threshold b{display:inline-flex;align-items:center;justify-content:center;height:var(--size-16)}
+.gc-boost-sheet .ddmc-sheet-header,.gc-boost-list{background:var(--color-bg-page,var(--color-bg-page))}
+.gc-boost-list{padding:0 var(--space-9) var(--size-20);color:var(--color-text-primary,var(--color-text-secondary))}
+.gc-boost-list article{display:grid;grid-template-columns:minmax(0,1fr) var(--coupon-card-amount-width);background:var(--color-bg-card,white);border:var(--size-1) solid var(--color-status-warning-subtle);border-radius:var(--radius-12);overflow:hidden;margin-bottom:var(--space-8)}
+.gc-boost-list article>div{padding:var(--space-16) var(--space-12);align-self:center}
+.gc-boost-list h3{font: var(--text-paragraph-16);font-weight:var(--green-card-benefits-font-weight-semibold)}.gc-boost-list h3 svg{display:inline;vertical-align:calc(-1 * var(--space-2));color:var(--color-status-warning-border);margin-right:var(--space-4)}
+.gc-boost-list p{font: var(--text-paragraph-12);color:var(--color-text-tertiary);margin:var(--space-6) 0}
+.gc-boost-list aside{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:var(--space-4);background:var(--checkout-member-card-badge-bg);color:var(--green-card-benefits-coupon-ink);font: var(--text-standard-12);height:var(--green-card-benefits-boost-aside-min-height);align-self:center}
+.gc-boost-list em{font: bold var(--size-30)/1.1 sans-serif}
+.gc-boost-list button{background:var(--color-price-default);color:var(--color-text-inverse);border-radius:var(--radius-16);padding:var(--space-4) var(--space-10);margin-top:var(--space-6)}
+.gc-boost-list article:first-child button{width:var(--coupon-card-action-width);height:var(--coupon-card-expand-height);padding:0;background:var(--coupon-card-member-divider);color:var(--green-card-benefits-coupon-ink)}
+.gc-boost-list button:disabled{opacity:var(--opacity-mask)}
+.gc-boost-list section{padding:0 var(--space-12) var(--space-12);font: var(--text-standard-14);color:var(--color-text-secondary)}.gc-boost-list section b,.gc-prices{color:var(--color-text-price)}
+.gc-prices{text-align:center;font-weight:var(--green-card-benefits-font-weight-semibold)}.gc-prices span{color:var(--color-member-default)}
+.gc-boost-list img{width:100%;object-fit:contain}.gc-boost-list .gc-rice{width:var(--product-image-small-size);float:right}
+.gc-product-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);text-align:center;color:var(--color-text-price)}
+.gc-product-prices img{height:var(--product-image-small-size);object-fit:contain}
+.gc-product-prices strong,.gc-product-prices del,.gc-product-prices label{display:block}
+.gc-product-prices strong{font: var(--text-standard-14);white-space:nowrap}
+.gc-product-prices>div:nth-child(2) strong{color:var(--color-member-default)}
+.gc-product-prices small{font: var(--text-standard-9);color:var(--color-member-gold);background:var(--coupon-card-member-divider);border-radius:var(--radius-2)}
+.gc-product-prices del{color:var(--color-text-disabled);font: var(--text-standard-10)}
+.gc-product-prices label{font: var(--text-standard-10)}
+.gc-boost-list article:not(:first-child) aside button{position:relative;width:var(--size-72);height:var(--size-24);padding:0 var(--space-6) 0 0;border-radius:var(--radius-16);background:var(--color-price-default);font: var(--text-header-12);font-weight:var(--green-card-benefits-font-weight-semibold);white-space:nowrap}
+.gc-boost-list aside img.gc-boost-arrow{position:absolute;right:calc(-1 * var(--space-4));bottom:0;height:91%;width:auto}
+.gc-yen{font-family:DdmcSans,sans-serif}
+.gc-day .gc-chip{height:var(--size-16);font:var(--text-standard-10);border-radius:var(--radius-3);color:var(--color-text-price);background:var(--color-bg-card);vertical-align:middle}
+.gc-day .gc-chip b{display:inline-flex;align-items:center;justify-content:center;height:100%;background:var(--color-price-default)}
+.gc-day .gc-threshold{background:var(--color-bg-card);color:var(--green-card-benefits-coupon-ink)}
+.gc-day .gc-threshold b{background:var(--color-member-default)}
+.gc-day .gc-threshold b svg{width:var(--size-12);height:var(--size-12)}
+.gc-boost-list h3 img.gc-coupon-crown{display:inline-block;width:var(--size-18);height:var(--size-14);object-fit:contain;margin-right:var(--space-4);vertical-align:calc(-1 * var(--space-1))}
+.gc-product-prices .gc-brand-price{display:flex;justify-content:center}
+.gc-product-prices .gc-brand-price img{height:auto;max-width:none}

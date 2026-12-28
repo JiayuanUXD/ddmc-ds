@@ -19,7 +19,8 @@ import type { LoadSlot } from './useLoadSlot.js'
  * 维护规则：预览应用变大（多引入了依赖、拆出更多 chunk、开发服务器上模块变多）时，重新实测一个预览的请求数与同时挂着的峰值；
  * 两个一起加载接近上限时降到 1。
  */
-export const MAX_LOADING_PREVIEWS = 2
+// 绿卡示例加入后，首次进入组件页时并发加载两个完整预览会造成空白 iframe。
+export const MAX_LOADING_PREVIEWS = 1
 
 /**
  * 一个名额最多占多久（毫秒）：一次加载卡住（服务器或连接挂住，load 永远不来）时，到时把名额让给后面的，不卸载这一个。

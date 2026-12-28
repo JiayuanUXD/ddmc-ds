@@ -1,0 +1,50 @@
+{
+  "green-card-tab-bar": {
+    "font-weight": {
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.semibold}",
+        "$extensions": {
+          "com.ddmc": {
+            "provisional": true,
+            "label": "绿卡省钱账单·字重 半粗"
+          }
+        },
+        "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。"
+      }
+    },
+    "reward-width": {
+      "$type": "dimension",
+      "$value": "59px",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "label": "绿卡省钱账单·开卡奖励券宽度"
+        }
+      },
+      "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。"
+    },
+    "reward-height": {
+      "$type": "dimension",
+      "$value": "58px",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "label": "绿卡省钱账单·开卡奖励券高度"
+        }
+      },
+      "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。"
+    },
+    "method-height": {
+      "$type": "dimension",
+      "$value": "104px",
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "label": "绿卡省钱账单·支付方式卡高度"
+        }
+      },
+      "$description": "取值来自绿卡会员页复刻稿（旧 green-card 组件里写死的数值），本轮按设计变量体系收编，待设计负责人确认命名与去留。"
+    }
+  }
+}

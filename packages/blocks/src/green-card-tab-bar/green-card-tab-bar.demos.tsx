@@ -8,7 +8,7 @@ export const demos: Demo[] = [
     label: '默认（绿卡首页）',
     render: () =>
       greenCardTabBarBlock.render(
-        greenCardTabBarBlock.props.parse({ activeTab: 'home' }),
+        greenCardTabBarBlock.props.parse({ activeTab: 'home', membership:'member' }),
         demoBlockContext('green-card-tab-bar-default'),
       ),
   },
