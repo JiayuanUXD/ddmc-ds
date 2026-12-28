@@ -23,6 +23,14 @@ function size(element: HTMLElement) {
   return [Math.round(width), Math.round(height)]
 }
 
+// 文字胶囊按内容自然撑宽，macOS 字体度量会产生 1px 的取整差异。
+// 仅文案自适应宽度允许这一像素差；固定尺寸、高度、排版和截图仍分别严格校验。
+function expectTextSized(element: HTMLElement, width: number, height: number) {
+  const [actualWidth, actualHeight] = size(element)
+  expect(Math.abs(actualWidth! - width)).toBeLessThanOrEqual(1)
+  expect(actualHeight).toBe(height)
+}
+
 // Figma 品质之爱2026：1338:2128、1308:2057、15:407、15:409。
 it.each([
   ['default', 66, 78, 'rgb(77, 77, 77)', '500'],
@@ -31,7 +39,8 @@ it.each([
   ['collapsed-unselected', 60, 30, 'rgb(255, 255, 255)', '400'],
 ] as const)('一级导航独立预览 %s', async (demo, width, height, color, weight) => {
   const tab = await preview('QualityChannelHeader', demo, '.quality-topic')
-  expect(size(tab)).toEqual([width, height])
+  if (demo.startsWith('collapsed')) expectTextSized(tab, width, height)
+  else expect(size(tab)).toEqual([width, height])
   const backdrop = demo === 'collapsed-unselected' ? 'rgb(13, 82, 52)' : demo === 'collapsed' ? 'rgb(245, 245, 245)' : 'rgba(0, 0, 0, 0)'
   expect(getComputedStyle(tab.parentElement!).backgroundColor).toBe(backdrop)
   const label = getComputedStyle(tab.querySelector('.quality-topic-label')!)
@@ -191,7 +200,8 @@ it.each([
   const wrapper = await preview(name, demo, '[data-ddmc-component="DingdongFeatures"]')
   const part = wrapper.firstElementChild as HTMLElement
   expect(wrapper.children).toHaveLength(1)
-  expect(size(part)).toEqual([width, height])
+  if (demo === 'activity') expectTextSized(part, width, height)
+  else expect(size(part)).toEqual([width, height])
   if (demo === 'default') expect(getComputedStyle(part.firstElementChild!).fontWeight).toBe('900')
   if (demo === 'activity') expect(getComputedStyle(part.firstElementChild!).fontFamily).toContain('FZLanTingYuanS-M-GB')
 })
