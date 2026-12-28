@@ -50,7 +50,6 @@ onButtonPress 可选；缺席时显示相同外观但不进入键盘顺序。sta
 |---|---|---|
 | `coupon-card.button-text` | `12px/14px · 字重 500` | 按钮已复用 Button 的 label-md；该值保留为原有组件变量。 |
 | `coupon-card.content-padding-right-with-button` | `78px` | 改为弹性说明区与独立操作区；普查间距78仅由本值覆盖。 |
-| `coupon-card.expand-height` | `26px` | 公共 Button coupon 尺寸高26；保留原膨胀按钮的登记值。 |
 | `coupon-card.stamp-color` | `#F0CB72` | 信息戳改用原稿完整切图，本值保留原有印章颜色记录。 |
 | `coupon-card.stamp-rotation` | `-18.5` | 信息戳切图已包含旋转，本值保留原有角度记录。 |
 | `coupon-card.stamp-size` | `40px` | 使用原稿切图画框尺寸，保留原绘制印章的直径记录。 |
