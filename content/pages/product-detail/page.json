@@ -3,11 +3,12 @@
   "id": "product-detail",
   "title": "商品详情",
   "dsVersion": "0.1.0",
-  "source": "Figma AJikPirZmrpaP59L6Gqhnn 25708:142879（商品详情主页）。本页楼层的取舍与顺序不完全照搬这个节点，各楼层出处见各自 rules.md",
+  "source": "默认态来自设计师提供的《商品详情-有品质之爱（默认）》SVG；其他状态沿用 Figma AJikPirZmrpaP59L6Gqhnn 25708:142879，各楼层出处见各自 rules.md",
   "template": {
     "type": "secondary",
     "props": {
-      "header": "immersive",
+      "header": { "$var": "detailHeader" },
+      "statusBarDensity": { "$var": "detailStatusDensity" },
       "showCart": true,
       "showShare": true,
       "badge": { "type": "count", "count": { "$var": "cartCount" } }
@@ -17,7 +18,7 @@
       "cart": [{ "action": "navigate", "to": "cart" }]
     }
   },
-  "vars": { "showFooter": true, "qualityDefault": false, "cartCount": 2, "favorited": false, "claimedCouponIds": [], "showMainDetail": true, "showCombo": false, "showMini": false },
+  "vars": { "detailHeader": "immersive", "detailStatusDensity": "default", "showFooter": true, "qualityDefault": false, "cartCount": 2, "favorited": false, "claimedCouponIds": [], "showMainDetail": true, "showCombo": false, "showMini": false },
   "slots": {
     "content": [
       {
@@ -263,7 +264,7 @@
   },
   "defaultState": "quality",
   "states": {
-    "quality": { "label": "默认", "vars": { "qualityDefault": true, "showMainDetail": false, "cartCount": 0 } },
+    "quality": { "label": "默认", "vars": { "detailHeader": "none", "detailStatusDensity": "compact", "qualityDefault": true, "showMainDetail": false, "cartCount": 0 } },
     "viewCoupons": { "label": "看优惠", "overlay": "coupons" },
     "skuSelect": { "label": "加购/规格面板", "overlay": "skuSelect" },
     "addSuccess": { "label": "加购成功弹窗", "overlay": "addSuccess" },

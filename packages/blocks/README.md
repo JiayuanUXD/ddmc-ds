@@ -143,3 +143,7 @@ CartFrequentPurchase：购物车我常买楼层，list筛选列表/grouped分组
 ## 支付结果页
 
 `PaymentResultContent`（draft）组合已有支付业务组件与通用猜你喜欢，使用二级页骨架。页面配置 `content/pages/payment-result/page.json` 默认普通用户，可通过页面状态切换为会员用户；积分、会员权益和翻牌券为审查示例数据。专题和入群复用原切图，不另行压缩。配置与交互限制见 `src/payment-result-content/rules.md`。
+
+## 商品详情默认态
+
+ProductQualityDetail（draft）呈现设计师提供的「有品质之爱」默认稿，页面状态为 quality，复用二级页骨架、加购栏与既有浮层。图层与交互限制见 src/product-quality-detail/rules.md。

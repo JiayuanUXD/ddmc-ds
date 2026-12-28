@@ -1,3 +1,4 @@
+import { demos as productQualityDetailDemos } from './product-quality-detail/product-quality-detail.demos.js'
 import { demoBlockContext } from './define.js'
 import { frenzyMindPriceBlock } from './frenzy-mind-price/index.js'
 import { demos as frenzyMindPriceDemos } from './frenzy-mind-price/frenzy-mind-price.demos.js'
@@ -430,7 +431,7 @@ export const demos: Record<string, Demo[]> = {
   SearchHeader:searchHeaderDemos,
   SearchContent:searchContentDemos,
   SearchTemplate:searchTemplateDemos,
-  ProductQualityDetail: [{name:"default",label:"品质之爱",render:() => productQualityDetailBlock.render({}, demoBlockContext("qualityDetail"))}],
+  ProductQualityDetail: productQualityDetailDemos,
   ProductGallery: productGalleryDemos,
   ProductSummary: productSummaryDemos,
   PromoBar: promoBarDemos,

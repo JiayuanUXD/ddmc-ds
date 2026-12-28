@@ -167,11 +167,11 @@ describe('导出 product-detail（单文件 HTML）', () => {
     expect(result.iconCount).toBeLessThan(60)
   })
 
-  it('能找到商品图区块 [data-ddmc-block="ProductGallery"]', async () => {
+  it('能找到品质之爱默认详情区块 [data-ddmc-block="ProductQualityDetail"]', async () => {
     const page = await browser.newPage()
     try {
       await page.goto(fileUrl)
-      const gallery = page.locator('[data-ddmc-block="ProductGallery"]')
+      const gallery = page.locator('[data-ddmc-block="ProductQualityDetail"]')
       await gallery.waitFor({ state: 'visible' })
       expect(await gallery.count()).toBeGreaterThan(0)
     } finally {
@@ -541,7 +541,7 @@ describe('导出 product-detail（单文件 HTML）', () => {
     const page = await browser.newPage()
     try {
       await page.goto(fileUrl)
-      await page.locator('[data-ddmc-block="ProductGallery"]').waitFor({ state: 'visible' })
+      await page.locator('[data-ddmc-block="ProductQualityDetail"]').waitFor({ state: 'visible' })
       expect(await countMissingIcons(page)).toBe(0)
     } finally {
       await page.close()
