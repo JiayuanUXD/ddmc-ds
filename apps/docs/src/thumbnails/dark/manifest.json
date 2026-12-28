@@ -569,6 +569,11 @@
     "height": 250,
     "fillsScreen": false
   },
+  "ProductQualityDetail": {
+    "width": 390,
+    "height": 4597,
+    "fillsScreen": false
+  },
   "ProductSummary": {
     "width": 372,
     "height": 345,

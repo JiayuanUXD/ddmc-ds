@@ -1,3 +1,5 @@
+import { demos as productQualityDetailDemos } from './product-quality-detail/product-quality-detail.demos.js'
+import { demoBlockContext } from './define.js'
 import { frenzyMindPriceBlock } from './frenzy-mind-price/index.js'
 import { demos as frenzyMindPriceDemos } from './frenzy-mind-price/frenzy-mind-price.demos.js'
 import { frenzyFlashSaleBlock } from './frenzy-flash-sale/index.js'
@@ -23,6 +25,7 @@ import { demos as couponListDemos } from './coupon-list/coupon-list.demos.js'
 import type { Block, Template } from './define.js'
 import { priceEstimateBlock } from './price-estimate/index.js'
 import { demos as priceEstimateDemos } from './price-estimate/price-estimate.demos.js'
+import { productQualityDetailBlock } from './product-quality-detail/index.js'
 import { productGalleryBlock } from './product-gallery/index.js'
 import { demos as productGalleryDemos } from './product-gallery/product-gallery.demos.js'
 import { productSummaryBlock } from './product-summary/index.js'
@@ -218,6 +221,7 @@ export {
   frenzyMindPriceBlock,
   frenzyFlashSaleBlock,
   cartFrequentPurchaseBlock,
+  productQualityDetailBlock,
   productGalleryBlock,
   productSummaryBlock,
   promoBarBlock,
@@ -312,6 +316,7 @@ export const blocks: Record<string, Block<any>> = {
   PaymentResultContent: paymentResultContentBlock,
   SearchHeader: searchHeaderBlock,
   SearchContent: searchContentBlock,
+  ProductQualityDetail: productQualityDetailBlock,
   ProductGallery: productGalleryBlock,
   ProductSummary: productSummaryBlock,
   PromoBar: promoBarBlock,
@@ -426,6 +431,7 @@ export const demos: Record<string, Demo[]> = {
   SearchHeader:searchHeaderDemos,
   SearchContent:searchContentDemos,
   SearchTemplate:searchTemplateDemos,
+  ProductQualityDetail: productQualityDetailDemos,
   ProductGallery: productGalleryDemos,
   ProductSummary: productSummaryDemos,
   PromoBar: promoBarDemos,

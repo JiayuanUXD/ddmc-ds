@@ -102,6 +102,7 @@ import { supermarketFloatingDef } from './supermarket-floating/supermarket-float
 import { draftBlockContract } from './draft-block/draft-block.contract.js'
 import { dialogDef } from './templates/dialog/dialog.contract.js'
 import { priceEstimateDef } from './price-estimate/price-estimate.contract.js'
+import { productQualityDetailDef } from './product-quality-detail/product-quality-detail.contract.js'
 import { productGalleryDef } from './product-gallery/product-gallery.contract.js'
 import { productSummaryDef } from './product-summary/product-summary.contract.js'
 import { productWaterfallDef } from './product-waterfall/product-waterfall.contract.js'
@@ -234,6 +235,7 @@ export const blockContracts: Record<string, BlockContract<ZodRawShape>> = {
   PaymentResultContent: defineBlockContract(paymentResultContentDef),
   SearchHeader: defineBlockContract(searchHeaderDef),
   SearchContent: defineBlockContract(searchContentDef),
+  ProductQualityDetail: defineBlockContract(productQualityDetailDef),
   ProductGallery: productGalleryContract,
   ProductSummary: productSummaryContract,
   PromoBar: promoBarContract,
