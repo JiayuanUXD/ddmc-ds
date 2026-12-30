@@ -10,6 +10,24 @@
       "ref": "packages/tokens/README.md"
     },
     {
+      "id": "exception.dingdong-features-legacy-type",
+      "phase": 2,
+      "kind": "exception",
+      "title": "首页特色专区历史排版与现行 Figma 排版的差异",
+      "summary": "旧源码普查的活动入口使用 PingFang SC Regular，瓷片标题使用 Source Han Serif CN Bold。复核 Figma AJikPirZmrpaP59L6Gqhnn 22716:25478、22716:25520 后，已分别由 dingdong-features.activity-button-text（方正兰亭圆体 Regular）与 dingdong-features.tile-label-text（Source Han Serif CN Heavy）替代。旧取值两次出现无法再精确命中。建议接受历史差异例外，由设计负责人本人确认后重算覆盖率。",
+      "ref": "packages/tokens/src/component/dingdong-features.json",
+      "values": [
+        {
+          "group": "typography",
+          "key": "PingFang SC|400|11|11|0"
+        },
+        {
+          "group": "typography",
+          "key": "Source Han Serif CN|700|12|14|0"
+        }
+      ]
+    },
+    {
       "id": "rules.deprecationFlow",
       "phase": 2,
       "kind": "rule",

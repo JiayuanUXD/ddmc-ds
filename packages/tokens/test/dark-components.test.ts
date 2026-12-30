@@ -69,6 +69,9 @@ const SEMANTIC_REPOINT: Record<string, string | string[]> = {
 
 /** 白天取值在对照表里有、夜间却没照那一行取的组件值：源文件写 darkSpecOverride（被偏离的那一行），治理项单独点出 */
 const SPEC_OVERRIDES: Record<string, string> = {
+  // 品质之爱原稿明确未支持暗黑模式，深度浮球固定浅色描边。
+  'quality-channel-feed.depth-border': '#CCCCCC → #515151',
+  'quality-product-card.reason-text-shade': '#000000 → #FFFFFF',
   'search-field.overlay-input-bg':'#FFFFFF → #1F1F1F',
   'search-field.overlay-term-bg':'#B3B3B3 → #5C5C5C',
   'search-header.light-ink':'#1A1A1A → #F9F9F9',
@@ -138,6 +141,7 @@ const PAYMENT_ADDED: Record<string, unknown> = {
 /** D3（运行时）新增的颜色类组件值：D2 之前没有，不在 fixtures/component-colors-light.json 里，浅色解析值单独钉住 */
 const SEARCH_APPEARANCE_ADDED: Record<string, unknown> = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/search-appearance-colors-light.json'), 'utf8')).values
 const SEARCH_ADDED: Record<string, unknown> = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/search-colors-light.json'), 'utf8')).values
+const QUALITY_LOVE_ADDED = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/quality-love-colors-light.json'), 'utf8')) as Record<string, unknown>
 const HOME_COUPON_ADDED = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/home-coupon-modal-colors-light.json'), 'utf8')) as Record<string, unknown>
 const COUPON_ADDED = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/coupon-colors-light.json'), 'utf8')) as Record<string, unknown>
 const CART_ADDED = JSON.parse(readFileSync(join(PKG_ROOT, 'test/fixtures/cart-colors-light.json'), 'utf8')) as Record<string, unknown>
@@ -366,7 +370,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
     expect(colorLike.filter((p) => !COLOR_TYPES.has(lightLeaves.get(p)!.leaf.$type ?? ''))).toEqual(['keyboard.key-shadow', 'switch.thumb-shadow'])
   })
 
-  it('颜色类组件值共307个（含绿卡9个）：旧快照保持不变，购物车23个、普通搜索12个、搜索氛围5个、支付结果11个、优惠券10个、首页券弹窗6个、疯抢19个与超市5个浅色取值有独立快照', () => {
+  it('颜色类组件值共323个（含绿卡9个、品质之爱16个）：旧快照保持不变，购物车23个、普通搜索12个、搜索氛围5个、支付结果11个、优惠券10个、首页券弹窗6个、疯抢19个与超市5个浅色取值有独立快照', () => {
     const greenCard = {
     "green-card-benefits.boost": [
         {
@@ -456,9 +460,9 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
         }
     ]
 }
-    const added: Record<string, unknown> = { ...greenCard, ...SEARCH_APPEARANCE_ADDED, ...PAYMENT_ADDED, ...SEARCH_ADDED, ...CART_ADDED, ...COUPON_ADDED, ...HOME_COUPON_ADDED, ...FRENZY_ADDED, ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED, ...SUPERMARKET_ADDED, 'sheet.scrollbar-color': '#B3B3B3', 'cart-button.fill': '#01C435' }
+    const added: Record<string, unknown> = { ...QUALITY_LOVE_ADDED, ...greenCard, ...SEARCH_APPEARANCE_ADDED, ...PAYMENT_ADDED, ...SEARCH_ADDED, ...CART_ADDED, ...COUPON_ADDED, ...HOME_COUPON_ADDED, ...FRENZY_ADDED, ...D3_ADDED, ...D4_ADDED, ...DECIDED_ADDED, ...TEMPLATE_SCRIM_ADDED, ...NOTICE_IMPORTANT_ADDED, ...SUPERMARKET_ADDED, 'sheet.scrollbar-color': '#B3B3B3', 'cart-button.fill': '#01C435' }
     // 删除购物车独立款，禁用色复用 cart-button.disabled-fill，颜色组件值相应减少一条。
-    expect(colorLike).toHaveLength(307)
+    expect(colorLike).toHaveLength(323)
     expect(colorLike).toEqual([...Object.keys(fixture.values), ...Object.keys(added)].sort())
     for (const p of colorLike) expect(lightOf(byPath.get(p)!), p).toEqual(p in added ? added[p] : fixture.values[p])
   })
@@ -495,7 +499,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
   })
 
   it('<组件>.dark.json 写颜色与登记的搜索图片显隐模式：路径在同名浅色源文件里有、类型一致；渐变色标个数与位置不变，阴影除颜色外不变', () => {
-    expect(darkLeaves.size).toBe(307 - Object.keys(SEMANTIC_REPOINT).length + 2)
+    expect(darkLeaves.size).toBe(323 - Object.keys(SEMANTIC_REPOINT).length + 2)
     for (const [p, { leaf, file }] of darkLeaves) {
       const light = lightLeaves.get(p)
       expect(light, `${file} 里的 ${p} 在浅色源文件里没有`).toBeDefined()
@@ -534,7 +538,7 @@ describe('组件值的暗色取值：守卫（每个颜色类组件值都有着�
 })
 
 describe('组件值的暗色取值：依据（darkBasis）', () => {
-  it('每条都标暂定与合法暗色依据：spec 9、design 85、rule 105、unresolved 88', () => {
+  it('每条都标暂定与合法暗色依据：spec 9、design 85、rule 121、unresolved 88', () => {
     const count: Record<string, number> = {}
     for (const [p, { leaf }] of darkLeaves) {
       const ext = leaf.$extensions?.['com.ddmc']
@@ -542,7 +546,7 @@ describe('组件值的暗色取值：依据（darkBasis）', () => {
       expect(ext?.provisional, p).toBe(true)
       count[ext!.darkBasis!] = (count[ext!.darkBasis!] ?? 0) + 1
     }
-    expect(count).toEqual({ spec: 9, design: 85, rule: 105, unresolved: 88 })
+    expect(count).toEqual({ spec: 9, design: 85, rule: 121, unresolved: 88 })
   })
 
   it('对照表（spec）：浅色解析值的每个颜色都在对照表里，夜间解析值就是对照表的夜间值，说明写对照表出处与这一行', () => {
@@ -575,7 +579,7 @@ describe('组件值的暗色取值：依据（darkBasis）', () => {
     }
   })
 
-  it('白天取值在对照表里、夜间又没照那一行取的，写 darkSpecOverride（被偏离的那一行）；名单包含新增购物车后的25条（历史D2 14条，D4 6 条，2026-10-14 金色标签描边 3 条、分割线 2 条不再偏离，裁定后底部导航上边线 1 条；2026-10-28 去掉状态栏灵动岛背景减 1 条），其余不写', () => {
+  it('白天取值在对照表里、夜间又没照那一行取的，写 darkSpecOverride（被偏离的那一行）；名单包含明确登记的偏离项（历史D2 14条，D4 6 条，2026-10-14 金色标签描边 3 条、分割线 2 条不再偏离，裁定后底部导航上边线 1 条；2026-10-28 去掉状态栏灵动岛背景减 1 条），其余不写', () => {
     const overrides: Record<string, string> = {}
     for (const [p, { leaf }] of darkLeaves) {
       const o = leaf.$extensions?.['com.ddmc']?.darkSpecOverride
@@ -661,7 +665,7 @@ describe('组件值的暗色取值：底与字的夜间对比度（评审 I1）'
 })
 
 describe('组件值的暗色取值：处理方式计数与产物', () => {
-  it('处理方式：语义引用22、新增夜间值74、夜间不变123、待确认88', () => {
+  it('处理方式：语义引用22、新增夜间值74、夜间不变139、待确认88', () => {
     const kinds = { 改引用语义: 0, 新增夜间取值: 0, 夜间不变: 0, 待确认: 0 }
     for (const p of colorLike) {
       if (!darkLeaves.has(p)) kinds.改引用语义++
@@ -669,7 +673,7 @@ describe('组件值的暗色取值：处理方式计数与产物', () => {
       else if (JSON.stringify(darkOf(byPath.get(p)!)) === JSON.stringify(lightOf(byPath.get(p)!))) kinds.夜间不变++
       else kinds.新增夜间取值++
     }
-    expect(kinds).toEqual({ 改引用语义: 22, 新增夜间取值: 74, 夜间不变: 123, 待确认: 88 })
+    expect(kinds).toEqual({ 改引用语义: 22, 新增夜间取值: 74, 夜间不变: 139, 待确认: 88 })
   })
 
   it('142个夜间取值变化的组件值进入显式浅深色CSS块，不变的值不重复生成', () => {

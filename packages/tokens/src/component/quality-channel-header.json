@@ -1,0 +1,232 @@
+{
+  "quality-channel-header": {
+    "height": {
+      "$type": "dimension",
+      "$value": "173px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿顶部区域高173px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·顶部区域高",
+          "provisional": true
+        }
+      }
+    },
+    "photo-height": {
+      "$type": "dimension",
+      "$value": "167px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿头部图高167px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·头部图高",
+          "provisional": true
+        }
+      }
+    },
+    "title-width": {
+      "$type": "dimension",
+      "$value": "214px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿品牌标题宽214px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·品牌标题宽",
+          "provisional": true
+        }
+      }
+    },
+    "topic-row-height": {
+      "$type": "dimension",
+      "$value": "78px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿一级导航区域高78px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·一级导航区域高",
+          "provisional": true
+        }
+      }
+    },
+    "topic-width": {
+      "$type": "dimension",
+      "$value": "54px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿未选导航宽54px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·未选导航宽",
+          "provisional": true
+        }
+      }
+    },
+    "topic-height": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿未选导航高60px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·未选导航高",
+          "provisional": true
+        }
+      }
+    },
+    "topic-active-width": {
+      "$type": "dimension",
+      "$value": "66px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿选中导航宽66px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·选中导航宽",
+          "provisional": true
+        }
+      }
+    },
+    "topic-icon-size": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿未选导航图标40px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·未选导航图标",
+          "provisional": true
+        }
+      }
+    },
+    "topic-active-icon-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿选中导航图标48px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·选中导航图标",
+          "provisional": true
+        }
+      }
+    },
+    "background": {
+      "$type": "color",
+      "$value": "#0D5234",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿频道背景#0D5234。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·频道背景",
+          "provisional": true
+        }
+      }
+    },
+    "search-bg": {
+      "$type": "color",
+      "$value": "#FFFFFF59",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿搜索胶囊底#FFFFFF59。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·搜索胶囊底",
+          "provisional": true
+        }
+      }
+    },
+    "photo-mask": {
+      "$type": "color",
+      "$value": "#0000004D",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿头图黑色遮罩#0000004D。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·头图黑色遮罩",
+          "provisional": true
+        }
+      }
+    },
+    "topic-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#FFF6BF",
+          "position": 0.081942
+        },
+        {
+          "color": "#FFFCEA",
+          "position": 0.46957
+        },
+        {
+          "color": "#D1FFCF",
+          "position": 0.99804
+        }
+      ],
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿未选主题渐变，按色标复原。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·未选主题渐变",
+          "provisional": true,
+          "angle": 141.62636
+        }
+      }
+    },
+    "topic-highlight": {
+      "$type": "color",
+      "$value": "#FFFFFF80",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿未选主题内高光#FFFFFF80。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·未选主题内高光",
+          "provisional": true
+        }
+      }
+    },
+    "status-time-width": {
+      "$type": "dimension",
+      "$value": "96px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2120，时间区中心 x48，按 96px 参考宽度布局。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·状态栏时间区宽",
+          "provisional": true
+        }
+      }
+    },
+    "status-time-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "15px",
+        "lineHeight": "21px",
+        "fontWeight": "{font.weight.semibold}"
+      },
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2120，时间用苹方 Semibold 15px、21px 文本行高。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·状态栏时间字",
+          "provisional": true
+        }
+      }
+    },
+    "status-time-spacing": {
+      "$type": "dimension",
+      "$value": "-0.3px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2120，原稿时间字间距 -0.3px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·状态栏时间字间距",
+          "provisional": true
+        }
+      }
+    },
+    "compact-height": {
+      "$type": "dimension",
+      "$value": "132px",
+      "$description": "用户提供的上滑后截图比例，状态栏44px、搜索导航42px、频道标签46px，合计132px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·折叠页头高",
+          "provisional": true
+        }
+      }
+    },
+    "search-button-bg": {
+      "$type": "color",
+      "$value": "{color.member-green.500}",
+      "$description": "用户提供的上滑后截图，搜索按钮纯绿#208F46，复用色板#218F47，红蓝各相差1，色差小于2。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·搜索按钮底色",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

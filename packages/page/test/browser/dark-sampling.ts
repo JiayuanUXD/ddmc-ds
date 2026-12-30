@@ -138,11 +138,11 @@ function sourceAt(clientX: number, clientY: number): { kind: 'image' | 'css' | '
   try {
     for (const element of document.elementsFromPoint(clientX, clientY)) {
       if (OVERLAY_PARTS.has(element.getAttribute('data-part') ?? '')) continue
-      // 用户已确认只保留浅色的搜索促销卡、新品标签、榜单商品图补白与支付结果内容；其余白色CSS仍判残留。
+      // 用户确认的浅色业务与原稿明确未支持暗黑模式的品质之爱。其余白色 CSS 仍判残留。
       const fixedLight = element.closest('[data-ddmc-theme-support="light-only"][data-theme="light"]')
       const component = fixedLight?.closest('[data-ddmc-component]')?.getAttribute('data-ddmc-component')
       const block = fixedLight?.closest('[data-ddmc-block]')?.getAttribute('data-ddmc-block')
-      if (fixedLight && (['SearchPromotionCard', 'TitleTag', 'SearchRankingCard', 'CouponCard'].includes(component ?? '') || block === 'PaymentResultContent')) return { kind: 'business', element }
+      if (fixedLight && (['SearchPromotionCard', 'TitleTag', 'SearchRankingCard', 'CouponCard'].includes(component ?? '') || ['PaymentResultContent', 'QualityChannelHeader', 'QualityChannelFeed'].includes(block ?? ''))) return { kind: 'business', element }
       if (element instanceof HTMLImageElement || element instanceof HTMLCanvasElement || element instanceof HTMLVideoElement || element instanceof SVGElement) {
         return { kind: 'image', element }
       }

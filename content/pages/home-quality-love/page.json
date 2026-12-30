@@ -123,7 +123,8 @@
         },
         "on": {
           "topicSelect": [
-            { "action": "set", "var": "activeTopicId", "value": { "$event": "id" } }
+            { "action": "set", "var": "activeTopicId", "value": { "$event": "id" } },
+            { "action": "set", "var": "activeCategoryId", "value": "rec" }
           ]
         }
       },
@@ -133,7 +134,10 @@
         "props": {
           "activeCategoryId": { "$var": "activeCategoryId" },
           "categories": { "$mock": "quality-love.categories" },
-          "products": { "$mock": "quality-love.products" }
+          "products": { "$mock": "quality-love.products" },
+          "activeTopicId": { "$var": "activeTopicId" },
+          "collections": { "$mock": "quality-love.views" },
+          "showDepth": true
         },
         "on": {
           "categorySelect": [
@@ -156,14 +160,17 @@
           "scrolled": true,
           "deliveryText": "可约09:30配送",
           "hotword": "母亲节鲜花"
+        },
+        "qualityChannelHeader": {
+          "collapsed": true
         }
       }
     },
-    "seafood": {
-      "label": "水产海鲜",
+    "all": {
+      "label": "无二级分类",
       "vars": {
-        "activeTopicId": "organic",
-        "activeCategoryId": "seafood"
+        "activeTopicId": "rec",
+        "activeCategoryId": "rec"
       }
     }
   }

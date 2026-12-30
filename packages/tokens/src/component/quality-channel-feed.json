@@ -1,0 +1,92 @@
+{
+  "quality-channel-feed": {
+    "sidebar-width": {
+      "$type": "dimension",
+      "$value": "50px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿二级导航宽50px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·二级导航宽",
+          "provisional": true
+        }
+      }
+    },
+    "sidebar-item-height": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿二级导航高48px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·二级导航高",
+          "provisional": true
+        }
+      }
+    },
+    "min-height": {
+      "$type": "dimension",
+      "$value": "671px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿内容区最小高度671px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·内容区最小高度",
+          "provisional": true
+        }
+      }
+    },
+    "depth-bottom": {
+      "$type": "dimension",
+      "$value": "46px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿深度浮球底部距离46px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·深度浮球底部距离",
+          "provisional": true
+        }
+      }
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "#9AFF3C",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿二级选中文字及标记#9AFF3C。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·二级选中文字及标记",
+          "provisional": true
+        }
+      }
+    },
+    "selected-bg": {
+      "$type": "color",
+      "$value": "#FFFFFF1A",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿二级选中底色#FFFFFF1A。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·二级选中底色",
+          "provisional": true
+        }
+      }
+    },
+    "depth-bg": {
+      "$type": "color",
+      "$value": "#FFFFFFED",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2208，原稿深度浮球白色填充透明度 93%（#FFFFFFED）。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·深度浮球底色",
+          "provisional": true
+        }
+      }
+    },
+    "depth-border": {
+      "$type": "color",
+      "$value": "#CCCCCC",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿深度浮球描边#CCCCCC。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·深度浮球描边",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

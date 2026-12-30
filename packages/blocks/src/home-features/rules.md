@@ -33,4 +33,8 @@
 
 ## 触控热区
 
-「天天赢免单」视觉高 18px、宽 71px。它和下面的功能胶囊只隔 `space.8`，纵向扩到 44px 会压到胶囊（CONVENTIONS §8.3），所以不挂 `hit-area-*`。横向已经超过 44px。
+「天天赢免单」视觉高 18px、宽约 67px。它和下面的功能胶囊只隔 `space.8`，纵向扩到 44px 会压到胶囊（CONVENTIONS §8.3），所以不挂 `hit-area-*`。横向已经超过 44px。
+
+首页品牌标题与特色瓷片可通过 titlePress、tilePress 接入品质之爱频道（quality-love）；活动入口独立绑定。
+
+组件预览复用 DingdongFeatures 的三种独立元素示例，整排特色专区与入口交互在首页页面预览中展示。

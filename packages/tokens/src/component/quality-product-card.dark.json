@@ -1,0 +1,77 @@
+{
+  "quality-product-card": {
+    "reason-green": {
+      "$type": "color",
+      "$value": "#9AFF3C",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿有机卖点强调#9AFF3C。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·有机卖点强调",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "reason-cyan": {
+      "$type": "color",
+      "$value": "#44FFFF",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿夏日卖点强调#44FFFF。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·夏日卖点强调",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "reason-yellow": {
+      "$type": "color",
+      "$value": "#FFFF67",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿寻味卖点强调#FFFF67。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·寻味卖点强调",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "reason-text-shade": {
+      "$type": "color",
+      "$value": "{color.neutral.1000}",
+      "$description": "用户提供的颜色拆解规则，推荐理由标题色由主色20%与纯黑#000000 80%混合。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·推荐理由标题混色基底",
+          "provisional": true,
+          "darkBasis": "rule",
+          "darkSpecOverride": "#000000 → #FFFFFF"
+        }
+      }
+    },
+    "comment-bg": {
+      "$type": "color",
+      "$value": "#00000080",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿口碑气泡底#00000080。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·口碑气泡底",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    },
+    "recipe-label": {
+      "$type": "color",
+      "$value": "#FFECBE",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿菜谱标签字#FFECBE。 夜间不变，依据 Figma lcSmcl6cIywyLdfegvwEhl 1352:7081 暂无暗黑模式的规则，品质之爱业务区域固定浅色。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·菜谱标签字",
+          "provisional": true,
+          "darkBasis": "rule"
+        }
+      }
+    }
+  }
+}

@@ -8,9 +8,10 @@
 // 「状态」下拉框用文档站共用的 DocsSelect（设计负责人 2026-10-14「下拉框的样式修复一下」，原来是浏览器自带外观的原生 <select>）。
 import { vars } from '@ddmc-ds/tokens'
 import { DeviceShell } from '@ddmc-ds/ui/device-shell'
-import { useParams, useSearchParams } from 'react-router'
+import { Link, useParams, useSearchParams } from 'react-router'
 import { DocsSelect } from '../../controls/DocsSelect.js'
 import { findPage } from '../../data/content.js'
+import { findContract } from '../../data/contracts.js'
 import { pagePreviewSrc } from '../../preview/page-preview-src.js'
 
 export function PagePreview() {
@@ -37,6 +38,17 @@ export function PagePreview() {
         </p>
       </header>
 
+      {id === 'quality-love' && (
+        <nav aria-label="品质之爱组件预览" className="flex flex-wrap items-center gap-8">
+          <span className="type-standard-12 docs-fg-muted">组件预览</span>
+          <Link to="/pages/home" className="docs-link-chip docs-text-label">首页特色专区</Link>
+          {['DingdongFeatures', 'QualityChannelHeader', 'QualityProductCard', 'QualityChannelFeed'].map(name => (
+            <Link key={name} to={`/components/${name}`} className="docs-link-chip docs-text-label">
+              {findContract(name)?.label ?? name}
+            </Link>
+          ))}
+        </nav>
+      )}
       <label className="flex w-fit items-center gap-8">
         <span className="type-standard-12 docs-fg-muted">状态</span>
         <DocsSelect value={stateName} onChange={(e) => {

@@ -59,8 +59,12 @@ describe('组件目录：每个状态都有一个同名示例（契约 v2 需求
   }
 })
 
+// 品质之爱组件页展示静态样式，实际入口、商品操作由页面和专门的交互测试覆盖。
+const STATIC_PREVIEW_COMPONENTS = new Set(['DingdongFeatures', 'QualityProductCard'])
+
 describe('组件目录：回调组件的示例传了回调（阶段 1 已有约定，契约 v2 需求 4）', () => {
   for (const contract of contracts) {
+    if (STATIC_PREVIEW_COMPONENTS.has(contract.name)) continue
     for (const callback of contract.callbacks ?? []) {
       it(`${contract.name} 的回调 "${callback.name}" 至少被一个示例传入`, () => {
         const list = demos[contract.name] ?? []
@@ -70,6 +74,16 @@ describe('组件目录：回调组件的示例传了回调（阶段 1 已有约�
           passedCallbacks.has(callback.name),
           `${contract.name} 的全部示例都没有传入回调 "${callback.name}"；应至少有一个示例演示这个回调的可交互效果`,
         ).toBe(true)
+      })
+    }
+  }
+})
+
+describe('品质之爱目录：静态示例无可点击按钮', () => {
+  for (const name of STATIC_PREVIEW_COMPONENTS) {
+    for (const demo of demos[name] ?? []) {
+      it(`${name} 的示例 "${demo.name}"`, () => {
+        expect(renderToStaticMarkup(demo.render())).not.toContain('<button')
       })
     }
   }
