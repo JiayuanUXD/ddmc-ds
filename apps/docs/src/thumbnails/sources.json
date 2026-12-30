@@ -939,16 +939,16 @@
       "demo": "default",
       "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/green-card-benefits-default-chromium-darwin.png",
       "demoHash": "1ad1ee690c96bed4e7dd71d70fd7d0bcb179c279d6c1373c166dacb161652f7b",
-      "baselineHash": "7e52eb0aa464abdf2c2b3dd111d12546e7a60641ebe1ea713fed6cb7a3c5d077",
+      "baselineHash": "68bba5d3fc18d9622bb00ec4bf3499f87cc7cafd519afa034e46be18687cb9d1",
       "pixelWidth": 73,
       "pixelHeight": 594,
-      "webpHash": "8e5d6c21ea5c479b6f07e1ceb91823ff506eaf52734918b4600d9d90e14797e2",
+      "webpHash": "d5fa38498c04e717dd1243a9460d69baeb6400fdc7eb9b1d92d7c23e491f5e11",
       "dark": {
         "baseline": "packages/blocks/test/browser/__screenshots__/blocks.test.tsx/green-card-benefits-default-dark-chromium-darwin.png",
-        "baselineHash": "9bbe332859b19950aee3be4c785fbe7ad232a0da50d752bdcd3d2d0cfbd8642c",
+        "baselineHash": "57019e3ddf56480adc0a9b3627f7422871a4140442dc76134b4e26901a5270d5",
         "pixelWidth": 73,
         "pixelHeight": 594,
-        "webpHash": "c98f006af4cc5595d82c97f1e4b270848fb7b4eb7909f43968523bb6e007aa53"
+        "webpHash": "43826d40495703d42428a20ee1930689fee0a88cc746627f7f4c6362bcee4d9e"
       }
     },
     "GreenCardHeader": {
