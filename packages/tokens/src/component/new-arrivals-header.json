@@ -1,0 +1,58 @@
+{
+  "new-arrivals-header": {
+    "hero-card-width": {
+      "$type": "dimension",
+      "$value": "258px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新品页头·主推卡片宽",
+          "provisional": true
+        }
+      },
+      "$description": "首页新品频道顶部横向主推卡宽度 258px（Figma AJikPirZmrpaP59L6Gqhnn 28009:32345），让第二张主推卡自然露出一角。"
+    },
+    "hero-image-height": {
+      "$type": "dimension",
+      "$value": "153px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新品页头·主推图高",
+          "provisional": true
+        }
+      },
+      "$description": "首页新品频道顶部横向主推卡配图高度 153px（Figma AJikPirZmrpaP59L6Gqhnn 28009:32345）。"
+    },
+    "hero-body-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.bg.card}",
+          "position": 0.31
+        },
+        {
+          "color": "#DBFFB7",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新品页头·主推信息区渐变",
+          "provisional": true,
+          "angle": 180
+        }
+      },
+      "$description": "首页新品频道顶部主推卡下半部由白色过渡到浅青绿（#DBFFB7）的垂直渐变（Figma AJikPirZmrpaP59L6Gqhnn 28009:32351）。"
+    },
+    "trial-item-width": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新品页头·试吃商品列宽",
+          "provisional": true
+        }
+      },
+      "$description": "首页新品频道「0元试吃」横滑商品项宽度与方图边长 80px（Figma AJikPirZmrpaP59L6Gqhnn 28009:32402）。"
+    }
+  }
+}

@@ -8,9 +8,10 @@
 
 > AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
 
-- 以为点页签后内容会自己切 → 只发 `tabChange`（`{ key }`），选中态由页面改 `activeTab`（默认 `new`）
+- 以为点页签后内容会自己切 → 只发 `tabChange`（`{ key }`），选中态由页面改 `activeTab`（默认 `new`）；二级筛选胶囊同理只发 `subFilterChange`（`{ key }`）
 - `heroAdd`、`trialApply` 的载荷是 `{ id }`；`back`、`sharePress`、`cartPress` 没有载荷
 - 不传 `title`、`trialSchedule` → 显示默认文案「新品·时令」「每周三、五上新」
+- 嵌入首页频道态（`embedded: true`）用于 `home-new-arrivals`，按首页频道稿展示 258px 宽主推横滑卡、棋盘绿底「0元试吃」横滑专区、带波浪线的三栏页签及二级筛选胶囊；上滑收起（`compact: true`）后仅保留三栏页签条
 
 ## 组件状态：draft
 

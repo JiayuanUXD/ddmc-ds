@@ -533,6 +533,10 @@
   --motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --nav-bar-height: 44px;
   --nav-bar-side-width: 125px;
+  --new-arrivals-header-hero-body-bg: linear-gradient(180deg, #FFFFFF 31%, #DBFFB7 100%);
+  --new-arrivals-header-hero-card-width: 258px;
+  --new-arrivals-header-hero-image-height: 153px;
+  --new-arrivals-header-trial-item-width: 80px;
   --notice-bar-action-text: 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;
   --notice-bar-bg-dark: #3C3C3C;
   --notice-bar-close-icon-inverse: rgba(255,255,255,0.6);
@@ -1249,6 +1253,7 @@
   --ingredient-nutrition-right-fade-gradient: linear-gradient(270deg, #272727 0%, rgba(39,39,39,0) 100%);
   --ingredient-nutrition-switcher-bg: #515151;
   --menu-divider: #515151;
+  --new-arrivals-header-hero-body-bg: linear-gradient(180deg, #1F1F1F 31%, #1F1F1F 100%);
   --notice-bar-important-text: #FFB51C;
   --notice-bar-white-neutral-text: #F9F9F9;
   --notification-bg-default: #1F1F1F;
@@ -1426,6 +1431,7 @@
     --ingredient-nutrition-right-fade-gradient: linear-gradient(270deg, #272727 0%, rgba(39,39,39,0) 100%);
     --ingredient-nutrition-switcher-bg: #515151;
     --menu-divider: #515151;
+    --new-arrivals-header-hero-body-bg: linear-gradient(180deg, #1F1F1F 31%, #1F1F1F 100%);
     --notice-bar-important-text: #FFB51C;
     --notice-bar-white-neutral-text: #F9F9F9;
     --notification-bg-default: #1F1F1F;
@@ -1603,6 +1609,7 @@
   --ingredient-nutrition-right-fade-gradient: linear-gradient(270deg, #FAFAFC 0%, rgba(250,250,252,0) 100%);
   --ingredient-nutrition-switcher-bg: #F8F8F9;
   --menu-divider: rgba(255, 255, 255, 0.2);
+  --new-arrivals-header-hero-body-bg: linear-gradient(180deg, #FFFFFF 31%, #DBFFB7 100%);
   --notice-bar-important-text: #8A650F;
   --notice-bar-white-neutral-text: #333333;
   --notification-bg-default: rgba(255,255,255,0.8);

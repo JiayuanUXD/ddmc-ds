@@ -11,7 +11,7 @@
         "$var": "activeTab"
       },
       "header": "none",
-      "heroImage": {
+      "pageBackgroundImage": {
         "$asset": "home-quality-love/hero-bg.jpg"
       },
       "showTabBar": true,
@@ -137,7 +137,7 @@
           "products": { "$mock": "quality-love.products" },
           "activeTopicId": { "$var": "activeTopicId" },
           "collections": { "$mock": "quality-love.views" },
-          "showDepth": true
+          "showDepth": false
         },
         "on": {
           "categorySelect": [

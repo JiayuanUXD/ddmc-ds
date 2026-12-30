@@ -165,9 +165,34 @@
         "id": "hero",
         "type": "SupermarketHero",
         "props": {
-          "slides": {
-            "$mock": "supermarket.hero.slides"
-          }
+          "variant": "banner",
+          "slides": [
+            {
+              "id": "gluhwein",
+              "background": { "$asset": "home-supermarket/channel-banner.jpg" },
+              "title": "叮咚超市 · 香料果香一瓶融，让暖意即刻上桌",
+              "image": { "$asset": "home-supermarket/channel-banner.jpg" },
+              "price": "38.76",
+              "unit": "/瓶"
+            },
+            {
+              "id": "melon",
+              "background": { "$asset": "supermarket/hero-melon.jpg" },
+              "title": "叮咚V5 HPP 鲜榨特小凤西瓜汁750ml",
+              "image": { "$asset": "supermarket/mini-melon.jpg" },
+              "price": "24.9",
+              "unit": "/份"
+            },
+            {
+              "id": "pomelo",
+              "background": { "$asset": "supermarket/hero-pomelo.jpg" },
+              "title": "叮咚V5金银花粉柚汁 柚子复合果汁饮料",
+              "image": { "$asset": "supermarket/mini-pomelo.jpg" },
+              "price": "19.9",
+              "unit": "/份",
+              "originPrice": "30.8"
+            }
+          ]
         },
         "visible": {
           "$var": "showIntro"
@@ -261,25 +286,6 @@
           ]
         }
       }
-    ],
-    "footer": [
-      {
-        "id": "floating",
-        "type": "SupermarketFloating",
-        "props": {
-          "couponImage": {
-            "$mock": "supermarket.floating.couponImage"
-          }
-        },
-        "on": {
-          "couponPress": [
-            {
-              "action": "navigate",
-              "to": "coupons"
-            }
-          ]
-        }
-      }
     ]
   },
   "states": {
@@ -298,9 +304,6 @@
         },
         "supermarketHeader": {
           "pinned": true
-        },
-        "floating": {
-          "backTopAlwaysVisible": true
         }
       }
     }

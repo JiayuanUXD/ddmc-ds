@@ -15,6 +15,7 @@ export const supermarketSlideSchema = z.object({
 
 export const supermarketHeroProps = z.object({
   slides: z.array(supermarketSlideSchema).min(1).meta({ label: '轮播内容', description: '一张氛围背景对应一张小商卡' }),
+  variant: z.enum(['default', 'banner']).optional().meta({ label: '样式', description: 'banner=首页频道紧凑横幅（不含底部悬浮小商卡）' }),
   autoplay: z.boolean().optional().default(true).meta({ label: '自动轮播', description: '系统开了「减弱动态效果」时不自动轮播' }),
   autoplayInterval: z.number().int().positive().optional().default(5000).meta({ label: '自动轮播间隔（毫秒）' }),
 })

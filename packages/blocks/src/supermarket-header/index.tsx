@@ -100,89 +100,135 @@ function SupermarketHeader({ title, subtitle, categories, activeCategory, active
           className={collapsed ? 'bg-card' : 'pointer-events-none'}
           style={{ visibility: collapsed ? 'visible' : 'hidden' }}
         >
-          {/* 页签按钮高 44（满足触控热区），上面多出的 8 叠进标题行的空白里，视觉行高仍是 36 */}
-          <div
-            ref={tabs}
-            role="group"
-            aria-label="一级分类"
-            className="relative flex overflow-x-auto"
-            style={{ scrollbarWidth: 'none', marginTop: embedded ? undefined : `calc(-1 * ${vars.space['8']})` }}
-          >
-            {categories.map((item) => {
-              const active = item.id === current?.id
-              return (
-                <OptionalPressable
-                  key={item.id}
-                  data-active={active}
-                  aria-pressed={active}
-                  onPress={
-                    onCategoryChange &&
-                    (() => {
-                      onCategoryChange({ id: item.id })
-                      alignFeed()
-                    })
-                  }
-                  className="relative shrink-0 flex items-center justify-center bg-transparent p-0 text-center"
-                  style={{ width: vars.supermarketHeader.tabWidth, height: vars.size['44'], paddingTop: vars.space['8'] }}
-                >
-                  <span className="type-header-14 text-primary whitespace-nowrap">{item.name}</span>
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      data-part="tab-indicator"
-                      className="absolute rounded-full"
-                      style={{
-                        bottom: vars.space['5'],
-                        left: `calc((100% - ${vars.supermarketHeader.tabIndicatorWidth}) / 2)`,
-                        width: vars.supermarketHeader.tabIndicatorWidth,
-                        height: vars.size['3'],
-                        backgroundColor: vars.supermarketHeader.tabIndicator,
-                      }}
-                    />
-                  )}
-                </OptionalPressable>
-              )
-            })}
-          </div>
-          <div
-            role="group"
-            aria-label="二级分类"
-            className="flex overflow-x-auto"
-            style={{ scrollbarWidth: 'none', paddingLeft: vars.space['9'], paddingRight: vars.space['9'], gap: vars.space['6'] }}
-          >
-            {subCategories.map((name) => {
-              const active = name === activeSub
-              return (
-                <OptionalPressable
-                  key={name}
-                  aria-pressed={active}
-                  onPress={
-                    onSubCategoryChange &&
-                    (() => {
-                      onSubCategoryChange({ name })
-                      alignFeed()
-                    })
-                  }
-                  className="shrink-0 flex items-center justify-center bg-transparent p-0 text-center"
-                  style={{ minWidth: vars.size['44'], height: vars.size['44'] }}
-                >
-                  <span
-                    className="type-standard-11 w-full rounded-3 whitespace-nowrap"
-                    style={{
-                      paddingLeft: vars.space['9'],
-                      paddingRight: vars.space['9'],
-                      paddingTop: vars.space['4'],
-                      paddingBottom: vars.space['4'],
-                      backgroundColor: active ? vars.supermarketHeader.chipActiveBg : vars.color.bg.page,
-                      color: active ? vars.supermarketHeader.chipActiveText : vars.color.text.primary,
-                    }}
+          {embedded ? (
+            <div
+              ref={tabs}
+              role="group"
+              aria-label="一级分类"
+              className="flex overflow-x-auto"
+              style={{ scrollbarWidth: 'none', paddingLeft: vars.space['9'], paddingRight: vars.space['9'], gap: vars.space['6'] }}
+            >
+              {categories.map((item) => {
+                const active = item.id === current?.id
+                return (
+                  <OptionalPressable
+                    key={item.id}
+                    data-active={active}
+                    aria-pressed={active}
+                    onPress={
+                      onCategoryChange &&
+                      (() => {
+                        onCategoryChange({ id: item.id })
+                        alignFeed()
+                      })
+                    }
+                    className="shrink-0 flex items-center justify-center bg-transparent p-0 text-center"
+                    style={{ minWidth: vars.size['44'], height: vars.size['44'] }}
                   >
-                    {name}
-                  </span>
-                </OptionalPressable>
-              )
-            })}
-          </div>
+                    <span
+                      className={`${active ? 'type-header-12' : 'type-standard-12'} w-full rounded-6 whitespace-nowrap`}
+                      style={{
+                        paddingLeft: vars.space['9'],
+                        paddingRight: vars.space['9'],
+                        paddingTop: vars.space['6'],
+                        paddingBottom: vars.space['6'],
+                        backgroundColor: active ? vars.supermarketHeader.chipActiveBg : vars.color.bg.page,
+                        color: active ? vars.supermarketHeader.chipActiveText : vars.color.text.primary,
+                      }}
+                    >
+                      {item.name}
+                    </span>
+                  </OptionalPressable>
+                )
+              })}
+            </div>
+          ) : (
+            <>
+              {/* 页签按钮高 44（满足触控热区），上面多出的 8 叠进标题行的空白里，视觉行高仍是 36 */}
+              <div
+                ref={tabs}
+                role="group"
+                aria-label="一级分类"
+                className="relative flex overflow-x-auto"
+                style={{ scrollbarWidth: 'none', marginTop: `calc(-1 * ${vars.space['8']})` }}
+              >
+                {categories.map((item) => {
+                  const active = item.id === current?.id
+                  return (
+                    <OptionalPressable
+                      key={item.id}
+                      data-active={active}
+                      aria-pressed={active}
+                      onPress={
+                        onCategoryChange &&
+                        (() => {
+                          onCategoryChange({ id: item.id })
+                          alignFeed()
+                        })
+                      }
+                      className="relative shrink-0 flex items-center justify-center bg-transparent p-0 text-center"
+                      style={{ width: vars.supermarketHeader.tabWidth, height: vars.size['44'], paddingTop: vars.space['8'] }}
+                    >
+                      <span className="type-header-14 text-primary whitespace-nowrap">{item.name}</span>
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          data-part="tab-indicator"
+                          className="absolute rounded-full"
+                          style={{
+                            bottom: vars.space['5'],
+                            left: `calc((100% - ${vars.supermarketHeader.tabIndicatorWidth}) / 2)`,
+                            width: vars.supermarketHeader.tabIndicatorWidth,
+                            height: vars.size['3'],
+                            backgroundColor: vars.supermarketHeader.tabIndicator,
+                          }}
+                        />
+                      )}
+                    </OptionalPressable>
+                  )
+                })}
+              </div>
+              <div
+                role="group"
+                aria-label="二级分类"
+                className="flex overflow-x-auto"
+                style={{ scrollbarWidth: 'none', paddingLeft: vars.space['9'], paddingRight: vars.space['9'], gap: vars.space['6'] }}
+              >
+                {subCategories.map((name) => {
+                  const active = name === activeSub
+                  return (
+                    <OptionalPressable
+                      key={name}
+                      aria-pressed={active}
+                      onPress={
+                        onSubCategoryChange &&
+                        (() => {
+                          onSubCategoryChange({ name })
+                          alignFeed()
+                        })
+                      }
+                      className="shrink-0 flex items-center justify-center bg-transparent p-0 text-center"
+                      style={{ minWidth: vars.size['44'], height: vars.size['44'] }}
+                    >
+                      <span
+                        className="type-standard-11 w-full rounded-3 whitespace-nowrap"
+                        style={{
+                          paddingLeft: vars.space['9'],
+                          paddingRight: vars.space['9'],
+                          paddingTop: vars.space['4'],
+                          paddingBottom: vars.space['4'],
+                          backgroundColor: active ? vars.supermarketHeader.chipActiveBg : vars.color.bg.page,
+                          color: active ? vars.supermarketHeader.chipActiveText : vars.color.text.primary,
+                        }}
+                      >
+                        {name}
+                      </span>
+                    </OptionalPressable>
+                  )
+                })}
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

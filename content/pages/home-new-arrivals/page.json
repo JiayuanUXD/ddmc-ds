@@ -44,6 +44,7 @@
     "activeTab": "home",
     "activeChannel": "newArrivals",
     "activeSubTab": "new",
+    "activeSubFilter": "recent",
     "cartCount": 3
   },
   "slots": {
@@ -118,10 +119,12 @@
         "props": {
           "title": "新品·时令",
           "embedded": true,
-          "heroItems": { "$mock": "new-arrivals.heroItems" },
-          "trialItems": { "$mock": "new-arrivals.trialItems" },
+          "heroItems": { "$mock": "home-new-arrivals.heroItems" },
+          "trialItems": { "$mock": "home-new-arrivals.trialItems" },
           "activeTab": { "$var": "activeSubTab" },
-          "tabs": { "$mock": "new-arrivals.tabs" }
+          "tabs": { "$mock": "home-new-arrivals.tabs" },
+          "subFilters": { "$mock": "home-new-arrivals.subFilters" },
+          "activeSubFilter": { "$var": "activeSubFilter" }
         },
         "on": {
           "heroAdd": [
@@ -134,6 +137,9 @@
           ],
           "tabChange": [
             { "action": "set", "var": "activeSubTab", "value": { "$event": "key" } }
+          ],
+          "subFilterChange": [
+            { "action": "set", "var": "activeSubFilter", "value": { "$event": "key" } }
           ]
         }
       },
@@ -141,7 +147,7 @@
         "id": "newArrivalsWaterfall",
         "type": "ProductWaterfall",
         "props": {
-          "products": { "$mock": "new-arrivals.products" }
+          "products": { "$mock": "home-new-arrivals.products" }
         },
         "on": {
           "cardPress": [{ "action": "navigate", "to": "product-detail" }],
@@ -168,7 +174,7 @@
       }
     },
     "season": {
-      "label": "11月正当时",
+      "label": "4月正当时",
       "vars": {
         "activeSubTab": "season"
       }

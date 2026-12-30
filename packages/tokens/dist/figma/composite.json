@@ -2372,6 +2372,52 @@
       }
     }
   },
+  "new-arrivals-header": {
+    "hero-body-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.bg.card}",
+          "position": 0.31
+        },
+        {
+          "color": "#DBFFB7",
+          "position": 1
+        }
+      ],
+      "$description": "首页新品频道顶部主推卡下半部由白色过渡到浅青绿（#DBFFB7）的垂直渐变（Figma AJikPirZmrpaP59L6Gqhnn 28009:32351）。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新品页头·主推信息区渐变",
+          "provisional": true,
+          "figmaPath": "new-arrivals-header/hero-body-bg",
+          "angle": 180,
+          "modes": {
+            "light": [
+              {
+                "color": "#FFFFFF",
+                "position": 0.31
+              },
+              {
+                "color": "#DBFFB7",
+                "position": 1
+              }
+            ],
+            "dark": [
+              {
+                "color": "#1F1F1F",
+                "position": 0.31
+              },
+              {
+                "color": "#1F1F1F",
+                "position": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "notice-bar": {
     "action-text": {
       "$type": "typography",

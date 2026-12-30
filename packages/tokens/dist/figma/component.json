@@ -3581,6 +3581,44 @@
       }
     }
   },
+  "new-arrivals-header": {
+    "hero-card-width": {
+      "$type": "dimension",
+      "$value": "258px",
+      "$description": "首页新品频道顶部横向主推卡宽度 258px（Figma AJikPirZmrpaP59L6Gqhnn 28009:32345），让第二张主推卡自然露出一角。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新品页头·主推卡片宽",
+          "provisional": true,
+          "figmaPath": "new-arrivals-header/hero-card-width"
+        }
+      }
+    },
+    "hero-image-height": {
+      "$type": "dimension",
+      "$value": "153px",
+      "$description": "首页新品频道顶部横向主推卡配图高度 153px（Figma AJikPirZmrpaP59L6Gqhnn 28009:32345）。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新品页头·主推图高",
+          "provisional": true,
+          "figmaPath": "new-arrivals-header/hero-image-height"
+        }
+      }
+    },
+    "trial-item-width": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$description": "首页新品频道「0元试吃」横滑商品项宽度与方图边长 80px（Figma AJikPirZmrpaP59L6Gqhnn 28009:32402）。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新品页头·试吃商品列宽",
+          "provisional": true,
+          "figmaPath": "new-arrivals-header/trial-item-width"
+        }
+      }
+    }
+  },
   "notice-bar": {
     "bg-dark": {
       "$type": "color",

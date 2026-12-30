@@ -8,7 +8,8 @@
 // 阶段 2 任务 7：id/state 都改从查询参数读，不再是 `/preview/page/:id` 路径参数 + `?state=` 混合
 // 的写法——原因见 PreviewComponent.tsx 顶部注释（独立构建入口，避开 Vitest 浏览器模式下
 // `React.lazy` 经全新页面导航时的 `wrapDynamicImport` 报错）。
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { PageView } from '@ddmc-ds/page'
 import { InDeviceShell } from '@ddmc-ds/ui/device-shell'
 import type { Issue } from '@ddmc-ds/page/core'
@@ -17,6 +18,57 @@ import { contentSource } from '../data/content-source.js'
 import { findPage } from '../data/content.js'
 import { pageRegistry } from '../data/demos.js'
 import { isInShell } from './page-preview-src.js'
+import './channel-transition.css'
+
+/** 首页改版频道顺序：两个页面都在此列表内切换时，按下标差决定左右滑动方向并启用平滑背景过渡 */
+const HOME_CHANNEL_ORDER = [
+  'home-v2',
+  'home-new-arrivals',
+  'home-supermarket',
+  'home-quality-love',
+  'home-ranking',
+  'home-fresh-weekly',
+] as const
+
+const CHANNEL_BG_ASSETS = [
+  'home-v2/hero-bg.svg',
+  'home-new-arrivals/hero-bg.svg',
+  'home-supermarket/hero-bg.svg',
+  'home-quality-love/hero-bg.jpg',
+] as const
+
+type ChannelDirection = 'channel-forward' | 'channel-backward'
+
+function isHomeChannel(pageId: string | null): boolean {
+  return Boolean(pageId && HOME_CHANNEL_ORDER.includes(pageId as (typeof HOME_CHANNEL_ORDER)[number]))
+}
+
+function channelDirection(from: string | null, to: string): ChannelDirection | null {
+  if (!from || from === to) return null
+  const fromIndex = HOME_CHANNEL_ORDER.indexOf(from as (typeof HOME_CHANNEL_ORDER)[number])
+  const toIndex = HOME_CHANNEL_ORDER.indexOf(to as (typeof HOME_CHANNEL_ORDER)[number])
+  if (fromIndex < 0 || toIndex < 0) return null
+  return toIndex > fromIndex ? 'channel-forward' : 'channel-backward'
+}
+
+/** 等新频道顶部背景图解码完成再让浏览器拍新快照，避免首切时背景闪白；超时兜底防止卡住过渡 */
+function waitForBackgroundReady(): Promise<void> {
+  const imgs = [...document.querySelectorAll<HTMLImageElement>('[data-part="page-background"] img, [data-part="hero-background"] img')]
+  const pending = imgs.filter((img) => !img.complete || img.naturalWidth === 0)
+  if (pending.length === 0) return Promise.resolve()
+  const decodeAll = Promise.all(
+    pending.map((img) =>
+      typeof img.decode === 'function'
+        ? img.decode().catch(() => {})
+        : new Promise<void>((resolve) => {
+            img.addEventListener('load', () => resolve(), { once: true })
+            img.addEventListener('error', () => resolve(), { once: true })
+          }),
+    ),
+  ).then(() => undefined)
+  const timeout = new Promise<void>((resolve) => window.setTimeout(resolve, 180))
+  return Promise.race([decodeAll, timeout])
+}
 
 function handleIssue(issue: Issue): void {
   // 页面配置在 content/ 里维护，预期不会触发；保留一个可见的兜底而不是静默吞掉运行时问题。
@@ -25,26 +77,115 @@ function handleIssue(issue: Issue): void {
 
 export function PreviewPage() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const urlId = searchParams.get('id')
+  const urlState = searchParams.get('state') ?? undefined
+  // 用本地同步状态驱动当前页面：React Router 的 setSearchParams 走内部 startTransition，
+  // 直接放进 document.startViewTransition 会偶发未及时提交导致过渡失效。
+  const [active, setActive] = useState<{ id: string | null; state: string | undefined }>({ id: urlId, state: urlState })
+  const lastUrlRef = useRef({ id: urlId, state: urlState })
   const navigationStack = useRef<string[]>([])
-  const id = searchParams.get('id')
-  const state = searchParams.get('state') ?? undefined
+  const activeTransitionRef = useRef<ViewTransition | null>(null)
+  const transitionSeq = useRef(0)
   const inShell = isInShell(searchParams)
+
+  // 外部改写 URL（父页切换页面或切换状态下拉框）时同步回本地状态
+  if (lastUrlRef.current.id !== urlId || lastUrlRef.current.state !== urlState) {
+    lastUrlRef.current = { id: urlId, state: urlState }
+    if (active.id !== urlId || active.state !== urlState) {
+      setActive({ id: urlId, state: urlState })
+    }
+  }
+
+  // 进入任一首页频道页后预加载其余频道的顶部背景，避免首次切换等待解码
+  useEffect(() => {
+    if (!isHomeChannel(active.id)) return
+    for (const asset of CHANNEL_BG_ASSETS) {
+      const url = contentSource.assetUrl(asset)
+      if (!url) continue
+      const img = new Image()
+      img.src = url
+    }
+  }, [active.id])
+
+  const id = active.id
+  const state = active.state
   const config = id ? findPage(id) : undefined
 
   if (!config) {
     return <p className="p-16 type-standard-14 text-secondary">未找到页面「{id}」。</p>
   }
 
-  const view = <PageView config={config} registry={pageRegistry} content={contentSource} state={state} onIssue={handleIssue} onNavigate={(to, options) => {
-    // 只保存页面来源，不保存演示状态，避免返回时重新打开已关闭的弹窗。
-    const destination = options?.back ? navigationStack.current.pop() ?? to : to
-    if (!options?.back && id) navigationStack.current.push(id)
+  const syncUrl = (destination: string) => {
+    lastUrlRef.current = { id: destination, state: undefined }
     setSearchParams(previous => {
       const next = new URLSearchParams(previous)
       next.set('id', destination)
       next.delete('state')
       return next
     })
+  }
+
+  const navigateWithTransition = (destination: string, direction: ChannelDirection | null) => {
+    const commitDom = () => {
+      flushSync(() => {
+        setActive({ id: destination, state: undefined })
+      })
+    }
+
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (!direction || reducedMotion || typeof document.startViewTransition !== 'function') {
+      commitDom()
+      syncUrl(destination)
+      return
+    }
+
+    // 连续快速点击时先干净结束上一次过渡，避免两次快照互斥导致丢动画
+    activeTransitionRef.current?.skipTransition()
+
+    const seq = ++transitionSeq.current
+    const root = document.documentElement
+    root.dataset.channelTransition = direction
+    const cleanup = () => {
+      if (transitionSeq.current === seq) {
+        delete root.dataset.channelTransition
+        activeTransitionRef.current = null
+      }
+    }
+
+    const update = async () => {
+      commitDom()
+      await waitForBackgroundReady()
+    }
+
+    const attach = (transition: ViewTransition) => {
+      activeTransitionRef.current = transition
+      void transition.updateCallbackDone.then(() => syncUrl(destination), () => syncUrl(destination))
+      void transition.finished.then(cleanup, cleanup)
+    }
+
+    try {
+      attach(
+        document.startViewTransition({
+          update,
+          types: [direction],
+        }),
+      )
+    } catch {
+      try {
+        attach(document.startViewTransition(update))
+      } catch {
+        cleanup()
+        commitDom()
+        syncUrl(destination)
+      }
+    }
+  }
+
+  const view = <PageView config={config} registry={pageRegistry} content={contentSource} state={state} onIssue={handleIssue} onNavigate={(to, options) => {
+    // 只保存页面来源，不保存演示状态，避免返回时重新打开已关闭的弹窗。
+    const destination = options?.back ? navigationStack.current.pop() ?? to : to
+    if (!options?.back && id) navigationStack.current.push(id)
+    navigateWithTransition(destination, channelDirection(id, destination))
   }} />
   return inShell ? <InDeviceShell>{view}</InDeviceShell> : view
 }

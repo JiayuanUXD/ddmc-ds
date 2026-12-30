@@ -5,6 +5,8 @@ import { blockDef } from '../define.js'
 const heroNewSchema = z.object({
   id: z.string().meta({ label: '新品 ID' }),
   image: z.string().meta({ label: '大图 URL' }),
+  avatar: z.string().optional().meta({ label: '口碑气泡头像 URL' }),
+  quoteIcon: z.enum(['top']).optional().meta({ label: '气泡前置图标', description: 'top=榜单 TOP 徽标' }),
   quote: z.string().meta({ label: '口碑金句气泡' }),
   title: z.string().meta({ label: '商品标题' }),
   price: z.string().meta({ label: '售价' }),
@@ -31,6 +33,8 @@ export const newArrivalsHeaderProps = z.object({
   trialItems: z.array(trialItemSchema).meta({ label: '0元试吃商品列表' }),
   activeTab: z.string().default('new').meta({ label: '当前激活新品页签' }),
   tabs: z.array(navTabSchema).meta({ label: '新品分组页签' }),
+  subFilters: z.array(navTabSchema).optional().meta({ label: '新品二级筛选胶囊' }),
+  activeSubFilter: z.string().optional().meta({ label: '当前激活二级筛选' }),
   embedded: z.boolean().optional().meta({ label: '嵌入首页频道' }),
   compact: z.boolean().optional().meta({ label: '仅保留分组页签' }),
 })
@@ -52,6 +56,7 @@ export const newArrivalsHeaderDef = blockDef({
     { name: 'heroAdd', label: '点击主推新品加购', payload: z.object({ id: z.string() }) },
     { name: 'trialApply', label: '点击0元试吃报名', payload: z.object({ id: z.string() }) },
     { name: 'tabChange', label: '切换新品页签', payload: z.object({ key: z.string() }) },
+    { name: 'subFilterChange', label: '切换新品二级筛选', payload: z.object({ key: z.string() }) },
   ],
   variants: [
     {

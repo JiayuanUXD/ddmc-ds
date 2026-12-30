@@ -688,6 +688,12 @@ export const vars = {
     "height": "var(--nav-bar-height)",
     "sideWidth": "var(--nav-bar-side-width)"
   },
+  "newArrivalsHeader": {
+    "heroBodyBg": "var(--new-arrivals-header-hero-body-bg)",
+    "heroCardWidth": "var(--new-arrivals-header-hero-card-width)",
+    "heroImageHeight": "var(--new-arrivals-header-hero-image-height)",
+    "trialItemWidth": "var(--new-arrivals-header-trial-item-width)"
+  },
   "noticeBar": {
     "actionText": "var(--notice-bar-action-text)",
     "bgDark": "var(--notice-bar-bg-dark)",
@@ -3142,6 +3148,21 @@ export const values = {
   "navBar": {
     "height": "44px",
     "sideWidth": "125px"
+  },
+  "newArrivalsHeader": {
+    "heroBodyBg": [
+      {
+        "color": "#FFFFFF",
+        "position": 0.31
+      },
+      {
+        "color": "#DBFFB7",
+        "position": 1
+      }
+    ],
+    "heroCardWidth": "258px",
+    "heroImageHeight": "153px",
+    "trialItemWidth": "80px"
   },
   "noticeBar": {
     "actionText": {
@@ -6570,6 +6591,21 @@ export const values = {
     "navBar": {
       "height": "44px",
       "sideWidth": "125px"
+    },
+    "newArrivalsHeader": {
+      "heroBodyBg": [
+        {
+          "color": "#FFFFFF",
+          "position": 0.31
+        },
+        {
+          "color": "#DBFFB7",
+          "position": 1
+        }
+      ],
+      "heroCardWidth": "258px",
+      "heroImageHeight": "153px",
+      "trialItemWidth": "80px"
     },
     "noticeBar": {
       "actionText": {

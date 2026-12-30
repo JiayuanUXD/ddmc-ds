@@ -152,7 +152,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（80 个）
+## 渐变（81 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -204,6 +204,7 @@
 | 首页优惠券弹窗·皮肤二背景 | linear-gradient(180deg, #FFECE9 0%, #FFB8B0 100%) | home-coupon-modal/skin-two-background | 是 |
 | 金刚位·楼层背景渐变 | linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%) | icon-grid/block-bg-gradient | 是 |
 | 营养成分·右侧遮罩渐变 | linear-gradient(270deg, #FAFAFC 0%, rgba(250,250,252,0) 100%) | ingredient-nutrition/right-fade-gradient | 是 |
+| 新品页头·主推信息区渐变 | linear-gradient(180deg, #FFFFFF 31%, #DBFFB7 100%) | new-arrivals-header/hero-body-bg | 是 |
 | 提单页商品泳道·温层标签底色 | linear-gradient(109.22deg, #3F72F2 0%, #265BE1 100%) | order-item-corridor/temperature-tag-gradient | 是 |
 | 订单商品项·小贴士左块底色 | linear-gradient(152.64deg, #FFF4E4 0%, #FCE8DB 100%) | order-item/tip-label-bg | 是 |
 | 一级页·首页头图遮罩 | linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%) | primary-template/hero-mask | 是 |
