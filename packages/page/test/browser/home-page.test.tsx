@@ -33,11 +33,33 @@ describe('首页改版（content/pages/home-v2）：去掉品质之爱并新增�
     const tablist = screen.container.querySelector('[data-part="home-channel-tabs"]')
     expect(tablist).toBeTruthy()
     const tabs = [...tablist!.querySelectorAll('[role="tab"]')]
-    expect(tabs.map((el) => el.textContent?.trim())).toEqual(['推荐', '新品', '品质之爱', '超市', '榜单', '鲜周刊'])
+    expect(tabs.map((el) => el.textContent?.trim())).toEqual(['推荐', '新品', '超市', '品质之爱', '榜单', '今天吃啥'])
     expect(tabs[0]?.getAttribute('aria-selected')).toBe('true')
 
-    await userEvent.click(tabs[4]!)
-    expect(onNavigate).toHaveBeenCalledWith('home-ranking')
+    await userEvent.click(tabs[1]!)
+    expect(onNavigate).toHaveBeenCalledWith('home-new-arrivals')
+    await userEvent.click(tabs[2]!)
+    expect(onNavigate).toHaveBeenCalledWith('home-supermarket')
+    await userEvent.click(tabs[3]!)
+    expect(onNavigate).toHaveBeenCalledWith('home-quality-love')
+  })
+
+  it('三个频道页均带统一 HomeHeader 频道页签且支持切回推荐及其他频道', async () => {
+    const cases = [
+      { id: 'home-new-arrivals', activeIndex: 1, block: 'NewArrivalsHeader' },
+      { id: 'home-supermarket', activeIndex: 2, block: 'SupermarketFeed' },
+      { id: 'home-quality-love', activeIndex: 3, block: 'QualityChannelFeed' },
+    ] as const
+    for (const item of cases) {
+      const onNavigate = vi.fn()
+      const screen = await renderRealPage(item.id, undefined, { onNavigate })
+      expect(screen.container.querySelector(`[data-ddmc-block="${item.block}"]`)).toBeTruthy()
+      const tabs = [...screen.container.querySelectorAll('[data-part="home-channel-tabs"] [role="tab"]')]
+      expect(tabs).toHaveLength(6)
+      expect(tabs[item.activeIndex]?.getAttribute('aria-selected')).toBe('true')
+      await userEvent.click(tabs[0]!)
+      expect(onNavigate).toHaveBeenCalledWith('home-v2')
+    }
   })
 
   it('上滑吸顶态下，频道页签与搜索栏一起保留在吸顶头部中', async () => {

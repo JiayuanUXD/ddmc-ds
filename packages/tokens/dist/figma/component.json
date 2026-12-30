@@ -3581,6 +3581,44 @@
       }
     }
   },
+  "new-arrivals-header": {
+    "hero-card-width": {
+      "$type": "dimension",
+      "$value": "258px",
+      "$description": "首页新品频道顶部横向主推卡宽度 258px（Figma AJikPirZmrpaP59L6Gqhnn 28009:32345），让第二张主推卡自然露出一角。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新品页头·主推卡片宽",
+          "provisional": true,
+          "figmaPath": "new-arrivals-header/hero-card-width"
+        }
+      }
+    },
+    "hero-image-height": {
+      "$type": "dimension",
+      "$value": "153px",
+      "$description": "首页新品频道顶部横向主推卡配图高度 153px（Figma AJikPirZmrpaP59L6Gqhnn 28009:32345）。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新品页头·主推图高",
+          "provisional": true,
+          "figmaPath": "new-arrivals-header/hero-image-height"
+        }
+      }
+    },
+    "trial-item-width": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$description": "首页新品频道「0元试吃」横滑商品项宽度与方图边长 80px（Figma AJikPirZmrpaP59L6Gqhnn 28009:32402）。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "新品页头·试吃商品列宽",
+          "provisional": true,
+          "figmaPath": "new-arrivals-header/trial-item-width"
+        }
+      }
+    }
+  },
   "notice-bar": {
     "bg-dark": {
       "$type": "color",
@@ -5803,6 +5841,468 @@
           "label": "促销栏·TOP 标签文字",
           "provisional": true,
           "figmaPath": "promo-bar/top-tag-text"
+        }
+      }
+    }
+  },
+  "quality-channel-feed": {
+    "depth-bg": {
+      "$type": "color",
+      "$value": "#FFFFFFED",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2208，原稿深度浮球白色填充透明度 93%（#FFFFFFED）。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·深度浮球底色",
+          "provisional": true,
+          "figmaPath": "quality-channel-feed/depth-bg"
+        }
+      }
+    },
+    "depth-border": {
+      "$type": "color",
+      "$value": "#CCCCCC",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿深度浮球描边#CCCCCC。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·深度浮球描边",
+          "provisional": true,
+          "figmaPath": "quality-channel-feed/depth-border"
+        }
+      }
+    },
+    "depth-bottom": {
+      "$type": "dimension",
+      "$value": "46px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿深度浮球底部距离46px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·深度浮球底部距离",
+          "provisional": true,
+          "figmaPath": "quality-channel-feed/depth-bottom"
+        }
+      }
+    },
+    "min-height": {
+      "$type": "dimension",
+      "$value": "671px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿内容区最小高度671px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·内容区最小高度",
+          "provisional": true,
+          "figmaPath": "quality-channel-feed/min-height"
+        }
+      }
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "#9AFF3C",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿二级选中文字及标记#9AFF3C。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·二级选中文字及标记",
+          "provisional": true,
+          "figmaPath": "quality-channel-feed/selected"
+        }
+      }
+    },
+    "selected-bg": {
+      "$type": "color",
+      "$value": "#FFFFFF1A",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿二级选中底色#FFFFFF1A。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·二级选中底色",
+          "provisional": true,
+          "figmaPath": "quality-channel-feed/selected-bg"
+        }
+      }
+    },
+    "sidebar-item-height": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿二级导航高48px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·二级导航高",
+          "provisional": true,
+          "figmaPath": "quality-channel-feed/sidebar-item-height"
+        }
+      }
+    },
+    "sidebar-width": {
+      "$type": "dimension",
+      "$value": "50px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿二级导航宽50px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·二级导航宽",
+          "provisional": true,
+          "figmaPath": "quality-channel-feed/sidebar-width"
+        }
+      }
+    }
+  },
+  "quality-channel-header": {
+    "background": {
+      "$type": "color",
+      "$value": "#0D5234",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿频道背景#0D5234。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·频道背景",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/background"
+        }
+      }
+    },
+    "compact-height": {
+      "$type": "dimension",
+      "$value": "132px",
+      "$description": "用户提供的上滑后截图比例，状态栏44px、搜索导航42px、频道标签46px，合计132px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·折叠页头高",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/compact-height"
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "173px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿顶部区域高173px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·顶部区域高",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/height"
+        }
+      }
+    },
+    "photo-height": {
+      "$type": "dimension",
+      "$value": "167px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿头部图高167px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·头部图高",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/photo-height"
+        }
+      }
+    },
+    "photo-mask": {
+      "$type": "color",
+      "$value": "#0000004D",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿头图黑色遮罩#0000004D。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·头图黑色遮罩",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/photo-mask"
+        }
+      }
+    },
+    "search-bg": {
+      "$type": "color",
+      "$value": "#FFFFFF59",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿搜索胶囊底#FFFFFF59。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·搜索胶囊底",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/search-bg"
+        }
+      }
+    },
+    "search-button-bg": {
+      "$type": "color",
+      "$value": "{color.member-green.500}",
+      "$description": "用户提供的上滑后截图，搜索按钮纯绿#208F46，复用色板#218F47，红蓝各相差1，色差小于2。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·搜索按钮底色",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/search-button-bg"
+        }
+      }
+    },
+    "status-time-spacing": {
+      "$type": "dimension",
+      "$value": "-0.3px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2120，原稿时间字间距 -0.3px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·状态栏时间字间距",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/status-time-spacing"
+        }
+      }
+    },
+    "status-time-width": {
+      "$type": "dimension",
+      "$value": "96px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2120，时间区中心 x48，按 96px 参考宽度布局。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·状态栏时间区宽",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/status-time-width"
+        }
+      }
+    },
+    "title-width": {
+      "$type": "dimension",
+      "$value": "214px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿品牌标题宽214px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·品牌标题宽",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/title-width"
+        }
+      }
+    },
+    "topic-active-icon-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿选中导航图标48px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·选中导航图标",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/topic-active-icon-size"
+        }
+      }
+    },
+    "topic-active-width": {
+      "$type": "dimension",
+      "$value": "66px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿选中导航宽66px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·选中导航宽",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/topic-active-width"
+        }
+      }
+    },
+    "topic-height": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿未选导航高60px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·未选导航高",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/topic-height"
+        }
+      }
+    },
+    "topic-highlight": {
+      "$type": "color",
+      "$value": "#FFFFFF80",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿未选主题内高光#FFFFFF80。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·未选主题内高光",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/topic-highlight"
+        }
+      }
+    },
+    "topic-icon-size": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿未选导航图标40px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·未选导航图标",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/topic-icon-size"
+        }
+      }
+    },
+    "topic-row-height": {
+      "$type": "dimension",
+      "$value": "78px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿一级导航区域高78px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·一级导航区域高",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/topic-row-height"
+        }
+      }
+    },
+    "topic-width": {
+      "$type": "dimension",
+      "$value": "54px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿未选导航宽54px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·未选导航宽",
+          "provisional": true,
+          "figmaPath": "quality-channel-header/topic-width"
+        }
+      }
+    }
+  },
+  "quality-product-card": {
+    "ai-label-width": {
+      "$type": "dimension",
+      "$value": "35px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 842:5066，AI 妙评艺术字宽度 35px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·AI妙评标识宽",
+          "provisional": true,
+          "figmaPath": "quality-product-card/ai-label-width"
+        }
+      }
+    },
+    "comment-bg": {
+      "$type": "color",
+      "$value": "#00000080",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿口碑气泡底#00000080。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·口碑气泡底",
+          "provisional": true,
+          "figmaPath": "quality-product-card/comment-bg"
+        }
+      }
+    },
+    "comment-width": {
+      "$type": "dimension",
+      "$value": "188px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿口碑气泡最大宽188px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·口碑气泡最大宽",
+          "provisional": true,
+          "figmaPath": "quality-product-card/comment-width"
+        }
+      }
+    },
+    "reason-cyan": {
+      "$type": "color",
+      "$value": "#44FFFF",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿夏日卖点强调#44FFFF。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·夏日卖点强调",
+          "provisional": true,
+          "figmaPath": "quality-product-card/reason-cyan"
+        }
+      }
+    },
+    "reason-green": {
+      "$type": "color",
+      "$value": "#9AFF3C",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿有机卖点强调#9AFF3C。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·有机卖点强调",
+          "provisional": true,
+          "figmaPath": "quality-product-card/reason-green"
+        }
+      }
+    },
+    "reason-text-shade": {
+      "$type": "color",
+      "$value": "{color.neutral.1000}",
+      "$description": "用户提供的颜色拆解规则，推荐理由标题色由主色20%与纯黑#000000 80%混合。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·推荐理由标题混色基底",
+          "provisional": true,
+          "figmaPath": "quality-product-card/reason-text-shade"
+        }
+      }
+    },
+    "reason-yellow": {
+      "$type": "color",
+      "$value": "#FFFF67",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿寻味卖点强调#FFFF67。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·寻味卖点强调",
+          "provisional": true,
+          "figmaPath": "quality-product-card/reason-yellow"
+        }
+      }
+    },
+    "recipe-decoration-width": {
+      "$type": "dimension",
+      "$value": "39px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿菜谱装饰宽39px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·菜谱装饰宽",
+          "provisional": true,
+          "figmaPath": "quality-product-card/recipe-decoration-width"
+        }
+      }
+    },
+    "recipe-detail-opacity": {
+      "$type": "number",
+      "$value": 0.8,
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，菜谱辅助文案透明度 80%。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·菜谱辅助文案透明度",
+          "provisional": true,
+          "figmaPath": "quality-product-card/recipe-detail-opacity"
+        }
+      }
+    },
+    "recipe-height": {
+      "$type": "dimension",
+      "$value": "38px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿菜谱栏高38px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·菜谱栏高",
+          "provisional": true,
+          "figmaPath": "quality-product-card/recipe-height"
+        }
+      }
+    },
+    "recipe-label": {
+      "$type": "color",
+      "$value": "#FFECBE",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿菜谱标签字#FFECBE。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·菜谱标签字",
+          "provisional": true,
+          "figmaPath": "quality-product-card/recipe-label"
+        }
+      }
+    },
+    "reference-narrow-width": {
+      "$type": "dimension",
+      "$value": "328px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，有二级分类的参考商卡宽度328px。业务组件实际宽度由容器决定。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱商卡·有二级分类的参考商卡宽度",
+          "provisional": true,
+          "figmaPath": "quality-product-card/reference-narrow-width"
+        }
+      }
+    },
+    "reference-wide-width": {
+      "$type": "dimension",
+      "$value": "372px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1308:2038，无二级分类的参考商卡宽度372px。业务组件实际宽度由容器决定。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱商卡·无二级分类的参考商卡宽度",
+          "provisional": true,
+          "figmaPath": "quality-product-card/reference-wide-width"
         }
       }
     }

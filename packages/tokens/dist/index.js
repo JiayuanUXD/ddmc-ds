@@ -688,6 +688,12 @@ export const vars = {
     "height": "var(--nav-bar-height)",
     "sideWidth": "var(--nav-bar-side-width)"
   },
+  "newArrivalsHeader": {
+    "heroBodyBg": "var(--new-arrivals-header-hero-body-bg)",
+    "heroCardWidth": "var(--new-arrivals-header-hero-card-width)",
+    "heroImageHeight": "var(--new-arrivals-header-hero-image-height)",
+    "trialItemWidth": "var(--new-arrivals-header-trial-item-width)"
+  },
   "noticeBar": {
     "actionText": "var(--notice-bar-action-text)",
     "bgDark": "var(--notice-bar-bg-dark)",
@@ -971,6 +977,52 @@ export const vars = {
     "surgeText": "var(--promo-bar-surge-text)",
     "topTagBg": "var(--promo-bar-top-tag-bg)",
     "topTagText": "var(--promo-bar-top-tag-text)"
+  },
+  "qualityChannelFeed": {
+    "depthBg": "var(--quality-channel-feed-depth-bg)",
+    "depthBorder": "var(--quality-channel-feed-depth-border)",
+    "depthBottom": "var(--quality-channel-feed-depth-bottom)",
+    "minHeight": "var(--quality-channel-feed-min-height)",
+    "selected": "var(--quality-channel-feed-selected)",
+    "selectedBg": "var(--quality-channel-feed-selected-bg)",
+    "sidebarItemHeight": "var(--quality-channel-feed-sidebar-item-height)",
+    "sidebarWidth": "var(--quality-channel-feed-sidebar-width)"
+  },
+  "qualityChannelHeader": {
+    "background": "var(--quality-channel-header-background)",
+    "compactHeight": "var(--quality-channel-header-compact-height)",
+    "height": "var(--quality-channel-header-height)",
+    "photoHeight": "var(--quality-channel-header-photo-height)",
+    "photoMask": "var(--quality-channel-header-photo-mask)",
+    "searchBg": "var(--quality-channel-header-search-bg)",
+    "searchButtonBg": "var(--quality-channel-header-search-button-bg)",
+    "statusTimeSpacing": "var(--quality-channel-header-status-time-spacing)",
+    "statusTimeText": "var(--quality-channel-header-status-time-text)",
+    "statusTimeWidth": "var(--quality-channel-header-status-time-width)",
+    "titleWidth": "var(--quality-channel-header-title-width)",
+    "topicActiveIconSize": "var(--quality-channel-header-topic-active-icon-size)",
+    "topicActiveWidth": "var(--quality-channel-header-topic-active-width)",
+    "topicBg": "var(--quality-channel-header-topic-bg)",
+    "topicHeight": "var(--quality-channel-header-topic-height)",
+    "topicHighlight": "var(--quality-channel-header-topic-highlight)",
+    "topicIconSize": "var(--quality-channel-header-topic-icon-size)",
+    "topicRowHeight": "var(--quality-channel-header-topic-row-height)",
+    "topicWidth": "var(--quality-channel-header-topic-width)"
+  },
+  "qualityProductCard": {
+    "aiLabelWidth": "var(--quality-product-card-ai-label-width)",
+    "commentBg": "var(--quality-product-card-comment-bg)",
+    "commentWidth": "var(--quality-product-card-comment-width)",
+    "reasonCyan": "var(--quality-product-card-reason-cyan)",
+    "reasonGreen": "var(--quality-product-card-reason-green)",
+    "reasonTextShade": "var(--quality-product-card-reason-text-shade)",
+    "reasonYellow": "var(--quality-product-card-reason-yellow)",
+    "recipeDecorationWidth": "var(--quality-product-card-recipe-decoration-width)",
+    "recipeDetailOpacity": "var(--quality-product-card-recipe-detail-opacity)",
+    "recipeHeight": "var(--quality-product-card-recipe-height)",
+    "recipeLabel": "var(--quality-product-card-recipe-label)",
+    "referenceNarrowWidth": "var(--quality-product-card-reference-narrow-width)",
+    "referenceWideWidth": "var(--quality-product-card-reference-wide-width)"
   },
   "qualityTraceability": {
     "cardBgGradient1": "var(--quality-traceability-card-bg-gradient-1)",
@@ -2145,7 +2197,7 @@ export const values = {
       "color": "rgba(0,0,0,0.3)"
     },
     "activityButtonText": {
-      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontFamily": "\"FZLanTingYuanS-M-GB\", \"PingFang SC\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
       "fontSize": "11px",
       "lineHeight": "11px",
       "fontWeight": 400
@@ -2169,7 +2221,7 @@ export const values = {
       "fontFamily": "\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif",
       "fontSize": "12px",
       "lineHeight": "14px",
-      "fontWeight": 700
+      "fontWeight": 900
     },
     "tileLabelWidth": "60px",
     "tileRadius": "9px",
@@ -3097,6 +3149,21 @@ export const values = {
     "height": "44px",
     "sideWidth": "125px"
   },
+  "newArrivalsHeader": {
+    "heroBodyBg": [
+      {
+        "color": "#FFFFFF",
+        "position": 0.31
+      },
+      {
+        "color": "#DBFFB7",
+        "position": 1
+      }
+    ],
+    "heroCardWidth": "258px",
+    "heroImageHeight": "153px",
+    "trialItemWidth": "80px"
+  },
   "noticeBar": {
     "actionText": {
       "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -3666,6 +3733,70 @@ export const values = {
       }
     ],
     "topTagText": "#FFF9E8"
+  },
+  "qualityChannelFeed": {
+    "depthBg": "#FFFFFFED",
+    "depthBorder": "#CCCCCC",
+    "depthBottom": "46px",
+    "minHeight": "671px",
+    "selected": "#9AFF3C",
+    "selectedBg": "#FFFFFF1A",
+    "sidebarItemHeight": "48px",
+    "sidebarWidth": "50px"
+  },
+  "qualityChannelHeader": {
+    "background": "#0D5234",
+    "compactHeight": "132px",
+    "height": "173px",
+    "photoHeight": "167px",
+    "photoMask": "#0000004D",
+    "searchBg": "#FFFFFF59",
+    "searchButtonBg": "#218F47",
+    "statusTimeSpacing": "-0.3px",
+    "statusTimeText": {
+      "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+      "fontSize": "15px",
+      "lineHeight": "21px",
+      "fontWeight": 600
+    },
+    "statusTimeWidth": "96px",
+    "titleWidth": "214px",
+    "topicActiveIconSize": "48px",
+    "topicActiveWidth": "66px",
+    "topicBg": [
+      {
+        "color": "#FFF6BF",
+        "position": 0.081942
+      },
+      {
+        "color": "#FFFCEA",
+        "position": 0.46957
+      },
+      {
+        "color": "#D1FFCF",
+        "position": 0.99804
+      }
+    ],
+    "topicHeight": "60px",
+    "topicHighlight": "#FFFFFF80",
+    "topicIconSize": "40px",
+    "topicRowHeight": "78px",
+    "topicWidth": "54px"
+  },
+  "qualityProductCard": {
+    "aiLabelWidth": "35px",
+    "commentBg": "#00000080",
+    "commentWidth": "188px",
+    "reasonCyan": "#44FFFF",
+    "reasonGreen": "#9AFF3C",
+    "reasonTextShade": "#000000",
+    "reasonYellow": "#FFFF67",
+    "recipeDecorationWidth": "39px",
+    "recipeDetailOpacity": 0.8,
+    "recipeHeight": "38px",
+    "recipeLabel": "#FFECBE",
+    "referenceNarrowWidth": "328px",
+    "referenceWideWidth": "372px"
   },
   "qualityTraceability": {
     "cardBgGradient1": "rgba(255,255,255,0.4)",
@@ -5866,7 +5997,7 @@ export const values = {
         "color": "rgba(0,0,0,0.3)"
       },
       "activityButtonText": {
-        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontFamily": "\"FZLanTingYuanS-M-GB\", \"PingFang SC\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif",
         "fontSize": "11px",
         "lineHeight": "11px",
         "fontWeight": 400
@@ -5890,7 +6021,7 @@ export const values = {
         "fontFamily": "\"Source Han Serif CN\", \"Noto Serif CJK SC\", serif",
         "fontSize": "12px",
         "lineHeight": "14px",
-        "fontWeight": 700
+        "fontWeight": 900
       },
       "tileLabelWidth": "60px",
       "tileRadius": "9px",
@@ -6461,6 +6592,21 @@ export const values = {
       "height": "44px",
       "sideWidth": "125px"
     },
+    "newArrivalsHeader": {
+      "heroBodyBg": [
+        {
+          "color": "#FFFFFF",
+          "position": 0.31
+        },
+        {
+          "color": "#DBFFB7",
+          "position": 1
+        }
+      ],
+      "heroCardWidth": "258px",
+      "heroImageHeight": "153px",
+      "trialItemWidth": "80px"
+    },
     "noticeBar": {
       "actionText": {
         "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
@@ -7025,6 +7171,70 @@ export const values = {
         }
       ],
       "topTagText": "#FFF9E8"
+    },
+    "qualityChannelFeed": {
+      "depthBg": "#FFFFFFED",
+      "depthBorder": "#CCCCCC",
+      "depthBottom": "46px",
+      "minHeight": "671px",
+      "selected": "#9AFF3C",
+      "selectedBg": "#FFFFFF1A",
+      "sidebarItemHeight": "48px",
+      "sidebarWidth": "50px"
+    },
+    "qualityChannelHeader": {
+      "background": "#0D5234",
+      "compactHeight": "132px",
+      "height": "173px",
+      "photoHeight": "167px",
+      "photoMask": "#0000004D",
+      "searchBg": "#FFFFFF59",
+      "searchButtonBg": "#218F47",
+      "statusTimeSpacing": "-0.3px",
+      "statusTimeText": {
+        "fontFamily": "PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif",
+        "fontSize": "15px",
+        "lineHeight": "21px",
+        "fontWeight": 600
+      },
+      "statusTimeWidth": "96px",
+      "titleWidth": "214px",
+      "topicActiveIconSize": "48px",
+      "topicActiveWidth": "66px",
+      "topicBg": [
+        {
+          "color": "#FFF6BF",
+          "position": 0.081942
+        },
+        {
+          "color": "#FFFCEA",
+          "position": 0.46957
+        },
+        {
+          "color": "#D1FFCF",
+          "position": 0.99804
+        }
+      ],
+      "topicHeight": "60px",
+      "topicHighlight": "#FFFFFF80",
+      "topicIconSize": "40px",
+      "topicRowHeight": "78px",
+      "topicWidth": "54px"
+    },
+    "qualityProductCard": {
+      "aiLabelWidth": "35px",
+      "commentBg": "#00000080",
+      "commentWidth": "188px",
+      "reasonCyan": "#44FFFF",
+      "reasonGreen": "#9AFF3C",
+      "reasonTextShade": "#000000",
+      "reasonYellow": "#FFFF67",
+      "recipeDecorationWidth": "39px",
+      "recipeDetailOpacity": 0.8,
+      "recipeHeight": "38px",
+      "recipeLabel": "#FFECBE",
+      "referenceNarrowWidth": "328px",
+      "referenceWideWidth": "372px"
     },
     "qualityTraceability": {
       "cardBgGradient1": "rgba(255,255,255,0.4)",

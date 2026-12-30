@@ -1,0 +1,25 @@
+{
+  "new-arrivals-header": {
+    "hero-body-bg": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.bg.card}",
+          "position": 0.31
+        },
+        {
+          "color": "{color.bg.card}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.ddmc": {
+          "provisional": true,
+          "darkBasis": "rule",
+          "angle": 180
+        }
+      },
+      "$description": "首页新品频道暂无夜间设计稿，按规则深色下沿用卡片底色以保证正文与价格对比度。"
+    }
+  }
+}

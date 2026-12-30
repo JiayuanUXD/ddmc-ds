@@ -4,7 +4,7 @@
 
 文字样式、投影、渐变是「组合类型」设计变量：取值是多个字段打包在一起的结构化数据，Figma 变量（Color/Number/String/Boolean）装不下，对应到 Figma 里其实是「文本样式」「效果样式」，回写插件不会自动创建——请按下表在 Figma 里手工创建或核对。「暂定」为「是」表示这个取值还没有经过正式普查确认，后续可能调整。
 
-## 文字样式（124 个）
+## 文字样式（125 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -24,8 +24,8 @@
 | 弹窗·按钮文字 | 400 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dialog/button-text | 是 |
 | 弹窗·按钮文字（强调） | 600 16px/24px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dialog/button-text-strong | 是 |
 | 弹窗·正文（无标题强调态） | 500 16px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dialog/description-strong | 是 |
-| 叮咚特色·活动入口按钮文字 | 400 11px/11px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | dingdong-features/activity-button-text | 是 |
-| 叮咚特色·功能磁贴文案 | 700 12px/14px "Source Han Serif CN", "Noto Serif CJK SC", serif | dingdong-features/tile-label-text | 是 |
+| 叮咚特色·活动入口按钮文字 | 400 11px/11px "FZLanTingYuanS-M-GB", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif | dingdong-features/activity-button-text | 是 |
+| 叮咚特色·功能磁贴文案 | 900 12px/14px "Source Han Serif CN", "Noto Serif CJK SC", serif | dingdong-features/tile-label-text | 是 |
 | 分隔标题·紧凑·标题文字 | 400 16px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | divider-title/compact-title-text | 是 |
 | 分隔标题·标题文字 | 400 16px/22px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | divider-title/title-text | 是 |
 | 新版疯抢倒计时·数字文字 | 510 10px/12px SF Pro, -apple-system, BlinkMacSystemFont, sans-serif | frenzy-countdown/digit-text | 是 |
@@ -76,6 +76,7 @@
 | 个人中心头部·会员年限单位样式 | 700 10px/14px DdmcSans, 'PingFang SC', sans-serif | profile-header/years-unit-text | 是 |
 | 订单栏·跟踪卡状态文字样式 | 500 12px/14px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | profile-order-belt/tracking-status-text | 是 |
 | 优惠活动·活动文案 | 400 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | promo-activities/item-text | 是 |
+| 品质之爱·状态栏时间字 | 600 15px/21px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | quality-channel-header/status-time-text | 是 |
 | 品控溯源·标题文字 | 700 13px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif，字间距 0.6px | quality-traceability/title-text | 是 |
 | 评价区·好评率标签 | 600 12px/18px PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif | review-area/rate-label-text | 是 |
 | 评价区·好评率数值 | 500 13px/18px DdmcSans, 'PingFang SC', sans-serif | review-area/rate-value-text | 是 |
@@ -151,7 +152,7 @@
 | 灵魂菜谱·封面艺术字投影 | 0px 2px 0px 0px #C14500 | soul-recipe/cover-text-shadow | 是 |
 | 灵魂菜谱·引语投影 | 0px 0px 4px 0px rgba(0,0,0,0.3) | soul-recipe/quote-text-shadow | 是 |
 
-## 渐变（79 个）
+## 渐变（81 个）
 
 | 中文名 | 取值 | Figma 路径 | 暂定 |
 |---|---|---|---|
@@ -203,6 +204,7 @@
 | 首页优惠券弹窗·皮肤二背景 | linear-gradient(180deg, #FFECE9 0%, #FFB8B0 100%) | home-coupon-modal/skin-two-background | 是 |
 | 金刚位·楼层背景渐变 | linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%) | icon-grid/block-bg-gradient | 是 |
 | 营养成分·右侧遮罩渐变 | linear-gradient(270deg, #FAFAFC 0%, rgba(250,250,252,0) 100%) | ingredient-nutrition/right-fade-gradient | 是 |
+| 新品页头·主推信息区渐变 | linear-gradient(180deg, #FFFFFF 31%, #DBFFB7 100%) | new-arrivals-header/hero-body-bg | 是 |
 | 提单页商品泳道·温层标签底色 | linear-gradient(109.22deg, #3F72F2 0%, #265BE1 100%) | order-item-corridor/temperature-tag-gradient | 是 |
 | 订单商品项·小贴士左块底色 | linear-gradient(152.64deg, #FFF4E4 0%, #FCE8DB 100%) | order-item/tip-label-bg | 是 |
 | 一级页·首页头图遮罩 | linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0) 55%) | primary-template/hero-mask | 是 |
@@ -216,6 +218,7 @@
 | 个人中心头部·子卡底部绿色渐变 | linear-gradient(180deg, rgba(254,255,228,0) 82%, rgba(205,255,207,0.8) 100%) | profile-header/subcard-bg | 是 |
 | 促销栏·膨胀标签底色渐变 | linear-gradient(180deg, #FFEFC8 0%, #FFE19E 100%) | promo-bar/surge-bg | 是 |
 | 促销栏·TOP 标签底色渐变 | linear-gradient(180deg, #ECDEC8 0%, #BD9C72 55%, #BD9C72 100%) | promo-bar/top-tag-bg | 是 |
+| 品质之爱·未选主题渐变 | linear-gradient(141.62636deg, #FFF6BF 8.1942%, #FFFCEA 46.957%, #D1FFCF 99.804%) | quality-channel-header/topic-bg | 是 |
 | 品控溯源·卡片浅绿底色 | linear-gradient(-88.62deg, #ECFEF3 31.842%, #D9F9E5 101.68%) | quality-traceability/card-bg-gradient-2 | 是 |
 | 品控溯源·标题深绿底色 | linear-gradient(90deg, #007B40 0%, #00924C 100%) | quality-traceability/title-gradient-base | 是 |
 | 评价区·评价卡渐隐底色 | linear-gradient(180deg, #FAFAFC 20%, rgba(250,250,252,0) 100%) | review-area/review-card-fade-gradient | 是 |

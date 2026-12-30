@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "home-supermarket",
+  "title": "首页·叮咚超市",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 28009:33940（频道切换 / 叮咚超市）、28009:33377（上滑）",
+  "template": {
+    "type": "primary",
+    "props": {
+      "activeTab": {
+        "$var": "activeTab"
+      },
+      "header": "none",
+      "pageBackgroundImage": {
+        "$asset": "home-supermarket/hero-bg.svg"
+      },
+      "pageBackgroundFade": true,
+      "showTabBar": true,
+      "badge": {
+        "count": {
+          "$var": "cartCount"
+        }
+      }
+    },
+    "on": {
+      "tabChange": [
+        {
+          "action": "set",
+          "var": "activeTab",
+          "value": {
+            "$event": "key"
+          }
+        },
+        {
+          "action": "navigate",
+          "to": {
+            "$event": "page"
+          }
+        }
+      ]
+    }
+  },
+  "vars": {
+    "activeTab": "home",
+    "activeChannel": "supermarket",
+    "category": "recommend",
+    "subCategory": "全部",
+    "showIntro": true,
+    "cartCount": 3
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "header",
+        "type": "HomeHeader",
+        "props": {
+          "address": "张建创业工坊",
+          "site": "唐镇站",
+          "hotword": "有机鸡蛋",
+          "showAi": true,
+          "tone": "dark",
+          "channelTabs": {
+            "$mock": "home-v2.channelTabs"
+          },
+          "activeChannel": {
+            "$var": "activeChannel"
+          }
+        },
+        "on": {
+          "addressPress": [
+            {
+              "action": "navigate",
+              "to": "address-select"
+            }
+          ],
+          "messagePress": [
+            {
+              "action": "navigate",
+              "to": "message-center"
+            }
+          ],
+          "search": [
+            {
+              "action": "navigate",
+              "to": "search"
+            }
+          ],
+          "scan": [
+            {
+              "action": "navigate",
+              "to": "扫码"
+            }
+          ],
+          "aiPress": [
+            {
+              "action": "navigate",
+              "to": "ai-diet-butler"
+            }
+          ],
+          "channelChange": [
+            {
+              "action": "set",
+              "var": "activeChannel",
+              "value": {
+                "$event": "key"
+              }
+            },
+            {
+              "action": "navigate",
+              "to": {
+                "$event": "page"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "supermarketHeader",
+        "type": "SupermarketHeader",
+        "props": {
+          "title": {
+            "$mock": "supermarket.header.title"
+          },
+          "subtitle": {
+            "$mock": "supermarket.header.subtitle"
+          },
+          "categories": {
+            "$mock": "supermarket.header.categories"
+          },
+          "activeCategory": {
+            "$var": "category"
+          },
+          "activeSubCategory": {
+            "$var": "subCategory"
+          },
+          "embedded": true
+        },
+        "on": {
+          "categoryChange": [
+            {
+              "action": "set",
+              "var": "category",
+              "value": {
+                "$event": "id"
+              }
+            },
+            {
+              "action": "set",
+              "var": "subCategory",
+              "value": "全部"
+            }
+          ],
+          "subCategoryChange": [
+            {
+              "action": "set",
+              "var": "subCategory",
+              "value": {
+                "$event": "name"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "hero",
+        "type": "SupermarketHero",
+        "props": {
+          "variant": "banner",
+          "slides": [
+            {
+              "id": "gluhwein",
+              "background": { "$asset": "home-supermarket/channel-banner.jpg" },
+              "title": "叮咚超市 · 香料果香一瓶融，让暖意即刻上桌",
+              "image": { "$asset": "home-supermarket/channel-banner.jpg" },
+              "price": "38.76",
+              "unit": "/瓶"
+            },
+            {
+              "id": "melon",
+              "background": { "$asset": "supermarket/hero-melon.jpg" },
+              "title": "叮咚V5 HPP 鲜榨特小凤西瓜汁750ml",
+              "image": { "$asset": "supermarket/mini-melon.jpg" },
+              "price": "24.9",
+              "unit": "/份"
+            },
+            {
+              "id": "pomelo",
+              "background": { "$asset": "supermarket/hero-pomelo.jpg" },
+              "title": "叮咚V5金银花粉柚汁 柚子复合果汁饮料",
+              "image": { "$asset": "supermarket/mini-pomelo.jpg" },
+              "price": "19.9",
+              "unit": "/份",
+              "originPrice": "30.8"
+            }
+          ]
+        },
+        "visible": {
+          "$var": "showIntro"
+        },
+        "on": {
+          "cardPress": [
+            {
+              "action": "navigate",
+              "to": "product-detail"
+            }
+          ],
+          "add": [
+            {
+              "action": "increment",
+              "var": "cartCount"
+            },
+            {
+              "action": "toast",
+              "text": "已加入购物车"
+            }
+          ]
+        }
+      },
+      {
+        "id": "categories",
+        "type": "SupermarketCategories",
+        "props": {
+          "items": {
+            "$mock": "supermarket.categories.items"
+          },
+          "activeId": {
+            "$var": "category"
+          }
+        },
+        "visible": {
+          "$var": "showIntro"
+        },
+        "on": {
+          "select": [
+            {
+              "action": "set",
+              "var": "category",
+              "value": {
+                "$event": "id"
+              }
+            },
+            {
+              "action": "set",
+              "var": "subCategory",
+              "value": "全部"
+            }
+          ]
+        }
+      },
+      {
+        "id": "feed",
+        "type": "SupermarketFeed",
+        "props": {
+          "groups": {
+            "$mock": "supermarket.feed.groups"
+          },
+          "activeCategory": {
+            "$var": "category"
+          },
+          "activeSubCategory": {
+            "$var": "subCategory"
+          }
+        },
+        "on": {
+          "cardPress": [
+            {
+              "action": "navigate",
+              "to": "product-detail"
+            }
+          ],
+          "add": [
+            {
+              "action": "increment",
+              "var": "cartCount"
+            },
+            {
+              "action": "toast",
+              "text": "已加入购物车"
+            }
+          ],
+          "posterPress": [
+            {
+              "action": "navigate",
+              "to": "活动会场"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "states": {
+    "scrolled": {
+      "label": "叮咚超市上滑后",
+      "vars": {
+        "category": "drinks",
+        "subCategory": "全部",
+        "showIntro": false
+      },
+      "patch": {
+        "header": {
+          "scrolled": true,
+          "deliveryText": "可约09:30配送",
+          "hotword": "母亲节鲜花"
+        },
+        "supermarketHeader": {
+          "pinned": true
+        }
+      }
+    }
+  }
+}

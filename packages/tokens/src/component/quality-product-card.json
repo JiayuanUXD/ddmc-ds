@@ -1,0 +1,147 @@
+{
+  "quality-product-card": {
+    "reason-green": {
+      "$type": "color",
+      "$value": "#9AFF3C",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿有机卖点强调#9AFF3C。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·有机卖点强调",
+          "provisional": true
+        }
+      }
+    },
+    "reason-cyan": {
+      "$type": "color",
+      "$value": "#44FFFF",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿夏日卖点强调#44FFFF。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·夏日卖点强调",
+          "provisional": true
+        }
+      }
+    },
+    "reason-yellow": {
+      "$type": "color",
+      "$value": "#FFFF67",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿寻味卖点强调#FFFF67。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·寻味卖点强调",
+          "provisional": true
+        }
+      }
+    },
+    "reason-text-shade": {
+      "$type": "color",
+      "$value": "{color.neutral.1000}",
+      "$description": "用户提供的颜色拆解规则，推荐理由标题色由主色20%与纯黑#000000 80%混合。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·推荐理由标题混色基底",
+          "provisional": true
+        }
+      }
+    },
+    "comment-bg": {
+      "$type": "color",
+      "$value": "#00000080",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿口碑气泡底#00000080。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·口碑气泡底",
+          "provisional": true
+        }
+      }
+    },
+    "comment-width": {
+      "$type": "dimension",
+      "$value": "188px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿口碑气泡最大宽188px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·口碑气泡最大宽",
+          "provisional": true
+        }
+      }
+    },
+    "recipe-height": {
+      "$type": "dimension",
+      "$value": "38px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿菜谱栏高38px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·菜谱栏高",
+          "provisional": true
+        }
+      }
+    },
+    "recipe-decoration-width": {
+      "$type": "dimension",
+      "$value": "39px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿菜谱装饰宽39px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·菜谱装饰宽",
+          "provisional": true
+        }
+      }
+    },
+    "recipe-label": {
+      "$type": "color",
+      "$value": "#FFECBE",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，原稿菜谱标签字#FFECBE。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·菜谱标签字",
+          "provisional": true
+        }
+      }
+    },
+    "recipe-detail-opacity": {
+      "$type": "number",
+      "$value": 0.8,
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，菜谱辅助文案透明度 80%。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·菜谱辅助文案透明度",
+          "provisional": true
+        }
+      }
+    },
+    "ai-label-width": {
+      "$type": "dimension",
+      "$value": "35px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 842:5066，AI 妙评艺术字宽度 35px。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱·AI妙评标识宽",
+          "provisional": true
+        }
+      }
+    },
+    "reference-narrow-width": {
+      "$type": "dimension",
+      "$value": "328px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1338:2109，有二级分类的参考商卡宽度328px。业务组件实际宽度由容器决定。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱商卡·有二级分类的参考商卡宽度",
+          "provisional": true
+        }
+      }
+    },
+    "reference-wide-width": {
+      "$type": "dimension",
+      "$value": "372px",
+      "$description": "Figma lcSmcl6cIywyLdfegvwEhl 1308:2038，无二级分类的参考商卡宽度372px。业务组件实际宽度由容器决定。",
+      "$extensions": {
+        "com.ddmc": {
+          "label": "品质之爱商卡·无二级分类的参考商卡宽度",
+          "provisional": true
+        }
+      }
+    }
+  }
+}

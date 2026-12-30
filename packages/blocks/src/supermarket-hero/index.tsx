@@ -73,7 +73,7 @@ function MiniCard({ slide, active, onSelect, onAdd, onRemind }: { slide: Slide; 
   )
 }
 
-function SupermarketHero({ slides, autoplay, autoplayInterval, onCardPress, onAdd, onRemind }: HeroProps) {
+function SupermarketHero({ slides, variant, autoplay, autoplayInterval, onCardPress, onAdd, onRemind }: HeroProps) {
   const swiper = useRef<SwiperRef>(null)
   const reducedMotion = useReducedMotion()
   /** 键盘焦点停在头图里（含下面的小商卡）时不自动换，免得正在操作的按钮被换走 */
@@ -89,6 +89,57 @@ function SupermarketHero({ slides, autoplay, autoplayInterval, onCardPress, onAd
   const step = `calc(${vars.supermarketHero.cardWidth} + ${vars.space['9']})`
 
   const slideTransition = reducedMotion ? 'none' : `transform ${vars.motion.duration.slow} ${vars.motion.easing.standard}`
+
+  if (variant === 'banner') {
+    const activeIndex = wrap(position, total)
+    return (
+      <div data-part="supermarket-hero" data-variant="banner" className="relative overflow-hidden">
+        {/* 以首张横幅的自然比例撑开容器高度（390×178），其余轮播图按容器高度裁切，不撑出底部留白 */}
+        <img src={slides[0]!.background} alt="" aria-hidden="true" className="invisible pointer-events-none block w-full h-auto" />
+        <div className="absolute inset-0">
+          <Swiper
+            ref={swiper}
+            aria-label="超市频道横幅"
+            loop={total > 1}
+            stepByGesture
+            showIndicator={false}
+            autoplay={autoplay && !reducedMotion && total > 1}
+            autoplayInterval={autoplayInterval}
+            onIndexChange={follow}
+          >
+            {slides.map((slide) => (
+              <div key={slide.id} className="relative h-full w-full">
+                <img src={slide.background} alt={slide.title} className="block h-full w-full object-cover" />
+                <ImageDim />
+              </div>
+            ))}
+          </Swiper>
+        </div>
+        {total > 1 && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 flex items-center justify-center"
+            style={{ bottom: vars.space['18'], gap: vars.space['4'] }}
+          >
+            {slides.map((slide, index) => {
+              const active = index === activeIndex
+              return (
+                <span
+                  key={slide.id}
+                  className="block rounded-full"
+                  style={{
+                    width: active ? vars.size['8'] : vars.size['4'],
+                    height: vars.size['4'],
+                    backgroundColor: active ? vars.color.brand.default : vars.color.bg.card,
+                  }}
+                />
+              )
+            })}
+          </div>
+        )}
+      </div>
+    )
+  }
 
   function endDrag(event: PointerEvent<HTMLDivElement>) {
     const start = drag.current

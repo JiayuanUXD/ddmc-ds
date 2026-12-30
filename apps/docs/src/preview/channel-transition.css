@@ -1,0 +1,184 @@
+/* 首页改版频道 Tab 切换动画：仅在 PreviewPage 触发频道跳转时临时挂载 view-transition-name，
+ * 静止态与截图测试零影响；顶部氛围背景平滑叠化、顶栏与底栏固定、选中弧形指示器滑移、主体内容按方向横滑。 */
+
+@keyframes channel-slide-to-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes channel-slide-from-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes channel-slide-to-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes channel-slide-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes channel-bg-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes channel-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-channel-transition] [data-part='page-background'],
+  html[data-channel-transition] [data-part='hero-background'] {
+    view-transition-name: home-channel-bg;
+  }
+
+  html[data-channel-transition] [data-part='primary-scroll-content'] {
+    view-transition-name: home-channel-body;
+  }
+
+  html[data-channel-transition] [data-ddmc-block='HomeHeader'] {
+    view-transition-name: home-channel-header;
+  }
+
+  html[data-channel-transition] [data-part='home-channel-indicator'] {
+    view-transition-name: home-channel-indicator;
+  }
+
+  html[data-channel-transition] [data-part='primary-tab-bar'] {
+    view-transition-name: home-channel-tabbar;
+  }
+
+  html[data-channel-transition] [data-part='night-dim'] {
+    view-transition-name: home-channel-night-dim;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-group(home-channel-body),
+  ::view-transition-group(home-channel-header),
+  ::view-transition-group(home-channel-indicator) {
+    animation-duration: var(--motion-duration-slow);
+    animation-timing-function: var(--motion-easing-decelerate);
+  }
+
+  /* 顶部氛围背景叠化略柔和于内容滑移，让渐变与深绿实景的切换更丝滑 */
+  ::view-transition-group(home-channel-bg) {
+    z-index: var(--z-base);
+    overflow: clip;
+    animation-duration: calc(var(--motion-duration-slow) + var(--motion-duration-fast));
+    animation-timing-function: var(--motion-easing-standard);
+  }
+
+  ::view-transition-old(home-channel-bg),
+  ::view-transition-new(home-channel-bg) {
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    mix-blend-mode: normal;
+    animation-duration: calc(var(--motion-duration-slow) + var(--motion-duration-fast));
+  }
+
+  ::view-transition-old(home-channel-bg) {
+    animation-name: channel-bg-out;
+    animation-timing-function: var(--motion-easing-accelerate);
+  }
+
+  ::view-transition-new(home-channel-bg) {
+    animation-name: channel-fade-in;
+    animation-timing-function: var(--motion-easing-decelerate);
+  }
+
+  ::view-transition-group(home-channel-body) {
+    z-index: var(--z-sticky);
+    overflow: clip;
+  }
+
+  ::view-transition-old(home-channel-body),
+  ::view-transition-new(home-channel-body) {
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-group(home-channel-header) {
+    z-index: var(--z-dropdown);
+  }
+
+  ::view-transition-old(home-channel-header),
+  ::view-transition-new(home-channel-header) {
+    mix-blend-mode: normal;
+    animation-duration: var(--motion-duration-slow);
+    animation-timing-function: var(--motion-easing-standard);
+  }
+
+  ::view-transition-group(home-channel-indicator) {
+    z-index: var(--z-overlay);
+    animation-timing-function: var(--motion-easing-standard);
+  }
+
+  ::view-transition-group(home-channel-tabbar) {
+    z-index: var(--z-overlay);
+    animation: none;
+  }
+
+  ::view-transition-old(home-channel-tabbar) {
+    display: none;
+  }
+
+  ::view-transition-new(home-channel-tabbar) {
+    animation: none;
+  }
+
+  ::view-transition-group(home-channel-night-dim) {
+    z-index: var(--z-night-dim);
+    animation: none;
+  }
+
+  ::view-transition-old(home-channel-night-dim) {
+    display: none;
+  }
+
+  ::view-transition-new(home-channel-night-dim) {
+    animation: none;
+  }
+
+  html:active-view-transition-type(channel-forward)::view-transition-old(home-channel-body),
+  html[data-channel-transition='channel-forward']::view-transition-old(home-channel-body) {
+    animation: channel-slide-to-left var(--motion-duration-slow) var(--motion-easing-decelerate) both;
+  }
+
+  html:active-view-transition-type(channel-forward)::view-transition-new(home-channel-body),
+  html[data-channel-transition='channel-forward']::view-transition-new(home-channel-body) {
+    animation: channel-slide-from-right var(--motion-duration-slow) var(--motion-easing-decelerate) both;
+  }
+
+  html:active-view-transition-type(channel-backward)::view-transition-old(home-channel-body),
+  html[data-channel-transition='channel-backward']::view-transition-old(home-channel-body) {
+    animation: channel-slide-to-right var(--motion-duration-slow) var(--motion-easing-decelerate) both;
+  }
+
+  html:active-view-transition-type(channel-backward)::view-transition-new(home-channel-body),
+  html[data-channel-transition='channel-backward']::view-transition-new(home-channel-body) {
+    animation: channel-slide-from-left var(--motion-duration-slow) var(--motion-easing-decelerate) both;
+  }
+}

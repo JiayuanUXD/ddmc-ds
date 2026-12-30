@@ -1,0 +1,59 @@
+.quality-product-card { width: 100%; min-width: 0; -webkit-font-smoothing: antialiased; }
+.quality-product-photo { aspect-ratio: 328 / 185; }
+.quality-review-position {
+  left: var(--space-6);
+  bottom: var(--space-6);
+  max-width: calc(100% - 2 * var(--space-6));
+}
+.quality-review {
+  padding: var(--space-3) var(--space-6) var(--space-3) var(--space-3);
+  border-radius: var(--radius-full);
+  max-width: min(100%, var(--quality-product-card-comment-width));
+  background: var(--quality-product-card-comment-bg);
+}
+.quality-review[data-wrapped='true'] { border-radius: var(--radius-9); }
+.quality-review-text { overflow-wrap: anywhere; }
+.quality-review[data-kind='approval'] { padding-block: var(--space-2); }
+.quality-review:is([data-kind='purchase'], [data-kind='ranking'], [data-kind='trending']) { padding-inline: var(--space-6); }
+.quality-review:is([data-kind='ranking'], [data-kind='trending']) { gap: var(--space-2); }
+.quality-ai-label {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  width: var(--quality-product-card-ai-label-width);
+  height: var(--size-14);
+}
+.quality-review[data-kind='aiComment'] .quality-review-text {
+  text-indent: calc(var(--quality-product-card-ai-label-width) + var(--space-3));
+}
+.quality-rank-box { width: var(--size-24); height: var(--size-14); }
+.quality-rank { position: absolute; top: 50%; transform: translateY(-50%); width: var(--size-24); height: var(--size-20); }
+.quality-trending { width: var(--size-12); height: var(--size-12); flex-shrink: 0; }
+.quality-review-icon { width: var(--size-16); height: var(--size-16); object-fit: contain; flex-shrink: 0; }
+.quality-reason {
+  --quality-reason-main-color: var(--quality-product-card-reason-green);
+  background-color: var(--color-bg-card);
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--quality-reason-main-color) 9%, transparent), color-mix(in srgb, var(--quality-reason-main-color) 3%, transparent));
+}
+.quality-reason[data-main-color='cyan'] { --quality-reason-main-color: var(--quality-product-card-reason-cyan); }
+.quality-reason[data-main-color='yellow'] { --quality-reason-main-color: var(--quality-product-card-reason-yellow); }
+.quality-highlight {
+  color: color-mix(in srgb, var(--quality-reason-main-color) 20%, var(--quality-product-card-reason-text-shade) 80%);
+  background: linear-gradient(to top, var(--quality-reason-main-color) 0 var(--size-3), transparent var(--size-3));
+}
+.quality-recipe {
+  border-radius: var(--radius-5);
+  height: var(--quality-product-card-recipe-height);
+  gap: var(--space-5);
+  padding-right: var(--space-9);
+  background-size: 100% 100%;
+}
+.quality-recipe-decoration { position: absolute; inset: 0 auto 0 0; height: 100%; width: var(--quality-product-card-recipe-decoration-width); }
+.quality-recipe-label { color: var(--quality-product-card-recipe-label); padding-inline: var(--space-9); }
+.quality-recipe-thumb { width: var(--size-28); height: var(--size-28); object-fit: contain; }
+.quality-recipe-detail { font: var(--text-standard-9); opacity: var(--quality-product-card-recipe-detail-opacity); }
+
+.quality-cart-unavailable {
+  background: var(--cart-button-disabled-fill);
+  font: var(--button-label-md);
+}

@@ -31,7 +31,7 @@
 | 定位地址栏 | `<LocationBar />` (`@ddmc-ds/biz`) + HomeHeaderActions | 地址/站点选择与福利中心、消息入口分开组合 |
 | 搜索框与扫码、AI入口 | `<SearchBar />` (`@ddmc-ds/biz`) | 推荐搜索词、扫码按钮、AI 快捷入口 |
 | 上滑吸顶态（`scrolled: true`） | Figma `AJikPirZmrpaP59L6Gqhnn 25699:12513`（首页-上滑后） | 左侧展示可约配送时效胶囊，右侧为绿边搜索框与搜索按钮，下方支持可选深色提示条；传 `channelTabs` 时频道页签随搜索栏一起吸顶 |
-| 亮底模式与频道页签（`tone: 'dark'` + `channelTabs`） | Figma `AJikPirZmrpaP59L6Gqhnn 27209:31158`、`27209:31251` | 适配首页改版浅色氛围背景，状态栏/定位/消息切为深色，搜索栏下方展示横向频道页签与绿色弧形选中指示器；滚动时与搜索栏一起吸顶 |
+| 亮底/深底模式与频道页签（`tone` + `channelTabs`） | Figma `AJikPirZmrpaP59L6Gqhnn 27209:31158`、`27209:31251`、`28009:33280` | 适配首页改版与各频道氛围背景：`tone: 'dark'` 时状态栏/定位/消息/页签为深色并配绿色弧形指示器，`tone: 'inverse'` 时为反白色并配白色弧形指示器；滚动吸顶时自动切为 `bg-card` 与深色前景 |
 | 上下及子项内边距 | `vars.space['9']` | `9px` 统一间距 |
 
 ## 事件交互

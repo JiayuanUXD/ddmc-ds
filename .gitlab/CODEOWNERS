@@ -24,6 +24,9 @@
 /content/pages/green-card/       @liqian01
 /content/pages/home/              @shenjiayi
 /content/pages/home-v2/           @shenjiayi
+/content/pages/home-new-arrivals/ @shenjiayi
+/content/pages/home-quality-love/ @zhuqiumeng
+/content/pages/home-supermarket/  @shenjiayi
 /content/pages/home-ranking/      @shenjiayi
 /content/pages/home-fresh-weekly/ @shenjiayi
 /content/pages/message-center/   @wanghua20
@@ -186,7 +189,9 @@
 /packages/blocks/src/home-icon-grid/ @shenjiayi
 /packages/blocks/src/home-modal-card/ @shenjiayi
 /packages/blocks/src/home-today-frenzy/ @shenjiayi
-/packages/blocks/src/new-arrivals-header/ @shenjiayi
+/packages/blocks/src/new-arrivals-header/                    @shenjiayi
+/packages/tokens/src/component/new-arrivals-header.json      @shenjiayi
+/packages/tokens/src/component/new-arrivals-header.dark.json @shenjiayi
 
 # @liqian01（页面：green-card、product-detail、profile）
 /packages/biz/src/coupon-card/                       @liqian01

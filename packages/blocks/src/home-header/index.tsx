@@ -5,6 +5,7 @@ import { Icon, OptionalPressable, StatusBar } from '@ddmc-ds/ui'
 import { LocationBar, SearchBar } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import tabIndicatorSrc from './assets/tab-indicator.svg'
+import tabIndicatorInverseSrc from './assets/tab-indicator-inverse.svg'
 import { HomeHeaderActions } from './HomeHeaderActions.js'
 import { homeHeaderDef, type homeHeaderProps } from './home-header.contract.js'
 
@@ -27,33 +28,39 @@ interface HomeHeaderHandlers {
 function ChannelTabsRow({
   tabs,
   activeChannel,
+  tone = 'dark',
   onChannelChange,
 }: {
   tabs: NonNullable<HomeHeaderProps['channelTabs']>
   activeChannel?: string
+  tone?: 'inverse' | 'dark'
   onChannelChange?: (payload: { key: string; page: string }) => void
 }) {
   const currentKey = activeChannel ?? tabs[0]?.key
+  const isInverse = tone === 'inverse'
+  const textToneClass = isInverse ? 'text-inverse' : 'text-primary'
+  const indicatorSrc = isInverse ? tabIndicatorInverseSrc : tabIndicatorSrc
   return (
     <div
       role="tablist"
       aria-label="首页频道"
       data-part="home-channel-tabs"
-      className="flex w-full items-center overflow-x-auto px-6 gap-12"
+      className="flex w-full items-center justify-between overflow-x-auto px-9"
       style={{ scrollbarWidth: 'none' }}
     >
       {tabs.map((tab) => {
         const selected = tab.key === currentKey
         const content = (
           <span className="relative inline-flex h-32 items-center justify-center">
-            <span className={[selected ? 'type-header-16' : 'type-standard-16', 'text-primary whitespace-nowrap'].join(' ')}>
+            <span className={[selected ? 'type-header-16' : 'type-standard-16', textToneClass, 'whitespace-nowrap'].join(' ')}>
               {tab.label}
             </span>
             {selected && (
               <img
-                src={tabIndicatorSrc}
+                src={indicatorSrc}
                 alt=""
                 aria-hidden
+                data-part="home-channel-indicator"
                 className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 block shrink-0"
                 style={{ width: vars.size['18'], height: vars.size['5'] }}
               />
@@ -66,7 +73,7 @@ function ChannelTabsRow({
               key={tab.key}
               role="tab"
               aria-selected={selected}
-              className="flex h-44 min-w-44 shrink-0 items-center justify-center px-6"
+              className="flex h-44 min-w-44 shrink-0 items-center justify-center"
             >
               {content}
             </span>
@@ -82,7 +89,7 @@ function ChannelTabsRow({
               if (selected) return
               onChannelChange({ key: tab.key, page: tab.page ?? tab.label })
             }}
-            className="flex h-44 min-w-44 shrink-0 cursor-pointer items-center justify-center bg-transparent px-6"
+            className="flex h-44 min-w-44 shrink-0 cursor-pointer items-center justify-center bg-transparent"
           >
             {content}
           </button>
@@ -124,7 +131,12 @@ function HomeHeaderContent({ props, handlers }: { props: HomeHeaderProps; handle
 
   if (props.scrolled) {
     return (
-      <div ref={rootRef} className={['bg-card flex flex-col gap-8', hasTabs ? '' : 'pb-8'].filter(Boolean).join(' ')} style={{ paddingTop: vars.statusBar.height }}>
+      <div
+        ref={rootRef}
+        className={['bg-card flex flex-col', hasTabs ? '' : 'gap-8 pb-8'].filter(Boolean).join(' ')}
+        style={hasTabs ? undefined : { paddingTop: vars.statusBar.height }}
+      >
+        {hasTabs && <StatusBar theme="dark" />}
         <div className="flex flex-col px-12 gap-8">
           <div className="flex items-center h-44 gap-8">
             <OptionalPressable
@@ -175,27 +187,31 @@ function HomeHeaderContent({ props, handlers }: { props: HomeHeaderProps; handle
   }
 
   // 接手 T8（复验收重要-8、§3 C2）：首页头部最上方是状态栏（深色头图用浅色图标，浅色氛围用深色图标）；
-  // 自身默认透明——透出 PrimaryTemplate 承接的头图或顶部氛围背景；带频道页签滚动吸顶后切换为 bg-card。
+  // 自身默认透明——透出 PrimaryTemplate 承接的头图或顶部氛围背景；带频道页签滚动吸顶后切换为 bg-card 与深色前景。
+  const effectiveTone = hasTabs && lifted ? 'dark' : tone
   return (
     <div ref={rootRef} className={['flex flex-col', hasTabs && lifted ? 'bg-card' : ''].filter(Boolean).join(' ')}>
-      <StatusBar theme={tone === 'dark' ? 'dark' : 'light'} />
-      <div className={['flex flex-col gap-9 box-border', hasTabs ? '' : 'pb-9'].filter(Boolean).join(' ')}>
-        <div className="relative flex w-full items-center justify-between px-9 h-24">
-          <LocationBar tone={tone} address={props.address} site={props.site} onAddressPress={addressPress} />
-          <HomeHeaderActions tone={tone} onMessagePress={messagePress} />
+      <StatusBar theme={effectiveTone === 'dark' ? 'dark' : 'light'} />
+      <div className={['flex flex-col box-border', hasTabs ? '' : 'gap-9 pb-9'].filter(Boolean).join(' ')}>
+        <div className="flex flex-col gap-9">
+          <div className="relative flex w-full items-center justify-between px-9 h-24">
+            <LocationBar tone={effectiveTone} address={props.address} site={props.site} onAddressPress={addressPress} />
+            <HomeHeaderActions tone={effectiveTone} onMessagePress={messagePress} />
+          </div>
+          <SearchBar
+            hotword={props.hotword}
+            showAi={props.showAi}
+            buttonTone={effectiveTone === 'dark' || hasTabs ? 'brand' : 'default'}
+            onSearch={search ? (p) => search(p) : undefined}
+            onScanPress={scan}
+            onAiPress={aiPress}
+          />
         </div>
-        <SearchBar
-          hotword={props.hotword}
-          showAi={props.showAi}
-          buttonTone={tone === 'dark' ? 'brand' : 'default'}
-          onSearch={search ? (p) => search(p) : undefined}
-          onScanPress={scan}
-          onAiPress={aiPress}
-        />
         {hasTabs && (
           <ChannelTabsRow
             tabs={props.channelTabs!}
             activeChannel={props.activeChannel}
+            tone={effectiveTone}
             onChannelChange={channelChange}
           />
         )}

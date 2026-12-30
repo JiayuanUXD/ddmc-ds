@@ -36,7 +36,7 @@ function HeroLayer({ image, scrollable, children }: { image: string; scrollable:
   const fill = scrollable ? '' : ' flex flex-1 flex-col min-h-0'
   return (
     <div className={`relative${fill}`}>
-      <div className="pointer-events-none absolute inset-x-0 top-0" aria-hidden="true" style={{ height: vars.primaryTemplate.heroHeight }}>
+      <div data-part="hero-background" className="pointer-events-none absolute inset-x-0 top-0" aria-hidden="true" style={{ height: vars.primaryTemplate.heroHeight }}>
         <img src={image} alt="" className="block h-full w-full object-cover" style={{ objectPosition: 'center top' }} />
         <div className="absolute inset-0" style={{ background: vars.primaryTemplate.heroMask }} />
         <ImageDim />
@@ -114,7 +114,7 @@ function PrimaryContent({props,slots,ctx}:{props:z.infer<typeof primaryProps>;sl
         </ContentArea>
         {slots?.footer && <div className="shrink-0">{slots.footer}</div>}
         {props.showTabBar !== false && (
-          <div className="shrink-0">
+          <div data-part="primary-tab-bar" className="shrink-0">
             <TabBar
               items={tabItems}
               value={props.activeTab ?? 'home'}

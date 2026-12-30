@@ -113,7 +113,13 @@
           "tilePress": [
             {
               "action": "navigate",
-              "to": "特色专区"
+              "to": "quality-love"
+            }
+          ],
+          "titlePress": [
+            {
+              "action": "navigate",
+              "to": "quality-love"
             }
           ]
         }

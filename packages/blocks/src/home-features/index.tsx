@@ -18,6 +18,7 @@ export const homeFeaturesBlock = defineBlock({
         <DingdongFeatures
           activityText={props.activityText}
           tiles={props.tiles}
+          onTitlePress={ctx.handler('titlePress')}
           onActivityPress={activityPress}
           onSelect={tilePress && ((p) => tilePress(p))}
         />

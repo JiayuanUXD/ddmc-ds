@@ -1,3 +1,5 @@
+import { qualityProductCardContract } from './quality-product-card/quality-product-card.contract.js'
+export { qualityProductCardContract, qualityProductCardProps, legacyQualityProductCardProps, legacyModuleQualityProductCardProps } from './quality-product-card/quality-product-card.contract.js'
 import { frenzySectionTitleContract } from './frenzy-section-title/frenzy-section-title.contract.js'
 import { frenzyCountdownContract } from './frenzy-countdown/frenzy-countdown.contract.js'
 import { frenzyProductCardContract } from './frenzy-product-card/frenzy-product-card.contract.js'
@@ -83,6 +85,7 @@ export {
 
 /** 本包全部组件的契约，供 node 端工具消费（清单生成脚本、页面校验器等） */
 export const contracts: Contract<ZodRawShape>[] = [
+  qualityProductCardContract,
   frenzySectionTitleContract,
   frenzyCountdownContract,
   frenzyProductCardContract,
