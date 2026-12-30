@@ -15,35 +15,48 @@ export const newArrivalsHeaderBlock = defineBlock({
     const onTrialApply = ctx.handler('trialApply')
     const onTabChange = ctx.handler('tabChange')
 
-    return (
-      <div className="flex flex-col bg-page">
-        <div
-          className="flex flex-col"
-          style={{
-            paddingTop: vars.statusBar.height,
-            paddingBottom: vars.space['12'],
-            background: vars.gradient.memberGreenDeep,
-            gap: vars.space['10'],
-          }}
-        >
-          <div
-            className="flex items-center justify-between"
-            style={{
-              height: vars.size['44'],
-              paddingLeft: vars.space['3'],
-              paddingRight: vars.space['3'],
-            }}
-          >
-            <div className="flex items-center" style={{ gap: vars.space['4'] }}>
-              <HeaderIconButton label="返回" icon="Left 2" tone="inverse" onPress={onBack && (() => onBack())} />
-              <span className="type-header-20 text-inverse">{props.title}</span>
-            </div>
+    const embedded = Boolean(props.embedded)
+    const compact = Boolean(props.compact)
 
-            <div className="flex shrink-0 items-center">
-              <HeaderIconButton label="分享" icon="Share2" tone="inverse" shrink={false} onPress={onSharePress && (() => onSharePress())} />
-              <HeaderIconButton label="购物车" icon="Cart2" tone="inverse" shrink={false} onPress={onCartPress && (() => onCartPress())} />
-            </div>
-          </div>
+    return (
+      <div className={embedded ? 'flex flex-col' : 'flex flex-col bg-page'}>
+        {!compact && (
+          <div
+            className="flex flex-col"
+            style={
+              embedded
+                ? {
+                    paddingTop: vars.space['6'],
+                    paddingBottom: vars.space['4'],
+                  }
+                : {
+                    paddingTop: vars.statusBar.height,
+                    paddingBottom: vars.space['12'],
+                    background: vars.gradient.memberGreenDeep,
+                    gap: vars.space['10'],
+                  }
+            }
+          >
+            {!embedded && (
+              <div
+                className="flex items-center justify-between"
+                style={{
+                  height: vars.size['44'],
+                  paddingLeft: vars.space['3'],
+                  paddingRight: vars.space['3'],
+                }}
+              >
+                <div className="flex items-center" style={{ gap: vars.space['4'] }}>
+                  <HeaderIconButton label="返回" icon="Left 2" tone="inverse" onPress={onBack && (() => onBack())} />
+                  <span className="type-header-20 text-inverse">{props.title}</span>
+                </div>
+
+                <div className="flex shrink-0 items-center">
+                  <HeaderIconButton label="分享" icon="Share2" tone="inverse" shrink={false} onPress={onSharePress && (() => onSharePress())} />
+                  <HeaderIconButton label="购物车" icon="Cart2" tone="inverse" shrink={false} onPress={onCartPress && (() => onCartPress())} />
+                </div>
+              </div>
+            )}
 
           <div
             className="flex overflow-x-auto"
@@ -116,8 +129,10 @@ export const newArrivalsHeaderBlock = defineBlock({
             ))}
           </div>
         </div>
+        )}
 
-        <div style={{ padding: vars.space['9'] }}>
+        {!compact && (
+          <div style={{ padding: vars.space['9'] }}>
           <div
             className="bg-brand-subtle flex flex-col"
             style={{
@@ -188,6 +203,7 @@ export const newArrivalsHeaderBlock = defineBlock({
             </div>
           </div>
         </div>
+        )}
 
         <div
           className="grid grid-cols-3 bg-card"

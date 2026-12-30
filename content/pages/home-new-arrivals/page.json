@@ -1,0 +1,177 @@
+{
+  "$schema": "../../../packages/page/schema/page.schema.json",
+  "id": "home-new-arrivals",
+  "title": "首页·新品时令",
+  "dsVersion": "0.1.0",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 28009:32337（频道切换 / 新品时令）、28009:36915（上滑）",
+  "template": {
+    "type": "primary",
+    "props": {
+      "activeTab": {
+        "$var": "activeTab"
+      },
+      "header": "none",
+      "pageBackgroundImage": {
+        "$asset": "home-new-arrivals/hero-bg.svg"
+      },
+      "pageBackgroundFade": true,
+      "showTabBar": true,
+      "badge": {
+        "count": {
+          "$var": "cartCount"
+        }
+      }
+    },
+    "on": {
+      "tabChange": [
+        {
+          "action": "set",
+          "var": "activeTab",
+          "value": {
+            "$event": "key"
+          }
+        },
+        {
+          "action": "navigate",
+          "to": {
+            "$event": "page"
+          }
+        }
+      ]
+    }
+  },
+  "vars": {
+    "activeTab": "home",
+    "activeChannel": "newArrivals",
+    "activeSubTab": "new",
+    "cartCount": 3
+  },
+  "slots": {
+    "content": [
+      {
+        "id": "header",
+        "type": "HomeHeader",
+        "props": {
+          "address": "张建创业工坊",
+          "site": "唐镇站",
+          "hotword": "有机鸡蛋",
+          "showAi": true,
+          "tone": "dark",
+          "channelTabs": {
+            "$mock": "home-v2.channelTabs"
+          },
+          "activeChannel": {
+            "$var": "activeChannel"
+          }
+        },
+        "on": {
+          "addressPress": [
+            {
+              "action": "navigate",
+              "to": "address-select"
+            }
+          ],
+          "messagePress": [
+            {
+              "action": "navigate",
+              "to": "message-center"
+            }
+          ],
+          "search": [
+            {
+              "action": "navigate",
+              "to": "search"
+            }
+          ],
+          "scan": [
+            {
+              "action": "navigate",
+              "to": "扫码"
+            }
+          ],
+          "aiPress": [
+            {
+              "action": "navigate",
+              "to": "ai-diet-butler"
+            }
+          ],
+          "channelChange": [
+            {
+              "action": "set",
+              "var": "activeChannel",
+              "value": {
+                "$event": "key"
+              }
+            },
+            {
+              "action": "navigate",
+              "to": {
+                "$event": "page"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "newArrivalsHeader",
+        "type": "NewArrivalsHeader",
+        "props": {
+          "title": "新品·时令",
+          "embedded": true,
+          "heroItems": { "$mock": "new-arrivals.heroItems" },
+          "trialItems": { "$mock": "new-arrivals.trialItems" },
+          "activeTab": { "$var": "activeSubTab" },
+          "tabs": { "$mock": "new-arrivals.tabs" }
+        },
+        "on": {
+          "heroAdd": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已加入购物车" }
+          ],
+          "trialApply": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已报名 0 元试吃活动" }
+          ],
+          "tabChange": [
+            { "action": "set", "var": "activeSubTab", "value": { "$event": "key" } }
+          ]
+        }
+      },
+      {
+        "id": "newArrivalsWaterfall",
+        "type": "ProductWaterfall",
+        "props": {
+          "products": { "$mock": "new-arrivals.products" }
+        },
+        "on": {
+          "cardPress": [{ "action": "navigate", "to": "product-detail" }],
+          "add": [
+            { "action": "increment", "var": "cartCount" },
+            { "action": "toast", "text": "已加入购物车" }
+          ]
+        }
+      }
+    ]
+  },
+  "states": {
+    "scrolled": {
+      "label": "新品时令上滑后",
+      "patch": {
+        "header": {
+          "scrolled": true,
+          "deliveryText": "可约09:30配送",
+          "hotword": "母亲节鲜花"
+        },
+        "newArrivalsHeader": {
+          "compact": true
+        }
+      }
+    },
+    "season": {
+      "label": "11月正当时",
+      "vars": {
+        "activeSubTab": "season"
+      }
+    }
+  }
+}

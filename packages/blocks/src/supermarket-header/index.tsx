@@ -12,7 +12,7 @@ type HeaderProps = z.infer<typeof supermarketHeaderProps> & {
   onSubCategoryChange?: (payload: { name: string }) => void
 }
 
-function SupermarketHeader({ title, subtitle, categories, activeCategory, activeSubCategory, pinned, onCategoryChange, onSubCategoryChange }: HeaderProps) {
+function SupermarketHeader({ title, subtitle, categories, activeCategory, activeSubCategory, pinned, embedded, onCategoryChange, onSubCategoryChange }: HeaderProps) {
   const root = useRef<HTMLDivElement>(null)
   const nav = useRef<HTMLDivElement>(null)
   const tabs = useRef<HTMLDivElement>(null)
@@ -35,11 +35,15 @@ function SupermarketHeader({ title, subtitle, categories, activeCategory, active
     if (!host || !scroller) return
     const previous = { position: host.style.position, top: host.style.top, layered: host.classList.contains('z-sticky') }
     host.style.position = 'sticky'
-    host.style.top = '0'
     host.classList.add('z-sticky')
     const update = () => {
+      const homeHeader = embedded ? scroller.querySelector<HTMLElement>('[data-ddmc-block="HomeHeader"]') : null
+      const topOffset = homeHeader ? homeHeader.offsetHeight : 0
+      host.style.top = topOffset > 0 ? `${topOffset}px` : '0'
       const feed = scroller.querySelector<HTMLElement>(FEED)
-      const height = nav.current?.getBoundingClientRect().height ?? 0
+      const height = embedded
+        ? (homeHeader?.getBoundingClientRect().height ?? 0)
+        : (nav.current?.getBoundingClientRect().height ?? 0)
       const lifted = scroller.scrollTop > 0
       // 留 1 像素余量：缩放后的坐标有小数
       const collapsed = lifted && Boolean(feed) && feed!.getBoundingClientRect().top - scroller.getBoundingClientRect().top <= height + 1
@@ -53,7 +57,7 @@ function SupermarketHeader({ title, subtitle, categories, activeCategory, active
       host.style.top = previous.top
       if (!previous.layered) host.classList.remove('z-sticky')
     }
-  }, [])
+  }, [embedded])
 
   // 当前一级分类滚到页签行中间（点金刚区图标选了靠后的分类时也能看见）
   useEffect(() => {
@@ -75,18 +79,20 @@ function SupermarketHeader({ title, subtitle, categories, activeCategory, active
 
   return (
     <div ref={root} data-part="supermarket-header" data-collapsed={collapsed} data-lifted={lifted} className={inFlow ? 'relative' : 'relative h-0'}>
-      <div ref={nav} data-part="supermarket-header-nav" className={[inFlow ? 'relative' : 'absolute inset-x-0 top-0', lifted ? '' : 'pointer-events-none'].join(' ')}>
-        <div className={lifted ? 'bg-card' : undefined}>
-          <StatusBar density="compact" theme="dark" />
-          <div className="flex items-center" style={{ height: vars.size['42'], paddingLeft: vars.space['18'], gap: vars.space['6'] }}>
-            <h1 className="type-header-20 text-primary whitespace-nowrap">{title}</h1>
-            {subtitle && (
-              <span className="text-tertiary whitespace-nowrap" style={{ font: vars.supermarketHeader.subtitleText }}>
-                {subtitle}
-              </span>
-            )}
+      <div ref={nav} data-part="supermarket-header-nav" data-embedded={embedded ? 'true' : undefined} className={[inFlow ? 'relative' : 'absolute inset-x-0 top-0', lifted ? '' : 'pointer-events-none'].join(' ')}>
+        {!embedded && (
+          <div className={lifted ? 'bg-card' : undefined}>
+            <StatusBar density="compact" theme="dark" />
+            <div className="flex items-center" style={{ height: vars.size['42'], paddingLeft: vars.space['18'], gap: vars.space['6'] }}>
+              <h1 className="type-header-20 text-primary whitespace-nowrap">{title}</h1>
+              {subtitle && (
+                <span className="text-tertiary whitespace-nowrap" style={{ font: vars.supermarketHeader.subtitleText }}>
+                  {subtitle}
+                </span>
+              )}
+            </div>
           </div>
-        </div>
+        )}
         {/* 展开态也占位渲染（不可见、不可聚焦），吸顶高度才能量准 */}
         <div
           aria-hidden={!collapsed}
@@ -100,7 +106,7 @@ function SupermarketHeader({ title, subtitle, categories, activeCategory, active
             role="group"
             aria-label="一级分类"
             className="relative flex overflow-x-auto"
-            style={{ scrollbarWidth: 'none', marginTop: `calc(-1 * ${vars.space['8']})` }}
+            style={{ scrollbarWidth: 'none', marginTop: embedded ? undefined : `calc(-1 * ${vars.space['8']})` }}
           >
             {categories.map((item) => {
               const active = item.id === current?.id

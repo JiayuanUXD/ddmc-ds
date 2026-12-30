@@ -5,6 +5,7 @@ import { Icon, OptionalPressable, StatusBar } from '@ddmc-ds/ui'
 import { LocationBar, SearchBar } from '@ddmc-ds/biz'
 import { defineBlock } from '../define.js'
 import tabIndicatorSrc from './assets/tab-indicator.svg'
+import tabIndicatorInverseSrc from './assets/tab-indicator-inverse.svg'
 import { HomeHeaderActions } from './HomeHeaderActions.js'
 import { homeHeaderDef, type homeHeaderProps } from './home-header.contract.js'
 
@@ -27,13 +28,18 @@ interface HomeHeaderHandlers {
 function ChannelTabsRow({
   tabs,
   activeChannel,
+  tone = 'dark',
   onChannelChange,
 }: {
   tabs: NonNullable<HomeHeaderProps['channelTabs']>
   activeChannel?: string
+  tone?: 'inverse' | 'dark'
   onChannelChange?: (payload: { key: string; page: string }) => void
 }) {
   const currentKey = activeChannel ?? tabs[0]?.key
+  const isInverse = tone === 'inverse'
+  const textToneClass = isInverse ? 'text-inverse' : 'text-primary'
+  const indicatorSrc = isInverse ? tabIndicatorInverseSrc : tabIndicatorSrc
   return (
     <div
       role="tablist"
@@ -46,12 +52,12 @@ function ChannelTabsRow({
         const selected = tab.key === currentKey
         const content = (
           <span className="relative inline-flex h-32 items-center justify-center">
-            <span className={[selected ? 'type-header-16' : 'type-standard-16', 'text-primary whitespace-nowrap'].join(' ')}>
+            <span className={[selected ? 'type-header-16' : 'type-standard-16', textToneClass, 'whitespace-nowrap'].join(' ')}>
               {tab.label}
             </span>
             {selected && (
               <img
-                src={tabIndicatorSrc}
+                src={indicatorSrc}
                 alt=""
                 aria-hidden
                 className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 block shrink-0"
@@ -175,19 +181,20 @@ function HomeHeaderContent({ props, handlers }: { props: HomeHeaderProps; handle
   }
 
   // 接手 T8（复验收重要-8、§3 C2）：首页头部最上方是状态栏（深色头图用浅色图标，浅色氛围用深色图标）；
-  // 自身默认透明——透出 PrimaryTemplate 承接的头图或顶部氛围背景；带频道页签滚动吸顶后切换为 bg-card。
+  // 自身默认透明——透出 PrimaryTemplate 承接的头图或顶部氛围背景；带频道页签滚动吸顶后切换为 bg-card 与深色前景。
+  const effectiveTone = hasTabs && lifted ? 'dark' : tone
   return (
     <div ref={rootRef} className={['flex flex-col', hasTabs && lifted ? 'bg-card' : ''].filter(Boolean).join(' ')}>
-      <StatusBar theme={tone === 'dark' ? 'dark' : 'light'} />
+      <StatusBar theme={effectiveTone === 'dark' ? 'dark' : 'light'} />
       <div className={['flex flex-col gap-9 box-border', hasTabs ? '' : 'pb-9'].filter(Boolean).join(' ')}>
         <div className="relative flex w-full items-center justify-between px-9 h-24">
-          <LocationBar tone={tone} address={props.address} site={props.site} onAddressPress={addressPress} />
-          <HomeHeaderActions tone={tone} onMessagePress={messagePress} />
+          <LocationBar tone={effectiveTone} address={props.address} site={props.site} onAddressPress={addressPress} />
+          <HomeHeaderActions tone={effectiveTone} onMessagePress={messagePress} />
         </div>
         <SearchBar
           hotword={props.hotword}
           showAi={props.showAi}
-          buttonTone={tone === 'dark' ? 'brand' : 'default'}
+          buttonTone={effectiveTone === 'dark' || hasTabs ? 'brand' : 'default'}
           onSearch={search ? (p) => search(p) : undefined}
           onScanPress={scan}
           onAiPress={aiPress}
@@ -196,6 +203,7 @@ function HomeHeaderContent({ props, handlers }: { props: HomeHeaderProps; handle
           <ChannelTabsRow
             tabs={props.channelTabs!}
             activeChannel={props.activeChannel}
+            tone={effectiveTone}
             onChannelChange={channelChange}
           />
         )}

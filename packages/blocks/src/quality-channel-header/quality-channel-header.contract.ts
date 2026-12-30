@@ -12,6 +12,7 @@ export const qualityChannelHeaderProps = z.object({
   title: z.string().default('叮咚买菜 品质之爱').meta({ label: '频道主标题' }),
   activeTopicId: z.string().default('organic').meta({ label: '当前激活主题 ID' }),
   topics: z.array(topicItemSchema).meta({ label: '顶部横向主题卡片' }),
+  embedded: z.boolean().optional().meta({ label: '嵌入首页频道' }),
 })
 
 export const qualityChannelHeaderDef = blockDef({

@@ -31,6 +31,8 @@ export const newArrivalsHeaderProps = z.object({
   trialItems: z.array(trialItemSchema).meta({ label: '0元试吃商品列表' }),
   activeTab: z.string().default('new').meta({ label: '当前激活新品页签' }),
   tabs: z.array(navTabSchema).meta({ label: '新品分组页签' }),
+  embedded: z.boolean().optional().meta({ label: '嵌入首页频道' }),
+  compact: z.boolean().optional().meta({ label: '仅保留分组页签' }),
 })
 
 export const newArrivalsHeaderDef = blockDef({

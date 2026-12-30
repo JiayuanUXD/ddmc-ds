@@ -13,33 +13,37 @@ export const qualityChannelHeaderBlock = defineBlock({
     const onCartPress = ctx.handler('cartPress')
     const onTopicSelect = ctx.handler('topicSelect')
 
+    const embedded = Boolean(props.embedded)
+
     return (
       <div
         className="flex flex-col"
         style={{
-          paddingTop: vars.statusBar.height,
+          paddingTop: embedded ? vars.space['8'] : vars.statusBar.height,
           paddingBottom: vars.space['10'],
           background: vars.gradient.memberGreenDeep,
           gap: vars.space['8'],
         }}
       >
-        <div
-          className="flex items-center justify-between"
-          style={{
-            height: vars.size['44'],
-            paddingLeft: vars.space['3'],
-            paddingRight: vars.space['3'],
-          }}
-        >
-          <HeaderIconButton label="返回" icon="Left 2" tone="inverse" onPress={onBack && (() => onBack())} />
+        {!embedded && (
+          <div
+            className="flex items-center justify-between"
+            style={{
+              height: vars.size['44'],
+              paddingLeft: vars.space['3'],
+              paddingRight: vars.space['3'],
+            }}
+          >
+            <HeaderIconButton label="返回" icon="Left 2" tone="inverse" onPress={onBack && (() => onBack())} />
 
-          <span className="type-header-18 text-inverse truncate">{props.title}</span>
+            <span className="type-header-18 text-inverse truncate">{props.title}</span>
 
-          <div className="flex shrink-0 items-center">
-            <HeaderIconButton label="分享" icon="Share2" tone="inverse" shrink={false} onPress={onSharePress && (() => onSharePress())} />
-            <HeaderIconButton label="购物车" icon="Cart2" tone="inverse" shrink={false} onPress={onCartPress && (() => onCartPress())} />
+            <div className="flex shrink-0 items-center">
+              <HeaderIconButton label="分享" icon="Share2" tone="inverse" shrink={false} onPress={onSharePress && (() => onSharePress())} />
+              <HeaderIconButton label="购物车" icon="Cart2" tone="inverse" shrink={false} onPress={onCartPress && (() => onCartPress())} />
+            </div>
           </div>
-        </div>
+        )}
 
         <div
           className="flex overflow-x-auto"

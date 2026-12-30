@@ -22,6 +22,10 @@ export const supermarketHeaderProps = z.object({
     .optional()
     .default(false)
     .meta({ label: '固定为吸顶态', description: 'true=按吸顶后的样子占位渲染（页面状态演示用）；false=随页面滚动自动切换' }),
+  embedded: z
+    .boolean()
+    .optional()
+    .meta({ label: '嵌入首页频道', description: 'true=挂在首页统一 HomeHeader 下方，省略独立状态栏与标题行' }),
 })
 
 const demoCategories = [

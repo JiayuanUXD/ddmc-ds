@@ -3541,6 +3541,69 @@
       "name": "tab",
       "basis": "figma-api",
       "note": "通过 Figma MCP 核对：首页-改版搜索栏下方的频道页签行。"
+    },
+    {
+      "node": "28009:32337",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "频道切换 / 新品时令",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：App全链路页面中的首页改版新品时令频道页。"
+    },
+    {
+      "node": "28009:36915",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "频道切换 / 新品时令-上滑",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：首页改版新品时令频道页上滑吸顶态。"
+    },
+    {
+      "node": "28009:32339",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "顶部氛围 · 新品时令",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：新品时令频道页顶部浅黄绿渐变氛围背景。"
+    },
+    {
+      "node": "28009:33280",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "频道切换 / 品质之爱",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：App全链路页面中的首页改版品质之爱频道页。"
+    },
+    {
+      "node": "28009:33818",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "频道切换 / 品质之爱-上滑",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：首页改版品质之爱频道页上滑吸顶态。"
+    },
+    {
+      "node": "28009:33281",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "顶部氛围 · 品质之爱",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：品质之爱频道页顶部深绿实景氛围头图。"
+    },
+    {
+      "node": "28009:33940",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "频道切换 / 叮咚超市",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：App全链路页面中的首页改版叮咚超市频道页。"
+    },
+    {
+      "node": "28009:33377",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "频道切换 / 叮咚超市-上滑",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：首页改版叮咚超市频道页上滑吸顶态。"
+    },
+    {
+      "node": "28009:33941",
+      "file": "AJikPirZmrpaP59L6Gqhnn",
+      "name": "固定 · 顶部banner",
+      "basis": "figma-api",
+      "note": "通过 Figma MCP 核对：叮咚超市频道页顶部暖橙米色渐变氛围背景。"
     }
   ]
 }

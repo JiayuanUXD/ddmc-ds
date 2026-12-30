@@ -1,9 +1,9 @@
 {
   "$schema": "../../../packages/page/schema/page.schema.json",
   "id": "home-fresh-weekly",
-  "title": "首页·鲜周刊（待补内容）",
+  "title": "首页·今天吃啥（待补内容）",
   "dsVersion": "0.1.0",
-  "source": "Figma AJikPirZmrpaP59L6Gqhnn 27209:31158（首页-改版·鲜周刊频道占位）",
+  "source": "Figma AJikPirZmrpaP59L6Gqhnn 27209:31158（首页-改版·今天吃啥频道占位）",
   "template": {
     "type": "primary",
     "props": {

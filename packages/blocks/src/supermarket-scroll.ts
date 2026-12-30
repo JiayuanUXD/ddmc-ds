@@ -18,7 +18,9 @@ export function scrollFeedUnderHeader(from: HTMLElement | null, behavior: Scroll
     const box = scroller.getBoundingClientRect()
     // 文档站里手机外壳会整体缩放，量到的距离要换算回滚动区自己的像素
     const scale = scroller.offsetHeight ? box.height / scroller.offsetHeight : 1
-    const distance = (feed.getBoundingClientRect().top - box.top - nav.getBoundingClientRect().height) / scale
+    const homeHeader = nav.dataset.embedded === 'true' ? scroller.querySelector<HTMLElement>('[data-ddmc-block="HomeHeader"]') : null
+    const headerHeight = nav.getBoundingClientRect().height + (homeHeader?.getBoundingClientRect().height ?? 0)
+    const distance = (feed.getBoundingClientRect().top - box.top - headerHeight) / scale
     scroller.scrollTo({ top: scroller.scrollTop + distance, behavior })
   })
 }
