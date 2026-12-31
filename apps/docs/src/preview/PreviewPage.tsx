@@ -11,6 +11,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { PageView } from '@ddmc-ds/page'
+import { vars } from '@ddmc-ds/tokens'
 import { InDeviceShell } from '@ddmc-ds/ui/device-shell'
 import type { Issue } from '@ddmc-ds/page/core'
 import { useSearchParams } from 'react-router'
@@ -37,7 +38,20 @@ const CHANNEL_BG_ASSETS = [
   'home-quality-love/hero-bg.jpg',
 ] as const
 
+const INDICATOR_STRAIGHT_PATH =
+  'M1.50001 2.50001C1.50001 2.50001 3.72224 2.50001 9.50001 2.50001C15.2778 2.50001 17.5 2.50001 17.5 2.50001'
+
 type ChannelDirection = 'channel-forward' | 'channel-backward'
+type IndicatorTone = 'inverse' | 'dark'
+
+interface IndicatorSettleState {
+  seq: number
+  left: number
+  top: number
+  width: number
+  height: number
+  tone: IndicatorTone
+}
 
 function isHomeChannel(pageId: string | null): boolean {
   return Boolean(pageId && HOME_CHANNEL_ORDER.includes(pageId as (typeof HOME_CHANNEL_ORDER)[number]))
@@ -49,6 +63,15 @@ function channelDirection(from: string | null, to: string): ChannelDirection | n
   const toIndex = HOME_CHANNEL_ORDER.indexOf(to as (typeof HOME_CHANNEL_ORDER)[number])
   if (fromIndex < 0 || toIndex < 0) return null
   return toIndex > fromIndex ? 'channel-forward' : 'channel-backward'
+}
+
+function indicatorToneFor(pageId: string | null, checkScroll: boolean): IndicatorTone {
+  if (pageId !== 'home-quality-love') return 'dark'
+  if (checkScroll) {
+    const scroller = document.querySelector<HTMLElement>('[data-part="primary-scroll-content"]')
+    if (scroller && scroller.scrollTop > 0) return 'dark'
+  }
+  return 'inverse'
 }
 
 /** 等新频道顶部背景图解码完成再让浏览器拍新快照，避免首切时背景闪白；超时兜底防止卡住过渡 */
@@ -82,9 +105,11 @@ export function PreviewPage() {
   // 用本地同步状态驱动当前页面：React Router 的 setSearchParams 走内部 startTransition，
   // 直接放进 document.startViewTransition 会偶发未及时提交导致过渡失效。
   const [active, setActive] = useState<{ id: string | null; state: string | undefined }>({ id: urlId, state: urlState })
+  const [indicatorSettle, setIndicatorSettle] = useState<IndicatorSettleState | null>(null)
   const lastUrlRef = useRef({ id: urlId, state: urlState })
   const navigationStack = useRef<string[]>([])
   const activeTransitionRef = useRef<ViewTransition | null>(null)
+  const settleTimerRef = useRef<number | null>(null)
   const transitionSeq = useRef(0)
   const inShell = isInShell(searchParams)
 
@@ -107,12 +132,52 @@ export function PreviewPage() {
     }
   }, [active.id])
 
+  useEffect(
+    () => () => {
+      if (settleTimerRef.current !== null) window.clearTimeout(settleTimerRef.current)
+      delete document.documentElement.dataset.channelTransition
+      delete document.documentElement.dataset.channelIndicatorTone
+      delete document.documentElement.dataset.channelIndicatorSettle
+    },
+    [],
+  )
+
   const id = active.id
   const state = active.state
   const config = id ? findPage(id) : undefined
 
   if (!config) {
     return <p className="p-16 type-standard-14 text-secondary">未找到页面「{id}」。</p>
+  }
+
+  const clearSettle = (expectedSeq?: number) => {
+    if (expectedSeq !== undefined && transitionSeq.current !== expectedSeq) return
+    if (settleTimerRef.current !== null) {
+      window.clearTimeout(settleTimerRef.current)
+      settleTimerRef.current = null
+    }
+    delete document.documentElement.dataset.channelIndicatorSettle
+    setIndicatorSettle(null)
+  }
+
+  const startIndicatorBend = (seq: number, tone: IndicatorTone) => {
+    if (transitionSeq.current !== seq) return
+    const indicatorEl = document.querySelector<HTMLElement>('[data-part="home-channel-indicator"]')
+    if (!indicatorEl) return
+    const rect = indicatorEl.getBoundingClientRect()
+    if (rect.width === 0 || rect.height === 0) return
+    document.documentElement.dataset.channelIndicatorSettle = '1'
+    flushSync(() => {
+      setIndicatorSettle({
+        seq,
+        left: rect.left,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height,
+        tone,
+      })
+    })
+    settleTimerRef.current = window.setTimeout(() => clearSettle(seq), 430)
   }
 
   const syncUrl = (destination: string) => {
@@ -132,6 +197,8 @@ export function PreviewPage() {
       })
     }
 
+    clearSettle()
+
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     if (!direction || reducedMotion || typeof document.startViewTransition !== 'function') {
       commitDom()
@@ -144,23 +211,33 @@ export function PreviewPage() {
 
     const seq = ++transitionSeq.current
     const root = document.documentElement
+    const nextTone = indicatorToneFor(destination, false)
     root.dataset.channelTransition = direction
-    const cleanup = () => {
-      if (transitionSeq.current === seq) {
-        delete root.dataset.channelTransition
-        activeTransitionRef.current = null
-      }
+    root.dataset.channelIndicatorTone = indicatorToneFor(id, true)
+
+    const finishTransition = (shouldBend: boolean) => {
+      if (transitionSeq.current !== seq) return
+      delete root.dataset.channelTransition
+      delete root.dataset.channelIndicatorTone
+      activeTransitionRef.current = null
+      if (shouldBend) startIndicatorBend(seq, nextTone)
     }
 
     const update = async () => {
       commitDom()
+      if (transitionSeq.current === seq) {
+        root.dataset.channelIndicatorTone = nextTone
+      }
       await waitForBackgroundReady()
     }
 
     const attach = (transition: ViewTransition) => {
       activeTransitionRef.current = transition
       void transition.updateCallbackDone.then(() => syncUrl(destination), () => syncUrl(destination))
-      void transition.finished.then(cleanup, cleanup)
+      void transition.finished.then(
+        () => finishTransition(true),
+        () => finishTransition(false),
+      )
     }
 
     try {
@@ -174,18 +251,44 @@ export function PreviewPage() {
       try {
         attach(document.startViewTransition(update))
       } catch {
-        cleanup()
+        finishTransition(false)
         commitDom()
         syncUrl(destination)
       }
     }
   }
 
-  const view = <PageView config={config} registry={pageRegistry} content={contentSource} state={state} onIssue={handleIssue} onNavigate={(to, options) => {
-    // 只保存页面来源，不保存演示状态，避免返回时重新打开已关闭的弹窗。
-    const destination = options?.back ? navigationStack.current.pop() ?? to : to
-    if (!options?.back && id) navigationStack.current.push(id)
-    navigateWithTransition(destination, channelDirection(id, destination))
-  }} />
+  const view = (
+    <>
+      <PageView config={config} registry={pageRegistry} content={contentSource} state={state} onIssue={handleIssue} onNavigate={(to, options) => {
+        // 只保存页面来源，不保存演示状态，避免返回时重新打开已关闭的弹窗。
+        const destination = options?.back ? navigationStack.current.pop() ?? to : to
+        if (!options?.back && id) navigationStack.current.push(id)
+        navigateWithTransition(destination, channelDirection(id, destination))
+        return destination !== id
+      }} />
+      {indicatorSettle && (
+        <svg
+          key={indicatorSettle.seq}
+          aria-hidden="true"
+          data-part="home-channel-indicator-bend"
+          viewBox="0 0 19 5.00001"
+          preserveAspectRatio="none"
+          style={{
+            left: indicatorSettle.left,
+            top: indicatorSettle.top,
+            width: indicatorSettle.width,
+            height: indicatorSettle.height,
+          }}
+        >
+          <path
+            d={INDICATOR_STRAIGHT_PATH}
+            stroke={indicatorSettle.tone === 'inverse' ? vars.color.text.inverse : vars.color.brand.default}
+            onAnimationEnd={() => clearSettle(indicatorSettle.seq)}
+          />
+        </svg>
+      )}
+    </>
+  )
   return inShell ? <InDeviceShell>{view}</InDeviceShell> : view
 }

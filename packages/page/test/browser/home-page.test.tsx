@@ -62,13 +62,36 @@ describe('首页改版（content/pages/home-v2）：去掉品质之爱并新增�
     }
   })
 
-  it('上滑吸顶态下，频道页签与搜索栏一起保留在吸顶头部中', async () => {
+  it('上滑吸顶态下，频道页签与搜索栏一起保留在吸顶头部中，不含深色满减提示条', async () => {
     const screen = await renderRealPage('home-v2', 'scrolled')
     const header = screen.container.querySelector('[data-ddmc-block="HomeHeader"]')
     expect(header).toBeTruthy()
+    expect(header?.textContent).toContain('可约09:30配送')
+    expect(header?.textContent).toContain('母亲节鲜花')
+    expect(header?.textContent).not.toContain('今日满减已就绪')
     const tablist = header?.querySelector('[data-part="home-channel-tabs"]')
     expect(tablist).toBeTruthy()
     expect(tablist!.querySelectorAll('[role="tab"]').length).toBe(6)
+  })
+
+  it('首页改版向下滚动后头部自动收起为配送时效与绿边搜索框，滚回顶部后恢复展开', async () => {
+    const screen = await renderRealPage('home-v2')
+    const scroller = screen.container.querySelector<HTMLElement>('[data-part="primary-scroll-content"]')
+    const header = screen.container.querySelector<HTMLElement>('[data-ddmc-block="HomeHeader"]')
+    expect(scroller).toBeTruthy()
+    expect(header).toBeTruthy()
+    expect(header!.querySelector('[data-scrolled="true"]')).toBeNull()
+
+    scroller!.scrollTop = 200
+    scroller!.dispatchEvent(new Event('scroll'))
+    await expect.poll(() => Boolean(header!.querySelector('[data-scrolled="true"]'))).toBe(true)
+    expect(header!.textContent).toContain('可约09:30配送')
+    expect(header!.querySelectorAll('[data-part="home-channel-tabs"] [role="tab"]')).toHaveLength(6)
+
+    scroller!.scrollTop = 0
+    scroller!.dispatchEvent(new Event('scroll'))
+    await expect.poll(() => header!.querySelector('[data-scrolled="true"]')).toBeNull()
+    expect(header!.textContent).toContain('张建创业工坊')
   })
 
   it('金刚位为三行双屏：第 1 屏前两行大 icon（48px）、第三行小 icon（38px），第 2 屏 15 个全为小 icon（38px）', async () => {

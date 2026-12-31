@@ -38,20 +38,25 @@ function SupermarketHeader({ title, subtitle, categories, activeCategory, active
     host.classList.add('z-sticky')
     const update = () => {
       const homeHeader = embedded ? scroller.querySelector<HTMLElement>('[data-ddmc-block="HomeHeader"]') : null
-      const topOffset = homeHeader ? homeHeader.offsetHeight : 0
+      const stickyTop = homeHeader ? Number.parseFloat(getComputedStyle(homeHeader).top) || 0 : 0
+      const topOffset = homeHeader ? Math.max(0, homeHeader.offsetHeight + stickyTop) : 0
       host.style.top = topOffset > 0 ? `${topOffset}px` : '0'
       const feed = scroller.querySelector<HTMLElement>(FEED)
       const height = embedded
-        ? (homeHeader?.getBoundingClientRect().height ?? 0)
+        ? topOffset
         : (nav.current?.getBoundingClientRect().height ?? 0)
       const lifted = scroller.scrollTop > 0
       // 留 1 像素余量：缩放后的坐标有小数
       const collapsed = lifted && Boolean(feed) && feed!.getBoundingClientRect().top - scroller.getBoundingClientRect().top <= height + 1
       setScroll((state) => (state.lifted === lifted && state.collapsed === collapsed ? state : { lifted, collapsed }))
     }
+    const homeHeader = embedded ? scroller.querySelector<HTMLElement>('[data-ddmc-block="HomeHeader"]') : null
+    const observer = homeHeader && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null
+    if (observer && homeHeader) observer.observe(homeHeader)
     scroller.addEventListener('scroll', update, { passive: true })
     update()
     return () => {
+      observer?.disconnect()
       scroller.removeEventListener('scroll', update)
       host.style.position = previous.position
       host.style.top = previous.top

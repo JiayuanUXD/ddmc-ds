@@ -1,5 +1,6 @@
 /* 首页改版频道 Tab 切换动画：仅在 PreviewPage 触发频道跳转时临时挂载 view-transition-name，
- * 静止态与截图测试零影响；顶部氛围背景平滑叠化、顶栏与底栏固定、选中弧形指示器滑移、主体内容按方向横滑。 */
+ * 静止态与截图测试零影响；顶部氛围背景平滑叠化、顶栏与底栏固定、主体内容按方向横滑；
+ * 选中指示器在移动阶段保持直线滑移，抵达目标页签后再平滑弯成品牌微笑弧线。 */
 
 @keyframes channel-slide-to-left {
   from {
@@ -49,6 +50,15 @@
   }
 }
 
+@keyframes channel-indicator-bend {
+  from {
+    d: path('M1.50001 2.50001C1.50001 2.50001 3.72224 2.50001 9.50001 2.50001C15.2778 2.50001 17.5 2.50001 17.5 2.50001');
+  }
+  to {
+    d: path('M1.50001 1.50001C1.50001 1.50001 3.72224 3.50001 9.50001 3.50001C15.2778 3.50001 17.5 1.50001 17.5 1.50001');
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html[data-channel-transition] [data-part='page-background'],
   html[data-channel-transition] [data-part='hero-background'] {
@@ -63,8 +73,33 @@
     view-transition-name: home-channel-header;
   }
 
+  /* 移动阶段（View Transition 截取旧/新快照时）指示器切换为同尺寸直线，抵达后再在活 DOM 上弯成微笑弧 */
   html[data-channel-transition] [data-part='home-channel-indicator'] {
     view-transition-name: home-channel-indicator;
+    content: url('./assets/tab-indicator-straight.svg');
+  }
+
+  html[data-channel-transition][data-channel-indicator-tone='inverse'] [data-part='home-channel-indicator'] {
+    content: url('./assets/tab-indicator-straight-inverse.svg');
+  }
+
+  /* 到位弯曲阶段隐藏底层静态弧线图，由同位置同尺寸的矢量弯折层平滑接管，完成后无缝交还 */
+  html[data-channel-indicator-settle] [data-part='home-channel-indicator'] {
+    opacity: 0;
+  }
+
+  [data-part='home-channel-indicator-bend'] {
+    position: fixed;
+    pointer-events: none;
+    z-index: var(--z-overlay);
+    overflow: visible;
+  }
+
+  [data-part='home-channel-indicator-bend'] path {
+    fill: none;
+    stroke-width: var(--size-3);
+    stroke-linecap: round;
+    animation: channel-indicator-bend calc(var(--motion-duration-slow) + var(--motion-duration-fast)) var(--motion-easing-standard) both;
   }
 
   html[data-channel-transition] [data-part='primary-tab-bar'] {
@@ -83,11 +118,11 @@
     animation-timing-function: var(--motion-easing-decelerate);
   }
 
-  /* 顶部氛围背景叠化略柔和于内容滑移，让渐变与深绿实景的切换更丝滑 */
+  /* 顶部氛围背景叠化与主体、指示器同步收尾，确保到位即立刻衔接直线变弯弧 */
   ::view-transition-group(home-channel-bg) {
     z-index: var(--z-base);
     overflow: clip;
-    animation-duration: calc(var(--motion-duration-slow) + var(--motion-duration-fast));
+    animation-duration: var(--motion-duration-slow);
     animation-timing-function: var(--motion-easing-standard);
   }
 
@@ -97,7 +132,7 @@
     object-fit: cover;
     object-position: top center;
     mix-blend-mode: normal;
-    animation-duration: calc(var(--motion-duration-slow) + var(--motion-duration-fast));
+    animation-duration: var(--motion-duration-slow);
   }
 
   ::view-transition-old(home-channel-bg) {
@@ -133,7 +168,26 @@
 
   ::view-transition-group(home-channel-indicator) {
     z-index: var(--z-overlay);
+    animation-duration: var(--motion-duration-slow);
     animation-timing-function: var(--motion-easing-standard);
+  }
+
+  /* 直线滑移期间旧直线垫底不透明、新直线淡入叠上，同色全程实心、绿↔白变色顺滑 */
+  ::view-transition-old(home-channel-indicator),
+  ::view-transition-new(home-channel-indicator) {
+    width: 100%;
+    height: 100%;
+    mix-blend-mode: normal;
+    animation-duration: var(--motion-duration-slow);
+    animation-timing-function: var(--motion-easing-standard);
+  }
+
+  ::view-transition-old(home-channel-indicator) {
+    animation: none;
+  }
+
+  ::view-transition-new(home-channel-indicator) {
+    animation-name: channel-fade-in;
   }
 
   ::view-transition-group(home-channel-tabbar) {
