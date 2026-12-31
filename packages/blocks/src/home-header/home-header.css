@@ -169,6 +169,6 @@
   white-space: nowrap;
 }
 
-.home-header-live-tabs {
+.home-header-live[data-scrolling='true'] .home-header-live-tabs {
   position: relative;
 }
