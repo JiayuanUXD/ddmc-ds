@@ -106,13 +106,18 @@ function EmbeddedQualityChannelHeader({ props, ctx }: { props: HeaderProps; ctx:
     blockHost.classList.add('z-sticky')
     const update = () => {
       const homeHeader = scroller.querySelector<HTMLElement>('[data-ddmc-block="HomeHeader"]')
-      const topOffset = homeHeader ? homeHeader.offsetHeight : 0
+      const stickyTop = homeHeader ? Number.parseFloat(getComputedStyle(homeHeader).top) || 0 : 0
+      const topOffset = homeHeader ? Math.max(0, homeHeader.offsetHeight + stickyTop) : 0
       blockHost.style.top = topOffset > 0 ? `${topOffset}px` : '0'
       if (props.collapsed === undefined) setScrolled(scroller.scrollTop > 0)
     }
+    const homeHeader = scroller.querySelector<HTMLElement>('[data-ddmc-block="HomeHeader"]')
+    const observer = homeHeader && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null
+    if (observer && homeHeader) observer.observe(homeHeader)
     update()
     scroller.addEventListener('scroll', update, { passive: true })
     return () => {
+      observer?.disconnect()
       scroller.removeEventListener('scroll', update)
       blockHost.style.position = previous.position
       blockHost.style.top = previous.top

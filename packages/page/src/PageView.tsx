@@ -146,11 +146,15 @@ function PageInstance({ config, registry, content, initialState, onIssue, onNavi
   const runEntryActions = (actions: readonly Action[], payload: unknown, actionsPath: string) => {
     const event = isPlainObject(payload) ? payload : undefined
     const result = runActions(actions, { config, vars, content, event, onNavigate })
-    // 出错动作之前的效果（vars/patch/overlay 的变化）已经折算进 result 里，原样提交——
-    // 序列在出错处停下，不回滚已经生效的部分（actions.ts 的约定，fix round 1 #2）。
-    setVars(result.vars)
-    if (result.patch !== undefined) setPatch(result.patch)
-    if (result.overlay !== undefined) setOpenOverlayName(result.overlay === null ? undefined : result.overlay)
+    // 宿主返回 true 接管跨页跳转（如文档站 PreviewPage 正在启动 View Transition）时，不再向即将卸载的
+    // 旧页面提交本地状态，避免浏览器截取旧态快照前 Tab 选中态与下划线已抢先跳到目标位。
+    if (!result.navigated) {
+      // 出错动作之前的效果（vars/patch/overlay 的变化）已经折算进 result 里，原样提交——
+      // 序列在出错处停下，不回滚已经生效的部分（actions.ts 的约定，fix round 1 #2）。
+      setVars(result.vars)
+      if (result.patch !== undefined) setPatch(result.patch)
+      if (result.overlay !== undefined) setOpenOverlayName(result.overlay === null ? undefined : result.overlay)
+    }
     if (result.error) onIssue?.(issueFromActionError(result.error, actionsPath))
   }
 

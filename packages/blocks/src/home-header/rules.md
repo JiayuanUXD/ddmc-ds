@@ -16,7 +16,7 @@
 
 > AI 草稿，待负责人确认：只依据代码与契约核对过的行为，不含设计判断。
 
-- 以为楼层会监听滚动切换吸顶 → 楼层里没有滚动监听，吸顶态只看 `scrolled`（默认 `false`），要页面传
+- 未传 `channelTabs` 时楼层不监听滚动，吸顶态只看 `scrolled`（默认 `false`）；传 `channelTabs` 时在 `primary` 滚动容器内向下滚动后会自动收起为上滑吸顶态并随搜索栏与频道页签一起吸顶
 - 不传 `deliveryText` → 显示默认文案「可约09:30配送」；不传 `hotword` → 默认热词「有机鸡蛋」，点热词发 `search`（`{ keyword }`，值就是热词）
 - 不想要 AI 入口 → `showAi` 默认 `true`，要写 `false`；`promptAction` 要有 `promptText` 才会出现
 - `addressPress`、`messagePress`、`scan`、`aiPress`、`promptPress` 没有载荷
@@ -30,8 +30,8 @@
 | 状态栏 | `<StatusBar theme="light" />`（`@ddmc-ds/ui`），HomeHeader 最上方 | 高 `status-bar.height` 59px，时间文字白色 |
 | 定位地址栏 | `<LocationBar />` (`@ddmc-ds/biz`) + HomeHeaderActions | 地址/站点选择与福利中心、消息入口分开组合 |
 | 搜索框与扫码、AI入口 | `<SearchBar />` (`@ddmc-ds/biz`) | 推荐搜索词、扫码按钮、AI 快捷入口 |
-| 上滑吸顶态（`scrolled: true`） | Figma `AJikPirZmrpaP59L6Gqhnn 25699:12513`（首页-上滑后） | 左侧展示可约配送时效胶囊，右侧为绿边搜索框与搜索按钮，下方支持可选深色提示条；传 `channelTabs` 时频道页签随搜索栏一起吸顶 |
-| 亮底/深底模式与频道页签（`tone` + `channelTabs`） | Figma `AJikPirZmrpaP59L6Gqhnn 27209:31158`、`27209:31251`、`28009:33280` | 适配首页改版与各频道氛围背景：`tone: 'dark'` 时状态栏/定位/消息/页签为深色并配绿色弧形指示器，`tone: 'inverse'` 时为反白色并配白色弧形指示器；滚动吸顶时自动切为 `bg-card` 与深色前景 |
+| 上滑吸顶态（`scrolled: true` 或带频道页签滚动收起） | Figma `AJikPirZmrpaP59L6Gqhnn 25699:12513`（首页-上滑后） | 左侧展示白底描边可约配送时效胶囊（含配送小车图形），右侧为绿边搜索框与品牌绿搜索按钮，下方支持可选深色提示条；传 `channelTabs` 时频道页签随搜索栏一起吸顶 |
+| 亮底/深底模式与频道页签（`tone` + `channelTabs`） | Figma `AJikPirZmrpaP59L6Gqhnn 27209:31158`、`27209:31251`、`28009:33280` | 适配首页改版与各频道氛围背景：`tone: 'dark'` 时状态栏/定位/消息/页签为深色并配绿色弧形指示器，`tone: 'inverse'` 时为反白色并配白色弧形指示器；向下滚动时跟手连续过渡（定位栏滑入状态栏后淡出，AI 入口展开为配送时效胶囊并推动搜索框收缩、淡入品牌绿描边，背景过渡为 `bg-card`） |
 | 上下及子项内边距 | `vars.space['9']` | `9px` 统一间距 |
 
 ## 事件交互

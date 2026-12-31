@@ -324,9 +324,7 @@
         "header": {
           "scrolled": true,
           "deliveryText": "可约09:30配送",
-          "hotword": "母亲节鲜花",
-          "promptText": "今日满减已就绪",
-          "promptAction": "去看看"
+          "hotword": "母亲节鲜花"
         }
       }
     },

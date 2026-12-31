@@ -23,8 +23,8 @@ export interface ActionRunContext {
   content: ContentSource
   /** 触发这批动作的事件载荷（若有），供动作参数里的 $event 引用解析 */
   event?: Record<string, unknown>
-  /** 宿主提供的跨页跳转回调；省略时回退为 showToast 轻提示 */
-  onNavigate?: (to: string, options?: { back: true }) => void
+  /** 宿主提供的跨页跳转回调；省略时回退为 showToast 轻提示。返回 true 表示宿主已接管切换并即将替换当前页面，调用方无需再向旧页面提交本地状态 */
+  onNavigate?: (to: string, options?: { back: true }) => boolean | void
 }
 
 /** 运行时动作失败复用的错误编号：ref 解析失败几种（含 final-fix D2 新增的 E_MOCK_CYCLE）沿用
@@ -54,6 +54,8 @@ export interface ActionRunResult {
   patch?: Record<string, Record<string, unknown>>
   /** undefined＝这批动作没有触碰浮层（调用方应保持原样）；null＝关闭；字符串＝打开/切换到该浮层 */
   overlay?: string | null
+  /** 宿主 onNavigate 返回 true 接管跨页跳转时为 true；用于避免在 View Transition 截旧快照前抢先改写旧页面 DOM */
+  navigated?: boolean
   /** 序列中途失败时给出；未给出＝全部动作都成功执行 */
   error?: ActionRunError
 }
@@ -62,6 +64,7 @@ export function runActions(actions: readonly Action[], ctx: ActionRunContext): A
   let vars = ctx.vars
   let patch: Record<string, Record<string, unknown>> | undefined
   let overlay: string | null | undefined
+  let navigated = false
   let error: ActionRunError | undefined
 
   for (let index = 0; index < actions.length; index++) {
@@ -110,8 +113,8 @@ export function runActions(actions: readonly Action[], ctx: ActionRunContext): A
           break
         }
         if (ctx.onNavigate) {
-          if (action.back) ctx.onNavigate(to, { back: true })
-          else ctx.onNavigate(to)
+          const handled = action.back ? ctx.onNavigate(to, { back: true }) : ctx.onNavigate(to)
+          if (handled === true) navigated = true
         }
         else showToast(`将跳转到 ${to}`)
         break
@@ -141,5 +144,5 @@ export function runActions(actions: readonly Action[], ctx: ActionRunContext): A
     if (error) break
   }
 
-  return { vars, patch, overlay, error }
+  return { vars, patch, overlay, error, ...(navigated ? { navigated: true } : {}) }
 }
